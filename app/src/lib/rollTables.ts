@@ -19,7 +19,7 @@ import {
 import type { Part } from './sections.js';
 import type { Lang, Record_, Section } from './types.js';
 
-/** The thirteen sections that roll. */
+/** The fourteen sections that roll. */
 export type RollSection = Extract<Section, `roll/${string}`>;
 
 /** How a roll section rolls: `std` (Nd12 over two books), `alt` (two dice over a rarity),
@@ -40,12 +40,13 @@ export const ROLL_MODES: Record<RollSection, RollMode> = {
   'roll/ph': 'table',
   'roll/lr': 'table',
   'roll/vh': 'table',
-  'roll/fa': 'table'
+  'roll/fa': 'table',
+  'roll/ff': 'part'
 };
 
 /* The sections that roll a single number over a whole table. Vault of Ages,
-   Communities and Many Worlds Tavern roll one number too, but inside a part of their
-   book, so `PICKER_ROLL` names the part and its rows for one shared panel. Core rules
+   Communities, Many Worlds Tavern and Formidable Flasks roll one number too, but inside a
+   part of their book, so `PICKER_ROLL` names the part and its rows for one shared panel. Core rules
    and the alternate tables roll several cards at once, and the alternate tables roll
    two dice, so both have panels of their own. */
 export const ROLL_TABLE: Partial<Record<Section, { table: string }>> = {
@@ -60,7 +61,7 @@ export const ROLL_TABLE: Partial<Record<Section, { table: string }>> = {
 };
 
 export interface PickerRoll {
-  section: 'voa' | 'community' | 'mwt';
+  section: 'voa' | 'community' | 'mwt' | 'ff';
   label: keyof Dict;
   parts: (t: Dict, lang: Lang, index: Index | null) => Part[];
   rows: (index: Index, id: string) => readonly Record_[];
@@ -84,6 +85,12 @@ export const PICKER_ROLL: Partial<Record<Section, PickerRoll>> = {
     label: 'realmLabel',
     parts: (_t, lang) => sectionParts('mwt', lang),
     rows: (index, id) => sectionGroup(index, 'mwt', id)
+  },
+  'roll/ff': {
+    section: 'ff',
+    label: 'familyLabel',
+    parts: (_t, lang) => sectionParts('ff', lang),
+    rows: (index, id) => sectionGroup(index, 'ff', id)
   }
 };
 

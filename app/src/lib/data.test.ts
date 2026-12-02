@@ -53,6 +53,9 @@ function rollPools(loot: Loot): RollPool[] {
     } else if (name === 'mwt') {
       for (const realm of new Set(rows.map((row) => row.realm)))
         pools.push(rows.filter((row) => row.realm === realm));
+    } else if (name === 'ff') {
+      for (const family of new Set(rows.map((row) => row.family)))
+        pools.push(rows.filter((row) => row.family === family));
     } else pools.push(rollPool(rows));
   }
   return pools;
@@ -75,12 +78,12 @@ function expectRollPools(loot: Loot): void {
 
 describe('the index over the real dataset', () => {
   it('holds every record under its id', () => {
-    expect(index.byId.size).toBe(1629);
-    expect(index.searchable).toHaveLength(1629);
+    expect(index.byId.size).toBe(1671);
+    expect(index.searchable).toHaveLength(1671);
   });
 
   it('separates loot from equipment the way the data does', () => {
-    expect(index.all).toHaveLength(1248);
+    expect(index.all).toHaveLength(1290);
     expect(LOOT.eq).toHaveLength(381);
   });
 
@@ -91,8 +94,8 @@ describe('the index over the real dataset', () => {
     expect(frames).toHaveLength(95);
     expect(new Set([...starting, ...frames]).size).toBe(124);
     expect(index.rows.get('frames')).toHaveLength(94);
-    expect(index.all).toHaveLength(1248);
-    expect(index.searchable).toHaveLength(1629);
+    expect(index.all).toHaveLength(1290);
+    expect(index.searchable).toHaveLength(1671);
   });
 
   it('keeps roll numbers only in complete, independent roll pools', () => {
@@ -534,16 +537,17 @@ describe("a weapon that uses its wielder's Spellcast trait", () => {
 
 describe('referenced cards', () => {
   it('are kept beside the items that point at them', () => {
-    expect(Object.keys(index.refs)).toHaveLength(24);
+    expect(Object.keys(index.refs)).toHaveLength(26);
   });
 
   it('are pointed at by records that exist', () => {
     /* `index.all` holds the roll tables, equipment with a roll included:
        w88, voa4_t1b, dve38 and dve59 carry a stat block, dve66 an adversary feature;
        mw9 and mw15 are Many Worlds Tavern loot; Pistolheart has 17 and The Last
-       Round Table 4 (lr12 a weapon). */
+       Round Table 4 (lr12 a weapon); the 36 Formidable Flasks Volume 2 flasks carry
+       the brewing rules. */
     const pointing = index.all.filter((it) => it.refs?.length);
-    expect(pointing).toHaveLength(40);
+    expect(pointing).toHaveLength(76);
     for (const it of pointing) {
       for (const key of it.refs ?? []) expect(index.refs).toHaveProperty(key);
     }

@@ -1,0 +1,209 @@
+# #/tables/ff ~ wild picked
+# route: #/tables/formidable_flasks
+# why: the filter column with its one family row, Wildbrews picked: 6 rows
+
+## ru :: tree
+RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/formidable_flasks/f_family-wild]
+  link "К содержимому" [url=/tables/formidable_flasks/f_family-wild#main]
+  banner ""
+    link "Лут DAGGERHEART" [url=/roll/std]
+      StaticText "Лут"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=true]
+    button "EN" [pressed=false]
+    link "Войти" [url=/account]
+    navigation "Разделы"
+      link "Бросок" [url=/roll/std]
+      link "Таблицы" [url=/tables]
+      link "Поиск" [url=/search]
+  main ""
+    heading "Таблицы" [level=1]
+    navigation "Таблицы"
+      link "Core" [url=/tables/core_item]
+      link "Hope & Fear" [url=/tables/hope_and_fear_item]
+      link "Альт. таблицы" [url=/tables/alt_item]
+      link "Дополнения" [url=/tables/wondrous_environments]
+      link "Снаряжение" [url=/tables/eq_weapon]
+      link "Прочее" [url=/tables/other_starting]
+    button "Открывать при запуске" [pressed=false]
+    button "Об этих данных" [expanded=false]
+    button "Таблица: Formidable Flasks" [haspopup=dialog]
+    searchbox "Поиск по названию или описанию..."
+    button "Список" [pressed=true]
+    button "Сетка" [pressed=false]
+    button "Ссылка на таблицу"
+    StaticText "Показано 6 из 42"
+    button "Выбрать"
+    complementary "Фильтры"
+      heading "Фильтры · 1" [level=2]
+      button "Сбросить"
+      button "Ссылка на фильтры"
+      StaticText "СЕМЕЙСТВО"
+      button "Все" [pressed=false]
+      button "Базовые Фляги" [pressed=false]
+      ... button x3 of 7 same-shape siblings elided
+      button "Дикие Варева" [pressed=true]
+      button "Варева Сновидений" [pressed=false]
+      button "Азартные Варева" [pressed=false]
+    heading "Дикие Варева" [level=2]
+    ... button x5 of 9 same-shape siblings elided
+    button "5 Эликсир Линьки Вы можете выпить это зелье, чтобы сбросить кожу..." [namelen=142 namehash=12f5f51e]
+    button "6 Варево Дикого Сердца До конца сцены вы получаете +1 к Силе и +..." [namelen=105 namehash=8b39c436]
+  contentinfo ""
+    navigation "Страницы сайта"
+      link "Установить как приложение" [url=/pages/install.html]
+      link "Конфиденциальность" [url=/pages/privacy.html]
+      link "Условия использования" [url=/pages/terms.html]
+      link "ИИ-ассистенты" [url=/pages/ai.html]
+      link "API" [url=/pages/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+
+## ru :: controls
+1Настойка Совиного ГлазаДо следующего отдыха вы видите при тускл... [namelen=163 namehash=89fea80c]
+2Нюх ГончейДо следующего отдыха вы можете идти по запаху любого ... [namelen=125 namehash=5f8ca5f6]
+3Тоник Щетинистого ЗагривкаДо конца сцены, когда противник Вплот... [namelen=114 namehash=ae0b683f]
+4Настой Заячьей ЛапыДо конца сцены вы можете переместиться в пре... [namelen=113 namehash=b25a4708]
+5Эликсир ЛинькиВы можете выпить это зелье, чтобы сбросить кожу и... [namelen=140 namehash=8e391b49]
+6Варево Дикого СердцаДо конца сцены вы получаете +1 к Силе и +2 ... [namelen=103 namehash=00178d3d]
+?Об этих данных
+API
+Core
+EN
+Hope & Fear
+RU
+daggerheart.com
+Азартные Варева
+Альт. таблицы
+Базовые Фляги
+Бросок
+Варева Сновидений
+Войти
+Все
+Выбрать
+Грозовые Варева
+Дикие Варева
+Дополнения
+ИИ-ассистенты
+К содержимому
+Конфиденциальность
+ЛутDaggerheart
+Открывать при запуске
+Очажные Варева
+Поиск
+Поиск по названию или описанию...
+Прочее
+Сбросить
+Сетка
+Снаряжение
+Список
+Ссылка на раздел
+Ссылка на таблицу
+Ссылка на фильтры
+Таблица: Formidable Flasks
+Таблицы
+Теневые Варева
+Условия использования
+Установить как приложение
+
+## en :: tree
+RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/formidable_flasks/f_family-wild]
+  link "Skip to content" [url=/en/tables/formidable_flasks/f_family-wild#main]
+  banner ""
+    link "Loot DAGGERHEART" [url=/en/roll/std]
+      StaticText "Loot"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=false]
+    button "EN" [pressed=true]
+    link "Sign in" [url=/en/account]
+    navigation "Sections"
+      link "Roll" [url=/en/roll/std]
+      link "Tables" [url=/en/tables]
+      link "Search" [url=/en/search]
+  main ""
+    heading "Tables" [level=1]
+    navigation "Tables"
+      link "Core" [url=/en/tables/core_item]
+      link "Hope & Fear" [url=/en/tables/hope_and_fear_item]
+      link "Alt. tables" [url=/en/tables/alt_item]
+      link "Supplements" [url=/en/tables/wondrous_environments]
+      link "Equipment" [url=/en/tables/eq_weapon]
+      link "Other" [url=/en/tables/other_starting]
+    button "Open on start" [pressed=false]
+    button "About this data" [expanded=false]
+    button "Table: Formidable Flasks" [haspopup=dialog]
+    searchbox "Search by name or description..."
+    button "List" [pressed=true]
+    button "Grid" [pressed=false]
+    button "Link to this table"
+    StaticText "6 of 42 shown"
+    button "Select"
+    complementary "Filters"
+      heading "Filters · 1" [level=2]
+      button "Reset"
+      button "Filter link"
+      StaticText "FAMILY"
+      button "All" [pressed=false]
+      button "Basic Flasks" [pressed=false]
+      ... button x3 of 7 same-shape siblings elided
+      button "Wildbrews" [pressed=true]
+      button "Dreambrews" [pressed=false]
+      button "Gambler's Brews" [pressed=false]
+    heading "Wildbrews" [level=2]
+    ... button x5 of 9 same-shape siblings elided
+    button "5 Molting Elixir You can drink this potion to shed your skin and..." [namelen=164 namehash=87235692]
+    button "6 Wild Heart Brew Until the end of the scene, you gain a +1 bonu..." [namelen=145 namehash=f4b6f785]
+  contentinfo ""
+    navigation "Site pages"
+      link "Install as an app" [url=/pages/en/install.html]
+      link "Privacy" [url=/pages/en/privacy.html]
+      link "Terms of use" [url=/pages/en/terms.html]
+      link "AI assistants" [url=/pages/en/ai.html]
+      link "API" [url=/pages/en/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+
+## en :: controls
+1Owl-Eye TinctureUntil your next rest, you can see in dim light ... [namelen=139 namehash=cff5be6d]
+2Hound's NoseUntil your next rest, you can follow any creature's... [namelen=108 namehash=7ba79672]
+3Bristleback TonicUntil the end of the scene, when an adversary ... [namelen=137 namehash=615b6a4a]
+4Harefoot DraughtUntil the end of the scene, you can move up to ... [namelen=100 namehash=338d5780]
+5Molting ElixirYou can drink this potion to shed your skin and c... [namelen=162 namehash=f4b50c70]
+6Wild Heart BrewUntil the end of the scene, you gain a +1 bonus ... [namelen=143 namehash=5dceac7a]
+?About this data
+AI assistants
+API
+All
+Alt. tables
+Basic Flasks
+Core
+Dreambrews
+EN
+Equipment
+Filter link
+Gambler's Brews
+Grid
+Hearthbrews
+Hope & Fear
+Install as an app
+Link to this section
+Link to this table
+List
+LootDaggerheart
+Open on start
+Other
+Privacy
+RU
+Reset
+Roll
+Search
+Search by name or description...
+Select
+Shadowbrews
+Sign in
+Skip to content
+Stormbrews
+Supplements
+Table: Formidable Flasks
+Tables
+Terms of use
+Wildbrews
+daggerheart.com

@@ -1,13 +1,14 @@
 /* The tables sectioned by a property each record carries, and what each value is called.
  *
- * Many Worlds Tavern is sectioned by `realm` and Pistolheart by `vol`. One descriptor per
- * table names the property, its values in book order and their names; the table page's
- * sections, the facet row, the record path's last leaf and the realm picker all read it.
- * The property name is also the filter group, a frozen address word
- * (docs/specs/ROUTES.md, "Filter grammar").
+ * Many Worlds Tavern is sectioned by `realm`, Pistolheart by `vol` and Formidable Flasks by
+ * `family`. One descriptor per table names the property, its values in book order and their
+ * names; the table page's sections, the facet row, the record path's last leaf and the realm
+ * and family pickers all read it. The property name is also the filter group, a frozen
+ * address word (docs/specs/ROUTES.md, "Filter grammar").
  *
  * Pure module: no DOM, no data beyond what is handed in. */
 
+import { FAMILY_ORDER, familyName } from './families.js';
 import { REALM_ORDER, realmName } from './realms.js';
 import type { Realm } from './realms.js';
 import type { Dict } from './dict.js';
@@ -26,7 +27,7 @@ export function volumeName(v: Volume | string, lang: Lang): string {
 
 export interface SectionProp {
   /** The record field, which is also the filter group. */
-  group: 'realm' | 'vol';
+  group: 'realm' | 'vol' | 'family';
   /** The facet row's caption. */
   label: keyof Dict;
   /** The values, in book order, as the address writes them. */
@@ -54,6 +55,13 @@ export const SECTION_PROP: Partial<Record<TableId, SectionProp>> = {
     name: volumeName,
     chip: (id) => id,
     valueOf: (it) => (it.vol == null ? '' : String(it.vol))
+  },
+  ff: {
+    group: 'family',
+    label: 'familyF',
+    order: FAMILY_ORDER,
+    name: familyName,
+    valueOf: (it) => it.family ?? ''
   }
 };
 

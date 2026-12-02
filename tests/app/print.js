@@ -74,6 +74,7 @@ const LONG = 'voa2_a3-voa2_a1-voa2_c4-voa2_c3-voa2_t4e-voa2_t4d-voa2_c1-voa2_a6-
 /* Six burden marks in the black-and-white head, and one loot card - the same
  * route as `tests/app/inventory.js`'s `DV_SET`. */
 const DV_SET = 'dve19-dve20-dve26-dve30-dve50-dve54-dv14';
+const BASIC_FLASKS = 'ff4-ff5-ff2-ff3-ff6-ff1';
 const TEN = Array.from({ length: 10 }, (_, i) => 'ci' + (i + 1)).join('-');
 const MAX = Object.values(LOOT.items)
   .flat()
@@ -81,7 +82,7 @@ const MAX = Object.values(LOOT.items)
   .map((x) => x.id)
   .join('-');
 
-/* The fifteen states that draw a sheet at all - `tests/parity/specs.js`'s
+/* The nineteen states that draw a sheet at all - `tests/parity/specs.js`'s
  * `PRINT_CARD_STATES`, minus its empty state, which draws no sheet for
  * `sheetCounts`/`cardFit` to read, plus the compact twins. `n` is each
  * route's own id count, so the sheet arithmetic below is computed, not
@@ -102,7 +103,13 @@ const PRINT_CARD_STATES = [
   { route: LONG, bw: true, compact: true, label: 'LONG ~ compact bw', n: 9 },
   { route: 'ci1-q1', bw: false, compact: true, label: 'ci1-q1 ~ compact', n: 2 },
   { route: 'ci1-q1', bw: true, compact: true, label: 'ci1-q1 ~ compact bw', n: 2 },
-  { route: TEN, bw: false, compact: true, label: 'TEN ~ compact', n: 10 }
+  { route: TEN, bw: false, compact: true, label: 'TEN ~ compact', n: 10 },
+  /* The six basic flasks of Formidable Flasks, longest Russian text first: a roll line
+     and a six-line die list on each card. */
+  { route: BASIC_FLASKS, bw: false, label: 'BASIC_FLASKS', n: 6 },
+  { route: BASIC_FLASKS, bw: true, label: 'BASIC_FLASKS ~ bw', n: 6 },
+  { route: BASIC_FLASKS, bw: false, compact: true, label: 'BASIC_FLASKS ~ compact', n: 6 },
+  { route: BASIC_FLASKS, bw: true, compact: true, label: 'BASIC_FLASKS ~ compact bw', n: 6 }
 ];
 
 /* style.css's own breakpoints, the same three widths `tests/parity/specs.js`

@@ -20,8 +20,29 @@ describe('the sectioned tables', () => {
     expect(volumeName(3, 'en')).toBe('Volume 3');
   });
 
-  it('sections Many Worlds Tavern by realm and Pistolheart by volume, and nothing else', () => {
-    expect(Object.keys(SECTION_PROP)).toEqual(['mwt', 'ph']);
+  it('sections Formidable Flasks by family in book order, with no chip', () => {
+    expect(SECTION_PROP.ff?.group).toBe('family');
+    expect(SECTION_PROP.ff?.label).toBe('familyF');
+    expect(SECTION_PROP.ff?.chip).toBeUndefined();
+    expect(SECTION_PROP.ff?.order).toEqual([
+      'types',
+      'hearth',
+      'wild',
+      'shadow',
+      'storm',
+      'dream',
+      'gambler'
+    ]);
+    expect(SECTION_PROP.ff?.valueOf(rec({ src: 'ff', family: 'storm' }))).toBe('storm');
+    expect(SECTION_PROP.ff?.valueOf(rec({ src: 'ff' }))).toBe('');
+    expect(SECTION_PROP.ff?.name('types', 'ru')).toBe('Базовые Фляги');
+    expect(SECTION_PROP.ff?.name('gambler', 'en')).toBe("Gambler's Brews");
+    expect(SECTION_PROP.ff?.name('nowhere', 'en')).toBe('nowhere');
+    expect(sectionLeaf(rec({ src: 'ff', family: 'dream' }), 'ru')).toBe('Варева Сновидений');
+  });
+
+  it('sections Many Worlds Tavern by realm, Pistolheart by volume, Formidable Flasks by family, and nothing else', () => {
+    expect(Object.keys(SECTION_PROP)).toEqual(['mwt', 'ph', 'ff']);
     expect(SECTION_PROP.mwt?.group).toBe('realm');
     expect(SECTION_PROP.mwt?.chip).toBeUndefined();
     expect(SECTION_PROP.ph?.order).toEqual(['1', '2', '3']);

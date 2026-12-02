@@ -28,7 +28,7 @@ RootWebArea "Аккаунт - Генератор лута Daggerheart" [url=/acc
       option "Обычные правила" [selected=true]
       option "Альтернативные таблицы" [selected=false]
       option "Wondrous Environments" [selected=false]
-      ... option x12 of 16 same-shape siblings elided
+      ... option x13 of 17 same-shape siblings elided
       option "Поиск" [selected=false]
       option "Мои предметы" [selected=false]
     ... StaticText x22 of 26 same-shape siblings elided
@@ -80,7 +80,7 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Обычные правилаАльтернативные таблицыWondrous EnvironmentsDread ... [namelen=278 namehash=df26c61b]
+Обычные правилаАльтернативные таблицыWondrous EnvironmentsDread ... [namelen=295 namehash=84b7f02e]
 Отключить Charkeeper
 Отключить ChatGPT
 Отключить Claude
@@ -126,7 +126,7 @@ RootWebArea "Account - Daggerheart Loot Generator" [url=/en/account?as=gm1]
       option "Standard rules" [selected=true]
       option "Alternate tables" [selected=false]
       option "Wondrous Environments" [selected=false]
-      ... option x12 of 16 same-shape siblings elided
+      ... option x13 of 17 same-shape siblings elided
       option "Search" [selected=false]
       option "My items" [selected=false]
     ... StaticText x22 of 26 same-shape siblings elided
@@ -194,7 +194,7 @@ Search
 Sign out
 Sign out everywhere
 Skip to content
-Standard rulesAlternate tablesWondrous EnvironmentsDread GM Tool... [namelen=262 namehash=1e043318]
+Standard rulesAlternate tablesWondrous EnvironmentsDread GM Tool... [namelen=279 namehash=6c8661f2]
 Tables
 Terms of use
 daggerheart.com

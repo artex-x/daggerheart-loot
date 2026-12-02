@@ -176,6 +176,18 @@
     }
   },
   {
+    "hash": "#/roll/formidable_flasks",
+    "why": "Formidable Flasks, a family picker and a d6 inside the family",
+    "resolves": {
+      "hash": "#/roll/formidable_flasks",
+      "tab": "roll",
+      "mode": "#/roll/formidable_flasks",
+      "rows": 0,
+      "printCards": 0,
+      "picked": []
+    }
+  },
+  {
     "hash": "#/roll/core",
     "why": "legacy: folds into roll/std with only Core picked",
     "resolves": {
@@ -397,6 +409,50 @@
         "kind:equip"
       ],
       "count": "4 из 36"
+    }
+  },
+  {
+    "hash": "#/tables/formidable_flasks",
+    "why": "a table sectioned by family, the twelfth supplement",
+    "resolves": {
+      "hash": "#/tables/formidable_flasks",
+      "tab": "tables",
+      "mode": null,
+      "rows": 42,
+      "printCards": 0,
+      "picked": [],
+      "count": "42"
+    }
+  },
+  {
+    "hash": "#/tables/formidable_flasks/f_family-wild",
+    "why": "a family filter",
+    "resolves": {
+      "hash": "#/tables/formidable_flasks/f_family-wild",
+      "tab": "tables",
+      "mode": null,
+      "rows": 6,
+      "printCards": 0,
+      "picked": [
+        "family:wild"
+      ],
+      "count": "6 из 42"
+    }
+  },
+  {
+    "hash": "#/tables/formidable_flasks/f_family-types-gambler",
+    "why": "two families: the basic flasks and the last part",
+    "resolves": {
+      "hash": "#/tables/formidable_flasks/f_family-types-gambler",
+      "tab": "tables",
+      "mode": null,
+      "rows": 12,
+      "printCards": 0,
+      "picked": [
+        "family:types",
+        "family:gambler"
+      ],
+      "count": "12 из 42"
     }
   },
   {
@@ -1273,6 +1329,18 @@
     }
   },
   {
+    "hash": "#/roll/ff",
+    "why": "the old id of #/roll/formidable_flasks, read as it without rewriting the address",
+    "resolves": {
+      "hash": "#/roll/ff",
+      "tab": "roll",
+      "mode": "#/roll/formidable_flasks",
+      "rows": 0,
+      "printCards": 0,
+      "picked": []
+    }
+  },
+  {
     "hash": "#/roll/community",
     "why": "the old id of #/roll/community_items, read as it without rewriting the address",
     "resolves": {
@@ -1502,6 +1570,19 @@
       "printCards": 0,
       "picked": [],
       "count": "36"
+    }
+  },
+  {
+    "hash": "#/tables/ff",
+    "why": "the old id of #/tables/formidable_flasks, read as it without rewriting the address",
+    "resolves": {
+      "hash": "#/tables/ff",
+      "tab": "tables",
+      "mode": null,
+      "rows": 42,
+      "printCards": 0,
+      "picked": [],
+      "count": "42"
     }
   },
   {

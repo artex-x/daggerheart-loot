@@ -22,7 +22,7 @@ ALL.forEach((x) => {
   ok(!byId[x.id], 'duplicate id: ' + x.id);
   byId[x.id] = x;
 });
-ok(ALL.length === 1629, 'records are not 1629, but ' + ALL.length);
+ok(ALL.length === 1671, 'records are not 1671, but ' + ALL.length);
 /* Vault of Ages numbers its cards by book volume and section, not straight
    through: voa2_a1 - volume two, first artifact. Links, filenames and list
    codes all hang on id, so the book's own scheme is different but just as
@@ -59,7 +59,8 @@ ALL.forEach((x) => {
       'ph',
       'lr',
       'vh',
-      'fa'
+      'fa',
+      'ff'
     ].indexOf(x.src) >= 0,
     x.id + ': unknown src ' + x.src
   );
@@ -78,6 +79,17 @@ ALL.forEach((x) => {
     x.id + ': a volume off ph, ph with none, or an unknown volume ' + x.vol
   );
 });
+
+/* A Formidable Flasks record names its part: a basic flask or a Volume 2 family; no other
+   record carries one. */
+const FAMILIES = ['types', 'hearth', 'wild', 'shadow', 'storm', 'dream', 'gambler'];
+ALL.forEach((x) =>
+  ok(
+    (x.src === 'ff') === (x.family !== undefined) &&
+      (x.family === undefined || FAMILIES.includes(x.family)),
+    x.id + ': a family off ff, ff with none, or an unknown family ' + x.family
+  )
+);
 
 console.log('text hygiene');
 function hygiene(x) {
@@ -296,6 +308,23 @@ Object.keys(DATA).forEach((table) => {
     );
     Object.entries(byR).forEach(([realm, rows]) =>
       ROLL_POOLS.push([table + '/' + realm, rows])
+    );
+  } else if (table === 'ff') {
+    /* The books' first d6 picks the part, the second the flask: seven pools of six. */
+    const byF = {};
+    DATA[table].forEach((x) => {
+      (byF[x.family] = byF[x.family] || []).push(x);
+    });
+    ok(
+      JSON.stringify(Object.keys(byF)) === JSON.stringify(FAMILIES),
+      'Formidable Flasks parts are not the seven in book order: ' + Object.keys(byF)
+    );
+    ok(
+      Object.values(byF).every((rows) => rows.length === 6),
+      'a Formidable Flasks part does not hold six flasks'
+    );
+    Object.entries(byF).forEach(([family, rows]) =>
+      ROLL_POOLS.push([table + '/' + family, rows])
     );
   } else {
     /* An upgrade line is one roll row, its head (docs/specs/FEATURES.md, "Rolling"). */

@@ -5,7 +5,7 @@
   shared list, print set and table cards with it at request time.
 
   Pure: no imports, no file system, no window. The words are copies of the
-  app's (app/src/lib/dict.ts, i18n.ts, frames.ts, realms.ts, sectionProps.ts, tables.ts, label.ts,
+  app's (app/src/lib/dict.ts, i18n.ts, frames.ts, realms.ts, families.ts, sectionProps.ts, tables.ts, label.ts,
   filters.ts, plural.ts), pinned equal by app/src/lib/i18n.test.ts.
 */
 
@@ -50,7 +50,8 @@ export const TEXT = {
     commF: 'Сообщество',
     frameF: 'Сеттинг',
     realmF: 'Мир',
-    volF: 'Том'
+    volF: 'Том',
+    familyF: 'Семейство'
   },
   en: {
     site: 'Daggerheart Loot Generator',
@@ -82,7 +83,8 @@ export const TEXT = {
     commF: 'Community',
     frameF: 'Frame',
     realmF: 'Realm',
-    volF: 'Volume'
+    volF: 'Volume',
+    familyF: 'Family'
   }
 };
 
@@ -107,6 +109,17 @@ export const VOLUME_LABEL = {
   1: ['Том 1', 'Volume 1'],
   2: ['Том 2', 'Volume 2'],
   3: ['Том 3', 'Volume 3']
+};
+
+/* app/src/lib/families.ts: the Formidable Flasks parts. */
+export const FAMILY_LABEL = {
+  types: ['Базовые Фляги', 'Basic Flasks'],
+  hearth: ['Очажные Варева', 'Hearthbrews'],
+  wild: ['Дикие Варева', 'Wildbrews'],
+  shadow: ['Теневые Варева', 'Shadowbrews'],
+  storm: ['Грозовые Варева', 'Stormbrews'],
+  dream: ['Варева Сновидений', 'Dreambrews'],
+  gambler: ['Азартные Варева', "Gambler's Brews"]
 };
 
 export const EQ_TYPE = {
@@ -197,6 +210,7 @@ export const PATH_TEXT = {
     lr: 'The Last Round Table',
     vh: 'Escape the Veiled Halls',
     fa: "Fitzgibbon's Antiques & Oddities",
+    ff: 'Formidable Flasks',
     eq: 'Снаряжение',
     other: 'Прочее',
     alt: 'Альт. таблицы',
@@ -226,6 +240,7 @@ export const PATH_TEXT = {
     lr: 'The Last Round Table',
     vh: 'Escape the Veiled Halls',
     fa: "Fitzgibbon's Antiques & Oddities",
+    ff: 'Formidable Flasks',
     eq: 'Equipment',
     other: 'Other',
     alt: 'Alt. tables',
@@ -260,6 +275,7 @@ export const TABLE_PATH = {
   lr: ['lr'],
   vh: ['vh'],
   fa: ['fa'],
+  ff: ['ff'],
   eq_weapon: ['eq', 'weapon'],
   eq_secondary: ['eq', 'secondary'],
   eq_armor: ['eq', 'armor'],
@@ -283,7 +299,8 @@ export const TABLE_SLUG = {
   ph: 'pistolheart',
   lr: 'last_round_table',
   vh: 'escape_the_veiled_halls',
-  fa: 'fitzgibbons_antiques_and_oddities'
+  fa: 'fitzgibbons_antiques_and_oddities',
+  ff: 'formidable_flasks'
 };
 const EQ_TABLE_OF = { weapon: 'eq_weapon', secondary: 'eq_secondary', armor: 'eq_armor' };
 
@@ -292,7 +309,7 @@ export function tableOf(it) {
   if (it.starting) return 'other_starting';
   if (it.src === 'voa') return 'voa';
   if (it.src === 'arazo') return 'arazo';
-  if (['mwt', 'ph', 'lr', 'vh', 'fa'].includes(it.src)) return it.src;
+  if (['mwt', 'ph', 'lr', 'vh', 'fa', 'ff'].includes(it.src)) return it.src;
   if (it.eq && !it.roll) return EQ_TABLE_OF[it.eq.t];
   if (['wondrous', 'dread', 'dv', 'community'].includes(it.src)) return it.src;
   if (it.src === 'core' || it.src === 'hnf')
@@ -318,6 +335,7 @@ export function where(it, lang) {
   else if (it.community) bits.push(lang === 'ru' ? it.community_ru : it.community);
   else if (it.realm) bits.push(pick(REALM_LABEL[it.realm], lang) || it.realm);
   else if (it.src === 'ph' && it.vol) bits.push(pick(VOLUME_LABEL[it.vol], lang) || it.vol);
+  else if (it.family) bits.push(pick(FAMILY_LABEL[it.family], lang) || it.family);
   if (it.tier === 'A') bits.push(p.artifact);
   else if (it.tier === 'C') bits.push(p.cursed);
   if (it.roll) bits.push(p.rowNo.replace('%n', String(it.roll)));
@@ -383,7 +401,8 @@ export const LABEL_GROUPS = {
   community: ['comm'],
   other_frames: ['kind', 'frame'],
   mwt: ['kind', 'realm'],
-  ph: ['kind', 'vol']
+  ph: ['kind', 'vol'],
+  ff: ['family']
 };
 
 const UTF8 = new TextEncoder();

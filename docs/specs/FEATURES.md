@@ -25,12 +25,13 @@ across.
 | The Last Round Table | 1-26 | 1 | `lr {n}` |
 | Escape the Veiled Halls | 1-15 | 1 | `vh {n}` |
 | Fitzgibbon's Antiques & Oddities | 1-36 | 1 | `fa {n}` |
+| Formidable Flasks | family + 1-6 | 1 | `ff {f, n}` |
 
 - One roll row per item: an upgrade line is rolled once, at its head, so a line and a
   single item have the same chance. Its other tiers open from the card, whose «Ранг» /
   "Tier" row lists them. A rung has no `roll` (owner, 2026-11-05;
   `docs/decisions/2026-11-07-one-roll-row-per-item-an-upgrade-line-is-rolled-at-its-head.md`).
-- The thirteen roll pages share one layout (`RollPage`). Up to 760 px the `h1` and
+- The fourteen roll pages share one layout (`RollPage`). Up to 760 px the `h1` and
   the lead are read, not drawn; the picker row comes first (the mode picker and
   «Ещё»), then the roll controls; one results line holds «Бросок N» / "Roll N" and
   «Настроить» / "Set up".
@@ -41,7 +42,7 @@ across.
   "Roll" at every width. From 761 px the head holds the `h1`, the three mode pills,
   the labeled pin and help (DESIGN.md, "The Head Order Rule"; from 761 to 999 px the
   pills take the row under them), and the lead. Only `/roll/std` and `/roll/alt` draw a
-  lead, a description of the two books they combine; the other eleven draw none, since
+  lead, a description of the two books they combine; the other twelve draw none, since
   their pill names the book and the field label and the roll button say what to do
   (DESIGN.md, "The Clarity Rule"; owner, 2026-11-06). A 320 px pane holds the roll
   controls and the settings, and the results line beside it holds «Бросок N» and
@@ -64,7 +65,7 @@ across.
   rows, three over two, with the count over the rarities; from 761 px a list under
   the group label «Бросить». The other modes have one gold roll button.
 - A choice among parts is a native select with the name over the value: Vault of
-  Ages, Community items and Many Worlds Tavern at every width, the rarity on the
+  Ages, Community items, Many Worlds Tavern and Formidable Flasks at every width, the rarity on the
   alternate tables up to 760 px. From 761 px the rarity is a row of neutral chips
   with no tier line.
 - The source and type chips toggle; a row with every chip on draws each neutral
@@ -106,12 +107,12 @@ across.
   one and the supplements: the homebrew group's source tabs hold the GM's own
   text, so `/tables/homebrew` alone may draw a taller row, and the supplements
   draw one tab, the picker.
-- The thirteen roll sections share the header's roll job «Бросок» / "Roll" and draw
+- The fourteen roll sections share the header's roll job «Бросок» / "Roll" and draw
   the mode picker in the picker row up to 760 px and the three mode pills of the page
   head from 761 px ("Chrome";
   `docs/decisions/2026-11-10-the-roll-modes-are-a-picker-row-up-to-760-px.md`, which
   amends `docs/decisions/2026-10-29-the-header-has-three-jobs-and-a-mode-row.md`). The
-  eleven supplement modes (Wondrous Environments to Fitzgibbon's Antiques & Oddities) are the
+  twelve supplement modes (Wondrous Environments to Formidable Flasks) are the
   links of the sheet's «Дополнения» / "Supplements" group, in table order, each a
   link to its section; the open one is current. A mode switch keeps the keyboard
   focus on the lit control (the picker up to 760 px; the pressed pill, or the
@@ -137,8 +138,8 @@ across.
   book it was printed in.
 - Vault of Ages sections, communities and Many Worlds Tavern realms are different
   lengths, so changing the part resets the roll to 1: a number from one part would
-  point past the end of another. One panel draws the three pickers
-  (`PickerRollPanel.svelte`). A realm is a fixed chip: with no `mwt` rows (a `data.js`
+  point past the end of another; a Formidable Flasks family resets too. One panel draws
+  the four pickers (`PickerRollPanel.svelte`). A realm or a family is a fixed chip: with no `mwt` or `ff` rows (a `data.js`
   from before the source, held in the HTTP cache) the page says that the data did not
   load, as every roll page does with no rows.
 - Many Worlds Tavern is six card sets, one per realm, in release order:
@@ -163,11 +164,24 @@ across.
   `docs/decisions/2026-11-18-fitzgibbons-antiques-and-oddities-is-source-fa-one-pool-of-36.md`).
   Escape the Veiled Halls is one flat list with no rooms (owner, 2026-11-07;
   `docs/decisions/2026-11-07-escape-the-veiled-halls-is-one-flat-list-with-no-rooms.md`).
-  The tables page sections `mwt` by realm and `ph` by volume (`sectionProps.ts`), and a
+  The tables page sections `mwt` by realm, `ph` by volume and `ff` by family (`sectionProps.ts`), and a
   record's path ends with that section («Pistolheart · Том 2»); its badge and print card name
   the book. Their rule cards link to the product page, the host as the link text.
   The volume filter row reads «Том» with the chips «1», «2» and «3» (`SectionProp.chip`);
   the sections and the path read «Том 2».
+- Formidable Flasks is seven parts of six flasks, in book order: «Базовые Фляги» / "Basic
+  Flasks", the six flasks of the one-page table, then the six families of Volume 2
+  (Hearthbrews, Wildbrews, Shadowbrews, Stormbrews, Dreambrews, Gambler's Brews). The books
+  roll 2d6, the first die for the part and the second for the flask, so the page picks the
+  family («Семейство» / "Family") and rolls a d6 inside it; the roll number is the printed
+  d6. A basic flask's card text is a roll line, "Roll a d6 and apply the result:" / «Бросьте
+  d6 и примените результат:», then its six effects as a die list (`- 1: ...`, as `w6` and
+  `dv14`), and the player rolls the effect on the card. The 36 Volume 2 flasks carry two rule cards, «Варка фляги» /
+  "Brewing a flask" and «Фляги, сваренные со Страхом, и побочные эффекты» / "Fearbrewed
+  flasks and side effects", whose die tables are bulleted lists. The table's one filter row
+  is «Семейство» (every record is a consumable), the record's path ends with its family
+  («Formidable Flasks · Дикие Варева»), and its badge and print card name the book (owner,
+  2026-12-01; `docs/decisions/2026-12-02-formidable-flasks-is-source-ff-seven-families-of-six.md`).
 - The number field accepts digits only, clamps to the range, and keeps the caret
   where the person put it. On the list page an empty field means "no roll yet";
   on roll pages it waits for `change`.
@@ -185,15 +199,15 @@ across.
 
 ## Tables and search
 
-- 22 tables (`TABLE_IDS`), each with its own search box and a list/grid switch;
-  the twenty-second, `homebrew`, has its group chip signed in only.
+- 24 tables (`TABLE_IDS`), each with its own search box and a list/grid switch;
+  the twenty-fourth, `homebrew`, has its group chip signed in only.
 - The navigation has two levels. The group chips are Core, Hope & Fear, the
   alternate tables, «Дополнения» / "Supplements", Equipment, Other and, signed
   in, Homebrew (`TABLE_NAV`), a group labeled «Группа» / "Group" for
   assistive technology. Under them the book or section of the group are
   underlined tabs, a group labeled by the group's name; the current tab is
   gold text on a gold underline (`aria-current="page"`). «Дополнения» opens
-  Wondrous Environments and is lit on each supplement table. Its eleven books, by
+  Wondrous Environments and is lit on each supplement table. Its twelve books, by
   their own names in `SUPPLEMENTS` order, are the table picker's at every
   width: ten tabs needed 1331 px for one line (measured 2026-11-07), and a second line puts the rows
   below the First-Screen Rule up to about 1380 px
@@ -289,7 +303,7 @@ across.
   "Nothing found", one cause sentence that names the query, the chosen values
   or both («Нет совпадений с «%q» среди фильтров: %v.»), and the primary
   «Сбросить фильтры» / "Reset the filters" while a filter is chosen.
-- Search covers all 1629 records: names, descriptions and stat lines, both
+- Search covers all 1671 records: names, descriptions and stat lines, both
   languages at once; `#/search` shows the first 300 matches - the cap is that
   page's alone, a table's own box is not capped. A signed-in author's own items
   rank with the catalog's matches, the catalog's record first on a tie, and the
@@ -326,8 +340,8 @@ across.
   chips («зелье», «меч», «лечения зелья»; "potion", "sword", "healing
   potions"), each of which finds a record. A press fills the box and the box
   keeps the focus. The plate is the one place that states both languages: from 761 px
-  the page lead reads «Поиск сразу по 1629 позициям - добыча, расходники и снаряжение.» /
-  "Search all 1629 entries at once - loot, consumables and equipment." (owner,
+  the page lead reads «Поиск сразу по 1671 позиции - добыча, расходники и снаряжение.» /
+  "Search all 1671 entries at once - loot, consumables and equipment." (owner,
   2026-11-06).
 - **Nothing found** on `#/search`: the plate, «Ничего не найдено», one cause
   naming the query («Нет совпадений с «%q» в названиях и описаниях.»), or the
@@ -3128,7 +3142,7 @@ allow or refuse its access to the account.
   two die counters fill their blocks (DESIGN.md "Components", "The Stepper Rule"). In each
   box the value sits at the center, «-» at the left edge and «+» at the right edge
   (owner, 2026-11-05).
-- Language switch, the three jobs, skip link, starting-section pin (eleven sections
+- Language switch, the three jobs, skip link, starting-section pin (sixteen sections
   pin as their own hash; `#/tables` pins as whichever table is on screen;
   «Мои предметы» pins `#/homebrew` from any tab once its items are read; never a
   record or a list).
@@ -3309,7 +3323,7 @@ allow or refuse its access to the account.
   «Поиск» / "Search" (the magnifier). «Бросок» opens the last roll section of
   the tab, else the pinned start section when it is a roll section, else
   `#/roll/std`. The lit job carries `aria-current="page"`, gold text and the
-  gold underline: «Бросок» on the thirteen roll sections, «Таблицы» on every table,
+  gold underline: «Бросок» on the fourteen roll sections, «Таблицы» on every table,
   «Поиск» on search. No job is lit on a record, an item, a print sheet, a share
   link, the lists, a list page, the account page or «Мои предметы».
   `#/lists` is reached from the account menu (`ROUTES.md`, "Sections"). The
@@ -3324,7 +3338,7 @@ allow or refuse its access to the account.
   short page, after a navigation and while a menu, a sheet, a dialog, a text field
   or a drag owns the page; a keyboard focus inside it brings it back. A focused control and
   a linked target stop clear of its full height, so a Tab never lands under it.
-- The thirteen roll sections draw the picker row up to 760 px: the first row of `main`,
+- The fourteen roll sections draw the picker row up to 760 px: the first row of `main`,
   8 px under the header, 40 px tall (DESIGN.md, "The Head Order Rule"). It holds the
   mode picker, named «Режим броска: <имя>» / "Roll mode: <name>", which reads the page's
   name (one or two lines, no book line, `aria-haspopup="dialog"`, `data-section` the
@@ -3339,7 +3353,7 @@ allow or refuse its access to the account.
   gold fill and `aria-current="page"`; each carries `data-section`.
 - The picker, and from 761 px the «Дополнения» button, opens the mode sheet: a `Sheet`
   titled «Бросок» / "Roll", with «Закрыть» / "Close", the links «Обычные правила» and
-  «Альтернативные таблицы», the caption «Дополнения» / "Supplements" and the eleven
+  «Альтернативные таблицы», the caption «Дополнения» / "Supplements" and the twelve
   supplements in table order. A row is 44 px, the open one gold with
   `aria-current="page"`, and the body scrolls at a short window (at 360x640 the list is
   taller than the sheet) with the open row in view. A press opens the mode and closes the
@@ -3414,9 +3428,9 @@ Each rule keeps its number: a review cites it by number.
   the tab title, the start-section option and the buttons to it; `/roll/alt` is
   «Альтернативные таблицы» / "Alternate tables" in the lit mode pill, the tab title
   and the start-section option. The lit pill reads its page's name. Departures: the
-  thirteen roll pages and `/tables/*` are headed by their job, «Бросок» / "Roll" and
+  fourteen roll pages and `/tables/*` are headed by their job, «Бросок» / "Roll" and
   «Таблицы» / "Tables", and the lit pill or tab names the page; the menu button
-  «Дополнения» / "Supplements" names the eleven supplement pages as one group and
+  «Дополнения» / "Supplements" names the twelve supplement pages as one group and
   shows the open supplement's name from 761 px; up to 760 px the roll picker reads the
   page's name and has no group button.
 - **5. Toasts**: a create says «<Что> «%s» создан(а)» / "<What> "%s"

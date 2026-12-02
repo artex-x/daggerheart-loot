@@ -1445,9 +1445,10 @@ describe('the chip nav', () => {
     'ph',
     'lr',
     'vh',
-    'fa'
+    'fa',
+    'ff'
   ])(
-    'lights «Дополнения» on %s and names that book on the picker tab, its sheet holding the eleven',
+    'lights «Дополнения» on %s and names that book on the picker tab, its sheet holding the twelve',
     async (table) => {
       const { container } = render(App, {
         env: fakeEnv({ router: memoryRouter(`#/tables/${table}`), data: fakeData(LOOT) })
@@ -1456,7 +1457,7 @@ describe('the chip nav', () => {
       const group = within(tablenav).getByRole('link', { name: 'Дополнения' });
       expect(group).toHaveAttribute('aria-current', 'page');
       expect(group).toHaveAttribute('href', '/tables/wondrous_environments');
-      /* Eleven tabs would take two lines up to about 1380 px: the row is the picker. */
+      /* Twelve tabs would take two lines up to about 1380 px: the row is the picker. */
       const tabRow = bookRow() as HTMLElement;
       expect(within(tabRow).queryAllByRole('link')).toHaveLength(0);
       const picker = within(tabRow).getByRole('button', { name: /^Таблица: / });
@@ -1476,7 +1477,8 @@ describe('the chip nav', () => {
         'Pistolheart',
         'The Last Round Table',
         'Escape the Veiled Halls',
-        "Fitzgibbon's Antiques & Oddities"
+        "Fitzgibbon's Antiques & Oddities",
+        'Formidable Flasks'
       ];
       expect(books).toEqual(names.map((name) => within(row).getByRole('link', { name })));
       const current = books.filter((a) => a.getAttribute('aria-current') === 'page');

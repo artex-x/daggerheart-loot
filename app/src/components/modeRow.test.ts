@@ -1,4 +1,4 @@
-/* The modes of the thirteen roll sections: the picker and its sheet up to 760 px, the three
+/* The modes of the fourteen roll sections: the picker and its sheet up to 760 px, the three
  * pills from 761 px (docs/specs/FEATURES.md, "Chrome"). */
 import { cleanup, render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
@@ -193,12 +193,12 @@ describe('the mode picker up to 760 px', () => {
 });
 
 describe('the sheet from 761 px', () => {
-  it('opens from «Дополнения» with the same thirteen modes', async () => {
+  it('opens from «Дополнения» with the same fourteen modes', async () => {
     const { nav } = row('#/roll/std', 'wide');
     const button = within(nav).getByRole('button');
     await userEvent.click(button);
     const sheet = screen.getByRole('dialog', { name: 'Режим броска: Обычные правила' });
-    expect(within(sheet).getAllByRole('link')).toHaveLength(13);
+    expect(within(sheet).getAllByRole('link')).toHaveLength(14);
     await userEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).toBeNull();

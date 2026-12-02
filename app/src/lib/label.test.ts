@@ -138,6 +138,7 @@ describe('naming a source key with no record behind it', () => {
     expect(srcName('lr', 'en')).toBe('The Last Round Table');
     expect(srcName('vh', 'ru')).toBe('Escape the Veiled Halls');
     expect(srcName('fa', 'en')).toBe("Fitzgibbon's Antiques & Oddities");
+    expect(srcName('ff', 'ru')).toBe('Formidable Flasks');
   });
 
   it('names the community loot, which a share link offers as a source', () => {
@@ -211,6 +212,11 @@ describe('which table a record is printed in', () => {
     expect(tableOf(index.byId.get('fa21') as Record_)).toBe('fa');
   });
 
+  it('sends a basic flask and a named flask of Formidable Flasks to its one table', () => {
+    expect(tableOf(index.byId.get('ff1') as Record_)).toBe('ff');
+    expect(tableOf(index.byId.get('ff42') as Record_)).toBe('ff');
+  });
+
   it('places every record in the data somewhere', () => {
     for (const it of index.searchable) {
       expect(tableOf(it), it.id).not.toBe(null);
@@ -255,6 +261,17 @@ describe('the line under the heading', () => {
     expect(whereFrom(rec({ src: 'fa' }), 'en')).toBe("Fitzgibbon's Antiques & Oddities");
     expect(srcLabel(rec({ src: 'fa' }), 'ru')).toBe("Fitzgibbon's Antiques & Oddities");
     expect(printSrc(rec({ src: 'fa' }), 'ru')).toBe("Fitzgibbon's Antiques & Oddities");
+  });
+
+  it('names the family of a Formidable Flasks record after the book, and prints the book alone', () => {
+    expect(whereFrom(rec({ src: 'ff', family: 'wild' }), 'ru')).toBe(
+      'Formidable Flasks · Дикие Варева'
+    );
+    expect(whereFrom(rec({ src: 'ff', family: 'types' }), 'en')).toBe(
+      'Formidable Flasks · Basic Flasks'
+    );
+    expect(srcLabel(rec({ src: 'ff', family: 'wild' }), 'en')).toBe('Formidable Flasks');
+    expect(printSrc(rec({ src: 'ff', family: 'wild' }), 'ru')).toBe('Formidable Flasks');
   });
 
   it('names the equipment slice, whichever piece (the last un-pinned group)', () => {

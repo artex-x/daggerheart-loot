@@ -1,4 +1,4 @@
-/* The three roll pages that choose a part of their book first.
+/* The four roll pages that choose a part of their book first.
  *
  * Driven through App, which is what covers the picker components with them:
  * a select with a name and a value, and a test that asserts that in isolation
@@ -84,6 +84,13 @@ const LOOT: Loot = {
       rec({ id: 'h2', src: 'mwt', realm: 'hornet', roll: 2, ru: 'Второй шершневый' }),
       rec({ id: 'd1', src: 'mwt', realm: 'drome', roll: 1, ru: 'Первый дромовый' }),
       rec({ id: 'd2', src: 'mwt', realm: 'drome', roll: 2, ru: 'Второй дромовый' })
+    ],
+    ff: [
+      rec({ id: 'f1', src: 'ff', family: 'types', roll: 1, ru: 'Фляга Бодрости' }),
+      rec({ id: 'f2', src: 'ff', family: 'types', roll: 2, ru: 'Фляга Мощи' }),
+      rec({ id: 'f3', src: 'ff', family: 'wild', roll: 1, ru: 'Первое дикое' }),
+      rec({ id: 'f4', src: 'ff', family: 'wild', roll: 2, ru: 'Второе дикое' }),
+      rec({ id: 'f5', src: 'ff', family: 'wild', roll: 3, ru: 'Третье дикое' })
     ]
   },
   eq: [],
@@ -263,6 +270,46 @@ describe('Many Worlds Tavern', () => {
   });
 });
 
+describe('Formidable Flasks', () => {
+  it('opens on the basic flasks and offers the seven families in book order', () => {
+    render(App, { env: at('#/roll/ff') });
+    expectPage('Formidable Flasks');
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual([
+      'Базовые Фляги',
+      'Очажные Варева',
+      'Дикие Варева',
+      'Теневые Варева',
+      'Грозовые Варева',
+      'Варева Сновидений',
+      'Азартные Варева'
+    ]);
+    expect(chosen('Базовые Фляги')).toBeInTheDocument();
+    expect(within(screen.getByRole('main')).getByText('Семейство')).toBeInTheDocument();
+    expect(screen.getByText('Результат броска (1-2)')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Фляга Бодрости' })).toBeInTheDocument();
+  });
+
+  it('rolls inside the picked family and puts a held roll back to one', async () => {
+    render(App, { env: at('#/roll/ff') });
+    await userEvent.click(screen.getByRole('button', { name: 'На единицу больше' }));
+    expect(field().value).toBe('2');
+    expect(screen.getByRole('link', { name: 'Фляга Мощи' })).toBeInTheDocument();
+
+    await pick('Дикие Варева');
+    expect(field().value).toBe('1');
+    expect(screen.getByText('Результат броска (1-3)')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Первое дикое' })).toBeInTheDocument();
+  });
+
+  it('names the families in the language on screen', async () => {
+    render(App, { env: at('#/roll/ff') });
+    await userEvent.click(screen.getByRole('button', { name: 'EN' }));
+    expect(screen.getByRole('option', { name: 'Basic Flasks' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: "Gambler's Brews" })).toBeInTheDocument();
+    expect(within(screen.getByRole('main')).getByText('Family')).toBeInTheDocument();
+  });
+});
+
 describe('a dataset that did not load', () => {
   /* data.js served as HTML by a broken deploy, or missing from one. Both
      pages read the catalog twice - once to build the picker, once to roll -
@@ -270,7 +317,8 @@ describe('a dataset that did not load', () => {
   it.each([
     ['#/roll/voa', 'Vault of Ages'],
     ['#/roll/community', 'Предметы сообществ'],
-    ['#/roll/mwt', 'Many Worlds Tavern']
+    ['#/roll/mwt', 'Many Worlds Tavern'],
+    ['#/roll/ff', 'Formidable Flasks']
   ])('says so on %s rather than rendering an empty picker', (route, heading) => {
     render(App, { env: fakeEnv({ router: memoryRouter(route), data: noData() }) });
     expectPage(heading);
@@ -302,6 +350,12 @@ describe('accessibility', () => {
   it('has no axe violations on Many Worlds Tavern with a realm pressed', async () => {
     const { container } = render(App, { env: at('#/roll/mwt') });
     await pick('Воюющие Норы');
+    await expectNoA11yViolations(container);
+  });
+
+  it('has no axe violations on Formidable Flasks with a family picked', async () => {
+    const { container } = render(App, { env: at('#/roll/ff') });
+    await pick('Дикие Варева');
     await expectNoA11yViolations(container);
   });
 });

@@ -320,6 +320,18 @@ describe('the whole-table supplements over the real data', () => {
     expect(heading('Чудесная Бумажная Лента')).toBeInTheDocument();
   });
 
+  it('rolls Formidable Flasks a d6 inside each family: a basic flask at 1, All In at 6', async () => {
+    open('#/roll/ff');
+    expect(screen.getByRole('button', { name: 'Бросить d6' })).toBeInTheDocument();
+    expect(heading('Фляга Бодрости')).toBeInTheDocument();
+    await userEvent.selectOptions(screen.getByRole('combobox'), 'Азартные Варева');
+    await userEvent.clear(field());
+    await userEvent.type(field(), '9');
+    await userEvent.tab();
+    expect(field().value).toBe('6');
+    expect(heading('Ва-банк')).toBeInTheDocument();
+  });
+
   it('has no axe violations on Escape the Veiled Halls', async () => {
     const { container } = render(App, {
       env: fakeEnv({ router: memoryRouter('#/roll/vh'), data: fakeData(REAL) })

@@ -2853,8 +2853,10 @@ ok(
 const mw47 = parsed.find((r) => r[idx.id] === 'mw47');
 ok(!!mw47 && mw47[idx.trait] === 'Any', 'catalog.csv mw47 trait is not Any');
 ok(
-  head.slice(-2).join() === 'realm,volume' && !!mw47 && mw47[idx.realm] === "Warrin' Warrens",
-  "catalog.csv: realm and volume are not the last columns, or mw47 is not in Warrin' Warrens"
+  head.slice(-3).join() === 'realm,volume,family' &&
+    !!mw47 &&
+    mw47[idx.realm] === "Warrin' Warrens",
+  "catalog.csv: realm, volume and family are not the last columns, or mw47 is not in Warrin' Warrens"
 );
 
 console.log('Pistolheart, The Last Round Table and Escape the Veiled Halls');
@@ -3023,6 +3025,53 @@ ok(
     vhRow[idx.volume] === '' &&
     !('room' in idx),
   'catalog.csv: ph40 is not in volume 2, vh9 has a volume, or a room column is left'
+);
+
+console.log('Formidable Flasks');
+/* Seven parts of six, the printed d6 inside each; the one-page table's six types each list
+   their six effects; the 36 Volume 2 flasks carry the two brewing rule cards, whose tables
+   are lists (docs/decisions, 2026-12-02). */
+const ff = L.items.ff;
+ok(ff.length === 42, 'items.ff is not 42, but ' + ff.length);
+ok(
+  ff.every(
+    (x, i) => x.id === 'ff' + (i + 1) && x.roll === (i % 6) + 1 && x.kind === 'consumable'
+  ),
+  'items.ff is not ff1..ff42, six consumables per part with rolls 1..6'
+);
+ok(
+  ff.every((x) => !('vol_printed' in x) && !('vol' in x)),
+  'items.ff ships a working volume field'
+);
+ok(
+  ff
+    .slice(0, 6)
+    .every(
+      (x) =>
+        x.family === 'types' &&
+        !x.refs &&
+        /^Roll a d6 and apply the result:\n- 1: [^\n]+(\n- [2-6]: [^\n]+){5}$/.test(x.ende) &&
+        /^Бросьте d6 и примените результат:\n- 1: [^\n]+(\n- [2-6]: [^\n]+){5}$/.test(x.rud)
+    ),
+  'a basic flask is not a roll line and a die list of six effects in both languages, or carries a rule card'
+);
+ok(
+  ff.slice(6).every((x) => JSON.stringify(x.refs) === '["ff-brewing","ff-fearbrewed"]'),
+  'a Volume 2 flask does not carry the ff-brewing and ff-fearbrewed rule cards'
+);
+['ff-brewing', 'ff-fearbrewed'].forEach((k) =>
+  ok(
+    !!L.refs[k] &&
+      L.refs[k].url ===
+        'https://heartofdaggers.com/products/formidable-flasks-and-how-to-brew-them/' &&
+      !/^\|/m.test(L.refs[k].ende + '\n' + L.refs[k].rud),
+    'rule card ' + k + ' does not link to the Volume 2 product page, or holds a table'
+  )
+);
+const ffRow = parsed.find((r) => r[idx.id] === 'ff40');
+ok(
+  !!ffRow && ffRow[idx.family] === "Gambler's Brews",
+  "catalog.csv: ff40 is not in Gambler's Brews"
 );
 
 console.log('Vault of Ages Volume 4');

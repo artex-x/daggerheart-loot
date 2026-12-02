@@ -80,7 +80,16 @@ const NAMES = {
     hornet: { n: 11 },
     drome: { n: 17 }
   },
-  volumes: { 1: { n: 36 }, 2: { n: 35 }, 3: { n: 22 } }
+  volumes: { 1: { n: 36 }, 2: { n: 35 }, 3: { n: 22 } },
+  families: {
+    types: { n: 6 },
+    hearth: { n: 6 },
+    wild: { n: 6 },
+    shadow: { n: 6 },
+    storm: { n: 6 },
+    dream: { n: 6 },
+    gambler: { n: 6 }
+  }
 };
 
 /* get_item_preview's item keys: the record's drawn keys only. */
@@ -1714,6 +1723,14 @@ describe('/tables/: a catalog table', () => {
        anchor draws the whole table's card. */
     const fa = await card('/tables/fitzgibbons_antiques_and_oddities/2');
     assert.equal(meta(fa.body, 'og:title'), 'Fitzgibbon&#39;s Antiques &amp; Oddities');
+    const family = await card('/tables/formidable_flasks/wild');
+    assert.equal(meta(family.body, 'og:title'), 'Formidable Flasks · Дикие Варева');
+    assert.equal(meta(family.body, 'og:description'), 'Семейство: Дикие Варева. 6 позиций');
+    assertRedirect(family.body, SITE + '#/tables/formidable_flasks/wild');
+    assert.equal(
+      meta((await card('/en/tables/ff/gambler')).body, 'og:description'),
+      'Family: Gambler&#39;s Brews. 6 items'
+    );
   });
 
   it('labels a filter with no count', async () => {
@@ -1740,6 +1757,12 @@ describe('/tables/: a catalog table', () => {
     assertRedirect(realm.body, SITE + '#/tables/mwt/f_kind-equip.realm-sporopolis-godsvale');
     const vols = await card('/tables/ph/f_vol-1-3');
     assert.equal(meta(vols.body, 'og:description'), 'Том: 1, 3');
+    const families = await card('/tables/formidable_flasks/f_family-types-storm');
+    assert.equal(meta(families.body, 'og:title'), 'Formidable Flasks');
+    assert.equal(
+      meta(families.body, 'og:description'),
+      'Семейство: Базовые Фляги, Грозовые Варева'
+    );
   });
 
   it('draws the open line for a filter with no labeled group, and the plain card for an unlabeled anchor', async () => {

@@ -39,6 +39,7 @@ import {
   nameOf,
   type StatLabels
 } from './i18n.js';
+import { FAMILY_ORDER, familyName } from './families.js';
 import { FRAME_ORDER, frameName } from './frames.js';
 import { REALM_ORDER, realmName } from './realms.js';
 import { TABLE_IDS, type Lang, type Record_, type Section, type TableId } from './types.js';
@@ -172,7 +173,7 @@ describe('the interface words', () => {
         expect(sectionLabel(s, t)).toBe(t[key]);
       }
     }
-    expect(Object.keys(SECTION_LABEL)).toHaveLength(16);
+    expect(Object.keys(SECTION_LABEL)).toHaveLength(17);
     expect(sectionLabel('lists', dict('ru'))).toBe('Мои списки');
     expect(sectionLabel('lists', dict('en'))).toBe('My lists');
     expect(sectionLabel('roll/alt', dict('ru'))).toBe('Альтернативные таблицы');
@@ -569,6 +570,7 @@ describe('the preview card quotes the app', () => {
     decodeFilter: (segment: string, groups: readonly string[]) => Record<string, string[]>;
     LABEL_GROUPS: Record<string, readonly string[]>;
     REALM_LABEL: Record<string, readonly [string, string]>;
+    FAMILY_LABEL: Record<string, readonly [string, string]>;
     VOLUME_LABEL: Record<string, readonly [string, string]>;
     TABLE_SLUG: Record<string, string>;
   };
@@ -593,7 +595,8 @@ describe('the preview card quotes the app', () => {
     'commF',
     'frameF',
     'realmF',
-    'volF'
+    'volF',
+    'familyF'
   ] as const;
 
   it.each(['ru', 'en'] as const)('copies the words of dict.ts (%s)', (lang) => {
@@ -605,6 +608,7 @@ describe('the preview card quotes the app', () => {
     expect(share.PATH_TEXT[lang]['lr']).toBe(t.lr);
     expect(share.PATH_TEXT[lang]['vh']).toBe(t.vh);
     expect(share.PATH_TEXT[lang]['fa']).toBe(t.fa);
+    expect(share.PATH_TEXT[lang]['ff']).toBe(t.ff);
     expect(share.PATH_TEXT[lang]['wondrous']).toBe(t.pageWondrous);
     expect(share.PATH_TEXT[lang]['dread']).toBe(t.pageDread);
     expect(share.PATH_TEXT[lang]['dv']).toBe(t.pageDv);
@@ -616,6 +620,14 @@ describe('the preview card quotes the app', () => {
       REALM_ORDER.map((id) => [id, [realmName(id, 'ru'), realmName(id, 'en')]])
     );
     expect(share.REALM_LABEL).toEqual(want);
+  });
+
+  it('names every Formidable Flasks family as families.ts does, in both languages', () => {
+    expect(share.FAMILY_LABEL).toEqual(
+      Object.fromEntries(
+        FAMILY_ORDER.map((id) => [id, [familyName(id, 'ru'), familyName(id, 'en')]])
+      )
+    );
   });
 
   it('names every volume as the app does, in both languages', () => {
@@ -744,7 +756,7 @@ describe('the preview card quotes the app', () => {
       else if (EQ_TABLE[t]) want[t] = equipOfKind(index, EQ_TABLE[t]).length;
       else want[t] = index.rows.get(t)?.length ?? -1;
     }
-    expect(Object.keys(want)).toHaveLength(22);
+    expect(Object.keys(want)).toHaveLength(23);
     expect(Object.fromEntries(Object.entries(names.tables).map(([k, v]) => [k, v.n]))).toEqual(
       want
     );

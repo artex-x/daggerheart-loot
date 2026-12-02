@@ -62,6 +62,7 @@ export const TABLE_GROUPS: readonly TableGroup[] = [
   { id: 'lr', label: 'lr', top: 'lr', subs: ['lr'] },
   { id: 'vh', label: 'vh', top: 'vh', subs: ['vh'] },
   { id: 'fa', label: 'fa', top: 'fa', subs: ['fa'] },
+  { id: 'ff', label: 'ff', top: 'ff', subs: ['ff'] },
   {
     id: 'eq',
     label: 'grpEquipment',
@@ -102,7 +103,7 @@ export function groupOf(table: TableId): TableGroup {
   return TABLE_GROUPS.find((g) => g.subs.includes(table)) ?? CORE_GROUP;
 }
 
-/* The groups the tables page draws, a second layer over `TABLE_GROUPS`. The eleven
+/* The groups the tables page draws, a second layer over `TABLE_GROUPS`. The twelve
    supplement books share one chip, as their roll sections share one header tab
    (`nav.ts`), and their own names move to the second row. `TABLE_GROUPS` and
    `SUB_LABEL` stay the record path words: `whereFrom`, and through it every
@@ -111,7 +112,20 @@ const SUPP_GROUP: TableGroup = {
   id: 'supp',
   label: 'grpSupplements',
   top: 'wondrous',
-  subs: ['wondrous', 'dread', 'voa', 'dv', 'arazo', 'community', 'mwt', 'ph', 'lr', 'vh', 'fa']
+  subs: [
+    'wondrous',
+    'dread',
+    'voa',
+    'dv',
+    'arazo',
+    'community',
+    'mwt',
+    'ph',
+    'lr',
+    'vh',
+    'fa',
+    'ff'
+  ]
 };
 
 /** The tables page's group chips, in order. Each `TableId` sits in one group. */

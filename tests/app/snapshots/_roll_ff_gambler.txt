@@ -1,0 +1,179 @@
+# #/roll/ff ~ gambler
+# route: #/roll/formidable_flasks
+# why: the last family, Gambler's Brews: a named flask with the two rule cards
+
+## ru :: tree
+RootWebArea "Formidable Flasks - Генератор лута Daggerheart" [url=/roll/formidable_flasks]
+  link "К содержимому" [url=/roll/formidable_flasks#main]
+  banner ""
+    link "Лут DAGGERHEART" [url=/roll/std]
+      StaticText "Лут"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=true]
+    button "EN" [pressed=false]
+    link "Войти" [url=/account]
+    navigation "Разделы"
+      link "Бросок" [url=/roll/formidable_flasks]
+      link "Таблицы" [url=/tables]
+      link "Поиск" [url=/search]
+  main ""
+    heading "Бросок" [level=1]
+    navigation "Режим броска"
+      link "Обычные правила" [url=/roll/std]
+      link "Альтернативные таблицы" [url=/roll/alt]
+      button "Formidable Flasks" [haspopup=dialog]
+    button "Открывать при запуске" [pressed=false]
+    button "Об этой книге" [expanded=false]
+    combobox "Семейство" [value=Азартные Варева expanded=false haspopup=menu]
+      option "Базовые Фляги" [selected=false]
+      option "Очажные Варева" [selected=false]
+      ... option x2 of 6 same-shape siblings elided
+      option "Грозовые Варева" [selected=false]
+      option "Варева Сновидений" [selected=false]
+      option "Азартные Варева" [selected=true]
+    button "Бросить d6"
+    StaticText "РЕЗУЛЬТАТ БРОСКА (1-6)"
+    button "На единицу меньше" [disabled=true]
+    textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
+    button "На единицу больше"
+    heading "Бросок 1" [level=2]
+    status ""
+      StaticText "Наливка Орла и Решки"
+    button "Открыть карточку"
+    StaticText "1"
+    StaticText "РАСХОДНИК"
+    StaticText "FORMIDABLE FLASKS"
+    link "Наливка Орла и Решки" [description=Открыть страницу url=/i/ff37]
+    StaticText "Бросьте d6. При результате 4-6 получите 2 Надежды. При результат..." [namelen=112 namehash=cba07420]
+    DisclosureTriangle "Варка фляги FORMIDABLE FLASKS AND HOW TO BREW THEM · С. 4 · ПРАВ..." [expanded=false namelen=67 namehash=ca5ba1d3]
+    DisclosureTriangle "Фляги, сваренные со Страхом, и побочные эффекты FORMIDABLE FLASK..." [expanded=false namelen=105 namehash=1f8f3bbb]
+    button "В список" [expanded=false]
+    button "Поделиться"
+    button "Ещё" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Страницы сайта"
+      link "Установить как приложение" [url=/pages/install.html]
+      link "Конфиденциальность" [url=/pages/privacy.html]
+      link "Условия использования" [url=/pages/terms.html]
+      link "ИИ-ассистенты" [url=/pages/ai.html]
+      link "API" [url=/pages/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+
+## ru :: controls
+?Об этой книге
+API
+EN
+Formidable Flasks
+RU
+daggerheart.com
+Альтернативные таблицы
+Бросить d6
+Бросок
+В список
+Войти
+Ещё
+ИИ-ассистенты
+К содержимому
+Конфиденциальность
+ЛутDaggerheart
+На единицу больше
+На единицу меньше
+Наливка Орла и Решки
+Обычные правила
+Открывать при запуске
+Открыть карточку
+Поделиться
+Поиск
+Результат броска
+Семейство
+Таблицы
+Условия использования
+Установить как приложение
+
+## en :: tree
+RootWebArea "Formidable Flasks - Daggerheart Loot Generator" [url=/en/roll/formidable_flasks]
+  link "Skip to content" [url=/en/roll/formidable_flasks#main]
+  banner ""
+    link "Loot DAGGERHEART" [url=/en/roll/std]
+      StaticText "Loot"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=false]
+    button "EN" [pressed=true]
+    link "Sign in" [url=/en/account]
+    navigation "Sections"
+      link "Roll" [url=/en/roll/formidable_flasks]
+      link "Tables" [url=/en/tables]
+      link "Search" [url=/en/search]
+  main ""
+    heading "Roll" [level=1]
+    navigation "Roll mode"
+      link "Standard rules" [url=/en/roll/std]
+      link "Alternate tables" [url=/en/roll/alt]
+      button "Formidable Flasks" [haspopup=dialog]
+    button "Open on start" [pressed=false]
+    button "About this book" [expanded=false]
+    combobox "Family" [value=Gambler's Brews expanded=false haspopup=menu]
+      option "Basic Flasks" [selected=false]
+      option "Hearthbrews" [selected=false]
+      ... option x2 of 6 same-shape siblings elided
+      option "Stormbrews" [selected=false]
+      option "Dreambrews" [selected=false]
+      option "Gambler's Brews" [selected=true]
+    button "Roll d6"
+    StaticText "ROLL RESULT (1-6)"
+    button "One lower" [disabled=true]
+    textbox "Roll result" [value=1 multiline=false readonly=false required=false]
+    button "One higher"
+    heading "Roll 1" [level=2]
+    status ""
+      StaticText "Coinflip Cordial"
+    button "Open card"
+    StaticText "1"
+    StaticText "CONSUMABLE"
+    StaticText "FORMIDABLE FLASKS"
+    link "Coinflip Cordial" [description=Open page url=/i/en/ff37]
+    StaticText "Roll a d6. On a result of 4-6, gain 2 Hope. On a result of 1-3, ..." [namelen=100 namehash=3c287f89]
+    DisclosureTriangle "Brewing a flask FORMIDABLE FLASKS AND HOW TO BREW THEM · P. 4 · ..." [expanded=false namelen=69 namehash=2803e404]
+    DisclosureTriangle "Fearbrewed flasks and side effects FORMIDABLE FLASKS AND HOW TO ..." [expanded=false namelen=91 namehash=e489a60e]
+    button "Add to list" [expanded=false]
+    button "Share"
+    button "More" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Site pages"
+      link "Install as an app" [url=/pages/en/install.html]
+      link "Privacy" [url=/pages/en/privacy.html]
+      link "Terms of use" [url=/pages/en/terms.html]
+      link "AI assistants" [url=/pages/en/ai.html]
+      link "API" [url=/pages/en/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+
+## en :: controls
+?About this book
+AI assistants
+API
+Add to list
+Alternate tables
+Coinflip Cordial
+EN
+Family
+Formidable Flasks
+Install as an app
+LootDaggerheart
+More
+One higher
+One lower
+Open card
+Open on start
+Privacy
+RU
+Roll
+Roll d6
+Roll result
+Search
+Share
+Sign in
+Skip to content
+Standard rules
+Tables
+Terms of use
+daggerheart.com

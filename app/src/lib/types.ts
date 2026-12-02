@@ -2,6 +2,7 @@
    bar understands - with no assumption about who renders any of it. */
 
 import type { FrameId } from './frames.js';
+import type { Family } from './families.js';
 import type { Realm } from './realms.js';
 import type { Volume } from './sectionProps.js';
 
@@ -56,6 +57,7 @@ export const TABLE_IDS = [
   'lr',
   'vh',
   'fa',
+  'ff',
   'other_starting',
   'other_frames',
   'alt_item',
@@ -75,7 +77,7 @@ export function isTableId(v: string): v is TableId {
   return (TABLE_IDS as readonly string[]).includes(v);
 }
 
-/** The sixteen sections: what may be pinned as the start. The tab bar draws five tabs
+/** The seventeen sections: what may be pinned as the start. The tab bar draws five tabs
  *  over them; the supplements share one (`nav.ts`). */
 export const SECTIONS = [
   'roll/std',
@@ -91,6 +93,7 @@ export const SECTIONS = [
   'roll/lr',
   'roll/vh',
   'roll/fa',
+  'roll/ff',
   'tables',
   'lists',
   'search'
@@ -183,6 +186,8 @@ export interface Record_ {
   realm?: Realm;
   /** The Pistolheart volume the record is printed in. */
   vol?: Volume;
+  /** The Formidable Flasks part: a basic flask of the one-page table, or a Volume 2 family. */
+  family?: Family;
   /** The set this record belongs to; members are derived by grouping, never
    *  stored. A lowercase key, `[a-z0-9-]+`. */
   set?: string;

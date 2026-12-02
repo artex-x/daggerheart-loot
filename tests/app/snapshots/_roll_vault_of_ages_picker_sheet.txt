@@ -1,6 +1,6 @@
 # #/roll/vault_of_ages ~ picker sheet
 # route: #/roll/vault_of_ages
-# why: the mode picker sheet open on Vault of Ages: the title «Бросок», the two own modes, the caption «Дополнения» and ten supplements in table order, Vault of Ages current
+# why: the mode picker sheet open on Vault of Ages: the title «Бросок», the two own modes, the caption «Дополнения» and twelve supplements in table order, Vault of Ages current
 
 ## ru :: tree
 RootWebArea "Vault of Ages - Генератор лута Daggerheart" [url=/roll/vault_of_ages]
@@ -20,6 +20,7 @@ RootWebArea "Vault of Ages - Генератор лута Daggerheart" [url=/roll
     link "The Last Round Table" [url=/roll/last_round_table]
     link "Escape the Veiled Halls" [url=/roll/escape_the_veiled_halls]
     link "Fitzgibbon's Antiques & Oddities" [url=/roll/fitzgibbons_antiques_and_oddities]
+    link "Formidable Flasks" [url=/roll/formidable_flasks]
 
 ## ru :: controls
 API
@@ -28,6 +29,7 @@ Dread GM Toolbox
 EN
 Escape the Veiled Halls
 Fitzgibbon's Antiques & Oddities
+Formidable Flasks
 Many Worlds Tavern
 Pistolheart
 RU
@@ -78,6 +80,7 @@ RootWebArea "Vault of Ages - Daggerheart Loot Generator" [url=/en/roll/vault_of_
     link "The Last Round Table" [url=/en/roll/last_round_table]
     link "Escape the Veiled Halls" [url=/en/roll/escape_the_veiled_halls]
     link "Fitzgibbon's Antiques & Oddities" [url=/en/roll/fitzgibbons_antiques_and_oddities]
+    link "Formidable Flasks" [url=/en/roll/formidable_flasks]
 
 ## en :: controls
 AI assistants
@@ -92,6 +95,7 @@ Dread GM Toolbox
 EN
 Escape the Veiled Halls
 Fitzgibbon's Antiques & Oddities
+Formidable Flasks
 Install as an app
 LootDaggerheart
 Many Worlds Tavern

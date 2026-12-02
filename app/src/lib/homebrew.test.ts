@@ -1128,7 +1128,7 @@ describe('copyContentOf', () => {
   };
 
   it('maps every catalog record to content with no problems', () => {
-    expect(loot.byId.size).toBe(1629);
+    expect(loot.byId.size).toBe(1671);
     for (const id of loot.byId.keys()) {
       expect([id, contentProblems(of(id))]).toEqual([id, []]);
     }

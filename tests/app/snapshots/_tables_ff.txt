@@ -1,0 +1,279 @@
+# #/tables/ff
+# route: #/tables/formidable_flasks
+# why: a sectioned body: Formidable Flasks by family, seven family headings, 42 rows, no kind row
+
+## ru :: tree
+RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/formidable_flasks]
+  link "К содержимому" [url=/tables/formidable_flasks#main]
+  banner ""
+    link "Лут DAGGERHEART" [url=/roll/std]
+      StaticText "Лут"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=true]
+    button "EN" [pressed=false]
+    link "Войти" [url=/account]
+    navigation "Разделы"
+      link "Бросок" [url=/roll/std]
+      link "Таблицы" [url=/tables]
+      link "Поиск" [url=/search]
+  main ""
+    heading "Таблицы" [level=1]
+    navigation "Таблицы"
+      link "Core" [url=/tables/core_item]
+      link "Hope & Fear" [url=/tables/hope_and_fear_item]
+      link "Альт. таблицы" [url=/tables/alt_item]
+      link "Дополнения" [url=/tables/wondrous_environments]
+      link "Снаряжение" [url=/tables/eq_weapon]
+      link "Прочее" [url=/tables/other_starting]
+    button "Открывать при запуске" [pressed=false]
+    button "Об этих данных" [expanded=false]
+    button "Таблица: Formidable Flasks" [haspopup=dialog]
+    searchbox "Поиск по названию или описанию..."
+    button "Список" [pressed=true]
+    button "Сетка" [pressed=false]
+    button "Ссылка на таблицу"
+    button "Выбрать"
+    complementary "Фильтры"
+      heading "Фильтры" [level=2]
+      StaticText "СЕМЕЙСТВО"
+      button "Все" [pressed=true]
+      button "Базовые Фляги" [pressed=false]
+      button "Очажные Варева" [pressed=false]
+      ... button x3 of 7 same-shape siblings elided
+      button "Варева Сновидений" [pressed=false]
+      button "Азартные Варева" [pressed=false]
+    heading "Базовые Фляги" [level=2]
+    ... button x47 of 51 same-shape siblings elided
+    heading "Очажные Варева" [level=2]
+    ... heading x3 of 7 same-shape siblings elided
+    heading "Варева Сновидений" [level=2]
+    heading "Азартные Варева" [level=2]
+    button "5 Перевес Заведения До конца сцены, когда вы выбрасываете критич..." [namelen=136 namehash=40b0478c]
+    button "6 Ва-банк Потратьте любое количество Надежды. Ваша следующая усп..." [namelen=138 namehash=e45b6516]
+  contentinfo ""
+    navigation "Страницы сайта"
+      link "Установить как приложение" [url=/pages/install.html]
+      link "Конфиденциальность" [url=/pages/privacy.html]
+      link "Условия использования" [url=/pages/terms.html]
+      link "ИИ-ассистенты" [url=/pages/ai.html]
+      link "API" [url=/pages/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+
+## ru :: controls
+1Наливка Орла и РешкиБросьте d6. При результате 4-6 получите 2 Н... [namelen=133 namehash=057bccb9]
+1Настойка Совиного ГлазаДо следующего отдыха вы видите при тускл... [namelen=163 namehash=89fea80c]
+1Отвага из ЧайникаВы можете налить этот чай не более чем трём со... [namelen=155 namehash=ce4e3f94]
+1Роса Осознанных СновВо время вашего следующего продолжительного... [namelen=229 namehash=ee936d92]
+1Фляга БодростиБросьте d6 и примените результат:• 1: Очистите 2 ... [namelen=376 namehash=f852191c]
+1Фляга Громового РаскатаВы можете бросить эту флягу в точку в пр... [namelen=288 namehash=d560fd16]
+1Чернила ОтсутствияДо следующего отдыха вы не отбрасываете тени ... [namelen=119 namehash=d1a878d8]
+2Вино ЗабвенияОчистите 2 Стресса. Вы забываете всё, что произошл... [namelen=83 namehash=80fbeb5c]
+2Вино ШёпотаВы можете произнести сообщение длиной до 25 слов, ко... [namelen=154 namehash=05ab574a]
+2Настой Шулерских КостейПри вашем следующем Броске Действия вы м... [namelen=133 namehash=fcbe53f5]
+2Нюх ГончейДо следующего отдыха вы можете идти по запаху любого ... [namelen=125 namehash=5f8ca5f6]
+2Общая ЧашаВы можете выпить это вместе с союзником, который нахо... [namelen=183 namehash=1d3c8bfc]
+2Фляга ДождетворцаВы можете бросить эту флягу в точку в пределах... [namelen=240 namehash=cba59000]
+2Фляга МощиБросьте d6 и примените результат:• 1: Ваш следующий Б... [namelen=503 namehash=76d32344]
+3Банка СтатикиВы можете совершить Бросок Искусности, чтобы броси... [namelen=235 namehash=2b449059]
+3Бульон ЛекаряКогда во время короткого отдыха вы выбираете Ход О... [namelen=242 namehash=238b6f5d]
+3Малые ШансыПри вашем следующем Броске Действия вы можете бросит... [namelen=95 namehash=60b66a0f]
+3Отвар Истинного ЗренияДо конца сцены вы видите сквозь иллюзии и... [namelen=90 namehash=92b96538]
+3Тоник Щетинистого ЗагривкаДо конца сцены, когда противник Вплот... [namelen=114 namehash=ae0b683f]
+3Фляга ХитростиБросьте d6 и примените результат:• 1: Вы Скрыты, ... [namelen=505 namehash=bb833917]
+3Чай ПеребежчикаДо конца сцены вы выглядите как член любой групп... [namelen=182 namehash=499dcc6d]
+4Вино КлятвыВы можете выпить это вместе с союзником. До следующе... [namelen=249 namehash=897f8dd9]
+4Джин ПодслушникаНазовите место, где вы бывали. Вы слышите всё, ... [namelen=105 namehash=bba77f1c]
+4Настой Заячьей ЛапыДо конца сцены вы можете переместиться в пре... [namelen=113 namehash=b25a4708]
+4Ртутная БомбаВы можете совершить Бросок Искусности, чтобы броси... [namelen=191 namehash=ccff2b0e]
+4Стопка Бича СтрахаДо следующего отдыха, когда вы в первый раз с... [namelen=120 namehash=40867d20]
+4Фляга ЗащитыБросьте d6 и примените результат:• 1: Уменьшите сле... [namelen=564 namehash=b6a39aec]
+4Щепотка КарманникаВы получаете преимущество на ваш следующий Бр... [namelen=175 namehash=8e2f4042]
+5Ободряющая МедовухаВсе союзники в пределах Средней дистанции, с... [namelen=92 namehash=1b14b1c0]
+5Перевес ЗаведенияДо конца сцены, когда вы выбрасываете критичес... [namelen=134 namehash=a86df068]
+5Флакон Дымного СердцаВы можете разбить этот флакон у своих ног,... [namelen=157 namehash=bada974f]
+5Фляга ПрозренияБросьте d6 и примените результат:• 1: Узнайте, ч... [namelen=549 namehash=48b97771]
+5Чай Зова МогилДо конца сцены вы можете говорить с духами умерши... [namelen=144 namehash=7375e181]
+5Шквал в БутылкеВы можете откупорить эту бутылку, чтобы пролетет... [namelen=198 namehash=6bfce2a4]
+5Эликсир ЛинькиВы можете выпить это зелье, чтобы сбросить кожу и... [namelen=140 namehash=8e391b49]
+6Ва-банкПотратьте любое количество Надежды. Ваша следующая успеш... [namelen=136 namehash=f397372b]
+6Варево Дикого СердцаДо конца сцены вы получаете +1 к Силе и +2 ... [namelen=103 namehash=00178d3d]
+6Настой БлизнецовДо конца сцены вы можете отметить Стресс, чтобы... [namelen=142 namehash=cef0734d]
+6Настой ЗвездопадаВаша следующая успешная атака наносит дополнит... [namelen=153 namehash=13f54064]
+6Последний ТостВы можете выпить это, когда союзник в пределах Ср... [namelen=147 namehash=7174e346]
+6Тоник Второго ЗренияМастер сообщает вам текущее значение одного... [namelen=118 namehash=72be8d31]
+6Фляга СудьбыБросьте d6 и примените результат:• 1: Дышите и ясно... [namelen=445 namehash=b6e8d6c3]
+?Об этих данных
+API
+Core
+EN
+Hope & Fear
+RU
+daggerheart.com
+Азартные Варева
+Альт. таблицы
+Базовые Фляги
+Бросок
+Варева Сновидений
+Войти
+Все
+Выбрать
+Грозовые Варева
+Дикие Варева
+Дополнения
+ИИ-ассистенты
+К содержимому
+Конфиденциальность
+ЛутDaggerheart
+Открывать при запуске
+Очажные Варева
+Поиск
+Поиск по названию или описанию...
+Прочее
+Сетка
+Снаряжение
+Список
+Ссылка на раздел
+Ссылка на таблицу
+Таблица: Formidable Flasks
+Таблицы
+Теневые Варева
+Условия использования
+Установить как приложение
+
+## en :: tree
+RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/formidable_flasks]
+  link "Skip to content" [url=/en/tables/formidable_flasks#main]
+  banner ""
+    link "Loot DAGGERHEART" [url=/en/roll/std]
+      StaticText "Loot"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=false]
+    button "EN" [pressed=true]
+    link "Sign in" [url=/en/account]
+    navigation "Sections"
+      link "Roll" [url=/en/roll/std]
+      link "Tables" [url=/en/tables]
+      link "Search" [url=/en/search]
+  main ""
+    heading "Tables" [level=1]
+    navigation "Tables"
+      link "Core" [url=/en/tables/core_item]
+      link "Hope & Fear" [url=/en/tables/hope_and_fear_item]
+      link "Alt. tables" [url=/en/tables/alt_item]
+      link "Supplements" [url=/en/tables/wondrous_environments]
+      link "Equipment" [url=/en/tables/eq_weapon]
+      link "Other" [url=/en/tables/other_starting]
+    button "Open on start" [pressed=false]
+    button "About this data" [expanded=false]
+    button "Table: Formidable Flasks" [haspopup=dialog]
+    searchbox "Search by name or description..."
+    button "List" [pressed=true]
+    button "Grid" [pressed=false]
+    button "Link to this table"
+    button "Select"
+    complementary "Filters"
+      heading "Filters" [level=2]
+      StaticText "FAMILY"
+      button "All" [pressed=true]
+      button "Basic Flasks" [pressed=false]
+      button "Hearthbrews" [pressed=false]
+      ... button x3 of 7 same-shape siblings elided
+      button "Dreambrews" [pressed=false]
+      button "Gambler's Brews" [pressed=false]
+    heading "Basic Flasks" [level=2]
+    ... button x47 of 51 same-shape siblings elided
+    heading "Hearthbrews" [level=2]
+    ... heading x3 of 7 same-shape siblings elided
+    heading "Dreambrews" [level=2]
+    heading "Gambler's Brews" [level=2]
+    button "5 House Edge Until the end of the scene, when you critically suc..." [namelen=112 namehash=909f6c06]
+    button "6 All In Spend any number of Hope. Your next successful attack d..." [namelen=109 namehash=3372096d]
+  contentinfo ""
+    navigation "Site pages"
+      link "Install as an app" [url=/pages/en/install.html]
+      link "Privacy" [url=/pages/en/privacy.html]
+      link "Terms of use" [url=/pages/en/terms.html]
+      link "AI assistants" [url=/pages/en/ai.html]
+      link "API" [url=/pages/en/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+
+## en :: controls
+1Coinflip CordialRoll a d6. On a result of 4-6, gain 2 Hope. On ... [namelen=117 namehash=92278f24]
+1Flask of VigorRoll a d6 and apply the result:• 1: Clear 2 HP• 2... [namelen=334 namehash=8491d871]
+1Ink of AbsenceUntil your next rest, you cast no shadow or refle... [namelen=111 namehash=a5b7b974]
+1Kettle CourageYou can pour this tea for up to three allies with... [namelen=126 namehash=0f7298ce]
+1Lucid DewDuring your next long rest, you can ask the GM one que... [namelen=179 namehash=1cfdfdb2]
+1Owl-Eye TinctureUntil your next rest, you can see in dim light ... [namelen=139 namehash=cff5be6d]
+1Thunderclap FlaskYou can throw this flask at a point within Far... [namelen=245 namehash=91a57425]
+2Flask of MightRoll a d6 and apply the result:• 1: Your next Att... [namelen=463 namehash=c31e3e14]
+2Forget-Me-WineClear 2 Stress. You forget everything that happen... [namelen=84 namehash=28971bed]
+2Hound's NoseUntil your next rest, you can follow any creature's... [namelen=108 namehash=7ba79672]
+2Loaded DraughtOn your next action roll, you can swap the result... [namelen=93 namehash=cc09f5a2]
+2Rainmaker FlaskYou can throw this flask at a point within Far r... [namelen=222 namehash=c0e413b2]
+2Shared CupYou can drink this with an ally within Melee range. U... [namelen=161 namehash=220e640c]
+2WhisperwineYou can speak a message of up to 25 words that only ... [namelen=120 namehash=4db7e99c]
+3Bristleback TonicUntil the end of the scene, when an adversary ... [namelen=137 namehash=615b6a4a]
+3Flask of GuileRoll a d6 and apply the result:• 1: You are Hidde... [namelen=434 namehash=e8efd950]
+3Long OddsOn your next action roll, you can roll a d20 as your H... [namelen=72 namehash=a508c02a]
+3Mender's BrothWhen you choose the Tend to Wounds downtime move ... [namelen=224 namehash=222edd56]
+3Static JarYou can make a Finesse Roll to throw this jar at an a... [namelen=186 namehash=7dcfa9a8]
+3Truesight TisaneUntil the end of the scene, you can see through... [namelen=112 namehash=1984c127]
+3Turncoat TeaUntil the end of the scene, you appear as a member ... [namelen=154 namehash=84a875b7]
+4Eavesdropper's GinName a place you've been. You hear everything... [namelen=99 namehash=c24cde27]
+4Fearsbane ShotUntil your next rest, the first time you roll wit... [namelen=93 namehash=e4a21d7b]
+4Flask of WardRoll a d6 and apply the result:• 1: Reduce the nex... [namelen=490 namehash=1899e591]
+4Harefoot DraughtUntil the end of the scene, you can move up to ... [namelen=100 namehash=338d5780]
+4OathwineYou can drink this with an ally. Until your next rest, ... [namelen=205 namehash=0b7fb0d1]
+4Pickpocket's PinchYou have advantage on your next Finesse Roll ... [namelen=168 namehash=74df79c2]
+4Quicksilver BombYou can make a Finesse Roll to throw this flask... [namelen=186 namehash=4454f625]
+5Flask of SightRoll a d6 and apply the result:• 1: Reveal what l... [namelen=508 namehash=f9c0b45b]
+5Gale in a BottleYou can uncork this bottle to fly up to Far ran... [namelen=170 namehash=8c890f93]
+5Gravecall TeaUntil the end of the scene, you can speak with the... [namelen=147 namehash=63d125e8]
+5House EdgeUntil the end of the scene, when you critically succe... [namelen=110 namehash=c96f322b]
+5Molting ElixirYou can drink this potion to shed your skin and c... [namelen=162 namehash=f4b50c70]
+5Rallying MeadAll allies within Close range who can hear you cle... [namelen=76 namehash=158ddec9]
+5Smokeheart VialYou can break this vial at your feet to become H... [namelen=123 namehash=83c96dfc]
+6All InSpend any number of Hope. Your next successful attack dea... [namelen=107 namehash=2def9f19]
+6Flask of FateRoll a d6 and apply the result:• 1: Breathe and se... [namelen=375 namehash=e53972b8]
+6Last ToastYou can drink this when an ally within Close range wo... [namelen=124 namehash=af299b6d]
+6Second Sight TonicThe GM tells you the current value of one cou... [namelen=118 namehash=ef333331]
+6Starfall DraughtYour next successful attack deals an extra 2d10... [namelen=144 namehash=d66483a5]
+6Twin DraughtUntil the end of the scene, you can mark a Stress t... [namelen=120 namehash=97a798b5]
+6Wild Heart BrewUntil the end of the scene, you gain a +1 bonus ... [namelen=143 namehash=5dceac7a]
+?About this data
+AI assistants
+API
+All
+Alt. tables
+Basic Flasks
+Core
+Dreambrews
+EN
+Equipment
+Gambler's Brews
+Grid
+Hearthbrews
+Hope & Fear
+Install as an app
+Link to this section
+Link to this table
+List
+LootDaggerheart
+Open on start
+Other
+Privacy
+RU
+Roll
+Search
+Search by name or description...
+Select
+Shadowbrews
+Sign in
+Skip to content
+Stormbrews
+Supplements
+Table: Formidable Flasks
+Tables
+Terms of use
+Wildbrews
+daggerheart.com

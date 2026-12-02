@@ -1,12 +1,13 @@
 <script lang="ts">
   /* A roll inside a chosen part of a book: pick the part, then roll inside it.
 
-     Three sections share this shape. Vault of Ages has no roll table of its
+     Four sections share this shape. Vault of Ages has no roll table of its
      own, so its six divisions are the choice - a tier 1 reward and an artifact
      are not rewards of the same weight, and one die over both would mix them.
      Community items roll a d10 inside one community, whose records run from
      the plainest to the strongest. Many Worlds Tavern rolls inside one realm's
-     deck. The parts and their rows come from the caller; see lib/sections.ts. */
+     deck, Formidable Flasks a d6 inside one family, as its books' 2d6 do. The
+     parts and their rows come from the caller; see lib/sections.ts. */
   import RollPanel from './RollPanel.svelte';
   import RollSelect from './RollSelect.svelte';
   import type { AppState } from '../state/app.svelte.js';
@@ -16,7 +17,7 @@
   interface Props {
     app: AppState;
     /** The section, which is what the help panel is written against. */
-    section: 'voa' | 'community' | 'mwt';
+    section: 'voa' | 'community' | 'mwt' | 'ff';
     /** The caption above the picker. */
     label: string;
     parts: readonly Part[];

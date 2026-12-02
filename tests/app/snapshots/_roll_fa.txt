@@ -1,6 +1,6 @@
 # #/roll/fa
 # route: #/roll/fitzgibbons_antiques_and_oddities
-# why: Fitzgibbon's Antiques & Oddities: one pool of 36, no picker, the button picks 1-36 at random, the eleven supplements
+# why: Fitzgibbon's Antiques & Oddities: one pool of 36, no picker, the button picks 1-36 at random, the twelve supplements
 
 ## ru :: tree
 RootWebArea "Fitzgibbon's Antiques & Oddities - Генератор лута Daggerheart" [url=/roll/fitzgibbons_antiques_and_oddities]

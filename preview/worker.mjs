@@ -24,6 +24,7 @@ import {
   FRAME_LABEL,
   REALM_LABEL,
   VOLUME_LABEL,
+  FAMILY_LABEL,
   LABEL_GROUPS,
   TABLE_PATH,
   TABLE_SLUG,
@@ -461,6 +462,10 @@ function volumeLabel(v, lang) {
   return has(VOLUME_LABEL, v) ? pick(VOLUME_LABEL[v], lang) : null;
 }
 
+function familyLabel(id, lang) {
+  return has(FAMILY_LABEL, id) ? pick(FAMILY_LABEL[id], lang) : null;
+}
+
 /* The tables sectioned by a record property: the filter group, its word, the names and
    the `names.json` counts of its sections (app/src/lib/sectionProps.ts). */
 const SECTIONED = {
@@ -471,7 +476,8 @@ const SECTIONED = {
     name: volumeLabel,
     chip: (v) => (has(VOLUME_LABEL, v) ? v : null),
     counts: 'volumes'
-  }
+  },
+  ff: { group: 'family', word: 'familyF', name: familyLabel, counts: 'families' }
 };
 
 /** Returns the card of the catalog table `table`, with the anchor or the filter `tail`. */

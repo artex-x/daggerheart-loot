@@ -1,6 +1,6 @@
 # #/tables/ph ~ table picker
 # route: #/tables/pistolheart
-# why: from 761 px the supplements tab is the picker: its sheet, «Дополнения» pressed, eleven books, Pistolheart current
+# why: from 761 px the supplements tab is the picker: its sheet, «Дополнения» pressed, twelve books, Pistolheart current
 
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/pistolheart]
@@ -24,6 +24,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "The Last Round Table" [url=/tables/last_round_table]
     link "Escape the Veiled Halls" [url=/tables/escape_the_veiled_halls]
     link "Fitzgibbon's Antiques & Oddities" [url=/tables/fitzgibbons_antiques_and_oddities]
+    link "Formidable Flasks" [url=/tables/formidable_flasks]
 
 ## ru :: controls
 1
@@ -82,6 +83,7 @@ Dread GM Toolbox
 EN
 Escape the Veiled Halls
 Fitzgibbon's Antiques & Oddities
+Formidable Flasks
 Hope & Fear
 Many Worlds Tavern
 Pistolheart
@@ -189,6 +191,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/pistolheart]
     link "The Last Round Table" [url=/en/tables/last_round_table]
     link "Escape the Veiled Halls" [url=/en/tables/escape_the_veiled_halls]
     link "Fitzgibbon's Antiques & Oddities" [url=/en/tables/fitzgibbons_antiques_and_oddities]
+    link "Formidable Flasks" [url=/en/tables/formidable_flasks]
 
 ## en :: controls
 1
@@ -270,6 +273,7 @@ EN
 Equipment
 Escape the Veiled Halls
 Fitzgibbon's Antiques & Oddities
+Formidable Flasks
 Grid
 Hope & Fear
 Improved ArcpistolPrimary weaponTier 2 · Magic · Knowledge · Far... [namelen=127 namehash=7335249e]

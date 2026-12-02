@@ -595,6 +595,48 @@ const FA: Record<Lang, Help> = {
   }
 };
 
+const FF_V1: HelpLink = {
+  href: 'https://heartofdaggers.com/products/formidable-flasks/',
+  label: 'Formidable Flasks'
+};
+const FF_V2: HelpLink = {
+  href: 'https://heartofdaggers.com/products/formidable-flasks-and-how-to-brew-them/',
+  label: 'Formidable Flasks and How to Brew Them'
+};
+
+const FF: Record<Lang, Help> = {
+  ru: {
+    button: 'Об этой книге',
+    paragraphs: [
+      p(
+        'В разделе семь частей по шесть фляг. Книги бросают 2d6: первая кость выбирает часть, вторая - флягу. Здесь так же: выберите семейство, потом бросьте d6.'
+      ),
+      p(
+        'Базовые Фляги - шесть фляг одностраничной таблицы. У каждой шесть эффектов списком: номер эффекта решает ещё один бросок d6 по карточке.'
+      ),
+      p(
+        'Шесть семейств второй книги - 36 фляг со своими названиями. На каждой из них две карточки правил: как сварить содержимое фляги и что делает варево, сваренное со Страхом. Припасы для варки - не находки, они есть в карточке варки.'
+      ),
+      { parts: ['Источник: ', FF_V1, ' и ', FF_V2, ' от Honey Roll.'] }
+    ]
+  },
+  en: {
+    button: 'About this book',
+    paragraphs: [
+      p(
+        'This section holds seven parts of six flasks. The books roll 2d6: the first die picks the part, the second the flask. Here too: pick a family, then roll a d6.'
+      ),
+      p(
+        'Basic Flasks are the six flasks of the one-page table. Each lists six effects: another d6, rolled on the card, picks the effect.'
+      ),
+      p(
+        'The six families of the second book are 36 named flasks. Each of them carries two rule cards: how to brew the flask, and what a Fearbrewed flask does. The brewing supplies are not finds; they are in the brewing card.'
+      ),
+      { parts: ['Source: ', FF_V1, ' and ', FF_V2, ' by Honey Roll.'] }
+    ]
+  }
+};
+
 const STD: Record<Lang, Help> = {
   ru: {
     button: 'Где какая редкость',
@@ -757,6 +799,7 @@ const HELP: Record<string, Record<Lang, Help>> = {
   lr: LR,
   vh: VH,
   fa: FA,
+  ff: FF,
   tables: TABLES
 };
 

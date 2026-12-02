@@ -11,6 +11,7 @@ const SITE = 'https://daggerheart-loot.pages.dev/';
 /* The csv carries record text as it reads: no markup (docs/specs/CONTRACTS.md section 4). */
 const { markupText } = require('../app/src/lib/markup.ts');
 const { realmName } = require('../app/src/lib/realms.ts');
+const { familyName } = require('../app/src/lib/families.ts');
 
 /* Spelled out into human names: the csv and json are read aloud from the
    source, not matched against the code. A forgotten key used to leak out
@@ -31,7 +32,8 @@ const SRC = {
   ph: 'Pistolheart',
   lr: 'The Last Round Table',
   vh: 'Escape the Veiled Halls',
-  fa: "Fitzgibbon's Antiques & Oddities"
+  fa: "Fitzgibbon's Antiques & Oddities",
+  ff: 'Formidable Flasks'
 };
 const RANGE = {
   melee: 'Melee',
@@ -97,7 +99,8 @@ const CSV_HEAD = [
   'text_ru',
   'text_en',
   'realm',
-  'volume'
+  'volume',
+  'family'
 ];
 
 /* An item's description with two properties is stored across two lines. In
@@ -138,7 +141,8 @@ function catalogRow(L, rarity, sets, x) {
     text_ru: markupText(x.rud || '') + set.ru,
     text_en: markupText(x.ende || '') + set.en,
     realm: x.realm ? realmName(x.realm, 'en') : '',
-    volume: x.vol || ''
+    volume: x.vol || '',
+    family: x.family ? familyName(x.family, 'en') : ''
   };
 }
 
@@ -211,6 +215,7 @@ const CARD_TABLES = [
   'lr',
   'vh',
   'fa',
+  'ff',
   'other_starting',
   'other_frames',
   'alt_item',
@@ -291,6 +296,11 @@ function namesJson(L) {
     if (!x.vol) return;
     volumes[x.vol] = { n: ((volumes[x.vol] && volumes[x.vol].n) || 0) + 1 };
   });
+  const families = {};
+  (L.items.ff || []).forEach(function (x) {
+    if (!x.family) return;
+    families[x.family] = { n: ((families[x.family] && families[x.family].n) || 0) + 1 };
+  });
   return (
     JSON.stringify({
       format: 'daggerheart-loot/names',
@@ -301,7 +311,8 @@ function namesJson(L) {
       communities,
       frames,
       realms,
-      volumes
+      volumes,
+      families
     }) + '\n'
   );
 }

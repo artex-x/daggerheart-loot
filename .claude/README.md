@@ -1739,7 +1739,10 @@ touches the named file to fold in:
   reporting GHSA-fc5q-39xc-vjpf on 2026-11-18, and the gate failed on the stale
   entry (`docs/decisions/`, 2026-11-17, "The root audit allows one picomatch
   advisory until 2026-12-17"). The artwork and preview steps stay plain
-  `npm audit`.
+  `npm audit`. The preview step reported `ws` GHSA-37g9-w4hg-h9qr on 2026-12-02:
+  `miniflare` inside `wrangler` pins `ws` exactly, so `npm update` cannot
+  reach it, and `preview/package.json` carries `"overrides": {"ws": "8.23.1"}`.
+  Drop the override when a `wrangler` release brings a fixed `miniflare`.
 
 Facts settled during measurement (issue 68, 2026-09-23), the Browser pane:
 
@@ -2625,14 +2628,14 @@ the database's part. `docs/DECISIONS.md`, 2026-09-30, "The list_entries
 touch and limit triggers run once per statement".
 
 **The configured bundle budget.** `tools/bundle-budget.mjs` has two limits:
-286 kB for the unconfigured build and 345 kB for the configured one, which
+287 kB for the unconfigured build and 345 kB for the configured one, which
 carries the account client chunk. A batch whose total passes a budget raises
 it to the measured total rounded up to the next whole kB (a printed 250.3
 gives 251; the tool compares the unrounded total, so a printed whole number
 such as 251.0 can pass 251: add 1 kB), never past 350 kB configured and 300 kB
 unconfigured (owner, 2026-10-22, and 2026-11-04: "we can increase budget up to
 300"). `npm run check:built` builds `dist/`
-unconfigured and so measures only the 286 kB limit. The 345 kB limit runs in
+unconfigured and so measures only the 287 kB limit. The 345 kB limit runs in
 CI's `e2e` job, after `npm run e2e` leaves the configured build in `dist/`,
 and in `deploy`. The lists release passed `check:built` locally and failed
 this step in CI (run 36228323330). A batch that adds code to the app or to
@@ -3820,7 +3823,7 @@ re-litigates them:
 
 ### Source kits of the newer supplements
 
-A refresh of the `ph`, `lr`, `vh` or `fa` text or art starts from the owner's kits,
+A refresh of the `ph`, `lr`, `vh`, `fa` or `ff` text or art starts from the owner's kits,
 which stay outside the repository (never commit a PDF or a PNG). Text
 extraction: `pdftotext` from `C:\tools\poppler\poppler-26.02.0\Library\bin`.
 
@@ -3830,6 +3833,7 @@ extraction: `pdftotext` from `C:\tools\poppler\poppler-26.02.0\Library\bin`.
 | `lr` | `C:\Users\Ignat\Downloads\Last Round Table` | `LastRoundTable_PDF_v2.pdf`, "Items & Extras", printed pages 38-41 (PDF 41-44) |
 | `vh` | `C:\Users\Ignat\Downloads\Escape the Veiled Halls` | `Escape_The_Veiled_Halls.pdf` (Kate Balding, Fear Fest 2026), loot tables on printed pages 6, 8, 10, 12 |
 | `fa` | `C:\Users\Ignat\Downloads\Fitzgibbons Antiques and Oddities` | `FAO-V1_DH-Pages-2.pdf` and `FAO-V2_DH-Pages-1.pdf` (A.E. Van Fleet), the A-Z list of each volume, then its print-card pages; `images/` holds 36 PNGs (`<Name> v<N>.png`; Warding Parasol is v2), `final-art-registry.json`, `card-text-audit.md` |
+| `ff` | `C:\Users\Ignat\Downloads\Formidable Flasks` | `Formidable-Flasks.pdf` (the one-page d6 x d6 table) and `Formidable-Flasks-and-how-to-brew-them.pdf` (Honey Roll), the 36 flasks, the brewing rules and the d12 side effects; `images/` holds 42 PNGs, `final-art-registry.json`, `records-draft.json`, `card-text-audit.md` |
 
 Source quirks that a text refresh meets again:
 
@@ -3847,6 +3851,9 @@ Source quirks that a text refresh meets again:
 - `fa`: the A-Z list wins over the print card (Familiar's Collar's card omits "see
   through its eyes"); book typos "temporaily" and "scene.." are fixed. The four
   Transformation cards come from daggerheart.su, not from the books.
+- `ff`: the printed volume number is not shipped (`family` sections the table); the
+  book typo "successfull" is fixed; "Detaintifying Mixture" stays as printed. The
+  six brewing supplies are not records: they live in the `ff-brewing` rule card.
 - Product names stay Latin in Russian text. Every English text was matched
   word for word against its PDF.
 

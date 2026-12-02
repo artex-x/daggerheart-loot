@@ -19,7 +19,7 @@
 `pages/en/ai.html`), справочник по API - `pages/developers.html` (на английском
 `pages/en/developers.html`); обе страницы есть в подвале.
 
-Всего 1629 записей - 1248 предметов и расходников плюс 381 единица снаряжения, - у
+Всего 1671 запись - 1290 предметов и расходников плюс 381 единица снаряжения, - у
 каждой название, описание, строка характеристик, если она есть, и картинка.
 Слежки нет; вход в аккаунт необязателен, и без него ничего о вас не попадает
 на сервер.
@@ -55,6 +55,7 @@
 | The Last Round Table | 1-26 | 1 предмет |
 | Escape the Veiled Halls | 1-15 | 1 предмет |
 | Fitzgibbon's Antiques & Oddities | 1-36 | 1 предмет |
+| Formidable Flasks | семейство + 1-6 | 1 предмет |
 
 Core и Hope & Fear - это один и тот же бросок Nd12 по таблице 1-60, поэтому
 они собраны в один режим с переключателем источника. Редкость там влияет только
@@ -74,7 +75,7 @@ Core и Hope & Fear - это один и тот же бросок Nd12 по та
 
 **Таблицы** - это все таблицы целиком, включая альтернативные и три таблицы
 снаряжения (оружие, вторичное оружие, броня), у каждой свой поиск и переключение
-списком или сеткой. **Поиск** идёт сразу по 1629 записям: названия,
+списком или сеткой. **Поиск** идёт сразу по 1671 записи: названия,
 описания и характеристики, на обоих языках.
 
 Разделы адресуются напрямую, и у каждого заголовка есть кнопка копирования
@@ -234,6 +235,7 @@ https://daggerheart-loot.pages.dev/i/ci15?v=<версия>
 | `lr` | The Last Round Table | `lr12` |
 | `vh` | Escape the Veiled Halls | `vh9` |
 | `fa` | Fitzgibbon's Antiques & Oddities | `fa26` |
+| `ff` | Formidable Flasks | `ff13` |
 | `cm` | Предметы сообществ | `cm81` |
 | `f` | Снаряжение фреймов | `f7` |
 | `q` | Снаряжение Core и Hope & Fear | `q26` |
@@ -249,6 +251,10 @@ Loreborne `cm11`-`cm20` и так далее. Many Worlds Tavern идёт по �
 идёт `lr1`-`lr26`, Escape the Veiled Halls - `vh1`-`vh15`, каждый одним списком,
 номер в id - это бросок. Fitzgibbon's Antiques & Oddities идёт `fa1`-`fa36`: по
 алфавиту в томе 1, затем по алфавиту в томе 2, номер в id - это бросок.
+Formidable Flasks идёт `ff1`-`ff42` в порядке книг, по шесть в части: шесть Базовых
+Фляг `ff1`-`ff6`, затем семейства Очажные Варева `ff7`-`ff12`, Дикие, Теневые,
+Грозовые Варева, Варева Сновидений и Азартные Варева `ff37`-`ff42`; бросок - это
+напечатанный d6 внутри семейства.
 
 Ссылка на собственный предмет, ссылка для доступа к списку, ссылка на набор
 для печати и ссылка на таблицу - карточки на том же хосте
@@ -332,10 +338,10 @@ app/src/styles/       tokens.css и общие стили
 app/index.html        входной документ, собирается в dist/index.html
 data.js               данные: window.LOOT
 card/*.svg            36 векторов для печатных карточек, экспорт из Figma
-img/*.webp            1314 картинок, 640x640, ~35 МБ
+img/*.webp            1356 картинок, 640x640, ~35 МБ
 img/thumb/*.webp      по одной миниатюре 160x160 на картинку, для строк
 og/*.jpg              те же картинки в JPEG для превью ссылок, ~37 МБ
-i/*.html              1629 страниц-заглушек на каждом языке с Open Graph разметкой:
+i/*.html              1671 страница-заглушка на каждом языке с Open Graph разметкой:
                       i/ на русском, i/en/ на английском; их публикует зеркало старого
                       хоста, сайт публикует приложение с той же карточкой (dist/i/);
                       генерируются, не в репозитории
@@ -570,6 +576,7 @@ of Ages и Dread GM Toolbox несут такой же блок `eq`,
 | The Last Round Table | 26 | [The Last Round Table](https://heartofdaggers.com/products/the-last-round-table/) | любительский перевод |
 | Escape the Veiled Halls | 15 | [Escape the Veiled Halls](https://heartofdaggers.com/products/escape-the-veiled-halls/) | любительский перевод |
 | Fitzgibbon's Antiques & Oddities | 36 | [Fitzgibbon's Antiques & Oddities Volume 1](https://heartofdaggers.com/products/fitzgibbons-antiques-oddities-vol-1/), [2](https://heartofdaggers.com/products/fitzgibbons-antiques-oddities-vol-2/) | любительский перевод; карточки Трансформаций по [daggerheart.su](https://ru.daggerheart.su/transformation) |
+| Formidable Flasks | 42 | [Formidable Flasks](https://heartofdaggers.com/products/formidable-flasks/), [Formidable Flasks and How to Brew Them](https://heartofdaggers.com/products/formidable-flasks-and-how-to-brew-them/) | любительский перевод |
 | Предметы сообществ | 90 | [Community Magic Items](https://www.drivethrurpg.com/en/product/558159/community-magic-items-a-daggerheart-compatible-toolkit) | любительский перевод, названия сообществ по [daggerheart.su](https://ru.daggerheart.su/community) |
 | Снаряжение фреймов | 94 | Beast Feast, Colossus, Dark Heart, Motherboard | любительский перевод |
 | Оружие | 239 | Daggerheart SRD, Hope & Fear | Core - [daggerheart.su](https://ru.daggerheart.su/), H&F - таблица сообщества |
@@ -619,7 +626,7 @@ d119 совпадает со степенями свободы, перекос �
 - **Wondrous Environments**, **Dread GM Toolbox**, **Vault of Ages**,
   **The Dragon's Vault**, **The Guide to Arazo's Artifacts**, наборы карточек **Many Worlds Tavern**,
   **Pistolheart**, **The Last Round Table**, **Escape the Veiled Halls**,
-  **Fitzgibbon's Antiques & Oddities**,
+  **Fitzgibbon's Antiques & Oddities**, **Formidable Flasks**,
   **Community Magic Items**, **Alternate Loot &
   Consumable Tables** и любые записи Core, Hope & Fear и фреймов кампаний,
   которых нет в SRD 2.0, под эту лицензию не подпадают: права на эти тексты

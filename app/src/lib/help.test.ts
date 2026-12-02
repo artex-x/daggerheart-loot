@@ -19,7 +19,8 @@ const SECTIONS = [
   'ph',
   'lr',
   'vh',
-  'fa'
+  'fa',
+  'ff'
 ];
 
 /** What one part reads as, so a paragraph can be compared as plain text. */
@@ -114,6 +115,7 @@ describe('the help for a section', () => {
       lr: ['Об этой книге', 'About this book'],
       vh: ['Об этой книге', 'About this book'],
       fa: ['Об этой книге', 'About this book'],
+      ff: ['Об этой книге', 'About this book'],
       community: ['Об этих предметах', 'About these items']
     };
     for (const section of SECTIONS) {
@@ -165,6 +167,19 @@ describe('the help for a section', () => {
     expect(textOf(helpFor('fa', 'en'), 0)).toContain('A roll picks from 36 entries');
     expect(textOf(helpFor('fa', 'ru'), 1)).toContain('Трансформацию');
     expect(textOf(helpFor('fa', 'en'), 1)).toContain('Transformation');
+  });
+
+  it('links both Formidable Flasks products and explains the 2d6 of family and flask', () => {
+    for (const lang of LANGS) {
+      expect(linksOf(helpFor('ff', lang)).map((l) => l.href)).toEqual([
+        'https://heartofdaggers.com/products/formidable-flasks/',
+        'https://heartofdaggers.com/products/formidable-flasks-and-how-to-brew-them/'
+      ]);
+    }
+    expect(textOf(helpFor('ff', 'ru'), 0)).toContain('выберите семейство, потом бросьте d6');
+    expect(textOf(helpFor('ff', 'en'), 0)).toContain('pick a family, then roll a d6');
+    expect(textOf(helpFor('ff', 'ru'), 2)).toContain('варево, сваренное со Страхом');
+    expect(textOf(helpFor('ff', 'en'), 2)).toContain('Fearbrewed');
   });
 
   it('counts the roll pool of Arazo and Pistolheart and sends the other tiers to the card', () => {

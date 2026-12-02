@@ -257,6 +257,7 @@ export function plainFacets(it: Record_): Record<string, string> {
     comm: it.community ?? '',
     realm: it.realm ?? '',
     vol: it.vol == null ? '' : String(it.vol),
+    family: it.family ?? '',
     src: srcOf(it),
     sect: isHomebrewRecord(it) ? (it.book?.section?.key ?? '') : ''
   };

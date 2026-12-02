@@ -1060,12 +1060,35 @@ const STATES = [
   {
     id: '#/roll/fa',
     route: '#/roll/fitzgibbons_antiques_and_oddities',
-    why: "Fitzgibbon's Antiques & Oddities: one pool of 36, no picker, the button picks 1-36 at random, the eleven supplements"
+    why: "Fitzgibbon's Antiques & Oddities: one pool of 36, no picker, the button picks 1-36 at random, the twelve supplements"
   },
   {
     id: '#/roll/fa ~ help',
     route: '#/roll/fitzgibbons_antiques_and_oddities',
     why: 'the help panel, unfolded: two volumes, the four Transformations, one link per volume',
+    enter: async (d) => {
+      await d.click('Об этой книге');
+    }
+  },
+
+  /* Formidable Flasks picks a family first, then rolls a d6 inside it. */
+  {
+    id: '#/roll/ff',
+    route: '#/roll/formidable_flasks',
+    why: 'Formidable Flasks on its first family, Basic Flasks: «Семейство», a d6, a card with a roll line and six die-list effects'
+  },
+  {
+    id: '#/roll/ff ~ gambler',
+    route: '#/roll/formidable_flasks',
+    why: "the last family, Gambler's Brews: a named flask with the two rule cards",
+    enter: async (d) => {
+      await d.part('Азартные Варева');
+    }
+  },
+  {
+    id: '#/roll/ff ~ help',
+    route: '#/roll/formidable_flasks',
+    why: 'the help panel, unfolded: seven parts of six, the 2d6, the rule cards, one link per product',
     enter: async (d) => {
       await d.click('Об этой книге');
     }
@@ -1479,7 +1502,7 @@ const STATES = [
   {
     id: '#/tables/ph ~ table picker',
     route: '#/tables/pistolheart',
-    why: 'from 761 px the supplements tab is the picker: its sheet, «Дополнения» pressed, eleven books, Pistolheart current',
+    why: 'from 761 px the supplements tab is the picker: its sheet, «Дополнения» pressed, twelve books, Pistolheart current',
     enter: async (d) => {
       await d.click('Таблица: Pistolheart');
     }
@@ -1498,6 +1521,19 @@ const STATES = [
     id: '#/tables/fa',
     route: '#/tables/fitzgibbons_antiques_and_oddities',
     why: 'one flat body over two volumes, as Vault of Ages: no volume headings, 36 rows, a kind row'
+  },
+  {
+    id: '#/tables/ff',
+    route: '#/tables/formidable_flasks',
+    why: 'a sectioned body: Formidable Flasks by family, seven family headings, 42 rows, no kind row'
+  },
+  {
+    id: '#/tables/ff ~ wild picked',
+    route: '#/tables/formidable_flasks',
+    why: 'the filter column with its one family row, Wildbrews picked: 6 rows',
+    enter: async (d) => {
+      await d.click('Дикие Варева');
+    }
   },
   {
     id: '#/tables/other_starting',
@@ -1677,6 +1713,14 @@ const STATES = [
     why: 'a Transformation card from daggerheart.su, unfolded: two feature lines, the cost in bold',
     enter: async (d) => {
       await d.click('Оборотень');
+    }
+  },
+  {
+    id: '#/i/ff40 ~ ref open',
+    route: '#/i/ff40',
+    why: 'a Formidable Flasks flask with two rule cards, the side effects unfolded: a bulleted d12 list',
+    enter: async (d) => {
+      await d.click('Фляги, сваренные со Страхом, и побочные эффекты');
     }
   },
 
@@ -3689,7 +3733,7 @@ const STATES = [
     id: '#/roll/vault_of_ages ~ picker sheet',
     route: '#/roll/vault_of_ages',
     width: 360,
-    why: 'the mode picker sheet open on Vault of Ages: the title «Бросок», the two own modes, the caption «Дополнения» and ten supplements in table order, Vault of Ages current',
+    why: 'the mode picker sheet open on Vault of Ages: the title «Бросок», the two own modes, the caption «Дополнения» and twelve supplements in table order, Vault of Ages current',
     enter: async (d) => {
       await d.click('Режим броска: Vault of Ages');
     }
@@ -3697,7 +3741,7 @@ const STATES = [
   {
     id: '#/roll/vault_of_ages ~ supplements sheet',
     route: '#/roll/vault_of_ages',
-    why: 'from 761 px «Дополнения» opens the same sheet, centered: the title «Бросок», the two own modes, the caption and ten supplements, Vault of Ages current',
+    why: 'from 761 px «Дополнения» opens the same sheet, centered: the title «Бросок», the two own modes, the caption and twelve supplements, Vault of Ages current',
     enter: async (d) => {
       await d.press('Vault of Ages');
     }

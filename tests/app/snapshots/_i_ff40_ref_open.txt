@@ -1,0 +1,123 @@
+# #/i/ff40 ~ ref open
+# route: #/i/ff40
+# why: a Formidable Flasks flask with two rule cards, the side effects unfolded: a bulleted d12 list
+
+## ru :: tree
+RootWebArea "Стопка Бича Страха - Генератор лута Daggerheart" [url=/i/ff40?v=<v>]
+  link "К содержимому" [url=/i/ff40?v=<v>#main]
+  banner ""
+    link "Лут DAGGERHEART" [url=/roll/std]
+      StaticText "Лут"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=true]
+    button "EN" [pressed=false]
+    link "Войти" [url=/account]
+    navigation "Разделы"
+      link "Бросок" [url=/roll/std]
+      link "Таблицы" [url=/tables]
+      link "Поиск" [url=/search]
+  main ""
+    StaticText "РАСХОДНИК"
+    heading "Стопка Бича Страха" [level=1]
+    StaticText "Formidable Flasks · Азартные Варева · № 4 "
+    link "показать в таблице" [url=/tables/formidable_flasks/ff40]
+    ... StaticText x19 of 23 same-shape siblings elided
+    DisclosureTriangle "Варка фляги FORMIDABLE FLASKS AND HOW TO BREW THEM · С. 4 · ПРАВ..." [expanded=false namelen=67 namehash=ca5ba1d3]
+    DisclosureTriangle "Фляги, сваренные со Страхом, и побочные эффекты FORMIDABLE FLASK..." [expanded=true namelen=105 namehash=1f8f3bbb]
+    StaticText "11: Вы забываете одно имя по выбору Мастера до следующего продол..." [namelen=82 namehash=f3868e82]
+    StaticText "12: Ничего не происходит. Мастер всё равно улыбается."
+    link "heartofdaggers.com" [url=https://heartofdaggers.com/products/formidable-flasks-and-how-to-brew-them/]
+    button "В список" [expanded=false]
+    button "Поделиться"
+    button "Печать" [description=Собрать карточки для печати: девять на лист A4 expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Страницы сайта"
+      link "Установить как приложение" [url=/pages/install.html]
+      link "Конфиденциальность" [url=/pages/privacy.html]
+      link "Условия использования" [url=/pages/terms.html]
+      link "ИИ-ассистенты" [url=/pages/ai.html]
+      link "API" [url=/pages/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+
+## ru :: controls
+API
+EN
+RU
+daggerheart.com
+heartofdaggers.com
+Бросок
+В список
+Войти
+Ещё
+ИИ-ассистенты
+К содержимому
+Конфиденциальность
+ЛутDaggerheart
+Печать
+Поделиться
+Поиск
+Таблицы
+Условия использования
+Установить как приложение
+показать в таблице
+
+## en :: tree
+RootWebArea "Fearsbane Shot - Daggerheart Loot Generator" [url=/i/en/ff40?v=<v>]
+  link "Skip to content" [url=/i/en/ff40?v=<v>#main]
+  banner ""
+    link "Loot DAGGERHEART" [url=/en/roll/std]
+      StaticText "Loot"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=false]
+    button "EN" [pressed=true]
+    link "Sign in" [url=/en/account]
+    navigation "Sections"
+      link "Roll" [url=/en/roll/std]
+      link "Tables" [url=/en/tables]
+      link "Search" [url=/en/search]
+  main ""
+    StaticText "CONSUMABLE"
+    heading "Fearsbane Shot" [level=1]
+    StaticText "Formidable Flasks · Gambler's Brews · No. 4 "
+    link "show in the table" [url=/en/tables/formidable_flasks/ff40]
+    ... StaticText x19 of 23 same-shape siblings elided
+    DisclosureTriangle "Brewing a flask FORMIDABLE FLASKS AND HOW TO BREW THEM · P. 4 · ..." [expanded=false namelen=69 namehash=2803e404]
+    DisclosureTriangle "Fearbrewed flasks and side effects FORMIDABLE FLASKS AND HOW TO ..." [expanded=true namelen=91 namehash=e489a60e]
+    StaticText "11: You forget one name of the GM's choice until your next long ..." [namelen=69 namehash=1f103ddf]
+    StaticText "12: Nothing happens. The GM smiles anyway."
+    link "heartofdaggers.com" [url=https://heartofdaggers.com/products/formidable-flasks-and-how-to-brew-them/]
+    button "Add to list" [expanded=false]
+    button "Share"
+    button "Print" [description=Lay these out for printing: nine to an A4 sheet expanded=false]
+    button "More" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Site pages"
+      link "Install as an app" [url=/pages/en/install.html]
+      link "Privacy" [url=/pages/en/privacy.html]
+      link "Terms of use" [url=/pages/en/terms.html]
+      link "AI assistants" [url=/pages/en/ai.html]
+      link "API" [url=/pages/en/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+
+## en :: controls
+AI assistants
+API
+Add to list
+EN
+Install as an app
+LootDaggerheart
+More
+Print
+Privacy
+RU
+Roll
+Search
+Share
+Sign in
+Skip to content
+Tables
+Terms of use
+daggerheart.com
+heartofdaggers.com
+show in the table

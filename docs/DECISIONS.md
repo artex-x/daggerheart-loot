@@ -14,6 +14,7 @@ deleted.
 
 ## Index
 
+- 2026-12-02 - [Formidable Flasks is source ff, seven families of six](decisions/2026-12-02-formidable-flasks-is-source-ff-seven-families-of-six.md)
 - 2026-11-25 - [One add sheet, and an add offer on a full accept of a hand-sent request](decisions/2026-11-25-one-add-sheet-and-an-add-offer-on-a-full-accept.md)
 - 2026-11-19 - [A note pair takes two equal columns and the owner row's rail runs full height](decisions/2026-11-19-a-note-pair-takes-two-equal-columns-and-the-owner-rows-rail-runs-full-height.md)
 - 2026-11-19 - [Notes sit side by side from 761 px and a lone note takes the line measure](decisions/2026-11-19-notes-sit-side-by-side-from-761-px-and-a-lone-note-takes-the-line-measure.md) - superseded in part

@@ -688,6 +688,16 @@ describe('the URL ids of the source products', () => {
     expect(tablesHash('fa', { filter: { kind: ['equip'] } })).toBe(
       '#/tables/fitzgibbons_antiques_and_oddities/f_kind-equip'
     );
+    expect(sectionHash('roll/ff')).toBe('#/roll/formidable_flasks');
+    expect(tablesHash('ff', { filter: { family: ['wild', 'gambler'] } })).toBe(
+      '#/tables/formidable_flasks/f_family-wild-gambler'
+    );
+    expect(groupsFor('ff')).toEqual(['family']);
+    expect(parseHash('#/tables/formidable_flasks/f_family-storm')).toMatchObject({
+      kind: 'tables',
+      table: 'ff',
+      filter: { family: ['storm'] }
+    });
     expect(tablesHash('hnf_item')).toBe('#/tables/hope_and_fear_item');
     expect(tablesHash('core_item')).toBe('#/tables/core_item');
   });

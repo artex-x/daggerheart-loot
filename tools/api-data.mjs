@@ -131,6 +131,7 @@ const LEAN_FIELDS = [
   'community_ru',
   'realm',
   'vol',
+  'family',
   'frame',
   'starting'
 ];

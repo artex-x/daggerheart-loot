@@ -19,7 +19,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
   main ""
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
-    StaticText "Поиск сразу по 1629 позициям - добыча, расходники и снаряжение."
+    StaticText "Поиск сразу по 1671 позиции - добыча, расходники и снаряжение."
     searchbox "Поиск по названию или описанию..." [value=меч]
     button "Все" [pressed=true]
     button "Предметы" [pressed=false]
@@ -30,8 +30,8 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
     checkbox "Меч Призрачного Касания" [checked=false]
     button "№ 105 Меч Призрачного Касания ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ THE DRA..." [namelen=284 namehash=0429d5e8]
     checkbox "Меч Адского Пламени" [checked=false]
-    ... button x141 of 145 same-shape siblings elided
-    ... checkbox x140 of 144 same-shape siblings elided
+    ... button x146 of 150 same-shape siblings elided
+    ... checkbox x145 of 149 same-shape siblings elided
     checkbox "Божественный Пластинчатый Доспех" [checked=false]
     button "Божественный Пластинчатый Доспех БРОНЯ УНИКАЛЬНОЕ HOPE & FEAR Ра..." [namelen=155 namehash=7bbcaef6]
     checkbox "Латы Ужаса" [checked=false]
@@ -187,6 +187,7 @@ daggerheart.com
 Поиск
 Поиск по названию или описанию...
 Последний Рубеж
+Последний Тост
 Посох Чёрной Дыры
 Поющий Меч
 Поющий МечОсновное оружиеУникальноеHope & FearРанг 3 · Физическо... [namelen=242 namehash=d74104bb]
@@ -236,6 +237,7 @@ daggerheart.com
 Сфера Безумия
 Таблицы
 Теневая Призма
+Тоник Щетинистого Загривка
 Топор Чёрной Порчи
 Тысяча Порезов
 Узы Души
@@ -264,6 +266,8 @@ daggerheart.com
 Условия использования
 Успокаивающий Кулон
 Установить как приложение
+Фляга Бодрости
+Фляга Судьбы
 Фроствирд (Возвышенный)
 Фроствирд (Пробуждённый)
 Харроклив
@@ -271,6 +275,7 @@ daggerheart.com
 Чаша Обета
 Шлем Белого Когтя
 Шлем Возмездия
+Щепотка Карманника
 Щит Отталкивания
 Щит Храбреца
 Щит ХрабрецаВторичное оружиеУникальноеРанг 4 · Физическое · Пров... [namelen=242 namehash=195366d0]
@@ -309,6 +314,7 @@ daggerheart.com
 № 17Плащ ДюнПредметThe Dragon's VaultОдин раз до следующего Прод... [namelen=358 namehash=a740269c]
 № 18Ледяное МаслоРасходникDread GM ToolboxПокрывает предмет разм... [namelen=207 namehash=39fbef79]
 № 1Узы ДушиПредметАртефактVault of AgesСтоимость Призыва: 3Выбер... [namelen=831 namehash=3f2ad4c7]
+№ 1Фляга БодростиРасходникFormidable FlasksБросьте d6 и применит... [namelen=404 namehash=3a9550ac]
 № 1Эфирная ВинтовкаОсновное оружиеУникальноеDread GM ToolboxРанг... [namelen=314 namehash=c2b7dabe]
 № 20Бутыль с ДухомРасходникHope & FearКогда вы отмечаете последн... [namelen=198 namehash=f3df2aae]
 № 20Масло Зелёной СлизиРасходникDread GM ToolboxПокрывает предме... [namelen=303 namehash=df4d63de]
@@ -341,10 +347,12 @@ daggerheart.com
 № 3Демоническая КнигаПредметEscape the Veiled HallsОдин раз за с... [namelen=292 namehash=73878521]
 № 3Лист Исполинского ДереваПредметЛесноеОгромный лист, прочный к... [namelen=222 namehash=22f215c9]
 № 3Наручи Солнца и ЛуныПредметArazo's ArtifactsНаруч Луны: Один ... [namelen=278 namehash=546f2772]
+№ 3Тоник Щетинистого ЗагривкаРасходникFormidable FlasksДо конца ... [namelen=142 namehash=543f8b82]
 № 43Инфузия МудростиПредметPistolheartОдин раз до следующего отд... [namelen=237 namehash=24633443]
 № 4Амулет Праведной ЯростиПредметThe Dragon's VaultПризовите зак... [namelen=302 namehash=cee06049]
 № 4Взгляд ВаэтПредметVault of AgesСтоимость Призыва: 3Один раз з... [namelen=359 namehash=b5389562]
 № 4Чаша ОбетаПредметArazo's ArtifactsОдин раз за продолжительный... [namelen=330 namehash=368801c8]
+№ 4Щепотка КарманникаРасходникFormidable FlasksВы получаете преи... [namelen=203 namehash=3e5966f6]
 № 53Кольца ТовариществаПредметHope & FearЭту пару деревянных кол... [namelen=176 namehash=0622b727]
 № 5Амулет Кровавого ОхотникаПредметThe Dragon's VaultПока вы нос... [namelen=390 namehash=2b13d50a]
 № 5Кортик МёртвыхОсновное оружиеArazo's ArtifactsРанг 1 · Физиче... [namelen=325 namehash=5b23812d]
@@ -355,6 +363,8 @@ daggerheart.com
 № 6Магическая БатареяПредметДолина БоговКогда вы призываете карт... [namelen=182 namehash=0eab7265]
 № 6Пифийская ВилкаПредметVault of AgesСтоимость Призыва: 3Выбери... [namelen=384 namehash=a6e1583d]
 № 6Последний РубежОсновное оружиеУникальноеVault of AgesРанг 2 ·... [namelen=260 namehash=3b51bbe6]
+№ 6Последний ТостРасходникFormidable FlasksВы можете выпить это,... [namelen=175 namehash=01d76097]
+№ 6Фляга СудьбыРасходникFormidable FlasksБросьте d6 и примените ... [namelen=473 namehash=15cee43c]
 № 71Ласты ЛужелуточкиПредметWondrous EnvironmentsПока вы носите ... [namelen=282 namehash=fbfd29bc]
 № 76Теневая ПризмаПредметThe Dragon's VaultБросьте d8 и положите... [namelen=489 namehash=d6b0ba4a]
 № 78Тысяча ПорезовВторичное оружиеУникальноеThe Dragon's VaultРа... [namelen=446 namehash=ec7721b0]
@@ -387,7 +397,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
   main ""
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
-    StaticText "Search all 1629 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=182950d7]
+    StaticText "Search all 1671 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=6087c76f]
     searchbox "Search by name or description..." [value=меч]
     button "All" [pressed=true]
     button "Items" [pressed=false]
@@ -398,8 +408,8 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
     checkbox "Ghost Touch Sword" [checked=false]
     button "No. 105 Ghost Touch Sword PRIMARY WEAPON UNIQUE THE DRAGON'S VAU..." [namelen=240 namehash=468f2bf9]
     checkbox "Hellfire Sword" [checked=false]
-    ... button x141 of 145 same-shape siblings elided
-    ... checkbox x140 of 144 same-shape siblings elided
+    ... button x146 of 150 same-shape siblings elided
+    ... checkbox x145 of 149 same-shape siblings elided
     checkbox "Godbound Laminar" [checked=false]
     button "Godbound Laminar ARMOR UNIQUE HOPE & FEAR Tier 4 · Thresholds 13..." [namelen=127 namehash=9ea4610b]
     checkbox "Circle-Forged Dreadplate" [checked=false]
@@ -470,6 +480,7 @@ Bravesword
 BraveswordPrimary weaponUniqueTier 3 · Physical · Strength · Mel... [namelen=142 namehash=1b2cff64]
 Brightsword
 BrightswordPrimary weaponHope & FearTier 1 · Magic · Strength · ... [namelen=94 namehash=3a0ebeb5]
+Bristleback Tonic
 Calming Pendant
 Cane Sword
 Cane SwordPrimary weaponUniqueHope & FearTier 2 · Physical · Fin... [namelen=168 namehash=c3d45711]
@@ -510,6 +521,8 @@ Ethereal Zweihänder
 Ethereal ZweihänderPrimary weaponUniqueHope & FearTier 4 · Magic... [namelen=206 namehash=fbb033b4]
 Executioner's Coin
 Fey Quiver
+Flask of Fate
+Flask of Vigor
 Frost Oil
 Frostwyrd (Awakened)
 Frostwyrd (Exalted)
@@ -556,6 +569,7 @@ Items
 Keening Bone Flute
 Kinetic Edge
 Last Stand
+Last Toast
 Leaf of the Giant Tree
 Legendary Brightsword
 Legendary BrightswordPrimary weaponHope & FearTier 4 · Magic · S... [namelen=105 namehash=bf36f0a1]
@@ -616,6 +630,7 @@ No. 17Cloak of the DunesItemThe Dragon's VaultOnce per long rest... [namelen=346
 No. 18Frost OilConsumableDread GM ToolboxCoats an item no bigger... [namelen=180 namehash=b6325884]
 No. 1Aether RiflePrimary weaponUniqueDread GM ToolboxTier 3 · Ma... [namelen=285 namehash=7f038249]
 No. 1Anima ColligationemItemArtifactVault of AgesRecall Cost: 3C... [namelen=809 namehash=4c4e1e08]
+No. 1Flask of VigorConsumableFormidable FlasksRoll a d6 and appl... [namelen=365 namehash=e8f85b59]
 No. 20Executioner's CoinItemVault of AgesRecall Cost: 1Make a Sp... [namelen=344 namehash=f6de0b85]
 No. 20Green Ooze OilConsumableDread GM ToolboxCoats an item no b... [namelen=263 namehash=c139b43c]
 No. 20Mercurial FamiliarConsumableVault of AgesYou can smash thi... [namelen=376 namehash=d4988061]
@@ -645,12 +660,14 @@ No. 35Emberite ShardConsumableHope & FearChoose a point within F... [namelen=378
 No. 37Gloves of AlacrityItemHope & FearWhen you would mark a Str... [namelen=106 namehash=94bc4e2b]
 No. 3Agate SpiderItemThe Dragon's VaultYou can command this spid... [namelen=245 namehash=53277eb6]
 No. 3Bracers of the Sun and MoonItemArazo's ArtifactsBracer of t... [namelen=253 namehash=441bc925]
+No. 3Bristleback TonicConsumableFormidable FlasksUntil the end o... [namelen=168 namehash=0c23f397]
 No. 3Demonic BookItemEscape the Veiled HallsOnce per session, yo... [namelen=228 namehash=18ff62c0]
 No. 3Leaf of the Giant TreeItemWildborneA massive leaf sturdy as... [namelen=197 namehash=163e7a31]
 No. 43Sage InfusionItemPistolheartOnce per rest, gain a special ... [namelen=193 namehash=82f3ddff]
 No. 4Amulet of Righteous FuryItemThe Dragon's VaultWhen you invo... [namelen=292 namehash=e43ecc0c]
 No. 4Chalice of CommitmentItemArazo's ArtifactsOnce per long res... [namelen=337 namehash=85a0adbf]
 No. 4Gaze of VaethItemVault of AgesRecall Cost: 3Once per long r... [namelen=346 namehash=83faf424]
+No. 4Pickpocket's PinchConsumableFormidable FlasksYou have advan... [namelen=199 namehash=ab34391c]
 No. 53Rings of CamaraderieItemHope & FearTwo creatures can wear ... [namelen=199 namehash=d177b8ff]
 No. 5Amulet of the Bloody HunterItemThe Dragon's VaultWhile wear... [namelen=323 namehash=fdd9304b]
 No. 5Charger's CarapaceArmorUniqueHornet HoldTier 4 · Thresholds... [namelen=180 namehash=4efeb1d3]
@@ -659,7 +676,9 @@ No. 5Keening Bone FluteItemVault of AgesRecall Cost: 1Once per l... [namelen=306
 No. 5Phaibos MaskItemCursed objectVault of AgesOnce you don this... [namelen=655 namehash=855c095d]
 No. 5Treacherous Knuckle-DusterItemSlyborneYou may mark 1 Stress... [namelen=138 namehash=80727518]
 No. 6Arcane BatteryItemGodsvaleWhen recalling a domain card from... [namelen=150 namehash=71cc3971]
+No. 6Flask of FateConsumableFormidable FlasksRoll a d6 and apply... [namelen=406 namehash=d3535807]
 No. 6Last StandPrimary weaponUniqueVault of AgesTier 2 · Physica... [namelen=235 namehash=b93f71eb]
+No. 6Last ToastConsumableFormidable FlasksYou can drink this whe... [namelen=155 namehash=f257a896]
 No. 6Pythian ForkItemVault of AgesRecall Cost: 3Choose a locatio... [namelen=344 namehash=6d3965c9]
 No. 71Puddleduck's FinsItemWondrous EnvironmentsWhile wearing th... [namelen=293 namehash=5dab6d20]
 No. 76Umbral PrismItemThe Dragon's VaultRoll a d8 and place it o... [namelen=460 namehash=f1431ca6]
@@ -680,6 +699,7 @@ Oiled Longcoat
 Open on start
 Opulent Barding
 Phaibos Mask
+Pickpocket's Pinch
 Pirate's Treasure Map
 Poison-Colored Paint
 Print

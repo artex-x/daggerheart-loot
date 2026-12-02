@@ -1,0 +1,175 @@
+# #/roll/ff
+# route: #/roll/formidable_flasks
+# why: Formidable Flasks on its first family, Basic Flasks: «Семейство», a d6, a card with a roll line and six die-list effects
+
+## ru :: tree
+RootWebArea "Formidable Flasks - Генератор лута Daggerheart" [url=/roll/formidable_flasks]
+  link "К содержимому" [url=/roll/formidable_flasks#main]
+  banner ""
+    link "Лут DAGGERHEART" [url=/roll/std]
+      StaticText "Лут"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=true]
+    button "EN" [pressed=false]
+    link "Войти" [url=/account]
+    navigation "Разделы"
+      link "Бросок" [url=/roll/formidable_flasks]
+      link "Таблицы" [url=/tables]
+      link "Поиск" [url=/search]
+  main ""
+    heading "Бросок" [level=1]
+    navigation "Режим броска"
+      link "Обычные правила" [url=/roll/std]
+      link "Альтернативные таблицы" [url=/roll/alt]
+      button "Formidable Flasks" [haspopup=dialog]
+    button "Открывать при запуске" [pressed=false]
+    button "Об этой книге" [expanded=false]
+    combobox "Семейство" [value=Базовые Фляги expanded=false haspopup=menu]
+      option "Базовые Фляги" [selected=true]
+      option "Очажные Варева" [selected=false]
+      option "Дикие Варева" [selected=false]
+      ... option x2 of 6 same-shape siblings elided
+      option "Варева Сновидений" [selected=false]
+      option "Азартные Варева" [selected=false]
+    button "Бросить d6"
+    StaticText "РЕЗУЛЬТАТ БРОСКА (1-6)"
+    button "На единицу меньше" [disabled=true]
+    textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
+    button "На единицу больше"
+    heading "Бросок 1" [level=2]
+    status ""
+      StaticText "Фляга Бодрости"
+    button "Открыть карточку"
+    StaticText "1"
+    ... StaticText x7 of 11 same-shape siblings elided
+    link "Фляга Бодрости" [description=Открыть страницу url=/i/ff1]
+    StaticText "5: В следующий раз, когда вы должны отметить последнюю Рану, вме..." [namelen=98 namehash=ee898c1a]
+    StaticText "6: Увеличьте все ваши Пороги Урона на 3 до следующего отдыха"
+    button "В список" [expanded=false]
+    button "Поделиться"
+    button "Ещё" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Страницы сайта"
+      link "Установить как приложение" [url=/pages/install.html]
+      link "Конфиденциальность" [url=/pages/privacy.html]
+      link "Условия использования" [url=/pages/terms.html]
+      link "ИИ-ассистенты" [url=/pages/ai.html]
+      link "API" [url=/pages/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+
+## ru :: controls
+?Об этой книге
+API
+EN
+Formidable Flasks
+RU
+daggerheart.com
+Альтернативные таблицы
+Бросить d6
+Бросок
+В список
+Войти
+Ещё
+ИИ-ассистенты
+К содержимому
+Конфиденциальность
+ЛутDaggerheart
+На единицу больше
+На единицу меньше
+Обычные правила
+Открывать при запуске
+Открыть карточку
+Поделиться
+Поиск
+Результат броска
+Семейство
+Таблицы
+Условия использования
+Установить как приложение
+Фляга Бодрости
+
+## en :: tree
+RootWebArea "Formidable Flasks - Daggerheart Loot Generator" [url=/en/roll/formidable_flasks]
+  link "Skip to content" [url=/en/roll/formidable_flasks#main]
+  banner ""
+    link "Loot DAGGERHEART" [url=/en/roll/std]
+      StaticText "Loot"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=false]
+    button "EN" [pressed=true]
+    link "Sign in" [url=/en/account]
+    navigation "Sections"
+      link "Roll" [url=/en/roll/formidable_flasks]
+      link "Tables" [url=/en/tables]
+      link "Search" [url=/en/search]
+  main ""
+    heading "Roll" [level=1]
+    navigation "Roll mode"
+      link "Standard rules" [url=/en/roll/std]
+      link "Alternate tables" [url=/en/roll/alt]
+      button "Formidable Flasks" [haspopup=dialog]
+    button "Open on start" [pressed=false]
+    button "About this book" [expanded=false]
+    combobox "Family" [value=Basic Flasks expanded=false haspopup=menu]
+      option "Basic Flasks" [selected=true]
+      option "Hearthbrews" [selected=false]
+      option "Wildbrews" [selected=false]
+      ... option x2 of 6 same-shape siblings elided
+      option "Dreambrews" [selected=false]
+      option "Gambler's Brews" [selected=false]
+    button "Roll d6"
+    StaticText "ROLL RESULT (1-6)"
+    button "One lower" [disabled=true]
+    textbox "Roll result" [value=1 multiline=false readonly=false required=false]
+    button "One higher"
+    heading "Roll 1" [level=2]
+    status ""
+      StaticText "Flask of Vigor"
+    button "Open card"
+    StaticText "1"
+    ... StaticText x7 of 11 same-shape siblings elided
+    link "Flask of Vigor" [description=Open page url=/i/en/ff1]
+    StaticText "5: The next time you would be reduced to 0 HP, remain at 1 HP in..." [namelen=69 namehash=9cbcba46]
+    StaticText "6: Increase all of your damage thresholds by 3 until your next r..." [namelen=67 namehash=1f119125]
+    button "Add to list" [expanded=false]
+    button "Share"
+    button "More" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Site pages"
+      link "Install as an app" [url=/pages/en/install.html]
+      link "Privacy" [url=/pages/en/privacy.html]
+      link "Terms of use" [url=/pages/en/terms.html]
+      link "AI assistants" [url=/pages/en/ai.html]
+      link "API" [url=/pages/en/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+
+## en :: controls
+?About this book
+AI assistants
+API
+Add to list
+Alternate tables
+EN
+Family
+Flask of Vigor
+Formidable Flasks
+Install as an app
+LootDaggerheart
+More
+One higher
+One lower
+Open card
+Open on start
+Privacy
+RU
+Roll
+Roll d6
+Roll result
+Search
+Share
+Sign in
+Skip to content
+Standard rules
+Tables
+Terms of use
+daggerheart.com

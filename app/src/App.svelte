@@ -76,7 +76,7 @@
       {:else if app.route.section === 'roll/alt'}
         <AltPanel {app} />
       {:else if pr}
-        <!-- One panel serves three sections; the key gives each its own pick. -->
+        <!-- One panel serves four sections; the key gives each its own pick. -->
         {#key app.route.section}
           <PickerRollPanel
             {app}
