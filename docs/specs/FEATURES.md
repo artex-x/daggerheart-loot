@@ -176,8 +176,8 @@ across.
   family («Семейство» / "Family") and rolls a d6 inside it; the roll number is the printed
   d6. A basic flask's card text is a roll line, "Roll a d6 and apply the result:" / «Бросьте
   d6 и примените результат:», then its six effects as a die list (`- 1: ...`, as `w6` and
-  `dv14`), and the player rolls the effect on the card. The 36 Volume 2 flasks carry two rule cards, «Варка фляги» /
-  "Brewing a flask" and «Фляги, сваренные со Страхом, и побочные эффекты» / "Fearbrewed
+  `dv14`), and the player rolls the effect on the card. The 36 Volume 2 flasks carry two rule cards, «Правила варки» /
+  "Brewing a flask" and «Варево, сваренное со Страхом, и побочные эффекты» / "Fearbrewed
   flasks and side effects", whose die tables are bulleted lists. The table's one filter row
   is «Семейство» (every record is a consumable), the record's path ends with its family
   («Formidable Flasks · Дикие Варева»), and its badge and print card name the book (owner,

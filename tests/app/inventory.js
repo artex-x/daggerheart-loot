@@ -1720,7 +1720,7 @@ const STATES = [
     route: '#/i/ff40',
     why: 'a Formidable Flasks flask with two rule cards, the side effects unfolded: a bulleted d12 list',
     enter: async (d) => {
-      await d.click('Фляги, сваренные со Страхом, и побочные эффекты');
+      await d.click('Варево, сваренное со Страхом, и побочные эффекты');
     }
   },
 

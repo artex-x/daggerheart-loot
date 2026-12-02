@@ -22,8 +22,8 @@ RootWebArea "Стопка Бича Страха - Генератор лута Da
     StaticText "Formidable Flasks · Азартные Варева · № 4 "
     link "показать в таблице" [url=/tables/formidable_flasks/ff40]
     ... StaticText x19 of 23 same-shape siblings elided
-    DisclosureTriangle "Варка фляги FORMIDABLE FLASKS AND HOW TO BREW THEM · С. 4 · ПРАВ..." [expanded=false namelen=67 namehash=ca5ba1d3]
-    DisclosureTriangle "Фляги, сваренные со Страхом, и побочные эффекты FORMIDABLE FLASK..." [expanded=true namelen=105 namehash=1f8f3bbb]
+    DisclosureTriangle "Правила варки FORMIDABLE FLASKS AND HOW TO BREW THEM · С. 4 · ПР..." [expanded=false namelen=69 namehash=dd8bf4e7]
+    DisclosureTriangle "Варево, сваренное со Страхом, и побочные эффекты FORMIDABLE FLAS..." [expanded=true namelen=106 namehash=27a0ffe8]
     StaticText "11: Вы забываете одно имя по выбору Мастера до следующего продол..." [namelen=82 namehash=f3868e82]
     StaticText "12: Ничего не происходит. Мастер всё равно улыбается."
     link "heartofdaggers.com" [url=https://heartofdaggers.com/products/formidable-flasks-and-how-to-brew-them/]

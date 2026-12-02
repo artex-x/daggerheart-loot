@@ -45,8 +45,8 @@ RootWebArea "Formidable Flasks - Генератор лута Daggerheart" [url=/
     StaticText "FORMIDABLE FLASKS"
     link "Наливка Орла и Решки" [description=Открыть страницу url=/i/ff37]
     StaticText "Бросьте d6. При результате 4-6 получите 2 Надежды. При результат..." [namelen=112 namehash=cba07420]
-    DisclosureTriangle "Варка фляги FORMIDABLE FLASKS AND HOW TO BREW THEM · С. 4 · ПРАВ..." [expanded=false namelen=67 namehash=ca5ba1d3]
-    DisclosureTriangle "Фляги, сваренные со Страхом, и побочные эффекты FORMIDABLE FLASK..." [expanded=false namelen=105 namehash=1f8f3bbb]
+    DisclosureTriangle "Правила варки FORMIDABLE FLASKS AND HOW TO BREW THEM · С. 4 · ПР..." [expanded=false namelen=69 namehash=dd8bf4e7]
+    DisclosureTriangle "Варево, сваренное со Страхом, и побочные эффекты FORMIDABLE FLAS..." [expanded=false namelen=106 namehash=27a0ffe8]
     button "В список" [expanded=false]
     button "Поделиться"
     button "Ещё" [expanded=false haspopup=menu]
