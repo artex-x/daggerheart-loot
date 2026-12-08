@@ -174,9 +174,11 @@ across.
   (Hearthbrews, Wildbrews, Shadowbrews, Stormbrews, Dreambrews, Gambler's Brews). The books
   roll 2d6, the first die for the part and the second for the flask, so the page picks the
   family («Семейство» / "Family") and rolls a d6 inside it; the roll number is the printed
-  d6. A basic flask's card text is a roll line, "Roll a d6 and apply the result:" / «Бросьте
-  d6 и примените результат:», then its six effects as a die list (`- 1: ...`, as `w6` and
-  `dv14`), and the player rolls the effect on the card. The 36 Volume 2 flasks carry two rule cards, «Правила варки» /
+  d6. A basic flask's card text is a roll line, "When you get this flask, roll a d6 to learn its
+  effect:" / «Когда вы получаете эту флягу, бросьте d6, чтобы узнать её эффект:», then its six
+  effects as a die list (`- 1: ...`, as `w6` and `dv14`). The player rolls the effect when the
+  character gets the flask (owner, 2026-12-02); the app does not store the rolled effect. The 36
+  Volume 2 flasks carry two rule cards, «Правила варки» /
   "Brewing a flask" and «Варево, сваренное со Страхом, и побочные эффекты» / "Fearbrewed
   flasks and side effects", whose die tables are bulleted lists. The table's one filter row
   is «Семейство» (every record is a consumable), the record's path ends with its family

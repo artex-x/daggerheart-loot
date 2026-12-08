@@ -3050,8 +3050,12 @@ ok(
       (x) =>
         x.family === 'types' &&
         !x.refs &&
-        /^Roll a d6 and apply the result:\n- 1: [^\n]+(\n- [2-6]: [^\n]+){5}$/.test(x.ende) &&
-        /^Бросьте d6 и примените результат:\n- 1: [^\n]+(\n- [2-6]: [^\n]+){5}$/.test(x.rud)
+        /^When you get this flask, roll a d6 to learn its effect:\n- 1: [^\n]+(\n- [2-6]: [^\n]+){5}$/.test(
+          x.ende
+        ) &&
+        /^Когда вы получаете эту флягу, бросьте d6, чтобы узнать её эффект:\n- 1: [^\n]+(\n- [2-6]: [^\n]+){5}$/.test(
+          x.rud
+        )
     ),
   'a basic flask is not a roll line and a die list of six effects in both languages, or carries a rule card'
 );
