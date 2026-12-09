@@ -1,5 +1,6 @@
 # 2026-11-07 - One roll row per item: an upgrade line is rolled at its head
 
+- Amended by "A whole-catalog upgrade line shows at a random picked tier" (2026-12-03): a random tier on a roll holds for «Вся база» only.
 - Task: `roll-per-line` (owner, 2026-11-05 and 2026-11-07).
 - Decision: a roll pool holds one row per item. An upgrade line is one item: its head is the only
   rolled record; a rung keeps its row, id and links but has no `roll`. `app/src/lib/roll.ts`

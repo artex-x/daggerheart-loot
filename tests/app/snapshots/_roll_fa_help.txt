@@ -21,6 +21,7 @@ RootWebArea "Fitzgibbon's Antiques & Oddities - Генератор лута Dagg
     navigation "Режим броска"
       link "Обычные правила" [url=/roll/std]
       link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
       button "Fitzgibbon's Antiques & Oddities" [haspopup=dialog]
     button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=true]
@@ -66,6 +67,7 @@ daggerheart.com
 Бросок
 В список
 Войти
+Вся база
 Ещё
 ИИ-ассистенты
 К содержимому
@@ -103,6 +105,7 @@ RootWebArea "Fitzgibbon's Antiques & Oddities - Daggerheart Loot Generator" [url
     navigation "Roll mode"
       link "Standard rules" [url=/en/roll/std]
       link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
       button "Fitzgibbon's Antiques & Oddities" [haspopup=dialog]
     button "Open on start" [pressed=false]
     button "About this book" [expanded=true]
@@ -164,4 +167,5 @@ Standard rules
 Tables
 Terms of use
 Volume 2
+Whole catalog
 daggerheart.com

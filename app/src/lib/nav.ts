@@ -30,7 +30,7 @@ export function isSupplement(s: Section | null): boolean {
   return s !== null && (SUPPLEMENTS as readonly Section[]).includes(s);
 }
 
-/** Returns whether a section is one of the fourteen roll sections. */
+/** Returns whether a section is one of the fifteen roll sections. */
 export function isRoll(s: Section | null): boolean {
   return s !== null && s.startsWith('roll/');
 }

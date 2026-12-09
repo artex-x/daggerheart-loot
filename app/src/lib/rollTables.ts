@@ -19,17 +19,18 @@ import {
 import type { Part } from './sections.js';
 import type { Lang, Record_, Section } from './types.js';
 
-/** The fourteen sections that roll. */
+/** The fifteen sections that roll. */
 export type RollSection = Extract<Section, `roll/${string}`>;
 
 /** How a roll section rolls: `std` (Nd12 over two books), `alt` (two dice over a rarity),
- *  `table` (one number over a whole table) or `part` (one number inside a chosen part of a
- *  book). */
-export type RollMode = 'std' | 'alt' | 'table' | 'part';
+ *  `table` (one number over a whole table), `part` (one number inside a chosen part of a
+ *  book) or `set` (a draw of several records over the whole catalog, `catalogRoll.ts`). */
+export type RollMode = 'std' | 'alt' | 'table' | 'part' | 'set';
 
 export const ROLL_MODES: Record<RollSection, RollMode> = {
   'roll/std': 'std',
   'roll/alt': 'alt',
+  'roll/catalog': 'set',
   'roll/wondrous': 'table',
   'roll/dread': 'table',
   'roll/voa': 'part',
@@ -96,7 +97,7 @@ export const PICKER_ROLL: Partial<Record<Section, PickerRoll>> = {
 
 /** Returns the rows a roll section draws from, before the rungs of upgrade lines are left
  *  out (`rollPool`): a `table` section's whole table, a `part` section's rows of `part`,
- *  and none for `std` and `alt`, which roll over several tables at once. */
+ *  and none for `std`, `alt` and `set`, which roll over several tables at once. */
 export function rowsOf(section: Section, index: Index, part?: string): readonly Record_[] {
   const cfg = ROLL_TABLE[section];
   if (cfg) return index.rows.get(cfg.table) ?? [];

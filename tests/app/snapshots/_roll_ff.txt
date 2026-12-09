@@ -21,6 +21,7 @@ RootWebArea "Formidable Flasks - Генератор лута Daggerheart" [url=/
     navigation "Режим броска"
       link "Обычные правила" [url=/roll/std]
       link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
       button "Formidable Flasks" [haspopup=dialog]
     button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
@@ -69,6 +70,7 @@ daggerheart.com
 Бросок
 В список
 Войти
+Вся база
 Ещё
 ИИ-ассистенты
 К содержимому
@@ -107,6 +109,7 @@ RootWebArea "Formidable Flasks - Daggerheart Loot Generator" [url=/en/roll/formi
     navigation "Roll mode"
       link "Standard rules" [url=/en/roll/std]
       link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
       button "Formidable Flasks" [haspopup=dialog]
     button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
@@ -172,4 +175,5 @@ Skip to content
 Standard rules
 Tables
 Terms of use
+Whole catalog
 daggerheart.com

@@ -100,6 +100,7 @@ async function printed(d) {
 const PAGES = [
   ['#/roll/std', 'бросок d12'],
   ['#/roll/alt', 'альтернативные таблицы'],
+  ['#/roll/catalog', 'вся база'],
   ['#/roll/wondrous_environments', 'wondrous environments'],
   ['#/roll/dread_gm_toolbox', 'dread gm toolbox'],
   ['#/roll/vault_of_ages', 'vault of ages'],
@@ -645,7 +646,7 @@ function headCap(width) {
               .replace(/^\/en\//, '/')
               .slice(1);
             const known =
-              /^(roll\/(std|alt|wondrous_environments|dread_gm_toolbox|vault_of_ages|dragons_vault|arazos_artifacts|community_items|many_worlds_tavern|pistolheart|last_round_table|escape_the_veiled_halls|fitzgibbons_antiques_and_oddities|formidable_flasks)|tables|lists|search|print\/|i\/|h\/|l\/|lists\/|account$|homebrew(\/|$))/.test(
+              /^(roll\/(std|alt|catalog|wondrous_environments|dread_gm_toolbox|vault_of_ages|dragons_vault|arazos_artifacts|community_items|many_worlds_tavern|pistolheart|last_round_table|escape_the_veiled_halls|fitzgibbons_antiques_and_oddities|formidable_flasks)|tables|lists|search|print\/|i\/|h\/|l\/|lists\/|account$|homebrew(\/|$))/.test(
                 h
               );
             if (!known) out.badLinks.push(h);
@@ -777,6 +778,36 @@ function headCap(width) {
               where + ': the catalog head ' + head + 'px, cap ' + headCap(w)
             );
           }
+        }
+        /* The roll head at 1050 px, where the Russian pills wrap beside the help button
+           (DESIGN.md, "The Head Order Rule"): no two parts overlap, none leaves the head
+           and the page does not scroll sideways. */
+        await d.viewport(1050, 900);
+        for (const hash of ['#/roll/vault_of_ages', '#/roll/catalog']) {
+          const where = 'шапка броска ' + hash + ' @1050 ' + lang;
+          await d.open(hash, { lang });
+          await d.settled(where);
+          const bad = await page.evaluate(() => {
+            const head = document.querySelector('.page-head');
+            if (!head) return 'no .page-head';
+            const box = head.getBoundingClientRect();
+            const parts = [...head.querySelectorAll(':scope > *')]
+              .map((e) => e.getBoundingClientRect())
+              .filter((r) => r.width > 0 && r.height > 0);
+            for (const [i, a] of parts.entries()) {
+              if (a.left < box.left - 1 || a.right > box.right + 1)
+                return 'part outside the head';
+              for (const b of parts.slice(i + 1)) {
+                const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+                const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                if (w > 1 && h > 1) return 'two parts overlap';
+              }
+            }
+            return document.documentElement.scrollWidth > window.innerWidth
+              ? 'sideways scroll'
+              : '';
+          });
+          ok(bad === '', where + ': ' + bad);
         }
         await d.viewport(768, 900);
       }

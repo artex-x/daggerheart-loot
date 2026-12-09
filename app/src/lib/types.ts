@@ -77,11 +77,12 @@ export function isTableId(v: string): v is TableId {
   return (TABLE_IDS as readonly string[]).includes(v);
 }
 
-/** The seventeen sections: what may be pinned as the start. The tab bar draws five tabs
+/** The eighteen sections: what may be pinned as the start. The tab bar draws five tabs
  *  over them; the supplements share one (`nav.ts`). */
 export const SECTIONS = [
   'roll/std',
   'roll/alt',
+  'roll/catalog',
   'roll/wondrous',
   'roll/dread',
   'roll/voa',

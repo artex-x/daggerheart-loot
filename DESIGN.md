@@ -497,10 +497,15 @@ query in the code belongs to one component and its own measured problem. Do
 not add another system breakpoint. `/account` signed in uses the 1000px step too:
 one column below it, two from it, in the DOM order of the one column.
 
-**The Roll Page Rule.** The fourteen roll pages share one layout. Up to 760px: a read-only
+**The Roll Page Rule.** The fifteen roll pages share one layout. Up to 760px: a read-only
 `h1`, the picker row (the mode picker, «Ещё»), the controls, one results line («Бросок N»,
-«Настроить»); the pin, the help and the copy of every option are items of «Ещё». From 761px: the head (The Head
-Order Rule) with the `h1` «Бросок», the three mode pills and the labeled pin and help, a
+«Настроить»); the pin, the help and the copy of every option are items of «Ещё». One
+exception: «Вся база» puts its two set actions, «Все в список» and «Скопировать все», first
+in «Ещё» up to 760px and as two buttons of the results line from 761px, where the other
+pages keep the copy; its count shares the control line with «Бросить», 40px tall (42px up to
+600px: the 40px stepper targets and the box border), and its results
+line reads «Бросок: N предметов». From 761px: the head (The Head
+Order Rule) with the `h1` «Бросок», the four mode pills and the labeled pin and help, a
 320px control pane, the results. The `h1` names the job at every width; the lit pill and
 the tab title name the mode. The roller has one gold
 primary at most, and a die is plain. A result is the tall face only while the roll
@@ -521,7 +526,9 @@ sticky in a window shorter than 481px, where two rows would take almost half of 
 height: a component rule, not a breakpoint. «В список», «Поделиться», «Печать» and
 «Ещё» are the same four labeled controls on every record surface at every width;
 «Изменить» joins for the author. One exception: a roll result holds three controls, no
-«Печать», and a plain «В список», because the page's gold primary is the roll. The
+«Печать», and a plain «В список», because the page's gold primary is the roll; on «Вся
+база» the three are «Перебросить», «В список» and «Ещё», which holds «Поделиться» first,
+because a reroll of one card is the per-card action of a draw. The
 copies and «Сохранить себе» live in «Ещё», a `Menu` that opens by the window's room in the
 top layer, on a page and in the dialog alike (FEATURES.md "Chrome", the overlay rule). Up to
 760px the dialog's picture is at most 45dvh tall, so the dock is in view in a short window. «В список» is the one
@@ -533,7 +540,8 @@ the heading, the pills of the sibling pages where the page has siblings, the pin
 help, and the page's primary action at the right end. A page with no siblings has no
 pills slot, so its pin follows its heading. From 1000px the head is one row, and where the
 row is short the pills wrap inside their own box (the catalog's chips in Russian up to
-about 1139px); from 761px to 999px the pills take the next row, under the heading, the
+about 1139px; the four roll pills, «Дополнения ▾» on a second line, in Russian up to about
+1029px on a page with the help); from 761px to 999px the pills take the next row, under the heading, the
 pin, the help and the primary, so the DOM order is the reading order in each band. A
 third level (a table group's books, the homebrew sources) is underlined tabs under the
 head; the twelve supplements (ten took 1331px of tabs, measured 2026-11-07) are one lit tab that opens the table picker's
@@ -840,14 +848,14 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   «Поиск» / "Search", each with its icon before the label (the die, the table,
   the magnifier), at 14px weight 560 in Ash Violet with a 2px transparent bottom
   border. The lit job turns that border gold and the label Seal Gold Soft.
-  «Бросок» stands for the fourteen roll pages and opens the last one of the tab.
-- **Picker row:** up to 760px the first row of `main` on the fourteen roll pages, the
+  «Бросок» stands for the fifteen roll pages and opens the last one of the tab.
+- **Picker row:** up to 760px the first row of `main` on the fifteen roll pages, the
   tables and «Мои предметы», 8px under the header (the one picker face above). On a roll
   page the picker names the mode («Обычные правила ▾»); it opens a sheet titled «Бросок»
-  with the two own modes, the caption «Дополнения» and the twelve supplements, 44px rows,
+  with the three own modes, the caption «Дополнения» and the twelve supplements, 44px rows,
   the open one gold with `aria-current`, the body scrolling at a short window. From 761px
-  the same three controls are the page head's pills after «Бросок»: «Обычные правила»,
-  «Альтернативные таблицы» and the button «Дополнения ▾», which shows the open
+  the same four controls are the page head's pills after «Бросок»: «Обычные правила»,
+  «Альтернативные таблицы», «Вся база» and the button «Дополнения ▾», which shows the open
   supplement's name and opens the same sheet, centered. The controls compose the chip's
   tokens; the lit one takes the Seal Gold fill of the current place.
 - **Header:** sticky, translucent, blurred, with a one-pixel seam under it; 63px
@@ -1152,11 +1160,9 @@ it.
 
 - **Do** spend Seal Gold only on the chosen thing: a picked chip, the current
   tab, a focused control, the main action of a panel.
-- **Do** take a text size from the ten type tokens, and add a new step to
-  `tokens.css` and `tests/app/typo.js` in the same change when one is truly
-  needed.
-- **Do** build depth from the four surface steps and the one-pixel seam, and
-  reach for the Plate shadow when a plate has to lift.
+- **Do** take a text size from the ten type tokens and depth from the four surface
+  steps, the one-pixel seam and the Plate shadow; add a new step to `tokens.css`
+  and `tests/app/typo.js` in the same change when one is truly needed.
 - **Do** set a roll number and a stat line in the UI face's tabular figures,
   and a value a person types or counts in the monospace face.
 - **Do** keep the five kind hues on badges alone.
@@ -1165,6 +1171,9 @@ it.
   `outline-offset` alone, and only where clipping proves it necessary.
 - **Do** grow touch targets at 600px rather than shipping a pointer-sized target
   to a phone.
+- **Do** weigh each control against the real use cases: consistent with the sibling
+  pages, a sensible default over a control, one form over two modes, and a departure
+  only for a use case the existing pattern cannot serve (owner, 2026-12-03).
 
 ### Don't:
 

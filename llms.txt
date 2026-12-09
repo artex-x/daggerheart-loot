@@ -256,7 +256,8 @@ after `#`, as `https://daggerheart-loot.pages.dev/#/tables/eq_weapon` or
 new links as paths.
 
 - `/roll/std` — roll on the book tables; `/roll/alt` — roll by rarity;
-  `/roll/wondrous_environments`; `/roll/dread_gm_toolbox`;
+  `/roll/catalog` — draw random records from the whole catalog (the page only:
+  the read API and MCP do not serve it); `/roll/wondrous_environments`; `/roll/dread_gm_toolbox`;
   `/roll/vault_of_ages`; `/roll/dragons_vault`; `/roll/arazos_artifacts`;
   `/roll/community_items`; `/roll/many_worlds_tavern` (a realm, then a roll
   inside it); `/roll/pistolheart`; `/roll/last_round_table`;

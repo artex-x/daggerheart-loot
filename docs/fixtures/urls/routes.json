@@ -44,6 +44,18 @@
     }
   },
   {
+    "hash": "#/roll/catalog",
+    "why": "whole catalog, a draw over every book",
+    "resolves": {
+      "hash": "#/roll/catalog",
+      "tab": "roll",
+      "mode": "#/roll/catalog",
+      "rows": 0,
+      "printCards": 0,
+      "picked": []
+    }
+  },
+  {
     "hash": "#/roll/wondrous_environments",
     "why": "Wondrous",
     "resolves": {

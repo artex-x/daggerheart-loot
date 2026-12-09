@@ -21,6 +21,7 @@ RootWebArea "The Dragon's Vault - Генератор лута Daggerheart" [url=
     navigation "Режим броска"
       link "Обычные правила" [url=/roll/std]
       link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
       button "The Dragon's Vault" [haspopup=dialog]
     button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=true]
@@ -63,6 +64,7 @@ daggerheart.com
 Бросок
 В список
 Войти
+Вся база
 Ещё
 ИИ-ассистенты
 К содержимому
@@ -100,6 +102,7 @@ RootWebArea "The Dragon's Vault - Daggerheart Loot Generator" [url=/en/roll/drag
     navigation "Roll mode"
       link "Standard rules" [url=/en/roll/std]
       link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
       button "The Dragon's Vault" [haspopup=dialog]
     button "Open on start" [pressed=false]
     button "About this book" [expanded=true]
@@ -158,4 +161,5 @@ Standard rules
 Tables
 Terms of use
 The Dragon's Vault
+Whole catalog
 daggerheart.com

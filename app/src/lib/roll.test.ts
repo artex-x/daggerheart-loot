@@ -17,6 +17,7 @@ import {
   rollLabel,
   rollNd12,
   rollPool,
+  seeded,
   type Random
 } from './roll.js';
 import type { Record_ } from './types.js';
@@ -28,6 +29,18 @@ const cycle = (...vals: number[]): Random => {
   let i = 0;
   return () => vals[i++ % vals.length] ?? 0;
 };
+
+describe('seeded', () => {
+  it('repeats the same values for one seed, in [0, 1), and differs for another', () => {
+    const a = seeded(1);
+    const b = seeded(1);
+    const first = Array.from({ length: 50 }, () => a());
+    expect(Array.from({ length: 50 }, () => b())).toEqual(first);
+    expect(first.every((v) => v >= 0 && v < 1)).toBe(true);
+    expect(new Set(first).size).toBe(50);
+    expect(seeded(2)()).not.toBe(first[0]);
+  });
+});
 
 describe('one die', () => {
   it('never falls outside its faces', () => {

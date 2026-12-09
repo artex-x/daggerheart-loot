@@ -1,0 +1,216 @@
+# #/roll/catalog ~ artifacts
+# route: #/roll/catalog
+# why: the artifact tier: three of its nine records, the lit tier word
+
+## ru :: tree
+RootWebArea "Вся база - Генератор лута Daggerheart" [url=/roll/catalog]
+  link "К содержимому" [url=/roll/catalog#main]
+  banner ""
+    link "Лут DAGGERHEART" [url=/roll/std]
+      StaticText "Лут"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=true]
+    button "EN" [pressed=false]
+    link "Войти" [url=/account]
+    navigation "Разделы"
+      link "Бросок" [url=/roll/catalog]
+      link "Таблицы" [url=/tables]
+      link "Поиск" [url=/search]
+  main ""
+    heading "Бросок" [level=1]
+    navigation "Режим броска"
+      link "Обычные правила" [url=/roll/std]
+      link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
+      button "Дополнения" [haspopup=dialog]
+    button "Открывать при запуске" [pressed=false]
+    button "Сколько предметов: На единицу меньше"
+    textbox "Сколько предметов" [value=3 multiline=false readonly=false required=false]
+    button "Сколько предметов: На единицу больше"
+    ... button x6 of 10 same-shape siblings elided
+    StaticText "СКОЛЬКО"
+    button "Любые" [pressed=true]
+    button "По типам" [pressed=false]
+    StaticText "из 9"
+    ... StaticText x31 of 35 same-shape siblings elided
+    ... button x4 of 8 same-shape siblings elided
+    button "4" [pressed=false]
+    button "Артефакты" [pressed=true]
+    button "Проклятые предметы" [pressed=false]
+    button "Источник все 14 книг, без сеттингов" [expanded=false]
+    heading "Бросок: 3 предмета" [level=2]
+    status ""
+      StaticText "Таинство Мудрецов, Пылающие Кулаки Сатурака, Контракт Нарвиков"
+    link "Таинство Мудрецов" [description=Открыть страницу url=/i/voa2_a4]
+    button "В список" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
+    link "Пылающие Кулаки Сатурака" [description=Открыть страницу url=/i/voa2_a5]
+    button "Перебросить"
+    button "В список" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
+    button "Открыть карточку"
+    link "Контракт Нарвиков" [description=Открыть страницу url=/i/voa4_a2]
+    StaticText "Проклятие Нарвиков:"
+    StaticText " «Запретное Знание» заканчивается после вашей активации. Вместо ..." [namelen=117 namehash=8f80c1e0]
+    button "Нечего перебросить: при этом выборе других нет" [disabled=true]
+    button "В список" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Страницы сайта"
+      link "Установить как приложение" [url=/pages/install.html]
+      link "Конфиденциальность" [url=/pages/privacy.html]
+      link "Условия использования" [url=/pages/terms.html]
+      link "ИИ-ассистенты" [url=/pages/ai.html]
+      link "API" [url=/pages/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+
+## ru :: controls
+1
+2
+3
+4
+API
+EN
+RU
+daggerheart.com
+Альтернативные таблицы
+Артефакты
+Бросить
+Бросок
+В список
+Войти
+Все
+Все в список
+Вся база
+Дополнения
+Ещё
+ИИ-ассистенты
+Источниквсе 14 книг, без сеттингов
+К содержимому
+Контракт Нарвиков
+Конфиденциальность
+ЛутDaggerheart
+Любые
+Нечего перебросить: при этом выборе других нет
+Обычные правила
+Открывать при запуске
+Открыть карточку
+Перебросить
+По типам
+Поиск
+Проклятые предметы
+Пылающие Кулаки Сатурака
+Сколько предметов
+Сколько предметов: На единицу больше
+Сколько предметов: На единицу меньше
+Скопировать все
+Таблицы
+Таинство Мудрецов
+Условия использования
+Установить как приложение
+
+## en :: tree
+RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
+  link "Skip to content" [url=/en/roll/catalog#main]
+  banner ""
+    link "Loot DAGGERHEART" [url=/en/roll/std]
+      StaticText "Loot"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=false]
+    button "EN" [pressed=true]
+    link "Sign in" [url=/en/account]
+    navigation "Sections"
+      link "Roll" [url=/en/roll/catalog]
+      link "Tables" [url=/en/tables]
+      link "Search" [url=/en/search]
+  main ""
+    heading "Roll" [level=1]
+    navigation "Roll mode"
+      link "Standard rules" [url=/en/roll/std]
+      link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
+      button "Supplements" [haspopup=dialog]
+    button "Open on start" [pressed=false]
+    button "How many items: One lower"
+    textbox "How many items" [value=3 multiline=false readonly=false required=false]
+    button "How many items: One higher"
+    ... button x6 of 10 same-shape siblings elided
+    StaticText "HOW MANY"
+    button "Any" [pressed=true]
+    button "By type" [pressed=false]
+    StaticText "of 9"
+    ... StaticText x31 of 35 same-shape siblings elided
+    ... button x4 of 8 same-shape siblings elided
+    button "4" [pressed=false]
+    button "Artifacts" [pressed=true]
+    button "Cursed objects" [pressed=false]
+    button "Source all 14 books, no frames" [expanded=false]
+    heading "Roll: 3 items" [level=2]
+    status ""
+      StaticText "Sacrament of Sages, Saturak's Flaming Fists, Narvik Contract"
+    link "Sacrament of Sages" [description=Open page url=/i/en/voa2_a4]
+    button "Add to list" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
+    link "Saturak's Flaming Fists" [description=Open page url=/i/en/voa2_a5]
+    button "Reroll"
+    button "Add to list" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
+    button "Open card"
+    link "Narvik Contract" [description=Open page url=/i/en/voa4_a2]
+    StaticText "Narvik Curse:"
+    StaticText " Forbidden Knowledge ends after your spotlight. Rather than cost..." [namelen=117 namehash=a2f3c6a9]
+    button "Nothing to reroll: no other record matches" [disabled=true]
+    button "Add to list" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Site pages"
+      link "Install as an app" [url=/pages/en/install.html]
+      link "Privacy" [url=/pages/en/privacy.html]
+      link "Terms of use" [url=/pages/en/terms.html]
+      link "AI assistants" [url=/pages/en/ai.html]
+      link "API" [url=/pages/en/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+
+## en :: controls
+1
+2
+3
+4
+AI assistants
+API
+Add to list
+All
+All to a list
+Alternate tables
+Any
+Artifacts
+By type
+Copy all
+Cursed objects
+EN
+How many items
+How many items: One higher
+How many items: One lower
+Install as an app
+LootDaggerheart
+More
+Narvik Contract
+Nothing to reroll: no other record matches
+Open card
+Open on start
+Privacy
+RU
+Reroll
+Roll
+Sacrament of Sages
+Saturak's Flaming Fists
+Search
+Sign in
+Skip to content
+Sourceall 14 books, no frames
+Standard rules
+Supplements
+Tables
+Terms of use
+Whole catalog
+daggerheart.com

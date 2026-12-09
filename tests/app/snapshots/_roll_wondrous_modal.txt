@@ -30,6 +30,7 @@ daggerheart.com
 Бросок
 В список
 Войти
+Вся база
 Ещё
 Закрыть
 ИИ-ассистенты
@@ -97,5 +98,6 @@ Skip to content
 Standard rules
 Tables
 Terms of use
+Whole catalog
 Wondrous Environments
 daggerheart.com

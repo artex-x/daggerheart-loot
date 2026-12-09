@@ -36,9 +36,21 @@
     onpicked?: (() => void) | undefined;
     /** Row `share`: `sm` on a roll result's row. */
     size?: 'md' | 'sm';
+    /** Row `menu`: «Поделиться» leads the copies, where the row holds another action in its
+     *  place (a «Вся база» result's «Перебросить»). */
+    withShare?: boolean;
   }
 
-  const { app, index, it, row, extra, onpicked, size = 'md' }: Props = $props();
+  const {
+    app,
+    index,
+    it,
+    row,
+    extra,
+    onpicked,
+    size = 'md',
+    withShare = false
+  }: Props = $props();
 
   const t = $derived(app.t);
   /* A homebrew item's link is its preview link (its `#/h/` address in a build with no
@@ -169,6 +181,7 @@
   }
 
   const menuItems = $derived<MenuItem[]>([
+    ...(withShare ? [{ icon: 'share' as const, label: t.share, run: send }] : []),
     { icon: 'copy', label: t.copyText, run: copyText },
     { icon: 'copy', label: t.copyName, run: copyName },
     ...(hasImage ? [{ icon: 'image' as const, label: t.copyImg, run: copyImage }] : []),

@@ -1,6 +1,7 @@
 <script lang="ts">
   /* The add sheet of the share page: the bar's «В список» (the ticked entries with their
-     taken counts) and an accepted request's toast (the lines as sent) both open it. The
+     taken counts) and an accepted request's toast (the lines as sent) both open it, and
+     «Все в список» of a «Вся база» draw (one of each record, nothing carried). The
      reader chooses the list each time, sees what the add does, and presses «Добавить»
      (docs/specs/FEATURES.md, "Purchase requests: the send"). Everything here is component
      state and starts fresh at each opening: nothing reaches the browser's storage. */
@@ -36,6 +37,7 @@
   const t = $derived(app.t);
   const store = $derived(app.cloudLists);
   const taken = $derived(source.kind === 'taken' ? source : null);
+  const draw = $derived(source.kind === 'draw' ? source : null);
 
   /* The lines and what each carries: the bar's ticked entries at their taken counts, or the
      request as it was sent. */
@@ -45,23 +47,29 @@
   const lines = $derived(
     taken
       ? taken.lines
-      : ids.map((id) => ({ item: id, qty: takenQty(metaOf(id), app.picked.get(id)) }))
+      : draw
+        ? draw.ids.map((id) => ({ item: id, qty: 1 }))
+        : ids.map((id) => ({ item: id, qty: takenQty(metaOf(id), app.picked.get(id)) }))
   );
   const carry = $derived<Readonly<Record<string, ListEntryMeta>>>(
     taken
       ? taken.carry
-      : Object.fromEntries(
-          lines.map(
-            (l) => [l.item, { ...metaOf(l.item), qty: l.qty }] as [string, ListEntryMeta]
+      : draw
+        ? Object.fromEntries(draw.ids.map((id) => [id, {}] as [string, ListEntryMeta]))
+        : Object.fromEntries(
+            lines.map(
+              (l) => [l.item, { ...metaOf(l.item), qty: l.qty }] as [string, ListEntryMeta]
+            )
           )
-        )
   );
   const pieces = $derived(lines.reduce((n, l) => n + l.qty, 0));
   const lead = $derived(
-    (taken ? t.addSheetLeadTaken : t.addSheetLeadSel).replace(
-      '%s',
-      countPiecesText(lines.length, pieces, t.itemsN, app.lang, t)
-    )
+    draw
+      ? t.addSheetLeadDraw.replace('%s', plural(lines.length, t.itemsN, app.lang))
+      : (taken ? t.addSheetLeadTaken : t.addSheetLeadSel).replace(
+          '%s',
+          countPiecesText(lines.length, pieces, t.itemsN, app.lang, t)
+        )
   );
 
   /* The account's lists, newest first. */
@@ -186,6 +194,13 @@
   const barButton = (): HTMLElement | null =>
     document.querySelector<HTMLElement>('.selbarwrap .seldrop > .btn');
 
+  /* Rule 20 for a draw: the control that held «Все в список» - the picker row's «Ещё» up to
+     760 px, the results line's button from 761 px. */
+  const drawButton = (): HTMLElement | null =>
+    document.querySelector<HTMLElement>(
+      app.band === 'narrow' ? '.pickrow .morewrap > .btn' : '.rp .reshead .btn'
+    );
+
   /* Escape, «Закрыть», the scrim and «Отмена»: no add. An offer's toast comes back and takes
      the focus; the bar's sheet returns the focus to «В список». */
   function close(): void {
@@ -198,7 +213,7 @@
           document.querySelector<HTMLElement>('.toast.page .toast-act') ??
           document.getElementById('main')
         )?.focus();
-      } else (barButton() ?? document.getElementById('main'))?.focus();
+      } else ((draw ? drawButton() : barButton()) ?? document.getElementById('main'))?.focus();
     });
   }
 
@@ -239,6 +254,7 @@
     const sent = lines;
     const sentCarry = carry;
     const fromBar = source.kind === 'sel';
+    const fromDraw = source.kind === 'draw';
     app.closeAddSheet('added');
     app.say(text);
     /* After an add from the bar, signed in and not the owner: «Сообщить владельцу?» or the
@@ -251,7 +267,10 @@
     void tick().then(() => {
       const now = document.activeElement;
       if (now && now !== document.body && now.isConnected) return;
-      ((fromBar ? barButton() : null) ?? document.getElementById('main'))?.focus();
+      (
+        (fromBar ? barButton() : fromDraw ? drawButton() : null) ??
+        document.getElementById('main')
+      )?.focus();
     });
   }
 
@@ -373,17 +392,20 @@
           {/if}
         </div>
       {/if}
-      <Button
-        variant="bare"
-        size="sm"
-        caret
-        expanded={copyOpen}
-        controls="addsheet-copy"
-        onclick={() => {
-          copyOpen = !copyOpen;
-        }}>{t.addSheetCopy}</Button
-      >
-      {#if copyOpen}
+      <!-- A draw carries no price and no note: nothing to choose. -->
+      {#if !draw}
+        <Button
+          variant="bare"
+          size="sm"
+          caret
+          expanded={copyOpen}
+          controls="addsheet-copy"
+          onclick={() => {
+            copyOpen = !copyOpen;
+          }}>{t.addSheetCopy}</Button
+        >
+      {/if}
+      {#if copyOpen && !draw}
         <div id="addsheet-copy" class="toggles">
           <label><input type="checkbox" bind:checked={copyPrice} />{t.addSheetCopyPrice}</label>
           <label><input type="checkbox" bind:checked={copyNote} />{t.addSheetCopyNote}</label>

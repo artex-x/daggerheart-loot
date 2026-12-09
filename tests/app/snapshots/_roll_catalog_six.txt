@@ -1,0 +1,230 @@
+# #/roll/catalog ~ six
+# route: #/roll/catalog
+# why: six records of «Любые»: row faces in type order and the two set actions
+
+## ru :: tree
+RootWebArea "Вся база - Генератор лута Daggerheart" [url=/roll/catalog]
+  link "К содержимому" [url=/roll/catalog#main]
+  banner ""
+    link "Лут DAGGERHEART" [url=/roll/std]
+      StaticText "Лут"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=true]
+    button "EN" [pressed=false]
+    link "Войти" [url=/account]
+    navigation "Разделы"
+      link "Бросок" [url=/roll/catalog]
+      link "Таблицы" [url=/tables]
+      link "Поиск" [url=/search]
+  main ""
+    heading "Бросок" [level=1]
+    navigation "Режим броска"
+      link "Обычные правила" [url=/roll/std]
+      link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
+      button "Дополнения" [haspopup=dialog]
+    button "Открывать при запуске" [pressed=false]
+    button "Сколько предметов: На единицу меньше"
+    textbox "Сколько предметов" [value=6 multiline=false readonly=false required=false]
+    button "Сколько предметов: На единицу больше"
+    ... button x13 of 17 same-shape siblings elided
+    StaticText "СКОЛЬКО"
+    button "Любые" [pressed=true]
+    button "По типам" [pressed=false]
+    StaticText "из 1274"
+    ... StaticText x39 of 43 same-shape siblings elided
+    button "Все" [pressed=true]
+    ... button x4 of 8 same-shape siblings elided
+    button "Артефакты" [pressed=false]
+    button "Проклятые предметы" [pressed=false]
+    button "Источник все 14 книг, без сеттингов" [expanded=false]
+    heading "Бросок: 6 предметов" [level=2]
+    status ""
+      StaticText "Хладноклинок, Лунносеменной Фонарь, Хвост Чёрного Кота, Отвадите..." [namelen=111 namehash=9b5460b3]
+    link "Хладноклинок" [description=Открыть страницу url=/i/dve11]
+    button "В список" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
+    link "Лунносеменной Фонарь" [description=Открыть страницу url=/i/cm86]
+    ... button x3 of 7 same-shape siblings elided
+    button "Ещё" [expanded=false haspopup=menu]
+    link "Хвост Чёрного Кота" [description=Открыть страницу url=/i/dv9]
+    ... button x2 of 6 same-shape siblings elided
+    link "Отвадитель Жуков" [description=Открыть страницу url=/i/w12]
+    link "Капюшон Туманного Покрова" [description=Открыть страницу url=/i/w106]
+    button "В список" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
+    button "Открыть карточку"
+    link "Фляга Мощи" [description=Открыть страницу url=/i/ff2]
+    StaticText "отметить Стресс"
+    StaticText ", чтобы поразить все цели в пределах Средней дистанции"
+    button "Перебросить"
+    button "В список" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Страницы сайта"
+      link "Установить как приложение" [url=/pages/install.html]
+      link "Конфиденциальность" [url=/pages/privacy.html]
+      link "Условия использования" [url=/pages/terms.html]
+      link "ИИ-ассистенты" [url=/pages/ai.html]
+      link "API" [url=/pages/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+
+## ru :: controls
+1
+2
+3
+4
+API
+EN
+RU
+daggerheart.com
+Альтернативные таблицы
+Артефакты
+Бросить
+Бросок
+В список
+Войти
+Все
+Все в список
+Вся база
+Дополнения
+Ещё
+ИИ-ассистенты
+Источниквсе 14 книг, без сеттингов
+К содержимому
+Капюшон Туманного Покрова
+Конфиденциальность
+Лунносеменной Фонарь
+ЛутDaggerheart
+Любые
+Обычные правила
+Отвадитель Жуков
+Открывать при запуске
+Открыть карточку
+Перебросить
+По типам
+Поиск
+Проклятые предметы
+Сколько предметов
+Сколько предметов: На единицу больше
+Сколько предметов: На единицу меньше
+Скопировать все
+Таблицы
+Условия использования
+Установить как приложение
+Фляга Мощи
+Хвост Чёрного Кота
+Хладноклинок
+
+## en :: tree
+RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
+  link "Skip to content" [url=/en/roll/catalog#main]
+  banner ""
+    link "Loot DAGGERHEART" [url=/en/roll/std]
+      StaticText "Loot"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=false]
+    button "EN" [pressed=true]
+    link "Sign in" [url=/en/account]
+    navigation "Sections"
+      link "Roll" [url=/en/roll/catalog]
+      link "Tables" [url=/en/tables]
+      link "Search" [url=/en/search]
+  main ""
+    heading "Roll" [level=1]
+    navigation "Roll mode"
+      link "Standard rules" [url=/en/roll/std]
+      link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
+      button "Supplements" [haspopup=dialog]
+    button "Open on start" [pressed=false]
+    button "How many items: One lower"
+    textbox "How many items" [value=6 multiline=false readonly=false required=false]
+    button "How many items: One higher"
+    ... button x13 of 17 same-shape siblings elided
+    StaticText "HOW MANY"
+    button "Any" [pressed=true]
+    button "By type" [pressed=false]
+    StaticText "of 1274"
+    ... StaticText x39 of 43 same-shape siblings elided
+    button "All" [pressed=true]
+    ... button x4 of 8 same-shape siblings elided
+    button "Artifacts" [pressed=false]
+    button "Cursed objects" [pressed=false]
+    button "Source all 14 books, no frames" [expanded=false]
+    heading "Roll: 6 items" [level=2]
+    status ""
+      StaticText "Chillblade, Moonseed Lantern, Black Cat's Tail, Big Bug Begone, ..." [namelen=95 namehash=8c4b99fa]
+    link "Chillblade" [description=Open page url=/i/en/dve11]
+    button "Add to list" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
+    link "Moonseed Lantern" [description=Open page url=/i/en/cm86]
+    ... button x3 of 7 same-shape siblings elided
+    button "More" [expanded=false haspopup=menu]
+    link "Black Cat's Tail" [description=Open page url=/i/en/dv9]
+    ... button x2 of 6 same-shape siblings elided
+    link "Big Bug Begone" [description=Open page url=/i/en/w12]
+    link "Veilshroud Hood" [description=Open page url=/i/en/w106]
+    button "Add to list" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
+    button "Open card"
+    link "Flask of Might" [description=Open page url=/i/en/ff2]
+    StaticText "mark a Stress"
+    StaticText " to hit all targets within Close range"
+    button "Reroll"
+    button "Add to list" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Site pages"
+      link "Install as an app" [url=/pages/en/install.html]
+      link "Privacy" [url=/pages/en/privacy.html]
+      link "Terms of use" [url=/pages/en/terms.html]
+      link "AI assistants" [url=/pages/en/ai.html]
+      link "API" [url=/pages/en/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+
+## en :: controls
+1
+2
+3
+4
+AI assistants
+API
+Add to list
+All
+All to a list
+Alternate tables
+Any
+Artifacts
+Big Bug Begone
+Black Cat's Tail
+By type
+Chillblade
+Copy all
+Cursed objects
+EN
+Flask of Might
+How many items
+How many items: One higher
+How many items: One lower
+Install as an app
+LootDaggerheart
+Moonseed Lantern
+More
+Open card
+Open on start
+Privacy
+RU
+Reroll
+Roll
+Search
+Sign in
+Skip to content
+Sourceall 14 books, no frames
+Standard rules
+Supplements
+Tables
+Terms of use
+Veilshroud Hood
+Whole catalog
+daggerheart.com

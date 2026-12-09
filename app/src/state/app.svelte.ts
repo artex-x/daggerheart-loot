@@ -157,9 +157,13 @@ export type ToastAction =
   | { label: Msg; go: () => void }
   | { label: Msg; open: () => void };
 
-/** What the add sheet adds: the share bar's ticked entries, or the lines of an accepted
- *  request (docs/specs/FEATURES.md, "Purchase requests: the send"). Memory only. */
-export type AddSheetSource = { kind: 'sel' } | ({ kind: 'taken' } & TakenSource);
+/** What the add sheet adds: the share bar's ticked entries, the lines of an accepted
+ *  request (docs/specs/FEATURES.md, "Purchase requests: the send"), or the records of a
+ *  «Вся база» draw, one of each. Memory only. */
+export type AddSheetSource =
+  | { kind: 'sel' }
+  | ({ kind: 'taken' } & TakenSource)
+  | { kind: 'draw'; ids: readonly string[] };
 
 /** Off `showToast` in app.js: a plain notice, an error (`role=alert`), or one
  *  with an action - each its own duration, decided by `toastMs` below. */
@@ -506,6 +510,9 @@ export class AppState {
   /** The add sheet that is open, or null: the share bar's «В список» and the accepted
    *  request's toast open it. One at a time; memory only (docs/specs/STATE.md). */
   addSheet = $state.raw<AddSheetSource | null>(null);
+  /** The records of a «Вся база» draw that a sign-in return brings back, until the page
+   *  shows them (docs/specs/STATE.md, `dhloot.auth.return`). */
+  drawReturn = $state.raw<readonly string[] | null>(null);
   /* The accepted request's toast while its add sheet is open: the toast and the time it had
      left. It returns when the sheet closes with no add, and is dropped by an add. */
   #parked: { said: Said; left: number } | null = null;
@@ -1662,6 +1669,16 @@ export class AppState {
     if (action.do === 'print') {
       this.#pending = null;
       void this.#makePrint(action.entries, action.cut ?? 0);
+      return;
+    }
+    if (action.do === 'addDraw') {
+      this.#pending = null;
+      /* A record the catalog no longer holds is dropped; the page shows the rest. */
+      const ids = action.ids.filter((id) => this.index?.byId.has(id));
+      if (this.route.kind !== 'section' || this.route.section !== 'roll/catalog') return;
+      if (!ids.length) return;
+      this.drawReturn = ids;
+      this.openAddSheet({ kind: 'draw', ids });
       return;
     }
     /* `saveList` saves the open share link's list; on any other page, an old `#/l/` one

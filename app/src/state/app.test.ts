@@ -2290,6 +2290,34 @@ describe('account lists', () => {
     app.stop();
   });
 
+  it('brings a draw back after sign-in, unknown records dropped, and opens its add sheet', async () => {
+    const { app } = started(fakeCloud(SEED), '#/roll/catalog');
+    await flush();
+    app.askSignIn({
+      hash: '#/roll/catalog',
+      action: { do: 'addDraw', ids: ['ci1', 'gone1', 'q1'] }
+    });
+    await app.signIn('google');
+    await flush();
+    expect(app.hash).toBe('#/roll/catalog');
+    expect(app.drawReturn).toEqual(['ci1', 'q1']);
+    expect(app.addSheet).toEqual({ kind: 'draw', ids: ['ci1', 'q1'] });
+    app.stop();
+  });
+
+  it('drops a draw that a provider redirect brings back to another page', async () => {
+    const action = { do: 'addDraw' as const, ids: ['ci1'] };
+    const cloud = fakeCloud(SEED, 'gm1', {
+      returned: { kind: 'signIn', provider: 'google', result: { ok: true }, action }
+    });
+    const { app } = started(cloud, '#/tables/eq_weapon');
+    await flush();
+    await flush();
+    expect(app.drawReturn).toBeNull();
+    expect(app.addSheet).toBeNull();
+    app.stop();
+  });
+
   it('stays on the account page after a sign-in no prompt started', async () => {
     const { app } = started(fakeCloud(SEED), '#/account');
     await flush();

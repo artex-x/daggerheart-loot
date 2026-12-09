@@ -29,7 +29,7 @@ const ru = {
   /* The header's wordmark. It follows the language in the header only; the tab
      title, the manifest and the static pages keep their own names. */
   brandWord: 'Лут',
-  /* The first job of the header: a group of fourteen roll pages with no heading of its own. */
+  /* The first job of the header: a group of fifteen roll pages with no heading of its own. */
   jobRoll: 'Бросок',
 
   /* The sections, in `SECTIONS` order. */
@@ -178,6 +178,36 @@ const ru = {
   bumpRare: 'Поднять до Редкой',
   bumpVeryRare: 'Поднять до Очень редкой',
   bumpLegendary: 'Поднять до Легендарной',
+
+  /* «Вся база»: a draw of several records over the whole catalog. */
+  pageCatalog: 'Вся база',
+  drawHow: 'Сколько',
+  drawAny: 'Любые',
+  drawByType: 'По типам',
+  /* The counter's name: the number on screen carries no unit (owner, 2026-12-03). */
+  drawCount: 'Сколько предметов',
+  drawBooks: 'Книги',
+  drawOf: 'из %d',
+  drawNone: 'нет при этом выборе',
+  drawOwnN: '%n подходит|%n подходят|%n подходят',
+  /* A colon, unlike `rollHead`: a draw has no row number. */
+  drawHead: 'Бросок: %s',
+  drawHeadNone: 'Бросок: ничего',
+  setUpN: 'Настроить · %d',
+  drawTier: 'Ранг %s',
+  drawTiers: 'Ранги %s',
+  reroll: 'Перебросить',
+  rerollNone: 'Нечего перебросить: при этом выборе других нет',
+  rerolled: 'Переброшено: %s',
+  drawAllToList: 'Все в список',
+  drawCopyAll: 'Скопировать все',
+  drawCopied: 'Скопировано предметов: %d',
+  drawEmpty: 'Нечего бросать',
+  drawEmptySub: 'При этом ранге и источнике ничего нет.',
+  drawChange: 'Изменить, что бросить',
+  drawBooksN: '%n книга|%n книги|%n книг',
+  drawSrcAll: 'все %s, без сеттингов',
+  drawSrcPlus: '%s + %s',
 
   voaSection: 'Раздел книги',
   voaArtifact: 'Артефакты',
@@ -1141,6 +1171,7 @@ const ru = {
      "Purchase requests: the send"). */
   addSheetLeadSel: 'Добавится выбранное: %s',
   addSheetLeadTaken: 'Владелец принял запрос: %s',
+  addSheetLeadDraw: 'Добавится бросок: %s',
   addSheetList: 'Список',
   addSheetChoose: 'Выберите список, чтобы увидеть, что изменится.',
   addSheetSummary: 'Добавится: %s',
@@ -1358,6 +1389,33 @@ const en: Dict = {
   bumpRare: 'Bump to Rare',
   bumpVeryRare: 'Bump to Very rare',
   bumpLegendary: 'Bump to Legendary',
+
+  pageCatalog: 'Whole catalog',
+  drawHow: 'How many',
+  drawAny: 'Any',
+  drawByType: 'By type',
+  drawCount: 'How many items',
+  drawBooks: 'Books',
+  drawOf: 'of %d',
+  drawNone: 'none for this choice',
+  drawOwnN: '%n matches|%n match',
+  drawHead: 'Roll: %s',
+  drawHeadNone: 'Roll: nothing',
+  setUpN: 'Set up · %d',
+  drawTier: 'Tier %s',
+  drawTiers: 'Tiers %s',
+  reroll: 'Reroll',
+  rerollNone: 'Nothing to reroll: no other record matches',
+  rerolled: 'Rerolled: %s',
+  drawAllToList: 'All to a list',
+  drawCopyAll: 'Copy all',
+  drawCopied: 'Items copied: %d',
+  drawEmpty: 'Nothing to roll',
+  drawEmptySub: 'Nothing matches this tier and source.',
+  drawChange: 'Change what to roll',
+  drawBooksN: '%n book|%n books',
+  drawSrcAll: 'all %s, no frames',
+  drawSrcPlus: '%s + %s',
 
   voaSection: 'Section',
   voaArtifact: 'Artifacts',
@@ -2237,6 +2295,7 @@ const en: Dict = {
   requestNotInList: 'not in the list',
   addSheetLeadSel: 'Adding the selection: %s',
   addSheetLeadTaken: 'The owner applied the request: %s',
+  addSheetLeadDraw: 'Adding the roll: %s',
   addSheetList: 'List',
   addSheetChoose: 'Choose a list to see what changes.',
   addSheetSummary: 'Adding: %s',
@@ -2331,6 +2390,7 @@ export function dict(lang: Lang): Dict {
 export const SECTION_LABEL: Record<Section, keyof Dict> = {
   'roll/std': 'pageStd',
   'roll/alt': 'pageAlt',
+  'roll/catalog': 'pageCatalog',
   'roll/wondrous': 'pageWondrous',
   'roll/dread': 'pageDread',
   'roll/voa': 'voa',

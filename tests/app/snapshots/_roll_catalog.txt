@@ -1,0 +1,192 @@
+# #/roll/catalog
+# route: #/roll/catalog
+# why: the whole catalog on arrival: one random record, the count at 1
+
+## ru :: tree
+RootWebArea "Вся база - Генератор лута Daggerheart" [url=/roll/catalog]
+  link "К содержимому" [url=/roll/catalog#main]
+  banner ""
+    link "Лут DAGGERHEART" [url=/roll/std]
+      StaticText "Лут"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=true]
+    button "EN" [pressed=false]
+    link "Войти" [url=/account]
+    navigation "Разделы"
+      link "Бросок" [url=/roll/catalog]
+      link "Таблицы" [url=/tables]
+      link "Поиск" [url=/search]
+  main ""
+    heading "Бросок" [level=1]
+    navigation "Режим броска"
+      link "Обычные правила" [url=/roll/std]
+      link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
+      button "Дополнения" [haspopup=dialog]
+    button "Открывать при запуске" [pressed=false]
+    button "Сколько предметов: На единицу меньше" [disabled=true]
+    textbox "Сколько предметов" [value=1 multiline=false readonly=false required=false]
+    button "Сколько предметов: На единицу больше"
+    button "Бросить"
+    StaticText "СКОЛЬКО"
+    button "Любые" [pressed=true]
+    button "По типам" [pressed=false]
+    StaticText "из 1274"
+    ... StaticText x3 of 7 same-shape siblings elided
+    button "Все" [pressed=true]
+    ... button x4 of 8 same-shape siblings elided
+    button "Артефакты" [pressed=false]
+    button "Проклятые предметы" [pressed=false]
+    button "Источник все 14 книг, без сеттингов" [expanded=false]
+    heading "Бросок: 1 предмет" [level=2]
+    status ""
+      StaticText "Флейта Транспозиции"
+    button "Открыть карточку"
+    StaticText "THE DRAGON'S VAULT"
+    link "Флейта Транспозиции" [description=Открыть страницу url=/i/dv29]
+    StaticText "Чтобы сыграть на этой флейте, совершите Бросок Влияния (12). При..." [namelen=233 namehash=10f2a52f]
+    button "Перебросить"
+    button "В список" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Страницы сайта"
+      link "Установить как приложение" [url=/pages/install.html]
+      link "Конфиденциальность" [url=/pages/privacy.html]
+      link "Условия использования" [url=/pages/terms.html]
+      link "ИИ-ассистенты" [url=/pages/ai.html]
+      link "API" [url=/pages/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+
+## ru :: controls
+1
+2
+3
+4
+API
+EN
+RU
+daggerheart.com
+Альтернативные таблицы
+Артефакты
+Бросить
+Бросок
+В список
+Войти
+Все
+Вся база
+Дополнения
+Ещё
+ИИ-ассистенты
+Источниквсе 14 книг, без сеттингов
+К содержимому
+Конфиденциальность
+ЛутDaggerheart
+Любые
+Обычные правила
+Открывать при запуске
+Открыть карточку
+Перебросить
+По типам
+Поиск
+Проклятые предметы
+Сколько предметов
+Сколько предметов: На единицу больше
+Сколько предметов: На единицу меньше
+Таблицы
+Условия использования
+Установить как приложение
+Флейта Транспозиции
+
+## en :: tree
+RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
+  link "Skip to content" [url=/en/roll/catalog#main]
+  banner ""
+    link "Loot DAGGERHEART" [url=/en/roll/std]
+      StaticText "Loot"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=false]
+    button "EN" [pressed=true]
+    link "Sign in" [url=/en/account]
+    navigation "Sections"
+      link "Roll" [url=/en/roll/catalog]
+      link "Tables" [url=/en/tables]
+      link "Search" [url=/en/search]
+  main ""
+    heading "Roll" [level=1]
+    navigation "Roll mode"
+      link "Standard rules" [url=/en/roll/std]
+      link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
+      button "Supplements" [haspopup=dialog]
+    button "Open on start" [pressed=false]
+    button "How many items: One lower" [disabled=true]
+    textbox "How many items" [value=1 multiline=false readonly=false required=false]
+    button "How many items: One higher"
+    button "Roll"
+    StaticText "HOW MANY"
+    button "Any" [pressed=true]
+    button "By type" [pressed=false]
+    StaticText "of 1274"
+    ... StaticText x3 of 7 same-shape siblings elided
+    button "All" [pressed=true]
+    ... button x4 of 8 same-shape siblings elided
+    button "Artifacts" [pressed=false]
+    button "Cursed objects" [pressed=false]
+    button "Source all 14 books, no frames" [expanded=false]
+    heading "Roll: 1 item" [level=2]
+    status ""
+      StaticText "Flute of Transposition"
+    button "Open card"
+    StaticText "THE DRAGON'S VAULT"
+    link "Flute of Transposition" [description=Open page url=/i/en/dv29]
+    StaticText "You can play this flute by making a Presence Roll (12). On a suc..." [namelen=194 namehash=a21fe58b]
+    button "Reroll"
+    button "Add to list" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Site pages"
+      link "Install as an app" [url=/pages/en/install.html]
+      link "Privacy" [url=/pages/en/privacy.html]
+      link "Terms of use" [url=/pages/en/terms.html]
+      link "AI assistants" [url=/pages/en/ai.html]
+      link "API" [url=/pages/en/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+
+## en :: controls
+1
+2
+3
+4
+AI assistants
+API
+Add to list
+All
+Alternate tables
+Any
+Artifacts
+By type
+Cursed objects
+EN
+Flute of Transposition
+How many items
+How many items: One higher
+How many items: One lower
+Install as an app
+LootDaggerheart
+More
+Open card
+Open on start
+Privacy
+RU
+Reroll
+Roll
+Search
+Sign in
+Skip to content
+Sourceall 14 books, no frames
+Standard rules
+Supplements
+Tables
+Terms of use
+Whole catalog
+daggerheart.com

@@ -1,0 +1,214 @@
+# #/roll/catalog ~ empty
+# route: #/roll/catalog
+# why: nothing to draw: cursed objects from Core only, the plate and a disabled «Бросить»
+
+## ru :: tree
+RootWebArea "Вся база - Генератор лута Daggerheart" [url=/roll/catalog]
+  link "К содержимому" [url=/roll/catalog#main]
+  banner ""
+    link "Лут DAGGERHEART" [url=/roll/std]
+      StaticText "Лут"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=true]
+    button "EN" [pressed=false]
+    link "Войти" [url=/account]
+    navigation "Разделы"
+      link "Бросок" [url=/roll/catalog]
+      link "Таблицы" [url=/tables]
+      link "Поиск" [url=/search]
+  main ""
+    heading "Бросок" [level=1]
+    navigation "Режим броска"
+      link "Обычные правила" [url=/roll/std]
+      link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
+      button "Дополнения" [haspopup=dialog]
+    button "Открывать при запуске" [pressed=false]
+    button "Сколько предметов: На единицу меньше" [disabled=true]
+    textbox "Сколько предметов" [value=0 multiline=false readonly=false required=false]
+    button "Сколько предметов: На единицу больше" [disabled=true]
+    button "Бросить" [disabled=true]
+    StaticText "СКОЛЬКО"
+    button "Любые" [pressed=true]
+    button "По типам" [pressed=false]
+    StaticText "нет при этом выборе"
+    ... StaticText x3 of 7 same-shape siblings elided
+    ... button x22 of 26 same-shape siblings elided
+    button "Проклятые предметы" [pressed=true]
+    button "Источник Core" [expanded=true]
+    button "Core" [pressed=true]
+    button "Тёмное сердце Андалурии" [pressed=false]
+    button "Материнская Плата" [pressed=false]
+    heading "Бросок: ничего" [level=2]
+    status ""
+      StaticText "Флейта Транспозиции"
+    StaticText "Нечего бросать"
+    StaticText "При этом ранге и источнике ничего нет."
+    button "Изменить, что бросить"
+  contentinfo ""
+    navigation "Страницы сайта"
+      link "Установить как приложение" [url=/pages/install.html]
+      link "Конфиденциальность" [url=/pages/privacy.html]
+      link "Условия использования" [url=/pages/terms.html]
+      link "ИИ-ассистенты" [url=/pages/ai.html]
+      link "API" [url=/pages/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+
+## ru :: controls
+1
+2
+3
+4
+API
+Arazo's Artifacts
+Core
+Dread GM Toolbox
+EN
+Escape the Veiled Halls
+Fitzgibbon's Antiques & Oddities
+Formidable Flasks
+Hope & Fear
+Many Worlds Tavern
+Pistolheart
+RU
+The Dragon's Vault
+The Last Round Table
+Vault of Ages
+Wondrous Environments
+daggerheart.com
+Альтернативные таблицы
+Артефакты
+Бросить
+Бросок
+Войти
+Все
+Вся база
+Дополнения
+ИИ-ассистенты
+Изменить, что бросить
+ИсточникCore
+К содержимому
+Колоссы Сухоземья
+Конфиденциальность
+ЛутDaggerheart
+Любые
+Материнская Плата
+Обычные правила
+Открывать при запуске
+Пир зверей
+По типам
+Поиск
+Предметы сообществ
+Проклятые предметы
+Сколько предметов
+Сколько предметов: На единицу больше
+Сколько предметов: На единицу меньше
+Таблицы
+Тёмное сердце Андалурии
+Условия использования
+Установить как приложение
+
+## en :: tree
+RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
+  link "Skip to content" [url=/en/roll/catalog#main]
+  banner ""
+    link "Loot DAGGERHEART" [url=/en/roll/std]
+      StaticText "Loot"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=false]
+    button "EN" [pressed=true]
+    link "Sign in" [url=/en/account]
+    navigation "Sections"
+      link "Roll" [url=/en/roll/catalog]
+      link "Tables" [url=/en/tables]
+      link "Search" [url=/en/search]
+  main ""
+    heading "Roll" [level=1]
+    navigation "Roll mode"
+      link "Standard rules" [url=/en/roll/std]
+      link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
+      button "Supplements" [haspopup=dialog]
+    button "Open on start" [pressed=false]
+    button "How many items: One lower" [disabled=true]
+    textbox "How many items" [value=0 multiline=false readonly=false required=false]
+    button "How many items: One higher" [disabled=true]
+    button "Roll" [disabled=true]
+    StaticText "HOW MANY"
+    button "Any" [pressed=true]
+    button "By type" [pressed=false]
+    StaticText "none for this choice"
+    ... StaticText x3 of 7 same-shape siblings elided
+    ... button x22 of 26 same-shape siblings elided
+    button "Cursed objects" [pressed=true]
+    button "Source Core" [expanded=true]
+    button "Core" [pressed=true]
+    button "Dark Heart of Andaluria" [pressed=false]
+    button "Motherboard" [pressed=false]
+    heading "Roll: nothing" [level=2]
+    status ""
+      StaticText "Flute of Transposition"
+    StaticText "Nothing to roll"
+    StaticText "Nothing matches this tier and source."
+    button "Change what to roll"
+  contentinfo ""
+    navigation "Site pages"
+      link "Install as an app" [url=/pages/en/install.html]
+      link "Privacy" [url=/pages/en/privacy.html]
+      link "Terms of use" [url=/pages/en/terms.html]
+      link "AI assistants" [url=/pages/en/ai.html]
+      link "API" [url=/pages/en/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+
+## en :: controls
+1
+2
+3
+4
+AI assistants
+API
+All
+Alternate tables
+Any
+Arazo's Artifacts
+Artifacts
+Beast Feast
+By type
+Change what to roll
+Colossus of the Drylands
+Community items
+Core
+Cursed objects
+Dark Heart of Andaluria
+Dread GM Toolbox
+EN
+Escape the Veiled Halls
+Fitzgibbon's Antiques & Oddities
+Formidable Flasks
+Hope & Fear
+How many items
+How many items: One higher
+How many items: One lower
+Install as an app
+LootDaggerheart
+Many Worlds Tavern
+Motherboard
+Open on start
+Pistolheart
+Privacy
+RU
+Roll
+Search
+Sign in
+Skip to content
+SourceCore
+Standard rules
+Supplements
+Tables
+Terms of use
+The Dragon's Vault
+The Last Round Table
+Vault of Ages
+Whole catalog
+Wondrous Environments
+daggerheart.com

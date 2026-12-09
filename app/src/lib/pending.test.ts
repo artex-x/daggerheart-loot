@@ -132,3 +132,30 @@ describe('the print action', () => {
     });
   });
 });
+
+describe('the draw action', () => {
+  const ids = (n: number) => Array.from({ length: n }, (_, i) => 'q' + String(i));
+
+  it('reads 1 to 50 catalog ids in their order', () => {
+    expect(readPending({ do: 'addDraw', ids: ['w2', 'ci1'], extra: 1 })).toEqual({
+      do: 'addDraw',
+      ids: ['w2', 'ci1']
+    });
+    expect(readPending({ do: 'addDraw', ids: ids(50) })).toMatchObject({ do: 'addDraw' });
+  });
+
+  it('refuses no id, past 50, a repeat, a bad id and an own item', () => {
+    for (const bad of [
+      { do: 'addDraw' },
+      { do: 'addDraw', ids: [] },
+      { do: 'addDraw', ids: ids(51) },
+      { do: 'addDraw', ids: 'ci1' },
+      { do: 'addDraw', ids: ['ci1', 'ci1'] },
+      { do: 'addDraw', ids: ['bad id'] },
+      { do: 'addDraw', ids: [7] },
+      { do: 'addDraw', ids: ['hb_emberaxeaaaaaaaa'] }
+    ]) {
+      expect(readPending(bad), JSON.stringify(bad)).toBeNull();
+    }
+  });
+});

@@ -1,0 +1,258 @@
+# #/roll/catalog ~ by type
+# route: #/roll/catalog
+# why: «По типам»: five counters with their pools, «Бросить» alone, one of each type
+
+## ru :: tree
+RootWebArea "Вся база - Генератор лута Daggerheart" [url=/roll/catalog]
+  link "К содержимому" [url=/roll/catalog#main]
+  banner ""
+    link "Лут DAGGERHEART" [url=/roll/std]
+      StaticText "Лут"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=true]
+    button "EN" [pressed=false]
+    link "Войти" [url=/account]
+    navigation "Разделы"
+      link "Бросок" [url=/roll/catalog]
+      link "Таблицы" [url=/tables]
+      link "Поиск" [url=/search]
+  main ""
+    heading "Бросок" [level=1]
+    navigation "Режим броска"
+      link "Обычные правила" [url=/roll/std]
+      link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
+      button "Дополнения" [haspopup=dialog]
+    button "Открывать при запуске" [pressed=false]
+    button "Бросить"
+    StaticText "СКОЛЬКО"
+    button "Любые" [pressed=false]
+    button "По типам" [pressed=true]
+    StaticText "Основное оружие"
+    ... StaticText x49 of 53 same-shape siblings elided
+    button "Основное оружие: На единицу меньше"
+    textbox "Основное оружие" [value=1 multiline=false readonly=false required=false]
+    ... button x19 of 23 same-shape siblings elided
+    textbox "Вторичное оружие" [value=1 multiline=false readonly=false required=false]
+    textbox "Броня" [value=1 multiline=false readonly=false required=false]
+    textbox "Предметы" [value=1 multiline=false readonly=false required=false]
+    textbox "Расходники" [value=1 multiline=false readonly=false required=false]
+    button "Все" [pressed=true]
+    ... button x4 of 8 same-shape siblings elided
+    button "Артефакты" [pressed=false]
+    button "Проклятые предметы" [pressed=false]
+    button "Источник все 14 книг, без сеттингов" [expanded=false]
+    heading "Бросок: 5 предметов" [level=2]
+    status ""
+      StaticText "Последний Рубеж, Улучшенный Дровяной Топор, Сбруя Резонанса, Мот..." [namelen=103 namehash=7b35d47d]
+    link "Последний Рубеж" [description=Открыть страницу url=/i/voa1_t2f]
+    button "В список" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
+    link "Улучшенный Дровяной Топор" [description=Открыть страницу url=/i/ph58]
+    ... button x2 of 6 same-shape siblings elided
+    button "Ещё" [expanded=false haspopup=menu]
+    link "Сбруя Резонанса" [description=Открыть страницу url=/i/q381]
+    button "Ещё" [expanded=false haspopup=menu]
+    link "Моток Паучьего Шёлка" [description=Открыть страницу url=/i/cm66]
+    button "В список" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
+    button "Открыть карточку"
+    StaticText "WONDROUS ENVIRONMENTS"
+    link "Лепесток Эхо-Орхидеи" [description=Открыть страницу url=/i/w37]
+    StaticText "Употребление лепестка при взгляде на существо открывает его наме..." [namelen=150 namehash=62d428e2]
+    button "Перебросить"
+    button "В список" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Страницы сайта"
+      link "Установить как приложение" [url=/pages/install.html]
+      link "Конфиденциальность" [url=/pages/privacy.html]
+      link "Условия использования" [url=/pages/terms.html]
+      link "ИИ-ассистенты" [url=/pages/ai.html]
+      link "API" [url=/pages/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+
+## ru :: controls
+1
+2
+3
+4
+API
+EN
+RU
+daggerheart.com
+Альтернативные таблицы
+Артефакты
+Броня
+Броня: На единицу больше
+Броня: На единицу меньше
+Бросить
+Бросок
+В список
+Войти
+Все
+Все в список
+Вся база
+Вторичное оружие
+Вторичное оружие: На единицу больше
+Вторичное оружие: На единицу меньше
+Дополнения
+Ещё
+ИИ-ассистенты
+Источниквсе 14 книг, без сеттингов
+К содержимому
+Конфиденциальность
+Лепесток Эхо-Орхидеи
+ЛутDaggerheart
+Любые
+Моток Паучьего Шёлка
+Обычные правила
+Основное оружие
+Основное оружие: На единицу больше
+Основное оружие: На единицу меньше
+Открывать при запуске
+Открыть карточку
+Перебросить
+По типам
+Поиск
+Последний Рубеж
+Предметы
+Предметы: На единицу больше
+Предметы: На единицу меньше
+Проклятые предметы
+Расходники
+Расходники: На единицу больше
+Расходники: На единицу меньше
+Сбруя Резонанса
+Скопировать все
+Таблицы
+Улучшенный Дровяной Топор
+Условия использования
+Установить как приложение
+
+## en :: tree
+RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
+  link "Skip to content" [url=/en/roll/catalog#main]
+  banner ""
+    link "Loot DAGGERHEART" [url=/en/roll/std]
+      StaticText "Loot"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=false]
+    button "EN" [pressed=true]
+    link "Sign in" [url=/en/account]
+    navigation "Sections"
+      link "Roll" [url=/en/roll/catalog]
+      link "Tables" [url=/en/tables]
+      link "Search" [url=/en/search]
+  main ""
+    heading "Roll" [level=1]
+    navigation "Roll mode"
+      link "Standard rules" [url=/en/roll/std]
+      link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
+      button "Supplements" [haspopup=dialog]
+    button "Open on start" [pressed=false]
+    button "Roll"
+    StaticText "HOW MANY"
+    button "Any" [pressed=false]
+    button "By type" [pressed=true]
+    StaticText "Primary weapon"
+    ... StaticText x49 of 53 same-shape siblings elided
+    button "Primary weapon: One lower"
+    textbox "Primary weapon" [value=1 multiline=false readonly=false required=false]
+    ... button x19 of 23 same-shape siblings elided
+    textbox "Secondary weapon" [value=1 multiline=false readonly=false required=false]
+    textbox "Armor" [value=1 multiline=false readonly=false required=false]
+    textbox "Items" [value=1 multiline=false readonly=false required=false]
+    textbox "Consumables" [value=1 multiline=false readonly=false required=false]
+    button "All" [pressed=true]
+    ... button x4 of 8 same-shape siblings elided
+    button "Artifacts" [pressed=false]
+    button "Cursed objects" [pressed=false]
+    button "Source all 14 books, no frames" [expanded=false]
+    heading "Roll: 5 items" [level=2]
+    status ""
+      StaticText "Last Stand, Improved Wood Axe, Resonant Harness, Spider Silk Spo..." [namelen=85 namehash=23d06ee5]
+    link "Last Stand" [description=Open page url=/i/en/voa1_t2f]
+    button "Add to list" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
+    link "Improved Wood Axe" [description=Open page url=/i/en/ph58]
+    ... button x2 of 6 same-shape siblings elided
+    button "More" [expanded=false haspopup=menu]
+    link "Resonant Harness" [description=Open page url=/i/en/q381]
+    button "More" [expanded=false haspopup=menu]
+    link "Spider Silk Spool" [description=Open page url=/i/en/cm66]
+    button "Add to list" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
+    button "Open card"
+    StaticText "WONDROUS ENVIRONMENTS"
+    link "Echo Orchid Petal" [description=Open page url=/i/en/w37]
+    StaticText "Consuming a petal while looking at a creature gives you insight ..." [namelen=168 namehash=fd4cc8f7]
+    button "Reroll"
+    button "Add to list" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Site pages"
+      link "Install as an app" [url=/pages/en/install.html]
+      link "Privacy" [url=/pages/en/privacy.html]
+      link "Terms of use" [url=/pages/en/terms.html]
+      link "AI assistants" [url=/pages/en/ai.html]
+      link "API" [url=/pages/en/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+
+## en :: controls
+1
+2
+3
+4
+AI assistants
+API
+Add to list
+All
+All to a list
+Alternate tables
+Any
+Armor
+Armor: One higher
+Armor: One lower
+Artifacts
+By type
+Consumables
+Consumables: One higher
+Consumables: One lower
+Copy all
+Cursed objects
+EN
+Echo Orchid Petal
+Improved Wood Axe
+Install as an app
+Items
+Items: One higher
+Items: One lower
+Last Stand
+LootDaggerheart
+More
+Open card
+Open on start
+Primary weapon
+Primary weapon: One higher
+Primary weapon: One lower
+Privacy
+RU
+Reroll
+Resonant Harness
+Roll
+Search
+Secondary weapon
+Secondary weapon: One higher
+Secondary weapon: One lower
+Sign in
+Skip to content
+Sourceall 14 books, no frames
+Spider Silk Spool
+Standard rules
+Supplements
+Tables
+Terms of use
+Whole catalog
+daggerheart.com

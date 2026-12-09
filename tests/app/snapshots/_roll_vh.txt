@@ -21,6 +21,7 @@ RootWebArea "Escape the Veiled Halls - Генератор лута Daggerheart" 
     navigation "Режим броска"
       link "Обычные правила" [url=/roll/std]
       link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
       button "Escape the Veiled Halls" [haspopup=dialog]
     button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
@@ -62,6 +63,7 @@ daggerheart.com
 Бросок
 В список
 Войти
+Вся база
 Ещё
 ИИ-ассистенты
 К содержимому
@@ -99,6 +101,7 @@ RootWebArea "Escape the Veiled Halls - Daggerheart Loot Generator" [url=/en/roll
     navigation "Roll mode"
       link "Standard rules" [url=/en/roll/std]
       link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
       button "Escape the Veiled Halls" [haspopup=dialog]
     button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
@@ -156,4 +159,5 @@ Skip to content
 Standard rules
 Tables
 Terms of use
+Whole catalog
 daggerheart.com

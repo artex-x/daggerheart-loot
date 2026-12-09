@@ -21,6 +21,7 @@ RootWebArea "Pistolheart - Генератор лута Daggerheart" [url=/roll/p
     navigation "Режим броска"
       link "Обычные правила" [url=/roll/std]
       link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
       button "Pistolheart" [haspopup=dialog]
     button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=true]
@@ -68,6 +69,7 @@ daggerheart.com
 Бросок
 В список
 Войти
+Вся база
 Ещё
 ИИ-ассистенты
 К содержимому
@@ -105,6 +107,7 @@ RootWebArea "Pistolheart - Daggerheart Loot Generator" [url=/en/roll/pistolheart
     navigation "Roll mode"
       link "Standard rules" [url=/en/roll/std]
       link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
       button "Pistolheart" [haspopup=dialog]
     button "Open on start" [pressed=false]
     button "About this book" [expanded=true]
@@ -168,4 +171,5 @@ Tables
 Terms of use
 Volume 2
 Volume 3
+Whole catalog
 daggerheart.com

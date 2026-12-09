@@ -441,6 +441,8 @@ describe('rolls', () => {
     assert.equal(put.status, 405);
     assert.equal(put.headers.get('allow'), 'POST, OPTIONS');
     assert.equal((await post('/api/v1/rolls/zzzz', {})).status, 404);
+    /* The whole-catalog draw is the app's alone for now. */
+    assert.equal((await post('/api/v1/rolls/catalog', {})).status, 404);
     const get = await call('/api/v1/rolls/std');
     assert.equal(get.status, 405);
     await fixture('error-method-not-allowed', get);
@@ -964,7 +966,7 @@ describe('openapi.json and the parsers', () => {
     assert.throws(() => ok('table', { value: props.value.minimum - 1 }));
     assert.deepEqual(Object.keys(props).sort(), [...Object.keys(mode), 'kinds'].sort());
     for (const m of Object.values(ROLL_MODES))
-      assert.ok(['std', 'alt', 'table', 'part'].includes(m));
+      assert.ok(['std', 'alt', 'table', 'part', 'set'].includes(m));
   });
 
   it('states the rules the contract promises', () => {

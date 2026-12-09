@@ -6,14 +6,15 @@ in `CONTRACTS.md`.
 
 ## Rolling
 
-Thirteen modes. Each keeps its own input in memory only. A mode starts at its
+Fifteen modes. Each keeps its own input in memory only. A mode starts at its
 first row on every visit: a switch between two modes carries no number
-across.
+across. «Вся база» has no first row: a visit starts with one random record.
 
 | Mode | Input | Produces | State |
 |---|---|---|---|
 | Core rules | 1-60, or Nd12 for N in 1..5 | up to 4 records: item and consumable, from each picked source | `std {n, src{core,hnf}}` |
 | Alternate tables | rarity + Hope die + Fear die | 4 records | `alt {rarity, hope, fear}` |
+| Whole catalog | a count 1-10, or 0-10 per type; tier, books, frames, own items | 0-50 records, no record or line twice | `catalog {mode, n, counts, tiers, books, frames, own, results}` |
 | Wondrous Environments | 1-119 | 1 | `wond {n}` |
 | Dread GM Toolbox | 1-29 | 1 | `dread {n}` |
 | Vault of Ages | section + roll within it | 1 | `voa {k, n}` |
@@ -31,18 +32,18 @@ across.
   single item have the same chance. Its other tiers open from the card, whose «Ранг» /
   "Tier" row lists them. A rung has no `roll` (owner, 2026-11-05;
   `docs/decisions/2026-11-07-one-roll-row-per-item-an-upgrade-line-is-rolled-at-its-head.md`).
-- The fourteen roll pages share one layout (`RollPage`). Up to 760 px the `h1` and
+- The fifteen roll pages share one layout (`RollPage`). Up to 760 px the `h1` and
   the lead are read, not drawn; the picker row comes first (the mode picker and
   «Ещё»), then the roll controls; one results line holds «Бросок N» / "Roll N" and
   «Настроить» / "Set up".
   «Настроить» opens the settings over the results: the manual entry and, on the
-  two own modes, the source and type rows. «Ещё», the last control of the picker row,
+  two dice modes, the source and type rows («Вся база»: "Whole catalog" below). «Ещё», the last control of the picker row,
   holds «Скопировать все варианты» (where the roll is a choice), the pin and the help;
   its help panel opens under the row. The `h1` reads «Бросок» /
-  "Roll" at every width. From 761 px the head holds the `h1`, the three mode pills,
+  "Roll" at every width. From 761 px the head holds the `h1`, the four mode pills,
   the labeled pin and help (DESIGN.md, "The Head Order Rule"; from 761 to 999 px the
   pills take the row under them), and the lead. Only `/roll/std` and `/roll/alt` draw a
-  lead, a description of the two books they combine; the other twelve draw none, since
+  lead, a description of the two books they combine; the other thirteen draw none, since
   their pill names the book and the field label and the roll button say what to do
   (DESIGN.md, "The Clarity Rule"; owner, 2026-11-06). A 320 px pane holds the roll
   controls and the settings, and the results line beside it holds «Бросок N» and
@@ -58,8 +59,9 @@ across.
   relation line, no set line and no tier ladder, and no «Core» badge; another book
   keeps its badge. A rolled line head is no exception: its other tiers open from
   «Открыть карточку» / "Open card" (owner, 2026-11-07). Under the plate sits a row of «В список», «Поделиться» and
-  «Ещё», which holds the copies. A roll is page memory, so a sign-in from the row's
-  «В список» returns to the record's own page, with the menu open there.
+  «Ещё», which holds the copies; on «Вся база» the row is «Перебросить», «В список»
+  and «Ещё», which holds «Поделиться» first. A roll is page memory, so a sign-in from
+  the row's «В список» returns to the record's own page, with the menu open there.
 - The five dice of Core rules are plain buttons, none gold and none lit: a die is
   an action, not a choice. Each names the rarities it covers: up to 760 px two
   rows, three over two, with the count over the rarities; from 761 px a list under
@@ -107,8 +109,8 @@ across.
   one and the supplements: the homebrew group's source tabs hold the GM's own
   text, so `/tables/homebrew` alone may draw a taller row, and the supplements
   draw one tab, the picker.
-- The fourteen roll sections share the header's roll job «Бросок» / "Roll" and draw
-  the mode picker in the picker row up to 760 px and the three mode pills of the page
+- The fifteen roll sections share the header's roll job «Бросок» / "Roll" and draw
+  the mode picker in the picker row up to 760 px and the four mode pills of the page
   head from 761 px ("Chrome";
   `docs/decisions/2026-11-10-the-roll-modes-are-a-picker-row-up-to-760-px.md`, which
   amends `docs/decisions/2026-10-29-the-header-has-three-jobs-and-a-mode-row.md`). The
@@ -198,6 +200,83 @@ across.
 - A hidden status region on every roll mode names the rolled records
   (`role="status"`), so a re-roll is read out without moving focus off the
   controls. The results themselves are no live region: a menu opens inside them.
+  On «Вся база» a reroll of one card reads «Переброшено: %s» / "Rerolled: %s".
+
+### Whole catalog
+
+«Вся база» / "Whole catalog" (`/roll/catalog`, mode `set`) draws N random records from
+the whole catalog (owner, 2026-12-03;
+`docs/decisions/2026-12-03-whole-catalog-is-a-roll-mode.md`; the pools and the draw
+are `app/src/lib/catalogRoll.ts`).
+
+- The pool: every catalog record once - `allEquip` and the plain records of the tables -
+  with no starting inventory and no own item unless the reader turns them on. A record
+  with a stat block counts by its type (`eq.t`), the rest as an item or a consumable.
+  Every entry has the same weight; an upgrade line is one entry.
+- The tier of a record: the book tier where printed (`eq.tier`, or `tier` in Vault of
+  Ages), else the alternate tables' advice for its rarity (common and uncommon 1-2, rare
+  2-3, very rare and legendary 3-4), else none; a record with no tier joins only «Все»
+  (`docs/decisions/2026-12-03-the-whole-catalog-tier-is-the-book-tier-else-the-rarity-advice.md`).
+  At one picked tier the pool holds the records of that tier; at several tiers or «Все» a
+  line is one entry, shown at a random picked tier it has (an exception to the
+  2026-11-07 decision, `docs/decisions/2026-12-03-a-whole-catalog-line-shows-at-a-random-picked-tier.md`).
+- The draw is without replacement: no record and no line twice. The results are row
+  faces in type order (primary weapon, secondary weapon, armor, items, consumables), in
+  draw order within a type; one result is the tall face where it fits.
+- The first screen: the count «− N +» (`NumberField`, a bare number named «Сколько
+  предметов» / "How many items", 1-10) and the gold «Бросить» on one 40 px line, the
+  results line «Бросок: 6 предметов» / "Roll: 6 items" (a colon: a draw has no row number)
+  and «Настроить». A visit starts with «Любые · 1» and one random record (the table-side
+  single roll); there is no help panel and no typed roll number.
+- «Настроить» (over the results up to 760 px, in the 320 px pane from 761 px):
+  - «Сколько» / "How many": «Любые» / "Any" (default) or «По типам» / "By type", a neutral
+    segmented switch. «По типам» draws five counters (primary weapon, secondary weapon,
+    armor, items, consumables, 0-10 each) with their pool «из 140» / "of 140", or «нет при
+    этом выборе» / "none for this choice"; the first screen then holds «Бросить» alone,
+    and «Настроить» is lit. Each mode keeps its own counts in page memory. A counter never
+    passes 10 or its pool; a typed value past the cap commits clamped; a pool that a
+    change empties sets its counter to 0. Under «Любые» the caption names the whole pool.
+  - «Ранг» / "Tier" and «Книги» / "Books" are filter rows ("Tables and search"): «Все»
+    first, the neutral pressed default; a pick is gold; several picks are allowed; «Все»
+    clears them. The tier values: 1-4, «Артефакты», «Проклятые предметы» (the five Vault
+    of Ages cursed objects).
+  - The fold «Источник» / "Source", closed, whose summary names the choice («все 14 книг,
+    без сеттингов» / "all 14 books, no frames", «Core, Hope & Fear», «14 книг + Пир
+    зверей»), holds «Книги» (the books in book order, then «Предметы сообществ») and
+    «Сеттинги» / "Frames": one chip per frame, all off, each an opt-in toggle, gold when
+    on, no «Все» - an empty «Сеттинги» row means no frame, unlike the «Источник» rows of
+    the equipment tables and the share page, where «Все» covers the frames
+    (`docs/decisions/2026-12-03-whole-catalog-frames-are-an-opt-in-row.md`).
+  - «Свои предметы» / "Own items": signed in with an own item, after the own items' read
+    ends; off by default (a «Сохранить себе» copy would double a book record in a draw).
+    On, the own items join their pools by their author's tier, under any book choice; the
+    caption reads «12 подходят» / "12 match". A failed read draws «Не получилось загрузить
+    ваши предметы.» and «Повторить»
+    (`docs/decisions/2026-12-03-own-items-join-the-whole-catalog-roll.md`).
+  - The closed «Настроить» names one narrowed row by its value («По типам», «Ранг 2» /
+    «Ранги 1, 2», «Core, Hope & Fear», «Проклятые предметы», «Свои предметы») and several
+    as «Настроить · N».
+- A card's «Перебросить» / "Reroll" draws one record of that card's type from the pool
+  minus every entry on screen (a record on screen removes its whole line); with nothing
+  left it is disabled and its name says «Нечего перебросить: при этом выборе других
+  нет». The focus goes to the new card's «Перебросить»; after «Бросить» it stays there.
+- With a total of 0 «Бросить» is disabled, the results line reads «Бросок: ничего» /
+  "Roll: nothing", and the plate «Нечего бросать» / "Nothing to roll" offers «Изменить,
+  что бросить», which opens «Настроить» and focuses its first control.
+- Set actions, with two or more results: up to 760 px the first two items of the picker
+  row's «Ещё», «Все в список» / "All to a list" and «Скопировать все» / "Copy all"; from
+  761 px two buttons of the results line. «Скопировать все» copies the set in the
+  selection's format (`shareSelection`, no «или») and says «Скопировано предметов: %d» /
+  "Items copied: %d". «Все в список» opens the add sheet with the draw (one of each
+  record, no price, no note; "Purchase requests: the add sheet"); after an add or a close
+  the focus goes to the picker row's «Ещё» up to 760 px, the button from 761 px. A list at
+  its entry limit refuses the add whole, as today, and the draw stays.
+- Signed out, «Все в список» shows the sign-in prompt («Войдите, чтобы создать список.»);
+  the sign-in return carries the drawn ids (`addDraw`, `docs/specs/STATE.md`), shows
+  the same records as the result, an id that no longer resolves dropped, and opens the
+  add sheet. In a build with no sign-in only «Скопировать все» is drawn.
+- The read API and MCP do not serve this mode yet: `list_rolls` leaves it out and
+  `POST /api/v1/rolls/catalog` answers 404.
 
 ## Tables and search
 
@@ -1387,6 +1466,12 @@ address kept, and no add-to-list control is drawn.
   closes with no add; an add or a toast with an action said meanwhile drops it. A
   decision that arrives while a sheet is open gets the plain toast. A press on the
   toast inside the open record dialog closes the dialog first.
+  The third source is «Все в список» of a «Вся база» draw ("Rolling", "Whole
+  catalog"): the lead reads «Добавится бросок: 6 позиций» / "Adding the roll: 6 items",
+  each record is added at count 1 with no price and no note, so «Что копировать» is not
+  drawn; flow b never asks, and the sheet does not end with the share's selection. After
+  an add or a close the focus goes to the picker row's «Ещё» up to 760 px and to the
+  results line's «Все в список» from 761 px.
 - **Purchase requests: flow b**: (the code's name; the owner's "flow a": add to a
   list, then notify) after an add made in the add sheet that the
   selection bar's «В список» opens on a `#/s/` page (never a card's own menu), signed in and not the owner, `notifyGm`
@@ -3325,7 +3410,7 @@ allow or refuse its access to the account.
   «Поиск» / "Search" (the magnifier). «Бросок» opens the last roll section of
   the tab, else the pinned start section when it is a roll section, else
   `#/roll/std`. The lit job carries `aria-current="page"`, gold text and the
-  gold underline: «Бросок» on the fourteen roll sections, «Таблицы» on every table,
+  gold underline: «Бросок» on the fifteen roll sections, «Таблицы» on every table,
   «Поиск» on search. No job is lit on a record, an item, a print sheet, a share
   link, the lists, a list page, the account page or «Мои предметы».
   `#/lists` is reached from the account menu (`ROUTES.md`, "Sections"). The
@@ -3340,7 +3425,7 @@ allow or refuse its access to the account.
   short page, after a navigation and while a menu, a sheet, a dialog, a text field
   or a drag owns the page; a keyboard focus inside it brings it back. A focused control and
   a linked target stop clear of its full height, so a Tab never lands under it.
-- The fourteen roll sections draw the picker row up to 760 px: the first row of `main`,
+- The fifteen roll sections draw the picker row up to 760 px: the first row of `main`,
   8 px under the header, 40 px tall (DESIGN.md, "The Head Order Rule"). It holds the
   mode picker, named «Режим броска: <имя>» / "Roll mode: <name>", which reads the page's
   name (one or two lines, no book line, `aria-haspopup="dialog"`, `data-section` the
@@ -3348,14 +3433,15 @@ allow or refuse its access to the account.
   width, so «Ещё» holds still on a switch. The row holds no tool, because «Настроить»
   belongs to the results line (a departure from the tables' row, which holds the view
   switch). On a page with no data the row draws the picker and «Ещё». From 761 px the
-  same three controls are the pills of the page head, after the `h1` «Бросок» / "Roll":
-  «Обычные правила» / "Standard rules", «Альтернативные таблицы» / "Alternate tables"
-  (the pages' names) and the button «Дополнения ▾» / "Supplements ▾", which on a
+  same four controls are the pills of the page head, after the `h1` «Бросок» / "Roll":
+  «Обычные правила» / "Standard rules", «Альтернативные таблицы» / "Alternate tables",
+  «Вся база» / "Whole catalog" (the pages' names) and the button «Дополнения ▾» /
+  "Supplements ▾", which on a
   supplement page shows that supplement's name. The lit control takes the current place's
   gold fill and `aria-current="page"`; each carries `data-section`.
 - The picker, and from 761 px the «Дополнения» button, opens the mode sheet: a `Sheet`
-  titled «Бросок» / "Roll", with «Закрыть» / "Close", the links «Обычные правила» and
-  «Альтернативные таблицы», the caption «Дополнения» / "Supplements" and the twelve
+  titled «Бросок» / "Roll", with «Закрыть» / "Close", the links «Обычные правила»,
+  «Альтернативные таблицы» and «Вся база», the caption «Дополнения» / "Supplements" and the twelve
   supplements in table order. A row is 44 px, the open one gold with
   `aria-current="page"`, and the body scrolls at a short window (at 360x640 the list is
   taller than the sheet) with the open row in view. A press opens the mode and closes the
@@ -3429,8 +3515,10 @@ Each rule keeps its number: a review cites it by number.
   the same way: `#/lists` is «Мои списки» / "My lists" in the menu, the heading,
   the tab title, the start-section option and the buttons to it; `/roll/alt` is
   «Альтернативные таблицы» / "Alternate tables" in the lit mode pill, the tab title
-  and the start-section option. The lit pill reads its page's name. Departures: the
-  fourteen roll pages and `/tables/*` are headed by their job, «Бросок» / "Roll" and
+  and the start-section option; `/roll/catalog` is «Вся база» / "Whole catalog" in the pill,
+  the sheet row, the tab title and the start-section option. The lit pill reads its page's
+  name. Departures: the
+  fifteen roll pages and `/tables/*` are headed by their job, «Бросок» / "Roll" and
   «Таблицы» / "Tables", and the lit pill or tab names the page; the menu button
   «Дополнения» / "Supplements" names the twelve supplement pages as one group and
   shows the open supplement's name from 761 px; up to 760 px the roll picker reads the

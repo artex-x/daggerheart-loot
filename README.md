@@ -55,6 +55,7 @@ you reaches a server.
 | Escape the Veiled Halls | 1-15 | 1 item |
 | Fitzgibbon's Antiques & Oddities | 1-36 | 1 item |
 | Formidable Flasks | family + 1-6 | 1 item |
+| Whole catalog | a count 1-10, or 0-10 per type; tier, books, frames, own items | 0-50 results, no record or line twice |
 
 Core and Hope & Fear are the same Nd12 roll against the same 1-60 table, so they
 share one mode with a source switch. Rarity there only sets how many dice you

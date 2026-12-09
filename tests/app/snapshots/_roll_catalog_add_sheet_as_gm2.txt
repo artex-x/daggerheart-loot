@@ -1,0 +1,125 @@
+# #/roll/catalog ~ add sheet as gm2
+# route: #/roll/catalog
+# why: «Все в список» of a draw: the add sheet with the draw lead and no copy fold
+# as: gm2
+
+## ru :: tree
+RootWebArea "Вся база - Генератор лута Daggerheart" [url=/roll/catalog?as=gm2]
+  dialog "Добавить в список" [modal=true]
+    heading "Добавить в список" [level=2]
+    button "Закрыть" [focused=true]
+    StaticText "Добавится бросок: 2 позиции"
+    StaticText "СПИСОК"
+    radio "Список второго ГМа" [description=2 позиции checked=false]
+    button "Новый список"
+    StaticText "Выберите список, чтобы увидеть, что изменится."
+    button "Отмена"
+    button "Добавить" [disabled=true]
+
+## ru :: controls
+1
+2
+3
+4
+API
+EN
+RU
+daggerheart.com
+Аккаунт: gm2@example.test
+Альтернативные таблицы
+Артефакты
+Бросить
+Бросок
+В список
+Все
+Все в список
+Вся база
+Добавить
+Дополнения
+Ещё
+Закрыть
+ИИ-ассистенты
+Источниквсе 14 книг, без сеттингов
+К содержимому
+Конфиденциальность
+Лунносеменной Фонарь
+ЛутDaggerheart
+Любые
+Новый список
+Обычные правила
+Открывать при запуске
+Открыть карточку
+Отмена
+Перебросить
+По типам
+Поиск
+Проклятые предметы
+Сколько предметов
+Сколько предметов: На единицу больше
+Сколько предметов: На единицу меньше
+Скопировать все
+Список второго ГМа
+Таблицы
+Условия использования
+Установить как приложение
+Фляга Мощи
+
+## en :: tree
+RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog?as=gm2]
+  dialog "Add to list" [modal=true]
+    heading "Add to list" [level=2]
+    button "Close" [focused=true]
+    StaticText "Adding the roll: 2 items"
+    StaticText "LIST"
+    radio "Список второго ГМа" [description=2 items checked=false]
+    button "New list"
+    StaticText "Choose a list to see what changes."
+    button "Cancel"
+    button "Add" [disabled=true]
+
+## en :: controls
+1
+2
+3
+4
+AI assistants
+API
+Account: gm2@example.test
+Add
+Add to list
+All
+All to a list
+Alternate tables
+Any
+Artifacts
+By type
+Cancel
+Close
+Copy all
+Cursed objects
+EN
+Flask of Might
+How many items
+How many items: One higher
+How many items: One lower
+Install as an app
+LootDaggerheart
+Moonseed Lantern
+More
+New list
+Open card
+Open on start
+Privacy
+RU
+Reroll
+Roll
+Search
+Skip to content
+Sourceall 14 books, no frames
+Standard rules
+Supplements
+Tables
+Terms of use
+Whole catalog
+daggerheart.com
+Список второго ГМа

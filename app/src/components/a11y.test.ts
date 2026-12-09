@@ -622,6 +622,8 @@ const COVERED: Record<string, string> = {
   'Chip.svelte':
     'the source and kind rows of std.test.ts, the rarity row of alt.test.ts, and chip.test.ts with a count',
   'AltPanel.svelte': 'alt.test.ts, and the critical-success state below',
+  'CatalogPanel.svelte':
+    'catalogPanel.test.ts: the open «Настроить», the open «Источник» fold, the open «Ещё» and the own-items switch',
   'ImportPanel.svelte':
     'importPanel.test.ts empty, previewed, refused and with errors; the preview and error reports above',
   'ArtWell.svelte':

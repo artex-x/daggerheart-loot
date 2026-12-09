@@ -45,7 +45,7 @@ const AUDIT = readAudit(join(ROOT, 'docs', 'rights', 'records.json'));
 const VERSIONS = createRequire(import.meta.url)('./build-share-pages.js').cardVersions();
 const FILES = renderApiData(LOOT, AUDIT, VERSIONS);
 const parsed = (files, path) => JSON.parse(files.get(path));
-const ROLL_SECTIONS = SECTIONS.filter((s) => s.startsWith('roll/'));
+const ROLL_SECTIONS = SECTIONS.filter((s) => s.startsWith('roll/') && ROLL_MODES[s] !== 'set');
 
 const ids = (rows) => rows.map((r) => r.id);
 const CHUNK = /^api\/v1\/catalog\/\d+\.json$/;

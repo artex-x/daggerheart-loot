@@ -21,6 +21,7 @@ RootWebArea "Arazo's Artifacts - Генератор лута Daggerheart" [url=/
     navigation "Режим броска"
       link "Обычные правила" [url=/roll/std]
       link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
       button "Arazo's Artifacts" [haspopup=dialog]
     button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=true]
@@ -64,6 +65,7 @@ daggerheart.com
 Бросок
 В список
 Войти
+Вся база
 Ещё
 ИИ-ассистенты
 К содержимому
@@ -101,6 +103,7 @@ RootWebArea "Arazo's Artifacts - Daggerheart Loot Generator" [url=/en/roll/arazo
     navigation "Roll mode"
       link "Standard rules" [url=/en/roll/std]
       link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
       button "Arazo's Artifacts" [haspopup=dialog]
     button "Open on start" [pressed=false]
     button "About this book" [expanded=true]
@@ -160,4 +163,5 @@ Tables
 Terms of use
 The Ageless Eye of the Beast
 The Guide to Arazo's Artifacts
+Whole catalog
 daggerheart.com

@@ -5,6 +5,7 @@
   import AccountPage from './components/AccountPage.svelte';
   import AltPanel from './components/AltPanel.svelte';
   import Button from './components/Button.svelte';
+  import CatalogPanel from './components/CatalogPanel.svelte';
   import ConnectPage from './components/ConnectPage.svelte';
   import ErrorPage from './components/ErrorPage.svelte';
   import HomebrewEditor from './components/HomebrewEditor.svelte';
@@ -75,6 +76,8 @@
         <StdPanel {app} />
       {:else if app.route.section === 'roll/alt'}
         <AltPanel {app} />
+      {:else if app.route.section === 'roll/catalog'}
+        <CatalogPanel {app} />
       {:else if pr}
         <!-- One panel serves four sections; the key gives each its own pick. -->
         {#key app.route.section}

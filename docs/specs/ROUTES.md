@@ -48,6 +48,7 @@ and the screen stays right.
 |---|---|
 | `#/roll/std` | Core rules, the shared 1-60 Nd12 table for Core and Hope & Fear |
 | `#/roll/alt` | Alternate tables, rarity plus Hope and Fear dice |
+| `#/roll/catalog` | Whole catalog, a draw of 1-50 records over every book; nothing in the address |
 | `#/roll/wondrous_environments` | Wondrous Environments, 1-119 |
 | `#/roll/dread_gm_toolbox` | Dread GM Toolbox, 1-29 |
 | `#/roll/vault_of_ages` | Vault of Ages, by section |
@@ -64,8 +65,8 @@ and the screen stays right.
 | `#/lists` | Lists index |
 | `#/search` | Search |
 
-These seventeen (`SECTIONS`) are what a person may pin as their starting
-section - sixteen pin as their own hash; `#/tables` pins as
+These eighteen (`SECTIONS`) are what a person may pin as their starting
+section - seventeen pin as their own hash; `#/tables` pins as
 whichever table is on screen (`#/tables/<table>`), never as the bare tab
 address itself. See `STATE.md`, `dhloot.home.v1`, for what a pin actually
 stores and reads back.
@@ -88,11 +89,12 @@ An old id still opens the same page, with its anchor or filter tail; the
 address is not rewritten. Filter values (`f_src-dread`) keep the internal keys.
 
 The header draws three jobs over them in every build: «Бросок» / "Roll" for the
-fourteen roll sections, «Таблицы» / "Tables" and «Поиск» / "Search"
+fifteen roll sections, «Таблицы» / "Tables" and «Поиск» / "Search"
 (`app/src/lib/nav.ts`). «Бросок» opens the last roll section of the tab, else the
-pinned start section when it is a roll section, else `#/roll/std`. The fourteen roll
+pinned start section when it is a roll section, else `#/roll/std`. The fifteen roll
 sections draw the mode picker in the picker row up to 760 px and the same controls in the page
-head from 761 px: Core rules, the alternate tables and
+head from 761 px: Core rules, the alternate tables, the whole catalog (`roll/catalog`, no
+URL id of its own; `roll/all` stays a legacy name of Core rules) and
 one «Дополнения» / "Supplements" group of the twelve supplement sections (the picker's sheet)
 (`roll/wondrous_environments` to `roll/formidable_flasks`); every supplement
 address stays its own section (`FEATURES.md`, "Chrome"). `#/lists` has no job: it

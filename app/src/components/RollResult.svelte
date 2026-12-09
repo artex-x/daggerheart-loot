@@ -1,7 +1,11 @@
 <script lang="ts">
   /* One roll result: the card face and its row. The row sits under the plate, because the
-     plate is `overflow: clip` and a popover inside it would be cut (DESIGN.md, "Cards"). */
+     plate is `overflow: clip` and a popover inside it would be cut (DESIGN.md, "Cards"). A
+     «Вся база» result leads its row with «Перебросить» and moves «Поделиться» into «Ещё»
+     (DESIGN.md, "The Dossier Rule"). */
   import AddToList from './AddToList.svelte';
+  import Button from './Button.svelte';
+  import Icon from './Icon.svelte';
   import MoreMenu from './MoreMenu.svelte';
   import RecordActions from './RecordActions.svelte';
   import RecordCard from './RecordCard.svelte';
@@ -19,12 +23,15 @@
     /** The die face that found it, where it is not the record's own row number. */
     rollLabel?: number | undefined;
     onopen: (r: Record_) => void;
+    /** «Перебросить»: replaces this result; `off` names why it cannot, `id` marks the card
+     *  for the focus after a reroll. */
+    reroll?: { id: string; off: string | null; onclick: () => void } | undefined;
   }
 
-  const { app, index, it, col, rollLabel, onopen }: Props = $props();
+  const { app, index, it, col, rollLabel, onopen, reroll }: Props = $props();
 </script>
 
-<div class="dealt">
+<div class="dealt" data-draw={reroll?.id}>
   <RecordCard
     variant="face"
     {it}
@@ -39,6 +46,14 @@
     {onopen}
   />
   <div class="resacts" role="group" aria-label={nameOf(it, app.lang)}>
+    {#if reroll}
+      <Button
+        size="sm"
+        disabled={reroll.off !== null}
+        label={reroll.off ?? undefined}
+        onclick={reroll.onclick}><Icon name="die" />{app.t.reroll}</Button
+      >
+    {/if}
     <!-- A roll is page memory, and the dialog over this card holds the same record. -->
     <AddToList
       {app}
@@ -48,11 +63,13 @@
       size="sm"
       returnToRecord
     />
-    <RecordActions {app} {index} {it} row="share" size="sm" />
+    {#if !reroll}
+      <RecordActions {app} {index} {it} row="share" size="sm" />
+    {/if}
     <!-- A column in the id: two results must never share a name, whatever the data holds. -->
     <MoreMenu {app} id="roll-more-{it.id}-{col ?? 0}" size="sm">
       {#snippet children(close: () => void)}
-        <RecordActions {app} {index} {it} row="menu" onpicked={close} />
+        <RecordActions {app} {index} {it} row="menu" onpicked={close} withShare={!!reroll} />
       {/snippet}
     </MoreMenu>
   </div>

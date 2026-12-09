@@ -21,6 +21,7 @@ RootWebArea "Альтернативные таблицы - Генератор л
     navigation "Режим броска"
       link "Обычные правила" [url=/roll/std]
       link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
       button "Дополнения" [haspopup=dialog]
     button "Открывать при запуске" [pressed=false]
     button "Об этих таблицах" [expanded=false]
@@ -80,6 +81,7 @@ daggerheart.com
 Бросок
 В список
 Войти
+Вся база
 Дополнения
 Ещё
 Зелье Усиления
@@ -135,6 +137,7 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
     navigation "Roll mode"
       link "Standard rules" [url=/en/roll/std]
       link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
       button "Supplements" [haspopup=dialog]
     button "Open on start" [pressed=false]
     button "About these tables" [expanded=false]
@@ -228,4 +231,5 @@ Terms of use
 Uncommon
 Verglasian Seed
 Very rare
+Whole catalog
 daggerheart.com

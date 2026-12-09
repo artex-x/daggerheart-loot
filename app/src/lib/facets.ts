@@ -80,8 +80,8 @@ function kindRow(index: Index, table: TableId, t: Dict): FacetRow | null {
   };
 }
 
-/* The book sources in book order, the roll sections' order. */
-const BOOK_SRC: readonly string[] = [
+/** The book sources in book order, the roll sections' order. */
+export const BOOK_SRC: readonly string[] = [
   'core',
   'hnf',
   'wondrous',

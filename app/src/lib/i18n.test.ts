@@ -173,7 +173,7 @@ describe('the interface words', () => {
         expect(sectionLabel(s, t)).toBe(t[key]);
       }
     }
-    expect(Object.keys(SECTION_LABEL)).toHaveLength(17);
+    expect(Object.keys(SECTION_LABEL)).toHaveLength(18);
     expect(sectionLabel('lists', dict('ru'))).toBe('Мои списки');
     expect(sectionLabel('lists', dict('en'))).toBe('My lists');
     expect(sectionLabel('roll/alt', dict('ru'))).toBe('Альтернативные таблицы');

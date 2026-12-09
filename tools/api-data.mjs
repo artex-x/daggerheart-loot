@@ -115,7 +115,8 @@ function chunkText(lines, dv) {
   return chunkHead(dv) + '\n' + body + '\n]}\n';
 }
 
-const ROLL_SECTIONS = SECTIONS.filter((s) => s.startsWith('roll/'));
+/* A `set` section draws over the whole catalog; the read API does not serve it yet. */
+const ROLL_SECTIONS = SECTIONS.filter((s) => s.startsWith('roll/') && ROLL_MODES[s] !== 'set');
 const EQ_TABLES = { eq_weapon: 'weapon', eq_secondary: 'secondary', eq_armor: 'armor' };
 const EQ_TIERS = VOA_SECTIONS.filter((k) => k !== 'C').map(String);
 const LEAN_FIELDS = [

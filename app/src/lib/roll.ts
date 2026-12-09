@@ -21,6 +21,19 @@ export { clamp };
 /** A source of randomness. `Math.random` in the app, something fixed in tests. */
 export type Random = () => number;
 
+/** Returns a repeatable source of randomness for `seed` (mulberry32): the test build's, so
+ *  a draw on arrival («Вся база») gives the same golden on every run. */
+export function seeded(seed: number): Random {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 /** One die of n faces, 1..n. */
 export function die(n: number, rnd: Random = Math.random): number {
   return 1 + Math.floor(rnd() * n);

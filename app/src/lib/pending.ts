@@ -9,8 +9,9 @@ import { printEntriesValid, type PrintSetEntry } from './printSet.js';
 /** An action a signed-out reader started and a sign-in finishes: reopen the add-to-list
  *  menu of `key` with `ids` ticked (and their taken counts); save the open share link's list
  *  (`#/s/` only); save a copy of the homebrew item `hid` or of the catalog record `id`
- *  («Сохранить себе»); or make a print set of `entries` (`print`; `cut` counts the records
- *  past the 180-card cap). */
+ *  («Сохранить себе»); make a print set of `entries` (`print`; `cut` counts the records
+ *  past the 180-card cap); or show the «Вся база» draw `ids` again and open its add sheet
+ *  (`addDraw`). */
 export type PendingAction =
   | {
       do: 'addToList';
@@ -21,7 +22,8 @@ export type PendingAction =
   | { do: 'saveList' }
   | { do: 'saveItem'; hid: string }
   | { do: 'saveItem'; id: string }
-  | { do: 'print'; entries: PrintSetEntry[]; cut?: number };
+  | { do: 'print'; entries: PrintSetEntry[]; cut?: number }
+  | { do: 'addDraw'; ids: string[] };
 
 /** Where a sign-in returns to, and what it finishes there. */
 export interface SignInAfter {
@@ -37,6 +39,8 @@ const IDS_MAX = 180;
 const QTY_MAX = 99;
 /** The most records a print press cuts: past this the action is not one this app writes. */
 const CUT_MAX = 9999;
+/** The most records one draw shows: five type counters of ten. */
+const DRAW_MAX = 50;
 
 /** Returns the print action a signed-out press leaves, with `cut` only when over 0. */
 export function printAction({ entries, cut }: { entries: PrintSetEntry[]; cut: number }): {
@@ -76,6 +80,14 @@ export function readPending(v: unknown): PendingAction | null {
   const r = v as Record<string, unknown>;
   if (r['do'] === 'saveList') return { do: 'saveList' };
   if (r['do'] === 'print') return readPrintAction(r);
+  if (r['do'] === 'addDraw') {
+    const { ids } = r;
+    if (!Array.isArray(ids) || ids.length < 1 || ids.length > DRAW_MAX) return null;
+    const catalog = (id: unknown): id is string =>
+      typeof id === 'string' && ID.test(id) && !isHomebrewKey(id);
+    if (!ids.every(catalog) || new Set(ids).size !== ids.length) return null;
+    return { do: 'addDraw', ids: [...ids] };
+  }
   if (r['do'] === 'saveItem') {
     const { hid, id } = r;
     if (hid !== undefined && id !== undefined) return null;

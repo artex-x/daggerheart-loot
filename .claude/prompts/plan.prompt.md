@@ -119,6 +119,7 @@ Each implement-ready batch must include:
 - Verification commands (see gate matrix below)
 - Risks / do-nots / settled decisions not to reopen
 - Fallback alternatives only when a meaningful secondary approach was considered
+- For a new form or mode, a capability audit: each capability the form lacks, found in the data and the specs (the request is input, not the spec), argued, costed in first-screen height and marked in, later or rejected; the owner decides what goes in
 - A schema batch pushes after the review's approve; CI's `migrate-test` and `e2e` run on that push
 
 A placement has to be acceptance, not a footnote: an item this plan places in a

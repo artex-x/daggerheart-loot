@@ -14,6 +14,12 @@ deleted.
 
 ## Index
 
+- 2026-12-03 - [A whole-catalog upgrade line shows at a random picked tier](decisions/2026-12-03-a-whole-catalog-line-shows-at-a-random-picked-tier.md)
+- 2026-12-03 - [Own items join the whole-catalog roll through «Свои предметы», off](decisions/2026-12-03-own-items-join-the-whole-catalog-roll.md)
+- 2026-12-03 - [The whole-catalog tier is the book tier, else the rarity advice](decisions/2026-12-03-the-whole-catalog-tier-is-the-book-tier-else-the-rarity-advice.md)
+- 2026-12-03 - [Whole-catalog counts switch between «Любые» and «По типам»; filter rows](decisions/2026-12-03-whole-catalog-counts-by-a-mode-switch-and-filter-rows.md)
+- 2026-12-03 - [Whole-catalog frames are an opt-in row «Сеттинги», all off](decisions/2026-12-03-whole-catalog-frames-are-an-opt-in-row.md)
+- 2026-12-03 - [The whole-catalog randomizer is a roll mode, «Вся база» at /roll/catalog](decisions/2026-12-03-whole-catalog-is-a-roll-mode.md)
 - 2026-12-02 - [Formidable Flasks is source ff, seven families of six](decisions/2026-12-02-formidable-flasks-is-source-ff-seven-families-of-six.md)
 - 2026-11-25 - [One add sheet, and an add offer on a full accept of a hand-sent request](decisions/2026-11-25-one-add-sheet-and-an-add-offer-on-a-full-accept.md)
 - 2026-11-19 - [A note pair takes two equal columns and the owner row's rail runs full height](decisions/2026-11-19-a-note-pair-takes-two-equal-columns-and-the-owner-rows-rail-runs-full-height.md)

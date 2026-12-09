@@ -6,10 +6,10 @@
 </script>
 
 <script lang="ts">
-  /* The modes of the fourteen roll sections: the Core rules, the alternate tables and the twelve
-     supplements (docs/specs/FEATURES.md, "Chrome"). Up to 760 px one picker that names the
-     lit mode, in the picker row of the roll page; from 761 px the three pills of the page
-     head, the third one «Дополнения» opening the same sheet. Its own controls, not `Chip`:
+  /* The modes of the fifteen roll sections: the Core rules, the alternate tables, the whole
+     catalog and the twelve supplements (docs/specs/FEATURES.md, "Chrome"). Up to 760 px one
+     picker that names the lit mode, in the picker row of the roll page; from 761 px the four
+     pills of the page head, the fourth one «Дополнения» opening the same sheet. Its own controls, not `Chip`:
      `Chip`'s button form is a pressed toggle. The styles compose Chip's tokens. Each control
      carries `data-section`, the canonical key the route contract reads
      (`tests/app/contracts.js`). */
@@ -33,9 +33,10 @@
   const current = $derived(t[SECTION_LABEL[mode]]);
   const pickLabel = $derived(t.rollPick.replace('%s', current));
 
-  const OWN: [Section, 'pageStd' | 'pageAlt'][] = [
+  const OWN: [Section, 'pageStd' | 'pageAlt' | 'pageCatalog'][] = [
     ['roll/std', 'pageStd'],
-    ['roll/alt', 'pageAlt']
+    ['roll/alt', 'pageAlt'],
+    ['roll/catalog', 'pageCatalog']
   ];
 
   const links = (list: readonly Section[]) =>
@@ -135,7 +136,7 @@
   {/if}
   {#if picking}
     <Sheet {app} label={pickLabel} title={t.jobRoll} onclose={close}>
-      <SheetLinks links={links(['roll/std', 'roll/alt'])} onpick={pick} />
+      <SheetLinks links={links(OWN.map(([s]) => s))} onpick={pick} />
       <SheetLinks caption={t.grpSupplements} links={links(SUPPLEMENTS)} onpick={pick} />
     </Sheet>
   {/if}

@@ -1,5 +1,6 @@
 import { mount } from 'svelte';
 import App from './App.svelte';
+import { seeded } from './lib/roll.js';
 import { browserEnv, queryClock, TEST_NOW } from './ports/index.js';
 import type { Env } from './ports/index.js';
 import { lazyCloud } from './ports/lazy-cloud.js';
@@ -36,9 +37,10 @@ function boot(withCloud: Env): void {
 if (import.meta.env.VITE_CLOUD_FAKE) {
   void import('./ports/fake-cloud.js')
     .then((m) => {
-      /* The test build's clock is fixed, so export names and relative times are known. */
+      /* The test build's clock and randomness are fixed, so export names, relative times
+         and a draw on arrival are known. */
       const clock = queryClock(window.location.search, TEST_NOW);
-      boot({ ...env, clock, cloud: m.installFakeCloud() });
+      boot({ ...env, clock, random: seeded(1), cloud: m.installFakeCloud() });
     })
     .catch((err: unknown) => {
       /* An unknown `?as=` user: said on the page, so the browser suites'

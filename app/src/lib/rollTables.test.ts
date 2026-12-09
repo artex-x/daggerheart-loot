@@ -20,14 +20,16 @@ const ROLL_SECTIONS = SECTIONS.filter((s): s is RollSection => s.startsWith('rol
 const index = buildIndex(readLoot());
 
 describe('ROLL_MODES', () => {
-  it('holds the fourteen roll sections, each with exactly one mode', () => {
-    expect(ROLL_SECTIONS).toHaveLength(14);
+  it('holds the fifteen roll sections, each with exactly one mode', () => {
+    expect(ROLL_SECTIONS).toHaveLength(15);
     expect(Object.keys(ROLL_MODES).sort()).toEqual([...ROLL_SECTIONS].sort());
     for (const s of ROLL_SECTIONS) {
       const mode = ROLL_MODES[s];
       expect(mode === 'table').toBe(s in ROLL_TABLE);
       expect(mode === 'part').toBe(s in PICKER_ROLL);
-      expect(mode === 'std' || mode === 'alt').toBe(!(s in ROLL_TABLE) && !(s in PICKER_ROLL));
+      expect(mode === 'std' || mode === 'alt' || mode === 'set').toBe(
+        !(s in ROLL_TABLE) && !(s in PICKER_ROLL)
+      );
     }
   });
 
@@ -56,9 +58,10 @@ describe('rowsOf', () => {
     expect(rowsOf('roll/mwt', index, realm).length).toBeGreaterThan(0);
   });
 
-  it('gives no rows to std and alt, or to a part section with no part', () => {
+  it('gives no rows to std, alt and set, or to a part section with no part', () => {
     expect(rowsOf('roll/std', index)).toEqual([]);
     expect(rowsOf('roll/alt', index)).toEqual([]);
+    expect(rowsOf('roll/catalog', index)).toEqual([]);
     expect(rowsOf('roll/voa', index)).toEqual([]);
   });
 });

@@ -1,4 +1,4 @@
-/* The modes of the fourteen roll sections: the picker and its sheet up to 760 px, the three
+/* The modes of the fifteen roll sections: the picker and its sheet up to 760 px, the four
  * pills from 761 px (docs/specs/FEATURES.md, "Chrome"). */
 import { cleanup, render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
@@ -25,7 +25,8 @@ afterEach(cleanup);
 const scrolled = vi.fn();
 Element.prototype.scrollIntoView = scrolled;
 
-const ROLL: readonly Section[] = ['roll/std', 'roll/alt', ...SUPPLEMENTS];
+const OWN: readonly Section[] = ['roll/std', 'roll/alt', 'roll/catalog'];
+const ROLL: readonly Section[] = [...OWN, ...SUPPLEMENTS];
 
 function row(hash: string, band: Band, lang: 'ru' | 'en' = 'ru') {
   const app = new AppState(
@@ -41,21 +42,26 @@ function row(hash: string, band: Band, lang: 'ru' | 'en' = 'ru') {
 }
 
 describe('the mode pills from 761 px', () => {
-  it.each(ROLL)('draws three controls on %s and lights the one for it', (s) => {
+  it.each(ROLL)('draws four controls on %s and lights the one for it', (s) => {
     const { nav } = row(sectionHash(s), 'wide');
     const links = within(nav).getAllByRole('link');
     expect(links.map((a) => a.textContent)).toEqual([
       'Обычные правила',
-      'Альтернативные таблицы'
+      'Альтернативные таблицы',
+      'Вся база'
     ]);
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/roll/std', '/roll/alt']);
+    expect(links.map((a) => a.getAttribute('href'))).toEqual([
+      '/roll/std',
+      '/roll/alt',
+      '/roll/catalog'
+    ]);
     const lit = [...nav.querySelectorAll('[aria-current="page"]')];
     expect(lit).toHaveLength(1);
     expect(lit[0]?.getAttribute('data-section')).toBe(sectionHash(s));
     const button = within(nav).getByRole('button');
     expect(button).toHaveAttribute('aria-haspopup', 'dialog');
     expect(button.textContent).toBe(
-      s === 'roll/std' || s === 'roll/alt' ? 'Дополнения' : dict('ru')[SECTION_LABEL[s]]
+      OWN.includes(s) ? 'Дополнения' : dict('ru')[SECTION_LABEL[s]]
     );
   });
 
@@ -80,7 +86,7 @@ describe('the mode pills from 761 px', () => {
       within(nav)
         .getAllByRole('link')
         .map((a) => a.textContent)
-    ).toEqual(['Standard rules', 'Alternate tables']);
+    ).toEqual(['Standard rules', 'Alternate tables', 'Whole catalog']);
     expect(within(nav).getByRole('button').textContent).toBe('Dread GM Toolbox');
   });
 
@@ -132,7 +138,7 @@ describe('the mode picker up to 760 px', () => {
     return { ...r, picker, sheet, links: within(sheet).getAllByRole('link') };
   }
 
-  it('opens a sheet titled «Бросок» with the thirteen modes in order, the open one current', async () => {
+  it('opens a sheet titled «Бросок» with the fifteen modes in order, the open one current', async () => {
     const { sheet, links } = await open('#/roll/vault_of_ages');
     expect(within(sheet).getByRole('heading', { name: 'Бросок' })).toBeInTheDocument();
     expect(links.map((a) => a.textContent.trim())).toEqual(
@@ -193,12 +199,12 @@ describe('the mode picker up to 760 px', () => {
 });
 
 describe('the sheet from 761 px', () => {
-  it('opens from «Дополнения» with the same fourteen modes', async () => {
+  it('opens from «Дополнения» with the same fifteen modes', async () => {
     const { nav } = row('#/roll/std', 'wide');
     const button = within(nav).getByRole('button');
     await userEvent.click(button);
     const sheet = screen.getByRole('dialog', { name: 'Режим броска: Обычные правила' });
-    expect(within(sheet).getAllByRole('link')).toHaveLength(14);
+    expect(within(sheet).getAllByRole('link')).toHaveLength(15);
     await userEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).toBeNull();

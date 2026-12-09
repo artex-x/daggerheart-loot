@@ -3,7 +3,7 @@ import { SUPPLEMENTS, isRoll, isSupplement, jobOf, modeOf } from './nav.js';
 import { navGroupOf } from './tables.js';
 import { SECTIONS } from './types.js';
 
-const ROLL_OWN = ['roll/std', 'roll/alt'] as const;
+const ROLL_OWN = ['roll/std', 'roll/alt', 'roll/catalog'] as const;
 
 describe('the jobs and the mode row', () => {
   it('lists every roll section exactly once between the supplements and the own modes', () => {

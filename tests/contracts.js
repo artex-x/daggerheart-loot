@@ -110,6 +110,8 @@ const FIX = path.join(__dirname, '..', 'docs', 'fixtures');
     slugs.forEach((slug) =>
       ok(text.includes(slug), name + ' does not name the URL id ' + slug)
     );
+    /* «Вся база» has no URL id apart from its section id. */
+    ok(text.includes('roll/catalog'), name + ' does not name the section roll/catalog');
     ok(
       text.includes('An old id still opens the same page'),
       name + ' does not say that an old id still opens the same page'

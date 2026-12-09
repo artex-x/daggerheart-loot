@@ -112,6 +112,20 @@ async function sheet(d) {
   throw new Error('a #/p/ state never left its loading line');
 }
 
+/** Raises the «Вся база» count by its stepper to `n`. */
+async function countTo(d, n) {
+  for (let i = 1; i < n; i++) await d.click('Сколько предметов: На единицу больше');
+}
+
+/** Waits until «Вся база» draws its «Свои предметы» row: the own items' read has ended. */
+async function ownRow(d) {
+  for (let i = 0; i < 200; i++) {
+    if ((await d.count('.own .switch')) > 0) return;
+    await new Promise((r) => setTimeout(r, 50));
+  }
+  throw new Error('#/roll/catalog never drew its own items row');
+}
+
 /** Opens the share bar's add sheet, chooses the list `name` and waits until its entries are read. */
 async function openAddSheet(d, name) {
   await d.click('В список');
@@ -908,6 +922,84 @@ const STATES = [
     enter: async (d) => {
       await d.click('Расходники');
       await d.click('На единицу больше');
+    }
+  },
+
+  /* «Вся база»: the test build's randomness is seeded, so each draw below is the same on
+     every run (docs/specs/FEATURES.md, "Rolling", "Whole catalog"). A data change that adds
+     or removes a pool record re-draws these states; re-seed them. */
+  {
+    id: '#/roll/catalog',
+    route: '#/roll/catalog',
+    why: 'the whole catalog on arrival: one random record, the count at 1'
+  },
+  {
+    id: '#/roll/catalog ~ six',
+    route: '#/roll/catalog',
+    why: 'six records of «Любые»: row faces in type order and the two set actions',
+    enter: async (d) => {
+      await countTo(d, 6);
+      await d.click('Бросить');
+    }
+  },
+  {
+    id: '#/roll/catalog ~ by type',
+    route: '#/roll/catalog',
+    why: '«По типам»: five counters with their pools, «Бросить» alone, one of each type',
+    enter: async (d) => {
+      await d.click('По типам');
+      await d.click('Бросить');
+    }
+  },
+  {
+    id: '#/roll/catalog ~ empty',
+    route: '#/roll/catalog',
+    why: 'nothing to draw: cursed objects from Core only, the plate and a disabled «Бросить»',
+    enter: async (d) => {
+      await d.click('Проклятые предметы');
+      await d.click('Источник');
+      await d.click('Core');
+    }
+  },
+  {
+    id: '#/roll/catalog ~ artifacts',
+    route: '#/roll/catalog',
+    why: 'the artifact tier: three of its nine records, the lit tier word',
+    enter: async (d) => {
+      await d.click('Артефакты');
+      await countTo(d, 3);
+      await d.click('Бросить');
+    }
+  },
+  {
+    id: '#/roll/catalog ~ set up open',
+    route: '#/roll/catalog',
+    width: 360,
+    why: '«Настроить» open over the results up to 760 px, the source fold open',
+    enter: async (d) => {
+      await d.click('Настроить');
+      await d.click('Источник');
+    }
+  },
+  {
+    id: '#/roll/catalog ~ own items as gm1',
+    route: '#/roll/catalog',
+    as: 'gm1',
+    why: '«Свои предметы» on: the own items join their pools, the caption counts them',
+    enter: async (d) => {
+      await ownRow(d);
+      await d.tick('Свои предметы');
+    }
+  },
+  {
+    id: '#/roll/catalog ~ add sheet as gm2',
+    route: '#/roll/catalog',
+    as: 'gm2',
+    why: '«Все в список» of a draw: the add sheet with the draw lead and no copy fold',
+    enter: async (d) => {
+      await countTo(d, 2);
+      await d.click('Бросить');
+      await d.click('Все в список');
     }
   },
   { id: '#/roll/voa', route: '#/roll/vault_of_ages', why: 'Vault of Ages' },

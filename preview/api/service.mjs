@@ -74,9 +74,10 @@ const unavailable = (what) =>
   new ApiError(503, 'unavailable', `${what} could not be read. Try again later.`);
 const notFound = (what) => new ApiError(404, 'not_found', `${what} does not exist.`);
 
-/** The roll sections by the ids that name them: the URL id and the old id. */
+/** The roll sections by the ids that name them: the URL id and the old id. A `set` section
+ *  draws over the whole catalog; the read API does not serve it yet. */
 const ROLL_SECTION_OF = new Map(
-  SECTIONS.filter((s) => s.startsWith('roll/')).flatMap((s) => [
+  SECTIONS.filter((s) => s.startsWith('roll/') && ROLL_MODES[s] !== 'set').flatMap((s) => [
     [(SECTION_SLUG[s] ?? s).slice(5), s],
     [s.slice(5), s]
   ])

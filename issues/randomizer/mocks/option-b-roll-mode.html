@@ -1,0 +1,1438 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Вариант B - «Вся база», 360</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0e0c15;
+        --bg2: #14111d;
+        --surface: #1a1626;
+        --surface2: #221d31;
+        --line: #312a45;
+        --line2: #3f3758;
+        --txt: #ece8f6;
+        --txt-soft: #cfc8e0;
+        --muted: #9b93b3;
+        --muted2: #8a83a3;
+        --gold: #d8ab5e;
+        --gold-soft: #f0d091;
+        --item: #7a8ee0;
+        --cons: #9ec96a;
+        --eq-weapon: #d48e6a;
+        --eq-secondary: #cf7fa6;
+        --eq-armor: #5ec9c4;
+        --danger: #e0685f;
+        --danger-text: #f0a49d;
+        --warn-bg: rgb(224 104 95/9%);
+        --warn-line: rgb(224 104 95/30%);
+        --warn-text: #e0b6b1;
+        --badge-bg: rgb(10 8 16/50%);
+        --r: 14px;
+        --r-sm: 9px;
+        --shadow: 0 10px 34px -14px rgb(0 0 0/85%);
+        --scrim: rgb(6 4 12/78%);
+        --ui:
+          'Source Sans 3 Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          sans-serif;
+        --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        --art-well: #0a0810;
+        --ink-on-gold: #1a1206;
+        --ann: #ff5cc8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #07060b;
+        color: var(--txt);
+        font: 16px/1.6 var(--ui);
+      }
+      a {
+        color: var(--gold-soft);
+      }
+      h1.doc {
+        font-size: 23px;
+        margin: 0 0 4px;
+      }
+      p.doc,
+      ul.doc,
+      ol.doc {
+        max-width: 120ch;
+        color: var(--txt-soft);
+        font-size: 14px;
+        margin: 4px 0 12px;
+      }
+      h2.doc {
+        font-size: 20px;
+        margin: 28px 0 8px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+      .frames {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        align-items: flex-start;
+      }
+      .fr {
+        flex: none;
+        width: 360px;
+      }
+      .cap {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0 0 6px;
+        max-width: 360px;
+      }
+      .cap b {
+        color: var(--txt);
+      }
+      .ann {
+        font-size: 13px;
+        line-height: 1.45;
+        color: #ffd1f0;
+        border-left: 3px solid var(--ann);
+        padding: 2px 0 2px 8px;
+        margin: 8px 0 0;
+        max-width: 360px;
+      }
+      .new {
+        outline: 2px dashed var(--ann);
+        outline-offset: 2px;
+      }
+      .scr {
+        width: 360px;
+        min-height: 640px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line2);
+        border-radius: 16px;
+        background: linear-gradient(180deg, var(--bg2) 0, var(--bg) 520px) var(--bg);
+      }
+      .hd {
+        background: rgb(14 12 21/86%);
+        border-bottom: 1px solid var(--line);
+        padding: 0 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 58px;
+      }
+      .logo {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+      .bt {
+        font-weight: 680;
+        line-height: 1;
+      }
+      .bt small {
+        display: block;
+        font-size: 11.5px;
+        letter-spacing: 0.07em;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .lang {
+        margin-left: auto;
+        display: flex;
+        border: 1px solid var(--line2);
+        border-radius: 99px;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .lang span {
+        padding: 4px 10px;
+      }
+      .lang span:first-child {
+        background: var(--surface2);
+        border-radius: 99px;
+      }
+      .acc {
+        border: 1px solid var(--line2);
+        border-radius: 99px;
+        padding: 4px 12px;
+        font-size: 13px;
+        font-weight: 650;
+        margin-left: 6px;
+      }
+      .jobs {
+        display: flex;
+        gap: 20px;
+        height: 52px;
+        align-items: stretch;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .jobs span {
+        display: flex;
+        align-items: center;
+      }
+      .jobs .on {
+        color: var(--gold-soft);
+        box-shadow: inset 0 -2px var(--gold);
+      }
+      main {
+        padding: 8px 16px 20px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .grow {
+        flex: 1;
+        min-width: 0;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 40px;
+        padding: 0 12px;
+        border: 1px solid var(--line2);
+        border-radius: var(--r-sm);
+        background: linear-gradient(180deg, var(--surface2), var(--surface));
+        color: var(--txt);
+        font: 600 15px/1.2 var(--ui);
+        white-space: nowrap;
+      }
+      .btn.sm {
+        min-height: 32px;
+        font-size: 13px;
+        padding: 0 10px;
+      }
+      .btn.gold {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--ink-on-gold);
+        font-weight: 680;
+      }
+      .btn.lit {
+        border-color: var(--gold);
+        color: var(--gold-soft);
+      }
+      .btn[disabled] {
+        opacity: 0.45;
+      }
+      .btn.plain {
+        background: none;
+        border-color: transparent;
+        color: var(--muted);
+      }
+      .pick {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 40px;
+        font-weight: 680;
+        font-size: 14px;
+      }
+      .rl {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 10px 0 8px;
+      }
+      .rl h2 {
+        font-size: 15px;
+        margin: 0;
+        flex: 1;
+        font-weight: 680;
+      }
+      .lbl {
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted2);
+        margin: 14px 0 6px;
+      }
+      .card {
+        display: grid;
+        grid-template-columns: 96px 1fr;
+        gap: 12px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        background: linear-gradient(180deg, var(--surface2), var(--surface));
+        box-shadow: var(--shadow);
+      }
+      .card .art {
+        width: 96px;
+        height: 96px;
+        border-radius: var(--r-sm);
+        background: var(--art-well);
+        overflow: hidden;
+      }
+      .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .b {
+        font-size: 11.5px;
+        font-weight: 650;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        border: 1px solid currentColor;
+        border-radius: 6px;
+        padding: 0 6px;
+        background: var(--badge-bg);
+        line-height: 1.6;
+      }
+      .kw {
+        color: var(--eq-weapon);
+      }
+      .ks {
+        color: var(--eq-secondary);
+      }
+      .ki {
+        color: var(--item);
+      }
+      .kc {
+        color: var(--cons);
+      }
+      .bs {
+        color: var(--muted);
+      }
+      .card h3 {
+        font-size: 18px;
+        font-weight: 680;
+        line-height: 1.28;
+        margin: 4px 0 2px;
+      }
+      .st {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .d {
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--txt-soft);
+        margin: 4px 0 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .acts {
+        display: flex;
+        gap: 6px;
+        margin: 6px 0 12px;
+      }
+      .acts .btn {
+        flex: 1;
+        font-size: 14px;
+        padding: 0 6px;
+      }
+      .acts .btn:last-child {
+        flex: 0 0 auto;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chip {
+        min-height: 32px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 12px;
+        border: 1px solid var(--line2);
+        border-radius: 99px;
+        font-size: 14px;
+        font-weight: 600;
+        background: var(--surface);
+      }
+      .chip.on {
+        background: var(--gold);
+        color: var(--ink-on-gold);
+        border-color: var(--gold);
+      }
+      .chip.nt {
+        border-color: var(--muted2);
+        background: var(--surface2);
+      }
+      .stp {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 10px;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .stp:last-child {
+        border-bottom: 0;
+      }
+      .stp b {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .stp small {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .num {
+        display: flex;
+        border: 1px solid var(--line2);
+        border-radius: var(--r-sm);
+        overflow: hidden;
+      }
+      .num span {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--surface2);
+        font-size: 18px;
+      }
+      .num span.v {
+        background: var(--bg2);
+        font: 650 19px var(--mono);
+        width: 44px;
+      }
+      .num span.x {
+        opacity: 0.35;
+      }
+      .pane {
+        width: 320px;
+        flex: none;
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        background: linear-gradient(180deg, var(--surface2), var(--surface));
+        padding: 16px;
+        box-shadow: var(--shadow);
+      }
+      .sheet {
+        position: absolute;
+        inset: 0;
+        background: var(--scrim);
+        display: flex;
+        align-items: flex-end;
+      }
+      .sheet > div {
+        width: 100%;
+        max-height: 88%;
+        overflow: auto;
+        background: var(--surface);
+        border-top: 1px solid var(--line2);
+        border-radius: var(--r) var(--r) 0 0;
+        padding: 14px 16px;
+      }
+      .sheet h2 {
+        font-size: 18px;
+        margin: 0 0 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .lnk {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        border-bottom: 1px solid var(--line);
+        font-size: 15px;
+      }
+      .lnk.on {
+        color: var(--gold-soft);
+        font-weight: 680;
+      }
+      .lnk small {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .toast {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        background: var(--gold);
+        color: var(--ink-on-gold);
+        border-radius: var(--r-sm);
+        padding: 10px 12px;
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        box-shadow: 0 12px 30px -10px rgb(0 0 0/70%);
+      }
+      .menu {
+        position: absolute;
+        background: var(--surface);
+        border: 1px solid var(--line2);
+        border-radius: var(--r-sm);
+        box-shadow: var(--shadow);
+        padding: 4px 0;
+        z-index: 2;
+      }
+      .menu .lnk {
+        padding: 0 12px;
+      }
+      .menu .lnk:last-child {
+        border-bottom: 0;
+      }
+      .fold {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 44px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        font-size: 15px;
+        font-weight: 600;
+        margin-top: 12px;
+      }
+      .fold small {
+        color: var(--muted);
+        font-weight: 400;
+        font-size: 13px;
+      }
+      .seg {
+        display: flex;
+        border: 1px solid var(--line2);
+        border-radius: var(--r-sm);
+        overflow: hidden;
+      }
+      .seg span {
+        flex: 1;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 600;
+        background: var(--surface);
+      }
+      .seg span + span {
+        border-left: 1px solid var(--line2);
+      }
+      .seg span.on {
+        background: var(--surface2);
+        box-shadow: inset 0 -2px var(--txt);
+      }
+      @media (max-width: 600px) {
+        body {
+          padding: 12px 0;
+        }
+        .doc,
+        .cap,
+        .ann {
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+        .ann {
+          margin-left: 12px;
+        }
+        .frames {
+          gap: 20px;
+        }
+        .ovl,
+        .tw {
+          padding: 0 12px;
+        }
+        .scr {
+          border-radius: 0;
+          border-left: 0;
+          border-right: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="doc">Вариант B - режим «Вся база», 360 x 640</h1>
+    <p class="doc">
+      <a href="index.html">Обзор</a> · <b>360: режим и набор</b> ·
+      <a href="option-b-edges.html">360: края и список</a> ·
+      <a href="option-b-sheet.html">360: «Настроить», варианты</a> ·
+      <a href="option-b-desktop.html">1280</a>
+    </p>
+    <p class="doc">
+      Форма после ответов владельца 1-23: основной путь - счётчик и «Бросить»; ранг, типы,
+      источник и свои предметы - в «Настроить», как на «Обычных правилах». Розовая рамка - новое
+      по сравнению с сегодняшним интерфейсом. Направление, а не спецификация. Кадры 9-12 - на
+      странице «360: края и список».
+    </p>
+    <p class="doc">
+      Решение 22: «Бросить» стоит рядом со счётчиком, одна строка 40 px; первая карточка около
+      246 px, в пределе первого экрана 256 px. Вариант «под счётчиком» (бывший кадр 23b)
+      отклонён: ряд выше на 48 px, первая карточка около 294 px.
+    </p>
+    <h2 class="doc">Кадры 1-8</h2>
+    <div class="frames">
+      <section class="fr">
+        <p class="cap"><b>1. Вход</b> - лист режимов, новая строка «Вся база».</p>
+        <div class="scr">
+          <div class="hd">
+            <div class="brand">
+              <span class="logo"></span><span class="bt">Лут<small>DAGGERHEART</small></span
+              ><span class="lang"><span>RU</span><span>EN</span></span
+              ><span class="acc">А</span>
+            </div>
+            <div class="jobs">
+              <span class="on">Бросок</span><span class="">Таблицы</span
+              ><span class="">Поиск</span>
+            </div>
+          </div>
+          <main>
+            <div class="row">
+              <span class="pick new">Вся база ▾</span><button class="btn">··· Ещё</button>
+            </div>
+          </main>
+          <div class="sheet">
+            <div>
+              <h2>Бросок <button class="btn sm">Закрыть</button></h2>
+              <div class="lnk">Обычные правила</div>
+              <div class="lnk">Альтернативные таблицы</div>
+              <div class="lnk on new">Вся база</div>
+              <div class="lbl">Дополнения</div>
+              <div class="lnk">Wondrous Environments</div>
+              <div class="lnk">Dread GM Toolbox</div>
+              <div class="lnk">Vault of Ages</div>
+              <div class="lnk">The Dragon's Vault</div>
+              <div class="lnk" style="color: var(--muted)">... ещё 8 книг</div>
+            </div>
+          </div>
+          <div
+            style="
+              position: absolute;
+              top: 640px;
+              left: 0;
+              right: 0;
+              border-top: 1px dashed var(--ann);
+              font-size: 11.5px;
+              color: var(--ann);
+              text-align: right;
+              padding-right: 6px;
+            "
+          >
+            640
+          </div>
+        </div>
+        <p class="ann">Третья своя строка вне группы «Дополнения».</p>
+      </section>
+      <section class="fr">
+        <p class="cap"><b>2. Первый заход</b> - один любой предмет сразу.</p>
+        <div class="scr">
+          <div class="hd">
+            <div class="brand">
+              <span class="logo"></span><span class="bt">Лут<small>DAGGERHEART</small></span
+              ><span class="lang"><span>RU</span><span>EN</span></span
+              ><span class="acc">А</span>
+            </div>
+            <div class="jobs">
+              <span class="on">Бросок</span><span class="">Таблицы</span
+              ><span class="">Поиск</span>
+            </div>
+          </div>
+          <main>
+            <div class="row">
+              <span class="pick new">Вся база ▾</span><button class="btn">··· Ещё</button>
+            </div>
+            <div class="row new" style="margin-top: 6px" id="ctrl">
+              <div class="num">
+                <span class="">−</span><span class="v">1</span><span class="">+</span>
+              </div>
+              <button class="btn gold grow">⚄ Бросить</button>
+            </div>
+            <div class="rl">
+              <h2>Бросок: 1 предмет</h2>
+              <button class="btn plain">⚙ Настроить ▾</button>
+            </div>
+            <div data-primary>
+              <article class="card row">
+                <div class="art">
+                  <img
+                    src="../../../img/cc27.webp"
+                    onerror="
+                      this.onerror = function () {
+                        this.style.visibility = 'hidden';
+                      };
+                      this.src = 'https://daggerheart-loot.pages.dev/img/cc27.webp';
+                    "
+                    alt=""
+                  />
+                </div>
+                <div class="txt">
+                  <div class="badges"><span class="b kc">Расходник</span></div>
+                  <h3>Большое Зелье Сосредоточенности</h3>
+                  <p class="d">Вы получаете бонус +1 к Искусности до следующего отдыха.</p>
+                </div>
+              </article>
+              <div class="acts">
+                <button class="btn">↻ Перебросить</button
+                ><button class="btn">+ В список ▾</button><button class="btn">··· Ещё</button>
+              </div>
+            </div>
+          </main>
+          <div
+            style="
+              position: absolute;
+              top: 640px;
+              left: 0;
+              right: 0;
+              border-top: 1px dashed var(--ann);
+              font-size: 11.5px;
+              color: var(--ann);
+              text-align: right;
+              padding-right: 6px;
+            "
+          >
+            640
+          </div>
+        </div>
+        <p class="ann">
+          Ряд управления - одна строка 40 px, как на странице броска по таблице (там первая
+          карточка на 246 px): счётчик «− 1 +» и золотая «Бросить». Как числовые поля других
+          страниц броска, счётчик - только число; его доступное имя «Сколько предметов», а
+          строка результата называет «Бросок: 1 предмет». «Настроить» в строке результата - как
+          на «Обычных правилах»: настройки открываются над результатами.
+        </p>
+      </section>
+      <section class="fr">
+        <p class="cap"><b>3. Основной путь</b> - «− 6 +», «Бросить».</p>
+        <div class="scr">
+          <div class="hd">
+            <div class="brand">
+              <span class="logo"></span><span class="bt">Лут<small>DAGGERHEART</small></span
+              ><span class="lang"><span>RU</span><span>EN</span></span
+              ><span class="acc">А</span>
+            </div>
+            <div class="jobs">
+              <span class="on">Бросок</span><span class="">Таблицы</span
+              ><span class="">Поиск</span>
+            </div>
+          </div>
+          <main>
+            <div class="row">
+              <span class="pick new">Вся база ▾</span><button class="btn">··· Ещё</button>
+            </div>
+            <div class="row new" style="margin-top: 6px" id="ctrl">
+              <div class="num">
+                <span class="">−</span><span class="v">6</span><span class="">+</span>
+              </div>
+              <button class="btn gold grow">⚄ Бросить</button>
+            </div>
+            <div class="rl">
+              <h2>Бросок: 6 предметов</h2>
+              <button class="btn plain">⚙ Настроить ▾</button>
+            </div>
+            <div data-primary>
+              <article class="card row">
+                <div class="art">
+                  <img
+                    src="../../../img/cc27.webp"
+                    onerror="
+                      this.onerror = function () {
+                        this.style.visibility = 'hidden';
+                      };
+                      this.src = 'https://daggerheart-loot.pages.dev/img/cc27.webp';
+                    "
+                    alt=""
+                  />
+                </div>
+                <div class="txt">
+                  <div class="badges"><span class="b kc">Расходник</span></div>
+                  <h3>Большое Зелье Сосредоточенности</h3>
+                  <p class="d">Вы получаете бонус +1 к Искусности до следующего...</p>
+                </div>
+              </article>
+              <div class="acts">
+                <button class="btn">↻ Перебросить</button
+                ><button class="btn">+ В список ▾</button><button class="btn">··· Ещё</button>
+              </div>
+              <article class="card row">
+                <div class="art">
+                  <img
+                    src="../../../img/voa1_t2f.webp"
+                    onerror="
+                      this.onerror = function () {
+                        this.style.visibility = 'hidden';
+                      };
+                      this.src = 'https://daggerheart-loot.pages.dev/img/voa1_t2f.webp';
+                    "
+                    alt=""
+                  />
+                </div>
+                <div class="txt">
+                  <div class="badges">
+                    <span class="b kw">Основное оружие</span
+                    ><span class="b bs">Vault of Ages</span>
+                  </div>
+                  <h3>Последний Рубеж</h3>
+                  <p class="st">
+                    Ранг 2 · Физическое · Искусность · Близко · d10+5 физ · Двуручное
+                  </p>
+                  <p class="d"><b>Стоимость Призыва:</b> 0 <b>Громоздкое:</b> −1 к...</p>
+                </div>
+              </article>
+              <div class="acts">
+                <button class="btn">↻ Перебросить</button
+                ><button class="btn">+ В список ▾</button><button class="btn">··· Ещё</button>
+              </div>
+              <article class="card row">
+                <div class="art">
+                  <img
+                    src="../../../img/hc15.webp"
+                    onerror="
+                      this.onerror = function () {
+                        this.style.visibility = 'hidden';
+                      };
+                      this.src = 'https://daggerheart-loot.pages.dev/img/hc15.webp';
+                    "
+                    alt=""
+                  />
+                </div>
+                <div class="txt">
+                  <div class="badges">
+                    <span class="b kc">Расходник</span><span class="b bs">Hope &amp; Fear</span>
+                  </div>
+                  <h3>Масло Алой Слизи</h3>
+                  <p class="d">Смажьте этим маслом оружие. При следующей успешной...</p>
+                </div>
+              </article>
+              <div class="acts">
+                <button class="btn">↻ Перебросить</button
+                ><button class="btn">+ В список ▾</button><button class="btn">··· Ещё</button>
+              </div>
+              <article class="card row">
+                <div class="art">
+                  <img
+                    src="../../../img/q241.webp"
+                    onerror="
+                      this.onerror = function () {
+                        this.style.visibility = 'hidden';
+                      };
+                      this.src = 'https://daggerheart-loot.pages.dev/img/q241.webp';
+                    "
+                    alt=""
+                  />
+                </div>
+                <div class="txt">
+                  <div class="badges"><span class="b ks">Вторичное оружие</span></div>
+                  <h3>Улучшенный Круглый Щит</h3>
+                  <p class="st">
+                    Ранг 2 · Физическое · Сила · Вплотную · d4+2 физ · Одноручное
+                  </p>
+                  <p class="d"><b>Защитное:</b> +2 к Показателю Брони</p>
+                </div>
+              </article>
+              <div class="acts">
+                <button class="btn">↻ Перебросить</button
+                ><button class="btn">+ В список ▾</button><button class="btn">··· Ещё</button>
+              </div>
+              <article class="card row">
+                <div class="art">
+                  <img
+                    src="../../../img/cm26.webp"
+                    onerror="
+                      this.onerror = function () {
+                        this.style.visibility = 'hidden';
+                      };
+                      this.src = 'https://daggerheart-loot.pages.dev/img/cm26.webp';
+                    "
+                    alt=""
+                  />
+                </div>
+                <div class="txt">
+                  <div class="badges">
+                    <span class="b ki">Предмет</span
+                    ><span class="b bs">Предметы сообществ</span>
+                  </div>
+                  <h3>Стрелы и Болты с Метеоритными Наконечниками</h3>
+                  <p class="d">До трёх раз до следующего отдыха: когда вы попадаете...</p>
+                </div>
+              </article>
+              <div class="acts">
+                <button class="btn">↻ Перебросить</button
+                ><button class="btn">+ В список ▾</button><button class="btn">··· Ещё</button>
+              </div>
+              <article class="card row">
+                <div class="art">
+                  <img
+                    src="../../../img/dve2.webp"
+                    onerror="
+                      this.onerror = function () {
+                        this.style.visibility = 'hidden';
+                      };
+                      this.src = 'https://daggerheart-loot.pages.dev/img/dve2.webp';
+                    "
+                    alt=""
+                  />
+                </div>
+                <div class="txt">
+                  <div class="badges">
+                    <span class="b kw">Основное оружие</span
+                    ><span class="b bs">The Dragon's Vault</span>
+                  </div>
+                  <h3>Кислотное Лезвие</h3>
+                  <p class="st">
+                    Ранг 2 · Физическое · Проворность · Вплотную · d8+3 физ · Одноручное
+                  </p>
+                  <p class="d"><b>Коррозионное:</b> Один раз до следующего отдыха...</p>
+                </div>
+              </article>
+              <div class="acts">
+                <button class="btn">↻ Перебросить</button
+                ><button class="btn">+ В список ▾</button><button class="btn">··· Ещё</button>
+              </div>
+            </div>
+          </main>
+          <div
+            style="
+              position: absolute;
+              top: 640px;
+              left: 0;
+              right: 0;
+              border-top: 1px dashed var(--ann);
+              font-size: 11.5px;
+              color: var(--ann);
+              text-align: right;
+              padding-right: 6px;
+            "
+          >
+            640
+          </div>
+        </div>
+        <p class="ann">Шесть любых предметов из всей базы без единого открытия настроек.</p>
+      </section>
+      <section class="fr">
+        <p class="cap">
+          <b>4. «Настроить» открыт</b> - «Сколько», ранг, «Источник», «Свои предметы».
+        </p>
+        <div class="scr">
+          <div class="hd">
+            <div class="brand">
+              <span class="logo"></span><span class="bt">Лут<small>DAGGERHEART</small></span
+              ><span class="lang"><span>RU</span><span>EN</span></span
+              ><span class="acc">А</span>
+            </div>
+            <div class="jobs">
+              <span class="on">Бросок</span><span class="">Таблицы</span
+              ><span class="">Поиск</span>
+            </div>
+          </div>
+          <main>
+            <div class="row">
+              <span class="pick new">Вся база ▾</span><button class="btn">··· Ещё</button>
+            </div>
+            <div class="row new" style="margin-top: 6px" id="ctrl">
+              <div class="num">
+                <span class="">−</span><span class="v">6</span><span class="">+</span>
+              </div>
+              <button class="btn gold grow">⚄ Бросить</button>
+            </div>
+            <div class="rl">
+              <h2>Бросок: 6 предметов</h2>
+              <button class="btn plain" style="border-color: var(--line2)">
+                ⚙ Настроить ▾
+              </button>
+            </div>
+            <div class="pane new" style="width: auto; padding: 12px; margin-bottom: 10px">
+              <div class="lbl" style="margin-top: 0">Сколько</div>
+              <div class="seg new">
+                <span class="on">Любые</span><span class="">По типам</span>
+              </div>
+              <div class="lbl">Ранг</div>
+              <div class="chips">
+                <span class="chip new nt">Все</span><span class="chip">1</span
+                ><span class="chip">2</span><span class="chip">3</span
+                ><span class="chip">4</span><span class="chip">Артефакты</span
+                ><span class="chip new">Проклятые предметы</span>
+              </div>
+              <div class="fold new">
+                <span>Источник</span><small>все 14 книг, без сеттингов ▸</small>
+              </div>
+              <div
+                class="row new"
+                style="
+                  justify-content: space-between;
+                  min-height: 44px;
+                  font-size: 15px;
+                  margin-top: 4px;
+                "
+              >
+                <span
+                  >Свои предметы<small
+                    style="display: block; font-size: 13px; color: var(--muted)"
+                    >12 подходят</small
+                  ></span
+                ><span
+                  style="
+                    width: 44px;
+                    height: 24px;
+                    border-radius: 99px;
+                    border: 1px solid var(--line2);
+                    background: var(--surface2);
+                  "
+                ></span>
+              </div>
+            </div>
+            <article class="card row">
+              <div class="art">
+                <img
+                  src="../../../img/cc27.webp"
+                  onerror="
+                    this.onerror = function () {
+                      this.style.visibility = 'hidden';
+                    };
+                    this.src = 'https://daggerheart-loot.pages.dev/img/cc27.webp';
+                  "
+                  alt=""
+                />
+              </div>
+              <div class="txt">
+                <div class="badges"><span class="b kc">Расходник</span></div>
+                <h3>Большое Зелье Сосредоточенности</h3>
+                <p class="d">Вы получаете бонус +1 к Искусности до следующего...</p>
+              </div>
+            </article>
+            <div class="acts">
+              <button class="btn">↻ Перебросить</button><button class="btn">+ В список ▾</button
+              ><button class="btn">··· Ещё</button>
+            </div>
+          </main>
+          <div
+            style="
+              position: absolute;
+              top: 640px;
+              left: 0;
+              right: 0;
+              border-top: 1px dashed var(--ann);
+              font-size: 11.5px;
+              color: var(--ann);
+              text-align: right;
+              padding-right: 6px;
+            "
+          >
+            640
+          </div>
+        </div>
+        <p class="ann">
+          «Сколько»: «Любые» (по умолчанию) или «По типам» - два режима одной формы. Ранг -
+          строка фильтра («Все» по умолчанию, можно несколько). «Источник» свёрнут, итог виден в
+          заголовке складки. «Свои предметы» появляются, только когда чтение своих предметов
+          закончилось и у аккаунта они есть, как на поиске; до того строки нет. По умолчанию
+          выключены (на поиске и в таблицах - включены: здесь копии «Сохранить себе» удвоили бы
+          книжные предметы).
+        </p>
+      </section>
+      <section class="fr">
+        <p class="cap">
+          <b>5. «По типам»</b> - ранг 2: 2 основного, 1 вторичное, 1 броня, 2 расходника.
+        </p>
+        <div class="scr">
+          <div class="hd">
+            <div class="brand">
+              <span class="logo"></span><span class="bt">Лут<small>DAGGERHEART</small></span
+              ><span class="lang"><span>RU</span><span>EN</span></span
+              ><span class="acc">А</span>
+            </div>
+            <div class="jobs">
+              <span class="on">Бросок</span><span class="">Таблицы</span
+              ><span class="">Поиск</span>
+            </div>
+          </div>
+          <main>
+            <div class="row">
+              <span class="pick new">Вся база ▾</span><button class="btn">··· Ещё</button>
+            </div>
+            <div class="row new" style="margin-top: 6px">
+              <button class="btn gold grow" data-sum="6">⚄ Бросить</button>
+            </div>
+            <div class="rl">
+              <h2>Бросок: 6 предметов</h2>
+              <button class="btn lit" style="border-color: var(--line2)">
+                ⚙ Настроить · 2 ▾
+              </button>
+            </div>
+            <div class="pane new" style="width: auto; padding: 12px; margin-bottom: 10px">
+              <div class="lbl" style="margin-top: 0">Сколько</div>
+              <div class="seg new">
+                <span class="">Любые</span><span class="on">По типам</span>
+              </div>
+              <div class="stp">
+                <div><b>Основное оружие</b><small>из 140</small></div>
+                <div class="num">
+                  <span class="">−</span><span class="v">2</span><span class="">+</span>
+                </div>
+              </div>
+              <div class="stp">
+                <div><b>Вторичное оружие</b><small>из 39</small></div>
+                <div class="num">
+                  <span class="">−</span><span class="v">1</span><span class="">+</span>
+                </div>
+              </div>
+              <div class="stp">
+                <div><b>Броня</b><small>из 32</small></div>
+                <div class="num">
+                  <span class="">−</span><span class="v">1</span><span class="">+</span>
+                </div>
+              </div>
+              <div class="stp">
+                <div><b>Предметы</b><small>из 93</small></div>
+                <div class="num">
+                  <span class="x">−</span><span class="v">0</span><span class="">+</span>
+                </div>
+              </div>
+              <div class="stp">
+                <div><b>Расходники</b><small>из 74</small></div>
+                <div class="num">
+                  <span class="">−</span><span class="v">2</span><span class="">+</span>
+                </div>
+              </div>
+              <div class="lbl">Ранг</div>
+              <div class="chips">
+                <span class="chip new">Все</span><span class="chip">1</span
+                ><span class="chip on">2</span><span class="chip">3</span
+                ><span class="chip">4</span><span class="chip">Артефакты</span
+                ><span class="chip new">Проклятые предметы</span>
+              </div>
+              <div class="fold new">
+                <span>Источник</span><small>все 14 книг, без сеттингов ▸</small>
+              </div>
+            </div>
+          </main>
+          <div
+            style="
+              position: absolute;
+              top: 640px;
+              left: 0;
+              right: 0;
+              border-top: 1px dashed var(--ann);
+              font-size: 11.5px;
+              color: var(--ann);
+              text-align: right;
+              padding-right: 6px;
+            "
+          >
+            640
+          </div>
+        </div>
+        <p class="ann">
+          В режиме «По типам» у каждого типа свой счётчик, а на первом экране счётчика нет:
+          «Бросить» на всю ширину, как на странице броска по таблице. Счётчики не связаны: набор
+          - их сумма (по 10 на тип, до 50). «Любые» возвращает один счётчик; счётчики типов
+          хранятся в памяти страницы. «Настроить · 2» горит: сужены две строки (режим «По типам»
+          и ранг). Счётчик - текстовое поле с цифровой клавиатурой: при открытой клавиатуре поле
+          в фокусе остаётся видно.
+        </p>
+      </section>
+      <section class="fr">
+        <p class="cap"><b>6. Набор и «Ещё»</b> - «Все в список» и «Скопировать все» рядом.</p>
+        <div class="scr">
+          <div class="hd">
+            <div class="brand">
+              <span class="logo"></span><span class="bt">Лут<small>DAGGERHEART</small></span
+              ><span class="lang"><span>RU</span><span>EN</span></span
+              ><span class="acc">А</span>
+            </div>
+            <div class="jobs">
+              <span class="on">Бросок</span><span class="">Таблицы</span
+              ><span class="">Поиск</span>
+            </div>
+          </div>
+          <main>
+            <div class="row">
+              <span class="pick new">Вся база ▾</span><button class="btn lit">··· Ещё</button>
+            </div>
+            <div class="row new" style="margin-top: 6px">
+              <button class="btn gold grow" data-sum="6">⚄ Бросить</button>
+            </div>
+            <div class="rl">
+              <h2>Бросок: 6 предметов</h2>
+              <button class="btn lit">⚙ Настроить · 2 ▾</button>
+            </div>
+            <article class="card row">
+              <div class="art">
+                <img
+                  src="../../../img/q4.webp"
+                  onerror="
+                    this.onerror = function () {
+                      this.style.visibility = 'hidden';
+                    };
+                    this.src = 'https://daggerheart-loot.pages.dev/img/q4.webp';
+                  "
+                  alt=""
+                />
+              </div>
+              <div class="txt">
+                <div class="badges"><span class="b kw">Основное оружие</span></div>
+                <h3>Улучшенный Двуручный Меч</h3>
+                <p class="st">Ранг 2 · Физическое · Сила · Вплотную · d10+6 физ · Двуручное</p>
+                <p class="d"><b>Массивное:</b> −1 к Уклонению; при успешной атаке...</p>
+              </div>
+            </article>
+            <div class="acts">
+              <button class="btn">↻ Перебросить</button><button class="btn">+ В список ▾</button
+              ><button class="btn">··· Ещё</button>
+            </div>
+            <article class="card row">
+              <div class="art">
+                <img
+                  src="../../../img/dve2.webp"
+                  onerror="
+                    this.onerror = function () {
+                      this.style.visibility = 'hidden';
+                    };
+                    this.src = 'https://daggerheart-loot.pages.dev/img/dve2.webp';
+                  "
+                  alt=""
+                />
+              </div>
+              <div class="txt">
+                <div class="badges">
+                  <span class="b kw">Основное оружие</span
+                  ><span class="b bs">The Dragon's Vault</span>
+                </div>
+                <h3>Кислотное Лезвие</h3>
+                <p class="st">
+                  Ранг 2 · Физическое · Проворность · Вплотную · d8+3 физ · Одноручное
+                </p>
+                <p class="d"><b>Коррозионное:</b> Один раз до следующего отдыха...</p>
+              </div>
+            </article>
+            <div class="acts">
+              <button class="btn">↻ Перебросить</button><button class="btn">+ В список ▾</button
+              ><button class="btn">··· Ещё</button>
+            </div>
+          </main>
+          <div class="menu new" style="right: 16px; top: 160px; width: 250px">
+            <div class="lnk">+ Все в список</div>
+            <div class="lnk">Скопировать все</div>
+            <div class="lnk">⌂ Открывать при запуске</div>
+          </div>
+          <div
+            style="
+              position: absolute;
+              top: 640px;
+              left: 0;
+              right: 0;
+              border-top: 1px dashed var(--ann);
+              font-size: 11.5px;
+              color: var(--ann);
+              text-align: right;
+              padding-right: 6px;
+            "
+          >
+            640
+          </div>
+        </div>
+        <p class="ann">
+          На 360 px строка результата занята «Настроить», поэтому действия набора - первые
+          пункты «Ещё» ряда выбора, где 14 страниц броска держат «Скопировать все варианты». Они
+          рядом (решение 11). С 761 px - две кнопки в строке результата.
+        </p>
+      </section>
+      <section class="fr">
+        <p class="cap"><b>7. Без входа: «Скопировать все»</b></p>
+        <div class="scr" style="min-height: 640px">
+          <div class="hd">
+            <div class="brand">
+              <span class="logo"></span><span class="bt">Лут<small>DAGGERHEART</small></span
+              ><span class="lang"><span>RU</span><span>EN</span></span
+              ><span class="acc">Войти</span>
+            </div>
+            <div class="jobs">
+              <span class="on">Бросок</span><span class="">Таблицы</span
+              ><span class="">Поиск</span>
+            </div>
+          </div>
+          <main>
+            <div class="row">
+              <span class="pick new">Вся база ▾</span><button class="btn">··· Ещё</button>
+            </div>
+            <div class="row new" style="margin-top: 6px" id="ctrl">
+              <div class="num">
+                <span class="">−</span><span class="v">6</span><span class="">+</span>
+              </div>
+              <button class="btn gold grow">⚄ Бросить</button>
+            </div>
+            <div class="rl">
+              <h2>Бросок: 6 предметов</h2>
+              <button class="btn plain">⚙ Настроить ▾</button>
+            </div>
+            <article class="card row">
+              <div class="art">
+                <img
+                  src="../../../img/cc27.webp"
+                  onerror="
+                    this.onerror = function () {
+                      this.style.visibility = 'hidden';
+                    };
+                    this.src = 'https://daggerheart-loot.pages.dev/img/cc27.webp';
+                  "
+                  alt=""
+                />
+              </div>
+              <div class="txt">
+                <div class="badges"><span class="b kc">Расходник</span></div>
+                <h3>Большое Зелье Сосредоточенности</h3>
+                <p class="d">Вы получаете бонус +1 к Искусности до следующего...</p>
+              </div>
+            </article>
+            <div class="acts">
+              <button class="btn">↻ Перебросить</button><button class="btn">+ В список ▾</button
+              ><button class="btn">··· Ещё</button>
+            </div>
+            <article class="card row">
+              <div class="art">
+                <img
+                  src="../../../img/voa1_t2f.webp"
+                  onerror="
+                    this.onerror = function () {
+                      this.style.visibility = 'hidden';
+                    };
+                    this.src = 'https://daggerheart-loot.pages.dev/img/voa1_t2f.webp';
+                  "
+                  alt=""
+                />
+              </div>
+              <div class="txt">
+                <div class="badges">
+                  <span class="b kw">Основное оружие</span
+                  ><span class="b bs">Vault of Ages</span>
+                </div>
+                <h3>Последний Рубеж</h3>
+                <p class="st">
+                  Ранг 2 · Физическое · Искусность · Близко · d10+5 физ · Двуручное
+                </p>
+                <p class="d"><b>Стоимость Призыва:</b> 0 <b>Громоздкое:</b> −1 к...</p>
+              </div>
+            </article>
+            <div class="acts">
+              <button class="btn">↻ Перебросить</button><button class="btn">+ В список ▾</button
+              ><button class="btn">··· Ещё</button>
+            </div>
+          </main>
+          <div class="toast" style="position: absolute; top: 572px; bottom: auto">
+            Скопировано предметов: 6
+          </div>
+          <div
+            style="
+              position: absolute;
+              top: 640px;
+              left: 0;
+              right: 0;
+              border-top: 1px dashed var(--ann);
+              font-size: 11.5px;
+              color: var(--ann);
+              text-align: right;
+              padding-right: 6px;
+            "
+          >
+            640
+          </div>
+        </div>
+        <p class="ann">
+          Копирование работает без аккаунта; формат - как у «Скопировать текст» панели выбора
+          (набор, без «или»); тост - массовая форма правила 5. «Все в список» без входа -
+          приглашение войти; вход уносит выпавшие записи с собой, и после входа тот же бросок
+          снова на экране, а лист «Добавить в список» открыт (решение 23).
+        </p>
+      </section>
+      <section class="fr">
+        <p class="cap"><b>8. «Перебросить» одну</b></p>
+        <div class="scr" style="min-height: 560px">
+          <div class="hd">
+            <div class="brand">
+              <span class="logo"></span><span class="bt">Лут<small>DAGGERHEART</small></span
+              ><span class="lang"><span>RU</span><span>EN</span></span
+              ><span class="acc">А</span>
+            </div>
+            <div class="jobs">
+              <span class="on">Бросок</span><span class="">Таблицы</span
+              ><span class="">Поиск</span>
+            </div>
+          </div>
+          <main style="padding-top: 0">
+            <div class="rl">
+              <h2>Бросок: 6 предметов</h2>
+              <button class="btn lit">⚙ Настроить · 2 ▾</button>
+            </div>
+            <article class="card row">
+              <div class="art">
+                <img
+                  src="../../../img/q4.webp"
+                  onerror="
+                    this.onerror = function () {
+                      this.style.visibility = 'hidden';
+                    };
+                    this.src = 'https://daggerheart-loot.pages.dev/img/q4.webp';
+                  "
+                  alt=""
+                />
+              </div>
+              <div class="txt">
+                <div class="badges"><span class="b kw">Основное оружие</span></div>
+                <h3>Улучшенный Двуручный Меч</h3>
+                <p class="st">Ранг 2 · Физическое · Сила · Вплотную · d10+6 физ · Двуручное</p>
+                <p class="d"><b>Массивное:</b> −1 к Уклонению; при успешной атаке...</p>
+              </div>
+            </article>
+            <div class="acts">
+              <button class="btn">↻ Перебросить</button><button class="btn">+ В список ▾</button
+              ><button class="btn">··· Ещё</button>
+            </div>
+            <article class="card row new">
+              <div class="art">
+                <img
+                  src="../../../img/voa1_t2f.webp"
+                  onerror="
+                    this.onerror = function () {
+                      this.style.visibility = 'hidden';
+                    };
+                    this.src = 'https://daggerheart-loot.pages.dev/img/voa1_t2f.webp';
+                  "
+                  alt=""
+                />
+              </div>
+              <div class="txt">
+                <div class="badges">
+                  <span class="b kw">Основное оружие</span
+                  ><span class="b bs">Vault of Ages</span>
+                </div>
+                <h3>Последний Рубеж</h3>
+                <p class="st">
+                  Ранг 2 · Физическое · Искусность · Близко · d10+5 физ · Двуручное
+                </p>
+                <p class="d"><b>Стоимость Призыва:</b> 0 <b>Громоздкое:</b> −1 к...</p>
+              </div>
+            </article>
+            <div class="acts">
+              <button class="btn">↻ Перебросить</button><button class="btn">+ В список ▾</button
+              ><button class="btn">··· Ещё</button>
+            </div>
+          </main>
+        </div>
+        <p class="ann">
+          Новая карточка - из того же пула без всех карточек на экране; фокус - на «Перебросить»
+          новой карточки. Скрытый статус: «Переброшено: ...».
+        </p>
+      </section>
+    </div>
+  </body>
+</html>

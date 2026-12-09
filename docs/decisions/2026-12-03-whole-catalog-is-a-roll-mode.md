@@ -1,0 +1,5 @@
+# 2026-12-03 - The whole-catalog randomizer is a roll mode, «Вся база» at /roll/catalog
+
+- Task: `randomizer` (owner, 2026-12-03, decisions 1-3 and 7-9; a reader asked for a randomizer over the whole database).
+- Decision: a fifteenth roll section `roll/catalog`, mode `set`, named «Вся база» / "Whole catalog": the third own mode after Core rules and the alternate tables (a fourth head pill from 761 px, a third own row of the picker sheet). One count and «Бросить» on the first screen; «Настроить» holds the rest. No help panel: the pool sizes say what is rolled. The pools and the draw are `app/src/lib/catalogRoll.ts`; the rule is `docs/specs/FEATURES.md`, "Rolling", "Whole catalog". `roll/all` stays a legacy alias of Core rules.
+- Rejected: a «Сгенерировать» button inside a list (option A; the owner withdrew the list entry: a draw is not a list action); a search-page action (option C; search narrows, it does not draw); a separate generator page outside the roll job (option D; a second home for rolling); a help panel (the counters' captions carry the pool).

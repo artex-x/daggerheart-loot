@@ -1,5 +1,5 @@
 <script lang="ts">
-  /* The shell of the fourteen roll pages (DESIGN.md, "The Roll Page Rule"). The `h1` names the
+  /* The shell of the fifteen roll pages (DESIGN.md, "The Roll Page Rule"). The `h1` names the
      job, «Бросок»; up to 760 px it is read, not drawn, the picker row (the mode picker and
      «Ещё») comes first, the controls follow and one line holds «Бросок N» and «Настроить».
      From 761 px: the head with the mode pills, the control pane and the results. The DOM
@@ -22,8 +22,20 @@
   import type { Index } from '../lib/data.js';
   import type { Help } from '../lib/help.js';
   import { nameOf } from '../lib/i18n.js';
+  import type { IconName } from '../lib/icons.js';
   import type { Record_ } from '../lib/types.js';
   import type { AppState } from '../state/app.svelte.js';
+
+  /** An action on the whole result, «Вся база»'s set actions: an item of «Ещё» up to 760 px,
+   *  a button of the results line from 761 px. */
+  interface SetAction {
+    icon: IconName;
+    label: string;
+    run: () => void;
+    /** Opens a sheet: the button draws the caret. */
+    sheet?: boolean;
+    disabled?: boolean;
+  }
 
   interface Props {
     app: AppState;
@@ -33,6 +45,12 @@
     help: Help | null;
     /** What came up, as «Бросок N» reads it. */
     rolled: string;
+    /** The results line in place of «Бросок N», where the roll has no row number. */
+    heading?: string | undefined;
+    /** The hidden status in place of the rolled names. */
+    status?: string | undefined;
+    /** The actions on the whole result. */
+    setActions?: readonly SetAction[];
     /** The records of the roll: a hidden status names them, since a menu opens in the
      *  results and a live region there would read the whole card again. */
     said: readonly Record_[];
@@ -46,8 +64,9 @@
     controls: Snippet;
     /** The manual entry and the rows that narrow the roll. */
     settings: Snippet;
-    /** The results block; receives `openRecord`. */
-    results: Snippet<[(r: Record_) => void]>;
+    /** The results block; receives `openRecord` and `openSettings`, which opens «Настроить»
+     *  up to 760 px and focuses its first control. */
+    results: Snippet<[(r: Record_) => void, () => void]>;
   }
 
   const {
@@ -56,6 +75,9 @@
     sub,
     help,
     rolled,
+    heading,
+    status,
+    setActions = [],
     said,
     lit = '',
     copy,
@@ -85,6 +107,15 @@
     e.preventDefault();
     cfgOpen = false;
     cfgBtn?.focus();
+  }
+
+  /* Rule 20: the control that asked for «Настроить» leaves with its plate; the focus goes to
+     the panel's first control. */
+  async function openSettings(): Promise<void> {
+    if (narrow) cfgOpen = true;
+    await tick();
+    const panel = narrow ? document.getElementById('rp-set') : root?.querySelector('.rp-set');
+    panel?.querySelector<HTMLElement>('button, input')?.focus();
   }
 
   /* A band change draws the other layout. The panels keep the values; only these two flags
@@ -124,6 +155,18 @@
     <ModeRow {app} />
     <MoreMenu {app} id="rp-more" size="sm">
       {#snippet children(close: () => void)}
+        {#each setActions as a (a.label)}
+          <button
+            type="button"
+            role="menuitem"
+            tabindex="-1"
+            disabled={a.disabled}
+            onclick={() => {
+              close();
+              a.run();
+            }}><Icon name={a.icon} />{a.label}</button
+          >
+        {/each}
         {#if copy}
           {@const copyAll = copy}
           <button
@@ -183,7 +226,7 @@
         {/if}
         <div class="rp-res">
           <div class="reshead">
-            <h2>{t.rollHead.replace('%s', rolled)}</h2>
+            <h2>{heading ?? t.rollHead.replace('%s', rolled)}</h2>
             {#if narrow}
               <Button
                 size="sm"
@@ -196,15 +239,29 @@
                   cfgOpen = !cfgOpen;
                 }}><Icon name="tune" />{lit || t.setUp}</Button
               >
-            {:else if copy}
-              <Button size="sm" onclick={copy}><Icon name="copy" />{t.copyRoll}</Button>
+            {:else}
+              {#each setActions as a (a.label)}
+                <Button
+                  size="sm"
+                  caret={a.sheet === true}
+                  haspopup={a.sheet ? 'dialog' : false}
+                  disabled={a.disabled ?? false}
+                  onclick={a.run}><Icon name={a.icon} />{a.label}</Button
+                >
+              {/each}
+              {#if copy}
+                <Button size="sm" onclick={copy}><Icon name="copy" />{t.copyRoll}</Button>
+              {/if}
             {/if}
           </div>
           {#if narrow && cfgOpen}
             <div id="rp-set" class="rp-open"><Panel>{@render settings()}</Panel></div>
           {/if}
-          <StatusRegion text={said.map((it) => nameOf(it, app.lang)).join(', ')} key={said} />
-          {@render results(openRecord)}
+          <StatusRegion
+            text={status ?? said.map((it) => nameOf(it, app.lang)).join(', ')}
+            key={said}
+          />
+          {@render results(openRecord, () => void openSettings())}
         </div>
       </div>
     {/snippet}

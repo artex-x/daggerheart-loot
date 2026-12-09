@@ -27,6 +27,7 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
     navigation "Режим броска"
       link "Обычные правила" [url=/roll/std]
       link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
       button "Дополнения" [haspopup=dialog]
     button "Открывается при запуске" [pressed=true]
     button "Где какая редкость" [expanded=false]
@@ -93,6 +94,7 @@ daggerheart.com
 Альтернативные таблицы
 Бросок
 В список
+Вся база
 Выйти
 Дополнения
 Ещё
@@ -140,6 +142,7 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std?as=g
     navigation "Roll mode"
       link "Standard rules" [url=/en/roll/std]
       link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
       button "Supplements" [haspopup=dialog]
     button "Opens on start" [pressed=true]
     button "Where each rarity is" [expanded=false]
@@ -228,4 +231,5 @@ Supplements
 Tables
 Terms of use
 Warding Candle
+Whole catalog
 daggerheart.com

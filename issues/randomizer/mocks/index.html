@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>«Вся база» - обзор</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0e0c15;
+        --bg2: #14111d;
+        --surface: #1a1626;
+        --surface2: #221d31;
+        --line: #312a45;
+        --line2: #3f3758;
+        --txt: #ece8f6;
+        --txt-soft: #cfc8e0;
+        --muted: #9b93b3;
+        --muted2: #8a83a3;
+        --gold: #d8ab5e;
+        --gold-soft: #f0d091;
+        --item: #7a8ee0;
+        --cons: #9ec96a;
+        --eq-weapon: #d48e6a;
+        --eq-secondary: #cf7fa6;
+        --eq-armor: #5ec9c4;
+        --danger: #e0685f;
+        --danger-text: #f0a49d;
+        --warn-bg: rgb(224 104 95/9%);
+        --warn-line: rgb(224 104 95/30%);
+        --warn-text: #e0b6b1;
+        --badge-bg: rgb(10 8 16/50%);
+        --r: 14px;
+        --r-sm: 9px;
+        --shadow: 0 10px 34px -14px rgb(0 0 0/85%);
+        --scrim: rgb(6 4 12/78%);
+        --ui:
+          'Source Sans 3 Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          sans-serif;
+        --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        --art-well: #0a0810;
+        --ink-on-gold: #1a1206;
+        --ann: #ff5cc8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #07060b;
+        color: var(--txt);
+        font: 16px/1.6 var(--ui);
+      }
+      a {
+        color: var(--gold-soft);
+      }
+      h1.doc {
+        font-size: 23px;
+        margin: 0 0 4px;
+      }
+      p.doc,
+      ul.doc,
+      ol.doc {
+        max-width: 120ch;
+        color: var(--txt-soft);
+        font-size: 14px;
+        margin: 4px 0 12px;
+      }
+      h2.doc {
+        font-size: 20px;
+        margin: 28px 0 8px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+      main {
+        padding: 8px 16px 20px;
+      }
+      .ovl {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+      }
+      .oc {
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 14px;
+        background: linear-gradient(180deg, var(--surface2), var(--surface));
+        text-decoration: none;
+        color: var(--txt);
+        display: block;
+      }
+      .oc h3 {
+        margin: 0 0 4px;
+        font-size: 18px;
+      }
+      .oc p {
+        font-size: 14px;
+        color: var(--txt-soft);
+        margin: 4px 0;
+      }
+      .oc.rec {
+        border-color: var(--gold);
+      }
+      table.dt {
+        border-collapse: collapse;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      table.dt td,
+      table.dt th {
+        border: 1px solid var(--line);
+        padding: 4px 8px;
+        text-align: right;
+      }
+      table.dt th:first-child,
+      table.dt td:first-child {
+        text-align: left;
+      }
+      table.dt th {
+        color: var(--muted);
+        font-weight: 650;
+      }
+      .verdict {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 1px 6px;
+        border-radius: 5px;
+      }
+      .v-in {
+        background: #2e4a2a;
+        color: #cfe9c0;
+      }
+      .v-no {
+        background: #4a2626;
+        color: #f0b6b0;
+      }
+      @media (max-width: 600px) {
+        body {
+          padding: 12px 0;
+        }
+        .doc,
+        .cap,
+        .ann {
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+        .ann {
+          margin-left: 12px;
+        }
+        .frames {
+          gap: 20px;
+        }
+        .ovl,
+        .tw {
+          padding: 0 12px;
+        }
+        .scr {
+          border-radius: 0;
+          border-left: 0;
+          border-right: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="doc">«Вся база» - режим броска по всему каталогу</h1>
+    <p class="doc">
+      Макеты к задаче randomizer после ответов владельца 1-24: вариант B, основной путь -
+      счётчик и «Бросить» рядом с ним; всё остальное - в «Настроить». Направление, а не
+      спецификация. Розовая рамка - новое.
+    </p>
+    <div class="ovl">
+      <a class="oc rec" href="option-b-roll-mode.html"
+        ><h3>360: режим и набор</h3>
+        <p>
+          Вход, первый заход, основной путь, «Настроить», режим «По типам», действия набора в
+          «Ещё», копирование без входа, переброс.
+        </p></a
+      ><a class="oc" href="option-b-edges.html"
+        ><h3>360: края и список</h3>
+        <p>Малый и пустой пул, ранг «Проклятые предметы», добавление броска в список.</p></a
+      ><a class="oc" href="option-b-sheet.html"
+        ><h3>360: «Настроить»</h3>
+        <p>
+          Источник и сеттинги (все выключены), только официальные книги, ранги 1 и 2, свои
+          предметы, самая простая форма, другое место действий набора.
+        </p></a
+      ><a class="oc" href="option-b-desktop.html"
+        ><h3>1280</h3>
+        <p>Панель 320 px, две кнопки набора, один артефакт.</p></a
+      >
+    </div>
+    <h2 class="doc">Пул по правилу R1 (без стартовых предметов и своих предметов)</h2>
+    <div style="overflow-x: auto" class="tw">
+      <table class="dt">
+        <tr>
+          <th>Тип</th>
+          <th>Все ранги*</th>
+          <th>1</th>
+          <th>2</th>
+          <th>3</th>
+          <th>4</th>
+          <th>Артефакты</th>
+          <th>Проклятые</th>
+        </tr>
+        <tr>
+          <td>Основное оружие</td>
+          <td>274 / 305</td>
+          <td>73 / 104</td>
+          <td>140 / 146</td>
+          <td>140 / 146</td>
+          <td>113 / 119</td>
+          <td>1</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <td>Вторичное оружие</td>
+          <td>70 / 82</td>
+          <td>22 / 34</td>
+          <td>39 / 44</td>
+          <td>33 / 38</td>
+          <td>27 / 32</td>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <td>Броня</td>
+          <td>72 / 79</td>
+          <td>12 / 19</td>
+          <td>32 / 35</td>
+          <td>29 / 32</td>
+          <td>29 / 32</td>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <td>Предметы</td>
+          <td>538</td>
+          <td>66</td>
+          <td>93</td>
+          <td>88</td>
+          <td>63</td>
+          <td>7</td>
+          <td>5</td>
+        </tr>
+        <tr>
+          <td>Расходники</td>
+          <td>306 / 308</td>
+          <td>56</td>
+          <td>74</td>
+          <td>75</td>
+          <td>51</td>
+          <td>1</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <td>Любой тип</td>
+          <td>1260 / 1312</td>
+          <td>229 / 279</td>
+          <td>378 / 392</td>
+          <td>365 / 379</td>
+          <td>283 / 297</td>
+          <td>9</td>
+          <td>5</td>
+        </tr>
+      </table>
+    </div>
+    <p class="doc">
+      До косой черты - без сеттингов, после - со всеми четырьмя. * Без 14 артефактов и
+      проклятых; «Все» их включает. Линия улучшений - одна запись на случайном ранге (решение
+      5). Ранг предмета или расходника: ранг книги (Vault of Ages) плюс совет альтернативных
+      таблиц для Core и H&amp;F (решение 4); у остальных книг ранга нет - они только при «Все».
+    </p>
+    <h2 class="doc">MCP: тот же бросок для агента</h2>
+    <p class="doc">
+      Раздел <code>catalog</code> в <code>list_rolls</code> и тот же инструмент
+      <code>roll</code> с новыми необязательными полями - на <code>/mcp</code> и
+      <code>/mcp/me</code>, без своих предметов: публичный уровень не читает токен. На
+      <code>/mcp/me</code> ещё <code>roll_with_my_items</code> (решение 21): те же поля, и в пул
+      всегда входят свои предметы читателя, прочитанные его токеном. Пул, ранги и бросок - тот
+      же модуль, что у приложения. За вызов - не больше 10 записей (как
+      <code>get_records</code>); остальное - новым вызовом с <code>exclude</code>. Добавить в
+      список - вторым вызовом <code>add_to_list</code>; список в том же вызове не передаётся:
+      бросок ничего не пишет (решение 24).
+    </p>
+    <pre
+      class="doc"
+      style="font: 13px/1.5 var(--mono); color: var(--txt-soft); white-space: pre-wrap"
+    >
+roll { "section": "catalog", "count": 6, "tiers": ["2"] }
+roll { "section": "catalog", "counts": { "weapon": 2, "armor": 1, "consumable": 2 }, "tiers": ["2"], "books": ["core", "hnf"] }
+roll { "section": "catalog", "count": 1, "tiers": ["C"] }
+roll { "section": "catalog", "counts": { "weapon": 1 }, "tiers": ["2"], "exclude": ["q41", "dve2"] }
+roll_with_my_items { "count": 6, "tiers": ["1", "2"], "frames": ["beast_feast"] }
+add_to_list { "list_id": "...", "entries": [{ "id": "<свой uuid>", "record_id": "q41" }, ...] }</pre>
+    <h2 class="doc">Итог аудита</h2>
+    <div style="overflow-x: auto" class="tw">
+      <table class="dt">
+        <tr>
+          <th>Что</th>
+          <th>Для какого случая</th>
+          <th>Вердикт</th>
+        </tr>
+        <tr>
+          <td>Счётчик (число) и «Бросить» на первом экране</td>
+          <td>основной путь: N любых предметов</td>
+          <td><span class="verdict v-in">в задаче</span></td>
+        </tr>
+        <tr>
+          <td>«Настроить»: ранг как строка фильтра («Все», несколько)</td>
+          <td>набор ранга, партия на стыке рангов</td>
+          <td><span class="verdict v-in">в задаче</span></td>
+        </tr>
+        <tr>
+          <td>Чип ранга «Проклятые предметы»</td>
+          <td>ловушка или сюжетный предмет</td>
+          <td><span class="verdict v-in">в задаче</span></td>
+        </tr>
+        <tr>
+          <td>«Сколько»: «Любые» или «По типам» (счётчик на тип)</td>
+          <td>лавка или награда по типам</td>
+          <td><span class="verdict v-in">в задаче</span></td>
+        </tr>
+        <tr>
+          <td>«Источник» (складка): книги «Все», сеттинги выключены</td>
+          <td>только официальные книги; кампания сеттинга</td>
+          <td><span class="verdict v-in">в задаче</span></td>
+        </tr>
+        <tr>
+          <td>«Свои предметы» (выключено)</td>
+          <td>мастер со своими предметами</td>
+          <td><span class="verdict v-in">в задаче</span></td>
+        </tr>
+        <tr>
+          <td>Перебросить одну, без повторов</td>
+          <td>заменить одну карточку</td>
+          <td><span class="verdict v-in">в задаче</span></td>
+        </tr>
+        <tr>
+          <td>«Все в список», «Скопировать все»</td>
+          <td>подготовка; игрок без аккаунта</td>
+          <td><span class="verdict v-in">в задаче</span></td>
+        </tr>
+        <tr>
+          <td>MCP: раздел catalog в инструменте roll</td>
+          <td>агент ИИ</td>
+          <td><span class="verdict v-in">в задаче</span></td>
+        </tr>
+        <tr>
+          <td>Свои предметы через MCP: roll_with_my_items на /mcp/me</td>
+          <td>агент со входом (решение 21)</td>
+          <td><span class="verdict v-in">в задаче</span></td>
+        </tr>
+        <tr>
+          <td>Список в том же вызове броска</td>
+          <td>агент сразу пишет набор в список; бросок не пишет (решение 24)</td>
+          <td><span class="verdict v-no">отклонено</span></td>
+        </tr>
+        <tr>
+          <td>Печать набора</td>
+          <td>через список</td>
+          <td><span class="verdict v-no">отклонено</span></td>
+        </tr>
+        <tr>
+          <td>Хват, дальность, тип урона</td>
+          <td>подбор под персонажа (это таблицы)</td>
+          <td><span class="verdict v-no">отклонено</span></td>
+        </tr>
+        <tr>
+          <td>Ссылка или зерно броска</td>
+          <td>повторить бросок</td>
+          <td><span class="verdict v-no">отклонено</span></td>
+        </tr>
+        <tr>
+          <td>Замок карточки, сохранение настроек, справка</td>
+          <td>-</td>
+          <td><span class="verdict v-no">отклонено</span></td>
+        </tr>
+      </table>
+    </div>
+    <p class="doc">Полная таблица компромиссов - plan.md, раздел «Trade-off findings».</p>
+  </body>
+</html>
