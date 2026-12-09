@@ -100,7 +100,9 @@ text, not the rules those items refer to.
   two ancestry features, an adversary feature, four transformations, three
   adversary stat blocks, and seven rule cards of Pistolheart and The Last Round
   Table, each linked to its product page), and
-  the shared bonus of an item set (`sets`).
+  the shared bonus of an item set (`sets`). A Many Worlds Tavern or Fitzgibbon's
+  loot record carries `print_rarity`, the rarity the book prints for the item,
+  which only the whole-catalog draw reads; `rarity` stays the alternate tables'.
 - [names.json](https://daggerheart-loot.pages.dev/names.json) — catalog id to
   Russian and English name, for the link-preview host.
 - `i/<id>` — one record as a readable page in Russian, e.g.
@@ -982,7 +984,7 @@ GM's own items live only in their account.
 
 ### What a homebrew file never carries
 
-`img` (art), `roll`, `frame`, `starting`, `recall`, `community`, `realm`, `vol`, `family`, row ids
+`img` (art), `roll`, `frame`, `starting`, `recall`, `community`, `realm`, `vol`, `family`, `print_rarity`, row ids
 and edit dates. The file carries no art.
 
 ### How to hand a homebrew file over
@@ -1165,7 +1167,9 @@ curl https://daggerheart-loot.pages.dev/api/v1/file-formats/lists
   the whole catalog: exactly one of `count` and `counts` (per type: `weapon`,
   `secondary`, `armor`, `item`, `consumable`), and `tiers`, `books`, `frames` and
   `exclude`. `tiers` applies the app's tier rule (a Core or Hope & Fear record's
-  rarity gives its tiers); the search's `tier` facet reads the book tier only. To
+  rarity, or the rarity a Many Worlds Tavern or Fitzgibbon's book prints, gives its
+  tiers; a record with neither fits every tier from 1 to 4, never `A` or `C`); the
+  search's `tier` facet reads the book tier only. To
   reroll, send the records you keep in `exclude`.
 - `GET /api/v1/tables` lists the catalog tables; `GET /api/v1/tables/{table}` reads
   one table's rows. The three equipment tables (`eq_weapon`, `eq_secondary`,

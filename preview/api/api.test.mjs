@@ -503,8 +503,27 @@ describe('the whole-catalog draw', () => {
       [...ranks].sort((a, b) => a - b)
     );
     for (const r of body.results) {
-      assert.ok(ENTRIES.find((e) => e.id === r.record.id).tiers.includes('2'), r.record.id);
+      const { tiers } = ENTRIES.find((e) => e.id === r.record.id);
+      assert.ok(tiers.length === 0 || tiers.includes('2'), r.record.id);
       assert.ok(Number.isInteger(r.n) && r.n >= 1);
+    }
+  });
+
+  it('draws a record with no tier at each of tiers 1-4 and never at A or C', async () => {
+    const ff = ENTRIES.filter((e) => e.src === 'ff');
+    assert.ok(ff.length > 0 && ff.every((e) => e.tiers.length === 0));
+    for (const tier of ['1', '2', '3', '4']) {
+      const choice = { tiers: [tier], books: ['ff'] };
+      const { status, body } = await draw({ count: 5, ...choice });
+      assert.equal(status, 200, tier);
+      assert.deepEqual(body.dice.pool, poolsOf(choice), tier);
+      assert.equal(body.dice.pool.consumable, ff.length, tier);
+      assert.ok(body.results.length > 0, tier);
+    }
+    for (const tier of ['A', 'C']) {
+      const { body } = await draw({ count: 1, tiers: [tier], books: ['ff'] });
+      assert.equal(body.dice.pool.consumable, 0, tier);
+      assert.deepEqual(body.results, [], tier);
     }
   });
 

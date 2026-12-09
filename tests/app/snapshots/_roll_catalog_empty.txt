@@ -33,10 +33,11 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "По типам" [pressed=false]
     StaticText "нет при этом выборе"
     ... StaticText x3 of 7 same-shape siblings elided
-    ... button x22 of 26 same-shape siblings elided
+    ... button x18 of 22 same-shape siblings elided
     button "Проклятые предметы" [pressed=true]
     button "Источник Core" [expanded=true]
     button "Core" [pressed=true]
+    button "и ещё 4" [expanded=false]
     button "Тёмное сердце Андалурии" [pressed=false]
     button "Материнская Плата" [pressed=false]
     heading "Бросок: ничего" [level=2]
@@ -64,9 +65,6 @@ Arazo's Artifacts
 Core
 Dread GM Toolbox
 EN
-Escape the Veiled Halls
-Fitzgibbon's Antiques & Oddities
-Formidable Flasks
 Hope & Fear
 Many Worlds Tavern
 Pistolheart
@@ -98,7 +96,6 @@ daggerheart.com
 Пир зверей
 По типам
 Поиск
-Предметы сообществ
 Проклятые предметы
 Сколько предметов
 Сколько предметов: На единицу больше
@@ -107,6 +104,7 @@ daggerheart.com
 Тёмное сердце Андалурии
 Условия использования
 Установить как приложение
+и ещё 4
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
@@ -139,10 +137,11 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "By type" [pressed=false]
     StaticText "none for this choice"
     ... StaticText x3 of 7 same-shape siblings elided
-    ... button x22 of 26 same-shape siblings elided
+    ... button x18 of 22 same-shape siblings elided
     button "Cursed objects" [pressed=true]
     button "Source Core" [expanded=true]
     button "Core" [pressed=true]
+    button "and 4 more" [expanded=false]
     button "Dark Heart of Andaluria" [pressed=false]
     button "Motherboard" [pressed=false]
     heading "Roll: nothing" [level=2]
@@ -176,15 +175,11 @@ Beast Feast
 By type
 Change what to roll
 Colossus of the Drylands
-Community items
 Core
 Cursed objects
 Dark Heart of Andaluria
 Dread GM Toolbox
 EN
-Escape the Veiled Halls
-Fitzgibbon's Antiques & Oddities
-Formidable Flasks
 Hope & Fear
 How many items
 How many items: One higher
@@ -211,4 +206,5 @@ The Last Round Table
 Vault of Ages
 Whole catalog
 Wondrous Environments
+and 4 more
 daggerheart.com

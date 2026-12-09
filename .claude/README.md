@@ -977,8 +977,9 @@ them mid-batch:
 - The Browser pane opens a design mock only from `mocks/index.html` and from
   a page copied to the one path `m23-editor-feedback.html` of that
   directory (measured 2026-10-01); it refuses every other mock path. A page
-  copied there stays under about 88 000 URL-encoded characters. A 360 px
-  check of a mock runs on such a copy.
+  copied there stays under about 88 000 URL-encoded characters, and loads as
+  a `data:` URL with no network (no pictures, no links between pages). A 360
+  px check of a mock runs on such a copy.
 
 ### Code navigation
 

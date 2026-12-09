@@ -470,6 +470,7 @@ stop working entirely. Training scrapers are excluded separately in `robots.txt`
 | `set` | optional: the key of the set the record belongs to; its bonus is `window.LOOT.sets[key]` |
 | `tier` | Vault of Ages only: `1`-`4`, `A` for artifacts, `C` for cursed |
 | `recall` | Vault of Ages only: Recall Cost |
+| `print_rarity` | Many Worlds Tavern and Fitzgibbon's loot only: the rarity the book prints for the item; only the whole-catalog tier rule reads it |
 
 To fix a translation, edit `ru` / `rud`. To remove a record, delete the object
 and renumber `roll` on the rest. Where `img` is empty the app draws the glyph of

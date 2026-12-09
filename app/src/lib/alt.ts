@@ -31,8 +31,9 @@ export const RARITIES: readonly Rarity[] = RARITY_ORDER;
  * The tiers each rarity is a recommendation for, as `rarityLine` reads
  * them. The book attaches these to rarities rather than to items, and the help
  * says in as many words that they are advice - so they are a caption on the
- * alternate tables. «Вся база» filters on them for a record with no book tier
- * (`catalogRoll.ts` `tierSet`; owner, 2026-12-03).
+ * alternate tables. «Вся база» filters on them for a record with no book tier,
+ * by the alternate tables' rarity or the book's `print_rarity` (`catalogRoll.ts`
+ * `tierSet`; owner, 2026-12-03 and 2026-12-09).
  */
 export const RARITY_TIERS: Record<Rarity, string> = {
   common: '1–2',

@@ -189,7 +189,6 @@ const ru = {
   drawBooks: 'Книги',
   drawOf: 'из %d',
   drawNone: 'нет при этом выборе',
-  drawOwnN: '%n подходит|%n подходят|%n подходят',
   /* A colon, unlike `rollHead`: a draw has no row number. */
   drawHead: 'Бросок: %s',
   drawHeadNone: 'Бросок: ничего',
@@ -206,6 +205,7 @@ const ru = {
   drawEmptySub: 'При этом ранге и источнике ничего нет.',
   drawChange: 'Изменить, что бросить',
   drawBooksN: '%n книга|%n книги|%n книг',
+  drawFramesN: '%n сеттинг|%n сеттинга|%n сеттингов',
   drawSrcAll: 'все %s, без сеттингов',
   drawSrcPlus: '%s + %s',
 
@@ -1398,7 +1398,6 @@ const en: Dict = {
   drawBooks: 'Books',
   drawOf: 'of %d',
   drawNone: 'none for this choice',
-  drawOwnN: '%n matches|%n match',
   drawHead: 'Roll: %s',
   drawHeadNone: 'Roll: nothing',
   setUpN: 'Set up · %d',
@@ -1414,6 +1413,7 @@ const en: Dict = {
   drawEmptySub: 'Nothing matches this tier and source.',
   drawChange: 'Change what to roll',
   drawBooksN: '%n book|%n books',
+  drawFramesN: '%n frame|%n frames',
   drawSrcAll: 'all %s, no frames',
   drawSrcPlus: '%s + %s',
 

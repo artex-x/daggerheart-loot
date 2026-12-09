@@ -40,7 +40,8 @@ export interface DrawEntry {
   hid?: string;
 }
 
-/** What narrows the pools: no tier means every record, no book every book, no frame none. */
+/** What narrows the pools: no tier means every record, no book every book, no frame none.
+ *  A record with no tier fits every tier from 1 to 4. */
 export interface DrawChoice {
   tiers: readonly DrawTier[];
   books: readonly string[];
@@ -69,11 +70,16 @@ const typeOf = (it: Pick<Record_, 'kind' | 'eq'>): DrawType =>
   it.eq ? it.eq.t : it.kind === 'consumable' ? 'consumable' : 'item';
 
 /** Returns a record's tiers: the book tier where printed (`eq.tier`, else `tier`), else the
- *  alternate tables' advice for its rarity, else none. */
-export function tierSet(it: Pick<Record_, 'eq' | 'tier'>, rarity?: Rarity): DrawTier[] {
+ *  alternate tables' advice for its rarity: the alternate tables' own rarity, else the
+ *  rarity the book prints (`print_rarity`); else none. */
+export function tierSet(
+  it: Pick<Record_, 'eq' | 'tier' | 'print_rarity'>,
+  rarity?: Rarity
+): DrawTier[] {
   const printed = it.eq ? it.eq.tier : it.tier;
   if (printed !== undefined) return [String(printed) as DrawTier];
-  return rarity ? ((RARITY_TIERS[rarity].match(/\d/g) ?? []) as DrawTier[]) : [];
+  const r = rarity ?? it.print_rarity;
+  return r ? ((RARITY_TIERS[r].match(/\d/g) ?? []) as DrawTier[]) : [];
 }
 
 /** Returns one entry per catalog record of the pool: the equipment of `allEquip` and the
@@ -118,8 +124,12 @@ export function ownEntries(records: readonly OwnRecord[]): DrawEntry[] {
   });
 }
 
+/* A record with no tier fits every tier from 1 to 4, never artifacts or cursed objects. */
+const ANY_TIER: readonly DrawTier[] = DRAW_TIERS.slice(0, 4);
+
 function keeps(e: DrawEntry, choice: DrawChoice): boolean {
-  if (choice.tiers.length && !e.tiers.some((t) => choice.tiers.includes(t))) return false;
+  const tiers = e.tiers.length ? e.tiers : ANY_TIER;
+  if (choice.tiers.length && !tiers.some((t) => choice.tiers.includes(t))) return false;
   if (e.src === 'own') return true;
   if (FRAMES.includes(e.src)) return (choice.frames as readonly string[]).includes(e.src);
   return !choice.books.length || choice.books.includes(e.src);

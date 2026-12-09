@@ -3,6 +3,7 @@
 
 import type { FrameId } from './frames.js';
 import type { Family } from './families.js';
+import type { Rarity } from './money.js';
 import type { Realm } from './realms.js';
 import type { Volume } from './sectionProps.js';
 
@@ -189,6 +190,9 @@ export interface Record_ {
   vol?: Volume;
   /** The Formidable Flasks part: a basic flask of the one-page table, or a Volume 2 family. */
   family?: Family;
+  /** The rarity the book prints for the item (the A-Z list wins over the print card); only
+   *  the whole-catalog tier rule reads it. */
+  print_rarity?: Rarity;
   /** The set this record belongs to; members are derived by grouping, never
    *  stored. A lowercase key, `[a-z0-9-]+`. */
   set?: string;

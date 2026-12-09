@@ -2976,7 +2976,7 @@ ok(
 );
 ok(
   fa.every((x) => !('rarity' in x) && !('rarity_printed' in x)),
-  'items.fa ships a printed rarity'
+  'items.fa carries `rarity` or `rarity_printed`; the printed rarity is `print_rarity`'
 );
 ok(
   JSON.stringify(

@@ -14,10 +14,12 @@ deleted.
 
 ## Index
 
+- 2026-12-09 - [A card's printed rarity is a hidden field that only the tier rule reads](decisions/2026-12-09-a-cards-printed-rarity-is-a-hidden-field-that-only-the-tier-rule-reads.md)
+- 2026-12-09 - [A whole-catalog record with no tier fits every tier from 1 to 4](decisions/2026-12-09-a-whole-catalog-record-with-no-tier-fits-every-tier-from-1-to-4.md)
 - 2026-12-09 - [Own items join an MCP draw through an account tool](decisions/2026-12-09-own-items-join-an-mcp-draw-through-an-account-tool.md)
 - 2026-12-03 - [A whole-catalog upgrade line shows at a random picked tier](decisions/2026-12-03-a-whole-catalog-line-shows-at-a-random-picked-tier.md)
 - 2026-12-03 - [Own items join the whole-catalog roll through «Свои предметы», off](decisions/2026-12-03-own-items-join-the-whole-catalog-roll.md)
-- 2026-12-03 - [The whole-catalog tier is the book tier, else the rarity advice](decisions/2026-12-03-the-whole-catalog-tier-is-the-book-tier-else-the-rarity-advice.md)
+- 2026-12-03 - [The whole-catalog tier is the book tier, else the rarity advice](decisions/2026-12-03-the-whole-catalog-tier-is-the-book-tier-else-the-rarity-advice.md) - superseded in part
 - 2026-12-03 - [Whole-catalog counts switch between «Любые» and «По типам»; filter rows](decisions/2026-12-03-whole-catalog-counts-by-a-mode-switch-and-filter-rows.md)
 - 2026-12-03 - [Whole-catalog frames are an opt-in row «Сеттинги», all off](decisions/2026-12-03-whole-catalog-frames-are-an-opt-in-row.md)
 - 2026-12-03 - [The whole-catalog randomizer is a roll mode, «Вся база» at /roll/catalog](decisions/2026-12-03-whole-catalog-is-a-roll-mode.md)
@@ -30,7 +32,7 @@ deleted.
 - 2026-11-18 - [A batch read has its own path, and search rows carry a built summary](decisions/2026-11-18-a-batch-read-has-its-own-path-and-search-rows-carry-a-built-summary.md)
 - 2026-11-18 - [A compact row shows each fact once and a long note folds up to 760 px](decisions/2026-11-18-a-compact-row-shows-each-fact-once-and-a-long-note-folds-up-to-760-px.md)
 - 2026-11-18 - [An AI client writes an import file from the tools alone](decisions/2026-11-18-an-ai-client-writes-an-import-file-from-the-tools-alone.md)
-- 2026-11-18 - [Fitzgibbon's Antiques & Oddities is source fa, one pool of 36](decisions/2026-11-18-fitzgibbons-antiques-and-oddities-is-source-fa-one-pool-of-36.md)
+- 2026-11-18 - [Fitzgibbon's Antiques & Oddities is source fa, one pool of 36](decisions/2026-11-18-fitzgibbons-antiques-and-oddities-is-source-fa-one-pool-of-36.md) - superseded in part
 - 2026-11-18 - [The batch cap stays 10, and text search is not built](decisions/2026-11-18-the-batch-cap-stays-10-and-text-search-is-not-built.md)
 - 2026-11-17 - [The root audit allows one picomatch advisory until 2026-12-17](decisions/2026-11-17-the-root-audit-allows-one-picomatch-advisory-until-2026-12-17.md)
 - 2026-11-13 - [A connected app reaches only the API's account scope](decisions/2026-11-13-a-connected-app-reaches-only-the-api-s-account-scope.md)
@@ -130,7 +132,7 @@ deleted.
 - 2026-10-20 - [Supplement roll sections share one tab and a chip panel](decisions/2026-10-20-supplement-roll-sections-share-one-tab-and-a-chip-panel.md) - superseded
 - 2026-10-18 - [Many Worlds Tavern equipment keeps its printed stats](decisions/2026-10-18-many-worlds-tavern-equipment-keeps-its-printed-stats.md)
 - 2026-10-18 - [Many Worlds Tavern is source mwt, rolled inside one realm](decisions/2026-10-18-many-worlds-tavern-is-source-mwt-rolled-inside-one-realm.md)
-- 2026-10-18 - [Many Worlds Tavern ships no rarity and no flavor text](decisions/2026-10-18-many-worlds-tavern-ships-no-rarity-and-no-flavor-text.md)
+- 2026-10-18 - [Many Worlds Tavern ships no rarity and no flavor text](decisions/2026-10-18-many-worlds-tavern-ships-no-rarity-and-no-flavor-text.md) - superseded in part
 - 2026-10-16 - [An account delete removes its purchase requests in bounded calls first](decisions/2026-10-16-an-account-delete-removes-its-purchase-requests.md)
 - 2026-10-15 - [A shared page re-read names its held snapshots by hash](decisions/2026-10-15-a-shared-page-re-read-names-its-held-snapshots-by-hash.md)
 - 2026-10-15 - [A statement timeout halves a request at once](decisions/2026-10-15-a-statement-timeout-halves-a-request-at-once.md)

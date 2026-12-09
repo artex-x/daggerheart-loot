@@ -972,6 +972,16 @@ const STATES = [
     }
   },
   {
+    id: '#/roll/catalog ~ tier 2 by type',
+    route: '#/roll/catalog',
+    why: 'tier 2 with «По типам»: the captions count the loot with no tier, and the draw may show a record with no tier mark',
+    enter: async (d) => {
+      await d.click('2');
+      await d.click('По типам');
+      await d.click('Бросить');
+    }
+  },
+  {
     id: '#/roll/catalog ~ set up open',
     route: '#/roll/catalog',
     width: 360,
@@ -985,10 +995,10 @@ const STATES = [
     id: '#/roll/catalog ~ own items as gm1',
     route: '#/roll/catalog',
     as: 'gm1',
-    why: '«Свои предметы» on: the own items join their pools, the caption counts them',
+    why: '«Свои предметы» on: the own items join their pools, the label counts them',
     enter: async (d) => {
       await ownRow(d);
-      await d.tick('Свои предметы');
+      await d.tick('Свои предметы (4)');
     }
   },
   {

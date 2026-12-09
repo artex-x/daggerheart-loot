@@ -10,6 +10,7 @@
   import ChipRow from './ChipRow.svelte';
   import Empty from './Empty.svelte';
   import Field from './Field.svelte';
+  import FoldButton from './FoldButton.svelte';
   import Icon from './Icon.svelte';
   import LoadState from './LoadState.svelte';
   import NumberField from './NumberField.svelte';
@@ -34,6 +35,7 @@
     type DrawType
   } from '../lib/catalogRoll.js';
   import type { Dict } from '../lib/dict.js';
+  import { CHIP_FOLD_AT, CHIP_FOLD_SHOWN, foldRows } from '../lib/folds.js';
   import { FRAME_ORDER, frameName, type FrameId } from '../lib/frames.js';
   import { EQ_TYPE, nameOf } from '../lib/i18n.js';
   import { srcName } from '../lib/label.js';
@@ -66,6 +68,7 @@
   let frames = $state<FrameId[]>([]);
   let own = $state(false);
   let srcOpen = $state(false);
+  let booksOpen = $state(false);
   let results = $state<string[]>([]);
   let rerolledName = $state<string | null>(null);
   let asking = $state(false);
@@ -238,12 +241,20 @@
     return rows[0] ?? '';
   });
 
+  const bookFold = $derived(
+    foldRows(DRAW_BOOKS, booksOpen, CHIP_FOLD_AT, CHIP_FOLD_SHOWN, (b) => books.includes(b))
+  );
   const allBooks = $derived(plural(DRAW_BOOKS.length, t.drawBooksN, app.lang));
   const srcSummary = $derived.by(() => {
     if (!books.length && !frames.length) return t.drawSrcAll.replace('%s', () => allBooks);
     const left = books.length ? bookNames.join(', ') : allBooks;
     if (!frames.length) return left;
-    return t.drawSrcPlus.replace('%s', () => left).replace('%s', () => frameNames.join(', '));
+    /* Two or more frame names would truncate the summary line at 360 px: a count stands for them. */
+    const right =
+      frameNames.length > 1
+        ? plural(frameNames.length, t.drawFramesN, app.lang)
+        : (frameNames[0] ?? '');
+    return t.drawSrcPlus.replace('%s', () => left).replace('%s', () => right);
   });
 
   /* The own items the tier and type choice admits. */
@@ -408,7 +419,7 @@
                   books = [];
                 }}
               />
-              {#each DRAW_BOOKS as b (b)}
+              {#each bookFold.rows as b (b)}
                 <Chip
                   label={srcName(b, app.lang)}
                   on={books.includes(b)}
@@ -417,6 +428,16 @@
                   }}
                 />
               {/each}
+              {#if DRAW_BOOKS.length > CHIP_FOLD_AT}
+                <FoldButton
+                  open={booksOpen}
+                  more={t.andMore.replace('%n', String(bookFold.more))}
+                  {t}
+                  ontoggle={() => {
+                    booksOpen = !booksOpen;
+                  }}
+                />
+              {/if}
             </ChipRow>
           </div>
           <div class="frow" role="group" aria-labelledby="cat-frames">
@@ -444,13 +465,12 @@
     {:else if ownShown}
       <div class="own">
         <Switch
-          label={t.ownSwitch}
+          label={`${t.ownSwitch} (${String(ownMatch)})`}
           on={own}
           onchange={(v: boolean) => {
             own = v;
           }}
         />
-        <small>{plural(ownMatch, t.drawOwnN, app.lang)}</small>
       </div>
     {/if}
   {/snippet}
@@ -564,8 +584,7 @@
     font-weight: 600;
   }
 
-  .tname small,
-  .own small {
+  .tname small {
     font-size: var(--t-small);
     font-weight: 400;
     color: var(--muted);

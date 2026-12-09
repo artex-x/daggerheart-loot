@@ -1,5 +1,6 @@
 # 2026-11-18 - Fitzgibbon's Antiques & Oddities is source fa, one pool of 36
 
+- Superseded in part by "A card's printed rarity is a hidden field that only the tier rule reads" (2026-12-09): the rarity ships as a hidden field.
 - Task: `fitzgibbons` (owner's recommended options, 2026-11-18; the volume model, owner, 2026-11-18).
 - Decision: one source `fa`, ids fa1-fa36, roll = id number (A-Z of Volume 1, then A-Z of Volume 2), one random pool. The volumes follow the Vault of Ages model: one flat table with no volume sections, no volume field and no volume filter; the id order and the help box name the volumes. The printed rarity is not shipped. The four Volume 2 weapons (Drake Dirk, Lodestone Wand, Taunting Saber, Warding Parasol) are single records with their printed tier and stats and also appear in the equipment tables.
 - Decision: Lycaon's Box, Mummification Kit and Stygian Apple get three rules cards (Werewolf, Reanimated and Ghost Transformations) from daggerheart.su, stored as `refs` like other Core cards; the `vampire` card is reused and takes the site wording. The Familiar's Collar text follows the A-Z list; book typos are fixed (`.claude/README.md`, "Source kits of the newer supplements").

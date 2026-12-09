@@ -1,6 +1,6 @@
 # #/roll/catalog ~ own items as gm1
 # route: #/roll/catalog
-# why: «Свои предметы» on: the own items join their pools, the caption counts them
+# why: «Свои предметы» on: the own items join their pools, the label counts them
 # as: gm1
 
 ## ru :: tree
@@ -33,13 +33,13 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "Любые" [pressed=true]
     button "По типам" [pressed=false]
     StaticText "из 1278"
-    ... StaticText x5 of 9 same-shape siblings elided
+    ... StaticText x4 of 8 same-shape siblings elided
     button "Все" [pressed=true]
     ... button x4 of 8 same-shape siblings elided
     button "Артефакты" [pressed=false]
     button "Проклятые предметы" [pressed=false]
     button "Источник все 14 книг, без сеттингов" [expanded=false]
-    switch "Свои предметы" [checked=true]
+    switch "Свои предметы (4)" [checked=true]
     heading "Бросок: 1 предмет" [level=2]
     status ""
       StaticText "Флейта Транспозиции"
@@ -129,13 +129,13 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog?a
     button "Any" [pressed=true]
     button "By type" [pressed=false]
     StaticText "of 1278"
-    ... StaticText x5 of 9 same-shape siblings elided
+    ... StaticText x4 of 8 same-shape siblings elided
     button "All" [pressed=true]
     ... button x4 of 8 same-shape siblings elided
     button "Artifacts" [pressed=false]
     button "Cursed objects" [pressed=false]
     button "Source all 14 books, no frames" [expanded=false]
-    switch "Own items" [checked=true]
+    switch "Own items (4)" [checked=true]
     heading "Roll: 1 item" [level=2]
     status ""
       StaticText "Flute of Transposition"

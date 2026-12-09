@@ -188,6 +188,20 @@ describe('POST /me/rolls/catalog', () => {
     }
   });
 
+  it('draws an own item with no tier at tier 2 and never at cursed', async () => {
+    seed();
+    const two = await draw({ counts: { consumable: 5 }, tiers: ['2'], books: ['ff'] });
+    assert.equal(two.status, 200);
+    assert.equal(two.body.dice.own, 1);
+    assert.ok(
+      two.body.results.some((r) => r.record.id === uuid(5)),
+      two.text
+    );
+    const cursed = await draw({ counts: { consumable: 5 }, tiers: ['C'], books: ['ff'] });
+    assert.equal(cursed.body.dice.own, 0);
+    assert.deepEqual(cursed.body.results, []);
+  });
+
   it('answers the catalog draw with dice.own 0 when the reader has no own item', async () => {
     seed(CONTENTS, OTHER);
     const { status, body } = await draw({ count: 3 });

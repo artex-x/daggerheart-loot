@@ -91,6 +91,30 @@ ALL.forEach((x) =>
   )
 );
 
+/* The rarity a book prints for the item: every plain record of Many Worlds Tavern and
+   Fitzgibbon's, no other record, and never beside an alternate-table rarity. */
+const RARITIES = ['common', 'uncommon', 'rare', 'very_rare', 'legendary'];
+const ALT_IDS = new Set(
+  Object.values(ALT).flatMap((byRarity) =>
+    Object.values(byRarity).flatMap((cols) => [].concat(...Object.values(cols)))
+  )
+);
+ALL.forEach((x) => {
+  const plain = ['mwt', 'fa'].includes(x.src) && !x.eq && x.tier === undefined;
+  ok(
+    plain === (x.print_rarity !== undefined),
+    x.id + ': print_rarity off a plain mwt or fa record, or missing on one'
+  );
+  ok(
+    x.print_rarity === undefined || RARITIES.includes(x.print_rarity),
+    x.id + ': unknown print_rarity ' + x.print_rarity
+  );
+  ok(
+    x.print_rarity === undefined || !ALT_IDS.has(x.id),
+    x.id + ': print_rarity beside an alternate-table rarity'
+  );
+});
+
 console.log('text hygiene');
 function hygiene(x) {
   ['en', 'ende', 'ru', 'rud'].forEach((k) => {

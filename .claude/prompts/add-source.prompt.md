@@ -75,7 +75,7 @@ How data is organized today (do not reinvent this)
    - `ende` / `rud` - descriptions
    - `img` - image filename
    - optional `craft` - the list of ids this recipe or item produces
-   - optional other source-specific fields already used by similar sets (tier/rarity/community/etc.)
+   - optional source fields of similar sets (tier/community/etc.); `print_rarity` where the book prints a rarity per item
 
 2) `eq` - equipment with no roll (weapons, secondary, armor).
    Equipment carries structured combat/stat fields and may participate in upgrade **lines** (tier ladder UI), which is separate from `craft`.

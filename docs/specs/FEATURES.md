@@ -154,7 +154,8 @@ across. «Вся база» has no first row: a visit starts with one random rec
   A record's badge, the equipment table's row badge
   and the print card name its realm («Спорополис»), as a frame record names
   its frame; the equipment `src` chip reads "Many Worlds Tavern", one value
-  for the six realms. The printed rarity is not shipped, and the domain cards
+  for the six realms. The printed rarity ships as `print_rarity`, which only the
+  whole-catalog tier rule reads; no card, chip or filter shows it. The domain cards
   of the sets are not loot.
 - Pistolheart is one pool of 45 over its three volumes (93 rows: its 16 lines roll at
   their heads), The Last Round Table one pool of 26 and Escape the Veiled Halls one pool
@@ -162,7 +163,9 @@ across. «Вся база» has no first row: a visit starts with one random rec
   Fitzgibbon's Antiques & Oddities is one pool of 36 over its two volumes, A-Z in Volume 1,
   then A-Z in Volume 2, rolled at random; its table is one flat list with no volume
   sections and no volume filter, as Vault of Ages; its four weapons roll with the book and
-  stand in the equipment tables too, and the printed rarity is not shipped (owner, 2026-11-18;
+  stand in the equipment tables too, and the printed rarity ships as `print_rarity` (the A-Z
+  list wins over the print card, as for the text), which only the whole-catalog tier rule
+  reads; no card, chip or filter shows it (owner, 2026-11-18;
   `docs/decisions/2026-11-18-fitzgibbons-antiques-and-oddities-is-source-fa-one-pool-of-36.md`).
   Escape the Veiled Halls is one flat list with no rooms (owner, 2026-11-07;
   `docs/decisions/2026-11-07-escape-the-veiled-halls-is-one-flat-list-with-no-rooms.md`).
@@ -215,8 +218,15 @@ are `app/src/lib/catalogRoll.ts`).
   Every entry has the same weight; an upgrade line is one entry.
 - The tier of a record: the book tier where printed (`eq.tier`, or `tier` in Vault of
   Ages), else the alternate tables' advice for its rarity (common and uncommon 1-2, rare
-  2-3, very rare and legendary 3-4), else none; a record with no tier joins only «Все»
-  (`docs/decisions/2026-12-03-the-whole-catalog-tier-is-the-book-tier-else-the-rarity-advice.md`).
+  2-3, very rare and legendary 3-4): the alternate tables' rarity of a Core or Hope & Fear
+  record, or the rarity the book prints for a Many Worlds Tavern or Fitzgibbon's item
+  (`print_rarity`)
+  (`docs/decisions/2026-12-03-the-whole-catalog-tier-is-the-book-tier-else-the-rarity-advice.md`,
+  `docs/decisions/2026-12-09-a-cards-printed-rarity-is-a-hidden-field-that-only-the-tier-rule-reads.md`).
+  A record with neither fits every tier: it joins each pick of «1»-«4» and «Все», never
+  «Артефакты» or «Проклятые предметы», and its card shows no tier
+  (`docs/decisions/2026-12-09-a-whole-catalog-record-with-no-tier-fits-every-tier-from-1-to-4.md`).
+  The tables' «Ранг» filter still reads the book tier only.
   At one picked tier the pool holds the records of that tier; at several tiers or «Все» a
   line is one entry, shown at a random picked tier it has (an exception to the
   2026-11-07 decision, `docs/decisions/2026-12-03-a-whole-catalog-line-shows-at-a-random-picked-tier.md`).
@@ -242,15 +252,22 @@ are `app/src/lib/catalogRoll.ts`).
     of Ages cursed objects).
   - The fold «Источник» / "Source", closed, whose summary names the choice («все 14 книг,
     без сеттингов» / "all 14 books, no frames", «Core, Hope & Fear», «14 книг + Пир
-    зверей»), holds «Книги» (the books in book order, then «Предметы сообществ») and
+    зверей» for one frame, «14 книг + 2 сеттинга» / "14 books + 2 frames" for two or more:
+    the frames past one are a count, as the line is one line at 360 px), holds «Книги»
+    (the books in book order, then «Предметы сообществ»; past 12 chips the row draws the first
+    10 and a picked chip, and «и ещё N» / «свернуть» opens it, as the filters do) and
     «Сеттинги» / "Frames": one chip per frame, all off, each an opt-in toggle, gold when
     on, no «Все» - an empty «Сеттинги» row means no frame, unlike the «Источник» rows of
     the equipment tables and the share page, where «Все» covers the frames
     (`docs/decisions/2026-12-03-whole-catalog-frames-are-an-opt-in-row.md`).
   - «Свои предметы» / "Own items": signed in with an own item, after the own items' read
     ends; off by default (a «Сохранить себе» copy would double a book record in a draw).
-    On, the own items join their pools by their author's tier, under any book choice; the
-    caption reads «12 подходят» / "12 match". A failed read draws «Не получилось загрузить
+    On, the own items join their pools by their author's tier (an own item with no tier
+    fits every tier 1-4), under any book choice; the
+    label carries the count that the tier and type choice admits, «Свои предметы (12)» /
+    "Own items (12)"; with own items in the account the switch stays, enabled, when none fits
+    («(0)»), and a switch that is on stays on; with none in the account, or signed out, there is no
+    switch. A failed read draws «Не получилось загрузить
     ваши предметы.» and «Повторить»
     (`docs/decisions/2026-12-03-own-items-join-the-whole-catalog-roll.md`).
   - The closed «Настроить» names one narrowed row by its value («По типам», «Ранг 2» /

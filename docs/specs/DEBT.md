@@ -105,3 +105,18 @@ the task that owes them".
   `add` modes of the same component on every page, and no owner rule asks for it yet.
 - **How to verify the fix**: a component test presses the arrow keys in the sheet's rows and
   reads the checked row and the single tab stop moving with them.
+
+## Fast check leftovers (task `check-fast-coverage`, owner first)
+
+### D148 - `check:fast` never runs `tools/check/lib.test.mjs`
+
+- **Where**: `tools/check/fast.mjs`, `fastPlan` in `tools/check/lib.mjs`, and the stage table that
+  `tools/check/lib.test.mjs` pins.
+- **What**: the test file that holds the stage table's checks (every `preview/` test file is
+  listed, the stage names exist in `package.json`) runs only in CI's `check` job, so a drift
+  between the table and the test files shows first in CI, not before a push.
+- **Why deferred**: the file runs in 0.3 s, but a stage of `check:fast` is a change to the gate
+  itself (its plan, its credit key and the tests of both); the batch that found it did not touch
+  the gate.
+- **How to verify the fix**: `rtk npm run check:fast` runs `node --test tools/check/lib.test.mjs`,
+  and a test file added to `preview/` and left out of `preview/package.json` fails it.

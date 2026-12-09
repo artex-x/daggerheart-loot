@@ -719,9 +719,12 @@ draw through an account tool"). The body holds exactly one of `count` (1 to
 included), `books` (a non-empty list of the 14 loot source ids, `community` included; left
 out, every book), `frames` (0-4 frame ids; left out or empty, none) and `exclude` (0-50
 record ids; left out or empty, none). An empty `tiers` or `books` is 400. `tiers` applies
-the app's tier rule: the book tier where printed, else a Core or Hope & Fear record's rarity
-gives its tiers by the alternate tables' advice; `search_catalog`'s `tier` facet reads the
-book tier only. `books` stands beside `std`'s `sources` for the same concept because the
+the app's tier rule: the book tier where printed, else a rarity gives its tiers by the
+alternate tables' advice (a Core or Hope & Fear record's alternate-table rarity, or the
+rarity a Many Worlds Tavern or Fitzgibbon's book prints, the `data.json` field
+`print_rarity`; the record's `rarity` stays the alternate tables' only); a record with
+neither fits every tier from 1 to 4, never `A` or `C`. `search_catalog`'s `tier` facet reads
+the book tier only. `books` stands beside `std`'s `sources` for the same concept because the
 draw keeps the campaign frames apart in `frames`. An upgrade line is one entry, drawn at a
 random picked tier; no record and no line comes twice; an `exclude` id removes its whole
 entry (a line at every tier), and an unknown id is ignored. The answer is `api-roll` v1 with
@@ -977,7 +980,8 @@ The rules every account operation keeps:
   sheet answers the same id. The link is the print page `<site>p/<id>`: the reader
   prints there, and no operation makes a print file.
 - Draw with own items. The reader's own items join by their author's tier (`tier`, or
-  `eq.tier` for equipment) and are never narrowed by `books`; own records of one own line
+  `eq.tier` for equipment; an own item with no tier fits every tier from 1 to 4) and are
+  never narrowed by `books`; own records of one own line
   key are one entry, and a catalog line id on an own item is ignored. The worker reads the
   own heads (`homebrew_items` with the item's kind, tier, type and line; past 65536 bytes 422
   `answer_too_large` with `<site>roll/catalog`), draws, then reads only the drawn own items

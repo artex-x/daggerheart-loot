@@ -34,9 +34,10 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     ... StaticText x4 of 8 same-shape siblings elided
     button "Все" [pressed=true]
     button "1" [pressed=false]
-    ... button x21 of 25 same-shape siblings elided
+    ... button x17 of 21 same-shape siblings elided
     button "Источник все 14 книг, без сеттингов" [expanded=true]
     button "Все" [pressed=true]
+    button "и ещё 4" [expanded=false]
     button "Тёмное сердце Андалурии" [pressed=false]
     button "Материнская Плата" [pressed=false]
     status ""
@@ -67,9 +68,6 @@ Arazo's Artifacts
 Core
 Dread GM Toolbox
 EN
-Escape the Veiled Halls
-Fitzgibbon's Antiques & Oddities
-Formidable Flasks
 Hope & Fear
 Many Worlds Tavern
 Pistolheart
@@ -100,7 +98,6 @@ daggerheart.com
 Пир зверей
 По типам
 Поиск
-Предметы сообществ
 Проклятые предметы
 Режим броска: Вся база
 Сколько предметов
@@ -111,6 +108,7 @@ daggerheart.com
 Условия использования
 Установить как приложение
 Флейта Транспозиции
+и ещё 4
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
@@ -144,9 +142,10 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     ... StaticText x4 of 8 same-shape siblings elided
     button "All" [pressed=true]
     button "1" [pressed=false]
-    ... button x21 of 25 same-shape siblings elided
+    ... button x17 of 21 same-shape siblings elided
     button "Source all 14 books, no frames" [expanded=true]
     button "All" [pressed=true]
+    button "and 4 more" [expanded=false]
     button "Dark Heart of Andaluria" [pressed=false]
     button "Motherboard" [pressed=false]
     status ""
@@ -182,16 +181,12 @@ Artifacts
 Beast Feast
 By type
 Colossus of the Drylands
-Community items
 Core
 Cursed objects
 Dark Heart of Andaluria
 Dread GM Toolbox
 EN
-Escape the Veiled Halls
-Fitzgibbon's Antiques & Oddities
 Flute of Transposition
-Formidable Flasks
 Hope & Fear
 How many items
 How many items: One higher
@@ -219,4 +214,5 @@ The Dragon's Vault
 The Last Round Table
 Vault of Ages
 Wondrous Environments
+and 4 more
 daggerheart.com

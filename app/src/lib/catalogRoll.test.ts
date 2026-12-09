@@ -82,23 +82,23 @@ describe('the pools of the shipped catalog', () => {
       t.consumable
     ];
     expect(DRAW_TIERS.map((t) => row(at([t], [])))).toEqual([
-      [73, 22, 12, 66, 56],
-      [140, 39, 32, 93, 74],
-      [140, 33, 29, 88, 75],
-      [113, 27, 29, 63, 51],
+      [73, 22, 12, 373, 216],
+      [140, 39, 32, 434, 244],
+      [140, 33, 29, 397, 229],
+      [113, 27, 29, 338, 195],
       [1, 0, 0, 7, 1],
       [0, 0, 0, 5, 0]
     ]);
     expect(DRAW_TIERS.map((t) => row(at([t], [...FRAME_ORDER])))).toEqual([
-      [104, 34, 19, 66, 56],
-      [146, 44, 35, 93, 74],
-      [146, 38, 32, 88, 75],
-      [119, 32, 32, 63, 51],
+      [104, 34, 19, 373, 218],
+      [146, 44, 35, 434, 246],
+      [146, 38, 32, 397, 231],
+      [119, 32, 32, 338, 197],
       [1, 0, 0, 7, 1],
       [0, 0, 0, 5, 0]
     ]);
-    expect(at(['1'], []).total).toBe(229);
-    expect(at(['1'], [...FRAME_ORDER]).total).toBe(279);
+    expect(at(['1'], []).total).toBe(696);
+    expect(at(['1'], [...FRAME_ORDER]).total).toBe(748);
     expect(at(['C'], [])).toEqual({
       weapon: 0,
       secondary: 0,
@@ -115,9 +115,33 @@ describe('the pools of the shipped catalog', () => {
       weapon: 149,
       secondary: 44,
       armor: 34,
-      item: 111,
-      consumable: 82,
-      total: 420
+      item: 452,
+      consumable: 252,
+      total: 931
+    });
+  });
+
+  it('puts a record with no tier in each pool of tiers 1-4 and in no pool of A or C', () => {
+    const untiered = entries.find((e) => e.tiers.length === 0);
+    expect(untiered).toBeDefined();
+    const holds = (tier: (typeof DRAW_TIERS)[number]): boolean =>
+      catalogPools(entries, { tiers: [tier], books: [], frames: [] }).byType[
+        untiered?.type ?? 'item'
+      ].some((u) => u.ids.includes(untiered?.id ?? ''));
+    expect(DRAW_TIERS.map(holds)).toEqual([true, true, true, true, false, false]);
+    expect(
+      sizes(catalogPools(entries, { tiers: ['1', '2', '3', '4'], books: [], frames: [] })).total
+    ).toBe(1260);
+  });
+
+  it('fills tier 4 with Formidable Flasks from its loot with no tier', () => {
+    expect(sizes(catalogPools(entries, { tiers: ['4'], books: ['ff'], frames: [] }))).toEqual({
+      weapon: 0,
+      secondary: 0,
+      armor: 0,
+      item: 0,
+      consumable: 42,
+      total: 42
     });
   });
 
@@ -146,6 +170,14 @@ describe('tierSet', () => {
     expect(tierSet({}, 'rare')).toEqual(['2', '3']);
     expect(tierSet({}, 'legendary')).toEqual(['3', '4']);
     expect(tierSet({})).toEqual([]);
+  });
+
+  it('reads the printed rarity after the alternate tables and the book tier', () => {
+    expect(tierSet({ print_rarity: 'uncommon' })).toEqual(['1', '2']);
+    expect(tierSet({ print_rarity: 'uncommon' }, 'legendary')).toEqual(['3', '4']);
+    expect(tierSet({ tier: 2, print_rarity: 'legendary' })).toEqual(['2']);
+    expect(base.byId.get('mw14')?.print_rarity).toBe('legendary');
+    expect(entries.find((e) => e.id === 'mw14')?.tiers).toEqual(['3', '4']);
   });
 });
 
@@ -303,16 +335,30 @@ describe('own items', () => {
     expect(line?.ids.length).toBeGreaterThan(1);
   });
 
+  it('puts an own plain item with no tier in a tier-2 pool and keeps it out of cursed', () => {
+    const plain = ownEntries([
+      ownOf('hb_ownplainaaaaaaaa', { kind: 'item', en: 'Own', ru: 'Своё' })
+    ]);
+    const at = (tier: (typeof DRAW_TIERS)[number]) =>
+      catalogPools(plain, { tiers: [tier], books: [], frames: [] }).byType.item.length;
+    expect(at('2')).toBe(1);
+    expect(at('C')).toBe(0);
+  });
+
   it('counts three hundred own items into the pools and still stops a counter at ten', () => {
     const letters = (i: number): string =>
       String(i)
         .padStart(12, '0')
         .replace(/[0-9]/g, (d) => 'abcdefghij'.charAt(Number(d)));
     const many = Array.from({ length: 300 }, (_, i) =>
-      ownOf('hb_many' + letters(i), { kind: 'item', en: 'Own', ru: 'Своё', tier: 1 })
+      ownOf('hb_many' + letters(i), { kind: 'item', en: 'Own', ru: 'Своё' })
     );
-    const pools = catalogPools([...entries, ...ownEntries(many)], ALL);
-    expect(sizes(pools).item).toBe(550 + 300);
+    const pools = catalogPools([...entries, ...ownEntries(many)], {
+      tiers: ['2'],
+      books: [],
+      frames: []
+    });
+    expect(sizes(pools).item).toBe(434 + 300);
     expect(clampCount(50, pools.byType.item.length)).toBe(10);
   });
 });

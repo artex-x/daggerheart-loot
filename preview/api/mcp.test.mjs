@@ -753,6 +753,7 @@ describe('tools/call', () => {
       body.tiers.description
     ]) {
       assert.match(text, /search_catalog's tier facet reads the book tier only/);
+      assert.match(text, /fits every tier from 1 to 4/);
     }
     assert.match(OPENAPI.info['x-mcp-instructions'], /roll on the section catalog/);
     assert.match(OPENAPI.info['x-mcp-me-instructions'], /roll_with_my_items draws the same/);

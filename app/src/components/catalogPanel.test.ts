@@ -15,6 +15,7 @@ import {
   fakePage,
   fakeViewport,
   memoryRouter,
+  memoryStorage,
   type Band,
   type Env
 } from '../ports/index.js';
@@ -188,7 +189,67 @@ describe('«Настроить»', () => {
     }
     await userEvent.click(within(frames).getByRole('button', { name: 'Пир зверей' }));
     expect(fold.textContent).toContain('14 книг + Пир зверей');
+    const off = within(frames)
+      .getAllByRole('button')
+      .find((b) => b.getAttribute('aria-pressed') === 'false') as HTMLElement;
+    await userEvent.click(off);
+    expect(fold.textContent).toContain('14 книг + 2 сеттинга');
     await expectNoA11yViolations(container);
+  });
+
+  it.each([
+    ['ru', /Источник/, 'Книги', 'и ещё 4', 'и ещё 3', 'свернуть'],
+    ['en', /Source/, 'Books', 'and 4 more', 'and 3 more', 'less']
+  ] as const)(
+    'folds the books row, keeps a picked hidden book in view and opens (%s)',
+    async (lang, source, group, more4, more3, less) => {
+      render(App, { env: at() });
+      if (lang === 'en') await userEvent.click(screen.getByRole('button', { name: 'EN' }));
+      await userEvent.click(settings());
+      await userEvent.click(
+        within(document.getElementById('rp-set') as HTMLElement).getByRole('button', {
+          name: source
+        })
+      );
+      const row = (): HTMLElement => screen.getByRole('group', { name: group });
+      const chips = (): HTMLElement[] =>
+        within(row())
+          .getAllByRole('button')
+          .filter((b) => b.hasAttribute('aria-pressed'));
+      expect(chips()).toHaveLength(11);
+      const fold = within(row()).getByRole('button', { name: new RegExp(more4) });
+      await userEvent.click(fold);
+      expect(chips()).toHaveLength(15);
+      expect(fold).toHaveTextContent(new RegExp(less, 'i'));
+      const last = chips()[14] as HTMLElement;
+      const name = last.textContent.trim();
+      await userEvent.click(last);
+      await userEvent.click(fold);
+      expect(within(row()).getByRole('button', { name })).toHaveAttribute(
+        'aria-pressed',
+        'true'
+      );
+      expect(chips()).toHaveLength(12);
+      expect(fold).toHaveTextContent(new RegExp(more3));
+      await expectNoA11yViolations(document.body);
+    }
+  );
+
+  it('names one frame and counts two or more in the «Источник» summary, in English', async () => {
+    const storage = memoryStorage({ 'dhloot.lang.v1': 'en' });
+    render(App, { env: at('narrow', { storage }) });
+    await userEvent.click(settings());
+    const panel = document.getElementById('rp-set') as HTMLElement;
+    const fold = within(panel).getByRole('button', { name: /Source/ });
+    expect(fold.textContent).toContain('all 14 books, no frames');
+    await userEvent.click(fold);
+    const frames = within(panel).getByRole('group', { name: 'Frames' });
+    const [first, second] = within(frames).getAllByRole('button') as [HTMLElement, HTMLElement];
+    await userEvent.click(first);
+    expect(fold.textContent).not.toMatch(/\+ \d+ frame/);
+    expect(fold.textContent).toMatch(/14 books \+ \S/);
+    await userEvent.click(second);
+    expect(fold.textContent).toContain('14 books + 2 frames');
   });
 
   it('keeps each mode its own counts, hides the count in «По типам» and lights the button', async () => {
@@ -222,6 +283,11 @@ describe('«Настроить»', () => {
       'false'
     );
     expect(settings().textContent).toContain('Ранг 2');
+    /* The plain records have no tier, so they fit tier 2. */
+    await userEvent.click(screen.getByRole('button', { name: 'По типам' }));
+    expect(screen.getByText('из 2')).toBeInTheDocument();
+    expect(screen.getAllByText('из 1')).toHaveLength(2);
+    await userEvent.click(screen.getByRole('button', { name: 'Любые' }));
     await userEvent.click(within(tier).getByRole('button', { name: 'Все' }));
     await userEvent.click(within(tier).getByRole('button', { name: 'Проклятые предметы' }));
     expect(heading()).toBe('Бросок: ничего');
@@ -372,15 +438,37 @@ describe('own items', () => {
     const cloud = fakeCloud(SEED, 'gm1');
     render(App, { env: at('narrow', { cloud }) });
     await userEvent.click(settings());
-    const own = await screen.findByRole('switch', { name: 'Свои предметы' });
+    const own = await screen.findByRole('switch', { name: 'Свои предметы (4)' });
     expect(own).not.toBeChecked();
     expect(screen.getByText('из 4')).toBeInTheDocument();
-    expect(screen.getByText('4 подходят')).toBeInTheDocument();
     await userEvent.click(own);
     expect(screen.getByText('из 8')).toBeInTheDocument();
     expect(settings().textContent).toContain('Свои предметы');
     await expectNoA11yViolations(document.body);
   });
+
+  it.each([
+    ['ru', 'Свои предметы', 'Ранг', 'Проклятые предметы', 'Все'],
+    ['en', 'Own items', 'Tier', 'Cursed objects', 'All']
+  ] as const)(
+    'keeps the switch enabled and its choice when no own item fits the tier (%s)',
+    async (lang, label, tierGroup, cursed, all) => {
+      const cloud = fakeCloud(SEED, 'gm1');
+      render(App, { env: at('narrow', { cloud }) });
+      if (lang === 'en') await userEvent.click(screen.getByRole('button', { name: 'EN' }));
+      await userEvent.click(settings());
+      const own = await screen.findByRole('switch', { name: `${label} (4)` });
+      await userEvent.click(own);
+      const tier = screen.getByRole('group', { name: tierGroup });
+      await userEvent.click(within(tier).getByRole('button', { name: cursed }));
+      const none = screen.getByRole('switch', { name: `${label} (0)` });
+      expect(none).toBeEnabled();
+      expect(none).toBeChecked();
+      await expectNoA11yViolations(document.body);
+      await userEvent.click(within(tier).getByRole('button', { name: all }));
+      expect(screen.getByRole('switch', { name: `${label} (4)` })).toBeChecked();
+    }
+  );
 
   it('draws «Повторить» for a failed read, and no switch', async () => {
     const cloud = fakeCloud(SEED, 'gm1', { hold: { own: 'fail' } });
