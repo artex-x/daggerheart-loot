@@ -90,10 +90,14 @@
 <h3><code>POST /api/v1/rolls/{section}</code></h3>
 <p>
   Rolls a section, or resolves a number you type, and answers up to four records in the order
-  the app draws them. The body is JSON; its fields depend on the section's mode.
+  the app draws them. The section <code>catalog</code> ("Whole catalog") answers up to
+  <code>limits.draw_records</code> records: a random set from the whole catalog by tier, book
+  and frame. The body is JSON; its fields depend on the section's mode.
 </p>
 <pre><code>curl -X POST -H 'Content-Type: application/json' -d '{"dice":3}' \
-  https://daggerheart-loot.pages.dev/api/v1/rolls/std</code></pre>
+  https://daggerheart-loot.pages.dev/api/v1/rolls/std
+curl -X POST -H 'Content-Type: application/json' -d '{"count":3,"tiers":["2"]}' \
+  https://daggerheart-loot.pages.dev/api/v1/rolls/catalog</code></pre>
 <h3><code>GET /api/v1/tables</code></h3>
 <p>Lists the catalog tables.</p>
 <pre><code>curl https://daggerheart-loot.pages.dev/api/v1/tables</code></pre>
@@ -383,5 +387,9 @@
   </li>
   <li><code>GET /api/v1/me/requests</code> - the new requests and notices of every list.</li>
   <li><code>POST /api/v1/me/print-sets</code> - a print set.</li>
+  <li>
+    <code>POST /api/v1/me/rolls/catalog</code> - a draw from the whole catalog with the reader's
+    own items; it writes nothing.
+  </li>
 </ul>
-<p>Last changed: 17 November 2026.</p>
+<p>Last changed: 9 December 2026.</p>

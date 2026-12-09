@@ -2,8 +2,8 @@
   The account API's core (`/api/v1/me/` and `/mcp/me`, docs/specs/CONTRACTS.md section 6,
   "Account API"): the bearer token check, the PostgREST and RPC calls that carry the
   reader's token, paging, the `confirm` and `If-Match` rules, and the field checks. The
-  operations live in me-lists.mjs, me-homebrew.mjs, me-requests.mjs and me-print.mjs;
-  rest.mjs and mcp.mjs route to them.
+  operations live in me-lists.mjs, me-homebrew.mjs, me-requests.mjs, me-print.mjs and
+  me-rolls.mjs; rest.mjs and mcp.mjs route to them.
 
   The worker decodes the token's claims without checking the signature: PostgREST checks it
   on every call, and the database guard (`api_client_guard`) bounds what a connected app's

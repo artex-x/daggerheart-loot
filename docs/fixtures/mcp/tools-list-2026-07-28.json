@@ -35,7 +35,7 @@
         "tools": [
           {
             "name": "list_rolls",
-            "description": "List the roll sections.\n\nReturns the fourteen roll sections with their mode, parts and options. Cache it: it changes with a data deploy only.",
+            "description": "List the roll sections.\n\nReturns the fifteen roll sections with their mode, parts and options. Cache it: it changes with a data deploy only.",
             "inputSchema": {
               "type": "object",
               "properties": {},
@@ -50,7 +50,7 @@
           },
           {
             "name": "roll",
-            "description": "Roll a section or resolve a typed number.\n\nRolls the section's dice and answers the records the app's panel would draw, or resolves the number you type. The body is JSON only (415 otherwise) and at most 4096 bytes (413); an empty body reads as {}. Modes: std (exactly one of dice 1-5 and total 1-60; sources and kinds subsets), alt (rarity; hope and fear 1-12, both or neither; kinds), table (value) and part (part required; value). On Core rules (std) dice is the rarity band of the Core book: 1 or 2 d12 for common, 2 or 3 for uncommon, 3 or 4 for rare, 4 or 5 for legendary. std answers one record per source and kind for the same number (up to four: a Core item and consumable, a Hope & Fear item and consumable): offer them as choices, or send one source and one kind to get one record. The alternate tables (alt) recommend common and uncommon loot for tier 1-2, rare for tier 2-3, very_rare and legendary for tier 3-4: advice, not a limit. alt answers the Hope die's row and the Fear die's row of each kind (col); on a critical success (equal dice) bump names the rarity one step up, none for legendary. dice.kind pick (table and part modes): value is the row number from 1 to max, drawn at random or the value you sent; max is the number of rows, which a die matches only sometimes. To roll at the table yourself, choose a number from 1 to max and send it as value. n is the number that drew the result. Results keep the app's order. The answer is never cached.",
+            "description": "Roll a section or resolve a typed number.\n\nRolls the section's dice and answers the records the app's panel would draw, or resolves the number you type. The body is JSON only (415 otherwise) and at most 4096 bytes (413); an empty body reads as {}. Modes: std (exactly one of dice 1-5 and total 1-60; sources and kinds subsets), alt (rarity; hope and fear 1-12, both or neither; kinds), table (value), part (part required; value) and set (below). On Core rules (std) dice is the rarity band of the Core book: 1 or 2 d12 for common, 2 or 3 for uncommon, 3 or 4 for rare, 4 or 5 for legendary. std answers one record per source and kind for the same number (up to four: a Core item and consumable, a Hope & Fear item and consumable): offer them as choices, or send one source and one kind to get one record. The alternate tables (alt) recommend common and uncommon loot for tier 1-2, rare for tier 2-3, very_rare and legendary for tier 3-4: advice, not a limit. alt answers the Hope die's row and the Fear die's row of each kind (col); on a critical success (equal dice) bump names the rarity one step up, none for legendary. dice.kind pick (table and part modes): value is the row number from 1 to max, drawn at random or the value you sent; max is the number of rows, which a die matches only sometimes. To roll at the table yourself, choose a number from 1 to max and send it as value. n is the number that drew the result. Results keep the app's order. set is the section catalog, the app's whole-catalog roll: exactly one of count (from every type) and counts (per type), and tiers, books, frames and exclude. tiers applies the app's tier rule (a Core or Hope & Fear record's rarity gives its tiers); search_catalog's tier facet reads the book tier only. set answers up to limits.draw_records records (the other modes up to four), no record or upgrade line twice, in type order (weapon, secondary, armor, item, consumable); a count past its pool is cut to it, and dice.pool names each pool. To reroll, send the records you keep in exclude. The answer is never cached.",
             "inputSchema": {
               "type": "object",
               "properties": {
@@ -120,6 +120,103 @@
                   "type": "integer",
                   "minimum": 1,
                   "description": "table and part modes: the row number to look up instead of rolling."
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5,
+                  "description": "set mode (the section catalog): how many records to draw from every type at once, 1 to limits.draw_records. Send exactly one of count and counts."
+                },
+                "counts": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "weapon": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "secondary": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "armor": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "item": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "consumable": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10
+                    }
+                  },
+                  "description": "set mode: how many records of each type (weapon, secondary, armor, item, consumable). A missing key is 0; the values add up to 1 to limits.draw_records. The keys are closed: another key is 400, while an unknown field of the body is ignored."
+                },
+                "tiers": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "A",
+                      "C"
+                    ]
+                  },
+                  "description": "set mode: the tiers to draw from; A is the artifacts, C the cursed items. Default (leave it out): every record, the ones with no tier included. The draw applies the app's tier rule: the book tier where printed, else a Core or Hope & Fear record's rarity gives its tiers by the alternate tables' advice (common and uncommon 1-2, rare 2-3, very_rare and legendary 3-4); search_catalog's tier facet reads the book tier only. An upgrade line is one entry, drawn at a random picked tier. An empty list is 400."
+                },
+                "books": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "core",
+                      "hnf",
+                      "wondrous",
+                      "dread",
+                      "voa",
+                      "dv",
+                      "arazo",
+                      "mwt",
+                      "ph",
+                      "lr",
+                      "vh",
+                      "fa",
+                      "ff",
+                      "community"
+                    ]
+                  },
+                  "description": "set mode: the books to draw from, by source id (community is the community items). Default: every book. An empty list is 400. It is a separate field from std mode's sources because the draw keeps the campaign frames apart in frames. Own items are never narrowed by it."
+                },
+                "frames": {
+                  "type": "array",
+                  "maxItems": 4,
+                  "items": {
+                    "enum": [
+                      "beast_feast",
+                      "colossus",
+                      "dark_heart",
+                      "motherboard"
+                    ]
+                  },
+                  "description": "set mode: the campaign frames whose gear joins the draw. Default: none. An empty list equals the default."
+                },
+                "exclude": {
+                  "type": "array",
+                  "maxItems": 50,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "set mode: record ids, and on roll_with_my_items own item uuids, to keep out of the draw, such as the records you keep when you reroll. Each id removes its whole entry: an upgrade line at every tier. An unknown id is ignored; an empty list equals the default. At most 50."
                 }
               },
               "required": [

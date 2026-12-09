@@ -163,7 +163,7 @@ function buildMeTools() {
               required: [...required, ...v.more]
             },
             annotations: {
-              readOnlyHint: method === 'get',
+              readOnlyHint: op['x-mcp-read-only'] === true || method === 'get',
               destructiveHint: v.destructive ?? op['x-mcp-destructive'] === true,
               idempotentHint:
                 v.idempotent ?? (op['x-mcp-idempotent'] === true || method === 'get'),

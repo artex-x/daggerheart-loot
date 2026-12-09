@@ -111,7 +111,7 @@ UI / visual design - grounded mockups, not detached redesigns and not full imple
 Each implement-ready batch must include:
 - Objective
 - In scope / out of scope
-- Expected files to create or edit
+- Expected files to create or edit; a new `preview/` test file goes into both lists: the `test:preview` stage of `tools/check/lib.mjs` and `preview/package.json` `scripts.test`
 - Behavior/UI constraints from issue, screenshots, specs, and any approved mocks
 - Standing checks (below): each of the four answered, or `not applicable - <reason>`
 - Ordered implementation steps explicit enough for a smaller model

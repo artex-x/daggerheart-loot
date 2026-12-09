@@ -23,8 +23,11 @@ import { decodeFilter, passes } from '../app/src/lib/filters.ts';
 import { foldQuery, parseQuery, rankHits } from '../app/src/lib/search.ts';
 import { poolFor } from '../app/src/lib/std.ts';
 import { SECTIONS, TABLE_IDS } from '../app/src/lib/types.ts';
+import { catalogEntries, catalogPools } from '../app/src/lib/catalogRoll.ts';
+import { FRAME_ORDER } from '../app/src/lib/frames.ts';
+import { DRAW_RECORDS } from '../preview/api/me-rolls.mjs';
 import { parseSearch, readCapOf } from '../preview/api/rest.mjs';
-import { createService } from '../preview/api/service.mjs';
+import { createService, drawEntries } from '../preview/api/service.mjs';
 import {
   BUDGET,
   SITE,
@@ -45,7 +48,9 @@ const AUDIT = readAudit(join(ROOT, 'docs', 'rights', 'records.json'));
 const VERSIONS = createRequire(import.meta.url)('./build-share-pages.js').cardVersions();
 const FILES = renderApiData(LOOT, AUDIT, VERSIONS);
 const parsed = (files, path) => JSON.parse(files.get(path));
+/* A set section has no roll file: it draws from the draw files. */
 const ROLL_SECTIONS = SECTIONS.filter((s) => s.startsWith('roll/') && ROLL_MODES[s] !== 'set');
+const DRAW_TYPES = ['weapon', 'secondary', 'armor', 'item', 'consumable'];
 
 const ids = (rows) => rows.map((r) => r.id);
 const CHUNK = /^api\/v1\/catalog\/\d+\.json$/;
@@ -135,6 +140,53 @@ describe('the projections hold the pools the app draws', () => {
         }
       }
     }
+  });
+
+  it('gives the whole-catalog draw the same pools from the draw files', () => {
+    const entries = DRAW_TYPES.flatMap((t) => {
+      const file = parsed(FILES, `apidata/draw/${t}.json`);
+      assert.equal(file.type, t);
+      return drawEntries(file).entries;
+    });
+    const want = catalogEntries(full);
+    assert.equal(entries.length, want.length);
+    for (const choice of [
+      { tiers: [], books: [], frames: [] },
+      { tiers: ['1'], books: [], frames: [] },
+      { tiers: ['A', 'C'], books: [], frames: [] },
+      { tiers: ['2'], books: ['core', 'hnf'], frames: [] },
+      ...FRAME_ORDER.map((f) => ({ tiers: [], books: [], frames: [f] }))
+    ]) {
+      const got = catalogPools(entries, choice);
+      const app = catalogPools(want, choice);
+      assert.deepEqual(got.byType, app.byType, JSON.stringify(choice));
+      assert.deepEqual(got.keyOf, app.keyOf, JSON.stringify(choice));
+    }
+  });
+
+  it('points every draw row at the line of its record', () => {
+    const records = parsed(FILES, 'apidata/records/index.json');
+    for (const t of DRAW_TYPES) {
+      for (const [id, [c, l]] of drawEntries(parsed(FILES, `apidata/draw/${t}.json`)).at) {
+        assert.equal(records.chunks[c][l], id, `${t} ${id}`);
+      }
+    }
+  });
+
+  it('lists the catalog section with the draw options and the cap of the worker', () => {
+    const catalog = parsed(FILES, 'apidata/rolls.json').sections.find(
+      (s) => s.id === 'catalog'
+    );
+    assert.equal(catalog.mode, 'set');
+    assert.equal(catalog.options.count.max, DRAW_RECORDS);
+    assert.equal(catalog.options.counts.total_max, DRAW_RECORDS);
+    assert.deepEqual(catalog.options.counts.keys, DRAW_TYPES);
+    assert.deepEqual(
+      catalog.options.frames.map((f) => f.id),
+      [...FRAME_ORDER]
+    );
+    assert.ok(catalog.options.books.every((b) => b.name.ru && b.name.en));
+    assert.ok(!FILES.has('apidata/roll/catalog.json'));
   });
 
   it('gives the Core roll the same picks from its lean file', () => {
@@ -767,6 +819,7 @@ const SCHEMAS = {
   'daggerheart-loot/api-table': ['table', 'rows'],
   'daggerheart-loot/api-cards': ['refs', 'sets', 'members'],
   'daggerheart-loot/api-roll-data': ['items'],
+  'daggerheart-loot/api-draw-data': ['type', 'rows'],
   'daggerheart-loot/api-records': ['chunks'],
   'daggerheart-loot/api-catalog': ['chunks', 'records'],
   'daggerheart-loot/api-catalog-chunk': ['records'],

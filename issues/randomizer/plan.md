@@ -55,9 +55,13 @@
   every finding is in the engine, the API or the tests, which no mock draws.
 - B1: shipped on `claude/randomizer` (2026-12-09); every acceptance line passed (handoff.md,
   "Verification"); the budget rose to 292 kB unconfigured and 350 kB configured, the ceiling.
-  B2 is next.
+  B1 squashed onto `main` (`9a9e35fe`, deployed).
+- B2: shipped on `claude/randomizer-api` (2026-12-09, `71e69c88`); `draw_records` is 5 by
+  step 5's model (handoff.md, "Verification"); no app code changed. The batch review
+  (`reviews/B2.md`, fix-then-continue) is applied in one fix pass: `counts` reads only its
+  asked types (`dice.pool` 0 for a type not asked), the CI test list, the CPU prose.
 - NEEDS_HUMAN_CONFIRMATION: no.
-- Branch: `claude/randomizer`.
+- Branch: `claude/randomizer-api` (B2), cut from `main` at `9a9e35fe`.
 
 ## 1. Objective and scope
 
@@ -1297,7 +1301,8 @@ tool; never forward `Authorization` from the public `roll`; never log or echo th
 second pool or tier implementation in `preview/` or `tools/` (the Worker decodes rows and calls
 `catalogRoll.ts`); no seed; a modelled cold reading past 10 ms sends the draw to a smaller cap
 (`draw_records` 5), not to a larger file; no import of `rest.mjs` from `me-rolls.mjs`; no new
-answer `format` (plan-B2-2).
+answer `format` (plan-B2-2); no app-code growth (B1-9: the configured bundle is at 349.5 of
+its 350 kB ceiling; a lazy `CatalogPanel` chunk is the next step, and it is the owner's call).
 
 Fallback: none open. The cap is decided before the landing from the modelled Node reading
 (step 5): 10 at or under 10 ms, else 5. A cap may rise later, never fall, so the owner's

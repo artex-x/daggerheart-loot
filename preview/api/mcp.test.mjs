@@ -706,7 +706,56 @@ describe('tools/call', () => {
 
   it('reads absent arguments as an empty object', async () => {
     const res = await mcp(rpc(1, 'tools/call', { name: 'list_rolls' }), LEGACY);
-    assert.equal((await res.json()).result.structuredContent.sections.length, 14);
+    assert.equal((await res.json()).result.structuredContent.sections.length, 15);
+  });
+
+  it('draws the whole catalog through roll with the bytes of the REST answer', async () => {
+    const args = { counts: { weapon: 1, consumable: 2 }, tiers: ['1', '2'] };
+    const fixed = () => {
+      let i = 0;
+      Math.random = () => [0.2, 0.7, 0.4][i++] ?? 0;
+    };
+    fixed();
+    const rest = await worker.fetch(
+      new Request(HOST + '/api/v1/rolls/catalog', {
+        method: 'POST',
+        headers: JSON_HEADERS,
+        body: JSON.stringify(args)
+      }),
+      ENV
+    );
+    const restText = await rest.text();
+    assert.equal(rest.status, 200);
+    for (const [msg, headers] of calls('roll', { section: 'catalog', ...args })) {
+      fixed();
+      const { result } = await (await mcp(msg, headers)).json();
+      assert.equal(result.isError, undefined);
+      assert.equal(result.content[0].text + '\n', restText);
+      assert.equal(result.structuredContent.dice.kind, 'draw');
+    }
+  });
+
+  it("holds the draw fields in roll's schema, the same as the account draw's body", () => {
+    const six = ['count', 'counts', 'tiers', 'books', 'frames', 'exclude'];
+    const body = OPENAPI.components.schemas.RollBody.properties;
+    const draw = OPENAPI.components.schemas.CatalogDraw.properties;
+    assert.deepEqual(Object.keys(draw), six);
+    for (const f of six) assert.deepEqual(draw[f], body[f], f);
+    assert.equal(OPENAPI.components.schemas.RollAnswer.properties.results.maxItems, 10);
+    for (const f of ['tiers', 'books']) assert.match(body[f].description, /empty list is 400/);
+    for (const f of ['frames', 'exclude'])
+      assert.match(body[f].description, /empty list equals the default/);
+    assert.match(body.counts.description, /keys are closed/);
+    assert.match(body.books.description, /sources/);
+    for (const text of [
+      OPENAPI.paths['/api/v1/rolls/{section}'].post.description,
+      OPENAPI.paths['/api/v1/me/rolls/catalog'].post.description,
+      body.tiers.description
+    ]) {
+      assert.match(text, /search_catalog's tier facet reads the book tier only/);
+    }
+    assert.match(OPENAPI.info['x-mcp-instructions'], /roll on the section catalog/);
+    assert.match(OPENAPI.info['x-mcp-me-instructions'], /roll_with_my_items draws the same/);
   });
 
   it('answers a failed read as an isError result with the 503 envelope', async () => {

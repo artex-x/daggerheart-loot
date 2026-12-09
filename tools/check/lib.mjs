@@ -101,7 +101,7 @@ export const STAGES = [
   {
     name: 'test:preview',
     command:
-      'node --import ./tools/ts-hooks.mjs --test --test-reporter=dot preview/worker.test.mjs preview/api/api.test.mjs preview/api/mcp.test.mjs preview/api/me.test.mjs preview/api/me-lists.test.mjs preview/api/me-homebrew.test.mjs preview/api/me-requests.test.mjs preview/api/me-print.test.mjs tools/api-data.test.mjs'
+      'node --import ./tools/ts-hooks.mjs --test --test-reporter=dot preview/worker.test.mjs preview/api/api.test.mjs preview/api/mcp.test.mjs preview/api/me.test.mjs preview/api/me-lists.test.mjs preview/api/me-homebrew.test.mjs preview/api/me-requests.test.mjs preview/api/me-print.test.mjs preview/api/me-rolls.test.mjs tools/api-data.test.mjs'
   },
   {
     name: 'test:artwork',

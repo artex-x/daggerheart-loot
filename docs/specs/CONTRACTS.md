@@ -560,7 +560,7 @@ by `preview/api/mcp.test.mjs`.
 | `GET /api/v1/` | `daggerheart-loot/api-index` v1: `api_version`, `links` (`openapi`, `openapi_view`, `llms_txt`, `developers` and `ai` as `{ ru, en }`, `mcp`, `mcp_me`, `catalog`, `file_formats` as `{ lists, homebrew }`), `auth` (`public`, `account`, `metadata`) and `limits`; the OpenAPI document's `ETag` |
 | `GET /api/v1/openapi.json` | the OpenAPI 3.1 description |
 | `GET /api/v1/rolls` | `daggerheart-loot/api-rolls` v1 |
-| `POST /api/v1/rolls/{section}` | `daggerheart-loot/api-roll` v1 |
+| `POST /api/v1/rolls/{section}` | `daggerheart-loot/api-roll` v1; `results` holds at most 4 records on the `std`, `alt`, `table` and `part` modes and at most `limits.draw_records` on `set` (the section `catalog`) |
 | `GET /api/v1/tables` | `daggerheart-loot/api-tables` v1 |
 | `GET /api/v1/tables/{table}` | `daggerheart-loot/api-table` v1; `part` is required on `eq_weapon`, `eq_secondary` and `eq_armor`; `filter` narrows the rows |
 | `GET /api/v1/records` | `daggerheart-loot/api-search` v1: a search by name and facets |
@@ -708,6 +708,35 @@ search is not built"). Each chunk is read once per call, and only the bytes of i
 record lines are decoded. The answer carries the projection's `ETag` and
 `Cache-Control: public, max-age=300`.
 
+**Whole-catalog draw.** The roll section `catalog` (mode `set`; MCP `roll` with
+`section: "catalog"`) draws a random set over the whole catalog with the pool and tier rules
+of the app's «Вся база» mode (`app/src/lib/catalogRoll.ts`; decision "Own items join an MCP
+draw through an account tool"). The body holds exactly one of `count` (1 to
+`limits.draw_records`, from every type at once) and `counts` (an object of the closed keys
+`weapon`, `secondary`, `armor`, `item`, `consumable`, each 0-10, a missing key 0, the total
+1 to `limits.draw_records`; another key is 400, while an unknown body field is ignored), and
+`tiers` (a non-empty list of `1`-`4`, `A`, `C`; left out, every record, the untiered ones
+included), `books` (a non-empty list of the 14 loot source ids, `community` included; left
+out, every book), `frames` (0-4 frame ids; left out or empty, none) and `exclude` (0-50
+record ids; left out or empty, none). An empty `tiers` or `books` is 400. `tiers` applies
+the app's tier rule: the book tier where printed, else a Core or Hope & Fear record's rarity
+gives its tiers by the alternate tables' advice; `search_catalog`'s `tier` facet reads the
+book tier only. `books` stands beside `std`'s `sources` for the same concept because the
+draw keeps the campaign frames apart in `frames`. An upgrade line is one entry, drawn at a
+random picked tier; no record and no line comes twice; an `exclude` id removes its whole
+entry (a line at every tier), and an unknown id is ignored. The answer is `api-roll` v1 with
+`dice` `{ kind: "draw", count | counts, pool }`: `count` or `counts` as drawn (a count past
+its pool is cut to it), `pool` each asked type's pool size before `exclude` (`counts` reads
+only the types with a count above 0, and a type it does not ask has `pool` 0); `results` in
+type order, each `{ record, n }`, `n` the record's place in its type's pool. Every asked pool
+empty is 200 with no results. The cap `limits.draw_records` is 5: it keeps a call to at most
+5 chunk reads. Most of the CPU is fixed per call (the draw file parses, the decode and the
+pool build), so a cold 5-record draw also models past the 10 ms CPU limit (21-29 ms) and
+stays inside the cold envelope the owner accepted (`.claude/README.md`, "Quotas, recovery
+and failure"); a cap may rise, never fall. The draw
+is random per request and stores nothing; to reroll, a client sends the records it keeps in
+`exclude`.
+
 **Filter.** `filter` on `GET /api/v1/tables/{table}` is the tables page's `f_` segment
 (`docs/specs/ROUTES.md`, "Filter grammar"; at most 512 characters, starting with `f_`,
 otherwise 400) and keeps the rows the page keeps for it, on the table and part asked; a
@@ -782,7 +811,7 @@ editor-level checks of `lib/homebrewForm.ts`; files are `lib/homebrewFile.ts`'s.
 Fixtures: `docs/fixtures/api/v1/me-*.json` and `docs/fixtures/mcp/me-*.json`, checked
 by `preview/api/me.test.mjs`, `preview/api/me-lists.test.mjs`,
 `preview/api/me-homebrew.test.mjs`, `preview/api/me-requests.test.mjs` and
-`preview/api/me-print.test.mjs`. Requests and print sets are the calls of the requests
+`preview/api/me-print.test.mjs` and `preview/api/me-rolls.test.mjs`. Requests and print sets are the calls of the requests
 panel and of «Печать» (`apply_purchase_request`, `decline_purchase_request`,
 `mark_list_read`, `create_purchase_request`, a `list_notices` delete,
 `create_print_set`).
@@ -833,6 +862,7 @@ panel and of «Печать» (`apply_purchase_request`, `decline_purchase_reque
 | `POST /api/v1/me/shared-lists/{token}/requests` | `daggerheart-loot/api-sent-request` v1, 201: `{ id?, lines: [{ key, quantity }] (1-100) }` |
 | `GET /api/v1/me/requests` | `daggerheart-loot/api-my-pending-requests` v1: the pending heads of every list (as `list_requests` without `lines`), paged; the first page's `unread_notices` `[{ list_id, count }]` (null on a later page) |
 | `POST /api/v1/me/print-sets` | `daggerheart-loot/api-print-set` v1, 201: `{ id, link, link_en, cards, cut, skipped }` from `{ cards: [{ id, count? }] (1-180) }` or `{ list_id }` |
+| `POST /api/v1/me/rolls/catalog` | `daggerheart-loot/api-roll` v1: the whole-catalog draw of `roll` on `catalog`, with the reader's own homebrew items in the same pool; the body is its set fields, `exclude` also takes own item uuids; `dice.own` counts the own items the choice admits; it writes nothing |
 
 The rules every account operation keeps:
 
@@ -946,6 +976,15 @@ The rules every account operation keeps:
   when the catalog does not hold it) or a homebrew item uuid, stored as given. The same
   sheet answers the same id. The link is the print page `<site>p/<id>`: the reader
   prints there, and no operation makes a print file.
+- Draw with own items. The reader's own items join by their author's tier (`tier`, or
+  `eq.tier` for equipment) and are never narrowed by `books`; own records of one own line
+  key are one entry, and a catalog line id on an own item is ignored. The worker reads the
+  own heads (`homebrew_items` with the item's kind, tier, type and line; past 65536 bytes 422
+  `answer_too_large` with `<site>roll/catalog`), draws, then reads only the drawn own items
+  (`get_homebrew_items` with their ids, never an id of the body); an own result's `record` is
+  the one `list_my_homebrew_items` with `ids` answers, its `id` the item uuid, and an item
+  deleted between the two reads is dropped. No own item answers the catalog draw with
+  `dice.own` 0. An agent keeps the set with `add_to_list`.
 - Loss. A list delete also deletes its share links, the players' requests and its
   notices; a stopped link stops for everyone who holds it. An item delete also removes
   it from every list that links it, other accounts' lists included, and deletes its
@@ -975,7 +1014,7 @@ bands, which `preview/api/mcp.test.mjs` holds equal to `app/src/lib/money.ts`.
 | Tool | Operation |
 |---|---|
 | `list_rolls` | `GET /api/v1/rolls` |
-| `roll` | `POST /api/v1/rolls/{section}`; `section` and the roll fields are the arguments |
+| `roll` | `POST /api/v1/rolls/{section}`; `section` and the roll fields are the arguments; `section: "catalog"` is the whole-catalog draw |
 | `list_tables` | `GET /api/v1/tables` |
 | `get_table` | `GET /api/v1/tables/{table}`; `part` and `filter` are optional arguments |
 | `search_catalog` | `GET /api/v1/records`; the REST parameters are the arguments, `limit` a JSON integer and the others strings |
@@ -1068,6 +1107,7 @@ must be a uuid, or the share token of `send_request` (else the `not_found` resul
 | `send_request` | `POST /api/v1/me/shared-lists/{token}/requests` (`token` the share token, case-sensitive) |
 | `list_my_requests` | `GET /api/v1/me/requests` |
 | `create_print_set` | `POST /api/v1/me/print-sets` |
+| `roll_with_my_items` | `POST /api/v1/me/rolls/catalog` (`readOnlyHint`: it writes nothing; not idempotent, a draw is random) |
 
 The account tools are the `x-mcp-tool` operations under `/api/v1/me/` and their
 `x-mcp-also` variants, in document order; each description names what a delete takes
@@ -1081,6 +1121,6 @@ means the English text is SRD 2.0 Public Game Content; the Russian text is a
 third-party translation the value does not cover. A homebrew item is `owner`.
 
 `apidata/` holds the internal projections the worker reads (`rolls.json`,
-`tables.json`, `cards.json`, `roll/`, `table/`, `records/index.json`,
+`tables.json`, `cards.json`, `roll/`, `draw/<type>.json`, `table/`, `records/index.json`,
 `version.json`, `search/index.json`, `search/<n>.txt`, `summary/<n>.txt`, `file-check.json` and `file-format/<kind>.json`). It is published beside the site and changed without notice, like
 `img/thumb/`; nothing outside the worker binds to it, and it is not a contract.

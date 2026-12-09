@@ -4132,15 +4132,14 @@ assembly (`collect`, `guard`, `old-host`); the job's three steps call it.
   empty notes on a players' link, 339 on a GM link, and 13 homebrew entries
   with a 1500-character description in each language. A longer list answers 422
   with the app link.
-- CPU readings to take (owner step, after the landing or on a hand deploy that
-  holds the test project's secrets, `npx wrangler pages deployment tail
-  <full deployment id> --format json`, each case fetched three times): a cold
-  `std` roll with four results (the heaviest: about 30 KB plus up to four
-  records parsed), a record, an `eq_weapon` tier part, and a homebrew item
-  and a shared list sized just under 65536 B. A reading above 5 ms reopens the
-  budgets of `docs/specs/CONTRACTS.md` section 6. The record files are one
-  record per line, so a record read parses one record; the
-  next fallback is an isolate cache of each chunk's split lines. Write each reading here.
+- The whole-catalog draw (`drawCatalog`, `preview/api/service.mjs`), measured 2026-12-09
+  on this host (Node, the service alone, three fresh processes, cold after one
+  `listTables`): `count` 5 9.0-14.3 ms cold, 3.0-4.1 warm, 3x 15.8-18.4; `counts` of 5
+  over one, three and five types 3.4-4.1, 5.7-6.9 and 8.0-8.4. The per-line model below
+  puts `count` 5 at 20-29 ms; the cap of 5 bounds only the chunk reads. The cold lever:
+  the build writes each type's pool units, and the Worker drops its extra full passes
+  (`unitAt`, `kept`, `typeRank`); a pool cache per choice helps only a warm repeat. An
+  Exceeded CPU or 1102 on the draw needs the paid plan or the cold lever.
 - Search and file-check cases to read after their deploy (the same method, a record
   read's baseline first in the same session): ten `GET /api/v1/records?q=<two Russian words>`, each a
   different query; ten `GET /api/v1/records?kind=weapon&tier=2&limit=50`; ten `POST

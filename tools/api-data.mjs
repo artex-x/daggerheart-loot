@@ -3,7 +3,8 @@
   modules (docs/specs/CONTRACTS.md section 6):
 
     apidata/            internal, changed without notice: rolls.json, tables.json,
-                        cards.json, roll/<section>.json, table/<table>.json,
+                        cards.json, roll/<section>.json, draw/<type>.json,
+                        table/<table>.json,
                         table/<eq table>/<tier>.json, records/index.json, version.json,
                         search/index.json, search/<n>.txt, summary/<n>.txt,
                         file-check.json, file-format/<kind>.json
@@ -49,9 +50,17 @@ import {
   sectionHash,
   tablesHash
 } from '../app/src/lib/hash.ts';
-import { rarityKey } from '../app/src/lib/label.ts';
 import { foldQuery } from '../app/src/lib/search.ts';
 import { RARITIES } from '../app/src/lib/alt.ts';
+import {
+  DRAW_BOOKS,
+  DRAW_CAP,
+  DRAW_TIERS,
+  DRAW_TYPES,
+  catalogEntries
+} from '../app/src/lib/catalogRoll.ts';
+import { rarityKey, srcName } from '../app/src/lib/label.ts';
+import { DRAW_RECORDS, EXCLUDE_MAX } from '../preview/api/me-rolls.mjs';
 import { rollPool, isRung } from '../app/src/lib/roll.ts';
 import { PICKER_ROLL, ROLL_MODES, ROLL_TABLE, rowsOf } from '../app/src/lib/rollTables.ts';
 import { SECTION_PROP } from '../app/src/lib/sectionProps.ts';
@@ -115,8 +124,7 @@ function chunkText(lines, dv) {
   return chunkHead(dv) + '\n' + body + '\n]}\n';
 }
 
-/* A `set` section draws over the whole catalog; the read API does not serve it yet. */
-const ROLL_SECTIONS = SECTIONS.filter((s) => s.startsWith('roll/') && ROLL_MODES[s] !== 'set');
+const ROLL_SECTIONS = SECTIONS.filter((s) => s.startsWith('roll/'));
 const EQ_TABLES = { eq_weapon: 'weapon', eq_secondary: 'secondary', eq_armor: 'armor' };
 const EQ_TIERS = VOA_SECTIONS.filter((k) => k !== 'C').map(String);
 const LEAN_FIELDS = [
@@ -340,7 +348,15 @@ function rollsFile(index) {
         fear: { min: 1, max: 12 }
       },
       table: { value: { min: 1, max: pool } },
-      part: { part: { required: true }, value: { min: 1, max: null } }
+      part: { part: { required: true }, value: { min: 1, max: null } },
+      set: {
+        count: { min: 1, max: DRAW_RECORDS },
+        counts: { keys: [...DRAW_TYPES], min: 0, max: DRAW_CAP, total_max: DRAW_RECORDS },
+        tiers: [...DRAW_TIERS],
+        books: DRAW_BOOKS.map((id) => ({ id, name: pair((lang) => srcName(id, lang)) })),
+        frames: FRAME_ORDER.map((id) => ({ id, name: pair((lang) => frameName(id, lang)) })),
+        exclude: { max: EXCLUDE_MAX }
+      }
     }[mode];
     const shortId = section.slice(5);
     return {
@@ -454,7 +470,8 @@ function rollFiles(loot, index, chunkOf, lineOf) {
   for (const [key, rows] of Object.entries(loot.items)) {
     for (const it of rows) tableOfRecord.set(it.id, key);
   }
-  for (const section of ROLL_SECTIONS) {
+  /* A `set` section draws from the draw files (`drawFiles`), not from a roll file. */
+  for (const section of ROLL_SECTIONS.filter((s) => ROLL_MODES[s] !== 'set')) {
     const mode = ROLL_MODES[section];
     const items = {};
     let alt;
@@ -484,6 +501,32 @@ function rollFiles(loot, index, chunkOf, lineOf) {
     out.set(`apidata/roll/${rollIdOf(section)}.json`, file);
   }
   return out;
+}
+
+/** Returns the draw files of the whole-catalog draw, one per type: a row is `[id, tiers, src,
+ *  line, chunk, at]`, a `catalogEntries` entry (`tiers` 0 for none, `line` 0 for none) and
+ *  the chunk and line of its record. The worker decodes them back to the same entries
+ *  (`drawEntries` in preview/api/service.mjs). */
+function drawFiles(index, chunkOf, lineOf) {
+  const entries = catalogEntries(index);
+  return DRAW_TYPES.map((type) => [
+    `apidata/draw/${type}.json`,
+    {
+      format: 'daggerheart-loot/api-draw-data',
+      version: 1,
+      type,
+      rows: entries
+        .filter((e) => e.type === type)
+        .map((e) => [
+          e.id,
+          e.tiers.length ? e.tiers : 0,
+          e.src,
+          e.line,
+          chunkOf.get(e.id),
+          lineOf.get(e.id)
+        ])
+    }
+  ]);
 }
 
 /* ---------- the catalog ---------- */
@@ -770,6 +813,7 @@ export function renderApiData(loot, audit, versions = {}) {
   add('apidata/tables.json', tablesFile(index));
   add('apidata/cards.json', cardsFile(loot, index));
   for (const [path, v] of rollFiles(loot, index, catalog.chunkOf, catalog.lineOf)) add(path, v);
+  for (const [path, v] of drawFiles(index, catalog.chunkOf, catalog.lineOf)) add(path, v);
   for (const [path, v] of tableFiles(index)) add(path, v);
   const search = searchFiles(catalog);
   add('apidata/search/index.json', search.index);

@@ -50,6 +50,12 @@ import {
   rollPool
 } from '../../app/src/lib/roll.ts';
 import { PICKER_ROLL, ROLL_MODES, rowsOf } from '../../app/src/lib/rollTables.ts';
+import {
+  DRAW_TYPES,
+  catalogPools,
+  drawAny,
+  drawByType
+} from '../../app/src/lib/catalogRoll.ts';
 import { poolFor } from '../../app/src/lib/std.ts';
 import { SECTIONS, TABLE_IDS } from '../../app/src/lib/types.ts';
 
@@ -74,10 +80,9 @@ const unavailable = (what) =>
   new ApiError(503, 'unavailable', `${what} could not be read. Try again later.`);
 const notFound = (what) => new ApiError(404, 'not_found', `${what} does not exist.`);
 
-/** The roll sections by the ids that name them: the URL id and the old id. A `set` section
- *  draws over the whole catalog; the read API does not serve it yet. */
+/** The roll sections by the ids that name them: the URL id and the old id. */
 const ROLL_SECTION_OF = new Map(
-  SECTIONS.filter((s) => s.startsWith('roll/') && ROLL_MODES[s] !== 'set').flatMap((s) => [
+  SECTIONS.filter((s) => s.startsWith('roll/')).flatMap((s) => [
     [(SECTION_SLUG[s] ?? s).slice(5), s],
     [s.slice(5), s]
   ])
@@ -111,6 +116,28 @@ const CATALOG_KEYS = new WeakMap();
 const CATALOG_FACTS = new WeakMap();
 /** Where each id of a cached records index is (`whereOf`). */
 const RECORD_AT = new WeakMap();
+/** The draw entries decoded from each cached draw file (`drawEntries`). */
+const DRAW_ENTRIES = new WeakMap();
+
+/**
+ * Returns the draw entries of an `apidata/draw/<type>.json` file and where each record is:
+ * `{ entries, at }`, `at` mapping an id to its `[chunk, line]` (tools/api-data.mjs
+ * `drawFiles`). Returns null for a file that is not one.
+ */
+export function drawEntries(file) {
+  if (!isObject(file) || !DRAW_TYPES.includes(file.type) || !Array.isArray(file.rows)) {
+    return null;
+  }
+  const entries = [];
+  const at = new Map();
+  for (const row of file.rows) {
+    if (!Array.isArray(row) || row.length !== 6) return null;
+    const [id, tiers, src, line, chunk, pos] = row;
+    entries.push({ id, type: file.type, tiers: tiers || [], src, line });
+    at.set(id, [chunk, pos]);
+  }
+  return { entries, at };
+}
 
 /** Empties the isolate's cached files (tests). */
 export function clearCache() {
@@ -1136,10 +1163,108 @@ export function createService({
     return { dice: { kind: 'pick', max, value }, part, results: it ? [{ it, n: value }] : [] };
   }
 
+  /** Returns the decoded entries of the draw files of `types`, in `DRAW_TYPES` order, once
+   *  the files agree on one data_version; a cached file is decoded once. */
+  async function drawData(from, types) {
+    const files = await consistent(
+      async (force) => ({
+        files: await Promise.all(types.map((t) => cached(`apidata/draw/${t}.json`, force)))
+      }),
+      from
+    );
+    const decoded = files.map((file) => {
+      let d = DRAW_ENTRIES.get(file);
+      if (d === undefined) {
+        d = drawEntries(file);
+        if (d === null) throw unavailable('A data file');
+        DRAW_ENTRIES.set(file, d);
+      }
+      return d;
+    });
+    return { dv: files[0].data_version, decoded };
+  }
+
+  /**
+   * Draws over the whole catalog and `own`, the reader's own entries (`ownEntries`), with
+   * the pool and draw rules of catalogRoll.ts. `input` is the checked body of
+   * `parseDrawBody` with `exclude` in pool ids. `counts` reads and pools only its asked
+   * types (a count above 0). Returns `dice` (`count` or `counts` as drawn, `pool` by type
+   * before `exclude`, 0 for a type not asked), `own` (the own records the choice admits) and
+   * the results in type order: `{ id, n, record }` for a catalog record, `{ id, n, hid }` for
+   * an own one. A chunk of another data_version reads the files again once, then answers 503.
+   */
+  async function drawCatalog(input, allOwn = []) {
+    const types =
+      input.count !== undefined ? DRAW_TYPES : DRAW_TYPES.filter((t) => input.counts[t] > 0);
+    const own = allOwn.filter((e) => types.includes(e.type));
+    for (let attempt = 0; ; attempt++) {
+      const { dv, decoded } = await drawData(attempt > 0, types);
+      const entries = [...decoded.flatMap((d) => d.entries), ...own];
+      const pools = catalogPools(entries, input);
+      const ids =
+        input.count !== undefined
+          ? drawAny(pools, input.count, random, input.exclude)
+          : drawByType(pools, input.counts, random, input.exclude);
+      const unitAt = new Map();
+      for (const t of DRAW_TYPES) {
+        pools.byType[t].forEach((u, i) => unitAt.set(u.key, { type: t, n: i + 1 }));
+      }
+      const ownById = new Map(own.map((e) => [e.id, e]));
+      const placeOf = (id) => {
+        for (const d of decoded) if (d.at.has(id)) return d.at.get(id);
+        return null;
+      };
+      const drawn = ids.map((id) => ({ id, ...unitAt.get(pools.keyOf.get(id)) }));
+      const wanted = [
+        ...new Set(drawn.flatMap((r) => (ownById.has(r.id) ? [] : [placeOf(r.id)?.[0]])))
+      ];
+      const chunks = await Promise.all(wanted.map((c) => readChunk(c)));
+      const byChunk = new Map(wanted.map((c, i) => [c, chunks[i]]));
+      const results = drawn.map((r) => {
+        const mine = ownById.get(r.id);
+        if (mine) return { id: r.id, n: r.n, hid: mine.hid };
+        const [c, pos] = placeOf(r.id) ?? [];
+        const chunk = byChunk.get(c);
+        return { id: r.id, n: r.n, record: chunk ? recordAt(chunk, pos, r.id) : null };
+      });
+      const same = chunks.every((c) => c.dv === dv);
+      if (same && results.every((r) => r.hid || r.record)) {
+        const pool = Object.fromEntries(DRAW_TYPES.map((t) => [t, pools.byType[t].length]));
+        const typeCount = (t) => drawn.filter((r) => r.type === t).length;
+        const kept = new Set(DRAW_TYPES.flatMap((t) => pools.byType[t].flatMap((u) => u.ids)));
+        return {
+          dice:
+            input.count !== undefined
+              ? { kind: 'draw', count: ids.length, pool }
+              : {
+                  kind: 'draw',
+                  counts: Object.fromEntries(DRAW_TYPES.map((t) => [t, typeCount(t)])),
+                  pool
+                },
+          own: own.filter((e) => kept.has(e.id)).length,
+          results
+        };
+      }
+      if (attempt > 0) throw unavailable('The data files');
+    }
+  }
+
   async function roll(sectionId, input) {
     const section = rollSectionOf(sectionId);
     if (section === null) throw notFound('The roll section');
     const mode = ROLL_MODES[section];
+    if (mode === 'set') {
+      const drawn = await drawCatalog(input);
+      return {
+        body: {
+          format: 'daggerheart-loot/api-roll',
+          version: 1,
+          section: rollIdOf(section),
+          dice: drawn.dice,
+          results: drawn.results.map((r) => ({ record: r.record, n: r.n }))
+        }
+      };
+    }
     for (let attempt = 0; ; attempt++) {
       const path = `apidata/roll/${rollIdOf(section)}.json`;
       const data = await cached(path, attempt > 0);
@@ -1301,6 +1426,7 @@ export function createService({
   return {
     listRolls,
     roll,
+    drawCatalog,
     listTables,
     getTable,
     searchRecords,

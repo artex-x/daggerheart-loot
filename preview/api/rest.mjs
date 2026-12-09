@@ -9,7 +9,7 @@
   `Access-Control-Allow-Credentials`, and a T0 answer never reads `Authorization`: every
   Supabase read runs as the anon reader, so the answer never depends on the caller.
   /api/v1/me/ is the account tier (me.mjs; the operations of me-lists.mjs, me-homebrew.mjs,
-  me-requests.mjs and me-print.mjs): a connected app's token, the
+  me-requests.mjs, me-print.mjs and me-rolls.mjs): a connected app's token, the
   `ME_ORIGINS` allowlist in place of `*`, and `private, no-store` answers.
 */
 import { artBaseOf } from '../../app/src/lib/art.ts';
@@ -21,6 +21,7 @@ import openapi from './openapi.json' with { type: 'json' };
 import { HOMEBREW_OPS } from './me-homebrew.mjs';
 import { LIST_OPS } from './me-lists.mjs';
 import { PRINT_OPS } from './me-print.mjs';
+import { DRAW_RECORDS, ROLL_OPS, parseDrawBody } from './me-rolls.mjs';
 import { REQUEST_OPS } from './me-requests.mjs';
 import {
   IMPORT_BODY_MAX,
@@ -177,6 +178,7 @@ function listField(body, name, allowed) {
 
 /** Returns the input of a roll from its parsed body, or throws the 400 that names the field. */
 export function parseRollBody(mode, body) {
+  if (mode === 'set') return parseDrawBody(body);
   if (mode === 'std') {
     const dice = intField(body, 'dice', 1, 5);
     const total = intField(body, 'total', 1, 60);
@@ -435,6 +437,7 @@ function indexOf(site) {
       file_check_bytes: FILE_CHECK_MAX,
       search_rows: LIMIT_MAX,
       record_ids: RECORD_IDS_MAX,
+      draw_records: DRAW_RECORDS,
       account_body_bytes: ME_BODY_MAX,
       account_import_bytes: IMPORT_BODY_MAX,
       account_picture_bytes: PICTURE_BODY_MAX,
@@ -613,7 +616,7 @@ async function dispatch(request, env, url) {
  */
 export const ME_ORIGINS = [];
 
-const ME_OPS = { ...LIST_OPS, ...HOMEBREW_OPS, ...REQUEST_OPS, ...PRINT_OPS };
+const ME_OPS = { ...LIST_OPS, ...HOMEBREW_OPS, ...REQUEST_OPS, ...PRINT_OPS, ...ROLL_OPS };
 const SHARE_TOKEN = /^[A-Za-z0-9_-]{43}$/;
 /** The saves whose `If-Match: *` writes over any revision. */
 export const STAR_OPS = new Set(['saveHomebrewItem', 'saveHomebrewSource', 'saveHomebrewCard']);
@@ -711,6 +714,8 @@ function meRoute(seg) {
     return hit({ POST: 'sendRequest' }, { token: b });
   }
   if (seg.length === 1 && a === 'print-sets') return hit({ POST: 'createPrintSet' });
+  if (seg.length === 2 && a === 'rolls' && b === 'catalog')
+    return hit({ POST: 'rollWithMyItems' });
   return null;
 }
 

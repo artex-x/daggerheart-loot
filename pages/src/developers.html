@@ -91,10 +91,14 @@
 <h3><code>POST /api/v1/rolls/{section}</code></h3>
 <p>
   Бросает раздел или разбирает введённое число и отвечает не больше чем четырьмя записями в
-  порядке, в котором их достаёт приложение. Тело - JSON; его поля зависят от режима раздела.
+  порядке, в котором их достаёт приложение. Раздел <code>catalog</code> («Вся база») отвечает не
+  больше чем <code>limits.draw_records</code> записями: случайный набор из всей базы по рангу,
+  книгам и сеттингам. Тело - JSON; его поля зависят от режима раздела.
 </p>
 <pre><code>curl -X POST -H 'Content-Type: application/json' -d '{"dice":3}' \
-  https://daggerheart-loot.pages.dev/api/v1/rolls/std</code></pre>
+  https://daggerheart-loot.pages.dev/api/v1/rolls/std
+curl -X POST -H 'Content-Type: application/json' -d '{"count":3,"tiers":["2"]}' \
+  https://daggerheart-loot.pages.dev/api/v1/rolls/catalog</code></pre>
 <h3><code>GET /api/v1/tables</code></h3>
 <p>Перечисляет таблицы каталога.</p>
 <pre><code>curl https://daggerheart-loot.pages.dev/api/v1/tables</code></pre>
@@ -382,5 +386,9 @@
   </li>
   <li><code>GET /api/v1/me/requests</code> - новые запросы и уведомления всех списков.</li>
   <li><code>POST /api/v1/me/print-sets</code> - набор для печати.</li>
+  <li>
+    <code>POST /api/v1/me/rolls/catalog</code> - бросок по всей базе вместе со своими
+    предметами; ничего не записывает.
+  </li>
 </ul>
-<p>Последнее изменение: 17 ноября 2026 года.</p>
+<p>Последнее изменение: 9 декабря 2026 года.</p>

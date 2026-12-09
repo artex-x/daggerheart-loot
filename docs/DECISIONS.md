@@ -14,6 +14,7 @@ deleted.
 
 ## Index
 
+- 2026-12-09 - [Own items join an MCP draw through an account tool](decisions/2026-12-09-own-items-join-an-mcp-draw-through-an-account-tool.md)
 - 2026-12-03 - [A whole-catalog upgrade line shows at a random picked tier](decisions/2026-12-03-a-whole-catalog-line-shows-at-a-random-picked-tier.md)
 - 2026-12-03 - [Own items join the whole-catalog roll through «Свои предметы», off](decisions/2026-12-03-own-items-join-the-whole-catalog-roll.md)
 - 2026-12-03 - [The whole-catalog tier is the book tier, else the rarity advice](decisions/2026-12-03-the-whole-catalog-tier-is-the-book-tier-else-the-rarity-advice.md)

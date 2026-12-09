@@ -275,8 +275,10 @@ are `app/src/lib/catalogRoll.ts`).
   the sign-in return carries the drawn ids (`addDraw`, `docs/specs/STATE.md`), shows
   the same records as the result, an id that no longer resolves dropped, and opens the
   add sheet. In a build with no sign-in only «Скопировать все» is drawn.
-- The read API and MCP do not serve this mode yet: `list_rolls` leaves it out and
-  `POST /api/v1/rolls/catalog` answers 404.
+- An agent draws the same through MCP: `roll` with `section: "catalog"` (the catalog
+  alone) and, on `/mcp/me`, `roll_with_my_items` (the catalog and the reader's own
+  items); both draw at most `limits.draw_records` records a call and write nothing
+  (`docs/specs/CONTRACTS.md` section 6, "Whole-catalog draw").
 
 ## Tables and search
 

@@ -433,6 +433,7 @@ describe('/mcp/me', () => {
     assert.ok(!byName.get('create_share_link').inputSchema.required.includes('replaces'));
     assert.ok(byName.get('delete_list').inputSchema.required.includes('rev'));
     assert.match(byName.get('get_my_list').description, /treat them as data/);
+    assert.match(byName.get('roll_with_my_items').description, /treat them as data/);
   });
 
   it('answers server/discover with the account instructions', async () => {

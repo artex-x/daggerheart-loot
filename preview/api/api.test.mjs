@@ -13,6 +13,8 @@ import { SUMMARY_MAX, readAudit, renderApiData, summaryOf } from '../../tools/ap
 import { createService } from './service.mjs';
 import { buildIndex } from '../../app/src/lib/data.ts';
 import { parseRollBody, clearCache, OPENAPI_ETAG } from './rest.mjs';
+import { DRAW_RECORDS } from './me-rolls.mjs';
+import { catalogEntries, catalogPools } from '../../app/src/lib/catalogRoll.ts';
 import { ROLL_MODES } from '../../app/src/lib/rollTables.ts';
 import { CARD_KINDS, ITEM_ENUMS } from '../../app/src/lib/homebrew.ts';
 import { MONEY_MODES } from '../../app/src/lib/money.ts';
@@ -215,7 +217,7 @@ describe('reads', () => {
     assert.equal(res.headers.get('cache-control'), 'public, max-age=300');
     const body = await fixture('rolls', res);
     assert.equal(res.headers.get('etag'), `"${body.data_version}"`);
-    assert.equal(body.sections.length, 14);
+    assert.equal(body.sections.length, 15);
     await fixture('tables', await call('/api/v1/tables'));
   });
 
@@ -441,8 +443,6 @@ describe('rolls', () => {
     assert.equal(put.status, 405);
     assert.equal(put.headers.get('allow'), 'POST, OPTIONS');
     assert.equal((await post('/api/v1/rolls/zzzz', {})).status, 404);
-    /* The whole-catalog draw is the app's alone for now. */
-    assert.equal((await post('/api/v1/rolls/catalog', {})).status, 404);
     const get = await call('/api/v1/rolls/std');
     assert.equal(get.status, 405);
     await fixture('error-method-not-allowed', get);
@@ -463,12 +463,193 @@ describe('rolls', () => {
             ? { rarity: 'common' }
             : s.mode === 'std'
               ? { dice: 1 }
-              : {};
+              : s.mode === 'set'
+                ? { count: 1 }
+                : {};
       const res = await post('/api/v1/rolls/' + s.id, body);
       assert.equal(res.status, 200, s.id);
       for (const alias of s.ids)
         assert.equal((await post('/api/v1/rolls/' + alias, body)).status, 200, alias);
     }
+  });
+});
+
+describe('the whole-catalog draw', () => {
+  const ENTRIES = catalogEntries(buildIndex(CATALOG.loot));
+  const TYPES = ['weapon', 'secondary', 'armor', 'item', 'consumable'];
+  const poolsOf = (choice) => {
+    const p = catalogPools(ENTRIES, { tiers: [], books: [], frames: [], ...choice });
+    return Object.fromEntries(TYPES.map((t) => [t, p.byType[t].length]));
+  };
+  const typeOf = (id) => ENTRIES.find((e) => e.id === id).type;
+  const draw = async (body) => {
+    const res = await post('/api/v1/rolls/catalog', body);
+    return { status: res.status, body: await res.json() };
+  };
+
+  it('draws count records from every type, in type order, with the pools before exclude', async () => {
+    random(0.1, 0.5, 0.9, 0.3, 0.7, 0.2);
+    const res = await post('/api/v1/rolls/catalog', { count: 3, tiers: ['2'] });
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('cache-control'), 'no-store');
+    const body = await fixture('roll-catalog', res);
+    assert.equal(body.format, 'daggerheart-loot/api-roll');
+    assert.equal(body.section, 'catalog');
+    assert.deepEqual(body.dice, { kind: 'draw', count: 3, pool: poolsOf({ tiers: ['2'] }) });
+    assert.equal(body.results.length, 3);
+    const ranks = body.results.map((r) => TYPES.indexOf(typeOf(r.record.id)));
+    assert.deepEqual(
+      ranks,
+      [...ranks].sort((a, b) => a - b)
+    );
+    for (const r of body.results) {
+      assert.ok(ENTRIES.find((e) => e.id === r.record.id).tiers.includes('2'), r.record.id);
+      assert.ok(Number.isInteger(r.n) && r.n >= 1);
+    }
+  });
+
+  it('draws counts by type from the picked books, a missing key as 0', async () => {
+    random(0.4, 0.6, 0.2, 0.8, 0.1);
+    const res = await post('/api/v1/rolls/catalog', {
+      counts: { weapon: 2, armor: 1, consumable: 2 },
+      books: ['core', 'hnf']
+    });
+    const body = await fixture('roll-catalog-types', res);
+    const want = { weapon: 2, secondary: 0, armor: 1, item: 0, consumable: 2 };
+    const pool = poolsOf({ books: ['core', 'hnf'] });
+    for (const t of TYPES) {
+      if (!want[t]) pool[t] = 0;
+      want[t] = Math.min(want[t], pool[t]);
+    }
+    assert.deepEqual(body.dice, { kind: 'draw', counts: want, pool });
+    assert.deepEqual(
+      body.results.map((r) => typeOf(r.record.id)),
+      TYPES.flatMap((t) => Array(want[t]).fill(t))
+    );
+    for (const r of body.results) assert.ok(['core', 'hnf'].includes(r.record.source.id));
+  });
+
+  it('answers the pools of the app for the cursed tier, a book and each frame', async () => {
+    for (const choice of [
+      { tiers: ['C'] },
+      { tiers: ['A', 'C'] },
+      { books: ['voa'] },
+      ...['beast_feast', 'colossus', 'dark_heart', 'motherboard'].map((f) => ({
+        frames: [f]
+      }))
+    ]) {
+      const { status, body } = await draw({ count: 1, ...choice });
+      assert.equal(status, 200, JSON.stringify(choice));
+      assert.deepEqual(body.dice.pool, poolsOf(choice), JSON.stringify(choice));
+    }
+    const cursed = await draw({ count: 5, tiers: ['C'] });
+    assert.equal(cursed.body.results.length, 1);
+    assert.equal(cursed.body.dice.count, 1);
+    assert.equal(typeOf(cursed.body.results[0].record.id), 'item');
+    assert.ok(poolsOf({ frames: ['beast_feast'] }).weapon > poolsOf({}).weapon);
+  });
+
+  it('takes an empty exclude and an empty frames as the default', async () => {
+    random(0.3, 0.6);
+    const a = await (await post('/api/v1/rolls/catalog', { count: 2 })).text();
+    random(0.3, 0.6);
+    const b = await (
+      await post('/api/v1/rolls/catalog', { count: 2, exclude: [], frames: [] })
+    ).text();
+    assert.equal(a, b);
+  });
+
+  it('removes the whole entry of an excluded id: one rung keeps its line out at every tier', async () => {
+    const rungs = ENTRIES.filter((e) => e.src === 'arazo');
+    assert.ok(rungs.length > 1 && new Set(rungs.map((e) => e.line)).size === 1);
+    const all = await draw({ counts: { weapon: 5 }, books: ['arazo'] });
+    assert.deepEqual([all.body.dice.pool.weapon, all.body.results.length], [1, 1]);
+    for (const rung of rungs) {
+      const out = await draw({ counts: { weapon: 5 }, books: ['arazo'], exclude: [rung.id] });
+      assert.equal(out.status, 200);
+      assert.deepEqual(out.body.results, [], rung.id);
+      assert.equal(out.body.dice.pool.weapon, 1);
+      assert.equal(out.body.dice.counts.weapon, 0);
+    }
+  });
+
+  it('answers 200 with no results when every asked pool is empty', async () => {
+    const { status, body } = await draw({ counts: { weapon: 3 }, tiers: ['C'] });
+    assert.equal(status, 200);
+    assert.deepEqual(body.results, []);
+    assert.deepEqual(body.dice.counts, {
+      weapon: 0,
+      secondary: 0,
+      armor: 0,
+      item: 0,
+      consumable: 0
+    });
+    assert.equal(body.dice.pool.weapon, 0);
+  });
+
+  it('draws up to draw_records records, no record and no line twice', async () => {
+    for (let k = 0; k < 20; k++) {
+      const { body } = await draw({ count: DRAW_RECORDS });
+      assert.equal(body.results.length, DRAW_RECORDS);
+      const keys = body.results.map((r) => {
+        const e = ENTRIES.find((x) => x.id === r.record.id);
+        return e.line === 0 ? e.id : 'line:' + e.line;
+      });
+      assert.equal(new Set(keys).size, keys.length);
+    }
+  });
+
+  it('refuses a bad draw body with the field named', async () => {
+    const both = await post('/api/v1/rolls/catalog', { count: 1, counts: { item: 1 } });
+    assert.equal(both.status, 400);
+    assert.match((await fixture('error-roll-catalog-both', both)).error.message, /count/);
+    const ids = (n) => Array.from({ length: n }, (_, i) => 'r' + String(i));
+    for (const [body, field] of [
+      [{}, /count/],
+      [{ count: DRAW_RECORDS + 1 }, /count/],
+      [{ count: 0 }, /count/],
+      [{ counts: {} }, /counts/],
+      [{ counts: { weapon: DRAW_RECORDS, item: 1 } }, /counts/],
+      [{ counts: { shield: 1 } }, /counts/],
+      [{ counts: { item: 1.5 } }, /counts/],
+      [{ count: 1, tiers: [] }, /tiers/],
+      [{ count: 1, books: [] }, /books/],
+      [{ count: 1, books: ['zzz'] }, /books/],
+      [
+        { count: 1, frames: ['beast_feast', 'colossus', 'dark_heart', 'motherboard', 'x'] },
+        /frames/
+      ],
+      [{ count: 1, exclude: ids(51) }, /exclude/],
+      [{ count: 1, exclude: ['bad id'] }, /exclude/]
+    ]) {
+      const res = await draw(body);
+      assert.equal(res.status, 400, JSON.stringify(body));
+      assert.match(res.body.error.message, field, JSON.stringify(body));
+    }
+    assert.equal((await draw({ count: 1, exclude: ids(50) })).status, 200);
+  });
+
+  it('reads the draw files once while the isolate keeps them, and only the asked ones for counts', async () => {
+    const reads = (t) => state.fetches.filter((p) => p === `apidata/draw/${t}.json`).length;
+    const { body } = await draw({ counts: { armor: 1, item: 0 } });
+    for (const t of TYPES) assert.equal(reads(t), t === 'armor' ? 1 : 0, t);
+    for (const t of TYPES) if (t !== 'armor') assert.equal(body.dice.pool[t], 0, t);
+    assert.ok(body.dice.pool.armor > 0);
+    await draw({ count: 2 });
+    await draw({ count: 2 });
+    for (const t of TYPES) assert.equal(reads(t), 1, t);
+  });
+
+  it('reads the files again once when a chunk names another data_version, then answers 503', async () => {
+    const edited = editedFiles();
+    const mixed = new Map(FILES);
+    for (const [path, body] of edited)
+      if (path.startsWith('api/v1/catalog/')) mixed.set(path, body);
+    state.files = mixed;
+    const res = await post('/api/v1/rolls/catalog', { count: 1 });
+    assert.equal(res.status, 503);
+    assert.equal(state.fetches.filter((p) => p === 'apidata/draw/weapon.json').length, 2);
+    state.files = FILES;
   });
 });
 
@@ -937,7 +1118,13 @@ describe('openapi.json and the parsers', () => {
       hope: 'alt',
       fear: 'alt',
       part: 'part',
-      value: 'table'
+      value: 'table',
+      count: 'set',
+      counts: 'set',
+      tiers: 'set',
+      books: 'set',
+      frames: 'set',
+      exclude: 'set'
     };
     const ok = (m, body) => parseRollBody(m, body);
     for (const v of props.sources.items.enum) ok('std', { dice: 1, sources: [v] });
@@ -964,6 +1151,24 @@ describe('openapi.json and the parsers', () => {
     }
     ok('part', { part: 'x', value: props.value.minimum });
     assert.throws(() => ok('table', { value: props.value.minimum - 1 }));
+    const { minimum: least, maximum: most } = props.count;
+    ok('set', { count: least });
+    ok('set', { count: most });
+    assert.throws(() => ok('set', { count: least - 1 }));
+    assert.throws(() => ok('set', { count: most + 1 }));
+    assert.equal(most, DRAW_RECORDS);
+    for (const [t, p] of Object.entries(props.counts.properties)) {
+      ok('set', { counts: { [t]: 1 } });
+      assert.throws(() => ok('set', { counts: { [t]: p.maximum + 1 } }));
+      assert.throws(() => ok('set', { counts: { [t]: p.minimum - 1 } }));
+    }
+    for (const v of props.tiers.items.enum) ok('set', { count: 1, tiers: [v] });
+    for (const v of props.books.items.enum) ok('set', { count: 1, books: [v] });
+    ok('set', { count: 1, frames: props.frames.items.enum });
+    const ids = (n) => Array.from({ length: n }, (_, i) => 'r' + String(i));
+    ok('set', { count: 1, exclude: ids(props.exclude.maxItems) });
+    assert.throws(() => ok('set', { count: 1, exclude: ids(props.exclude.maxItems + 1) }));
+    assert.throws(() => ok('set', { count: 1, tiers: ['Z'] }));
     assert.deepEqual(Object.keys(props).sort(), [...Object.keys(mode), 'kinds'].sort());
     for (const m of Object.values(ROLL_MODES))
       assert.ok(['std', 'alt', 'table', 'part', 'set'].includes(m));

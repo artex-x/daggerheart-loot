@@ -323,7 +323,11 @@ const FIX = path.join(__dirname, '..', 'docs', 'fixtures');
       ['error-file-check-too-large.json', 'daggerheart-loot/api-error'],
       ['table-eq_weapon-2-filter.json', 'daggerheart-loot/api-table'],
       ['file-format-lists.json', 'daggerheart-loot/api-file-format'],
-      ['file-format-homebrew.json', 'daggerheart-loot/api-file-format']
+      ['file-format-homebrew.json', 'daggerheart-loot/api-file-format'],
+      ['roll-catalog.json', 'daggerheart-loot/api-roll'],
+      ['roll-catalog-types.json', 'daggerheart-loot/api-roll'],
+      ['error-roll-catalog-both.json', 'daggerheart-loot/api-error'],
+      ['me-roll-catalog.json', 'daggerheart-loot/api-roll']
     ]) {
       const file = path.join(apiDir, name);
       ok(fs.existsSync(file), 'docs/fixtures/api/v1/' + name + ' is missing');

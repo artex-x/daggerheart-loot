@@ -256,8 +256,8 @@ after `#`, as `https://daggerheart-loot.pages.dev/#/tables/eq_weapon` or
 new links as paths.
 
 - `/roll/std` — roll on the book tables; `/roll/alt` — roll by rarity;
-  `/roll/catalog` — draw random records from the whole catalog (the page only:
-  the read API and MCP do not serve it); `/roll/wondrous_environments`; `/roll/dread_gm_toolbox`;
+  `/roll/catalog` — draw random records from the whole catalog (also the read API's
+  section `catalog` and MCP `roll`); `/roll/wondrous_environments`; `/roll/dread_gm_toolbox`;
   `/roll/vault_of_ages`; `/roll/dragons_vault`; `/roll/arazos_artifacts`;
   `/roll/community_items`; `/roll/many_worlds_tavern` (a realm, then a roll
   inside it); `/roll/pistolheart`; `/roll/last_round_table`;
@@ -1157,10 +1157,16 @@ curl https://daggerheart-loot.pages.dev/api/v1/file-formats/lists
 - `GET /api/v1/` is the index (`daggerheart-loot/api-index`): the links to
   `openapi.json`, this file, the developer and AI pages and both MCP endpoints,
   the sign-in rules and the limits.
-- `GET /api/v1/rolls` lists the fourteen roll sections, their mode (`std`, `alt`,
-  `table` or `part`), parts and limits.
+- `GET /api/v1/rolls` lists the fifteen roll sections, their mode (`std`, `alt`,
+  `table`, `part` or `set`), parts and limits.
 - `POST /api/v1/rolls/{section}` rolls a section, or resolves a number you type, and
-  answers up to four records in the order the app draws them. The body is JSON.
+  answers up to four records, or up to `draw_records` on catalog, in the order the app
+  draws them. The body is JSON. The section `catalog` (mode `set`) is a random set from
+  the whole catalog: exactly one of `count` and `counts` (per type: `weapon`,
+  `secondary`, `armor`, `item`, `consumable`), and `tiers`, `books`, `frames` and
+  `exclude`. `tiers` applies the app's tier rule (a Core or Hope & Fear record's
+  rarity gives its tiers); the search's `tier` facet reads the book tier only. To
+  reroll, send the records you keep in `exclude`.
 - `GET /api/v1/tables` lists the catalog tables; `GET /api/v1/tables/{table}` reads
   one table's rows. The three equipment tables (`eq_weapon`, `eq_secondary`,
   `eq_armor`) are read by tier with `part` (`1`, `2`, `3`, `4` or `A`). `filter` takes
@@ -1225,7 +1231,8 @@ with no authentication. It only reads. Each tool returns the JSON of its REST
 operation (`openapi.json`, `x-mcp-tool`):
 
 - `list_rolls` - the roll sections, their mode, parts and limits.
-- `roll` - rolls a section, or resolves a number you type (`section` required).
+- `roll` - rolls a section, or resolves a number you type (`section` required);
+  `section: "catalog"` draws a random set from the whole catalog.
 - `list_tables` - the catalog tables.
 - `get_table` - one table's rows (`part` for the equipment tables, `filter` to narrow).
 - `search_catalog` - records by name and by `kind`, `source`, `table`, `tier`, `rarity`
@@ -1310,6 +1317,9 @@ access token of a user who connected the app.
   takes `cards` (1-180 catalog ids or own item ids, each with an optional `count`) or a
   `list_id`, and answers the link `p/<id>` where the GM prints: the API makes
   no print file.
+- Draw tool: `roll_with_my_items` draws from the whole catalog and the GM's own
+  items in one pool, with the fields of `roll` on catalog; `roll` on catalog
+  leaves the own items out. It writes nothing: keep the set with `add_to_list`.
 - Ask first: a delete, a share link stop and a replace cannot be undone. A
   list delete also deletes its share links, the players' requests and its
   notices. An item delete removes the item from every list that links it,
