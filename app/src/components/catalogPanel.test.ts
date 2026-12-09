@@ -252,6 +252,46 @@ describe('«Настроить»', () => {
     expect(fold.textContent).toContain('14 books + 2 frames');
   });
 
+  it.each([
+    ['ru', /Источник/, 'Книги', 'Сеттинги', ['1 книга', '2 книги', '5 книг'], 'сеттинга'],
+    ['en', /Source/, 'Books', 'Frames', ['1 book', '2 books', '5 books'], 'frames']
+  ] as const)(
+    'names one book and counts two or more in the «Источник» summary and the «Настроить» line (%s)',
+    async (lang, source, group, frameGroup, counts, frameWord) => {
+      render(App, { env: at() });
+      if (lang === 'en') await userEvent.click(screen.getByRole('button', { name: 'EN' }));
+      await userEvent.click(settings());
+      const panel = document.getElementById('rp-set') as HTMLElement;
+      const fold = within(panel).getByRole('button', { name: source });
+      await userEvent.click(fold);
+      const chips = (): HTMLElement[] =>
+        within(screen.getByRole('group', { name: group }))
+          .getAllByRole('button')
+          .filter((b) => b.hasAttribute('aria-pressed'));
+      await userEvent.click(chips()[1] as HTMLElement);
+      const one = (chips()[1] as HTMLElement).textContent.trim();
+      expect(fold.textContent).toContain(one);
+      expect(fold.textContent).not.toContain(counts[0]);
+      expect(settings().textContent).toContain(one);
+      await userEvent.click(chips()[2] as HTMLElement);
+      expect(fold.textContent).toContain(counts[1]);
+      expect(fold.textContent).not.toContain(',');
+      expect(settings().textContent).toContain(counts[1]);
+      for (const i of [3, 4, 5]) await userEvent.click(chips()[i] as HTMLElement);
+      expect(fold.textContent).toContain(counts[2]);
+      expect(settings().textContent).toContain(counts[2]);
+      const frames = within(screen.getByRole('group', { name: frameGroup })).getAllByRole(
+        'button'
+      );
+      await userEvent.click(frames[0] as HTMLElement);
+      expect(fold.textContent).toMatch(new RegExp(counts[2] + ' \\+ \\S'));
+      expect(fold.textContent).not.toContain(frameWord);
+      await userEvent.click(frames[1] as HTMLElement);
+      expect(fold.textContent).toContain(`${counts[2]} + 2 ${frameWord}`);
+      await expectNoA11yViolations(document.body);
+    }
+  );
+
   it('keeps each mode its own counts, hides the count in «По типам» and lights the button', async () => {
     render(App, { env: at() });
     await setCount(3);

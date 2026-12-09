@@ -226,6 +226,12 @@
   const bookNames = $derived(
     DRAW_BOOKS.filter((b) => books.includes(b)).map((b) => srcName(b, app.lang))
   );
+  /* Two or more book names would truncate the summary line at 360 px: a count stands for them. */
+  const bookLabel = $derived(
+    bookNames.length > 1
+      ? plural(bookNames.length, t.drawBooksN, app.lang)
+      : (bookNames[0] ?? '')
+  );
   const frameNames = $derived(
     FRAME_ORDER.filter((f) => frames.includes(f)).map((f) => frameName(f, app.lang))
   );
@@ -233,7 +239,7 @@
     const rows = [
       mode === 'type' ? t.drawByType : '',
       tierLit,
-      bookNames.join(', '),
+      bookLabel,
       frameNames.join(', '),
       own && ownShown ? t.ownSwitch : ''
     ].filter(Boolean);
@@ -247,7 +253,7 @@
   const allBooks = $derived(plural(DRAW_BOOKS.length, t.drawBooksN, app.lang));
   const srcSummary = $derived.by(() => {
     if (!books.length && !frames.length) return t.drawSrcAll.replace('%s', () => allBooks);
-    const left = books.length ? bookNames.join(', ') : allBooks;
+    const left = books.length ? bookLabel : allBooks;
     if (!frames.length) return left;
     /* Two or more frame names would truncate the summary line at 360 px: a count stands for them. */
     const right =

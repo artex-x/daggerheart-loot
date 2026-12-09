@@ -251,9 +251,11 @@ are `app/src/lib/catalogRoll.ts`).
     clears them. The tier values: 1-4, «Артефакты», «Проклятые предметы» (the five Vault
     of Ages cursed objects).
   - The fold «Источник» / "Source", closed, whose summary names the choice («все 14 книг,
-    без сеттингов» / "all 14 books, no frames", «Core, Hope & Fear», «14 книг + Пир
-    зверей» for one frame, «14 книг + 2 сеттинга» / "14 books + 2 frames" for two or more:
-    the frames past one are a count, as the line is one line at 360 px), holds «Книги»
+    без сеттингов» / "all 14 books, no frames", «Core, Hope & Fear» for one book,
+    «5 книг» / "5 books" for two or more, «14 книг + Пир зверей» for one frame, «14 книг + 2
+    сеттинга» / "14 books + 2 frames" for two or more: the books and frames past one are a
+    count, as the line is one line at 360 px; the collapsed «Настроить» line follows the same
+    rule), holds «Книги»
     (the books in book order, then «Предметы сообществ»; past 12 chips the row draws the first
     10 and a picked chip, and «и ещё N» / «свернуть» opens it, as the filters do) and
     «Сеттинги» / "Frames": one chip per frame, all off, each an opt-in toggle, gold when
