@@ -1,6 +1,6 @@
 # #/tables/ph ~ table picker
 # route: #/tables/pistolheart
-# why: from 761 px the supplements tab is the picker: its sheet, «Дополнения» pressed, twelve books, Pistolheart current
+# why: from 761 px the supplements tab is the picker: its sheet, «Дополнения» pressed, thirteen books, Pistolheart current
 
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/pistolheart]
@@ -25,6 +25,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "Escape the Veiled Halls" [url=/tables/escape_the_veiled_halls]
     link "Fitzgibbon's Antiques & Oddities" [url=/tables/fitzgibbons_antiques_and_oddities]
     link "Formidable Flasks" [url=/tables/formidable_flasks]
+    link "Mighty Treasures" [url=/tables/mighty_treasures]
 
 ## ru :: controls
 1
@@ -86,6 +87,7 @@ Fitzgibbon's Antiques & Oddities
 Formidable Flasks
 Hope & Fear
 Many Worlds Tavern
+Mighty Treasures
 Pistolheart
 RU
 The Dragon's Vault
@@ -192,6 +194,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/pistolheart]
     link "Escape the Veiled Halls" [url=/en/tables/escape_the_veiled_halls]
     link "Fitzgibbon's Antiques & Oddities" [url=/en/tables/fitzgibbons_antiques_and_oddities]
     link "Formidable Flasks" [url=/en/tables/formidable_flasks]
+    link "Mighty Treasures" [url=/en/tables/mighty_treasures]
 
 ## en :: controls
 1
@@ -315,6 +318,7 @@ Link to this table
 List
 LootDaggerheart
 Many Worlds Tavern
+Mighty Treasures
 Open on start
 Other
 Pistolheart

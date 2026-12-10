@@ -29,7 +29,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "Любые" [pressed=false]
     button "По типам" [pressed=true]
     StaticText "Основное оружие"
-    ... StaticText x49 of 53 same-shape siblings elided
+    ... StaticText x48 of 52 same-shape siblings elided
     button "Основное оружие: На единицу меньше"
     textbox "Основное оружие" [value=1 multiline=false readonly=false required=false]
     ... button x19 of 23 same-shape siblings elided
@@ -41,19 +41,19 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "2" [pressed=true]
     button "Артефакты" [pressed=false]
     button "Проклятые предметы" [pressed=false]
-    button "Источник все 14 книг, без сеттингов" [expanded=false]
+    button "Источник все 15 книг, без сеттингов" [expanded=false]
     heading "Бросок: 5 предметов" [level=2]
     status ""
-      StaticText "Железный Констебль, Улучшенный Мешочек с Песком, Кираса из Троль..." [namelen=103 namehash=0b1380ed]
-    link "Железный Констебль" [description=Открыть страницу url=/i/voa3_t2e]
+      StaticText "Кровоглот, Улучшенный Мешочек с Песком, Одеяние Посланника, Амул..." [namelen=92 namehash=910d01f6]
+    link "Кровоглот" [description=Открыть страницу url=/i/dve8]
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     link "Улучшенный Мешочек с Песком" [description=Открыть страницу url=/i/ph62]
     ... button x2 of 6 same-shape siblings elided
     button "Ещё" [expanded=false haspopup=menu]
-    link "Кираса из Трольей Шкуры" [description=Открыть страницу url=/i/q340]
+    link "Одеяние Посланника" [description=Открыть страницу url=/i/voa2_t2c]
     button "Ещё" [expanded=false haspopup=menu]
-    link "Маска Глубин" [description=Открыть страницу url=/i/cm64]
+    link "Амулет Скарабея" [description=Открыть страницу url=/i/cm70]
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     button "Открыть карточку"
@@ -82,6 +82,7 @@ EN
 RU
 daggerheart.com
 Альтернативные таблицы
+Амулет Скарабея
 Артефакты
 Броня
 Броня: На единицу больше
@@ -98,16 +99,15 @@ daggerheart.com
 Вторичное оружие: На единицу меньше
 Дополнения
 Ещё
-Железный Констебль
 ИИ-ассистенты
-Источниквсе 14 книг, без сеттингов
+Источниквсе 15 книг, без сеттингов
 К содержимому
-Кираса из Трольей Шкуры
 Конфиденциальность
+Кровоглот
 ЛутDaggerheart
 Любые
-Маска Глубин
 Обычные правила
+Одеяние Посланника
 Опорная Паутина
 Основное оружие
 Основное оружие: На единицу больше
@@ -157,7 +157,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "Any" [pressed=false]
     button "By type" [pressed=true]
     StaticText "Primary weapon"
-    ... StaticText x49 of 53 same-shape siblings elided
+    ... StaticText x48 of 52 same-shape siblings elided
     button "Primary weapon: One lower"
     textbox "Primary weapon" [value=1 multiline=false readonly=false required=false]
     ... button x19 of 23 same-shape siblings elided
@@ -169,19 +169,19 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "2" [pressed=true]
     button "Artifacts" [pressed=false]
     button "Cursed objects" [pressed=false]
-    button "Source all 14 books, no frames" [expanded=false]
+    button "Source all 15 books, no frames" [expanded=false]
     heading "Roll: 5 items" [level=2]
     status ""
-      StaticText "Iron Constable, Improved Sand Pouch, Trollhide Cuirass, Mask of ..." [namelen=86 namehash=3b548908]
-    link "Iron Constable" [description=Open page url=/i/en/voa3_t2e]
+      StaticText "Bloodgorger, Improved Sand Pouch, Envoy's Attire, Scarab Amulet,..." [namelen=77 namehash=cdb3bdee]
+    link "Bloodgorger" [description=Open page url=/i/en/dve8]
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     link "Improved Sand Pouch" [description=Open page url=/i/en/ph62]
     ... button x2 of 6 same-shape siblings elided
     button "More" [expanded=false haspopup=menu]
-    link "Trollhide Cuirass" [description=Open page url=/i/en/q340]
+    link "Envoy's Attire" [description=Open page url=/i/en/voa2_t2c]
     button "More" [expanded=false haspopup=menu]
-    link "Mask of the Deep" [description=Open page url=/i/en/cm64]
+    link "Scarab Amulet" [description=Open page url=/i/en/cm70]
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     button "Open card"
@@ -216,6 +216,7 @@ Armor
 Armor: One higher
 Armor: One lower
 Artifacts
+Bloodgorger
 By type
 Consumables
 Consumables: One higher
@@ -223,14 +224,13 @@ Consumables: One lower
 Copy all
 Cursed objects
 EN
+Envoy's Attire
 Improved Sand Pouch
 Install as an app
-Iron Constable
 Items
 Items: One higher
 Items: One lower
 LootDaggerheart
-Mask of the Deep
 More
 Open card
 Open on start
@@ -242,17 +242,17 @@ RU
 Reroll
 Roll
 Scaffold Web
+Scarab Amulet
 Search
 Secondary weapon
 Secondary weapon: One higher
 Secondary weapon: One lower
 Sign in
 Skip to content
-Sourceall 14 books, no frames
+Sourceall 15 books, no frames
 Standard rules
 Supplements
 Tables
 Terms of use
-Trollhide Cuirass
 Whole catalog
 daggerheart.com

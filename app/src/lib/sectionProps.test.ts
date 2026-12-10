@@ -41,13 +41,17 @@ describe('the sectioned tables', () => {
     expect(sectionLeaf(rec({ src: 'ff', family: 'dream' }), 'ru')).toBe('Варева Сновидений');
   });
 
-  it('sections Many Worlds Tavern by realm, Pistolheart by volume, Formidable Flasks by family, and nothing else', () => {
-    expect(Object.keys(SECTION_PROP)).toEqual(['mwt', 'ph', 'ff']);
+  it('sections Many Worlds Tavern by realm, Pistolheart and Mighty Treasures by volume, Formidable Flasks by family, and nothing else', () => {
+    expect(Object.keys(SECTION_PROP)).toEqual(['mwt', 'ph', 'ff', 'mt']);
     expect(SECTION_PROP.mwt?.group).toBe('realm');
     expect(SECTION_PROP.mwt?.chip).toBeUndefined();
     expect(SECTION_PROP.ph?.order).toEqual(['1', '2', '3']);
     expect(SECTION_PROP.ph?.chip?.('2')).toBe('2');
     expect(SECTION_PROP.ph?.valueOf(rec({ src: 'ph' }))).toBe('');
+    expect(SECTION_PROP.mt?.group).toBe('vol');
+    expect(SECTION_PROP.mt?.order).toEqual(['1', '2']);
+    expect(SECTION_PROP.mt?.chip?.('2')).toBe('2');
+    expect(SECTION_PROP.mt?.valueOf(rec({ src: 'mt', vol: 1 }))).toBe('1');
     expect(SECTION_PROP.mwt?.valueOf(rec({ src: 'mwt' }))).toBe('');
     expect(SECTION_PROP.mwt?.name('nowhere', 'en')).toBe('nowhere');
     expect(sectionLeaf(rec({ src: 'core' }), 'en')).toBe('');
@@ -55,6 +59,7 @@ describe('the sectioned tables', () => {
 
   it('gives the section leaf of a sectioned record only', () => {
     expect(sectionLeaf(rec({ src: 'ph', vol: 2 }), 'ru')).toBe('Том 2');
+    expect(sectionLeaf(rec({ src: 'mt', vol: 2 }), 'en')).toBe('Volume 2');
     expect(sectionLeaf(rec({ src: 'fa' }), 'en')).toBe('');
     expect(sectionLeaf(rec({ src: 'mwt', realm: 'drome' }), 'en')).toBe('The Drome');
     expect(sectionLeaf(rec({ src: 'vh' }), 'en')).toBe('');

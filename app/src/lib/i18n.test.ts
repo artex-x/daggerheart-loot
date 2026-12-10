@@ -173,7 +173,7 @@ describe('the interface words', () => {
         expect(sectionLabel(s, t)).toBe(t[key]);
       }
     }
-    expect(Object.keys(SECTION_LABEL)).toHaveLength(18);
+    expect(Object.keys(SECTION_LABEL)).toHaveLength(19);
     expect(sectionLabel('lists', dict('ru'))).toBe('Мои списки');
     expect(sectionLabel('lists', dict('en'))).toBe('My lists');
     expect(sectionLabel('roll/alt', dict('ru'))).toBe('Альтернативные таблицы');
@@ -609,6 +609,7 @@ describe('the preview card quotes the app', () => {
     expect(share.PATH_TEXT[lang]['vh']).toBe(t.vh);
     expect(share.PATH_TEXT[lang]['fa']).toBe(t.fa);
     expect(share.PATH_TEXT[lang]['ff']).toBe(t.ff);
+    expect(share.PATH_TEXT[lang]['mt']).toBe(t.mt);
     expect(share.PATH_TEXT[lang]['wondrous']).toBe(t.pageWondrous);
     expect(share.PATH_TEXT[lang]['dread']).toBe(t.pageDread);
     expect(share.PATH_TEXT[lang]['dv']).toBe(t.pageDv);
@@ -720,7 +721,9 @@ describe('the preview card quotes the app', () => {
       ['mwt', 'f_kind-equip.realm-sporopolis-godsvale'],
       ['mwt', 'f_kind-item_realm-wagerwood'],
       ['ph', 'f_vol-2'],
-      ['ph', 'f_kind-equip.vol-1-3']
+      ['ph', 'f_kind-equip.vol-1-3'],
+      ['mt', 'f_vol-2'],
+      ['mt', 'f_kind-item.vol-1']
     ];
     for (const [table, segment] of cases) {
       expect(share.LABEL_GROUPS[table]).toEqual(groupsFor(table));
@@ -737,6 +740,7 @@ describe('the preview card quotes the app', () => {
       frames: Record<string, { n: number }>;
       realms: Record<string, { n: number }>;
       volumes: Record<string, { n: number }>;
+      mtVolumes: Record<string, { n: number }>;
     };
     const altCount = (kind: 'item' | 'consumable'): number =>
       (Object.keys(LOOT.alt?.[kind] ?? {}) as Rarity[]).reduce(
@@ -756,7 +760,7 @@ describe('the preview card quotes the app', () => {
       else if (EQ_TABLE[t]) want[t] = equipOfKind(index, EQ_TABLE[t]).length;
       else want[t] = index.rows.get(t)?.length ?? -1;
     }
-    expect(Object.keys(want)).toHaveLength(23);
+    expect(Object.keys(want)).toHaveLength(24);
     expect(Object.fromEntries(Object.entries(names.tables).map(([k, v]) => [k, v.n]))).toEqual(
       want
     );
@@ -784,6 +788,7 @@ describe('the preview card quotes the app', () => {
         VOLUME_ORDER.map((v) => [String(v), { n: sectionGroup(index, 'ph', String(v)).length }])
       )
     );
+    expect(names.mtVolumes).toEqual({ 1: { n: 15 }, 2: { n: 13 } });
     expect(names).not.toHaveProperty('rooms');
   });
 });

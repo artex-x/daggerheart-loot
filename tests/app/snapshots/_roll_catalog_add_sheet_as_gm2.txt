@@ -39,7 +39,7 @@ daggerheart.com
 Ещё
 Закрыть
 ИИ-ассистенты
-Источниквсе 14 книг, без сеттингов
+Источниквсе 15 книг, без сеттингов
 К содержимому
 Конфиденциальность
 Лунносеменной Фонарь
@@ -62,7 +62,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
-Фляга Мощи
+Фляга Бодрости
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog?as=gm2]
@@ -98,7 +98,7 @@ Close
 Copy all
 Cursed objects
 EN
-Flask of Might
+Flask of Vigor
 How many items
 How many items: One higher
 How many items: One lower
@@ -115,7 +115,7 @@ Reroll
 Roll
 Search
 Skip to content
-Sourceall 14 books, no frames
+Sourceall 15 books, no frames
 Standard rules
 Supplements
 Tables

@@ -20,7 +20,8 @@ const SECTIONS = [
   'lr',
   'vh',
   'fa',
-  'ff'
+  'ff',
+  'mt'
 ];
 
 /** What one part reads as, so a paragraph can be compared as plain text. */
@@ -116,6 +117,7 @@ describe('the help for a section', () => {
       vh: ['Об этой книге', 'About this book'],
       fa: ['Об этой книге', 'About this book'],
       ff: ['Об этой книге', 'About this book'],
+      mt: ['Об этой книге', 'About this book'],
       community: ['Об этих предметах', 'About these items']
     };
     for (const section of SECTIONS) {
@@ -180,6 +182,19 @@ describe('the help for a section', () => {
     expect(textOf(helpFor('ff', 'en'), 0)).toContain('pick a family, then roll a d6');
     expect(textOf(helpFor('ff', 'ru'), 2)).toContain('варево, сваренное со Страхом');
     expect(textOf(helpFor('ff', 'en'), 2)).toContain('Fearbrewed');
+  });
+
+  it('links each volume of Mighty Treasures and counts its 28 entries', () => {
+    for (const lang of LANGS) {
+      expect(linksOf(helpFor('mt', lang)).map((l) => l.href)).toEqual([
+        'https://heartofdaggers.com/products/mighty-treasures-volume-1/',
+        'https://heartofdaggers.com/products/mighty-treasures-volume-2/'
+      ]);
+    }
+    expect(textOf(helpFor('mt', 'ru'), 0)).toContain('Бросок выбирает из 28 позиций');
+    expect(textOf(helpFor('mt', 'en'), 0)).toContain('A roll picks from 28 entries');
+    expect(textOf(helpFor('mt', 'ru'), 2)).toContain('карточек правил у книги нет');
+    expect(textOf(helpFor('mt', 'en'), 2)).toContain('the book has no rule cards');
   });
 
   it('counts the roll pool of Arazo and Pistolheart and sends the other tiers to the card', () => {

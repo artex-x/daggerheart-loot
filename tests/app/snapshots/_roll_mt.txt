@@ -1,0 +1,163 @@
+# #/roll/mt
+# route: #/roll/mighty_treasures
+# why: Mighty Treasures: one pool of 28, no picker, the button picks 1-28 at random, the first record Molten Blade, a weapon with two labels
+
+## ru :: tree
+RootWebArea "Mighty Treasures - Генератор лута Daggerheart" [url=/roll/mighty_treasures]
+  link "К содержимому" [url=/roll/mighty_treasures#main]
+  banner ""
+    link "Лут DAGGERHEART" [url=/roll/std]
+      StaticText "Лут"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=true]
+    button "EN" [pressed=false]
+    link "Войти" [url=/account]
+    navigation "Разделы"
+      link "Бросок" [url=/roll/mighty_treasures]
+      link "Таблицы" [url=/tables]
+      link "Поиск" [url=/search]
+  main ""
+    heading "Бросок" [level=1]
+    navigation "Режим броска"
+      link "Обычные правила" [url=/roll/std]
+      link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
+      button "Mighty Treasures" [haspopup=dialog]
+    button "Открывать при запуске" [pressed=false]
+    button "Об этой книге" [expanded=false]
+    button "Бросить 1-28"
+    StaticText "РЕЗУЛЬТАТ БРОСКА (1-28)"
+    button "На единицу меньше" [disabled=true]
+    textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
+    button "На единицу больше"
+    heading "Бросок 1" [level=2]
+    status ""
+      StaticText "Расплавленный Клинок"
+    button "Открыть карточку"
+    StaticText "1"
+    ... StaticText x21 of 25 same-shape siblings elided
+    link "Расплавленный Клинок" [description=Открыть страницу url=/i/mt1]
+    StaticText "Опалёнными"
+    StaticText ", если очищают хотя бы одну Рану."
+    button "В список" [expanded=false]
+    button "Поделиться"
+    button "Ещё" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Страницы сайта"
+      link "Установить как приложение" [url=/pages/install.html]
+      link "Конфиденциальность" [url=/pages/privacy.html]
+      link "Условия использования" [url=/pages/terms.html]
+      link "ИИ-ассистенты" [url=/pages/ai.html]
+      link "API" [url=/pages/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+
+## ru :: controls
+?Об этой книге
+API
+EN
+Mighty Treasures
+RU
+daggerheart.com
+Альтернативные таблицы
+Бросить 1-28
+Бросок
+В список
+Войти
+Вся база
+Ещё
+ИИ-ассистенты
+К содержимому
+Конфиденциальность
+ЛутDaggerheart
+На единицу больше
+На единицу меньше
+Обычные правила
+Открывать при запуске
+Открыть карточку
+Поделиться
+Поиск
+Расплавленный Клинок
+Результат броска
+Таблицы
+Условия использования
+Установить как приложение
+
+## en :: tree
+RootWebArea "Mighty Treasures - Daggerheart Loot Generator" [url=/en/roll/mighty_treasures]
+  link "Skip to content" [url=/en/roll/mighty_treasures#main]
+  banner ""
+    link "Loot DAGGERHEART" [url=/en/roll/std]
+      StaticText "Loot"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=false]
+    button "EN" [pressed=true]
+    link "Sign in" [url=/en/account]
+    navigation "Sections"
+      link "Roll" [url=/en/roll/mighty_treasures]
+      link "Tables" [url=/en/tables]
+      link "Search" [url=/en/search]
+  main ""
+    heading "Roll" [level=1]
+    navigation "Roll mode"
+      link "Standard rules" [url=/en/roll/std]
+      link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
+      button "Mighty Treasures" [haspopup=dialog]
+    button "Open on start" [pressed=false]
+    button "About this book" [expanded=false]
+    button "Roll 1-28"
+    StaticText "ROLL RESULT (1-28)"
+    button "One lower" [disabled=true]
+    textbox "Roll result" [value=1 multiline=false readonly=false required=false]
+    button "One higher"
+    heading "Roll 1" [level=2]
+    status ""
+      StaticText "Molten Blade"
+    button "Open card"
+    StaticText "1"
+    ... StaticText x21 of 25 same-shape siblings elided
+    link "Molten Blade" [description=Open page url=/i/en/mt1]
+    StaticText "scorched"
+    StaticText " if they clear any Hit Points."
+    button "Add to list" [expanded=false]
+    button "Share"
+    button "More" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Site pages"
+      link "Install as an app" [url=/pages/en/install.html]
+      link "Privacy" [url=/pages/en/privacy.html]
+      link "Terms of use" [url=/pages/en/terms.html]
+      link "AI assistants" [url=/pages/en/ai.html]
+      link "API" [url=/pages/en/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+
+## en :: controls
+?About this book
+AI assistants
+API
+Add to list
+Alternate tables
+EN
+Install as an app
+LootDaggerheart
+Mighty Treasures
+Molten Blade
+More
+One higher
+One lower
+Open card
+Open on start
+Privacy
+RU
+Roll
+Roll 1-28
+Roll result
+Search
+Share
+Sign in
+Skip to content
+Standard rules
+Tables
+Terms of use
+Whole catalog
+daggerheart.com

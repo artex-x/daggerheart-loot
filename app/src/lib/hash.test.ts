@@ -698,6 +698,12 @@ describe('the URL ids of the source products', () => {
       table: 'ff',
       filter: { family: ['storm'] }
     });
+    expect(sectionHash('roll/mt')).toBe('#/roll/mighty_treasures');
+    expect(tablesHash('mt', { filter: { vol: ['2'] } })).toBe(
+      '#/tables/mighty_treasures/f_vol-2'
+    );
+    expect(tablesHash('mt', { anchor: '2' })).toBe('#/tables/mighty_treasures/2');
+    expect(groupsFor('mt')).toEqual(['kind', 'vol']);
     expect(tablesHash('hnf_item')).toBe('#/tables/hope_and_fear_item');
     expect(tablesHash('core_item')).toBe('#/tables/core_item');
   });

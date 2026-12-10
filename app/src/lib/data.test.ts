@@ -78,12 +78,12 @@ function expectRollPools(loot: Loot): void {
 
 describe('the index over the real dataset', () => {
   it('holds every record under its id', () => {
-    expect(index.byId.size).toBe(1671);
-    expect(index.searchable).toHaveLength(1671);
+    expect(index.byId.size).toBe(1699);
+    expect(index.searchable).toHaveLength(1699);
   });
 
   it('separates loot from equipment the way the data does', () => {
-    expect(index.all).toHaveLength(1290);
+    expect(index.all).toHaveLength(1318);
     expect(LOOT.eq).toHaveLength(381);
   });
 
@@ -94,8 +94,8 @@ describe('the index over the real dataset', () => {
     expect(frames).toHaveLength(95);
     expect(new Set([...starting, ...frames]).size).toBe(124);
     expect(index.rows.get('frames')).toHaveLength(94);
-    expect(index.all).toHaveLength(1290);
-    expect(index.searchable).toHaveLength(1671);
+    expect(index.all).toHaveLength(1318);
+    expect(index.searchable).toHaveLength(1699);
   });
 
   it('keeps roll numbers only in complete, independent roll pools', () => {
@@ -148,11 +148,11 @@ describe('the index over the real dataset', () => {
   });
 
   it('finds equipment wherever it lives, not only in eq', () => {
-    /* 381 in `eq`, and another 397 keeping their source-table placement. */
+    /* 381 in `eq`, and another 412 keeping their source-table placement. */
     expect(index.allEquip.length).toBeGreaterThan(LOOT.eq?.length ?? 0);
-    expect(equipOfKind(index, 'weapon')).toHaveLength(516);
+    expect(equipOfKind(index, 'weapon')).toHaveLength(527);
     expect(equipOfKind(index, 'secondary')).toHaveLength(148);
-    expect(equipOfKind(index, 'armor')).toHaveLength(118);
+    expect(equipOfKind(index, 'armor')).toHaveLength(122);
   });
 
   it('narrows to the two books through the source, as the tables do', () => {

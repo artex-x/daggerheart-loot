@@ -30,22 +30,22 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     StaticText "СКОЛЬКО"
     button "Любые" [pressed=true]
     button "По типам" [pressed=false]
-    StaticText "из 1274"
+    StaticText "из 1302"
     ... StaticText x4 of 8 same-shape siblings elided
     button "Все" [pressed=true]
     button "1" [pressed=false]
     ... button x17 of 21 same-shape siblings elided
-    button "Источник все 14 книг, без сеттингов" [expanded=true]
+    button "Источник все 15 книг, без сеттингов" [expanded=true]
     button "Все" [pressed=true]
-    button "и ещё 4" [expanded=false]
+    button "и ещё 5" [expanded=false]
     button "Тёмное сердце Андалурии" [pressed=false]
     button "Материнская Плата" [pressed=false]
     status ""
-      StaticText "Флейта Транспозиции"
+      StaticText "Одеяло от Призраков"
     button "Открыть карточку"
     StaticText "THE DRAGON'S VAULT"
-    link "Флейта Транспозиции" [description=Открыть страницу url=/i/dv29]
-    StaticText "Чтобы сыграть на этой флейте, совершите Бросок Влияния (12). При..." [namelen=233 namehash=10f2a52f]
+    link "Одеяло от Призраков" [description=Открыть страницу url=/i/dv34]
+    StaticText "Пока вы спите или отдыхаете под этим одноместным одеялом, призра..." [namelen=104 namehash=6e593ff4]
     button "Перебросить"
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
@@ -85,7 +85,7 @@ daggerheart.com
 Все
 Ещё
 ИИ-ассистенты
-Источниквсе 14 книг, без сеттингов
+Источниквсе 15 книг, без сеттингов
 К содержимому
 Колоссы Сухоземья
 Конфиденциальность
@@ -93,6 +93,7 @@ daggerheart.com
 Любые
 Материнская Плата
 Настроить
+Одеяло от Призраков
 Открыть карточку
 Перебросить
 Пир зверей
@@ -107,8 +108,7 @@ daggerheart.com
 Тёмное сердце Андалурии
 Условия использования
 Установить как приложение
-Флейта Транспозиции
-и ещё 4
+и ещё 5
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
@@ -138,22 +138,22 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     StaticText "HOW MANY"
     button "Any" [pressed=true]
     button "By type" [pressed=false]
-    StaticText "of 1274"
+    StaticText "of 1302"
     ... StaticText x4 of 8 same-shape siblings elided
     button "All" [pressed=true]
     button "1" [pressed=false]
     ... button x17 of 21 same-shape siblings elided
-    button "Source all 14 books, no frames" [expanded=true]
+    button "Source all 15 books, no frames" [expanded=true]
     button "All" [pressed=true]
-    button "and 4 more" [expanded=false]
+    button "and 5 more" [expanded=false]
     button "Dark Heart of Andaluria" [pressed=false]
     button "Motherboard" [pressed=false]
     status ""
-      StaticText "Flute of Transposition"
+      StaticText "Ghostproof Blanket"
     button "Open card"
     StaticText "THE DRAGON'S VAULT"
-    link "Flute of Transposition" [description=Open page url=/i/en/dv29]
-    StaticText "You can play this flute by making a Presence Roll (12). On a suc..." [namelen=194 namehash=a21fe58b]
+    link "Ghostproof Blanket" [description=Open page url=/i/en/dv34]
+    StaticText "While you sleep or rest underneath this one-person blanket, you ..." [namelen=100 namehash=b6dc8eaa]
     button "Reroll"
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
@@ -186,7 +186,7 @@ Cursed objects
 Dark Heart of Andaluria
 Dread GM Toolbox
 EN
-Flute of Transposition
+Ghostproof Blanket
 Hope & Fear
 How many items
 How many items: One higher
@@ -207,12 +207,12 @@ Search
 Set up
 Sign in
 Skip to content
-Sourceall 14 books, no frames
+Sourceall 15 books, no frames
 Tables
 Terms of use
 The Dragon's Vault
 The Last Round Table
 Vault of Ages
 Wondrous Environments
-and 4 more
+and 5 more
 daggerheart.com

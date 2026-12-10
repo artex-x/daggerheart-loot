@@ -706,7 +706,7 @@ describe('tools/call', () => {
 
   it('reads absent arguments as an empty object', async () => {
     const res = await mcp(rpc(1, 'tools/call', { name: 'list_rolls' }), LEGACY);
-    assert.equal((await res.json()).result.structuredContent.sections.length, 15);
+    assert.equal((await res.json()).result.structuredContent.sections.length, 16);
   });
 
   it('draws the whole catalog through roll with the bytes of the REST answer', async () => {

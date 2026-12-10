@@ -6,8 +6,8 @@
 </script>
 
 <script lang="ts">
-  /* The modes of the fifteen roll sections: the Core rules, the alternate tables, the whole
-     catalog and the twelve supplements (docs/specs/FEATURES.md, "Chrome"). Up to 760 px one
+  /* The modes of the sixteen roll sections: the Core rules, the alternate tables, the whole
+     catalog and the thirteen supplements (docs/specs/FEATURES.md, "Chrome"). Up to 760 px one
      picker that names the lit mode, in the picker row of the roll page; from 761 px the four
      pills of the page head, the fourth one «Дополнения» opening the same sheet. Its own controls, not `Chip`:
      `Chip`'s button form is a pressed toggle. The styles compose Chip's tokens. Each control

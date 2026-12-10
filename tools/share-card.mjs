@@ -104,7 +104,7 @@ export const REALM_LABEL = {
   drome: ['Дром', 'The Drome']
 };
 
-/* app/src/lib/sectionProps.ts: the Pistolheart volumes. */
+/* app/src/lib/sectionProps.ts: the Pistolheart and Mighty Treasures volumes. */
 export const VOLUME_LABEL = {
   1: ['Том 1', 'Volume 1'],
   2: ['Том 2', 'Volume 2'],
@@ -211,6 +211,7 @@ export const PATH_TEXT = {
     vh: 'Escape the Veiled Halls',
     fa: "Fitzgibbon's Antiques & Oddities",
     ff: 'Formidable Flasks',
+    mt: 'Mighty Treasures',
     eq: 'Снаряжение',
     other: 'Прочее',
     alt: 'Альт. таблицы',
@@ -241,6 +242,7 @@ export const PATH_TEXT = {
     vh: 'Escape the Veiled Halls',
     fa: "Fitzgibbon's Antiques & Oddities",
     ff: 'Formidable Flasks',
+    mt: 'Mighty Treasures',
     eq: 'Equipment',
     other: 'Other',
     alt: 'Alt. tables',
@@ -276,6 +278,7 @@ export const TABLE_PATH = {
   vh: ['vh'],
   fa: ['fa'],
   ff: ['ff'],
+  mt: ['mt'],
   eq_weapon: ['eq', 'weapon'],
   eq_secondary: ['eq', 'secondary'],
   eq_armor: ['eq', 'armor'],
@@ -300,7 +303,8 @@ export const TABLE_SLUG = {
   lr: 'last_round_table',
   vh: 'escape_the_veiled_halls',
   fa: 'fitzgibbons_antiques_and_oddities',
-  ff: 'formidable_flasks'
+  ff: 'formidable_flasks',
+  mt: 'mighty_treasures'
 };
 const EQ_TABLE_OF = { weapon: 'eq_weapon', secondary: 'eq_secondary', armor: 'eq_armor' };
 
@@ -309,7 +313,7 @@ export function tableOf(it) {
   if (it.starting) return 'other_starting';
   if (it.src === 'voa') return 'voa';
   if (it.src === 'arazo') return 'arazo';
-  if (['mwt', 'ph', 'lr', 'vh', 'fa', 'ff'].includes(it.src)) return it.src;
+  if (['mwt', 'ph', 'lr', 'vh', 'fa', 'ff', 'mt'].includes(it.src)) return it.src;
   if (it.eq && !it.roll) return EQ_TABLE_OF[it.eq.t];
   if (['wondrous', 'dread', 'dv', 'community'].includes(it.src)) return it.src;
   if (it.src === 'core' || it.src === 'hnf')
@@ -334,7 +338,8 @@ export function where(it, lang) {
   if (it.frame) bits.push(pick(FRAME_LABEL[it.frame], lang) || it.frame);
   else if (it.community) bits.push(lang === 'ru' ? it.community_ru : it.community);
   else if (it.realm) bits.push(pick(REALM_LABEL[it.realm], lang) || it.realm);
-  else if (it.src === 'ph' && it.vol) bits.push(pick(VOLUME_LABEL[it.vol], lang) || it.vol);
+  else if ((it.src === 'ph' || it.src === 'mt') && it.vol)
+    bits.push(pick(VOLUME_LABEL[it.vol], lang) || it.vol);
   else if (it.family) bits.push(pick(FAMILY_LABEL[it.family], lang) || it.family);
   if (it.tier === 'A') bits.push(p.artifact);
   else if (it.tier === 'C') bits.push(p.cursed);
@@ -402,7 +407,8 @@ export const LABEL_GROUPS = {
   other_frames: ['kind', 'frame'],
   mwt: ['kind', 'realm'],
   ph: ['kind', 'vol'],
-  ff: ['family']
+  ff: ['family'],
+  mt: ['kind', 'vol']
 };
 
 const UTF8 = new TextEncoder();

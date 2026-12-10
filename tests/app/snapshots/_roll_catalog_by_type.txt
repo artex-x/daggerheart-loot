@@ -29,7 +29,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "Любые" [pressed=false]
     button "По типам" [pressed=true]
     StaticText "Основное оружие"
-    ... StaticText x49 of 53 same-shape siblings elided
+    ... StaticText x50 of 54 same-shape siblings elided
     button "Основное оружие: На единицу меньше"
     textbox "Основное оружие" [value=1 multiline=false readonly=false required=false]
     ... button x19 of 23 same-shape siblings elided
@@ -41,19 +41,19 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     ... button x4 of 8 same-shape siblings elided
     button "Артефакты" [pressed=false]
     button "Проклятые предметы" [pressed=false]
-    button "Источник все 14 книг, без сеттингов" [expanded=false]
+    button "Источник все 15 книг, без сеттингов" [expanded=false]
     heading "Бросок: 5 предметов" [level=2]
     status ""
-      StaticText "Последний Рубеж, Улучшенный Дровяной Топор, Сбруя Резонанса, Мот..." [namelen=103 namehash=7b35d47d]
-    link "Последний Рубеж" [description=Открыть страницу url=/i/voa1_t2f]
+      StaticText "Харроклив, Улучшенный Дровяной Топор, Одеяние Посланника, Вечный..." [namelen=91 namehash=610b5b80]
+    link "Харроклив" [description=Открыть страницу url=/i/voa2_t3d]
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     link "Улучшенный Дровяной Топор" [description=Открыть страницу url=/i/ph58]
     ... button x2 of 6 same-shape siblings elided
     button "Ещё" [expanded=false haspopup=menu]
-    link "Сбруя Резонанса" [description=Открыть страницу url=/i/q381]
+    link "Одеяние Посланника" [description=Открыть страницу url=/i/voa2_t2c]
     button "Ещё" [expanded=false haspopup=menu]
-    link "Моток Паучьего Шёлка" [description=Открыть страницу url=/i/cm66]
+    link "Вечный Трут" [description=Открыть страницу url=/i/cm71]
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     button "Открыть карточку"
@@ -89,6 +89,7 @@ daggerheart.com
 Бросить
 Бросок
 В список
+Вечный Трут
 Войти
 Все
 Все в список
@@ -99,14 +100,14 @@ daggerheart.com
 Дополнения
 Ещё
 ИИ-ассистенты
-Источниквсе 14 книг, без сеттингов
+Источниквсе 15 книг, без сеттингов
 К содержимому
 Конфиденциальность
 Лепесток Эхо-Орхидеи
 ЛутDaggerheart
 Любые
-Моток Паучьего Шёлка
 Обычные правила
+Одеяние Посланника
 Основное оружие
 Основное оружие: На единицу больше
 Основное оружие: На единицу меньше
@@ -115,7 +116,6 @@ daggerheart.com
 Перебросить
 По типам
 Поиск
-Последний Рубеж
 Предметы
 Предметы: На единицу больше
 Предметы: На единицу меньше
@@ -123,12 +123,12 @@ daggerheart.com
 Расходники
 Расходники: На единицу больше
 Расходники: На единицу меньше
-Сбруя Резонанса
 Скопировать все
 Таблицы
 Улучшенный Дровяной Топор
 Условия использования
 Установить как приложение
+Харроклив
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
@@ -157,7 +157,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "Any" [pressed=false]
     button "By type" [pressed=true]
     StaticText "Primary weapon"
-    ... StaticText x49 of 53 same-shape siblings elided
+    ... StaticText x50 of 54 same-shape siblings elided
     button "Primary weapon: One lower"
     textbox "Primary weapon" [value=1 multiline=false readonly=false required=false]
     ... button x19 of 23 same-shape siblings elided
@@ -169,19 +169,19 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     ... button x4 of 8 same-shape siblings elided
     button "Artifacts" [pressed=false]
     button "Cursed objects" [pressed=false]
-    button "Source all 14 books, no frames" [expanded=false]
+    button "Source all 15 books, no frames" [expanded=false]
     heading "Roll: 5 items" [level=2]
     status ""
-      StaticText "Last Stand, Improved Wood Axe, Resonant Harness, Spider Silk Spo..." [namelen=85 namehash=23d06ee5]
-    link "Last Stand" [description=Open page url=/i/en/voa1_t2f]
+      StaticText "Harrowcleave, Improved Wood Axe, Envoy's Attire, Everflame Kindl..." [namelen=86 namehash=0edc806b]
+    link "Harrowcleave" [description=Open page url=/i/en/voa2_t3d]
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     link "Improved Wood Axe" [description=Open page url=/i/en/ph58]
     ... button x2 of 6 same-shape siblings elided
     button "More" [expanded=false haspopup=menu]
-    link "Resonant Harness" [description=Open page url=/i/en/q381]
+    link "Envoy's Attire" [description=Open page url=/i/en/voa2_t2c]
     button "More" [expanded=false haspopup=menu]
-    link "Spider Silk Spool" [description=Open page url=/i/en/cm66]
+    link "Everflame Kindling" [description=Open page url=/i/en/cm71]
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     button "Open card"
@@ -224,12 +224,14 @@ Copy all
 Cursed objects
 EN
 Echo Orchid Petal
+Envoy's Attire
+Everflame Kindling
+Harrowcleave
 Improved Wood Axe
 Install as an app
 Items
 Items: One higher
 Items: One lower
-Last Stand
 LootDaggerheart
 More
 Open card
@@ -240,7 +242,6 @@ Primary weapon: One lower
 Privacy
 RU
 Reroll
-Resonant Harness
 Roll
 Search
 Secondary weapon
@@ -248,8 +249,7 @@ Secondary weapon: One higher
 Secondary weapon: One lower
 Sign in
 Skip to content
-Sourceall 14 books, no frames
-Spider Silk Spool
+Sourceall 15 books, no frames
 Standard rules
 Supplements
 Tables

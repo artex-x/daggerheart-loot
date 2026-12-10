@@ -59,6 +59,7 @@ export const TABLE_IDS = [
   'vh',
   'fa',
   'ff',
+  'mt',
   'other_starting',
   'other_frames',
   'alt_item',
@@ -78,7 +79,7 @@ export function isTableId(v: string): v is TableId {
   return (TABLE_IDS as readonly string[]).includes(v);
 }
 
-/** The eighteen sections: what may be pinned as the start. The tab bar draws five tabs
+/** The nineteen sections: what may be pinned as the start. The tab bar draws five tabs
  *  over them; the supplements share one (`nav.ts`). */
 export const SECTIONS = [
   'roll/std',
@@ -96,6 +97,7 @@ export const SECTIONS = [
   'roll/vh',
   'roll/fa',
   'roll/ff',
+  'roll/mt',
   'tables',
   'lists',
   'search'
@@ -186,7 +188,7 @@ export interface Record_ {
   community_ru?: string;
   /** The Many Worlds Tavern realm, the card set the record is printed in. */
   realm?: Realm;
-  /** The Pistolheart volume the record is printed in. */
+  /** The Pistolheart or Mighty Treasures volume the record is printed in. */
   vol?: Volume;
   /** The Formidable Flasks part: a basic flask of the one-page table, or a Volume 2 family. */
   family?: Family;

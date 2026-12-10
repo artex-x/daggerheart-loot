@@ -50,6 +50,7 @@ const TABLES = [
   'escape_the_veiled_halls',
   'fitzgibbons_antiques_and_oddities',
   'formidable_flasks',
+  'mighty_treasures',
   'frames',
   'community_items',
   'alt_item',
@@ -113,6 +114,7 @@ const PAGES = [
   ['#/roll/escape_the_veiled_halls', 'escape the veiled halls'],
   ['#/roll/fitzgibbons_antiques_and_oddities', "fitzgibbon's antiques & oddities"],
   ['#/roll/formidable_flasks', 'formidable flasks'],
+  ['#/roll/mighty_treasures', 'mighty treasures'],
   ['#/lists', 'списки без входа'],
   ['#/homebrew', 'мои предметы без входа'],
   ['#/homebrew/new', 'новый предмет без входа'],
@@ -160,6 +162,7 @@ const PAGES = [
   ['#/i/fa26', 'карточка с карточкой Трансформации'],
   ['#/i/ff4', 'базовая фляга: строка броска и шесть эффектов (самая длинная)'],
   ['#/i/ff40', 'карточка с двумя карточками правил'],
+  ['#/i/mt20', 'карточка с двумя наборами характеристик и длинным текстом'],
   ['/#/i/nope', 'предмета нет'],
   /* The four craft-heavy worst cases the legacy craftmob.js swept - the
    * mobile craft block and the dice bar overflow checks below need a page that actually
@@ -182,7 +185,8 @@ const PAGES = [
     ['#/tables/eq_weapon/f_tier-2_cls-mag', 'ссылка на фильтры'],
     ['#/tables/community_items/Seaborne', 'якорь сообщества'],
     ['#/tables/many_worlds_tavern/warrens', 'якорь мира'],
-    ['#/tables/pistolheart/2', 'якорь тома']
+    ['#/tables/pistolheart/2', 'якорь тома'],
+    ['#/tables/mighty_treasures/2', 'якорь тома Mighty Treasures']
   ])
   /* The print page's states, three drawn sheets and the two print prompts, at every
      width. The sheets are seeded print sets (`tests/app/lib.js`, `PRINT_SETS`). */
@@ -646,7 +650,7 @@ function headCap(width) {
               .replace(/^\/en\//, '/')
               .slice(1);
             const known =
-              /^(roll\/(std|alt|catalog|wondrous_environments|dread_gm_toolbox|vault_of_ages|dragons_vault|arazos_artifacts|community_items|many_worlds_tavern|pistolheart|last_round_table|escape_the_veiled_halls|fitzgibbons_antiques_and_oddities|formidable_flasks)|tables|lists|search|print\/|i\/|h\/|l\/|lists\/|account$|homebrew(\/|$))/.test(
+              /^(roll\/(std|alt|catalog|wondrous_environments|dread_gm_toolbox|vault_of_ages|dragons_vault|arazos_artifacts|community_items|many_worlds_tavern|pistolheart|last_round_table|escape_the_veiled_halls|fitzgibbons_antiques_and_oddities|formidable_flasks|mighty_treasures)|tables|lists|search|print\/|i\/|h\/|l\/|lists\/|account$|homebrew(\/|$))/.test(
                 h
               );
             if (!known) out.badLinks.push(h);
@@ -783,7 +787,11 @@ function headCap(width) {
            (DESIGN.md, "The Head Order Rule"): no two parts overlap, none leaves the head
            and the page does not scroll sideways. */
         await d.viewport(1050, 900);
-        for (const hash of ['#/roll/vault_of_ages', '#/roll/catalog']) {
+        for (const hash of [
+          '#/roll/vault_of_ages',
+          '#/roll/catalog',
+          '#/roll/mighty_treasures'
+        ]) {
           const where = 'шапка броска ' + hash + ' @1050 ' + lang;
           await d.open(hash, { lang });
           await d.settled(where);

@@ -19,7 +19,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
   main ""
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
-    StaticText "Поиск сразу по 1671 позиции - добыча, расходники и снаряжение."
+    StaticText "Поиск сразу по 1699 позициям - добыча, расходники и снаряжение."
     searchbox "Поиск по названию или описанию..." [value=меч focused=true]
     button "Выбрать"
     button "Все" [pressed=true]
@@ -27,7 +27,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
     button "Расходники" [pressed=false]
     button "Снаряжение" [pressed=false]
     button "№ 89 Меч Хрустального Духа ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ THE DRAGON..." [namelen=290 namehash=c785ce3e]
-    ... button x147 of 151 same-shape siblings elided
+    ... button x152 of 156 same-shape siblings elided
     button "Божественный Пластинчатый Доспех БРОНЯ УНИКАЛЬНОЕ HOPE & FEAR Ра..." [namelen=155 namehash=7bbcaef6]
     button "Латы Ужаса БРОНЯ УНИКАЛЬНОЕ HOPE & FEAR Ранг 4 · Пороги 14/38 · ..." [namelen=207 namehash=0f5a4a70]
   contentinfo ""
@@ -144,7 +144,10 @@ daggerheart.com
 № 16Колчан ФейПредметDread GM ToolboxПри находке содержит 1d6 ст... [namelen=384 namehash=507a17a6]
 № 17Амулет ВацитосаПредметVault of AgesСтоимость Призыва: 1Один ... [namelen=196 namehash=245bd6bf]
 № 17Плащ ДюнПредметThe Dragon's VaultОдин раз до следующего Прод... [namelen=358 namehash=a740269c]
+№ 18Клинок Священного СветаОсновное оружиеУникальноеMighty Treas... [namelen=654 namehash=33f4f303]
 № 18Ледяное МаслоРасходникDread GM ToolboxПокрывает предмет разм... [namelen=207 namehash=39fbef79]
+№ 19Ядовитое ЖалоОсновное оружиеУникальноеMighty TreasuresРанг 3... [namelen=586 namehash=d1a13ebd]
+№ 1Расплавленный КлинокОсновное оружиеУникальноеMighty Treasures... [namelen=815 namehash=1ed56fd6]
 № 1Узы ДушиПредметАртефактVault of AgesСтоимость Призыва: 3Выбер... [namelen=831 namehash=3f2ad4c7]
 № 1Фляга БодростиРасходникFormidable FlasksКогда вы получаете эт... [namelen=436 namehash=de252888]
 № 1Эфирная ВинтовкаОсновное оружиеУникальноеDread GM ToolboxРанг... [namelen=314 namehash=c2b7dabe]
@@ -183,6 +186,7 @@ daggerheart.com
 № 43Инфузия МудростиПредметPistolheartОдин раз до следующего отд... [namelen=237 namehash=24633443]
 № 4Амулет Праведной ЯростиПредметThe Dragon's VaultПризовите зак... [namelen=302 namehash=cee06049]
 № 4Взгляд ВаэтПредметVault of AgesСтоимость Призыва: 3Один раз з... [namelen=359 namehash=b5389562]
+№ 4Клык ОхотникаОсновное оружиеУникальноеMighty TreasuresРанг 2 ... [namelen=544 namehash=f08f0045]
 № 4Чаша ОбетаПредметArazo's ArtifactsОдин раз за продолжительный... [namelen=330 namehash=368801c8]
 № 4Щепотка КарманникаРасходникFormidable FlasksВы получаете преи... [namelen=203 namehash=3e5966f6]
 № 53Кольца ТовариществаПредметHope & FearЭту пару деревянных кол... [namelen=176 namehash=0622b727]
@@ -208,6 +212,7 @@ daggerheart.com
 № 89Меч Хрустального ДухаОсновное оружиеУникальноеThe Dragon's V... [namelen=284 namehash=94af0ae1]
 № 94Сумеречное КрылоОсновное оружиеУникальноеThe Dragon's VaultР... [namelen=258 namehash=a6f2e8a9]
 № 95Стихийный Длинный ЛукОсновное оружиеУникальноеThe Dragon's V... [namelen=507 namehash=9cfee318]
+№ 9Доспех ВладычестваБроняУникальноеMighty TreasuresРанг 2 · Пор... [namelen=607 namehash=5fc23a37]
 № 9Клятва РавновесияОсновное оружиеУникальноеАртефактVault of Ag... [namelen=879 namehash=dd3ba50c]
 № 9Пиратская Карта СокровищПредметМорскоеЭта зачарованная карта ... [namelen=300 namehash=25a39442]
 № 9Часы Хранителя ВремениПредметVault of AgesСтоимость Призыва: ... [namelen=316 namehash=d8f0d6fc]
@@ -229,7 +234,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
   main ""
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
-    StaticText "Search all 1671 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=6087c76f]
+    StaticText "Search all 1699 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=c9e0e798]
     searchbox "Search by name or description..." [value=меч focused=true]
     button "Select"
     button "All" [pressed=true]
@@ -237,7 +242,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
     button "Consumables" [pressed=false]
     button "Equipment" [pressed=false]
     button "No. 89 Crystal Spirit Sword PRIMARY WEAPON UNIQUE THE DRAGON'S V..." [namelen=267 namehash=a2138fa0]
-    ... button x147 of 151 same-shape siblings elided
+    ... button x152 of 156 same-shape siblings elided
     button "Godbound Laminar ARMOR UNIQUE HOPE & FEAR Tier 4 · Thresholds 13..." [namelen=127 namehash=9ea4610b]
     button "Circle-Forged Dreadplate ARMOR UNIQUE HOPE & FEAR Tier 4 · Thres..." [namelen=229 namehash=f10e69bf]
   contentinfo ""
@@ -336,10 +341,13 @@ No. 15ValorstoneItemYou can attach this stone to armor that does... [namelen=276
 No. 16Fey QuiverItemDread GM ToolboxContains 1d6 fey-touched arr... [namelen=310 namehash=0f5bd594]
 No. 17Charm of VacitosItemVault of AgesRecall Cost: 1Once per lo... [namelen=147 namehash=cb48cdd6]
 No. 17Cloak of the DunesItemThe Dragon's VaultOnce per long rest... [namelen=346 namehash=87f24851]
+No. 18Blade of the Holy LightPrimary weaponUniqueMighty Treasure... [namelen=606 namehash=993dc66e]
 No. 18Frost OilConsumableDread GM ToolboxCoats an item no bigger... [namelen=180 namehash=b6325884]
+No. 19Poison StingPrimary weaponUniqueMighty TreasuresTier 3 · P... [namelen=516 namehash=469b13ae]
 No. 1Aether RiflePrimary weaponUniqueDread GM ToolboxTier 3 · Ma... [namelen=285 namehash=7f038249]
 No. 1Anima ColligationemItemArtifactVault of AgesRecall Cost: 3C... [namelen=809 namehash=4c4e1e08]
 No. 1Flask of VigorConsumableFormidable FlasksWhen you get this ... [namelen=389 namehash=bae37235]
+No. 1Molten BladePrimary weaponUniqueMighty TreasuresTier 4 · Ma... [namelen=752 namehash=fa94f254]
 No. 20Executioner's CoinItemVault of AgesRecall Cost: 1Make a Sp... [namelen=344 namehash=f6de0b85]
 No. 20Green Ooze OilConsumableDread GM ToolboxCoats an item no b... [namelen=263 namehash=c139b43c]
 No. 20Mercurial FamiliarConsumableVault of AgesYou can smash thi... [namelen=376 namehash=d4988061]
@@ -376,6 +384,7 @@ No. 43Sage InfusionItemPistolheartOnce per rest, gain a special ... [namelen=193
 No. 4Amulet of Righteous FuryItemThe Dragon's VaultWhen you invo... [namelen=292 namehash=e43ecc0c]
 No. 4Chalice of CommitmentItemArazo's ArtifactsOnce per long res... [namelen=337 namehash=85a0adbf]
 No. 4Gaze of VaethItemVault of AgesRecall Cost: 3Once per long r... [namelen=346 namehash=83faf424]
+No. 4Hunter's FangPrimary weaponUniqueMighty TreasuresTier 2 · P... [namelen=480 namehash=a5d67b9a]
 No. 4Pickpocket's PinchConsumableFormidable FlasksYou have advan... [namelen=199 namehash=ab34391c]
 No. 53Rings of CamaraderieItemHope & FearTwo creatures can wear ... [namelen=199 namehash=d177b8ff]
 No. 5Amulet of the Bloody HunterItemThe Dragon's VaultWhile wear... [namelen=323 namehash=fdd9304b]
@@ -400,6 +409,7 @@ No. 85BloodgorgerPrimary weaponUniqueThe Dragon's VaultTier 2 · ... [namelen=36
 No. 89Crystal Spirit SwordPrimary weaponUniqueThe Dragon's Vault... [namelen=261 namehash=ec43f609]
 No. 94Dusk WingPrimary weaponUniqueThe Dragon's VaultTier 2 · Ph... [namelen=240 namehash=49bdeb61]
 No. 95Elemental LongbowPrimary weaponUniqueThe Dragon's VaultTie... [namelen=433 namehash=433e49ab]
+No. 9Dominion ArmorArmorUniqueMighty TreasuresTier 2 · Threshold... [namelen=546 namehash=9e7958ef]
 No. 9Oath of BalancePrimary weaponUniqueArtifactVault of AgesArt... [namelen=777 namehash=217ebe3d]
 No. 9Pirate's Treasure MapItemSeaborneThis enchanted map constan... [namelen=301 namehash=a02b0d4a]
 No. 9Timekeeper's WatchItemVault of AgesRecall Cost: 2If you hav... [namelen=267 namehash=c4da6931]

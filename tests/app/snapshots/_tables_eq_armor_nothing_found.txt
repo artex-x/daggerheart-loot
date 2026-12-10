@@ -34,7 +34,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Список" [pressed=true]
     button "Сетка" [pressed=false]
     button "Ссылка на таблицу"
-    StaticText "Показано 0 из 118"
+    StaticText "Показано 0 из 122"
     complementary "Фильтры"
       heading "Фильтры · 1" [level=2]
       button "Сбросить"
@@ -43,7 +43,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Все" [pressed=true]
       button "1" [pressed=false]
       button "2" [pressed=false]
-      ... button x11 of 15 same-shape siblings elided
+      ... button x12 of 16 same-shape siblings elided
       StaticText "ИСТОЧНИК"
       button "Все" [pressed=true]
       StaticText "УЛУЧШЕНИЯ И УНИКАЛЬНЫЕ"
@@ -74,6 +74,7 @@ Core
 EN
 Hope & Fear
 Many Worlds Tavern
+Mighty Treasures
 Pistolheart
 RU
 The Dragon's Vault
@@ -142,7 +143,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_armor/f_lin
     button "List" [pressed=true]
     button "Grid" [pressed=false]
     button "Link to this table"
-    StaticText "0 of 118 shown"
+    StaticText "0 of 122 shown"
     complementary "Filters"
       heading "Filters · 1" [level=2]
       button "Reset"
@@ -151,7 +152,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_armor/f_lin
       button "All" [pressed=true]
       button "1" [pressed=false]
       button "2" [pressed=false]
-      ... button x11 of 15 same-shape siblings elided
+      ... button x12 of 16 same-shape siblings elided
       StaticText "SOURCE"
       button "All" [pressed=true]
       StaticText "UPGRADES AND UNIQUES"
@@ -195,6 +196,7 @@ Link to this table
 List
 LootDaggerheart
 Many Worlds Tavern
+Mighty Treasures
 Open on start
 Other
 Pistolheart

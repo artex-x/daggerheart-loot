@@ -14,7 +14,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     ... button x28 of 32 same-shape siblings elided
     StaticText "ИСТОЧНИК"
     button "Все" [pressed=true]
-    button "и ещё 4" [expanded=false]
+    button "и ещё 5" [expanded=false]
     ... StaticText x3 of 7 same-shape siblings elided
     ... button x3 of 7 same-shape siblings elided
     StaticText "ХВАТ"
@@ -24,7 +24,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Есть улучшение" [pressed=false]
     button "Уникальные" [pressed=false]
     button "Сбросить" [disabled=true]
-    button "Показать 516"
+    button "Показать 527"
 
 ## ru :: controls
 1
@@ -76,21 +76,27 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 13ХаррокливУникальноеVault of AgesФизическое · Сила · Вплотную ·... [namelen=291 namehash=8073b302]
 140Жало ОсыУникальноеThe Dragon's VaultФизическое · Влияние · Вп... [namelen=350 namehash=ac09c5e3]
 141Дротик Гребня ВолныУникальноеThe Dragon's VaultФизическое · П... [namelen=329 namehash=96826396]
+16Пронзатель НебесУникальноеMighty TreasuresФизическое · Сила · ... [namelen=587 namehash=dd841064]
 17Клинок БраксусаУникальноеVault of AgesФизическое · Сила · Впло... [namelen=371 namehash=0f01d3be]
 17Посох Запредельной ПустотыArazo's ArtifactsМагическое · Характ... [namelen=184 namehash=be792096]
+17Пылающее ВозмездиеУникальноеMighty TreasuresФизическое · Искус... [namelen=615 namehash=f6db3023]
 17Церебральный ШипУникальноеVault of AgesФизическое · Инстинкт ·... [namelen=427 namehash=f0de5af5]
+18Клинок Священного СветаУникальноеMighty TreasuresФизическое · ... [namelen=628 namehash=20e87faa]
 19Моргенштерн ТарианаArazo's ArtifactsФизическое · Сила · Близко... [namelen=262 namehash=5fd109e4]
 19Мясницкий ТесакУникальноеVault of AgesФизическое · Влияние · Б... [namelen=467 namehash=400dd081]
+19Ядовитое ЖалоУникальноеMighty TreasuresФизическое · Искусность... [namelen=560 namehash=03f3f610]
 1Благословенный Нож Шеф-ПовараУникальноеVault of AgesФизическое ... [namelen=317 namehash=12c52ab3]
 1Верная МотыгаУникальноеЛес ПариМагическое · Инстинкт · Средне ·... [namelen=227 namehash=576a66d2]
 1Искатель ВраговУникальноеДолина БоговМагическое · Инстинкт · Бл... [namelen=277 namehash=90afd23f]
 1Короткоствольный РевольверPistolheartФизическое · Проворность ·... [namelen=221 namehash=ff0a7ec4]
 1Нестареющее Око ЗверяArazo's ArtifactsФизическое · Проворность ... [namelen=345 namehash=e194794c]
 1Одолженная ЛапаУникальноеОплот ШершнейМагическое · Знание · Дал... [namelen=178 namehash=d2082968]
+1Расплавленный КлинокУникальноеMighty TreasuresМагическое · Сила... [namelen=789 namehash=bbc27b8d]
 1ЧаккаУникальноеДромФизическое · Проворность · Далеко · d6+3 физ... [namelen=186 namehash=a0207234]
 1Эфирная ВинтовкаУникальноеDread GM ToolboxМагическое · Инстинкт... [namelen=288 namehash=461a844d]
 2
 20Железный КонстебльУникальноеVault of AgesФизическое · Сила · В... [namelen=284 namehash=7778f743]
+20Скипетр Древнего ВладыкиУникальноеMighty TreasuresМагическое ·... [namelen=624 namehash=0ee0a107]
 21Драконий КортикУникальноеFitzgibbon's Antiques & OdditiesФизич... [namelen=253 namehash=f13ff8ee]
 22Копьё-КамертонArazo's ArtifactsФизическое · Искусность · Близк... [namelen=324 namehash=c7314e1c]
 23Алебарда УрзоArazo's ArtifactsФизическое · Влияние · Близко · ... [namelen=183 namehash=06bc92ea]
@@ -106,6 +112,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 2Животворная СабляУникальноеСпорополисФизическое · Инстинкт · Вп... [namelen=192 namehash=a7c09744]
 2Клинки БогомолаУникальноеОплот ШершнейФизическое · Сила · Близк... [namelen=276 namehash=b4c8ea1e]
 2Клинок ЖивущихУникальноеDread GM ToolboxМагическое · Сила · Впл... [namelen=203 namehash=4aa3ba54]
+2Пробиватель ПреградУникальноеMighty TreasuresФизическое · Искус... [namelen=491 namehash=ab9541b5]
 2Рассекатель НебесУникальноеДолина БоговФизическое · Сила · Очен... [namelen=289 namehash=a1d42104]
 2Револьвер Вестника ВойныPistolheartФизическое · Искусность · Да... [namelen=178 namehash=30818298]
 2Скрт-ПалкаУникальноеДромМагическое · Искусность · Близко · d10+... [namelen=273 namehash=a34a3b1f]
@@ -127,10 +134,12 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 3Кулаки РазорителяУникальноеVault of AgesМагическое · Сила · Впл... [namelen=219 namehash=3d258b34]
 3Посох Полого КамняУникальноеСпорополисМагическое · Знание · Дал... [namelen=172 namehash=ad15b203]
 3Посох УченикаУникальноеДолина БоговМагическое · Знание · Далеко... [namelen=198 namehash=d222c51d]
+3Посох ФениксаУникальноеMighty TreasuresМагическое · Знание · Да... [namelen=698 namehash=a291114a]
 3Пробиватель ЛатУникальноеОплот ШершнейФизическое · Сила · Близк... [namelen=202 namehash=2ebc0d22]
 3ШугалкаУникальноеЛес ПариФизическое · Искусность · Далеко · d4+... [namelen=167 namehash=72c01d73]
 4
 4Винтовка с ПрицеломPistolheartФизическое · Инстинкт · Очень дал... [namelen=196 namehash=aa87ca2e]
+4Клык ОхотникаУникальноеMighty TreasuresФизическое · Проворность... [namelen=518 namehash=d8abbdde]
 4Многоударный КромсательУникальноеВоюющие НорыФизическое · Сила ... [namelen=175 namehash=c8f745cc]
 4СнаксУникальноеСпорополисФизическое · Сила · Вплотную · d10+6 ф... [namelen=186 namehash=e0730262]
 4Туманный Проектор Ми-ГоУникальноеDread GM ToolboxМагическое · З... [namelen=392 namehash=504ce824]
@@ -143,7 +152,9 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 5Копьё-СкорпионУникальноеВоюющие НорыФизическое · Проворность · ... [namelen=176 namehash=9087c9c4]
 5Кортик МёртвыхArazo's ArtifactsФизическое · Искусность · Вплотн... [namelen=299 namehash=d9977b45]
 5Посох Тайного ПламениУникальноеDread GM ToolboxМагическое · Инс... [namelen=231 namehash=40e6329d]
+5Страж РощУникальноеMighty TreasuresМагическое · Инстинкт · Сред... [namelen=366 namehash=39151c9b]
 6Гнилозубый КинжалУникальноеСпорополисМагическое · Искусность · ... [namelen=167 namehash=7aeffd4d]
+6Грация УбийцыУникальноеMighty TreasuresФизическое · Искусность ... [namelen=421 namehash=cff57920]
 6Драконий ЛукArazo's ArtifactsФизическое · Искусность · Очень да... [namelen=314 namehash=e2bc3b33]
 6ОбрезPistolheartФизическое · Сила · Близко · d6+1 физ · Одноруч... [namelen=220 namehash=97468f88]
 6Последний РубежУникальноеVault of AgesФизическое · Искусность ·... [namelen=234 namehash=617c93c0]
@@ -393,7 +404,7 @@ daggerheart.com
 Позолоченный ФальшионУникальноеФизическое · Сила · Вплотную · d1... [namelen=191 namehash=b0060a43]
 Поиск
 Поиск по названию или описанию...
-Показать 516
+Показать 527
 Пороховая СерпантинаУникальноеHope & FearФизическое · Сила · Дал... [namelen=214 namehash=d4344a50]
 Посох АугмыУникальноеHope & FearМагическое · Инстинкт · Далеко ·... [namelen=221 namehash=dd7e15e0]
 Посох БесконечностиУникальноеHope & FearФизическое · Влияние · В... [namelen=336 namehash=ffbee19d]
@@ -601,7 +612,7 @@ daggerheart.com
 ШэнбяоУникальноеФизическое · Влияние · Средне · d8+9 физ · Двуру... [namelen=183 namehash=0467a4ad]
 Шёлковый ЛукУникальноеФизическое · Проворность · Очень далеко · ... [namelen=112 namehash=2c0ff6eb]
 Эфирный Двуручный МечУникальноеHope & FearМагическое · Инстинкт ... [namelen=189 namehash=dfb3de86]
-и ещё 4
+и ещё 5
 
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
@@ -615,7 +626,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     ... button x28 of 32 same-shape siblings elided
     StaticText "SOURCE"
     button "All" [pressed=true]
-    button "and 4 more" [expanded=false]
+    button "and 5 more" [expanded=false]
     ... StaticText x3 of 7 same-shape siblings elided
     ... button x3 of 7 same-shape siblings elided
     StaticText "BURDEN"
@@ -625,7 +636,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     button "Upgradable" [pressed=false]
     button "Unique" [pressed=false]
     button "Reset" [disabled=true]
-    button "Show 516"
+    button "Show 527"
 
 ## en :: controls
 1
@@ -677,21 +688,27 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
 13Rod of ResistanceArazo's ArtifactsMagic · Spellcast · Far · d1... [namelen=258 namehash=f5d5f2d3]
 140Wasp's StingUniqueThe Dragon's VaultPhysical · Presence · Mel... [namelen=341 namehash=ec6543c0]
 141Wavecrest JavelinUniqueThe Dragon's VaultPhysical · Agility ·... [namelen=275 namehash=19cb11cb]
+16Heavens PiercerUniqueMighty TreasuresPhysical · Strength · Ver... [namelen=537 namehash=b31b9226]
 17Blade of BraxusUniqueVault of AgesPhysical · Strength · Melee ... [namelen=350 namehash=87d38f0e]
+17Burning VengeanceUniqueMighty TreasuresPhysical · Finesse · Fa... [namelen=556 namehash=17535078]
 17Cerebral SpikeUniqueVault of AgesPhysical · Instinct · Melee ·... [namelen=390 namehash=c0dd45fe]
 17Staff of the Void BeyondArazo's ArtifactsMagic · Spellcast · V... [namelen=159 namehash=2a8c5c63]
+18Blade of the Holy LightUniqueMighty TreasuresPhysical · Agilit... [namelen=579 namehash=bf2c5c25]
 19Meat CleaverUniqueVault of AgesPhysical · Presence · Very Clos... [namelen=426 namehash=39428d61]
+19Poison StingUniqueMighty TreasuresPhysical · Finesse · Melee ·... [namelen=489 namehash=6aaf7dac]
 19Taryan's MorningstarArazo's ArtifactsPhysical · Strength · Ver... [namelen=271 namehash=378e9795]
 1Aether RifleUniqueDread GM ToolboxMagic · Instinct · Very Far ·... [namelen=258 namehash=c3803a8e]
 1Blessed Chef's KnifeUniqueVault of AgesPhysical · Finesse · Mel... [namelen=282 namehash=2fa65250]
 1ChukkaUniqueThe DromePhysical · Agility · Far · d6+3 phy · One-... [namelen=179 namehash=e990dce7]
 1FoeseekerUniqueGodsvaleMagic · Instinct · Very Close · d8+4 mag... [namelen=248 namehash=528a4e12]
 1Lent LegUniqueHornet HoldMagic · Knowledge · Far · d6+6 mag · T... [namelen=147 namehash=cd373c02]
+1Molten BladeUniqueMighty TreasuresMagic · Strength · Melee · d1... [namelen=725 namehash=81adc3c2]
 1Snubnose RevolverPistolheartPhysical · Agility · Close · d8+2 p... [namelen=185 namehash=346de07c]
 1The Ageless Eye of the BeastArazo's ArtifactsPhysical · Agility... [namelen=343 namehash=b3812d37]
 1Trusty CultivatorUniqueWagerwoodMagic · Instinct · Close · d8+2... [namelen=202 namehash=2c22fb38]
 2
 20Iron ConstableUniqueVault of AgesPhysical · Strength · Melee ·... [namelen=269 namehash=823bfe08]
+20Scepter of the Elder LordUniqueMighty TreasuresMagic · Presenc... [namelen=689 namehash=b6c00c81]
 21Drake DirkUniqueFitzgibbon's Antiques & OdditiesPhysical · Fin... [namelen=218 namehash=81abe237]
 22Tuning SpearArazo's ArtifactsPhysical · Finesse · Very Close ·... [namelen=301 namehash=c9b07f22]
 23Urzo's HalberdArazo's ArtifactsPhysical · Presence · Very Clos... [namelen=187 namehash=1f17c7e7]
@@ -704,6 +721,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
 27Black Hole StaffUniqueVault of AgesMagic · Knowledge · Far · d... [namelen=575 namehash=a88d6fb5]
 29Saintly BladeUniqueVault of AgesPhysical · Strength · Melee · ... [namelen=467 namehash=0865d53f]
 2Axe of the DawnArazo's ArtifactsPhysical · Strength · Melee · d... [namelen=243 namehash=91c70a79]
+2Barrier PiercerUniqueMighty TreasuresPhysical · Finesse · Very ... [namelen=517 namehash=b422fc6a]
 2Blade of the LivingUniqueDread GM ToolboxMagic · Strength · Mel... [namelen=211 namehash=51d4951f]
 2Generative CutlassUniqueSporopolisPhysical · Instinct · Melee ·... [namelen=179 namehash=c17b55b4]
 2Grandma's Rolling PinUniqueWagerwoodPhysical · Presence · Melee... [namelen=149 namehash=c80feec7]
@@ -727,10 +745,12 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
 3Hole-y BladeUniqueWarrin' WarrensPhysical · Strength · Melee · ... [namelen=194 namehash=4a67b49b]
 3Hollowstone StaffUniqueSporopolisMagic · Knowledge · Far · d6+4... [namelen=149 namehash=570ec7b2]
 3Longbow of FyrUniqueDread GM ToolboxMagic · Agility · Far · d6+... [namelen=159 namehash=33b4eee7]
+3Phoenix StaffUniqueMighty TreasuresMagic · Knowledge · Far · d6... [namelen=687 namehash=a6e212e8]
 3Plate PiercerUniqueHornet HoldPhysical · Strength · Very Close ... [namelen=193 namehash=b12c261f]
 3Student's StaffUniqueGodsvaleMagic · Knowledge · Far · d6+7 mag... [namelen=189 namehash=4f7afcda]
 3The ScrammerUniqueWagerwoodPhysical · Finesse · Far · d4+4 phy ... [namelen=158 namehash=d50475d2]
 4
+4Hunter's FangUniqueMighty TreasuresPhysical · Agility · Far · d... [namelen=453 namehash=781f8bbb]
 4Many-Hit ManglerUniqueWarrin' WarrensPhysical · Strength · Mele... [namelen=169 namehash=d58f92e4]
 4Mi-Go Mist ProjectorUniqueDread GM ToolboxMagic · Knowledge · C... [namelen=356 namehash=c5843a29]
 4Scoped RiflePistolheartPhysical · Instinct · Very Far · d8+2 ph... [namelen=168 namehash=40ef7dfc]
@@ -739,11 +759,13 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
 54Life WandUniqueWondrous EnvironmentsMagic · Knowledge · Far · ... [namelen=278 namehash=4860cdb1]
 5Bolt Action RiflePistolheartPhysical · Finesse · Very Far · d8+... [namelen=198 namehash=bf6ee6b4]
 5Dirk of the DeadArazo's ArtifactsPhysical · Finesse · Melee · d... [namelen=301 namehash=4cba7bac]
+5Guardian of GrovesUniqueMighty TreasuresMagic · Instinct · Clos... [namelen=330 namehash=a4b1446e]
 5RimecasterUniqueVault of AgesMagic · Knowledge · Far · d6+1 mag... [namelen=249 namehash=58b0dad2]
 5Scorpion SpearUniqueWarrin' WarrensPhysical · Agility · Far · d... [namelen=172 namehash=3c0293b8]
 5SplitshooterUniqueSporopolisPhysical · Agility · Very Far · d6+... [namelen=176 namehash=fb55a697]
 5Staff of the Secret FlameUniqueDread GM ToolboxMagic · Instinct... [namelen=228 namehash=a5691ad4]
 5Wagerwood DefenderUniqueWagerwoodPhysical · Agility · Melee · d... [namelen=179 namehash=d66837bc]
+6Assassin's GraceUniqueMighty TreasuresPhysical · Finesse · Far ... [namelen=396 namehash=c881e866]
 6DrakebowArazo's ArtifactsPhysical · Finesse · Very Far · d8 phy... [namelen=286 namehash=e567ccc8]
 6Last StandUniqueVault of AgesPhysical · Finesse · Very Close · ... [namelen=208 namehash=64239363]
 6Rottooth DaggerUniqueSporopolisMagic · Finesse · Melee · d6+6 m... [namelen=142 namehash=69a44cf7]
@@ -1151,7 +1173,7 @@ Sharpened RakeUniqueBeast FeastPhysical · Agility · Melee · d8+3... [namelen=
 ShortbowPhysical · Agility · Far · d6+3 phy · Two-Handed
 ShortstaffMagic · Instinct · Close · d8+1 mag · One-Handed
 ShotgunColossus of the DrylandsPhysical · Strength · Very Close ... [namelen=175 namehash=22dab244]
-Show 516
+Show 527
 SickleUniqueBeast FeastPhysical · Presence · Melee · d8 phy · On... [namelen=166 namehash=741a3f4a]
 Sign in
 Singing SwordUniqueHope & FearPhysical · Presence · Very Close ·... [namelen=179 namehash=6755e9ec]
@@ -1200,5 +1222,5 @@ Whisk WandUniqueBeast FeastMagic · Knowledge · Far · d6+1 mag · ... [namelen
 Widogast PendantUniqueMagic · Knowledge · Close · d10+5 mag · On... [namelen=152 namehash=d4eea95e]
 Wondrous Environments
 Yutari BloodbowUniqueMagic · Finesse · Far · d6+4 mag · Two-Hand... [namelen=153 namehash=0c99f97b]
-and 4 more
+and 5 more
 daggerheart.com

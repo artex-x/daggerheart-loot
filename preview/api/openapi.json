@@ -65,7 +65,7 @@
         "operationId": "listRolls",
         "x-mcp-tool": "list_rolls",
         "summary": "List the roll sections.",
-        "description": "Returns the fifteen roll sections with their mode, parts and options. Cache it: it changes with a data deploy only.",
+        "description": "Returns the sixteen roll sections with their mode, parts and options. Cache it: it changes with a data deploy only.",
         "responses": {
           "200": {
             "description": "The sections.",
@@ -283,7 +283,7 @@
             "name": "source",
             "in": "query",
             "required": false,
-            "description": "A source id: core, hnf, wondrous, community, dread, frame (the campaign frames), voa, dv, arazo, mwt, ph, lr, vh, fa or ff (the id of a record's source).",
+            "description": "A source id: core, hnf, wondrous, community, dread, frame (the campaign frames), voa, dv, arazo, mwt, ph, lr, vh, fa, ff or mt (the id of a record's source).",
             "schema": {
               "type": "string"
             }
@@ -4394,6 +4394,7 @@
                 "vh",
                 "fa",
                 "ff",
+                "mt",
                 "community"
               ]
             },
@@ -4537,6 +4538,7 @@
                 "vh",
                 "fa",
                 "ff",
+                "mt",
                 "community"
               ]
             },

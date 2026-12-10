@@ -19,14 +19,14 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
   main ""
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
-    StaticText "Поиск сразу по 1671 позиции - добыча, расходники и снаряжение."
+    StaticText "Поиск сразу по 1699 позициям - добыча, расходники и снаряжение."
     searchbox "Поиск по названию или описанию..." [value=а focused=true]
     button "Выбрать"
     button "Все" [pressed=true]
     button "Предметы" [pressed=false]
     button "Расходники" [pressed=false]
     button "Снаряжение" [pressed=false]
-    StaticText "Показано 300 из 1671"
+    StaticText "Показано 300 из 1699"
     button "№ 4 Факел Алистера ПРЕДМЕТ Вы можете зажигать этот магический фа..." [namelen=195 namehash=661fc47c]
     ... button x297 of 301 same-shape siblings elided
     button "№ 48 Мел Заклинателя ПРЕДМЕТ WONDROUS ENVIRONMENTS Вы можете нач..." [namelen=280 namehash=26870943]
@@ -380,14 +380,14 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
   main ""
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
-    StaticText "Search all 1671 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=6087c76f]
+    StaticText "Search all 1699 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=c9e0e798]
     searchbox "Search by name or description..." [value=а focused=true]
     button "Select"
     button "All" [pressed=true]
     button "Items" [pressed=false]
     button "Consumables" [pressed=false]
     button "Equipment" [pressed=false]
-    StaticText "300 of 1635 shown"
+    StaticText "300 of 1663 shown"
     button "No. 4 Alistair's Torch ITEM You can light this magic torch at wi..." [namelen=170 namehash=f4b218f7]
     ... button x297 of 301 same-shape siblings elided
     button "No. 48 Incantor's Chalk ITEM WONDROUS ENVIRONMENTS You can inscr..." [namelen=262 namehash=ca537331]

@@ -47,7 +47,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       ... button x28 of 32 same-shape siblings elided
       StaticText "ИСТОЧНИК"
       button "Все" [pressed=true]
-      button "и ещё 4" [expanded=false]
+      button "и ещё 5" [expanded=false]
       ... StaticText x3 of 7 same-shape siblings elided
       ... button x3 of 7 same-shape siblings elided
       StaticText "ХВАТ"
@@ -59,13 +59,13 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     heading "Ранг 1" [level=2]
     button "Ссылка на раздел"
     checkbox "Палаш" [checked=false]
-    ... button x518 of 522 same-shape siblings elided
+    ... button x529 of 533 same-shape siblings elided
     checkbox "Длинный Меч" [checked=false]
-    ... checkbox x512 of 516 same-shape siblings elided
+    ... checkbox x523 of 527 same-shape siblings elided
     heading "Ранг 2" [level=2]
     heading "Ранг 3" [level=2]
     heading "Ранг 4" [level=2]
-    checkbox "Легендарная Тасовка Маверика" [checked=false]
+    checkbox "Скипетр Древнего Владыки" [checked=false]
     heading "Артефакты" [level=2]
     button "Ссылка на раздел"
     checkbox "Клятва Равновесия" [checked=false]
@@ -137,21 +137,27 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 13ХаррокливФизическое · Сила · Вплотную · d12+7 физ · Двуручное
 140Жало ОсыФизическое · Влияние · Вплотную · d8+3 физ · Одноручн... [namelen=66 namehash=9e5cb6a1]
 141Дротик Гребня ВолныФизическое · Проворность · Средне · d8+4 ф... [namelen=79 namehash=016a68d4]
+16Пронзатель НебесФизическое · Сила · Очень далеко · d6+6 физ · ... [namelen=73 namehash=403ace64]
 17Клинок БраксусаФизическое · Сила · Вплотную · d10+9 физ · Двур... [namelen=69 namehash=28e63509]
 17Посох Запредельной ПустотыМагическое · Характеристика Заклинат... [namelen=104 namehash=b9e491f1]
+17Пылающее ВозмездиеФизическое · Искусность · Далеко · d6+7 физ ... [namelen=76 namehash=fb59af51]
 17Церебральный ШипФизическое · Инстинкт · Вплотную · d8+10 физ ·... [namelen=75 namehash=19b8a00e]
+18Клинок Священного СветаФизическое · Проворность · Вплотную · d... [namelen=84 namehash=de14996c]
 19Моргенштерн ТарианаФизическое · Сила · Близко · d10+2 физ · Дв... [namelen=71 namehash=0f88326e]
 19Мясницкий ТесакФизическое · Влияние · Близко · d8+7 физ · Двур... [namelen=69 namehash=3c98ced3]
+19Ядовитое ЖалоФизическое · Искусность · Вплотную · d8+7 физ · О... [namelen=73 namehash=58c228ad]
 1Благословенный Нож Шеф-ПовараФизическое · Искусность · Вплотную... [namelen=88 namehash=604294c9]
 1Верная МотыгаМагическое · Инстинкт · Средне · d8+2 маг · Двуруч... [namelen=67 namehash=38eb9365]
 1Искатель ВраговМагическое · Инстинкт · Близко · d8+4 маг · Двур... [namelen=69 namehash=a3c02cd0]
 1Короткоствольный РевольверФизическое · Проворность · Средне · d... [namelen=84 namehash=8fcf4015]
 1Нестареющее Око ЗверяФизическое · Проворность · Вплотную · d10 ... [namelen=80 namehash=2c33e1dc]
 1Одолженная ЛапаМагическое · Знание · Далеко · d6+6 маг · Двуруч... [namelen=67 namehash=66e4e5c6]
+1Расплавленный КлинокМагическое · Сила · Вплотную · d10+11 маг ·... [namelen=74 namehash=c7d1773b]
 1ЧаккаФизическое · Проворность · Далеко · d6+3 физ · Одноручное
 1Эфирная ВинтовкаМагическое · Инстинкт · Очень далеко · d8+8 маг... [namelen=76 namehash=10d5613e]
 2
 20Железный КонстебльФизическое · Сила · Вплотную · d8+5 физ · Од... [namelen=72 namehash=e83830d0]
+20Скипетр Древнего ВладыкиМагическое · Влияние · Далеко · d6+9 м... [namelen=78 namehash=9b96dc9a]
 21Драконий КортикФизическое · Искусность · Вплотную · d8+4 физ ·... [namelen=75 namehash=a2adedf4]
 22Копьё-КамертонФизическое · Искусность · Близко · d10+2 физ · Д... [namelen=72 namehash=c2f57ff6]
 23Алебарда УрзоФизическое · Влияние · Близко · d12+1 физ · Двуру... [namelen=68 namehash=f6d46d37]
@@ -167,6 +173,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 2Животворная СабляФизическое · Инстинкт · Вплотную · d6+4 физ · ... [namelen=74 namehash=a7aa4ecb]
 2Клинки БогомолаФизическое · Сила · Близко · d10+9 физ · Двуручн... [namelen=66 namehash=ee9e8ecb]
 2Клинок ЖивущихМагическое · Сила · Вплотную · d10+11 маг · Двуру... [namelen=68 namehash=b8e7f927]
+2Пробиватель ПреградФизическое · Искусность · Близко · d10+5 физ... [namelen=76 namehash=b9ce6d69]
 2Рассекатель НебесФизическое · Сила · Очень далеко · d10+10 физ ... [namelen=75 namehash=d9700f28]
 2Револьвер Вестника ВойныФизическое · Искусность · Далеко · d6+3... [namelen=81 namehash=b9b75264]
 2Скрт-ПалкаМагическое · Искусность · Близко · d10+5 маг · Двуруч... [namelen=67 namehash=bc0396db]
@@ -188,10 +195,12 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 3Кулаки РазорителяМагическое · Сила · Вплотную · d10+15 маг · Дв... [namelen=71 namehash=12da615e]
 3Посох Полого КамняМагическое · Знание · Далеко · d6+4 маг · Дву... [namelen=70 namehash=2d9db6b9]
 3Посох УченикаМагическое · Знание · Далеко · d6+7 маг · Двуручно... [namelen=65 namehash=f458dc7d]
+3Посох ФениксаМагическое · Знание · Далеко · d6+6 маг · Двуручно... [namelen=65 namehash=18e92f5e]
 3Пробиватель ЛатФизическое · Сила · Близко · d10+9 физ · Двуручн... [namelen=66 namehash=cb27be69]
 3ШугалкаФизическое · Искусность · Далеко · d4+4 физ · Двуручное
 4
 4Винтовка с ПрицеломФизическое · Инстинкт · Очень далеко · d8+2 ... [namelen=79 namehash=fb854494]
+4Клык ОхотникаФизическое · Проворность · Далеко · d6+6 физ · Дву... [namelen=70 namehash=06bc03b9]
 4Многоударный КромсательФизическое · Сила · Вплотную · d4+4 физ ... [namelen=76 namehash=5160aa33]
 4СнаксФизическое · Сила · Вплотную · d10+6 физ · Двуручное
 4Туманный Проектор Ми-ГоМагическое · Знание · Средне · d8+10 маг... [namelen=77 namehash=95679b85]
@@ -204,7 +213,9 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 5Копьё-СкорпионФизическое · Проворность · Далеко · d6+2 физ · Од... [namelen=72 namehash=fe52ff6c]
 5Кортик МёртвыхФизическое · Искусность · Вплотную · d6+2 физ · О... [namelen=73 namehash=1fd97866]
 5Посох Тайного ПламениМагическое · Инстинкт · Далеко · d6+7 маг ... [namelen=75 namehash=be217081]
+5Страж РощМагическое · Инстинкт · Средне · d8+4 маг · Одноручное
 6Гнилозубый КинжалМагическое · Искусность · Вплотную · d6+6 маг ... [namelen=76 namehash=1c1d1f06]
+6Грация УбийцыФизическое · Искусность · Далеко · d6+4 физ · Одно... [namelen=70 namehash=5878e1c4]
 6Драконий ЛукФизическое · Искусность · Очень далеко · d8 физ · О... [namelen=73 namehash=e15e6561]
 6ОбрезФизическое · Сила · Близко · d6+1 физ · Одноручное
 6Последний РубежФизическое · Искусность · Близко · d10+5 физ · Д... [namelen=72 namehash=b4d7ab19]
@@ -337,6 +348,7 @@ daggerheart.com
 Гарпун Левиафана
 Глефа Тирана
 Гнилозубый Кинжал
+Грация Убийцы
 Губитель из Сухостоя
 Далеко
 Двойной Посох
@@ -449,6 +461,7 @@ daggerheart.com
 Клинок Света и ПламениМагическое · Сила · Вплотную · d10+11 маг ... [namelen=75 namehash=a531dc15]
 Клинок Светлячка
 Клинок СветлячкаФизическое · Проворность · Вплотную · d8+5 физ ·... [namelen=75 namehash=3941703a]
+Клинок Священного Света
 Клинок Сомнуса
 Клинок Шамана
 Клинок Эго
@@ -457,6 +470,7 @@ daggerheart.com
 Клинок из Звездного МеталлаМагическое · Проворность · Вплотную ·... [namelen=87 namehash=3eeedf27]
 Клык Гадюки
 Клык ГадюкиМагическое · Искусность · Вплотную · d8+9 маг · Однор... [namelen=69 namehash=565205f1]
+Клык Охотника
 Клятва Равновесия
 Кнут из Хвоста Виверны
 Кованый Крюк
@@ -751,6 +765,7 @@ daggerheart.com
 Посох Полого Камня
 Посох Тайного Пламени
 Посох Ученика
+Посох Феникса
 Посох Хранителя
 Посох ХранителяМагическое · Знание · Далеко · d6+4 маг · Двуручн... [namelen=66 namehash=359d9691]
 Посох Чёрной Дыры
@@ -763,6 +778,7 @@ daggerheart.com
 Призрачный Клинок
 Призрачный КлинокМагическое · Влияние · Вплотную · d10+7 физ/маг... [namelen=77 namehash=f3043e37]
 Пробиватель Лат
+Пробиватель Преград
 Пробник
 Проворность
 Продвинутая Алебарда
@@ -905,12 +921,15 @@ daggerheart.com
 Продвинутый Топор РассветаФизическое · Сила · Вплотную · d12+6 ф... [namelen=78 namehash=419e7cc2]
 Продвинутый Топорик на Верёвке
 Продвинутый Топорик на ВерёвкеФизическое · Инстинкт · Средне · d... [namelen=83 namehash=b7a79ef7]
+Пронзатель Небес
 Прочее
+Пылающее Возмездие
 Разрушительный Колун
 Разрушительный КолунФизическое · Сила · Вплотную · d12+13 физ · ... [namelen=73 namehash=33fa9411]
 Разящие Клыки
 Рапира
 РапираФизическое · Влияние · Вплотную · d8 физ · Одноручное
+Расплавленный Клинок
 Рассекатель Небес
 Расщепляющийся Лук
 Расщепляющийся ЛукМагическое · Проворность · Далеко · d6+6 маг ·... [namelen=74 namehash=cfb8610e]
@@ -965,6 +984,7 @@ daggerheart.com
 Скимитар
 СкимитарФизическое · Влияние · Вплотную · d8+1 физ · Одноручное
 Скипетр
+Скипетр Древнего Владыки
 Скипетр Инея
 Скипетр ИнеяМагическое · Знание · Средне · d8+6 маг · Одноручное
 Скипетр Элиаса
@@ -985,6 +1005,7 @@ daggerheart.com
 Стальная Алебарда
 Стальная АлебардаФизическое · Сила · Близко · d8+4 физ · Двуручн... [namelen=66 namehash=f2ba46a4]
 Стихийный Длинный Лук
+Страж Рощ
 Студенистый Молот
 Сумеречное Крыло
 Сухожильный Лук
@@ -1185,9 +1206,10 @@ daggerheart.com
 Эфирная Винтовка
 Эфирный Двуручный Меч
 Эфирный Двуручный МечМагическое · Инстинкт · Близко · d10+9 маг ... [namelen=75 namehash=55121bb3]
+Ядовитое Жало
 Янтарный Молот
 Ярость Зантака
-и ещё 4
+и ещё 5
 
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=gm1]
@@ -1233,7 +1255,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
       ... button x28 of 32 same-shape siblings elided
       StaticText "SOURCE"
       button "All" [pressed=true]
-      button "and 4 more" [expanded=false]
+      button "and 5 more" [expanded=false]
       ... StaticText x3 of 7 same-shape siblings elided
       ... button x3 of 7 same-shape siblings elided
       StaticText "BURDEN"
@@ -1245,13 +1267,13 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
     heading "Tier 1" [level=2]
     button "Link to this section"
     checkbox "Broadsword" [checked=false]
-    ... button x518 of 522 same-shape siblings elided
+    ... button x529 of 533 same-shape siblings elided
     checkbox "Longsword" [checked=false]
-    ... checkbox x512 of 516 same-shape siblings elided
+    ... checkbox x523 of 527 same-shape siblings elided
     heading "Tier 2" [level=2]
     heading "Tier 3" [level=2]
     heading "Tier 4" [level=2]
-    checkbox "Legendary Maverick's Shuffle" [checked=false]
+    checkbox "Scepter of the Elder Lord" [checked=false]
     heading "Artifacts" [level=2]
     button "Link to this section"
     checkbox "Oath of Balance" [checked=false]
@@ -1323,21 +1345,27 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
 13Rod of ResistanceMagic · Spellcast · Far · d10 phy/mag · One-H... [namelen=69 namehash=3427c2bf]
 140Wasp's StingPhysical · Presence · Melee · d8+3 phy · One-Hand... [namelen=66 namehash=189dceba]
 141Wavecrest JavelinPhysical · Agility · Close · d8+4 phy · One-... [namelen=70 namehash=b2148ff4]
+16Heavens PiercerPhysical · Strength · Very Far · d6+6 phy · Two... [namelen=71 namehash=a8e1fe1f]
 17Blade of BraxusPhysical · Strength · Melee · d10+9 phy · Two-H... [namelen=69 namehash=f01bc5d6]
+17Burning VengeancePhysical · Finesse · Far · d6+7 phy · One-Han... [namelen=67 namehash=081ec0c2]
 17Cerebral SpikePhysical · Instinct · Melee · d8+10 phy · One-Ha... [namelen=68 namehash=ad711e02]
 17Staff of the Void BeyondMagic · Spellcast · Very Far · d10 mag... [namelen=77 namehash=7f92901e]
+18Blade of the Holy LightPhysical · Agility · Melee · d8+10 phy ... [namelen=76 namehash=56233deb]
 19Meat CleaverPhysical · Presence · Very Close · d8+7 phy · Two-... [namelen=70 namehash=a767f82e]
+19Poison StingPhysical · Finesse · Melee · d8+7 phy · One-Handed
 19Taryan's MorningstarPhysical · Strength · Very Close · d10+2 p... [namelen=79 namehash=aa3abfba]
 1Aether RifleMagic · Instinct · Very Far · d8+8 mag · Two-Handed
 1Blessed Chef's KnifePhysical · Finesse · Melee · d8+1 phy · One... [namelen=71 namehash=50638aae]
 1ChukkaPhysical · Agility · Far · d6+3 phy · One-Handed
 1FoeseekerMagic · Instinct · Very Close · d8+4 mag · Two-Handed
 1Lent LegMagic · Knowledge · Far · d6+6 mag · Two-Handed
+1Molten BladeMagic · Strength · Melee · d10+11 mag · Two-Handed
 1Snubnose RevolverPhysical · Agility · Close · d8+2 phy · One-Ha... [namelen=68 namehash=0907e495]
 1The Ageless Eye of the BeastPhysical · Agility · Melee · d10 ph... [namelen=78 namehash=a9da0014]
 1Trusty CultivatorMagic · Instinct · Close · d8+2 mag · Two-Hand... [namelen=66 namehash=9fc98146]
 2
 20Iron ConstablePhysical · Strength · Melee · d8+5 phy · One-Han... [namelen=67 namehash=7b16ea34]
+20Scepter of the Elder LordMagic · Presence · Far · d6+9 mag · T... [namelen=73 namehash=577c60ea]
 21Drake DirkPhysical · Finesse · Melee · d8+4 phy · One-Handed
 22Tuning SpearPhysical · Finesse · Very Close · d10+2 phy · Two-... [namelen=70 namehash=8e411fbe]
 23Urzo's HalberdPhysical · Presence · Very Close · d12+1 phy · T... [namelen=73 namehash=427dced0]
@@ -1350,6 +1378,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
 27Black Hole StaffMagic · Knowledge · Far · d20+7 mag · Two-Hand... [namelen=66 namehash=a2b4f465]
 29Saintly BladePhysical · Strength · Melee · d10+7 phy · One-Han... [namelen=67 namehash=099ba503]
 2Axe of the DawnPhysical · Strength · Melee · d12+2 phy · Two-Ha... [namelen=68 namehash=3bfc9917]
+2Barrier PiercerPhysical · Finesse · Very Close · d10+5 phy · Tw... [namelen=72 namehash=897e74d1]
 2Blade of the LivingMagic · Strength · Melee · d10+11 mag · Two-... [namelen=70 namehash=1b4ac40a]
 2Generative CutlassPhysical · Instinct · Melee · d6+4 phy · One-... [namelen=70 namehash=6a7c2a0e]
 2Grandma's Rolling PinPhysical · Presence · Melee · d4+3 phy · O... [namelen=73 namehash=fb61e495]
@@ -1373,10 +1402,12 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
 3Hole-y BladePhysical · Strength · Melee · d8+6 phy · One-Handed
 3Hollowstone StaffMagic · Knowledge · Far · d6+4 mag · Two-Hande... [namelen=65 namehash=8fc01b5b]
 3Longbow of FyrMagic · Agility · Far · d6+10 mag · Two-Handed
+3Phoenix StaffMagic · Knowledge · Far · d6+6 mag · Two-Handed
 3Plate PiercerPhysical · Strength · Very Close · d10+9 phy · Two... [namelen=71 namehash=3ce9d62b]
 3Student's StaffMagic · Knowledge · Far · d6+7 mag · Two-Handed
 3The ScrammerPhysical · Finesse · Far · d4+4 phy · Two-Handed
 4
+4Hunter's FangPhysical · Agility · Far · d6+6 phy · Two-Handed
 4Many-Hit ManglerPhysical · Strength · Melee · d4+4 phy · One-Ha... [namelen=68 namehash=cc93c9e3]
 4Mi-Go Mist ProjectorMagic · Knowledge · Close · d8+10 mag · One... [namelen=71 namehash=da91268f]
 4Scoped RiflePhysical · Instinct · Very Far · d8+2 phy · Two-Han... [namelen=67 namehash=773188b5]
@@ -1385,11 +1416,13 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
 54Life WandMagic · Knowledge · Far · d6+4 mag · One-Handed
 5Bolt Action RiflePhysical · Finesse · Very Far · d8+2 phy · Two... [namelen=71 namehash=8484feec]
 5Dirk of the DeadPhysical · Finesse · Melee · d6+2 phy · One-Han... [namelen=67 namehash=dc3ee360]
+5Guardian of GrovesMagic · Instinct · Close · d8+4 mag · One-Han... [namelen=67 namehash=86ffa649]
 5RimecasterMagic · Knowledge · Far · d6+1 mag · One-Handed
 5Scorpion SpearPhysical · Agility · Far · d6+2 phy · One-Handed
 5SplitshooterPhysical · Agility · Very Far · d6+6 phy · Two-Hand... [namelen=66 namehash=040b1cb4]
 5Staff of the Secret FlameMagic · Instinct · Far · d6+7 mag · Tw... [namelen=72 namehash=1e99c427]
 5Wagerwood DefenderPhysical · Agility · Melee · d8+3 phy · One-H... [namelen=69 namehash=9b0498d8]
+6Assassin's GracePhysical · Finesse · Far · d6+4 phy · One-Hande... [namelen=65 namehash=7b779a28]
 6DrakebowPhysical · Finesse · Very Far · d8 phy · One-Handed
 6Last StandPhysical · Finesse · Very Close · d10+5 phy · Two-Han... [namelen=67 namehash=7b0ebbd6]
 6Rottooth DaggerMagic · Finesse · Melee · d6+6 mag · One-Handed
@@ -1594,10 +1627,12 @@ Armor
 Arquebus
 ArquebusPhysical · Knowledge · Far · d8+10 phy · Two-Handed
 Artifacts
+Assassin's Grace
 Astral Glaive
 Axe of Fortunis
 Axe of FortunisMagic · Strength · Melee · d10+8 mag · Two-Handed
 Axe of the Dawn
+Barrier Piercer
 Battleaxe
 BattleaxePhysical · Strength · Melee · d10+3 phy · Two-Handed
 Bec de Corbin
@@ -1609,6 +1644,7 @@ Black Powder RevolverPhysical · Finesse · Far · d6+8 phy · One-H... [namelen
 Black Powder Serpentine
 Black Powder SerpentinePhysical · Strength · Far · d8+12 phy · T... [namelen=73 namehash=c797dd4a]
 Blade of Braxus
+Blade of the Holy Light
 Blade of the Living
 Bladed Fan
 Bladed FanPhysical · Presence · Melee · d8+3 phy · One-Handed
@@ -1638,6 +1674,7 @@ Brightsword
 BrightswordMagic · Strength · Melee · d10+3 mag · Two-Handed
 Broadsword
 BroadswordPhysical · Agility · Melee · d8 phy · One-Handed
+Burning Vengeance
 Butcher's Axe
 Butcher's AxePhysical · Strength · Melee · d12+3 phy · Two-Hande... [namelen=65 namehash=fc697a13]
 Cane Sword
@@ -1784,6 +1821,7 @@ Greatsword
 GreatswordPhysical · Strength · Melee · d10+3 phy · Two-Handed
 Grid
 Gryphon Hammer
+Guardian of Groves
 Gunblade
 GunbladeMagic · Agility · Far · d6+6 mag · One-Handed
 Halberd
@@ -1799,6 +1837,7 @@ Hand CannonPhysical · Finesse · Very Far · d6+12 phy · One-Hande... [namelen
 Hand Runes
 Hand RunesMagic · Instinct · Very Close · d10 mag · One-Handed
 Harrowcleave
+Heavens Piercer
 Hellfire Sword
 Herald's Will
 Hilarad's Meteor
@@ -1808,6 +1847,7 @@ Holy Shotgun
 Holy ShotgunMagic · Agility · Very Close · d6+2 mag · Two-Handed
 Homebrew
 Hope & Fear
+Hunter's Fang
 Hydra Blade
 Ilmari's Rifle
 Ilmari's RifleMagic · Finesse · Very Far · d6+6 mag · One-Handed
@@ -2149,6 +2189,7 @@ Meridian CutlassPhysical · Presence · Melee · d10+5 phy · One-Ha... [namelen
 Mi-Go Mist Projector
 Midas Scythe
 Midas ScytheMagic · Knowledge · Melee · d10+9 mag · Two-Handed
+Molten Blade
 Monolith Smasher
 Mossblossom Staff
 Murderer's Gauntlets
@@ -2161,6 +2202,7 @@ Open on start
 Other
 Paddle of Rising Ferment
 Phoenix Sling
+Phoenix Staff
 Physical
 Pistolheart
 Pitchfork
@@ -2169,6 +2211,7 @@ Plate Piercer
 Platinum Estoc
 Platinum EstocPhysical · Finesse · Melee · d8+7 phy · One-Handed
 Pocket Pistol
+Poison Sting
 Presence
 Print
 Privacy
@@ -2216,6 +2259,7 @@ Sawed Off
 Scepter
 Scepter of Elias
 Scepter of EliasMagic · Presence · Far · d6+3 mag · One-Handed
+Scepter of the Elder Lord
 ScepterMagic · Presence · Far · d6 mag · Two-Handed
 Scimitar
 ScimitarPhysical · Presence · Melee · d8+1 phy · One-Handed
@@ -2372,5 +2416,5 @@ Yithian Lightning Gun
 Yutari Bloodbow
 Yutari BloodbowMagic · Finesse · Far · d6+4 mag · Two-Handed
 Zanthak's Rage
-and 4 more
+and 5 more
 daggerheart.com

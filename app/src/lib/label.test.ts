@@ -139,6 +139,7 @@ describe('naming a source key with no record behind it', () => {
     expect(srcName('vh', 'ru')).toBe('Escape the Veiled Halls');
     expect(srcName('fa', 'en')).toBe("Fitzgibbon's Antiques & Oddities");
     expect(srcName('ff', 'ru')).toBe('Formidable Flasks');
+    expect(srcName('mt', 'en')).toBe('Mighty Treasures');
   });
 
   it('names the community loot, which a share link offers as a source', () => {
@@ -217,6 +218,11 @@ describe('which table a record is printed in', () => {
     expect(tableOf(index.byId.get('ff42') as Record_)).toBe('ff');
   });
 
+  it("keeps a Mighty Treasures weapon and item in its book's table, as their roll says", () => {
+    expect(tableOf(index.byId.get('mt1') as Record_)).toBe('mt');
+    expect(tableOf(index.byId.get('mt28') as Record_)).toBe('mt');
+  });
+
   it('places every record in the data somewhere', () => {
     for (const it of index.searchable) {
       expect(tableOf(it), it.id).not.toBe(null);
@@ -272,6 +278,13 @@ describe('the line under the heading', () => {
     );
     expect(srcLabel(rec({ src: 'ff', family: 'wild' }), 'en')).toBe('Formidable Flasks');
     expect(printSrc(rec({ src: 'ff', family: 'wild' }), 'ru')).toBe('Formidable Flasks');
+  });
+
+  it('names the volume of a Mighty Treasures record after the book, and prints the book alone', () => {
+    expect(whereFrom(rec({ src: 'mt', vol: 2 }), 'ru')).toBe('Mighty Treasures · Том 2');
+    expect(whereFrom(rec({ src: 'mt', vol: 1 }), 'en')).toBe('Mighty Treasures · Volume 1');
+    expect(srcLabel(rec({ src: 'mt', vol: 2 }), 'ru')).toBe('Mighty Treasures');
+    expect(printSrc(rec({ src: 'mt', vol: 2 }), 'en')).toBe('Mighty Treasures');
   });
 
   it('names the equipment slice, whichever piece (the last un-pinned group)', () => {

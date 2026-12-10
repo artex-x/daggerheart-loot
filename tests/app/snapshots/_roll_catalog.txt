@@ -31,20 +31,20 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     StaticText "СКОЛЬКО"
     button "Любые" [pressed=true]
     button "По типам" [pressed=false]
-    StaticText "из 1274"
+    StaticText "из 1302"
     ... StaticText x3 of 7 same-shape siblings elided
     button "Все" [pressed=true]
     ... button x4 of 8 same-shape siblings elided
     button "Артефакты" [pressed=false]
     button "Проклятые предметы" [pressed=false]
-    button "Источник все 14 книг, без сеттингов" [expanded=false]
+    button "Источник все 15 книг, без сеттингов" [expanded=false]
     heading "Бросок: 1 предмет" [level=2]
     status ""
-      StaticText "Флейта Транспозиции"
+      StaticText "Одеяло от Призраков"
     button "Открыть карточку"
     StaticText "THE DRAGON'S VAULT"
-    link "Флейта Транспозиции" [description=Открыть страницу url=/i/dv29]
-    StaticText "Чтобы сыграть на этой флейте, совершите Бросок Влияния (12). При..." [namelen=233 namehash=10f2a52f]
+    link "Одеяло от Призраков" [description=Открыть страницу url=/i/dv34]
+    StaticText "Пока вы спите или отдыхаете под этим одноместным одеялом, призра..." [namelen=104 namehash=6e593ff4]
     button "Перебросить"
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
@@ -77,12 +77,13 @@ daggerheart.com
 Дополнения
 Ещё
 ИИ-ассистенты
-Источниквсе 14 книг, без сеттингов
+Источниквсе 15 книг, без сеттингов
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
 Любые
 Обычные правила
+Одеяло от Призраков
 Открывать при запуске
 Открыть карточку
 Перебросить
@@ -95,7 +96,6 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
-Флейта Транспозиции
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
@@ -126,20 +126,20 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     StaticText "HOW MANY"
     button "Any" [pressed=true]
     button "By type" [pressed=false]
-    StaticText "of 1274"
+    StaticText "of 1302"
     ... StaticText x3 of 7 same-shape siblings elided
     button "All" [pressed=true]
     ... button x4 of 8 same-shape siblings elided
     button "Artifacts" [pressed=false]
     button "Cursed objects" [pressed=false]
-    button "Source all 14 books, no frames" [expanded=false]
+    button "Source all 15 books, no frames" [expanded=false]
     heading "Roll: 1 item" [level=2]
     status ""
-      StaticText "Flute of Transposition"
+      StaticText "Ghostproof Blanket"
     button "Open card"
     StaticText "THE DRAGON'S VAULT"
-    link "Flute of Transposition" [description=Open page url=/i/en/dv29]
-    StaticText "You can play this flute by making a Presence Roll (12). On a suc..." [namelen=194 namehash=a21fe58b]
+    link "Ghostproof Blanket" [description=Open page url=/i/en/dv34]
+    StaticText "While you sleep or rest underneath this one-person blanket, you ..." [namelen=100 namehash=b6dc8eaa]
     button "Reroll"
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
@@ -167,7 +167,7 @@ Artifacts
 By type
 Cursed objects
 EN
-Flute of Transposition
+Ghostproof Blanket
 How many items
 How many items: One higher
 How many items: One lower
@@ -183,7 +183,7 @@ Roll
 Search
 Sign in
 Skip to content
-Sourceall 14 books, no frames
+Sourceall 15 books, no frames
 Standard rules
 Supplements
 Tables

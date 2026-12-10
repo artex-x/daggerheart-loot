@@ -200,6 +200,18 @@
     }
   },
   {
+    "hash": "#/roll/mighty_treasures",
+    "why": "Mighty Treasures, one pool of 28",
+    "resolves": {
+      "hash": "#/roll/mighty_treasures",
+      "tab": "roll",
+      "mode": "#/roll/mighty_treasures",
+      "rows": 0,
+      "printCards": 0,
+      "picked": []
+    }
+  },
+  {
     "hash": "#/roll/core",
     "why": "legacy: folds into roll/std with only Core picked",
     "resolves": {
@@ -266,10 +278,10 @@
       "hash": "#/tables/eq_weapon",
       "tab": "tables",
       "mode": null,
-      "rows": 516,
+      "rows": 527,
       "printCards": 0,
       "picked": [],
-      "count": "516"
+      "count": "527"
     }
   },
   {
@@ -468,6 +480,49 @@
     }
   },
   {
+    "hash": "#/tables/mighty_treasures",
+    "why": "a table sectioned by volume, the thirteenth supplement",
+    "resolves": {
+      "hash": "#/tables/mighty_treasures",
+      "tab": "tables",
+      "mode": null,
+      "rows": 28,
+      "printCards": 0,
+      "picked": [],
+      "count": "28"
+    }
+  },
+  {
+    "hash": "#/tables/mighty_treasures/f_vol-2",
+    "why": "a volume filter",
+    "resolves": {
+      "hash": "#/tables/mighty_treasures/f_vol-2",
+      "tab": "tables",
+      "mode": null,
+      "rows": 13,
+      "printCards": 0,
+      "picked": [
+        "vol:2"
+      ],
+      "count": "13 из 28"
+    }
+  },
+  {
+    "hash": "#/tables/mighty_treasures/f_kind-equip",
+    "why": "a kind filter: the eleven weapons and four armors",
+    "resolves": {
+      "hash": "#/tables/mighty_treasures/f_kind-equip",
+      "tab": "tables",
+      "mode": null,
+      "rows": 15,
+      "printCards": 0,
+      "picked": [
+        "kind:equip"
+      ],
+      "count": "15 из 28"
+    }
+  },
+  {
     "hash": "#/tables/escape_the_veiled_halls/f_room-laboratory",
     "why": "a retired room filter: the group is unknown, so the table stays whole",
     "resolves": {
@@ -512,13 +567,13 @@
       "hash": "#/tables/eq_weapon/f_tier-2.cls-mag",
       "tab": "tables",
       "mode": null,
-      "rows": 51,
+      "rows": 52,
       "printCards": 0,
       "picked": [
         "tier:2",
         "cls:mag"
       ],
-      "count": "50 из 516"
+      "count": "52 из 527"
     }
   },
   {
@@ -528,12 +583,12 @@
       "hash": "#/tables/eq_weapon/f_range-melee",
       "tab": "tables",
       "mode": null,
-      "rows": 216,
+      "rows": 219,
       "printCards": 0,
       "picked": [
         "range:melee"
       ],
-      "count": "216 из 516"
+      "count": "219 из 527"
     }
   },
   {
@@ -543,12 +598,12 @@
       "hash": "#/tables/eq_weapon/f_burden-2",
       "tab": "tables",
       "mode": null,
-      "rows": 275,
+      "rows": 282,
       "printCards": 0,
       "picked": [
         "burden:2"
       ],
-      "count": "275 из 516"
+      "count": "282 из 527"
     }
   },
   {
@@ -558,13 +613,13 @@
       "hash": "#/tables/eq_weapon/f_tier-1-2",
       "tab": "tables",
       "mode": null,
-      "rows": 250,
+      "rows": 255,
       "printCards": 0,
       "picked": [
         "tier:1",
         "tier:2"
       ],
-      "count": "250 из 516"
+      "count": "255 из 527"
     }
   },
   {
@@ -579,7 +634,7 @@
       "picked": [
         "tier:A"
       ],
-      "count": "1 из 516"
+      "count": "1 из 527"
     }
   },
   {
@@ -649,7 +704,7 @@
         "tier:1",
         "cls:phy"
       ],
-      "count": "70 из 516"
+      "count": "70 из 527"
     }
   },
   {
@@ -659,10 +714,10 @@
       "hash": "#/tables/eq_weapon/f_nosuch-1",
       "tab": "tables",
       "mode": null,
-      "rows": 516,
+      "rows": 527,
       "printCards": 0,
       "picked": [],
-      "count": "516"
+      "count": "527"
     }
   },
   {
@@ -1353,6 +1408,18 @@
     }
   },
   {
+    "hash": "#/roll/mt",
+    "why": "the old id of #/roll/mighty_treasures, read as it without rewriting the address",
+    "resolves": {
+      "hash": "#/roll/mt",
+      "tab": "roll",
+      "mode": "#/roll/mighty_treasures",
+      "rows": 0,
+      "printCards": 0,
+      "picked": []
+    }
+  },
+  {
     "hash": "#/roll/community",
     "why": "the old id of #/roll/community_items, read as it without rewriting the address",
     "resolves": {
@@ -1595,6 +1662,19 @@
       "printCards": 0,
       "picked": [],
       "count": "42"
+    }
+  },
+  {
+    "hash": "#/tables/mt",
+    "why": "the old id of #/tables/mighty_treasures, read as it without rewriting the address",
+    "resolves": {
+      "hash": "#/tables/mt",
+      "tab": "tables",
+      "mode": null,
+      "rows": 28,
+      "printCards": 0,
+      "picked": [],
+      "count": "28"
     }
   },
   {

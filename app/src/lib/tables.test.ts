@@ -11,7 +11,7 @@ import {
 import { dict } from './dict.js';
 import { TABLE_IDS, type TableId } from './types.js';
 
-describe('the seventeen groups', () => {
+describe('the eighteen groups', () => {
   it('together cover every table id exactly once', () => {
     const all = TABLE_GROUPS.flatMap((g) => g.subs);
     expect([...all].sort()).toEqual([...TABLE_IDS].sort());
@@ -38,6 +38,7 @@ describe('the seventeen groups', () => {
       'vh',
       'fa',
       'ff',
+      'mt',
       'hb'
     ]);
   });
@@ -76,7 +77,7 @@ describe('the tables page groups', () => {
     expect([...all].sort()).toEqual([...TABLE_IDS].sort());
   });
 
-  it('put the twelve supplement books under one chip, between the alternate tables and equipment', () => {
+  it('put the thirteen supplement books under one chip, between the alternate tables and equipment', () => {
     expect(TABLE_NAV.map((g) => g.id)).toEqual([
       'core',
       'hnf',
@@ -101,7 +102,8 @@ describe('the tables page groups', () => {
       'lr',
       'vh',
       'fa',
-      'ff'
+      'ff',
+      'mt'
     ]);
   });
 

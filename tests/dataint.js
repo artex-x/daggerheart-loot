@@ -22,7 +22,7 @@ ALL.forEach((x) => {
   ok(!byId[x.id], 'duplicate id: ' + x.id);
   byId[x.id] = x;
 });
-ok(ALL.length === 1671, 'records are not 1671, but ' + ALL.length);
+ok(ALL.length === 1699, 'records are not 1699, but ' + ALL.length);
 /* Vault of Ages numbers its cards by book volume and section, not straight
    through: voa2_a1 - volume two, first artifact. Links, filenames and list
    codes all hang on id, so the book's own scheme is different but just as
@@ -60,7 +60,8 @@ ALL.forEach((x) => {
       'lr',
       'vh',
       'fa',
-      'ff'
+      'ff',
+      'mt'
     ].indexOf(x.src) >= 0,
     x.id + ': unknown src ' + x.src
   );
@@ -71,12 +72,15 @@ ALL.forEach((x) =>
     x.id + ': a realm off mwt, or mwt with none'
   )
 );
-/* A Pistolheart record names the volume it is printed in; no other record carries one. */
+/* A Pistolheart or Mighty Treasures record names the volume it is printed in; no other
+   record carries one. */
+const VOLUMES = { ph: [1, 2, 3], mt: [1, 2] };
 ALL.forEach((x) => {
+  const volumes = Object.hasOwn(VOLUMES, x.src) ? VOLUMES[x.src] : null;
   ok(
-    (x.src === 'ph') === (x.vol !== undefined) &&
-      (x.vol === undefined || [1, 2, 3].includes(x.vol)),
-    x.id + ': a volume off ph, ph with none, or an unknown volume ' + x.vol
+    (volumes !== null) === (x.vol !== undefined) &&
+      (x.vol === undefined || volumes.includes(x.vol)),
+    x.id + ': a volume off ph and mt, one of them with none, or an unknown volume ' + x.vol
   );
 });
 

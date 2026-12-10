@@ -320,6 +320,19 @@ describe('the whole-table supplements over the real data', () => {
     expect(heading('Чудесная Бумажная Лента')).toBeInTheDocument();
   });
 
+  it('rolls Mighty Treasures over 28 entries, a weapon at 1 and the last at 28', async () => {
+    open('#/roll/mt');
+    expect(screen.getByRole('button', { name: 'Бросить 1-28' })).toBeInTheDocument();
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+    cleanup();
+    await typed('#/roll/mt', '1');
+    expect(heading('Расплавленный Клинок')).toBeInTheDocument();
+    cleanup();
+    await typed('#/roll/mt', '30');
+    expect(field().value).toBe('28');
+    expect(heading('Фляга Путника')).toBeInTheDocument();
+  });
+
   it('rolls Formidable Flasks a d6 inside each family: a basic flask at 1, All In at 6', async () => {
     open('#/roll/ff');
     expect(screen.getByRole('button', { name: 'Бросить d6' })).toBeInTheDocument();

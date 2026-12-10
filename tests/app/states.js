@@ -6552,7 +6552,7 @@ async function showLongestTitle(page, d, parts) {
   return best.name;
 }
 
-/** 89. The fifteen roll pages share one layout (docs/specs/FEATURES.md, "Rolling"): at 761 px the
+/** 89. The sixteen roll pages share one layout (docs/specs/FEATURES.md, "Rolling"): at 761 px the
  *  heading, the pin and the help share one line; up to 760 px the heading is read, not drawn,
  *  the picker row (the mode picker, «Ещё») comes first and the results line holds «Бросок N»
  *  and «Настроить»; «Ещё» holds the pin and the help; the dice are
@@ -6710,7 +6710,7 @@ async function rollPageLayout() {
         );
       }
 
-      /* The mode sheet: the picker opens fifteen links, Escape returns the focus. */
+      /* The mode sheet: the picker opens sixteen links, Escape returns the focus. */
       if (width === 360) {
         await d.open('#/roll/vault_of_ages', { lang });
         await d.click(
@@ -6726,7 +6726,7 @@ async function rollPageLayout() {
         });
         ok(
           sheet.title === (lang === 'en' ? 'Roll' : 'Бросок') &&
-            sheet.links === 15 &&
+            sheet.links === 16 &&
             sheet.current === (lang === 'en' ? '/en' : '') + '/roll/vault_of_ages',
           at + lang + ': the mode sheet - ' + JSON.stringify(sheet)
         );
@@ -7243,6 +7243,7 @@ const NAV_TABLES = [
   'vh',
   'fa',
   'ff',
+  'mt',
   'eq_weapon',
   'eq_secondary',
   'eq_armor',
@@ -8788,61 +8789,68 @@ async function listPageLayout() {
 const DESC = '.row-main:not(.full) .rt > span:not(.rh):not(.rstats)';
 
 /** Reads every drawn row's text box on the page once the rows stop drawing. */
-function rowTextOf(page) {
-  return page.evaluate(async (DESC) => {
-    await document.fonts.ready;
-    for (let i = 0; i < 60 && document.querySelector('[data-drawing]'); i++)
-      await new Promise((r) => setTimeout(r, 100));
-    scrollTo(0, 0);
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-    const out = { described: 0, clamped: 0, capped: [], freeCut: 0, hOver: 0, wrapBreak: 0 };
-    out.partial = 0;
-    out.lineHeights = [];
-    out.names = [];
-    for (const r of document.querySelectorAll('.rows > .row, .lrows > .lrow')) {
-      const rt = r.querySelector('.row-main .rt');
-      if (!rt) continue;
-      const body = r.querySelector('.row-main');
-      const bs = getComputedStyle(body);
-      const cs = getComputedStyle(rt);
-      if (cs.maxWidth !== 'none') out.capped.push(cs.maxWidth);
-      /* A row in the stat columns draws its text left of the first cell (`.rt` is `display:
+function rowTextOf(page, loggedRow = null) {
+  return page.evaluate(
+    async ([DESC, loggedRow]) => {
+      await document.fonts.ready;
+      for (let i = 0; i < 60 && document.querySelector('[data-drawing]'); i++)
+        await new Promise((r) => setTimeout(r, 100));
+      scrollTo(0, 0);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const out = { described: 0, clamped: 0, capped: [], freeCut: 0, hOver: 0, wrapBreak: 0 };
+      out.logged = 0;
+      const loggedRe = loggedRow ? new RegExp(loggedRow) : null;
+      out.partial = 0;
+      out.lineHeights = [];
+      out.names = [];
+      for (const r of document.querySelectorAll('.rows > .row, .lrows > .lrow')) {
+        const rt = r.querySelector('.row-main .rt');
+        if (!rt) continue;
+        const body = r.querySelector('.row-main');
+        const bs = getComputedStyle(body);
+        const cs = getComputedStyle(rt);
+        if (cs.maxWidth !== 'none') out.capped.push(cs.maxWidth);
+        /* A row in the stat columns draws its text left of the first cell (`.rt` is `display:
          contents` there): that cell's left edge is the text's free edge. */
-      const c1 = cs.display === 'contents' ? r.querySelector('.sc.c1') : null;
-      const contentRight = c1
-        ? c1.getBoundingClientRect().left
-        : body.getBoundingClientRect().right - parseFloat(bs.paddingRight);
-      const rtRight = c1 ? c1.getBoundingClientRect().left : rt.getBoundingClientRect().right;
-      if (contentRight - rtRight > 16) out.capped.push('short');
-      const d = r.querySelector(DESC);
-      if (!d) continue;
-      out.described++;
-      const ds = getComputedStyle(d);
-      const lh = parseFloat(ds.lineHeight);
-      out.lineHeights.push(Math.round((lh / parseFloat(ds.fontSize)) * 100) / 100);
-      if (d.scrollWidth > d.clientWidth + 1) out.hOver++;
-      if (/anywhere|break-word/.test(ds.overflowWrap) || ds.wordBreak === 'break-all')
-        out.wrapBreak++;
-      if (d.scrollHeight > d.clientHeight + 1) {
-        out.clamped++;
-        out.names.push(r.querySelector('.rname')?.textContent ?? '');
-        const lines = d.clientHeight / lh;
-        if (Math.abs(lines - Math.round(lines)) > 0.05) out.partial++;
-        /* Cut while free: a clamped box 40 px or more short of its row's content edge,
+        const c1 = cs.display === 'contents' ? r.querySelector('.sc.c1') : null;
+        const contentRight = c1
+          ? c1.getBoundingClientRect().left
+          : body.getBoundingClientRect().right - parseFloat(bs.paddingRight);
+        const rtRight = c1 ? c1.getBoundingClientRect().left : rt.getBoundingClientRect().right;
+        if (contentRight - rtRight > 16) out.capped.push('short');
+        const d = r.querySelector(DESC);
+        if (!d) continue;
+        const logged = !!loggedRe && loggedRe.test(r.dataset.row ?? '');
+        if (!logged) out.described++;
+        const ds = getComputedStyle(d);
+        const lh = parseFloat(ds.lineHeight);
+        out.lineHeights.push(Math.round((lh / parseFloat(ds.fontSize)) * 100) / 100);
+        if (d.scrollWidth > d.clientWidth + 1) out.hOver++;
+        if (/anywhere|break-word/.test(ds.overflowWrap) || ds.wordBreak === 'break-all')
+          out.wrapBreak++;
+        if (d.scrollHeight > d.clientHeight + 1) {
+          if (logged) out.logged++;
+          else out.clamped++;
+          out.names.push(r.querySelector('.rname')?.textContent ?? '');
+          const lines = d.clientHeight / lh;
+          if (Math.abs(lines - Math.round(lines)) > 0.05) out.partial++;
+          /* Cut while free: a clamped box 40 px or more short of its row's content edge,
            the width a cap would take (a multi-paragraph text ends its lines early by
            content, so the text's own last line is no measure). */
-        if (contentRight - d.getBoundingClientRect().right >= 40) out.freeCut++;
+          if (contentRight - d.getBoundingClientRect().right >= 40) out.freeCut++;
+        }
       }
-    }
-    return out;
-  }, DESC);
+      return out;
+    },
+    [DESC, loggedRow]
+  );
 }
 
 /** 106. The Row Text Rule and the Field Measure Rule (DESIGN.md "Components", "Named
  *  Rules"): at 1180, 1440 and 1920 px a row's text takes the free width of its row (no cap),
  *  a clamped description is cut only when it is longer than its clamp, at most 15% of the
- *  described rows clamp (the Vault of Ages rules text and the ten rows of `/s/` are logged
- *  only), whole lines, no sideways cut and no word break, the owner's two rows whole at 1440
+ *  described rows clamp (the Vault of Ages rules text, the ten rows of `/s/` and the `mt`
+ *  weapon rows are logged only), whole lines, no sideways cut and no word break, the owner's two rows whole at 1440
  *  and 1920; the clamp is 3 lines up to 600 px and from 1000 px, 2 between, with a 1.55
  *  line height from 1000 px; the `/s/` tail and its GM note hold no gold; a search box is at
  *  most 720 px from 761 px with its next control right after it. */
@@ -8867,7 +8875,8 @@ async function rowTextAndFieldMeasure() {
         const where = at + id + ' ' + width + ' ' + lang + ': ';
         const { ctx, page } = await openState(id, width, height, lang);
         try {
-          const m = await rowTextOf(page);
+          /* The `mt` weapon rows carry long rules text and are logged, not counted. */
+          const m = await rowTextOf(page, id === '#/tables/eq_weapon' ? '^mt\\d+$' : null);
           const share = m.described ? (100 * m.clamped) / m.described : 0;
           fs.writeSync(
             1,
@@ -8883,7 +8892,9 @@ async function rowTextAndFieldMeasure() {
               m.described +
               ' (' +
               share.toFixed(1) +
-              '%)\n'
+              '%)' +
+              (m.logged ? ' logged ' + m.logged : '') +
+              '\n'
           );
           ok(
             !m.capped.length,

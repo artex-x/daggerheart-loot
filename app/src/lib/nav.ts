@@ -19,7 +19,8 @@ export const SUPPLEMENTS = [
   'roll/lr',
   'roll/vh',
   'roll/fa',
-  'roll/ff'
+  'roll/ff',
+  'roll/mt'
 ] as const satisfies readonly Section[];
 
 /** The three jobs of the header. */
@@ -30,7 +31,7 @@ export function isSupplement(s: Section | null): boolean {
   return s !== null && (SUPPLEMENTS as readonly Section[]).includes(s);
 }
 
-/** Returns whether a section is one of the fifteen roll sections. */
+/** Returns whether a section is one of the sixteen roll sections. */
 export function isRoll(s: Section | null): boolean {
   return s !== null && s.startsWith('roll/');
 }

@@ -37,12 +37,12 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "Проклятые предметы" [pressed=true]
     button "Источник Core" [expanded=true]
     button "Core" [pressed=true]
-    button "и ещё 4" [expanded=false]
+    button "и ещё 5" [expanded=false]
     button "Тёмное сердце Андалурии" [pressed=false]
     button "Материнская Плата" [pressed=false]
     heading "Бросок: ничего" [level=2]
     status ""
-      StaticText "Флейта Транспозиции"
+      StaticText "Одеяло от Призраков"
     StaticText "Нечего бросать"
     StaticText "При этом ранге и источнике ничего нет."
     button "Изменить, что бросить"
@@ -104,7 +104,7 @@ daggerheart.com
 Тёмное сердце Андалурии
 Условия использования
 Установить как приложение
-и ещё 4
+и ещё 5
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
@@ -141,12 +141,12 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "Cursed objects" [pressed=true]
     button "Source Core" [expanded=true]
     button "Core" [pressed=true]
-    button "and 4 more" [expanded=false]
+    button "and 5 more" [expanded=false]
     button "Dark Heart of Andaluria" [pressed=false]
     button "Motherboard" [pressed=false]
     heading "Roll: nothing" [level=2]
     status ""
-      StaticText "Flute of Transposition"
+      StaticText "Ghostproof Blanket"
     StaticText "Nothing to roll"
     StaticText "Nothing matches this tier and source."
     button "Change what to roll"
@@ -206,5 +206,5 @@ The Last Round Table
 Vault of Ages
 Whole catalog
 Wondrous Environments
-and 4 more
+and 5 more
 daggerheart.com

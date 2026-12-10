@@ -1,11 +1,11 @@
 # Daggerheart Loot Generator
 
-> A bilingual (Russian/English) loot reference and roller for Daggerheart: 1671
+> A bilingual (Russian/English) loot reference and roller for Daggerheart: 1699
 > records covering items, consumables, weapons and armor from the Core Set,
 > Hope & Fear, Wondrous Environments, the Dread GM Toolbox, Vault of Ages, The
 > Dragon's Vault, Arazo's Artifacts, Many Worlds Tavern, Pistolheart, The Last Round
 > Table, Escape the Veiled Halls, Fitzgibbon's Antiques & Oddities, Formidable
-> Flasks and community items. Static site
+> Flasks, Mighty Treasures and community items. Static site
 > with an optional account (Google or Discord sign-in), a public read API
 > ("The read API (v1)" below) and an MCP endpoint over it ("The MCP endpoint"
 > below); both write nothing.
@@ -53,7 +53,7 @@ Five things trip agents up here, in order of how often:
    build `/l/` links: that format stopped opening on 2026-10-26.
 
 Start with `catalog-index.csv`: one row per record, every column of
-`catalog.csv` but the two texts and the page link, under 200 KB. It holds 1671
+`catalog.csv` but the two texts and the page link, under 200 KB. It holds 1699
 records, the rows of `catalog.csv`; if your tool returns fewer, it cut the
 file: read the rest in parts or filter its rows by column. Pick the ids there, then read a record's text on its page,
 `i/en/<id>` or `i/<id>` (the page is the app; it holds the record's plain text
@@ -78,12 +78,12 @@ text, not the rules those items refer to.
   order, columns `id, kind, source, name_ru, name_en, tier, rarity, roll,
   class, trait, range, damage, burden, armor_score, thresholds, crafts_into,
   community, realm, volume, family`.
-- [catalog.csv](https://daggerheart-loot.pages.dev/catalog.csv) — 1671
+- [catalog.csv](https://daggerheart-loot.pages.dev/catalog.csv) — 1699
   rows, one per record. Columns: `id, kind, source, name_ru, name_en, tier,
   rarity, roll, class, trait, range, damage, burden, armor_score, thresholds,
   crafts_into, community, url, text_ru, text_en, realm, volume, family`. `realm`
   names a Many Worlds Tavern record's realm in English, `volume` a Pistolheart
-  record's volume number and `family` a Formidable Flasks record's part in English;
+  or Mighty Treasures record's volume number and `family` a Formidable Flasks record's part in English;
   each is empty elsewhere. `roll` is the record's number in its
   own table, and empty on an upgrade line's rungs: a line rolls once, at its
   head. A set member's `text_ru`
@@ -137,10 +137,10 @@ example: `***Grappling:*** On a successful attack, you can **spend a Hope** to
 Stress") or that a sentence only mentions ("when you would spend a Hope") stays
 plain.
 
-## The fourteen sources, and when to reach for each
+## The fifteen sources, and when to reach for each
 
 `source` is not decoration on the record — it is the best single predictor of
-whether a thing will fit the table you are furnishing. The fourteen sets are not
+whether a thing will fit the table you are furnishing. The fifteen sets are not
 interchangeable, and mixing them without saying so is how a selection goes
 wrong.
 
@@ -160,6 +160,7 @@ wrong.
 | `Escape the Veiled Halls` | 15 | A third-party one-shot adventure's loot as one flat list: 7 items and 8 consumables, mostly potions, rolled 1-15. | You run the adventure, or want small one-session rewards. |
 | `Fitzgibbon's Antiques & Oddities` | 36 | Two third-party volumes of an antique shop's curios: 18 items, 14 consumables and 4 primary weapons, stats as printed, rolled 1-36 as one flat list: `fa1`-`fa18` are Volume 1, `fa19`-`fa36` Volume 2. Four consumables grant a Transformation, whose rule card is in `refs`. Product pages: [Volume 1](https://heartofdaggers.com/products/fitzgibbons-antiques-oddities-vol-1/), [Volume 2](https://heartofdaggers.com/products/fitzgibbons-antiques-oddities-vol-2/). | A shop, an attic or a collector's hoard, or small utility magic. |
 | `Formidable Flasks` | 42 | Two third-party Honey Roll supplements of potions, all consumables, in seven parts of six: the six basic flasks of the one-page table (`ff1`-`ff6`, each card a roll line and six effects as `- 1:` to `- 6:` lines; roll a d6 on it) and 36 named flasks in six families of Volume 2 (`ff7`-`ff42`). A record's `family` names its part (`types`, `hearth`, `wild`, `shadow`, `storm`, `dream`, `gambler`); the roll is the printed d6 inside the family. The Volume 2 flasks carry two rule cards in `refs`: brewing, and Fearbrewed side effects. Product pages: [Formidable Flasks](https://heartofdaggers.com/products/formidable-flasks/), [Formidable Flasks and How to Brew Them](https://heartofdaggers.com/products/formidable-flasks-and-how-to-brew-them/). | Potions for any party, a brewer character, or a quick 2d6 find. |
+| `Mighty Treasures` | 28 | Two third-party volumes by one author: 13 items, 11 weapons and 4 armors, stats as printed, rolled 1-28 in book order: `mt1`-`mt15` are Volume 1, `mt16`-`mt28` Volume 2, and a record's `vol` names its volume. The conditions the items bring are defined in their own text. Product pages: [Volume 1](https://heartofdaggers.com/products/mighty-treasures-volume-1/), [Volume 2](https://heartofdaggers.com/products/mighty-treasures-volume-2/). | A mixed hoard of magic gear, or a signature weapon or armor with a feature of its own. |
 | `Community` | 90 | Community Magic Items, a fan-made set from the community spreadsheet. Unplaytested — treat it as homebrew. | The GM asked for it, or nothing else fits. Say where it came from. |
 
 Three practical consequences:
@@ -169,7 +170,7 @@ Three practical consequences:
   written by Darrington Press.
 - **Equipment lives in `Core`, `Hope & Fear`, `Campaign Frames`,
   `The Dragon's Vault`, `Arazo's Artifacts`, `Many Worlds Tavern`, `Pistolheart`,
-  `The Last Round Table` and `Fitzgibbon's Antiques & Oddities`.** Wondrous Environments, Dread GM Toolbox and
+  `The Last Round Table`, `Fitzgibbon's Antiques & Oddities` and `Mighty Treasures`.** Wondrous Environments, Dread GM Toolbox and
   Vault of Ages carry a few pieces each. A question about weapons or armor
   has no answer in Community items — do not go looking there.
 - **`Campaign Frames` is the one to filter out by default.** Its entries look
@@ -264,19 +265,19 @@ new links as paths.
   `/roll/community_items`; `/roll/many_worlds_tavern` (a realm, then a roll
   inside it); `/roll/pistolheart`; `/roll/last_round_table`;
   `/roll/escape_the_veiled_halls`; `/roll/fitzgibbons_antiques_and_oddities`;
-  `/roll/formidable_flasks` (a family, then a d6 inside it)
+  `/roll/formidable_flasks` (a family, then a d6 inside it); `/roll/mighty_treasures`
 - `/tables/<table>` — `core_item`, `core_consumable`, `hope_and_fear_item`,
   `hope_and_fear_consumable`, `wondrous_environments`, `dread_gm_toolbox`,
   `vault_of_ages`, `dragons_vault`, `arazos_artifacts`, `community_items`,
   `many_worlds_tavern`, `pistolheart`, `last_round_table`,
   `escape_the_veiled_halls`, `fitzgibbons_antiques_and_oddities`,
-  `formidable_flasks`, `other_starting`, `other_frames`, `eq_weapon`,
+  `formidable_flasks`, `mighty_treasures`, `other_starting`, `other_frames`, `eq_weapon`,
   `eq_secondary`, `eq_armor`, and `homebrew`: `/tables/homebrew` is a
   signed-in GM's own items; signed out it asks to sign in
 - Old ids: `/roll/wondrous`, `/roll/dread`, `/roll/voa`, `/roll/dv`,
   `/roll/arazo`, `/roll/community`, `/roll/mwt`, `/roll/ph`, `/roll/lr`, `/roll/vh`,
-  `/roll/fa`, `/roll/ff` and the tables `hnf_item`, `hnf_consumable`, `wondrous`, `dread`, `voa`, `dv`,
-  `arazo`, `community`, `mwt`, `ph`, `lr`, `vh`, `fa`, `ff`. An old id still opens the same page; the address is not rewritten.
+  `/roll/fa`, `/roll/ff`, `/roll/mt` and the tables `hnf_item`, `hnf_consumable`, `wondrous`, `dread`, `voa`, `dv`,
+  `arazo`, `community`, `mwt`, `ph`, `lr`, `vh`, `fa`, `ff`, `mt`. An old id still opens the same page; the address is not rewritten.
   Build new links with the ids above. Filter values keep the old keys
   (`src-dread`, `src-community`), and the filter keys below name a table by
   its old id
@@ -288,7 +289,7 @@ new links as paths.
   (`item`/`consumable`/`equip`), plus `tier` on `voa` (`1`–`4`, `A`, `C`),
   `frame` on `other_frames`, `comm` on `community`, `realm` on `mwt`
   (`sporopolis`, `wagerwood`, `warrens`, `godsvale`, `hornet`, `drome`), `vol` on `ph`
-  (`1`, `2`, `3`), `family` on `ff` (`types`, `hearth`, `wild`, `shadow`,
+  (`1`, `2`, `3`) and `mt` (`1`, `2`), `family` on `ff` (`types`, `hearth`, `wild`, `shadow`,
   `storm`, `dream`, `gambler`), `src` and `sect` on
   `homebrew`. On `homebrew` and the equipment tables `src` also takes `hb`, an
   own source key or (`sect`) a section key: these live in one account, so you
@@ -1159,7 +1160,7 @@ curl https://daggerheart-loot.pages.dev/api/v1/file-formats/lists
 - `GET /api/v1/` is the index (`daggerheart-loot/api-index`): the links to
   `openapi.json`, this file, the developer and AI pages and both MCP endpoints,
   the sign-in rules and the limits.
-- `GET /api/v1/rolls` lists the fifteen roll sections, their mode (`std`, `alt`,
+- `GET /api/v1/rolls` lists the sixteen roll sections, their mode (`std`, `alt`,
   `table`, `part` or `set`), parts and limits.
 - `POST /api/v1/rolls/{section}` rolls a section, or resolves a number you type, and
   answers up to four records, or up to `draw_records` on catalog, in the order the app
@@ -1377,7 +1378,7 @@ the SRD 2.0 holds; docs/rights/records.json in the repository names each.
 Wondrous Environments, Dread GM Toolbox, Vault of Ages, The Dragon's Vault, The
 Guide to Arazo's Artifacts, the Many Worlds Tavern card sets, Pistolheart, The
 Last Round Table, Escape the Veiled Halls, Fitzgibbon's Antiques & Oddities,
-Formidable Flasks, Community Magic Items, the Alternate
+Formidable Flasks, Mighty Treasures, Community Magic Items, the Alternate
 Loot & Consumable Tables and any Core, Hope & Fear or campaign frame record that
 the SRD 2.0 does not hold are not covered by that license; their text belongs to
 its rights holders.

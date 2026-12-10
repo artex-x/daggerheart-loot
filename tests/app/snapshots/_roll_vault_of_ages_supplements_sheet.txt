@@ -1,6 +1,6 @@
 # #/roll/vault_of_ages ~ supplements sheet
 # route: #/roll/vault_of_ages
-# why: from 761 px «Дополнения» opens the same sheet, centered: the title «Бросок», the two own modes, the caption and twelve supplements, Vault of Ages current
+# why: from 761 px «Дополнения» opens the same sheet, centered: the title «Бросок», the two own modes, the caption and thirteen supplements, Vault of Ages current
 
 ## ru :: tree
 RootWebArea "Vault of Ages - Генератор лута Daggerheart" [url=/roll/vault_of_ages]
@@ -22,6 +22,7 @@ RootWebArea "Vault of Ages - Генератор лута Daggerheart" [url=/roll
     link "Escape the Veiled Halls" [url=/roll/escape_the_veiled_halls]
     link "Fitzgibbon's Antiques & Oddities" [url=/roll/fitzgibbons_antiques_and_oddities]
     link "Formidable Flasks" [url=/roll/formidable_flasks]
+    link "Mighty Treasures" [url=/roll/mighty_treasures]
 
 ## ru :: controls
 ?Об этой книге
@@ -33,6 +34,7 @@ Escape the Veiled Halls
 Fitzgibbon's Antiques & Oddities
 Formidable Flasks
 Many Worlds Tavern
+Mighty Treasures
 Pistolheart
 RU
 The Dragon's Vault
@@ -87,6 +89,7 @@ RootWebArea "Vault of Ages - Daggerheart Loot Generator" [url=/en/roll/vault_of_
     link "Escape the Veiled Halls" [url=/en/roll/escape_the_veiled_halls]
     link "Fitzgibbon's Antiques & Oddities" [url=/en/roll/fitzgibbons_antiques_and_oddities]
     link "Formidable Flasks" [url=/en/roll/formidable_flasks]
+    link "Mighty Treasures" [url=/en/roll/mighty_treasures]
 
 ## en :: controls
 ?About this book
@@ -106,6 +109,7 @@ Formidable Flasks
 Install as an app
 LootDaggerheart
 Many Worlds Tavern
+Mighty Treasures
 More
 One higher
 One lower

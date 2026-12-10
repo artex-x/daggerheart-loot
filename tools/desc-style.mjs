@@ -35,7 +35,10 @@ export const STRUCK = new Set([]);
 /** Lines whose head is a label that the length rule misses, `id:lang:line`. */
 export const LABELS = new Set([
   /* "Curse - Feed the Blade" has five words; the Russian line is labeled. */
-  'dve38:en:2'
+  'dve38:en:2',
+  /* "A little bit of luck" and "The mind is the bow" have five words. */
+  'mt24:en:1',
+  'mt25:en:1'
 ]);
 
 /** Stat lines of a beastform or transformation card: a stat, not a feature name. */
@@ -69,6 +72,7 @@ export const FEATURE_CONDITIONS = [
     ru: ['Пылать', 'Пылает', 'Объятыми пламенем', 'Объято пламенем'],
     src: 'hc35, set ember-spark; SRD p. 83'
   },
+  { en: ['Awakened'], ru: ['Пробуждённым', 'Пробуждён'], src: 'mt13' },
   { en: ['Awed'], ru: ['В Трепете'], src: 'dv10' },
   { en: ['Bleeding'], ru: ['Кровоточить', 'Кровоточащего'], src: 'dve37' },
   {
@@ -77,6 +81,7 @@ export const FEATURE_CONDITIONS = [
     src: 'dv20, dve22, fa25'
   },
   { en: ['Chilled'], ru: ['Охлаждённой', 'Охлаждена'], src: 'dve11; SRD p. 144' },
+  { en: ['Compelled'], ru: ['Принуждёнными', 'Принуждены'], src: 'mt9' },
   {
     en: ['Corrupt', 'Corrupted'],
     ru: ['Осквернить', 'Осквернённое', 'Осквернённые'],
@@ -107,14 +112,18 @@ export const FEATURE_CONDITIONS = [
   /* The Russian text names it with the noun «Метка»; overrides take those uses. */
   { en: ['Marked'], ru: [], src: 'voa2_t2e, voa3_t4d; SRD p. 9' },
   { en: ['Paranoid'], ru: ['Параноидальной', 'Параноидальна'], src: 'voa2_t4e; SRD p. 132' },
+  { en: ['Poisoned'], ru: ['Отравленной', 'Отравлена', 'Отравлен'], src: 'mt19' },
   {
     en: ['Rope', 'Roped'],
     ru: ['Заарканить', 'Заарканенная', 'Заарканенной'],
     src: 'f49, f50, f51, f52; SRD p. 197'
   },
   { en: ['Sapped'], ru: ['Обессиленной'], src: 'aa74, aa75, aa76, aa77' },
+  { en: ['Scorched'], ru: ['Опалёнными', 'Опалены', 'Опалённые'], src: 'mt1' },
   { en: ['Seduced'], ru: ['Соблазнённой', 'Соблазнённая'], src: 'voa3_t4e' },
+  { en: ['Shattered'], ru: ['Расколотой', 'Расколота'], src: 'mt2' },
   { en: ['Slowed'], ru: ['Замедлен'], src: 'dve66; SRD p. 110' },
+  { en: ['Smitten'], ru: ['Покаранными', 'Покарана'], src: 'mt18' },
   {
     en: ['Stun', 'Stunned'],
     ru: [
@@ -357,7 +366,63 @@ export const OVERRIDES = [
     n: 1,
     as: 'bold',
     why: 'the price of the move: "Mark 2 Stress, and all other party members clear a Stress"'
-  }))
+  })),
+  /* The wielder pays by choice in these Mighty Treasures texts; the subject is "they". */
+  ...[
+    ['mt8', 'spend 2 Hope', 'потратить 2 Надежды'],
+    ['mt10', 'spend 1 Hope', 'потратить 1 Надежду'],
+    ['mt14', 'spend 1 Hope', 'потратить 1 Надежду'],
+    ['mt21', 'mark 2 Armor Slots', 'отметить 2 Ячейки Брони'],
+    ['mt23', 'mark a Stress', 'отметить Стресс'],
+    ['mt24', 'mark a Stress', 'отметить Стресс'],
+    ['mt26', 'spend a Hope', 'потратить Надежду']
+  ].flatMap(([id, en, ru]) =>
+    ['en', 'ru'].map((lang) => ({
+      id,
+      lang,
+      rule: 'cost',
+      text: lang === 'en' ? en : ru,
+      n: 1,
+      as: 'bold',
+      why: "the wielder pays by choice; the subject is 'they'"
+    }))
+  ),
+  {
+    id: 'mt1',
+    lang: 'en',
+    rule: 'condition',
+    text: 'scorched',
+    n: 1,
+    as: 'italic',
+    why: 'the Scorched condition, which the RU text capitalizes («Опалёнными»)'
+  },
+  {
+    id: 'mt5',
+    lang: 'ru',
+    rule: 'cost',
+    text: 'потратить любое количество Надежды',
+    n: 1,
+    as: 'bold',
+    why: 'an option for an effect, as cc21: «отметить Стресс, чтобы потратить любое количество Надежды и ...»'
+  },
+  {
+    id: 'mt27',
+    lang: 'en',
+    rule: 'condition',
+    text: 'Rope',
+    n: 1,
+    as: 'plain',
+    why: 'the item name "The Living Rope", not the Roped condition'
+  },
+  {
+    id: 'mt11',
+    lang: 'en',
+    rule: 'condition',
+    text: 'restrained',
+    n: 1,
+    as: 'italic',
+    why: 'the Restrained condition, which the RU text capitalizes («Обездвиженными»)'
+  }
 ];
 
 /** The records whose EN and RU markup shapes differ on purpose, with the reason. */
@@ -469,9 +534,10 @@ function wordsRe(words, lang) {
 const CONDITION_RE = { en: wordsRe(CONDITIONS.en, 'en'), ru: wordsRe(CONDITIONS.ru, 'ru') };
 
 /** Returns whether a record's text names its properties, as a catalog book does:
- *  equipment, Vault of Ages, Arazo's Artifacts, Many Worlds Tavern and The Last Round Table. */
+ *  equipment, Vault of Ages, Arazo's Artifacts, Many Worlds Tavern, The Last Round Table
+ *  and Mighty Treasures. */
 export function isLabelled(record) {
-  return !!record.eq || ['voa', 'arazo', 'mwt', 'lr'].includes(record.src);
+  return !!record.eq || ['voa', 'arazo', 'mwt', 'lr', 'mt'].includes(record.src);
 }
 
 /** Returns the label of a line by the rule the app used before 2026-10-15

@@ -41,7 +41,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Все" [pressed=true]
       button "1" [pressed=false]
       button "2" [pressed=false]
-      ... button x11 of 15 same-shape siblings elided
+      ... button x12 of 16 same-shape siblings elided
       StaticText "ИСТОЧНИК"
       button "Все" [pressed=true]
       StaticText "УЛУЧШЕНИЯ И УНИКАЛЬНЫЕ"
@@ -49,7 +49,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Есть улучшение" [pressed=false]
       button "Уникальные" [pressed=false]
     heading "Ранг 1" [level=2]
-    ... button x120 of 124 same-shape siblings elided
+    ... button x124 of 128 same-shape siblings elided
     heading "Ранг 2" [level=2]
     heading "Ранг 3" [level=2]
     heading "Ранг 4" [level=2]
@@ -75,6 +75,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 17Одеяния Повелителя ТруповУникальноеVault of AgesПороги 9/19 · ... [namelen=396 namehash=23841db9]
 19Латный Доспех ДемоностражаУникальноеVault of AgesПороги 17/44 ... [namelen=312 namehash=66ef5ca8]
 2
+21Железный БастионУникальноеMighty TreasuresПороги 11/22 · Броня... [namelen=379 namehash=7612b755]
 24Кожаный Доспех Чёрной ШляпыУникальноеPistolheartПороги 6/12 · ... [namelen=188 namehash=b8c1a380]
 24Панцирь Подземного ОбитателяУникальноеVault of AgesПороги 10/2... [namelen=246 namehash=287a2628]
 25Кольчуга из Змиевой ЧешуиArazo's ArtifactsПороги 7/15 · Броня ... [namelen=216 namehash=a413c45f]
@@ -94,8 +95,11 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 5Панцирь ТаранаУникальноеОплот ШершнейПороги 18/48 · Броня 6Бычь... [namelen=178 namehash=472d84fd]
 6Гибкие ЛатыУникальноеОплот ШершнейПороги 10/25 · Броня 4Гибкое:... [namelen=107 namehash=e40c9621]
 6Кожаный Доспех ПерфекционистаУникальноеЛес ПариПороги 7/16 · Бр... [namelen=212 namehash=93e788d2]
+7Оберег ЧемпионаУникальноеMighty TreasuresПороги 11/27 · Броня 5... [namelen=229 namehash=0fe4af88]
 8Грибной Кожаный ДоспехУникальноеСпорополисПороги 12/30 · Броня ... [namelen=161 namehash=829f3f85]
 8Латы СилачаУникальноеВоюющие НорыПороги 10/25 · Броня 5Безрукав... [namelen=104 namehash=9ff7c54b]
+8Мантия ПроводникаУникальноеMighty TreasuresПороги 7/16 · Броня ... [namelen=356 namehash=fad9c4e6]
+9Доспех ВладычестваУникальноеMighty TreasuresПороги 9/20 · Броня... [namelen=591 namehash=e9bc1612]
 ?Об этих данных
 API
 Arazo's Artifacts
@@ -103,6 +107,7 @@ Core
 EN
 Hope & Fear
 Many Worlds Tavern
+Mighty Treasures
 Pistolheart
 RU
 The Dragon's Vault
@@ -268,7 +273,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_armor]
       button "All" [pressed=true]
       button "1" [pressed=false]
       button "2" [pressed=false]
-      ... button x11 of 15 same-shape siblings elided
+      ... button x12 of 16 same-shape siblings elided
       StaticText "SOURCE"
       button "All" [pressed=true]
       StaticText "UPGRADES AND UNIQUES"
@@ -276,7 +281,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_armor]
       button "Upgradable" [pressed=false]
       button "Unique" [pressed=false]
     heading "Tier 1" [level=2]
-    ... button x120 of 124 same-shape siblings elided
+    ... button x124 of 128 same-shape siblings elided
     heading "Tier 2" [level=2]
     heading "Tier 3" [level=2]
     heading "Tier 4" [level=2]
@@ -302,6 +307,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_armor]
 17Corpse Lord's RaimentsUniqueVault of AgesThresholds 9/19 · Arm... [namelen=346 namehash=64584337]
 19Demonguard PlatemailUniqueVault of AgesThresholds 17/44 · Armo... [namelen=287 namehash=53c780ad]
 2
+21Iron BulwarkUniqueMighty TreasuresThresholds 11/22 · Armor 8Ve... [namelen=385 namehash=3a87eb7b]
 24Black Hat LeathersUniquePistolheartThresholds 6/12 · Armor 3Tu... [namelen=147 namehash=427dbc69]
 24Underdweller CarapaceUniqueVault of AgesThresholds 10/22 · Arm... [namelen=225 namehash=2008d8b1]
 25Boreworm PlateUniquePistolheartThresholds 11/24 · Armor 5Sand ... [namelen=175 namehash=f5305792]
@@ -321,8 +327,11 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_armor]
 5Charger's CarapaceUniqueHornet HoldThresholds 18/48 · Armor 6Bu... [namelen=162 namehash=7f27326a]
 6Flexible PlateUniqueHornet HoldThresholds 10/25 · Armor 4Flexib... [namelen=111 namehash=d5440a5a]
 6Perfectionist's LeathersUniqueWagerwoodThresholds 7/16 · Armor ... [namelen=210 namehash=73e340e3]
+7Champion's WardUniqueMighty TreasuresThresholds 11/27 · Armor 5... [namelen=236 namehash=068c6bb4]
+8Channeller's RobeUniqueMighty TreasuresThresholds 7/16 · Armor ... [namelen=295 namehash=4a810a19]
 8Fungal LeathersUniqueSporopolisThresholds 12/30 · Armor 6The nu... [namelen=153 namehash=daea3979]
 8Gunshow PlateUniqueWarrin' WarrensThresholds 10/25 · Armor 5Arm... [namelen=118 namehash=f4f014bb]
+9Dominion ArmorUniqueMighty TreasuresThresholds 9/20 · Armor 4Re... [namelen=528 namehash=ce29b8f4]
 ?About this data
 AI assistants
 API
@@ -415,6 +424,7 @@ List
 LootDaggerheart
 Mage RobesHope & FearThresholds 4/10 · Armor 2Enchanted: Gain a ... [namelen=126 namehash=0af1681c]
 Many Worlds Tavern
+Mighty Treasures
 Monett's CloakUniqueThresholds 16/39 · Armor 6Magic: You can't m... [namelen=108 namehash=a2afdb8a]
 Open on start
 Other

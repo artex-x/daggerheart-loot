@@ -1041,8 +1041,8 @@ ok(
   'equipment grew a new kind: ' + Object.keys(BY_T).join()
 );
 ok(
-  EVERY_EQ.length === L.eq.length + 401,
-  'equipment outside the two base books is not 401, but ' + (EVERY_EQ.length - L.eq.length)
+  EVERY_EQ.length === L.eq.length + 416,
+  'equipment outside the two base books is not 416, but ' + (EVERY_EQ.length - L.eq.length)
 );
 /* Every piece of equipment must carry a tier. Wondrous's is derived from the
    book: the "Loot items by environment" table ties an item to a location,
@@ -1231,7 +1231,7 @@ fs.readdirSync(libDir)
    text. If the property shows up on a new item and the parser is not
    updated, the count will diverge. */
 const VERSATILE = ALL.filter((x) => x.eq && /Универсальное:/.test(x.rud || ''));
-ok(VERSATILE.length === 18, 'versatile weapons became ' + VERSATILE.length + ', not 18');
+ok(VERSATILE.length === 19, 'versatile weapons became ' + VERSATILE.length + ', not 19');
 ok(
   VERSATILE.every((x) => x.eq.alt),
   'versatile weapon is missing a parsed second stat set: ' +
@@ -1752,6 +1752,9 @@ const OUTSIDE = [
   'Pistolheart',
   'The Last Round Table',
   'Escape the Veiled Halls',
+  "Fitzgibbon's Antiques & Oddities",
+  'Formidable Flasks',
+  'Mighty Treasures',
   'Community Magic Items',
   'Alternate Loot & Consumable Tables'
 ];
@@ -3077,6 +3080,73 @@ ok(
   !!ffRow && ffRow[idx.family] === "Gambler's Brews",
   "catalog.csv: ff40 is not in Gambler's Brews"
 );
+
+console.log('Mighty Treasures');
+/* One pool of 28 in book order over two volumes, the id number the roll, sectioned by `vol`;
+   the 15 weapons and armor keep their printed tier and stats; no rarity, no item tier
+   (docs/decisions, 2026-12-09). */
+const mt = L.items.mt;
+ok(mt.length === 28, 'items.mt is not 28, but ' + mt.length);
+ok(
+  mt.every((x, i) => x.id === 'mt' + (i + 1) && x.roll === i + 1 && x.vol === (i < 15 ? 1 : 2)),
+  'items.mt is not mt1..mt28 with rolls 1..28, Volume 1 to mt15 and Volume 2 after it'
+);
+ok(
+  mt.filter((x) => x.kind === 'item' && !x.eq).length === 13 &&
+    mt.filter((x) => x.kind === 'equip' && x.eq).length === 15,
+  'items.mt is not 13 items and 15 pieces of equipment'
+);
+ok(
+  mt.every((x) =>
+    ['tier_printed', 'tier', 'rarity', 'print_rarity', 'refs', 'note', 'links'].every(
+      (k) => !(k in x)
+    )
+  ),
+  'items.mt ships a working field, a rarity, an item tier or a rule card'
+);
+ok(
+  JSON.stringify(
+    mt
+      .filter((x) => x.eq)
+      .map((x) => [
+        x.id,
+        x.eq.t,
+        x.eq.tier,
+        x.eq.tr || null,
+        x.eq.rg || null,
+        x.eq.dmg || null,
+        x.eq.dt || null,
+        x.eq.bu || null,
+        x.eq.as || null,
+        x.eq.th || null
+      ])
+  ) ===
+    JSON.stringify([
+      ['mt1', 'weapon', 4, 'strength', 'melee', 'd10+11', 'mag', 2, null, null],
+      ['mt2', 'weapon', 2, 'finesse', 'veryclose', 'd10+5', 'phy', 2, null, null],
+      ['mt3', 'weapon', 3, 'knowledge', 'far', 'd6+6', 'mag', 2, null, null],
+      ['mt4', 'weapon', 2, 'agility', 'far', 'd6+6', 'phy', 2, null, null],
+      ['mt5', 'weapon', 2, 'instinct', 'close', 'd8+4', 'mag', 1, null, null],
+      ['mt6', 'weapon', 2, 'finesse', 'far', 'd6+4', 'phy', 1, null, null],
+      ['mt7', 'armor', 3, null, null, null, null, null, 5, [11, 27]],
+      ['mt8', 'armor', 2, null, null, null, null, null, 4, [7, 16]],
+      ['mt9', 'armor', 2, null, null, null, null, null, 4, [9, 20]],
+      ['mt16', 'weapon', 2, 'strength', 'veryfar', 'd6+6', 'phy', 2, null, null],
+      ['mt17', 'weapon', 3, 'finesse', 'far', 'd6+7', 'phy', 1, null, null],
+      ['mt18', 'weapon', 3, 'agility', 'melee', 'd8+10', 'phy', 2, null, null],
+      ['mt19', 'weapon', 3, 'finesse', 'melee', 'd8+7', 'phy', 1, null, null],
+      ['mt20', 'weapon', 4, 'presence', 'far', 'd6+9', 'mag', 2, null, null],
+      ['mt21', 'armor', 2, null, null, null, null, null, 8, [11, 22]]
+    ]),
+  'items.mt equipment is not the 15 pieces with their printed stats'
+);
+ok(
+  JSON.stringify(mt[19].eq.alt) === '{"tr":"presence","rg":"melee","dmg":"d8+6","dt":"mag"}' &&
+    mt.filter((x) => x.eq && x.eq.alt).length === 1,
+  'mt20 alone does not carry its Versatile stats as eq.alt'
+);
+const mtRow = parsed.find((r) => r[idx.id] === 'mt20');
+ok(!!mtRow && mtRow[idx.volume] === '2', 'catalog.csv: mt20 is not in volume 2');
 
 console.log('Vault of Ages Volume 4');
 const voa4ById = Object.fromEntries(

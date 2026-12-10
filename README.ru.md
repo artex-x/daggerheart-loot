@@ -19,7 +19,7 @@
 `pages/en/ai.html`), справочник по API - `pages/developers.html` (на английском
 `pages/en/developers.html`); обе страницы есть в подвале.
 
-Всего 1671 запись - 1290 предметов и расходников плюс 381 единица снаряжения, - у
+Всего 1699 записей - 1318 предметов и расходников плюс 381 единица снаряжения, - у
 каждой название, описание, строка характеристик, если она есть, и картинка.
 Слежки нет; вход в аккаунт необязателен, и без него ничего о вас не попадает
 на сервер.
@@ -56,6 +56,7 @@
 | Escape the Veiled Halls | 1-15 | 1 предмет |
 | Fitzgibbon's Antiques & Oddities | 1-36 | 1 предмет |
 | Formidable Flasks | семейство + 1-6 | 1 предмет |
+| Mighty Treasures | 1-28 | 1 предмет |
 | Вся база | количество 1-10 или 0-10 по типам; ранг, книги, сеттинги, свои предметы | 0-50 результатов, без повторов записи и линейки |
 
 Core и Hope & Fear - это один и тот же бросок Nd12 по таблице 1-60, поэтому
@@ -76,7 +77,7 @@ Core и Hope & Fear - это один и тот же бросок Nd12 по та
 
 **Таблицы** - это все таблицы целиком, включая альтернативные и три таблицы
 снаряжения (оружие, вторичное оружие, броня), у каждой свой поиск и переключение
-списком или сеткой. **Поиск** идёт сразу по 1671 записи: названия,
+списком или сеткой. **Поиск** идёт сразу по 1699 записям: названия,
 описания и характеристики, на обоих языках.
 
 Разделы адресуются напрямую, и у каждого заголовка есть кнопка копирования
@@ -237,6 +238,7 @@ https://daggerheart-loot.pages.dev/i/ci15?v=<версия>
 | `vh` | Escape the Veiled Halls | `vh9` |
 | `fa` | Fitzgibbon's Antiques & Oddities | `fa26` |
 | `ff` | Formidable Flasks | `ff13` |
+| `mt` | Mighty Treasures | `mt20` |
 | `cm` | Предметы сообществ | `cm81` |
 | `f` | Снаряжение фреймов | `f7` |
 | `q` | Снаряжение Core и Hope & Fear | `q26` |
@@ -255,7 +257,8 @@ Loreborne `cm11`-`cm20` и так далее. Many Worlds Tavern идёт по �
 Formidable Flasks идёт `ff1`-`ff42` в порядке книг, по шесть в части: шесть Базовых
 Фляг `ff1`-`ff6`, затем семейства Очажные Варева `ff7`-`ff12`, Дикие, Теневые,
 Грозовые Варева, Варева Сновидений и Азартные Варева `ff37`-`ff42`; бросок - это
-напечатанный d6 внутри семейства.
+напечатанный d6 внутри семейства. Mighty Treasures идёт `mt1`-`mt28` в порядке книг по
+двум томам (`mt1`-`mt15` - том 1), номер в id - это бросок.
 
 Ссылка на собственный предмет, ссылка для доступа к списку, ссылка на набор
 для печати и ссылка на таблицу - карточки на том же хосте
@@ -291,7 +294,7 @@ Formidable Flasks идёт `ff1`-`ff42` в порядке книг, по шес�
 
 Приложение открывается на «Обычных правилах». Кнопка «Открывать при запуске»
 назначает стартовым текущий раздел, повторное нажатие возвращает
-умолчание. Годится любой из шестнадцати разделов и любая таблица по имени. Карточку
+умолчание. Годится любой из девятнадцати разделов и любая таблица по имени. Карточку
 предмета или список назначить нельзя: это снимок, который со временем разойдётся
 с данными.
 
@@ -339,10 +342,10 @@ app/src/styles/       tokens.css и общие стили
 app/index.html        входной документ, собирается в dist/index.html
 data.js               данные: window.LOOT
 card/*.svg            36 векторов для печатных карточек, экспорт из Figma
-img/*.webp            1356 картинок, 640x640, ~35 МБ
+img/*.webp            1384 картинки, 640x640, ~35 МБ
 img/thumb/*.webp      по одной миниатюре 160x160 на картинку, для строк
 og/*.jpg              те же картинки в JPEG для превью ссылок, ~37 МБ
-i/*.html              1671 страница-заглушка на каждом языке с Open Graph разметкой:
+i/*.html              1699 страниц-заглушек на каждом языке с Open Graph разметкой:
                       i/ на русском, i/en/ на английском; их публикует зеркало старого
                       хоста, сайт публикует приложение с той же карточкой (dist/i/);
                       генерируются, не в репозитории
@@ -543,10 +546,10 @@ Wondrous Environments (12), два улучшения Фроствирда, дв
 туда.
 
 Снаряжение лежит не только в `eq`. Одиннадцать записей Wondrous Environments, все 68
-единиц оружия и брони The Dragon's Vault, все 68 единиц Arazo's Artifacts, все 35 единиц Many Worlds Tavern, все 68 единиц Pistolheart, три единицы оружия The Last Round Table, четыре единицы оружия Fitzgibbon's Antiques & Oddities, всё снаряжение фреймов, часть Vault
+единиц оружия и брони The Dragon's Vault, все 68 единиц Arazo's Artifacts, все 35 единиц Many Worlds Tavern, все 68 единиц Pistolheart, три единицы оружия The Last Round Table, четыре единицы оружия Fitzgibbon's Antiques & Oddities, все 15 единиц оружия и брони Mighty Treasures, всё снаряжение фреймов, часть Vault
 of Ages и Dread GM Toolbox несут такой же блок `eq`,
 оставаясь в `items`; фреймы кампаний не образуют таблицу бросков. Три таблицы снаряжения собирают их
-все: основного оружия там 516, вторичного 148, брони 118. До двух книг их сужает
+все: основного оружия там 527, вторичного 148, брони 122. До двух книг их сужает
 фильтр по источнику (239 / 73 / 69).
 
 ## Цвета категорий
@@ -579,6 +582,7 @@ of Ages и Dread GM Toolbox несут такой же блок `eq`,
 | Escape the Veiled Halls | 15 | [Escape the Veiled Halls](https://heartofdaggers.com/products/escape-the-veiled-halls/) | любительский перевод |
 | Fitzgibbon's Antiques & Oddities | 36 | [Fitzgibbon's Antiques & Oddities Volume 1](https://heartofdaggers.com/products/fitzgibbons-antiques-oddities-vol-1/), [2](https://heartofdaggers.com/products/fitzgibbons-antiques-oddities-vol-2/) | любительский перевод; карточки Трансформаций по [daggerheart.su](https://ru.daggerheart.su/transformation) |
 | Formidable Flasks | 42 | [Formidable Flasks](https://heartofdaggers.com/products/formidable-flasks/), [Formidable Flasks and How to Brew Them](https://heartofdaggers.com/products/formidable-flasks-and-how-to-brew-them/) | любительский перевод |
+| Mighty Treasures | 28 | [Mighty Treasures Volume 1](https://heartofdaggers.com/products/mighty-treasures-volume-1/), [2](https://heartofdaggers.com/products/mighty-treasures-volume-2/) | любительский перевод |
 | Предметы сообществ | 90 | [Community Magic Items](https://www.drivethrurpg.com/en/product/558159/community-magic-items-a-daggerheart-compatible-toolkit) | любительский перевод, названия сообществ по [daggerheart.su](https://ru.daggerheart.su/community) |
 | Снаряжение фреймов | 94 | Beast Feast, Colossus, Dark Heart, Motherboard | любительский перевод |
 | Оружие | 239 | Daggerheart SRD, Hope & Fear | Core - [daggerheart.su](https://ru.daggerheart.su/), H&F - таблица сообщества |
@@ -628,7 +632,7 @@ d119 совпадает со степенями свободы, перекос �
 - **Wondrous Environments**, **Dread GM Toolbox**, **Vault of Ages**,
   **The Dragon's Vault**, **The Guide to Arazo's Artifacts**, наборы карточек **Many Worlds Tavern**,
   **Pistolheart**, **The Last Round Table**, **Escape the Veiled Halls**,
-  **Fitzgibbon's Antiques & Oddities**, **Formidable Flasks**,
+  **Fitzgibbon's Antiques & Oddities**, **Formidable Flasks**, **Mighty Treasures**,
   **Community Magic Items**, **Alternate Loot &
   Consumable Tables** и любые записи Core, Hope & Fear и фреймов кампаний,
   которых нет в SRD 2.0, под эту лицензию не подпадают: права на эти тексты

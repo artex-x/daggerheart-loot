@@ -71,6 +71,8 @@ const vecOf = async (page, sel) =>
  * an `openPrint` spec: the retired address's `id[*n]-id` spelling. */
 const NINE = 'ci1-q1-q313-cc1-voa2_a3-q23-w51-q35-di11';
 const LONG = 'voa2_a3-voa2_a1-voa2_c4-voa2_c3-voa2_t4e-voa2_t4d-voa2_c1-voa2_a6-di11';
+/* The nine longest Mighty Treasures cards; mt20 carries two stat strips. */
+const MT_LONG = 'mt1-mt20-mt3-mt18-mt17-mt16-mt2-mt9-mt21';
 /* Six burden marks in the black-and-white head, and one loot card - the same
  * route as `tests/app/inventory.js`'s `DV_SET`. */
 const DV_SET = 'dve19-dve20-dve26-dve30-dve50-dve54-dv14';
@@ -1518,8 +1520,8 @@ const { ok } = rep;
   /* A color card whose picture gave way draws no tag and no name line under a mark it
      draws over the art: the tier band, the burden mark and its label, the armor mark and
      its label (FEATURES.md, "Print"). Rectangles, not tops: the marks sit in the corners. */
-  const crowded = async (where) => {
-    const gaveWay = await page.$$eval('.pcard:not(.blank):not(.bw)', (cards) =>
+  const crowded = async (where, page2 = page) => {
+    const gaveWay = await page2.$$eval('.pcard:not(.blank):not(.bw)', (cards) =>
       cards
         .filter((c) => c.querySelector('.pc-art')?.style.display === 'none')
         .map((c) => {
@@ -1581,6 +1583,28 @@ const { ok } = rep;
     unclipped.every((v) => v <= 1),
     'voa4_t4i-voa4_a3 compact: the text spills: ' + unclipped.join(',')
   );
+  /* The longest Mighty Treasures cards (two stat strips, a tier band, a two-handed mark) fit
+     every sheet in both languages: no spill, no mark over a tag or a name (FEATURES.md, "Print"). */
+  async function mtLong(d2, page2, langTag, bwFn, compactFn) {
+    for (const [isBw, isCompact] of [
+      [false, false],
+      [true, false],
+      [false, true],
+      [true, true]
+    ]) {
+      const where = 'MT_LONG' + langTag + (isBw ? ' bw' : '') + (isCompact ? ' compact' : '');
+      await openAs(d2, MT_LONG, isBw, isCompact, bwFn, compactFn);
+      await crowded(where, page2);
+      const spill = await page2.$$eval('.pc-text', (e) =>
+        e.map((x) => x.scrollHeight - x.clientHeight)
+      );
+      ok(
+        spill.every((v) => v <= 1),
+        where + ': the text spills: ' + spill.join(',')
+      );
+    }
+  }
+  await mtLong(d, page, '', bw, compact);
   await openPrint(d, 'voa2_a3-voa2_a1-voa2_c4-voa2_c3-voa2_t4e-voa2_t4d-voa2_c1-voa2_a6-di11');
 
   /* The list marker is a black en dash, not the default disc (FEATURES.md, "Print"). */
@@ -2550,6 +2574,7 @@ const { ok } = rep;
   pageEn.on('pageerror', (e) => pageErrsEn.push(e.message));
   await cardFit(dEn, bwEn, colourEn, compactEn, ' en');
   await smallFields(dEn, pageEn, ' en', bwEn, compactEn);
+  await mtLong(dEn, pageEn, ' en', bwEn, compactEn);
 
   /* ---------- the card's own name, capped at three lines ----------
      "Look first, then shrink": `.pc-name` stays out of `fit()`'s shrink

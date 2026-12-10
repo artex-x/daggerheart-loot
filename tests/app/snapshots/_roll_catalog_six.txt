@@ -31,32 +31,32 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     StaticText "СКОЛЬКО"
     button "Любые" [pressed=true]
     button "По типам" [pressed=false]
-    StaticText "из 1274"
-    ... StaticText x39 of 43 same-shape siblings elided
+    StaticText "из 1302"
+    ... StaticText x33 of 37 same-shape siblings elided
     button "Все" [pressed=true]
     ... button x4 of 8 same-shape siblings elided
     button "Артефакты" [pressed=false]
     button "Проклятые предметы" [pressed=false]
-    button "Источник все 14 книг, без сеттингов" [expanded=false]
+    button "Источник все 15 книг, без сеттингов" [expanded=false]
     heading "Бросок: 6 предметов" [level=2]
     status ""
-      StaticText "Хладноклинок, Лунносеменной Фонарь, Хвост Чёрного Кота, Отвадите..." [namelen=111 namehash=9b5460b3]
-    link "Хладноклинок" [description=Открыть страницу url=/i/dve11]
+      StaticText "Дука Саламет, Лунносеменной Фонарь, Книга Литарис, Алконитовый К..." [namelen=101 namehash=c17074ec]
+    link "Дука Саламет" [description=Открыть страницу url=/i/dve16]
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     link "Лунносеменной Фонарь" [description=Открыть страницу url=/i/cm86]
     ... button x3 of 7 same-shape siblings elided
     button "Ещё" [expanded=false haspopup=menu]
-    link "Хвост Чёрного Кота" [description=Открыть страницу url=/i/dv9]
+    link "Книга Литарис" [description=Открыть страницу url=/i/dv11]
     ... button x2 of 6 same-shape siblings elided
-    link "Отвадитель Жуков" [description=Открыть страницу url=/i/w12]
-    link "Капюшон Туманного Покрова" [description=Открыть страницу url=/i/w106]
+    link "Алконитовый Кристалл" [description=Открыть страницу url=/i/w4]
+    link "Рог Черепахи" [description=Открыть страницу url=/i/w97]
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     button "Открыть карточку"
-    link "Фляга Мощи" [description=Открыть страницу url=/i/ff2]
-    StaticText "отметить Стресс"
-    StaticText ", чтобы поразить все цели в пределах Средней дистанции"
+    link "Фляга Бодрости" [description=Открыть страницу url=/i/ff1]
+    StaticText "5: В следующий раз, когда вы должны отметить последнюю Рану, вме..." [namelen=98 namehash=ee898c1a]
+    StaticText "6: Увеличьте все ваши Пороги Урона на 3 до следующего отдыха"
     button "Перебросить"
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
@@ -78,6 +78,7 @@ API
 EN
 RU
 daggerheart.com
+Алконитовый Кристалл
 Альтернативные таблицы
 Артефакты
 Бросить
@@ -88,23 +89,24 @@ daggerheart.com
 Все в список
 Вся база
 Дополнения
+Дука Саламет
 Ещё
 ИИ-ассистенты
-Источниквсе 14 книг, без сеттингов
+Источниквсе 15 книг, без сеттингов
 К содержимому
-Капюшон Туманного Покрова
+Книга Литарис
 Конфиденциальность
 Лунносеменной Фонарь
 ЛутDaggerheart
 Любые
 Обычные правила
-Отвадитель Жуков
 Открывать при запуске
 Открыть карточку
 Перебросить
 По типам
 Поиск
 Проклятые предметы
+Рог Черепахи
 Сколько предметов
 Сколько предметов: На единицу больше
 Сколько предметов: На единицу меньше
@@ -112,9 +114,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
-Фляга Мощи
-Хвост Чёрного Кота
-Хладноклинок
+Фляга Бодрости
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
@@ -145,32 +145,32 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     StaticText "HOW MANY"
     button "Any" [pressed=true]
     button "By type" [pressed=false]
-    StaticText "of 1274"
-    ... StaticText x39 of 43 same-shape siblings elided
+    StaticText "of 1302"
+    ... StaticText x33 of 37 same-shape siblings elided
     button "All" [pressed=true]
     ... button x4 of 8 same-shape siblings elided
     button "Artifacts" [pressed=false]
     button "Cursed objects" [pressed=false]
-    button "Source all 14 books, no frames" [expanded=false]
+    button "Source all 15 books, no frames" [expanded=false]
     heading "Roll: 6 items" [level=2]
     status ""
-      StaticText "Chillblade, Moonseed Lantern, Black Cat's Tail, Big Bug Begone, ..." [namelen=95 namehash=8c4b99fa]
-    link "Chillblade" [description=Open page url=/i/en/dve11]
+      StaticText "Duka Salamet, Moonseed Lantern, Book of Litaris, Alconite Crysta..." [namelen=96 namehash=ee5cc480]
+    link "Duka Salamet" [description=Open page url=/i/en/dve16]
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     link "Moonseed Lantern" [description=Open page url=/i/en/cm86]
     ... button x3 of 7 same-shape siblings elided
     button "More" [expanded=false haspopup=menu]
-    link "Black Cat's Tail" [description=Open page url=/i/en/dv9]
+    link "Book of Litaris" [description=Open page url=/i/en/dv11]
     ... button x2 of 6 same-shape siblings elided
-    link "Big Bug Begone" [description=Open page url=/i/en/w12]
-    link "Veilshroud Hood" [description=Open page url=/i/en/w106]
+    link "Alconite Crystal" [description=Open page url=/i/en/w4]
+    link "Tortoise Horn" [description=Open page url=/i/en/w97]
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     button "Open card"
-    link "Flask of Might" [description=Open page url=/i/en/ff2]
-    StaticText "mark a Stress"
-    StaticText " to hit all targets within Close range"
+    link "Flask of Vigor" [description=Open page url=/i/en/ff1]
+    StaticText "5: The next time you would be reduced to 0 HP, remain at 1 HP in..." [namelen=69 namehash=9cbcba46]
+    StaticText "6: Increase all of your damage thresholds by 3 until your next r..." [namelen=67 namehash=1f119125]
     button "Reroll"
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
@@ -191,19 +191,19 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
 AI assistants
 API
 Add to list
+Alconite Crystal
 All
 All to a list
 Alternate tables
 Any
 Artifacts
-Big Bug Begone
-Black Cat's Tail
+Book of Litaris
 By type
-Chillblade
 Copy all
 Cursed objects
+Duka Salamet
 EN
-Flask of Might
+Flask of Vigor
 How many items
 How many items: One higher
 How many items: One lower
@@ -220,11 +220,11 @@ Roll
 Search
 Sign in
 Skip to content
-Sourceall 14 books, no frames
+Sourceall 15 books, no frames
 Standard rules
 Supplements
 Tables
 Terms of use
-Veilshroud Hood
+Tortoise Horn
 Whole catalog
 daggerheart.com
