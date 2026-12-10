@@ -64,7 +64,8 @@ const NAMES = {
     community: { n: 90 },
     other_frames: { n: 95 },
     mwt: { n: 109 },
-    vh: { n: 15 }
+    vh: { n: 15 },
+    mt: { n: 28 }
   },
   communities: {
     Highborne: { ru: 'Великородное', n: 10 },
@@ -81,7 +82,6 @@ const NAMES = {
     drome: { n: 17 }
   },
   volumes: { 1: { n: 36 }, 2: { n: 35 }, 3: { n: 22 } },
-  mtVolumes: { 1: { n: 15 }, 2: { n: 13 } },
   families: {
     types: { n: 6 },
     hearth: { n: 6 },
@@ -1732,17 +1732,16 @@ describe('/tables/: a catalog table', () => {
       meta((await card('/en/tables/ff/gambler')).body, 'og:description'),
       'Family: Gambler&#39;s Brews. 6 items'
     );
-    /* Mighty Treasures is sectioned by volume as Pistolheart, with counts of its own. */
+    /* Mighty Treasures is one flat list (2026-12-10): a volume anchor or filter draws the
+       whole table's card. */
     const mt = await card('/tables/mighty_treasures/2');
-    assert.equal(meta(mt.body, 'og:title'), 'Mighty Treasures · Том 2');
-    assert.equal(meta(mt.body, 'og:description'), 'Том: 2. 13 позиций');
+    assert.equal(meta(mt.body, 'og:title'), 'Mighty Treasures');
+    assert.equal(meta(mt.body, 'og:description'), '28 позиций');
     assertRedirect(mt.body, SITE + '#/tables/mighty_treasures/2');
     assert.equal(
       meta((await card('/en/tables/mighty_treasures/f_vol-1')).body, 'og:description'),
-      'Volume: 1'
+      'Open in the loot generator'
     );
-    /* mt names only volumes 1 and 2: volume 3 draws no section. */
-    assert.ok(!(await card('/tables/mighty_treasures/3')).body.includes('Том 3'));
   });
 
   it('labels a filter with no count', async () => {

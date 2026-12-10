@@ -169,19 +169,20 @@ across. «Вся база» has no first row: a visit starts with one random rec
   reads; no card, chip or filter shows it (owner, 2026-11-18;
   `docs/decisions/2026-11-18-fitzgibbons-antiques-and-oddities-is-source-fa-one-pool-of-36.md`).
   Mighty Treasures is one pool of 28 over its two volumes, in book order (`mt1`-`mt15`
-  Volume 1, `mt16`-`mt28` Volume 2), rolled at random; its table is sectioned by volume,
-  as Pistolheart, by the owner's choice; its 11 weapons and 4 armors keep their printed
+  Volume 1, `mt16`-`mt28` Volume 2), rolled at random; its table is one flat list with no
+  volume sections and no volume filter, as Fitzgibbon's Antiques & Oddities, and its
+  records carry no volume (owner, 2026-12-10); its 11 weapons and 4 armors keep their printed
   tier and stats and stand in the equipment tables too; it ships no rarity, no item tier
   and no rule cards: the conditions the items bring are defined in their text (owner,
   2026-12-04 and 2026-12-09;
-  `docs/decisions/2026-12-09-mighty-treasures-is-source-mt-one-pool-of-28-by-volume.md`).
+  `docs/decisions/2026-12-09-mighty-treasures-is-source-mt-one-pool-of-28-by-volume.md`,
+  `docs/decisions/2026-12-10-mighty-treasures-is-one-flat-list-with-no-volume-sections.md`).
   Escape the Veiled Halls is one flat list with no rooms (owner, 2026-11-07;
   `docs/decisions/2026-11-07-escape-the-veiled-halls-is-one-flat-list-with-no-rooms.md`).
-  The tables page sections `mwt` by realm, `ph` and `mt` by volume and `ff` by family (`sectionProps.ts`), and a
+  The tables page sections `mwt` by realm, `ph` by volume and `ff` by family (`sectionProps.ts`), and a
   record's path ends with that section («Pistolheart · Том 2»); its badge and print card name
   the book. Their rule cards link to the product page, the host as the link text.
-  The volume filter row reads «Том» with the chips «1», «2» and «3» on `ph`, «1» and «2» on
-  `mt` (`SectionProp.chip`);
+  The volume filter row reads «Том» with the chips «1», «2» and «3» on `ph` (`SectionProp.chip`);
   the sections and the path read «Том 2».
 - Formidable Flasks is seven parts of six flasks, in book order: «Базовые Фляги» / "Basic
   Flasks", the six flasks of the one-page table, then the six families of Volume 2

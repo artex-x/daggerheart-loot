@@ -193,6 +193,8 @@ describe('the help for a section', () => {
     }
     expect(textOf(helpFor('mt', 'ru'), 0)).toContain('Бросок выбирает из 28 позиций');
     expect(textOf(helpFor('mt', 'en'), 0)).toContain('A roll picks from 28 entries');
+    expect(textOf(helpFor('mt', 'ru'), 1)).not.toContain('по томам');
+    expect(textOf(helpFor('mt', 'en'), 1)).not.toContain('split by volume');
     expect(textOf(helpFor('mt', 'ru'), 2)).toContain('карточек правил у книги нет');
     expect(textOf(helpFor('mt', 'en'), 2)).toContain('the book has no rule cards');
   });

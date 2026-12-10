@@ -188,7 +188,7 @@ export interface Record_ {
   community_ru?: string;
   /** The Many Worlds Tavern realm, the card set the record is printed in. */
   realm?: Realm;
-  /** The Pistolheart or Mighty Treasures volume the record is printed in. */
+  /** The Pistolheart volume the record is printed in. */
   vol?: Volume;
   /** The Formidable Flasks part: a basic flask of the one-page table, or a Volume 2 family. */
   family?: Family;

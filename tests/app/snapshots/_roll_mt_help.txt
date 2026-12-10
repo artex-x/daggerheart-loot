@@ -26,7 +26,7 @@ RootWebArea "Mighty Treasures - Генератор лута Daggerheart" [url=/r
     button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=true]
     StaticText "Бросок выбирает из 28 позиций двух томов - 13 предметов, 11 един..." [namelen=179 namehash=e22c0214]
-    StaticText "Оружие и броня - с рангом и характеристиками из книги; они есть ..." [namelen=156 namehash=16602f94]
+    StaticText "Оружие и броня - с рангом и характеристиками из книги; они есть ..." [namelen=124 namehash=165e301c]
     ... StaticText x27 of 31 same-shape siblings elided
     link "Mighty Treasures Volume 1" [url=https://heartofdaggers.com/products/mighty-treasures-volume-1/]
     link "Volume 2" [url=https://heartofdaggers.com/products/mighty-treasures-volume-2/]
@@ -110,7 +110,7 @@ RootWebArea "Mighty Treasures - Daggerheart Loot Generator" [url=/en/roll/mighty
     button "Open on start" [pressed=false]
     button "About this book" [expanded=true]
     StaticText "A roll picks from 28 entries over two volumes - 13 items, 11 wea..." [namelen=173 namehash=8f91b60d]
-    StaticText "The weapons and armor keep their printed tier and stats, and the..." [namelen=178 namehash=7e697274]
+    StaticText "The weapons and armor keep their printed tier and stats, and the..." [namelen=141 namehash=e391b785]
     ... StaticText x27 of 31 same-shape siblings elided
     link "Mighty Treasures Volume 1" [url=https://heartofdaggers.com/products/mighty-treasures-volume-1/]
     link "Volume 2" [url=https://heartofdaggers.com/products/mighty-treasures-volume-2/]

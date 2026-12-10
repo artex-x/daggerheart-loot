@@ -1,5 +1,6 @@
 # 2026-12-09 - Mighty Treasures is source mt, one pool of 28 by volume
 
+- Superseded in part by "Mighty Treasures is one flat list with no volume sections" (2026-12-10): the table is one flat list; `names.json` has no `mtVolumes`; the records carry no `vol`, so the `volume` column serves `ph` only.
 - Task: `mighty-treasures` (owner, 2026-12-04 and 2026-12-09; defaults while the owner was away, 2026-12-09).
 - Decision: one source `mt`, ids mt1-mt28 in book order (mt1-mt15 Volume 1, mt16-mt28 Volume 2), roll = id number, one random pool. The table is sectioned by the record field `vol`, as Pistolheart (`SECTION_PROP.mt`), by the owner's choice. The 15 weapons and armor are single records with their printed tier and stats, also in the equipment tables; mt20's Versatile stats are `eq.alt`.
 - Decision: no rarity, no item tier, no flavor text, no rule cards (the conditions are defined in the item text); names drop "The"; mt28 keeps "Traveler's Flask" and its picture is matched by id.

@@ -3082,14 +3082,14 @@ ok(
 );
 
 console.log('Mighty Treasures');
-/* One pool of 28 in book order over two volumes, the id number the roll, sectioned by `vol`;
+/* One flat pool of 28 in book order over two volumes, the id number the roll, no `vol`;
    the 15 weapons and armor keep their printed tier and stats; no rarity, no item tier
-   (docs/decisions, 2026-12-09). */
+   (docs/decisions, 2026-12-09 and 2026-12-10). */
 const mt = L.items.mt;
 ok(mt.length === 28, 'items.mt is not 28, but ' + mt.length);
 ok(
-  mt.every((x, i) => x.id === 'mt' + (i + 1) && x.roll === i + 1 && x.vol === (i < 15 ? 1 : 2)),
-  'items.mt is not mt1..mt28 with rolls 1..28, Volume 1 to mt15 and Volume 2 after it'
+  mt.every((x, i) => x.id === 'mt' + (i + 1) && x.roll === i + 1 && !('vol' in x)),
+  'items.mt is not mt1..mt28 with rolls 1..28, or carries a volume'
 );
 ok(
   mt.filter((x) => x.kind === 'item' && !x.eq).length === 13 &&
@@ -3146,7 +3146,7 @@ ok(
   'mt20 alone does not carry its Versatile stats as eq.alt'
 );
 const mtRow = parsed.find((r) => r[idx.id] === 'mt20');
-ok(!!mtRow && mtRow[idx.volume] === '2', 'catalog.csv: mt20 is not in volume 2');
+ok(!!mtRow && mtRow[idx.volume] === '', 'catalog.csv: mt20 has a volume');
 
 console.log('Vault of Ages Volume 4');
 const voa4ById = Object.fromEntries(

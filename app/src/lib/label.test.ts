@@ -280,11 +280,11 @@ describe('the line under the heading', () => {
     expect(printSrc(rec({ src: 'ff', family: 'wild' }), 'ru')).toBe('Formidable Flasks');
   });
 
-  it('names the volume of a Mighty Treasures record after the book, and prints the book alone', () => {
-    expect(whereFrom(rec({ src: 'mt', vol: 2 }), 'ru')).toBe('Mighty Treasures · Том 2');
-    expect(whereFrom(rec({ src: 'mt', vol: 1 }), 'en')).toBe('Mighty Treasures · Volume 1');
-    expect(srcLabel(rec({ src: 'mt', vol: 2 }), 'ru')).toBe('Mighty Treasures');
-    expect(printSrc(rec({ src: 'mt', vol: 2 }), 'en')).toBe('Mighty Treasures');
+  it('names a Mighty Treasures record by its book alone, with no volume', () => {
+    expect(whereFrom(rec({ src: 'mt' }), 'ru')).toBe('Mighty Treasures');
+    expect(whereFrom(rec({ src: 'mt' }), 'en')).toBe('Mighty Treasures');
+    expect(srcLabel(rec({ src: 'mt' }), 'ru')).toBe('Mighty Treasures');
+    expect(printSrc(rec({ src: 'mt' }), 'en')).toBe('Mighty Treasures');
   });
 
   it('names the equipment slice, whichever piece (the last un-pinned group)', () => {

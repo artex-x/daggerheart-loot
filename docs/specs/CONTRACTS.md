@@ -133,7 +133,7 @@ shared list. Never renumber a record that has shipped.
 | `vh` | Escape the Veiled Halls, one flat list in the adventure's order; the id number is the roll |
 | `fa` | Fitzgibbon's Antiques & Oddities, one flat list, A-Z in Volume 1, then A-Z in Volume 2; the id number is the roll; the record carries no volume |
 | `ff` | Formidable Flasks, book order: the six basic flasks of the one-page table, then the six families of Volume 2, six flasks each; the roll is the printed d6 inside the record's `family` |
-| `mt` | Mighty Treasures, book order over two volumes; the id number is the roll; the record carries `vol` |
+| `mt` | Mighty Treasures, one flat list in book order over two volumes; the id number is the roll; the record carries no volume |
 | `cm` | Community items |
 | `f` | Campaign frame equipment |
 | `q` | Core and Hope & Fear equipment |
@@ -169,8 +169,9 @@ shared list. Never renumber a record that has shipped.
   about 1710 records, about 11 more than today. A column may be added at
   the end, as `realm` was (2026-10-21, the last column of both files: a Many
   Worlds Tavern record's realm in English, empty elsewhere), then `volume`
-  (2026-11-07: a Pistolheart record's volume number, and since 2026-12-09 a Mighty
-  Treasures record's, empty elsewhere), then
+  (2026-11-07: a Pistolheart record's volume number, empty elsewhere; a Mighty
+  Treasures record's volume number, filled on 2026-12-09, left the column on
+  2026-12-10 because Mighty Treasures became one flat list), then
   `family` (2026-12-02: a Formidable Flasks record's part in English, empty
   elsewhere); any
   other change is a new file name, with one exception: the `room` column,
@@ -192,11 +193,12 @@ shared list. Never renumber a record that has shipped.
   and `n`; `frames` maps a frame key to `{ n }`; `realms` maps a Many
   Worlds Tavern realm key to `{ n }`; `volumes` maps a Pistolheart volume
   number to `{ n }` (2026-11-07); `families` maps a Formidable Flasks part
-  key to `{ n }` (2026-12-02); `mtVolumes` maps a Mighty Treasures volume number
-  to `{ n }` (2026-12-09). A new key may be added; any other
-  change is `version` 2, with one exception: the `rooms` key, added on
+  key to `{ n }` (2026-12-02). A new key may be added; any other
+  change is `version` 2, with two exceptions: the `rooms` key, added on
   2026-11-07, left the file on the same day in `version` 1, for the reason
-  that `catalog.csv` lost its `room` column. Budget: at most 196608 bytes, which
+  that `catalog.csv` lost its `room` column, and the `mtVolumes` key, added on
+  2026-12-09, left it on 2026-12-10 in `version` 1, for the reason that Mighty
+  Treasures became one flat list. Budget: at most 196608 bytes, which
   `tests/derived.js` holds; 116729 bytes at 1699 records, measured
   2026-12-09. Not committed, like `i/`.
 - `i/<id>.html` - a stub page per record with Open Graph markup, in Russian;

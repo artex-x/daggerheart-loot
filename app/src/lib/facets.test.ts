@@ -362,7 +362,7 @@ describe('the realm row', () => {
 });
 
 describe('the volume row', () => {
-  it('follows the kind row on Pistolheart, in book order; Escape the Veiled Halls has the kind row only', () => {
+  it('follows the kind row on Pistolheart, in book order; Escape the Veiled Halls and Mighty Treasures have the kind row only', () => {
     const index = buildIndex({
       items: {
         ph: [
@@ -372,6 +372,10 @@ describe('the volume row', () => {
         vh: [
           row({ id: 'v1', src: 'vh', kind: 'item' }),
           row({ id: 'v2', src: 'vh', kind: 'consumable' })
+        ],
+        mt: [
+          row({ id: 'm1', src: 'mt', kind: 'item' }),
+          row({ id: 'm2', src: 'mt', kind: 'consumable' })
         ]
       },
       eq: []
@@ -389,6 +393,7 @@ describe('the volume row', () => {
     });
     const vh = facetRows(index, 'vh', dict('en'), 'en');
     expect(vh.map((r) => r.group)).toEqual(['kind']);
+    expect(facetRows(index, 'mt', dict('en'), 'en').map((r) => r.group)).toEqual(['kind']);
   });
 });
 

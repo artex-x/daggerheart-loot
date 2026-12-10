@@ -1,7 +1,7 @@
 /* The tables sectioned by a property each record carries, and what each value is called.
  *
- * Many Worlds Tavern is sectioned by `realm`, Pistolheart and Mighty Treasures by `vol` and
- * Formidable Flasks by `family`. One descriptor per table names the property, its values in book order and their
+ * Many Worlds Tavern is sectioned by `realm`, Pistolheart by `vol` and Formidable Flasks by
+ * `family`. One descriptor per table names the property, its values in book order and their
  * names; the table page's sections, the facet row, the record path's last leaf and the realm
  * and family pickers all read it. The property name is also the filter group, a frozen
  * address word (docs/specs/ROUTES.md, "Filter grammar").
@@ -14,7 +14,7 @@ import type { Realm } from './realms.js';
 import type { Dict } from './dict.js';
 import type { Lang, Record_, TableId } from './types.js';
 
-/** The volume labels of Pistolheart and Mighty Treasures, in release order. */
+/** The Pistolheart volumes, in release order. */
 export const VOLUME_ORDER = [1, 2, 3] as const;
 export type Volume = (typeof VOLUME_ORDER)[number];
 
@@ -40,18 +40,6 @@ export interface SectionProp {
   valueOf: (it: Record_) => string;
 }
 
-/** Returns the descriptor of a table sectioned by volume, over the volumes it prints. */
-function volumeProp(order: readonly string[]): SectionProp {
-  return {
-    group: 'vol',
-    label: 'volF',
-    order,
-    name: volumeName,
-    chip: (id) => id,
-    valueOf: (it) => (it.vol == null ? '' : String(it.vol))
-  };
-}
-
 export const SECTION_PROP: Partial<Record<TableId, SectionProp>> = {
   mwt: {
     group: 'realm',
@@ -60,15 +48,21 @@ export const SECTION_PROP: Partial<Record<TableId, SectionProp>> = {
     name: (id, lang) => realmName(id as Realm, lang),
     valueOf: (it) => it.realm ?? ''
   },
-  ph: volumeProp(['1', '2', '3']),
+  ph: {
+    group: 'vol',
+    label: 'volF',
+    order: VOLUME_ORDER.map(String),
+    name: volumeName,
+    chip: (id) => id,
+    valueOf: (it) => (it.vol == null ? '' : String(it.vol))
+  },
   ff: {
     group: 'family',
     label: 'familyF',
     order: FAMILY_ORDER,
     name: familyName,
     valueOf: (it) => it.family ?? ''
-  },
-  mt: volumeProp(['1', '2'])
+  }
 };
 
 /** Returns the name of the section a record sits in, or `''` where its table has none.

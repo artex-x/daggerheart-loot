@@ -144,7 +144,8 @@ filter.
 A tail that does not start with `f_` is an anchor - a block to scroll to, such
 as `rare` on `alt_item`, `Seaborne` on `community`, `warrens` on `mwt` or `2` on `ph`.
 The old room anchors of `vh` (`basement`, `dressing`, `laboratory`, `library`) scroll to
-nothing since 2026-11-07; the table opens whole.
+nothing since 2026-11-07; the table opens whole. The old volume anchors of `mt` (`1`, `2`)
+scroll to nothing since 2026-12-10; the table opens whole.
 
 ### Filter grammar
 
@@ -156,11 +157,14 @@ Groups are separated by `.`, values inside a group by `-`. A `.` was chosen
 because values may contain `_` (`frame-beast_feast`). Links written with the
 older `_` group separator are still read, but only when the segment has no `.`
 and every piece names a group the table offers; anything else is treated as
-the current format. A retired group name ahead of a live one makes the whole
-body one unknown group, so the live narrowing is dropped and the table stays
-whole: unknown groups fail open, never empty. `room` on `vh` is a retired group
-(2026-11-07): `f_room-laboratory` opens the whole table, with no redirect
-(`docs/fixtures/urls/routes.json`).
+the current format. A retired group name ahead of a live one in the older `_`
+form makes the whole body one unknown group, so the live narrowing is dropped and
+the table stays whole; in the `.` form an unknown group is ignored and the live
+groups narrow as usual: unknown groups fail open, never empty. `room` on `vh` is a
+retired group (2026-11-07): `f_room-laboratory` opens the whole table, with no
+redirect (`docs/fixtures/urls/routes.json`). `vol` on `mt` is a retired group
+(2026-12-10): `f_vol-2` opens the whole table, and `f_vol-2.kind-item` narrows by
+`kind` only.
 
 The read API's `filter` parameter on `GET /api/v1/tables/{table}` takes this segment and
 keeps the rows the table page keeps for it (`docs/specs/CONTRACTS.md` section 6, "Filter").
@@ -183,7 +187,7 @@ Group keys, by table:
 | `vh` | `kind` |
 | `fa` | `kind` |
 | `ff` | `family` |
-| `mt` | `kind`, `vol` |
+| `mt` | `kind` |
 | `homebrew` | `kind`, `src` (one value: the source chip), `sect` |
 | `#/homebrew/f_` (the Items tab) | `kind`, `src` (any number of values, OR'd), `sect` |
 | `core_item` and the other loot tables | `kind` where the table holds more than one kind |
@@ -196,7 +200,7 @@ whose kind has an artifact record); `cls` `phy`/`mag`; `trait`
 `line`/`uniq`; `kind` `item`/`consumable`/`equip`; `src` one of the source keys;
 `frame` `beast_feast`, `colossus`, `dark_heart`, `motherboard`; `comm` a
 community name; `realm` `sporopolis`, `wagerwood`, `warrens`, `godsvale`, `hornet`, `drome`;
-`vol` `1`, `2`, `3` on `ph` and `1`, `2` on `mt`; `family` `types`, `hearth`, `wild`, `shadow`, `storm`, `dream`, `gambler`. A
+`vol` `1`, `2`, `3` on `ph`; `family` `types`, `hearth`, `wild`, `shadow`, `storm`, `dream`, `gambler`. A
 weapon of trait `any` answers every `trait` value, as a `spellcast` one does;
 `any` is no value of its own. On `homebrew` and the equipment tables `src` also takes `hb`
 (own items with no source) and an own source's key; `sect` takes an own

@@ -1,6 +1,6 @@
 # #/tables/mt
 # route: #/tables/mighty_treasures
-# why: a sectioned body: Mighty Treasures by volume, two volume headings, 28 rows, a kind row and a volume row
+# why: one flat body over two volumes, like the Fitzgibbon table: no volume headings, 28 rows, a kind row
 
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/mighty_treasures]
@@ -39,13 +39,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Все" [pressed=true]
       button "Предметы" [pressed=false]
       button "Снаряжение" [pressed=false]
-      StaticText "ТОМ"
-      button "Все" [pressed=true]
-      button "1" [pressed=false]
-      button "2" [pressed=false]
-    heading "Том 1" [level=2]
-    ... button x28 of 32 same-shape siblings elided
-    heading "Том 2" [level=2]
+    ... button x26 of 30 same-shape siblings elided
     button "27 Живая Верёвка ПРЕДМЕТ Пробуждение: Живая Верёвка выдерживает ..." [namelen=406 namehash=f3c2bb5d]
     button "28 Фляга Путника ПРЕДМЕТ Милость в Пути: Когда этой флягой делят..." [namelen=378 namehash=8cff1d82]
   contentinfo ""
@@ -58,7 +52,6 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
 
 ## ru :: controls
-1
 10Сапоги ПосыльногоПредметСтремительный Рывок: Когда владелец со... [namelen=295 namehash=11bb2ac4]
 11Плащ Зимней КоролевыПредметИзморозь: Владелец этого плаща може... [namelen=307 namehash=918a1378]
 12Кольцо Вечного КасанияПредметПроклятое Касание: Владелец этого... [namelen=465 namehash=7a7177b7]
@@ -70,7 +63,6 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 18Клинок Священного СветаОсновное оружиеУникальноеРанг 3 · Физич... [namelen=636 namehash=34ca15dc]
 19Ядовитое ЖалоОсновное оружиеУникальноеРанг 3 · Физическое · Ис... [namelen=568 namehash=843f01dd]
 1Расплавленный КлинокОсновное оружиеУникальноеРанг 4 · Магическо... [namelen=797 namehash=93003dbe]
-2
 20Скипетр Древнего ВладыкиОсновное оружиеУникальноеРанг 4 · Маги... [namelen=632 namehash=94c9b5f6]
 21Железный БастионБроняУникальноеРанг 2 · Пороги 11/22 · Броня 8... [namelen=377 namehash=e6ae9171]
 22Торквес ВосстановленияПредметВосстановление: Каждый раз, когда... [namelen=309 namehash=95675a01]
@@ -113,7 +105,6 @@ daggerheart.com
 Сетка
 Снаряжение
 Список
-Ссылка на раздел
 Ссылка на таблицу
 Таблица: Mighty Treasures
 Таблицы
@@ -157,13 +148,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/mighty_treasur
       button "All" [pressed=true]
       button "Items" [pressed=false]
       button "Equipment" [pressed=false]
-      StaticText "VOLUME"
-      button "All" [pressed=true]
-      button "1" [pressed=false]
-      button "2" [pressed=false]
-    heading "Volume 1" [level=2]
-    ... button x28 of 32 same-shape siblings elided
-    heading "Volume 2" [level=2]
+    ... button x26 of 30 same-shape siblings elided
     button "27 Living Rope ITEM Awaken: The Living Rope can hold four times ..." [namelen=350 namehash=78499cbb]
     button "28 Traveler's Flask ITEM Traveling Mercy: When this flask is sha..." [namelen=352 namehash=30cf173e]
   contentinfo ""
@@ -176,7 +161,6 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/mighty_treasur
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
 
 ## en :: controls
-1
 10Messenger's BootsItemQuick Rush: When the wielder makes an Agi... [namelen=225 namehash=a1eae87e]
 11Winterqueen's CloakItemHoarfrost: The wielder of this cloak ca... [namelen=266 namehash=3f3b151b]
 12Evertouch RingItemCursed Touch: The wielder of this ring can u... [namelen=436 namehash=8cfdc158]
@@ -188,7 +172,6 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/mighty_treasur
 18Blade of the Holy LightPrimary weaponUniqueTier 3 · Physical ·... [namelen=586 namehash=ded63dc7]
 19Poison StingPrimary weaponUniqueTier 3 · Physical · Finesse · ... [namelen=496 namehash=96e26f05]
 1Molten BladePrimary weaponUniqueTier 4 · Magic · Strength · Mel... [namelen=732 namehash=9f17ea59]
-2
 20Scepter of the Elder LordPrimary weaponUniqueTier 4 · Magic · ... [namelen=696 namehash=b014ad33]
 21Iron BulwarkArmorUniqueTier 2 · Thresholds 11/22 · Armor 8Very... [namelen=383 namehash=0b0ba689]
 22Torque of RejuvenationItemRejuvenation: Whenever the wielder t... [namelen=267 namehash=9991893d]
@@ -218,7 +201,6 @@ Grid
 Hope & Fear
 Install as an app
 Items
-Link to this section
 Link to this table
 List
 LootDaggerheart

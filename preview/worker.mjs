@@ -466,25 +466,18 @@ function familyLabel(id, lang) {
   return has(FAMILY_LABEL, id) ? pick(FAMILY_LABEL[id], lang) : null;
 }
 
-/** Returns the section entry of a book sectioned by volume; it names only the listed volumes. */
-function volumes(values, counts) {
-  const known = (v) => values.includes(v) && has(VOLUME_LABEL, v);
-  return {
-    group: 'vol',
-    word: 'volF',
-    name: (v, lang) => (known(v) ? volumeLabel(v, lang) : null),
-    chip: (v) => (known(v) ? v : null),
-    counts
-  };
-}
-
 /* The tables sectioned by a record property: the filter group, its word, the names and
    the `names.json` counts of its sections (app/src/lib/sectionProps.ts). */
 const SECTIONED = {
   mwt: { group: 'realm', word: 'realmF', name: realmLabel, counts: 'realms' },
-  ph: volumes(['1', '2', '3'], 'volumes'),
-  ff: { group: 'family', word: 'familyF', name: familyLabel, counts: 'families' },
-  mt: volumes(['1', '2'], 'mtVolumes')
+  ph: {
+    group: 'vol',
+    word: 'volF',
+    name: volumeLabel,
+    chip: (v) => (has(VOLUME_LABEL, v) ? v : null),
+    counts: 'volumes'
+  },
+  ff: { group: 'family', word: 'familyF', name: familyLabel, counts: 'families' }
 };
 
 /** Returns the card of the catalog table `table`, with the anchor or the filter `tail`. */

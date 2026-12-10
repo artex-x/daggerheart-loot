@@ -72,15 +72,14 @@ ALL.forEach((x) =>
     x.id + ': a realm off mwt, or mwt with none'
   )
 );
-/* A Pistolheart or Mighty Treasures record names the volume it is printed in; no other
-   record carries one. */
-const VOLUMES = { ph: [1, 2, 3], mt: [1, 2] };
+/* A Pistolheart record names the volume it is printed in; no other record carries one. */
+const VOLUMES = { ph: [1, 2, 3] };
 ALL.forEach((x) => {
   const volumes = Object.hasOwn(VOLUMES, x.src) ? VOLUMES[x.src] : null;
   ok(
     (volumes !== null) === (x.vol !== undefined) &&
       (x.vol === undefined || volumes.includes(x.vol)),
-    x.id + ': a volume off ph and mt, one of them with none, or an unknown volume ' + x.vol
+    x.id + ': a volume off ph, ph with none, or an unknown volume ' + x.vol
   );
 });
 

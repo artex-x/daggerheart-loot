@@ -293,18 +293,11 @@ function namesJson(L) {
     if (!x.realm) return;
     realms[x.realm] = { n: ((realms[x.realm] && realms[x.realm].n) || 0) + 1 };
   });
-  /* Each book sectioned by volume keeps its own counts: Pistolheart's under `volumes`,
-     Mighty Treasures' under `mtVolumes`. */
-  function volumesOf(rows) {
-    const volumes = {};
-    rows.forEach(function (x) {
-      if (!x.vol) return;
-      volumes[x.vol] = { n: ((volumes[x.vol] && volumes[x.vol].n) || 0) + 1 };
-    });
-    return volumes;
-  }
-  const volumes = volumesOf(L.items.ph || []);
-  const mtVolumes = volumesOf(L.items.mt || []);
+  const volumes = {};
+  (L.items.ph || []).forEach(function (x) {
+    if (!x.vol) return;
+    volumes[x.vol] = { n: ((volumes[x.vol] && volumes[x.vol].n) || 0) + 1 };
+  });
   const families = {};
   (L.items.ff || []).forEach(function (x) {
     if (!x.family) return;
@@ -321,8 +314,7 @@ function namesJson(L) {
       frames,
       realms,
       volumes,
-      families,
-      mtVolumes
+      families
     }) + '\n'
   );
 }

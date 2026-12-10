@@ -104,7 +104,7 @@ export const REALM_LABEL = {
   drome: ['Дром', 'The Drome']
 };
 
-/* app/src/lib/sectionProps.ts: the Pistolheart and Mighty Treasures volumes. */
+/* app/src/lib/sectionProps.ts: the Pistolheart volumes. */
 export const VOLUME_LABEL = {
   1: ['Том 1', 'Volume 1'],
   2: ['Том 2', 'Volume 2'],
@@ -338,8 +338,7 @@ export function where(it, lang) {
   if (it.frame) bits.push(pick(FRAME_LABEL[it.frame], lang) || it.frame);
   else if (it.community) bits.push(lang === 'ru' ? it.community_ru : it.community);
   else if (it.realm) bits.push(pick(REALM_LABEL[it.realm], lang) || it.realm);
-  else if ((it.src === 'ph' || it.src === 'mt') && it.vol)
-    bits.push(pick(VOLUME_LABEL[it.vol], lang) || it.vol);
+  else if (it.src === 'ph' && it.vol) bits.push(pick(VOLUME_LABEL[it.vol], lang) || it.vol);
   else if (it.family) bits.push(pick(FAMILY_LABEL[it.family], lang) || it.family);
   if (it.tier === 'A') bits.push(p.artifact);
   else if (it.tier === 'C') bits.push(p.cursed);
@@ -407,8 +406,7 @@ export const LABEL_GROUPS = {
   other_frames: ['kind', 'frame'],
   mwt: ['kind', 'realm'],
   ph: ['kind', 'vol'],
-  ff: ['family'],
-  mt: ['kind', 'vol']
+  ff: ['family']
 };
 
 const UTF8 = new TextEncoder();

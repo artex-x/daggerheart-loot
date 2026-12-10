@@ -802,7 +802,7 @@ const MT: Record<Lang, Help> = {
         'Бросок выбирает из 28 позиций двух томов - 13 предметов, 11 единиц оружия и 4 доспеха, в порядке книг. Кости на такой диапазон не бывает, поэтому кнопка выбирает позицию случайно.'
       ),
       p(
-        'Оружие и броня - с рангом и характеристиками из книги; они есть и в таблицах снаряжения - там их отбирает фильтр «Источник». Таблица книги разбита по томам.'
+        'Оружие и броня - с рангом и характеристиками из книги; они есть и в таблицах снаряжения - там их отбирает фильтр «Источник».'
       ),
       p(
         'Состояния, которые вводят предметы, описаны прямо в их тексте, поэтому карточек правил у книги нет.'
@@ -817,7 +817,7 @@ const MT: Record<Lang, Help> = {
         "A roll picks from 28 entries over two volumes - 13 items, 11 weapons and 4 armors, in the books' own order. No die covers that range, so the button picks an entry at random."
       ),
       p(
-        'The weapons and armor keep their printed tier and stats, and they are in the equipment tables too - the "Source" filter picks them out there. The book\'s table is split by volume.'
+        'The weapons and armor keep their printed tier and stats, and they are in the equipment tables too - the "Source" filter picks them out there.'
       ),
       p(
         'The conditions the items bring are defined in their own text, so the book has no rule cards.'

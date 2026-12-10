@@ -481,7 +481,7 @@
   },
   {
     "hash": "#/tables/mighty_treasures",
-    "why": "a table sectioned by volume, the thirteenth supplement",
+    "why": "one flat table over two volumes, the thirteenth supplement",
     "resolves": {
       "hash": "#/tables/mighty_treasures",
       "tab": "tables",
@@ -494,17 +494,15 @@
   },
   {
     "hash": "#/tables/mighty_treasures/f_vol-2",
-    "why": "a volume filter",
+    "why": "a retired volume filter: the group is unknown, so the table stays whole",
     "resolves": {
       "hash": "#/tables/mighty_treasures/f_vol-2",
       "tab": "tables",
       "mode": null,
-      "rows": 13,
+      "rows": 28,
       "printCards": 0,
-      "picked": [
-        "vol:2"
-      ],
-      "count": "13 из 28"
+      "picked": [],
+      "count": "28"
     }
   },
   {

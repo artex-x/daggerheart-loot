@@ -567,6 +567,7 @@ describe('the preview card quotes the app', () => {
     TEXT: Record<Lang, Words>;
     PATH_TEXT: Record<Lang, Words>;
     homebrewSubtitle: (it: Record_, lang: Lang) => string;
+    where: (it: Record_, lang: Lang) => string;
     decodeFilter: (segment: string, groups: readonly string[]) => Record<string, string[]>;
     LABEL_GROUPS: Record<string, readonly string[]>;
     REALM_LABEL: Record<string, readonly [string, string]>;
@@ -637,6 +638,12 @@ describe('the preview card quotes the app', () => {
         VOLUME_ORDER.map((v) => [String(v), [volumeName(v, 'ru'), volumeName(v, 'en')]])
       )
     );
+  });
+
+  it('draws the path of a Mighty Treasures record as one flat list, with no volume', () => {
+    const mt20 = index.byId.get('mt20') as Record_;
+    expect(share.where(mt20, 'ru')).toBe('Mighty Treasures · № 20');
+    expect(share.where(mt20, 'en')).toBe('Mighty Treasures · No. 20');
   });
 
   it('gives every table the URL id hash.ts gives it', () => {
@@ -721,9 +728,7 @@ describe('the preview card quotes the app', () => {
       ['mwt', 'f_kind-equip.realm-sporopolis-godsvale'],
       ['mwt', 'f_kind-item_realm-wagerwood'],
       ['ph', 'f_vol-2'],
-      ['ph', 'f_kind-equip.vol-1-3'],
-      ['mt', 'f_vol-2'],
-      ['mt', 'f_kind-item.vol-1']
+      ['ph', 'f_kind-equip.vol-1-3']
     ];
     for (const [table, segment] of cases) {
       expect(share.LABEL_GROUPS[table]).toEqual(groupsFor(table));
@@ -740,7 +745,6 @@ describe('the preview card quotes the app', () => {
       frames: Record<string, { n: number }>;
       realms: Record<string, { n: number }>;
       volumes: Record<string, { n: number }>;
-      mtVolumes: Record<string, { n: number }>;
     };
     const altCount = (kind: 'item' | 'consumable'): number =>
       (Object.keys(LOOT.alt?.[kind] ?? {}) as Rarity[]).reduce(
@@ -788,7 +792,7 @@ describe('the preview card quotes the app', () => {
         VOLUME_ORDER.map((v) => [String(v), { n: sectionGroup(index, 'ph', String(v)).length }])
       )
     );
-    expect(names.mtVolumes).toEqual({ 1: { n: 15 }, 2: { n: 13 } });
+    expect(names).not.toHaveProperty('mtVolumes');
     expect(names).not.toHaveProperty('rooms');
   });
 });

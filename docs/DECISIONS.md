@@ -14,9 +14,10 @@ deleted.
 
 ## Index
 
+- 2026-12-10 - [Mighty Treasures is one flat list with no volume sections](decisions/2026-12-10-mighty-treasures-is-one-flat-list-with-no-volume-sections.md)
 - 2026-12-09 - [A card's printed rarity is a hidden field that only the tier rule reads](decisions/2026-12-09-a-cards-printed-rarity-is-a-hidden-field-that-only-the-tier-rule-reads.md)
 - 2026-12-09 - [A whole-catalog record with no tier fits every tier from 1 to 4](decisions/2026-12-09-a-whole-catalog-record-with-no-tier-fits-every-tier-from-1-to-4.md)
-- 2026-12-09 - [Mighty Treasures is source mt, one pool of 28 by volume](decisions/2026-12-09-mighty-treasures-is-source-mt-one-pool-of-28-by-volume.md)
+- 2026-12-09 - [Mighty Treasures is source mt, one pool of 28 by volume](decisions/2026-12-09-mighty-treasures-is-source-mt-one-pool-of-28-by-volume.md) - superseded in part
 - 2026-12-09 - [Own items join an MCP draw through an account tool](decisions/2026-12-09-own-items-join-an-mcp-draw-through-an-account-tool.md)
 - 2026-12-09 - [The configured bundle ceiling rises to 370 kB](decisions/2026-12-09-the-configured-bundle-ceiling-rises-to-370-kb.md)
 - 2026-12-03 - [A whole-catalog upgrade line shows at a random picked tier](decisions/2026-12-03-a-whole-catalog-line-shows-at-a-random-picked-tier.md)

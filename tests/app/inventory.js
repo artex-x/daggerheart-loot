@@ -1196,7 +1196,7 @@ const STATES = [
     }
   },
 
-  /* Mighty Treasures: one pool of 28 over two volumes, sectioned by volume on its table. */
+  /* Mighty Treasures: one pool of 28 over two volumes, one flat table. */
   {
     id: '#/roll/mt',
     route: '#/roll/mighty_treasures',
@@ -1655,7 +1655,7 @@ const STATES = [
   {
     id: '#/tables/mt',
     route: '#/tables/mighty_treasures',
-    why: 'a sectioned body: Mighty Treasures by volume, two volume headings, 28 rows, a kind row and a volume row'
+    why: 'one flat body over two volumes, like the Fitzgibbon table: no volume headings, 28 rows, a kind row'
   },
   {
     id: '#/tables/other_starting',
