@@ -457,7 +457,7 @@ const PH: Record<Lang, Help> = {
     button: 'Об этой книге',
     paragraphs: [
       p(
-        'Бросок выбирает из 45 позиций трёх томов - 18 предметов, 7 расходников, 16 единиц оружия и 4 доспеха, в порядке книг. Кости на такой диапазон не бывает, поэтому кнопка выбирает позицию случайно.'
+        'Бросок выбирает из 45 позиций трёх томов - 18 предметов, 7 расходников, 16 единиц оружия и 4 единицы брони, в порядке книг. Кости на такой диапазон не бывает, поэтому кнопка выбирает позицию случайно.'
       ),
       p(
         'Шестнадцать видов оружия растут вместе с владельцем: у каждого четыре версии - базовая, Улучшенная, Продвинутая и Легендарная. Бросок даёт базовую версию; остальные открываются из карточки, в ряду «Ранг». Оружие и броня есть и в таблицах снаряжения - там их отбирает фильтр «Источник».'
@@ -472,7 +472,7 @@ const PH: Record<Lang, Help> = {
     button: 'About this book',
     paragraphs: [
       p(
-        "A roll picks from 45 entries over three volumes - 18 items, 7 consumables, 16 weapons and 4 armors, in the books' own order. No die covers that range, so the button picks an entry at random."
+        "A roll picks from 45 entries over three volumes - 18 items, 7 consumables, 16 weapons and 4 armor pieces, in the books' own order. No die covers that range, so the button picks an entry at random."
       ),
       p(
         'Sixteen weapons grow with their bearer: each has four versions - base, Improved, Advanced and Legendary. A roll gives the base version; open the card to reach the others in its "Tier" row. The weapons and armor are in the equipment tables too - the "Source" filter picks them out there.'
@@ -739,7 +739,7 @@ const TABLES: Record<Lang, Help> = {
       {
         lead: 'Источники.',
         parts: [
-          ' Daggerheart Core Set и Hope & Fear, с учётом эрраты. Русские названия - перевод ',
+          ' Книги и дополнения Daggerheart, полный список - в подвале сайта; Core Set и Hope & Fear - с учётом эрраты. Русские названия - перевод ',
           DAGGERHEART_SU,
           ', для Hope & Fear - таблица сообщества.'
         ]
@@ -764,7 +764,7 @@ const TABLES: Record<Lang, Help> = {
       {
         lead: 'Sources.',
         parts: [
-          ' The Daggerheart Core Set and Hope & Fear, with the errata applied. Russian names: the ',
+          ' Daggerheart books and supplements, listed in full in the site footer; the Core Set and Hope & Fear with the errata applied. Russian names: the ',
           DAGGERHEART_SU,
           ' translation, and the community table for Hope & Fear.'
         ]
@@ -799,7 +799,7 @@ const MT: Record<Lang, Help> = {
     button: 'Об этой книге',
     paragraphs: [
       p(
-        'Бросок выбирает из 28 позиций двух томов - 13 предметов, 11 единиц оружия и 4 доспеха, в порядке книг. Кости на такой диапазон не бывает, поэтому кнопка выбирает позицию случайно.'
+        'Бросок выбирает из 28 позиций двух томов - 13 предметов, 11 единиц оружия и 4 единицы брони, в порядке книг. Кости на такой диапазон не бывает, поэтому кнопка выбирает позицию случайно.'
       ),
       p(
         'Оружие и броня - с рангом и характеристиками из книги; они есть и в таблицах снаряжения - там их отбирает фильтр «Источник».'
@@ -814,7 +814,7 @@ const MT: Record<Lang, Help> = {
     button: 'About this book',
     paragraphs: [
       p(
-        "A roll picks from 28 entries over two volumes - 13 items, 11 weapons and 4 armors, in the books' own order. No die covers that range, so the button picks an entry at random."
+        "A roll picks from 28 entries over two volumes - 13 items, 11 weapons and 4 armor pieces, in the books' own order. No die covers that range, so the button picks an entry at random."
       ),
       p(
         'The weapons and armor keep their printed tier and stats, and they are in the equipment tables too - the "Source" filter picks them out there.'

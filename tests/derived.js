@@ -1393,9 +1393,11 @@ console.log('counters in the text');
    or more digits next to its own word is checked against what data.js
    actually holds. Three digits was not enough: at 1061 records the check
    read "061" and complained about the correct number. */
+/* The loot and equipment split follows the csv `kind` column: a record with
+   an eq block is equipment, every other record is loot (tools/derived.js). */
 const N = {
-  loot: [].concat(...Object.values(L.items)).length,
-  eq: L.eq.length,
+  loot: ALL.filter((x) => !x.eq).length,
+  eq: ALL.filter((x) => x.eq).length,
   all: ALL.length,
   wondrous: L.items.wondrous.length,
   // the README describes the folder
@@ -1428,7 +1430,9 @@ const COUNT_BEARING_FILES = [
   'app/src/lib/search.ts',
   'tools/bundle-budget.mjs',
   'DESIGN.md',
-  'PRODUCT.md'
+  'PRODUCT.md',
+  'old-host/index.html',
+  '.impeccable/design.json'
 ];
 COUNT_BEARING_FILES.forEach(function (file) {
   const text = fs.readFileSync(path.join(ROOT, file), 'utf8');

@@ -30,7 +30,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "Предметы" [url=/tables/core_item]
     link "Расходники" [url=/tables/core_consumable]
     StaticText "Источники."
-    StaticText " Daggerheart Core Set и Hope & Fear, с учётом эрраты. Русские на..." [namelen=81 namehash=81531983]
+    StaticText " Книги и дополнения Daggerheart, полный список - в подвале сайта..." [namelen=135 namehash=7fea056f]
     link "daggerheart.su" [url=https://ru.daggerheart.su/]
     ... StaticText x3 of 7 same-shape siblings elided
     StaticText "Класс и урон."
@@ -172,7 +172,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
     link "Items" [url=/en/tables/core_item]
     link "Consumables" [url=/en/tables/core_consumable]
     StaticText "Sources."
-    StaticText " The Daggerheart Core Set and Hope & Fear, with the errata appli..." [namelen=87 namehash=414960e5]
+    StaticText " Daggerheart books and supplements, listed in full in the site f..." [namelen=144 namehash=acff2e26]
     link "daggerheart.su" [url=https://ru.daggerheart.su/]
     ... StaticText x3 of 7 same-shape siblings elided
     StaticText "Class and damage."

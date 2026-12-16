@@ -74,8 +74,8 @@ describe('plural', () => {
       'Пропущено позиций, которых больше нет в данных: 21'
     ]);
     expect([1, 2].map((n) => plural(n, en, 'en'))).toEqual([
-      'Skipped 1 item - no longer in the data',
-      'Skipped 2 items - no longer in the data'
+      'Skipped, no longer in the data: 1',
+      'Skipped, no longer in the data: 2'
     ]);
   });
 
