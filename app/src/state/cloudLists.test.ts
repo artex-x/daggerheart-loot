@@ -1212,6 +1212,78 @@ describe('a lost network', () => {
   });
 });
 
+describe('held writes', () => {
+  it('answers the unsent writes in order, the request in flight included, with no seq', async () => {
+    const { store, apply, real } = await loaded();
+    store.rename(SHOP, 'Первое');
+    const { release } = holdNext(apply, real);
+    const sent = store.flushNow();
+    await settle();
+    store.rename(TROPHIES, 'Второе');
+    expect(store.unsent()).toEqual([
+      expect.objectContaining({
+        list: SHOP,
+        write: { op: 'update', id: SHOP, patch: { name: 'Первое' } }
+      }),
+      expect.objectContaining({
+        list: TROPHIES,
+        write: { op: 'update', id: TROPHIES, patch: { name: 'Второе' } }
+      })
+    ]);
+    expect(store.unsent().some((o) => 'seq' in o)).toBe(false);
+    release();
+    await sent;
+  });
+
+  it('sends held writes after clear() in order as one request, and draws them after the re-read', async () => {
+    const { cloud, store, apply } = await loaded();
+    store.rename(SHOP, 'Держим');
+    const made = store.create('Новый');
+    const held = store.unsent();
+    store.clear();
+    await store.load();
+    expect(store.get(made.id)).toBeUndefined();
+    store.resend(held);
+    await settle();
+    expect(kinds(apply)).toEqual([['update', 'create']]);
+    expect(store.sync).toBe('saved');
+    expect(store.get(SHOP)?.name).toBe('Держим');
+    expect(store.lists.some((l) => l.id === made.id)).toBe(true);
+    expect((await serverList(cloud.lists, SHOP))?.name).toBe('Держим');
+  });
+
+  it('drops a resent write to a list deleted meanwhile with no toast', async () => {
+    const { cloud, store } = await loaded();
+    store.rename(EMPTY, 'Поздно');
+    const held = store.unsent();
+    store.clear();
+    expect(await cloud.lists.apply([{ op: 'remove', id: EMPTY }])).toMatchObject({ ok: true });
+    await store.load();
+    said.length = 0;
+    store.resend(held);
+    await settle();
+    expect(store.sync).toBe('saved');
+    expect(said).toEqual([]);
+    expect(store.get(EMPTY)).toBeUndefined();
+  });
+
+  it('keeps «Не сохранено» and the retry when a resend finds no network', async () => {
+    const { cloud, store } = await loaded();
+    store.rename(SHOP, 'Сеть');
+    const held = store.unsent();
+    store.clear();
+    await store.load();
+    cloud.setOffline(true);
+    store.resend(held);
+    await settle();
+    expect(store.sync).toBe('failed');
+    cloud.setOffline(false);
+    await later(RETRY_MS);
+    expect(store.sync).toBe('saved');
+    expect((await serverList(cloud.lists, SHOP))?.name).toBe('Сеть');
+  });
+});
+
 describe('a refused write', () => {
   it('says the entry limit with its number and re-reads the list', async () => {
     const { store } = await loaded({ limits: { entries: 9 } });

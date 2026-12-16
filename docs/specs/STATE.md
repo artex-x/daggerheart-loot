@@ -8,7 +8,7 @@ implementation detail. A fifth holds one short-lived record.
 | URL path | anything shareable: route, table, anchor, filters, a share link's token, what to print, the language and a card's `?v` (`ROUTES.md`, "Path form"); an old `#/` fragment is read once and written back as the path | yes, and travels to other people |
 | `localStorage` | preferences, and the session of the signed-in account | yes, on this browser only; kept under storage pressure in the installed app (`META.md` section 9) |
 | The account (signed in only) | the language, starting section, tables view and print layout (`user_prefs`); the account lists with their entries (`lists`, `list_entries`) | yes, on every device signed in to the account |
-| `sessionStorage` | `dhloot.auth.return`: where a provider redirect comes back to, and the action a sign-in prompt started | this tab only, honored for 10 minutes and removed when read |
+| `sessionStorage` | `dhloot.auth.return`: where a provider redirect comes back to, the action a sign-in prompt started, and the edits a session end held (`held`) | this tab only, honored for 10 minutes and removed when read |
 | Memory (`S`) | everything else | no |
 
 **The rule: how a page looks is remembered, what was asked on it is not.** A
@@ -53,8 +53,21 @@ where the last build wrote them. Since R10 the app reads, writes and deletes non
 and `dhloot.probe` is not written.
 
 `dhloot.auth.return` (`sessionStorage`) is `{ hash, at, kind, provider,
-action?, lang? }`, written just before sign-in or Connect leaves for the provider
-(`app/src/ports/redirect.ts`). `lang` is the language of the address the
+action?, lang?, held? }`, written just before sign-in or Connect leaves for the provider
+(`app/src/ports/redirect.ts`). `held` is `{ user, ops, draft? }`: the
+account's list writes that a session end this tab did not start left
+unsent, in buffer order, and the editor's draft (`{ key, revision, draft }`)
+when the reader pressed a sign-in prompt from the editor
+(`docs/decisions/2026-12-16-a-session-end-holds-the-unsent-edits-for-the-same-user.md`).
+A sign-in writes it whether or not a prompt started it. Past `HELD_OPS_MAX`
+(5000) writes it is written with no ops, so the draft still crosses; a
+storage that refuses the record with `held` gets the record without it, and
+the held edits are lost. The page that comes back reads it with `readHeld`
+(`app/src/lib/pending.ts`): a UUID `user`; each op a known `op` whose list id
+is its item's `list` and whose `id` and `ids` are UUIDs; a draft with every
+field of the form and no other, each choice one of its options. A bad op
+drops the whole `held`, a bad draft only the draft, and neither costs the
+way back. The held edits are lost with the record after 10 minutes. `lang` is the language of the address the
 reader left (`ru` or `en`, read from the bar at the write); on `en` the page
 comes back as `<site>en/` plus `hash`. A `lang` that fails its check is
 dropped and the rest is kept; a record with no `lang` (an older build's)
@@ -185,7 +198,7 @@ state exists, by what it was for:
 
 | Group | Fields |
 |---|---|
-| Session | `lang`, `route`, `user` (the signed-in session: unknown, none, or who), the tab id sent as `x-dhloot-tab` (one per page load, in the cloud port), the owner feed's and the share feed's states (`off`, `connecting`, `live`, `down`), `alreadyLinked` (the provider a Connect was refused for), `signInFor` (the page and action a sign-in prompt's «Войти» remembered, forgotten on leaving `#/account`), the pending action (forgotten on a navigation and on sign-out), `now` (the clock the relative times read, moved every 45 s and when the tab is shown again), `cloning` (true while «Сохранить себе» copies a share link's list), `savingItem` (the uuid of the item or the id of the catalog record «Сохранить себе» copies now), `saveItemFor` (the uuid of the item or the id of the catalog record a sign-in left to copy, until its action row makes the copy; forgotten with the pending action), and the key of a «Сохранить себе» press whose answer was lost, per user and source, in memory only and never stored (the purchase request's pattern; FEATURES.md, "Records"), `requestsFocus` (the list whose requests panel head takes the focus once drawn, set by the new-request toast's button, cleared by the panel or by leaving that list), and the new-request toast's list ids while it shows, waits or is held for a hidden tab (dropped when it ends or a later toast replaces it, unless held for a hidden tab, and on sign-out; FEATURES.md, "Purchase requests: the owner") |
+| Session | `lang`, `route`, `user` (the signed-in session: unknown, none, or who), the tab id sent as `x-dhloot-tab` (one per page load, in the cloud port), the owner feed's and the share feed's states (`off`, `connecting`, `live`, `down`), `alreadyLinked` (the provider a Connect was refused for), `signInFor` (the page and action a sign-in prompt's «Войти» remembered, with the held edits, forgotten on leaving `#/account`), `held` (the edits a session end this tab did not start left unsent for that user: the account's buffered list writes, and the editor's draft once a sign-in prompt is pressed; sent after the same user's sign-in and the account's first read, dropped for another user, by the reader's own sign-out, by the account delete and by a reload; FEATURES.md, "Account and browser lists"), `lastUserId` (the last user signed in on this tab, kept through a sign-out: the editor remounts for another user only), the pending action (forgotten on a navigation and on sign-out), `now` (the clock the relative times read, moved every 45 s and when the tab is shown again), `cloning` (true while «Сохранить себе» copies a share link's list), `savingItem` (the uuid of the item or the id of the catalog record «Сохранить себе» copies now), `saveItemFor` (the uuid of the item or the id of the catalog record a sign-in left to copy, until its action row makes the copy; forgotten with the pending action), and the key of a «Сохранить себе» press whose answer was lost, per user and source, in memory only and never stored (the purchase request's pattern; FEATURES.md, "Records"), `requestsFocus` (the list whose requests panel head takes the focus once drawn, set by the new-request toast's button, cleared by the panel or by leaving that list), and the new-request toast's list ids while it shows, waits or is held for a hidden tab (dropped when it ends or a later toast replaces it, unless held for a hidden tab, and on sign-out; FEATURES.md, "Purchase requests: the owner") |
 | Roll inputs | `std {n, src{core,hnf}}`, `alt {rarity, hope, fear}`, `catalog {mode, n, counts, tiers, books, frames, own, results}` (page memory of «Вся база»: a visit starts with «Любые · 1» and one random record; the «Свои предметы» switch there is its own, off at each visit, apart from `homebrewShown`; the draw a sign-in return brought, `AppState.drawReturn`, until the page shows it), `wond {n}`, `dread {n}`, `voa {k, n}`, `dv {n}`, `arazo {n}`, `comm {c, n}`, `mwt {r, n}`, `ph {n}`, `lr {n}`, `vh {n}`, `fa {n}`, `ff {f, n}`, `mt {n}` |
 | Tables | `tables {t, q, view, anchor}`, `search {q}`, the tables view a page switch picked for this visit (`AppState`) |
 | Filters | `kind {item,consumable,equip}` (the roll pages' kinds, `AppState.kinds`), `searchKinds {item,consumable,equip}` (search's own pick: every kind on is «Все», a press from «Все» picks one kind, the last pick off returns to «Все»; memory only, kept across pages, never in the address or storage), `fOn`, `fOpen`, `fSeg`, `homebrewShown` (the «Свои предметы» switch on search and the equipment tables: memory only, on by default, kept across pages, on again at each sign-in, never in the address or storage); on the shared list page, the query, whether its filter sheet is open, whether the search row is drawn (the picked values are the address); on the owner's list page `#/lists/<uuid>`, the query, the picked values, whether the sheet is open and whether the search row is drawn (page memory, cleared when another list opens or the page reloads, never in the address or storage); the same three on the Items tab of «Мои предметы» (its picked values are the address `#/homebrew/f_<filter>`, `ROUTES.md`, "Homebrew"); the open folds of the filter rows of more than 12 values (page memory of the strip, closed when it mounts); the source chips' fold of `#/tables/homebrew` (page memory, closed when the page mounts) |
@@ -201,8 +214,10 @@ could not be folded and a chip clicked itself straight back. Whatever replaces
 this has the same problem to solve.
 
 Nothing of homebrew goes to `localStorage` or `sessionStorage`: the items live
-in the account, and the editor's draft lives as long as its page. So does
-its picture choice: a chosen file (the browser's reference to it, kept for
+in the account, and the editor's draft lives as long as its page. One
+exception: after a session end, the editor's draft crosses the sign-in
+redirect in `dhloot.auth.return` (`held.draft`, above). The draft's
+picture choice is never carried: a chosen file (the browser's reference to it, kept for
 «Обрезать заново»), the cropped files and their preview addresses, a picked
 picture or a removal live in page memory only, never in the address,
 `localStorage` or a draft; a reload loses them, and the guard asks first.

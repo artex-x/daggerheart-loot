@@ -11,6 +11,7 @@ import App from '../App.svelte';
 import { buildIndex } from '../lib/data.js';
 import { dict } from '../lib/dict.js';
 import type { Loot } from '../lib/data.js';
+import { draftOf } from '../lib/homebrewForm.js';
 import { priceText } from '../lib/money.js';
 import { share, shareList } from '../lib/share.js';
 import {
@@ -1803,6 +1804,7 @@ describe('an account list', () => {
     await userEvent.type(await screen.findByRole('textbox', { name: 'Название списка' }), '!');
     expect(sub(container)).toBe('10 позиций из 100 · Сохраняем...');
     expect(saving()).toBe(true);
+    expect(page.unloadAsks()).toBe(false);
     expect(sent).not.toHaveBeenCalled();
     page.fireHidden();
     await waitFor(() => {
@@ -1814,7 +1816,45 @@ describe('an account list', () => {
       expect(sub(container)).toBe('10 позиций из 100 · Сохранено');
     });
     expect(saving()).toBe(false);
+    expect(page.unloadAsks()).toBe(false);
     await expectNoA11yViolations(container);
+  });
+
+  it('keeps the page after a session end with a held write, says so, and asks before a close', async () => {
+    const cloud = fakeCloud(SEED, 'gm1');
+    const { container, page, router } = openAs(cloud);
+    const input = await screen.findByRole('textbox', { name: 'Название списка' });
+    cloud.setOffline(true);
+    await userEvent.type(input, '!');
+    await cloud.auth.signOut();
+    expect(router.hash()).toBe(SHOP);
+    expect(
+      await screen.findByText(dict('ru').sessionEnded, { selector: '.signin-lead' })
+    ).toBeVisible();
+    expect(page.unloadAsks()).toBe(true);
+    await expectNoA11yViolations(container);
+  });
+
+  it('asks nothing before a close for a held draft alone, and leads with the session end', async () => {
+    const held = {
+      user: SEED.users.gm1.id,
+      ops: [],
+      draft: { key: null, revision: null, draft: draftOf(null) }
+    };
+    const cloud = fakeCloud(SEED, undefined, {
+      returned: {
+        kind: 'signIn',
+        provider: 'google',
+        result: { ok: false, error: 'failed' },
+        action: null,
+        held
+      }
+    });
+    const { page } = openAs(cloud);
+    expect(
+      await screen.findByText(dict('ru').sessionEnded, { selector: '.signin-lead' })
+    ).toBeVisible();
+    expect(page.unloadAsks()).toBe(false);
   });
 
   it('says not saved offline, keeps the edit, and announces the retry that saves it', async () => {
@@ -1830,12 +1870,15 @@ describe('an account list', () => {
     expect(input).toHaveValue('Лавка кузнеца!');
     const status = [...container.querySelectorAll('.said')].map((s) => s.textContent.trim());
     expect(status).toContain('Не сохранено');
+    /* A close asks while the write waits for the network (most phone browsers ignore it). */
+    expect(page.unloadAsks()).toBe(true);
     await expectNoA11yViolations(container);
     cloud.setOffline(false);
     await userEvent.click(screen.getByRole('button', { name: 'Повторить' }));
     await waitFor(() => {
       expect(sub(container)).toBe('10 позиций из 100 · Сохранено');
     });
+    expect(page.unloadAsks()).toBe(false);
     const said = () =>
       [...container.querySelectorAll('.said')].map((s) => s.textContent.trim());
     expect(said()).toContain('Сохранено');

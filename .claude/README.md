@@ -2653,14 +2653,14 @@ the database's part. `docs/DECISIONS.md`, 2026-09-30, "The list_entries
 touch and limit triggers run once per statement".
 
 **The configured bundle budget.** `tools/bundle-budget.mjs` has two limits:
-292 kB for the unconfigured build and 351 kB for the configured one, which
+293 kB for the unconfigured build and 352 kB for the configured one, which
 carries the account client chunk. A batch whose total passes a budget raises
 it to the measured total rounded up to the next whole kB (a printed 250.3
 gives 251; the tool compares the unrounded total, so a printed whole number
 such as 251.0 can pass 251: add 1 kB), never past 370 kB configured and 300 kB
 unconfigured (owner, 2026-11-04: "we can increase budget up to 300", and
 2026-12-09: the owner raised the configured ceiling by a decision file; the owner confirmed the 370 step on 2026-12-10). `npm run check:built` builds `dist/`
-unconfigured and so measures only the 292 kB limit. The 351 kB limit runs in
+unconfigured and so measures only the 293 kB limit. The 352 kB limit runs in
 CI's `e2e` job, after `npm run e2e` leaves the configured build in `dist/`,
 and in `deploy`. The lists release passed `check:built` locally and failed
 this step in CI (run 36228323330). A batch that adds code to the app or to

@@ -142,8 +142,9 @@
       <HomebrewPage {app} store={app.homebrew} tab={app.route.tab} openKey={app.route.key} />
     {:else if app.route.kind === 'homebrewItem' && app.homebrew}
       <!-- A real navigation remounts the editor; `replace()` after a save keeps it
-           mounted, and the focus where it was. -->
-      {#key app.navigations}
+           mounted, and the focus where it was. Another user's sign-in remounts it, so
+           a draft never reaches the next account; a sign-out and the same user keep it. -->
+      {#key `${String(app.navigations)}|${app.lastUserId ?? ''}`}
         <HomebrewEditor {app} store={app.homebrew} key={app.route.key} />
       {/key}
     {:else}

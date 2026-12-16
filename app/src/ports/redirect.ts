@@ -12,7 +12,13 @@
 
 import { addressOf, pathOf } from '../lib/address.js';
 import { connectHash } from '../lib/hash.js';
-import { readPending, type PendingAction } from '../lib/pending.js';
+import {
+  HELD_OPS_MAX,
+  readHeld,
+  readPending,
+  type HeldEdits,
+  type PendingAction
+} from '../lib/pending.js';
 import type { Lang } from '../lib/types.js';
 import type { Provider } from './types.js';
 
@@ -45,6 +51,8 @@ export interface ReturnRecord {
   action?: PendingAction;
   /** The language of the address the reader left, read from the bar at the write. */
   lang?: Lang;
+  /** The edits a session end held for the user signing in again (lib/pending.ts). */
+  held?: HeldEdits;
 }
 
 export interface Redirect {
@@ -53,6 +61,7 @@ export interface Redirect {
   kind: Kind;
   provider: Provider | null;
   action: PendingAction | null;
+  held: HeldEdits | null;
 }
 
 /** The address a provider sends the reader back to: the app root plus the callback
@@ -63,21 +72,35 @@ export function callbackUrl(href: string): string {
 }
 
 /** Remembers where to come back to, for this tab only. A storage that refuses
- *  loses the way back, not the sign-in: the page then opens `#/account`. */
+ *  loses the way back, not the sign-in: the page then opens `#/account`. A storage
+ *  that refuses the record with the held edits gets it without them; past
+ *  `HELD_OPS_MAX` writes the held edits keep only the draft. */
 export function saveReturn(
   win: RedirectWindow,
   record: Omit<ReturnRecord, 'lang'>,
   now = Date.now()
 ): void {
+  const { held, ...rest } = record;
+  let lang: ReturnType<typeof addressOf>['lang'];
   try {
-    const { lang } = addressOf(new URL(win.location.href).pathname, win.location.hash);
-    win.sessionStorage.setItem(
-      RETURN_KEY,
-      JSON.stringify({ ...record, ...(lang ? { lang } : {}), at: now })
-    );
+    lang = addressOf(new URL(win.location.href).pathname, win.location.hash).lang;
   } catch {
-    /* no record */
+    return;
   }
+  const write = (r: Omit<ReturnRecord, 'lang'>): boolean => {
+    try {
+      win.sessionStorage.setItem(
+        RETURN_KEY,
+        JSON.stringify({ ...r, ...(lang ? { lang } : {}), at: now })
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const kept = held && held.ops.length > HELD_OPS_MAX ? { ...held, ops: [] } : held;
+  if (kept && (kept.ops.length || kept.draft) && write({ ...rest, held: kept })) return;
+  write(rest);
 }
 
 /** Takes the record out of storage and answers it only when every field is
@@ -99,20 +122,22 @@ function takeRecord(win: RedirectWindow, now: number): ReturnRecord | null {
   }
   if (!v || typeof v !== 'object') return null;
   const r = v as Record<string, unknown>;
-  const { hash, at, kind, provider, action, lang } = r;
+  const { hash, at, kind, provider, action, lang, held } = r;
   if (typeof hash !== 'string' || !hash.startsWith('#/') || hash.length >= HASH_MAX)
     return null;
   if (typeof at !== 'number' || now - at < 0 || now - at > RETURN_MS) return null;
   if (typeof kind !== 'string' || !KINDS.includes(kind)) return null;
   if (typeof provider !== 'string' || !PROVIDERS.includes(provider)) return null;
-  /* A bad action costs the action, not the way back. */
+  /* A bad action or bad held edits cost themselves, not the way back. */
   const pending = readPending(action);
+  const edits = readHeld(held);
   return {
     hash,
     kind: kind as Kind,
     provider: provider as Provider,
     ...(pending ? { action: pending } : {}),
-    ...(typeof lang === 'string' && LANGS.includes(lang) ? { lang: lang as Lang } : {})
+    ...(typeof lang === 'string' && LANGS.includes(lang) ? { lang: lang as Lang } : {}),
+    ...(edits ? { held: edits } : {})
   };
 }
 
@@ -174,6 +199,7 @@ export function takeRedirect(win: RedirectWindow = window, now = Date.now()): Re
     error,
     kind: record?.kind ?? 'signIn',
     provider: record?.provider ?? null,
-    action: record?.action ?? null
+    action: record?.action ?? null,
+    held: record?.held ?? null
   };
 }

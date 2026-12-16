@@ -13,7 +13,7 @@ import { canonJson, type HomebrewContent } from '../lib/homebrew.js';
 import { ICONS } from '../lib/icons.js';
 import { fakeCloud, type FakeCloud } from '../ports/fake-cloud.js';
 import { SEED, uuid } from '../ports/fake-cloud-seed.js';
-import { fakeEnv, memoryRouter, memoryStorage } from '../ports/index.js';
+import { fakeDialog, fakeEnv, memoryRouter, memoryStorage } from '../ports/index.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
 import {
   ALDER,
@@ -793,6 +793,55 @@ describe('the states around the form', () => {
     cloud.setOffline(false);
     await userEvent.click(screen.getByRole('button', { name: t.retry }));
     expect(await screen.findByLabelText(/Название/)).toHaveValue('Топор Тлеющих Углей');
+  });
+});
+
+describe('a session end', () => {
+  it('keeps a typed name through a session end and a same-user sign-in in another tab, and saves it', async () => {
+    const { container, app, cloud } = await editor(AXE);
+    const name = screen.getByLabelText(/Название/);
+    await userEvent.type(name, ' мой');
+    await cloud.auth.signOut();
+    await flush();
+    expect(screen.getByText(t.sessionEnded)).toBeInTheDocument();
+    expect(app.held).toEqual({ user: SEED.users.gm1.id, ops: [] });
+    await expectNoA11yViolations(container);
+    await cloud.auth.signIn('google');
+    expect(await screen.findByLabelText(/Название/)).toHaveValue('Топор Тлеющих Углей мой');
+    await save();
+    await toastSays(/сохран/);
+    expect((await stored(cloud, AXE))?.ru).toBe('Топор Тлеющих Углей мой');
+  });
+
+  it('shows another user a clean form', async () => {
+    const router = memoryRouter('#/homebrew/new');
+    const cloud = fakeCloud(SEED, 'gm1');
+    render(App, { env: fakeEnv({ cloud, router, storage: memoryStorage() }) });
+    await userEvent.type(await screen.findByLabelText(/Название/), 'Рог');
+    await cloud.auth.signOut();
+    expect(await screen.findByText(t.sessionEnded, { selector: '.signin-lead' })).toBeVisible();
+    cloud.signInAs('gm2');
+    expect(await screen.findByLabelText(/Название/)).toHaveValue('');
+  });
+
+  it('carries the draft through the plate «Войти» and the sign-in, with no leave confirm', async () => {
+    const router = memoryRouter('#/homebrew/' + AXE);
+    const cloud = fakeCloud(SEED, 'gm1');
+    const dialog = fakeDialog(false);
+    const { container } = render(App, {
+      env: fakeEnv({ cloud, router, dialog, storage: memoryStorage() })
+    });
+    await userEvent.type(await screen.findByLabelText(/Название/), ' мой');
+    await cloud.auth.signOut();
+    await userEvent.click(await screen.findByRole('button', { name: t.signIn }));
+    expect(router.hash()).toBe('#/account');
+    expect(dialog.asked).toEqual([]);
+    await userEvent.click(await screen.findByRole('button', { name: 'Войти через Google' }));
+    await waitFor(() => {
+      expect(router.hash()).toBe('#/homebrew/' + AXE);
+    });
+    expect(await screen.findByLabelText(/Название/)).toHaveValue('Топор Тлеющих Углей мой');
+    await expectNoA11yViolations(container);
   });
 });
 

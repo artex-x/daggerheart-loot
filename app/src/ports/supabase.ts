@@ -555,7 +555,8 @@ export function createCloud(
       hash: after?.hash ?? '#/account',
       kind,
       provider,
-      ...(after?.action ? { action: after.action } : {})
+      ...(after?.action ? { action: after.action } : {}),
+      ...(after?.held ? { held: after.held } : {})
     });
     const options = { redirectTo: callbackUrl(win.location.href) };
     try {
@@ -665,12 +666,12 @@ export function createCloud(
     },
     async redirectResult(): Promise<AuthRedirect | null> {
       if (!redirect) return null;
-      const { kind, provider, action } = redirect;
+      const { kind, provider, action, held } = redirect;
       if (redirect.error) {
-        return { kind, provider, result: refuse(linkError(redirect.error)), action };
+        return { kind, provider, result: refuse(linkError(redirect.error)), action, held };
       }
       if (!exchanged) return null;
-      return { kind, provider, result: await exchanged, action };
+      return { kind, provider, result: await exchanged, action, held };
     }
   };
 

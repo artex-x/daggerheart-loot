@@ -2163,6 +2163,37 @@ const STATES = [
     }
   },
   {
+    id: SHOP + ' ~ session ended as gm1',
+    route: SHOP,
+    as: 'gm1',
+    why: 'a rename with no network, then a sign-out in another tab: the address kept, «Мои списки» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same',
+    enter: async (d) => {
+      await d.fake('setOffline', true);
+      await d.type(NAME.ru.rename, ' у моста');
+      await d.fake('auth.signOut');
+      for (let i = 0; i < 40 && !(await d.text()).includes('Сессия закончилась'); i++)
+        await d.settle();
+    },
+    /* a 7000ms error toast; arrived at afresh per language - see this file's header */
+    timed: true
+  },
+  {
+    id: SHOP + ' ~ session ended, narrow as gm1',
+    route: SHOP,
+    as: 'gm1',
+    width: 360,
+    why: 'the same session end at 360 px: «Мои списки» and the plate with its lead and «Войти», as the other sign-in plates at that width',
+    enter: async (d) => {
+      await d.fake('setOffline', true);
+      await d.type(NAME.ru.rename, ' у моста');
+      await d.fake('auth.signOut');
+      for (let i = 0; i < 40 && !(await d.text()).includes('Сессия закончилась'); i++)
+        await d.settle();
+    },
+    /* a 7000ms error toast; arrived at afresh per language - see this file's header */
+    timed: true
+  },
+  {
     id: EMPTY_LIST + ' as gm1',
     route: EMPTY_LIST,
     as: 'gm1',
@@ -4567,6 +4598,20 @@ const STATES = [
       await d.fake('setOffline', true);
       await d.press('Сохранить');
     }
+  },
+  {
+    id: '#/homebrew/' + HB_AXE + ' ~ session ended as gm1',
+    route: '#/homebrew/' + HB_AXE,
+    as: 'gm1',
+    why: 'a typed name, then a sign-out in another tab: «Мои предметы» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same',
+    enter: async (d) => {
+      await d.type('Название', ' у моста');
+      await d.fake('auth.signOut');
+      for (let i = 0; i < 40 && !(await d.text()).includes('Сессия закончилась'); i++)
+        await d.settle();
+    },
+    /* a 7000ms error toast; arrived at afresh per language - see this file's header */
+    timed: true
   },
   {
     id: '#/homebrew/' + HB_RING + ' ~ deleted as gm1',

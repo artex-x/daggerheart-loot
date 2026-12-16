@@ -53,7 +53,7 @@ import type {
   NewItemRow
 } from '../lib/homebrew.js';
 import type { HomebrewImported, HomebrewImportRows } from '../lib/homebrewFile.js';
-import type { PendingAction, SignInAfter } from '../lib/pending.js';
+import type { HeldEdits, PendingAction, SignInAfter } from '../lib/pending.js';
 import type { Prefs } from '../lib/prefs.js';
 import type { PrintSetEntry } from '../lib/printSet.js';
 import type { NoticeRow, OwnerRequest, RequestHead, ShortLine } from '../lib/requests.js';
@@ -302,6 +302,9 @@ export interface PagePort {
   /** Asks the browser's own prompt before the page closes while `dirty()` answers true.
    *  Returns the removal. */
   guardUnload(dirty: () => boolean): () => void;
+  /** Calls `fn` when the browser reports the connection back (`online`). Returns an
+   *  unsubscribe. */
+  onOnline(fn: () => void): () => void;
   /** Whether the page is in sight now. */
   visible(): boolean;
   /** Whether another page frames this one: the consent page then draws no button. */
@@ -350,6 +353,8 @@ export interface AuthRedirect {
   result: AuthResult;
   /** What the sign-in prompt that led here asked to finish; null when none did. */
   action: PendingAction | null;
+  /** The edits a session end held, carried across the redirect; null when none were. */
+  held: HeldEdits | null;
 }
 
 export interface AuthPort {

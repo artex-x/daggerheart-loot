@@ -1044,15 +1044,34 @@ address kept, and no add-to-list control is drawn.
   «Сохранить себе» on a shared page makes its copy. «Сохраняем...»
   shows from the first buffered edit until the send lands. A write with no
   network, or with a lapsed session, stays in the buffer and is sent again
-  every 15 s, when the tab is shown again, after the next edit's quiet
-  window, and on «Повторить»; a reload while «Не сохранено» loses it. A
+  every 15 s, when the tab is shown again, when the browser reports the
+  connection back, after the next edit's quiet window, and on «Повторить»;
+  a reload while «Не сохранено» loses it. While the list page shows «Не
+  сохранено», a close or a reload asks first (the browser's own prompt;
+  most phone browsers ignore it). A
   send with no answer in 20 s counts as no network: «Не сохранено», and it
   is sent again. When
   the tab is hidden or closed, the buffer is sent at once as one request
   that outlives the page; an edit made while an earlier send is still on
   its way, a buffer of more than 60 000 bytes, or, after a split, every
   edit past the first capped request, may be lost when the tab closes (only
-  that first request goes at a close); a sign-out in another tab drops this tab's unsent edits. A limit
+  that first request goes at a close). A session end that this tab did not
+  start (a sign-out in another tab, a lapsed session) holds this tab's
+  unsent edits for the same user
+  (`docs/decisions/2026-12-16-a-session-end-holds-the-unsent-edits-for-the-same-user.md`):
+  one error toast «Сессия закончилась - войдите, чтобы сохранить
+  изменения.», the account list page stays with the sign-in plate and
+  that line as its lead, and a close asks first while writes are held. The
+  same user's sign-in sends them after the account's first read: in
+  another tab, or in this tab, where the held edits cross the provider
+  redirect in the return record (docs/specs/STATE.md). Another user's
+  sign-in drops them; the reader's own sign-out and the account delete
+  hold nothing (the sign-out sends the buffer first, 5 s at most); a
+  reload loses them, and so does a stay of more than 10 minutes at the
+  provider. A held edit goes last, as any buffered write: it can replace
+  a newer value written elsewhere meanwhile, and a held list or entry
+  that was made with its answer lost and then deleted elsewhere is made
+  again. A limit
   or another refusal drops that write, toasts, and shows the list from the
   account again. An edit to a list or an entry that was deleted meanwhile,
   on another device or in another tab, is dropped with no toast, together
@@ -2577,7 +2596,17 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   Forward and every in-app navigation ask «Изменения не сохранены. Уйти со
   страницы?» (a no keeps the page and its address), and closing the tab
   gets the browser's own prompt. After a save or a delete nothing asks.
-  While a delete reads the lists again, the form stays as it was.
+  While a delete reads the lists again, the form stays as it was. A session
+  end that this tab did not start keeps the draft: signed out, the page
+  draws the sign-in plate with «Сессия закончилась - войдите, чтобы
+  сохранить изменения.» as its lead. A sign-in of the same user in another
+  tab shows the form again with the draft; the plate's «Войти» opens the
+  account page with no guard question and carries the draft, which comes
+  back in the form after the sign-in with the revision it was loaded at
+  (a row changed meanwhile draws the conflict banner, a row deleted
+  meanwhile the deleted banner). A picture file chosen but not saved is
+  not carried: the field shows the stored picture. Another user's sign-in
+  shows a clean form.
 - **Delete**: «Удалить» asks «Удалить предмет «%s»?», or «Предмет «%s» есть
   в N списках. Удалить его и убрать из списков?» while account lists hold it;
   «Предмет «%s» указан в N предметах. Удалить его?» while other own items
@@ -3539,7 +3568,12 @@ Each rule keeps its number: a review cites it by number.
   and browser storage failures are outside this rule. Departure: the account
   page's «Не получилось. Проверьте соединение и попробуйте ещё раз.» / "That
   did not work. ..." (`accountFailed`) has no verb: one line serves the
-  sign-out, the disconnect and the deletion ("Account").
+  sign-out, the disconnect and the deletion ("Account"). Departure: the
+  session-end line «Сессия закончилась - войдите, чтобы сохранить
+  изменения.» / "Your session ended - sign in to save your changes."
+  (`sessionEnded`) names the cause and the sign-in, not the connection: a
+  new connection does not save the held edits ("Account and browser
+  lists").
 - **3. Delete confirms**: a delete that cannot be undone ends its confirm
   with «Отменить удаление нельзя.» / "This cannot be undone.", after its
   consequence sentence («Его 3 предмета останутся в «Хоумбрю».»). Departure:

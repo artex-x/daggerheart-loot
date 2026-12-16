@@ -41,6 +41,15 @@ export function browserPage(win: PageWindow = window): PagePort {
         win.removeEventListener('beforeunload', onBeforeUnload);
       };
     },
+    onOnline(fn) {
+      const onOnline = (): void => {
+        fn();
+      };
+      win.addEventListener('online', onOnline);
+      return () => {
+        win.removeEventListener('online', onOnline);
+      };
+    },
     visible() {
       return win.document.visibilityState === 'visible';
     },
@@ -56,19 +65,30 @@ export function browserPage(win: PageWindow = window): PagePort {
 }
 
 /** A page a test hides with `fireHidden()` and shows again with `fireShown()`, framed by
- *  another page with `framed`;
+ *  another page with `framed`; `fireOnline()` reports the connection back;
  *  `unloadAsks()` answers whether a close would ask now. The app's shown-again signal is
  *  the storage port's, so a test fires both. */
 export function fakePage({ framed = false }: { framed?: boolean } = {}): PagePort & {
   fireHidden(): void;
   fireShown(): void;
+  fireOnline(): void;
   unloadAsks(): boolean;
 } {
   const listeners = new Set<() => void>();
+  const online = new Set<() => void>();
   const guards = new Set<() => boolean>();
   let shown = true;
   return {
     framed: () => framed,
+    onOnline(fn) {
+      online.add(fn);
+      return () => {
+        online.delete(fn);
+      };
+    },
+    fireOnline() {
+      for (const fn of [...online]) fn();
+    },
     onHidden(fn) {
       listeners.add(fn);
       return () => {

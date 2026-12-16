@@ -32,7 +32,7 @@ import {
   type ItemRow,
   type Problem
 } from './homebrew.js';
-import { EQ_TYPE, eqWord, nameOf } from './i18n.js';
+import { EQ_CLS, EQ_DT, EQ_RANGE, EQ_TRAIT, EQ_TYPE, eqWord, nameOf } from './i18n.js';
 import { badgeKind, srcLabel } from './label.js';
 import { plural } from './plural.js';
 import { foldQuery } from './search.js';
@@ -278,6 +278,52 @@ export function draftOf(row: ItemRow | null): ItemDraft {
     set: c.set ?? '',
     refs: [...(c.refs ?? [])]
   };
+}
+
+const none = (keys: readonly string[]): readonly string[] => ['', ...keys];
+/* The values each choice field can hold; the other fields are text, a nullable id or a
+   list of keys. */
+const CHOICES: Partial<Record<keyof ItemDraft, readonly string[]>> = {
+  kind: ['item', 'consumable', 'equip'],
+  t: Object.keys(EQ_TYPE),
+  lineMode: ['unique', 'in', 'new'],
+  tier: ['', '1', '2', '3', '4', 'A', 'C'],
+  eqTier: ['', '1', '2', '3', '4', 'A'],
+  cls: none(Object.keys(EQ_CLS)),
+  tr: none(Object.keys(EQ_TRAIT)),
+  altTr: none(Object.keys(EQ_TRAIT)),
+  rg: none(Object.keys(EQ_RANGE)),
+  altRg: none(Object.keys(EQ_RANGE)),
+  dt: none(Object.keys(EQ_DT)),
+  altDt: none(Object.keys(EQ_DT)),
+  bu: ['', '1', '2', 'any'],
+  dmgDie: none(DICE),
+  altDmgDie: none(DICE)
+};
+
+/** Returns the draft `v` describes, or null when it is not one `draftOf` and the form can
+ *  make: every key of the empty draft and no other, each of its type, each choice one of
+ *  its options. A draft crosses the sign-in redirect in storage (docs/specs/STATE.md). */
+export function readDraft(v: unknown): ItemDraft | null {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+  const r = v as Record<string, unknown>;
+  const keys = Object.keys(EMPTY) as (keyof ItemDraft)[];
+  if (Object.keys(r).length !== keys.length) return null;
+  for (const k of keys) {
+    if (!Object.hasOwn(r, k)) return null;
+    const x = r[k];
+    const choices = CHOICES[k];
+    const empty = EMPTY[k];
+    if (choices) {
+      if (typeof x !== 'string' || !choices.includes(x)) return null;
+    } else if (Array.isArray(empty)) {
+      if (!Array.isArray(x) || !x.every((s) => typeof s === 'string')) return null;
+    } else if (empty === null) {
+      if (x !== null && typeof x !== 'string') return null;
+    } else if (typeof x !== 'string') return null;
+  }
+  const d = r as unknown as ItemDraft;
+  return { ...d, craft: [...d.craft], craftFrom: [...d.craftFrom], refs: [...d.refs] };
 }
 
 const WHOLE = /^\d+$/;

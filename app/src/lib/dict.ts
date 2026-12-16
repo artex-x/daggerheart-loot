@@ -425,6 +425,7 @@ const ru = {
   itemNotLoaded: 'Предмет не загружен',
   listSignInLead:
     'Войдите, чтобы открыть список: он открывается только в аккаунте, где его создали.',
+  sessionEnded: 'Сессия закончилась - войдите, чтобы сохранить изменения.',
   listGoneAccount: 'Этого списка нет в вашем аккаунте',
   listGoneAccountSub: 'Его удалили, или он сохранён в другом аккаунте.',
   listGoneAs: 'Вы вошли как %s.',
@@ -1585,6 +1586,7 @@ const en: Dict = {
   listCopied: 'List copied',
   itemNotLoaded: 'Item not loaded',
   listSignInLead: 'Sign in to open this list: it opens only in the account where it was made.',
+  sessionEnded: 'Your session ended - sign in to save your changes.',
   listGoneAccount: 'This list is not in your account',
   listGoneAccountSub: 'It was deleted, or it is in another account.',
   listGoneAs: 'You are signed in as %s.',

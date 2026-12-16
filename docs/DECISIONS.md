@@ -14,6 +14,7 @@ deleted.
 
 ## Index
 
+- 2026-12-16 - [A session end holds the unsent edits for the same user](decisions/2026-12-16-a-session-end-holds-the-unsent-edits-for-the-same-user.md)
 - 2026-12-10 - [Mighty Treasures is one flat list with no volume sections](decisions/2026-12-10-mighty-treasures-is-one-flat-list-with-no-volume-sections.md)
 - 2026-12-09 - [A card's printed rarity is a hidden field that only the tier rule reads](decisions/2026-12-09-a-cards-printed-rarity-is-a-hidden-field-that-only-the-tier-rule-reads.md)
 - 2026-12-09 - [A whole-catalog record with no tier fits every tier from 1 to 4](decisions/2026-12-09-a-whole-catalog-record-with-no-tier-fits-every-tier-from-1-to-4.md)

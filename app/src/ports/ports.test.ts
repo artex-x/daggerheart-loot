@@ -1702,6 +1702,23 @@ describe('the page going out of sight', () => {
     expect(handlers).toEqual([]);
   });
 
+  it('calls back when the connection returns, until the unsubscribe', () => {
+    const fn = vi.fn();
+    const off = browserPage().onOnline(fn);
+    window.dispatchEvent(new Event('online'));
+    off();
+    window.dispatchEvent(new Event('online'));
+    expect(fn).toHaveBeenCalledOnce();
+
+    const page = fakePage();
+    const fake = vi.fn();
+    const offFake = page.onOnline(fake);
+    page.fireOnline();
+    offFake();
+    page.fireOnline();
+    expect(fake).toHaveBeenCalledOnce();
+  });
+
   it('has a fake that answers whether an unload would ask', () => {
     const page = fakePage();
     expect(page.unloadAsks()).toBe(false);

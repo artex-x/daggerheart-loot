@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { printAction, readPending } from './pending.js';
+import { draftOf } from './homebrewForm.js';
+import { HELD_OPS_MAX, printAction, readHeld, readPending } from './pending.js';
 
 const HID = '00000000-0000-4000-8000-000000000511';
 
@@ -156,6 +157,85 @@ describe('the draw action', () => {
       { do: 'addDraw', ids: ['hb_emberaxeaaaaaaaa'] }
     ]) {
       expect(readPending(bad), JSON.stringify(bad)).toBeNull();
+    }
+  });
+});
+
+describe('readHeld', () => {
+  const USER = '00000000-0000-4000-8000-000000000001';
+  const LIST = '00000000-0000-4000-8000-000000000101';
+  const OTHER = '00000000-0000-4000-8000-000000000102';
+  const ENTRY = '00000000-0000-4000-8000-000000000201';
+  const row = { id: LIST, name: 'Лавка', money_mode: 'coins', player_note: '', gm_note: '' };
+  const ops = [
+    { list: LIST, create: true, write: { op: 'create', list: row, entries: [] } },
+    { key: 'list:name', list: LIST, write: { op: 'update', id: LIST, patch: { name: 'Б' } } },
+    { list: LIST, write: { op: 'add', list_id: LIST, entries: [] } },
+    { list: LIST, write: { op: 'update_entry', id: ENTRY, patch: { quantity: 2 } } },
+    { list: LIST, write: { op: 'relink', id: ENTRY, hb_item: ENTRY } },
+    { list: LIST, write: { op: 'remove_entries', ids: [ENTRY] } },
+    { list: LIST, write: { op: 'reorder', list_id: LIST, ids: [ENTRY] } },
+    { list: LIST, write: { op: 'remove', id: LIST } }
+  ];
+  const draft = { key: null, revision: null, draft: draftOf(null) };
+
+  it('reads every op the buffer writes, and a draft', () => {
+    expect(readHeld({ user: USER, ops })).toEqual({ user: USER, ops });
+    expect(readHeld({ user: USER, ops: [], draft })).toEqual({ user: USER, ops: [], draft });
+    const saved = { key: 'hb_emberaxeaaaaaaaa', revision: 3, draft: draftOf(null) };
+    expect(readHeld({ user: USER, ops, draft: saved })?.draft).toEqual(saved);
+  });
+
+  it('refuses a bad user, a bad ops array, and nothing held', () => {
+    for (const bad of [
+      null,
+      'x',
+      [],
+      { user: 'gm1', ops },
+      { user: USER },
+      { user: USER, ops: {} }
+    ]) {
+      expect(readHeld(bad)).toBeNull();
+    }
+    expect(readHeld({ user: USER, ops: [] })).toBeNull();
+    const many = Array.from({ length: HELD_OPS_MAX + 1 }, () => ops[1]);
+    expect(readHeld({ user: USER, ops: many })).toBeNull();
+    expect(readHeld({ user: USER, ops: many.slice(1) })?.ops).toHaveLength(HELD_OPS_MAX);
+  });
+
+  it('drops the whole hold for one bad op', () => {
+    const update = ops[1] as { key: string; list: string; write: Record<string, unknown> };
+    for (const bad of [
+      'op',
+      { ...update, list: 'shop' },
+      { ...update, key: 7 },
+      { ...update, key: 'k'.repeat(201) },
+      { ...update, create: 'yes' },
+      { ...update, write: null },
+      { ...update, write: { ...update.write, op: 'drop' } },
+      /* Another list's id, or a non-UUID id. */
+      { ...update, write: { ...update.write, id: OTHER } },
+      { ...update, write: { op: 'update_entry', id: 'e1', patch: {} } },
+      { list: LIST, write: { op: 'create', list: { ...row, id: OTHER }, entries: [] } },
+      { list: LIST, write: { op: 'create', entries: [] } },
+      { list: LIST, write: { op: 'add', list_id: OTHER, entries: [] } },
+      { list: LIST, write: { op: 'reorder', list_id: LIST, ids: [ENTRY, 'e2'] } },
+      { list: LIST, write: { op: 'remove_entries', ids: 'e1' } },
+      { list: LIST, write: { op: 'remove', id: OTHER } }
+    ]) {
+      expect(readHeld({ user: USER, ops: [...ops, bad] }), JSON.stringify(bad)).toBeNull();
+    }
+  });
+
+  it('drops a bad draft and keeps the ops', () => {
+    for (const bad of [
+      'draft',
+      { ...draft, key: 'ci1' },
+      { ...draft, revision: -1 },
+      { ...draft, revision: 1.5 },
+      { ...draft, draft: { ...draftOf(null), kind: 'spell' } }
+    ]) {
+      expect(readHeld({ user: USER, ops, draft: bad })).toEqual({ user: USER, ops });
     }
   });
 });

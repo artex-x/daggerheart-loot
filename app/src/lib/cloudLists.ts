@@ -92,6 +92,32 @@ export type ListOp =
   /** Points the entry at another item in place: its position, quantity, price and notes stay. */
   | { op: 'relink'; id: string; hb_item: string };
 
+/* A record, so a new `ListOp` member fails the type check until it is named here. */
+const OPS: Record<ListOp['op'], true> = {
+  create: true,
+  update: true,
+  remove: true,
+  add: true,
+  update_entry: true,
+  remove_entries: true,
+  reorder: true,
+  relink: true
+};
+/** Every `op` name of `ListOp`: a held write read back from storage must name one. */
+export const LIST_OPS = Object.keys(OPS) as readonly ListOp['op'][];
+
+/** A buffered write as a session end holds it: the op, the list it writes to, and the key
+ *  a newer write of the same field replaces it by. */
+export interface HeldOp {
+  /** A waiting op with the same key, not in flight, is replaced by a newer one. */
+  key?: string;
+  /** The list the op writes to. */
+  list: string;
+  /** A refused create takes the list's other waiting ops with it. */
+  create?: boolean;
+  write: ListOp;
+}
+
 /** One list of an import: the `create` op's shape (`import_lists`). */
 export interface ImportRow {
   list: NewListRow;
