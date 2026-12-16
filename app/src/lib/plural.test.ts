@@ -64,7 +64,7 @@ describe('plural', () => {
     ]);
   });
 
-  it('agreesTheDroppedItemsToastWithTheCount', () => {
+  it('agreesTheRussianDroppedItemsToastAndAppendsTheEnglishCount', () => {
     const ru = dict('ru').droppedItems;
     const en = dict('en').droppedItems;
     expect([1, 2, 5, 21].map((n) => plural(n, ru, 'ru'))).toEqual([

@@ -25,7 +25,7 @@ RootWebArea "Pistolheart - Генератор лута Daggerheart" [url=/roll/p
       button "Pistolheart" [haspopup=dialog]
     button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=true]
-    StaticText "Бросок выбирает из 45 позиций трёх томов - 18 предметов, 7 расхо..." [namelen=194 namehash=01868e54]
+    StaticText "Бросок выбирает из 45 позиций трёх томов - 18 предметов, 7 расхо..." [namelen=200 namehash=a74b9068]
     StaticText "Шестнадцать видов оружия растут вместе с владельцем: у каждого ч..." [namelen=285 namehash=cebcae7a]
     ... StaticText x15 of 19 same-shape siblings elided
     link "Pistolheart Volume 1" [url=https://www.drivethrurpg.com/en/product/547537/pistolheart-volume-1]
@@ -111,7 +111,7 @@ RootWebArea "Pistolheart - Daggerheart Loot Generator" [url=/en/roll/pistolheart
       button "Pistolheart" [haspopup=dialog]
     button "Open on start" [pressed=false]
     button "About this book" [expanded=true]
-    StaticText "A roll picks from 45 entries over three volumes - 18 items, 7 co..." [namelen=190 namehash=005d3501]
+    StaticText "A roll picks from 45 entries over three volumes - 18 items, 7 co..." [namelen=196 namehash=ec0481ff]
     StaticText "Sixteen weapons grow with their bearer: each has four versions -..." [namelen=286 namehash=bdc5e4e2]
     ... StaticText x15 of 19 same-shape siblings elided
     link "Pistolheart Volume 1" [url=https://www.drivethrurpg.com/en/product/547537/pistolheart-volume-1]

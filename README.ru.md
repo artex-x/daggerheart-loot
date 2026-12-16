@@ -316,17 +316,17 @@ Formidable Flasks идёт `ff1`-`ff42` в порядке книг, по шес�
 
 ```
 npm ci
-npm run dev      # сервер разработки с горячей перезагрузкой
-npm run check    # полный локальный гейт (10-18 мин на холодную)
+npm run dev           # сервер разработки с горячей перезагрузкой
+npm run check         # полный локальный гейт (10-18 мин на холодную)
 npm run check:fast    # гейт перед коммитом в ветке задачи
 npm run check:built   # сборка, build:test, smoke, budget и проверка no-fake-in-prod
-npm run budget   # бюджет размера кода (gzip), без data.js
-npm run smoke    # собранная страница открывается по HTTP, service worker берёт управление
-npm run screens  # пересъёмка скриншотов README из собранного приложения
+npm run budget        # бюджет размера кода (gzip), без data.js
+npm run smoke         # собранная страница открывается по HTTP, service worker берёт управление
+npm run screens       # пересъёмка скриншотов README из собранного приложения
 npm run restore:drill # загрузить бэкап прода в локальный стек и сверить строки
 npm run limits:set    # задать или снять лимит количества для одного пользователя (см. шапку скрипта)
-npm run check:db # тесты базы данных; нужен Docker (в Windows - запуск из PowerShell)
-npm run build    # -> dist/, открывается по HTTP (npm run preview, Pages)
+npm run check:db      # тесты базы данных; нужен Docker (в Windows - запуск из PowerShell)
+npm run build         # -> dist/, открывается по HTTP (npm run preview, Pages)
 npm run build:test    # -> dist-test/, dist/ плюс поддельное облако: его гоняют tests/app/*
 npm run test:legacy   # оставшиеся наборы, в основном реальный браузер против dist-test/
 ```

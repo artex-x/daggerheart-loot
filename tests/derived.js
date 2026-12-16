@@ -1388,7 +1388,7 @@ ok(
 console.log('counters in the text');
 /* The record count is spelled out in words in the meta descriptions, in the
    README, and in the search hint. The data changes rarely, but every time it
-   does these numbers have to be fixed by hand across seven files - and a
+   does these numbers have to be fixed by hand in every listed file - and a
    miss is invisible: the page looks fine and lies. So every number of three
    or more digits next to its own word is checked against what data.js
    actually holds. Three digits was not enough: at 1061 records the check
@@ -1403,6 +1403,35 @@ const N = {
   // the README describes the folder
   art: fs.readdirSync(path.join(ROOT, 'img')).filter((f) => f.endsWith('.webp')).length
 };
+/* The English card states the Russian card's facts: the same counts and the
+   same list of sources (tools/build-share-pages.js holds its own copy). */
+{
+  const sourcesOf = (text, after, before) => {
+    const from = (text || '').indexOf(after);
+    const to = (text || '').indexOf(before);
+    return from >= 0 && to > from ? text.slice(from + after.length, to) : '';
+  };
+  /* The two generators escape an apostrophe differently. */
+  const plain = (s) => String(s).replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const ru = sourcesOf(plain(shareFacts.description), 'брони. ', ', предметы сообществ');
+  const en = sourcesOf(plain(enFacts.description), 'armor. ', ', community items');
+  ok(
+    !!ru && ru === en,
+    'en/index.html description lists other sources than app/index.html: ' + en
+  );
+  const counts = [
+    ['description', N.loot + ' items and consumables, ' + N.eq + ' weapons and armor.'],
+    ['og:description', N.all + ' entries with pictures:'],
+    ['og:description', 'from Daggerheart books and supplements and community items.'],
+    ['twitter:description', N.all + ' entries with pictures:']
+  ];
+  counts.forEach(function ([key, want]) {
+    ok(
+      String(enFacts[key]).indexOf(want) >= 0,
+      'en/index.html ' + key + ' does not say "' + want + '": ' + enFacts[key]
+    );
+  });
+}
 /* The word "позиции" (entries) is honestly shared between two counters at
    once - the whole site and the Wondrous table - so it is checked for
    membership rather than equality. Every other word is unambiguous. */

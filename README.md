@@ -305,17 +305,17 @@ To work on it you need Node 24 (`.nvmrc`):
 
 ```
 npm ci
-npm run dev      # dev server with hot reload
-npm run check    # the full local gate (10-18 min cold)
+npm run dev           # dev server with hot reload
+npm run check         # the full local gate (10-18 min cold)
 npm run check:fast    # the gate before a task-branch commit
 npm run check:built   # build, build:test, smoke, budget and the no-fake-in-prod scan
-npm run budget   # gzip size budget of the code, data.js excluded
-npm run smoke    # the built page opens over HTTP and the service worker takes control
-npm run screens  # recapture the README screenshots from the built app
+npm run budget        # gzip size budget of the code, data.js excluded
+npm run smoke         # the built page opens over HTTP and the service worker takes control
+npm run screens       # recapture the README screenshots from the built app
 npm run restore:drill # load a production backup into the local stack and compare the rows
 npm run limits:set    # set or remove one user's count limit override (see the script head)
-npm run check:db # the database suite; needs Docker (on Windows, run it from PowerShell)
-npm run build    # -> dist/, served over HTTP (npm run preview, Pages)
+npm run check:db      # the database suite; needs Docker (on Windows, run it from PowerShell)
+npm run build         # -> dist/, served over HTTP (npm run preview, Pages)
 npm run build:test    # -> dist-test/, dist/ plus the fake cloud: what tests/app/* drive
 npm run test:legacy   # the surviving suites, mostly a real browser against dist-test/
 ```
