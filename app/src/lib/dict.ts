@@ -1579,8 +1579,7 @@ const en: Dict = {
   del: 'Delete',
   listEmpty: 'The list is empty',
   listDeleted: 'List "%s" deleted',
-  droppedItems:
-    'Skipped %n item - no longer in the data|Skipped %n items - no longer in the data',
+  droppedItems: 'Skipped, no longer in the data: %n',
 
   rename: 'List name',
   listCopied: 'List copied',

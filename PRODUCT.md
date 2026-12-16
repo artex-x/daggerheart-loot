@@ -107,7 +107,8 @@ The app is served over HTTP only; running from `file://` was retired on
 ## Evidence on Hand
 
 - 1699 records, each with a name, a description, a stat line where it has one,
-  and an illustration. 1318 items and consumables, 381 pieces of equipment.
+  and an illustration. 902 items and consumables, 797 pieces of equipment
+  (weapons, secondary weapons and armor).
 - Published machine-readable artifacts: `catalog-index.csv`, `catalog.csv`,
   `data.json`, `llms.txt`, `schema/import-v1.json`.
 - Behavior specifications in `docs/specs/`, decisions in `docs/DECISIONS.md`,

@@ -64,7 +64,7 @@ describe('plural', () => {
     ]);
   });
 
-  it('agreesTheDroppedItemsToastWithTheCount', () => {
+  it('agreesTheRussianDroppedItemsToastAndAppendsTheEnglishCount', () => {
     const ru = dict('ru').droppedItems;
     const en = dict('en').droppedItems;
     expect([1, 2, 5, 21].map((n) => plural(n, ru, 'ru'))).toEqual([
@@ -74,8 +74,8 @@ describe('plural', () => {
       'Пропущено позиций, которых больше нет в данных: 21'
     ]);
     expect([1, 2].map((n) => plural(n, en, 'en'))).toEqual([
-      'Skipped 1 item - no longer in the data',
-      'Skipped 2 items - no longer in the data'
+      'Skipped, no longer in the data: 1',
+      'Skipped, no longer in the data: 2'
     ]);
   });
 

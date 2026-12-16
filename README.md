@@ -19,14 +19,16 @@ its public read API: the guide for people is `pages/en/ai.html` (Russian:
 `pages/ai.html`), the API reference `pages/en/developers.html` (Russian:
 `pages/developers.html`), and both are linked in the footer.
 
-1699 records in all - 1318 items and consumables plus 381 pieces of equipment -
+1699 records in all - 902 items and consumables plus 797 pieces of equipment
+(weapons, secondary weapons and armor) -
 each with a name, a description, a stat line where it has one, and an
 illustration. No tracking; signing in is optional, and without it nothing about
 you reaches a server.
 
-> **For AI agents.** The app renders on the client, and a list lives in the URL
-> fragment, which never reaches the server: fetching `index.html` gives you an
-> empty page. The readable data is separate -
+> **For AI agents.** The app renders on the client: fetching `index.html` gives
+> you an empty page. A shared list's address `/s/<token>` holds a key, not the
+> list; read the list through the read API or MCP that `llms.txt` describes. The
+> readable data is separate -
 > [`catalog-index.csv`](https://daggerheart-loot.pages.dev/catalog-index.csv)
 > for selection,
 > [`catalog.csv`](https://daggerheart-loot.pages.dev/catalog.csv) with
@@ -303,13 +305,24 @@ To work on it you need Node 24 (`.nvmrc`):
 
 ```
 npm ci
-npm run dev      # dev server with hot reload
-npm run check    # format, lint, types, data, unit tests - before every commit
-npm run check:db # the database suite; needs Docker (on Windows, run it from PowerShell)
-npm run build    # -> dist/, served over HTTP (npm run preview, Pages)
+npm run dev           # dev server with hot reload
+npm run check         # the full local gate (10-18 min cold)
+npm run check:fast    # the gate before a task-branch commit
+npm run check:built   # build, build:test, smoke, budget and the no-fake-in-prod scan
+npm run budget        # gzip size budget of the code, data.js excluded
+npm run smoke         # the built page opens over HTTP and the service worker takes control
+npm run screens       # recapture the README screenshots from the built app
+npm run restore:drill # load a production backup into the local stack and compare the rows
+npm run limits:set    # set or remove one user's count limit override (see the script head)
+npm run check:db      # the database suite; needs Docker (on Windows, run it from PowerShell)
+npm run build         # -> dist/, served over HTTP (npm run preview, Pages)
 npm run build:test    # -> dist-test/, dist/ plus the fake cloud: what tests/app/* drive
 npm run test:legacy   # the surviving suites, mostly a real browser against dist-test/
 ```
+
+Docker serves `check:db` and `restore:drill`. `gitleaks` serves the commit
+hook's secret scan, which skips without it. `CLAUDE.md` runs commands through
+`rtk`.
 
 Sign-in is on only in a build configured with `VITE_SUPABASE_URL` and
 `VITE_SUPABASE_PUBLISHABLE_KEY`: the dev server reads them from
@@ -331,9 +344,9 @@ app/src/styles/       tokens.css and shared styles
 app/index.html        entry document, built into dist/index.html
 data.js               the data: window.LOOT
 card/*.svg            36 vectors for the print cards, exported from Figma
-img/*.webp            1384 pictures, 640x640, ~35 MB
+img/*.webp            1384 pictures, 640x640, ~41 MB
 img/thumb/*.webp      one 160x160 thumbnail per picture, drawn in rows
-og/*.jpg              the same pictures as JPEG for link previews, ~37 MB
+og/*.jpg              the same pictures as JPEG for link previews, ~43 MB
 i/*.html              1699 stub pages per language with Open Graph markup: i/ Russian,
                       i/en/ English; the old host's mirror publishes them, the site
                       publishes the app with the same card (dist/i/); generated,

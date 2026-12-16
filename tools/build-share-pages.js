@@ -67,7 +67,7 @@ const ROOT_TEXT = {
     " weapons and armor. Core, Hope & Fear, Wondrous Environments, Dread GM Toolbox, Vault of Ages, The Dragon's Vault, Arazo's Artifacts, Many Worlds Tavern, Pistolheart, The Last Round Table, Escape the Veiled Halls, Fitzgibbon's Antiques & Oddities, Formidable Flasks, Mighty Treasures, community items and alternative tables. Russian and English.",
   card: (n) =>
     n.all +
-    ' entries with pictures: loot, consumables, weapons and armor from Core, Hope & Fear, Wondrous Environments and community items. Russian and English.',
+    ' entries with pictures: loot, consumables, weapons and armor from Daggerheart books and supplements and community items. Russian and English.',
   short: (n) =>
     n.all +
     ' entries with pictures: loot, consumables, weapons and armor. Russian and English.',
@@ -173,7 +173,13 @@ function bodyOf(it, lang) {
   return recordNoscript(pageCtx(it, lang));
 }
 
-const ROOT_COUNTS = () => ({ loot: ALL.length, eq: EQ.length, all: ALL.length + EQ.length });
+/* The csv `kind` split (tools/derived.js): a record with an eq block is equipment,
+   wherever data.js keeps it. */
+const ROOT_COUNTS = () => {
+  const merged = ALL.concat(EQ);
+  const eq = merged.filter((x) => x.eq).length;
+  return { loot: merged.length - eq, eq, all: merged.length };
+};
 
 /* The English home card: the card fields of the site's en/index.html (an app
    document) and of the mirror's English entry page (docs/specs/META.md section 2). */
