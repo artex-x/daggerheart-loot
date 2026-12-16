@@ -206,6 +206,7 @@
       missing = false;
       if (!held) return;
       draft = held.draft;
+      editIn = editLang(draft, app.lang);
       revision = held.revision;
       if (rowKey !== null && r === null) banner = 'gone';
     });
