@@ -177,6 +177,13 @@ export function appChecks() {
       test: (body) => !/src="\.?\/?app\.js"/.test(body),
       message: 'the published page mixes both apps - src="app.js" is still there'
     },
+    /* Pages injects its beacon when the dashboard turns analytics on. */
+    {
+      path: '',
+      test: (body) => !body.includes('cloudflareinsights'),
+      message:
+        'the published page loads Cloudflare Web Analytics - the privacy pages say the site has no analytics; switch it off in the Pages project'
+    },
 
     /* The entry's name is hashed, so its path is read from the root page. */
     { path: entryPath, ...status200('the entry module') },

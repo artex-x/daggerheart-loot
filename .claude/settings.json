@@ -20,7 +20,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/session-start.mjs",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/session-start.mjs\"",
             "timeout": 10
           }
         ]
@@ -30,25 +30,41 @@
       {
         "matcher": "Bash|PowerShell",
         "hooks": [
-          { "type": "command", "command": "node .claude/hooks/bash-guard.mjs", "timeout": 10 }
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bash-guard.mjs\"",
+            "timeout": 10
+          }
         ]
       },
       {
         "matcher": "Edit|MultiEdit|Write|NotebookEdit",
         "hooks": [
-          { "type": "command", "command": "node .claude/hooks/edit-guard.mjs", "timeout": 10 }
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/edit-guard.mjs\"",
+            "timeout": 10
+          }
         ]
       },
       {
         "matcher": "Agent|Task|SubagentDispatch",
         "hooks": [
-          { "type": "command", "command": "node .claude/hooks/agent-guard.mjs", "timeout": 10 }
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/agent-guard.mjs\"",
+            "timeout": 10
+          }
         ]
       },
       {
         "matcher": "Read|Grep",
         "hooks": [
-          { "type": "command", "command": "node .claude/hooks/read-guard.mjs", "timeout": 10 }
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/read-guard.mjs\"",
+            "timeout": 10
+          }
         ]
       }
     ],
@@ -58,7 +74,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/check-observer.mjs",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-observer.mjs\"",
             "timeout": 10
           }
         ]
@@ -68,7 +84,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/edit-followup.mjs",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/edit-followup.mjs\"",
             "timeout": 10
           }
         ]
@@ -77,7 +93,11 @@
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "node .claude/hooks/session-stop.mjs", "timeout": 10 }
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/session-stop.mjs\"",
+            "timeout": 10
+          }
         ]
       }
     ]

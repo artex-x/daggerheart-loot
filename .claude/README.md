@@ -313,6 +313,20 @@ is the one exception to the fail-open-on-bad-stdin contract the rest honor:
 it builds its report from git and the `issues/` scan, never from stdin, so it
 speaks even on malformed input.
 
+**Hook commands name the project directory.** Each command in
+`.claude/settings.json` is `node "${CLAUDE_PROJECT_DIR}/.claude/hooks/<name>.mjs"`.
+A relative path resolves against the session's working directory: after a
+persisted `cd` into a subfolder, `node` exited 1 (`MODULE_NOT_FOUND`), which
+Claude Code reads as a non-blocking error, so every guard was silent
+(measured 2026-12-16). `CLAUDE_PROJECT_DIR` is the directory the session
+started in; Claude Code exports it to the hook process only, so no agent
+reads its value from a shell. Selftest #366 pins the command shape and runs
+`bash-guard.mjs` through the command from `app/`. Rejected: the `args` exec
+form, because an older Claude Code that ignores `args` runs a bare `node`,
+which reads the payload as a script and exits 1, silent again; and
+`onFailure: "block"`, because a broken path then blocks every Edit too,
+including the edit that would fix `settings.json`.
+
 Host and tool facts behind this design, kept so nobody re-derives them:
 
 - Verifying the selftest on Linux from this Windows host: `git archive HEAD
@@ -738,15 +752,23 @@ check:fast exited 0)`. Rule 2e accepts that record on a branch other than
 `tools/check/fast.mjs` takes the paths changed against `HEAD` (or
 `--base=<rev>`) and untracked files, then runs, stopping at the first
 failure:
-1. `stages`: `node tools/check/run.mjs --only=format,lint:untyped,lint:typed,typecheck,test:golden`
-   (prettier, both ESLint halves, svelte-check, and the 1 s test that reads
-   every golden snapshot). A passing `lint:typed` or typecheck is recorded,
-   so a later local `npm run check` skips it, and an unchanged tree skips
-   both again (about 85 s saved for `lint:typed`).
-2. `vitest` (when a path under `app/src/` changed): `vitest related` on the
+1. `stage-table`: `node --test --test-reporter=dot tools/check/lib.test.mjs`
+   (the stage table's checks and the guards G1-G3, below).
+2. `stages`: `node tools/check/run.mjs --only=<FAST_STAGES>`, the list
+   `FAST_STAGES` in `tools/check/lib.mjs`: `format`, `lint:untyped`,
+   `lint:typed`, `typecheck`, `data`, `derived`, `dataint`, `contracts`,
+   `craft`, `test:golden` (prettier, both ESLint halves, svelte-check, the
+   generated files and the fs-only data and contract suites, and the 1 s
+   test that reads every golden snapshot). A passing `lint:typed` or
+   typecheck is recorded, so a later local `npm run check` skips it, and an
+   unchanged tree skips both again (about 85 s saved for `lint:typed`). The
+   data and contract stages add about 53 s on this host (measured
+   2026-12-16); `stub` needs puppeteer and a fresh `dist-test/`, so it
+   stays in CI's `browser` shards.
+3. `vitest` (when a path under `app/src/` changed): `vitest related` on the
    changed files, with coverage and its per-file thresholds limited to the
    changed sources.
-3. `budget` (when app code or the build changed): `npm run build`, then
+4. `budget` (when app code or the build changed): `npm run build`, then
    `npm run budget`.
 Each step prints `check:fast: <step> passed (<s> s)` or `failed (exit <n>)`;
 the last line is `check:fast: PASS in <s> s - this arms the task-branch
@@ -767,8 +789,7 @@ shows each job's `conclusion`; the run-level status is the wrong signal, and
 a watcher on it hangs. Read the jobs, then rerun or push a new commit.
 
 **Stage cache.** Between `begin` and `arm`, the `npm run check` chain runs
-`node --test tools/check/lib.test.mjs` (`check:fast` does not, so the guards
-G1-G3 below run only in `npm run check` and in CI) and then
+`node --test tools/check/lib.test.mjs` and then
 `node tools/check/run.mjs`, which runs
 the stages one at a time in the order of `STAGES` in `tools/check/lib.mjs`
 (`docs/decisions/`, 2026-10-07, "A local check skips a stage whose inputs
@@ -1408,6 +1429,10 @@ adversary:
   the relative hook command runs the worktree's copy, or the agent loads
   the worktree's `settings.json`. So a hook change guards worktree agents
   only after it is pushed (P3 in the `process-guards` facts list).
+- Which checkout's hook copy an isolated subagent worktree runs through
+  `${CLAUDE_PROJECT_DIR}` is not measured. Every guard resolves the checkout
+  from the payload `cwd` (`checkoutRoot`), so either copy judges the right
+  tree.
 - A desktop worktree session is the other case: the desktop app runs the
   main checkout's hook copy for it (measured 2026-09-30), so a hook change
   reaches it only when the main checkout's working tree carries the commit.
@@ -1715,21 +1740,8 @@ touches the named file to fold in:
   multi-line `//` block it lands on a comment line (reported unused) while
   the violation still fires below. The directive goes last, immediately
   before the statement.
-- The documented rollback (`ci.yml`, "HOW TO UNDO A BAD DEPLOY": revert and
-  push) costs 12 minutes because it is gated on the full `check` job -
-  measured on CI run `35214847899`: push-to-live 11:16:52 -> 11:29:03 =
-  12m11s, of which `check` alone is 11m29s and the `deploy` job alone is
-  37s. The undocumented fast path - re-running just the `deploy` job on the
-  last known-good run - reuses the already-green `needs` results and
-  republishes in 37s; it is the right first move for "put the previous
-  build back while I write the revert." The same mechanism is a footgun the
-  other way: re-running an *older* run's `deploy` job republishes that old
-  tree over a newer one, with nothing (the workflow's `pages` concurrency
-  group, `check-site.mjs`) warning that an old commit went live. GitHub
-  Actions run history is not in the git tree, so this measurement is not
-  re-derivable from the repository alone. Its real home is a comment in
-  `ci.yml`'s own "HOW TO UNDO A BAD DEPLOY" block - out of scope for a
-  `.md`-only batch, parked here instead.
+- The rollback times and the fast path (re-run only `deploy` of the newest
+  green run) live in `ci.yml`, "HOW TO UNDO A BAD DEPLOY".
 - `gitleaks-action@v2` and the three Pages actions in `ci.yml` target Node
   20 and are forced onto Node 24 by the runner: two standing annotations,
   not errors. File it only if one starts failing.
@@ -2260,6 +2272,10 @@ lock a migration that any remote-tracking ref holds, after a fetch.
 The history rows that `migrate-test` writes hold a version and a name and
 no `statements` (`tools/supabase/db.mjs`), so `supabase migration fetch`
 against the test project writes empty files; never fetch migrations from it.
+A migration stays readable by the app of the previous deploy, because a
+revert redeploys the app while `migrate-prod` has already applied the
+migration: add a column before a reader needs it, and drop one only after
+no deployed app reads it.
 
 **Expected Security Advisor warnings.** Derived from `supabase/migrations/`
 at the commit that adds `20261113120000_api_client_guard.sql`:
@@ -2299,6 +2315,14 @@ and `user_limit_overrides`, by design: no Data API role reads them
 (`print_sets` has the restrictive `print_sets_no_client` since
 `20261113120000_api_client_guard`). A warning that is not in this list stops the release until a
 review accepts it and adds it here with its reason.
+
+The Performance Advisor reports 0 errors, 2 warnings and 5 info (read
+2026-12-16). The 2 warnings are "Auth RLS Initialization Plan" on
+`user_prefs` and `print_sets`: the lint does not read `(select auth.jwt()
+->> 'client_id')` as a wrapped call, and the policies evaluate it once per
+statement. The 5 info are "Unindexed foreign keys" on
+`user_limit_overrides`, and "Unused Index" on `homebrew_cards`,
+`homebrew_items` and `purchase_requests` (2 indexes).
 
 **OAuth server and the client token.** `[auth.oauth_server]` is owned by the
 file since `ai-mcp` B5a (`authorization_url_path = "/connect"`,
@@ -2827,8 +2851,8 @@ The local probe (2026-10-14, CLI 2.117.0):
 
 ### Backups and restore
 
-`.github/workflows/backup.yml` dumps production every night at 03:17 UTC
-and on dispatch: `schema.sql` and `data.sql` (the `auth` and `public` rows
+`.github/workflows/backup.yml` dumps production daily (cron 03:17 UTC;
+GitHub starts it hours late) and on dispatch: `schema.sql` and `data.sql` (the `auth` and `public` rows
 without the Auth session tables and the token sequence: `DUMP_EXCLUDES` in
 `tools/supabase/lib.mjs`), each encrypted to the owner's `age` public key (the Actions variable
 `BACKUP_AGE_RECIPIENT`) and kept as the artifact `backup-<date>` for 30
@@ -2847,6 +2871,10 @@ backup.yml not found on the default branch`, 2026-09-25), so a new
 workflow file runs first on `main`. The first run on `main` (2026-09-25,
 schema only, no user rows yet) took 74 s for the `dump` job and uploaded
 an 11 KB artifact.
+
+The recovery point is up to about 30 h of data: the gap between two runs
+reached 29 h, and no run started on 2026-12-02. The `backup` row of the
+usage report warns past 36 h and fails past 72 h ("Usage monitoring").
 
 Sunday's run (`date -u +%u` is 7), or a dispatch with `-f art=true`, also
 copies the public picture bucket: `tools/supabase/backup-art.mjs` lists the
@@ -2994,9 +3022,10 @@ agent included: `npm run restore:drill` ("Run the agent drill" below).
 #### Run the agent drill
 
 `npm run restore:drill` (`tools/supabase/restore-drill.mjs`) proves that the
-newest nightly backup opens with the key and loads into the local stack
-against the migrations. It runs on demand only; its target is the local
-stack only, and it has no option for another target:
+newest daily backup opens with the key and loads into the local stack
+against the migrations. Run it when a migration landed on `main` since the
+newest receipt, or when the newest receipt is older than 30 days. Its target
+is the local stack only, and it has no option for another target:
 `docs/decisions/2026-09-26-the-restore-drill-loads-the-newest-backup-into.md`.
 
 Prerequisites:
@@ -3085,6 +3114,9 @@ writes production counts into a committed file, a handoff or a commit
 message: the repository is public. It records the date, the artifact name,
 the duration and "N tables matched".
 
+Drill 2026-12-16: `backup-2026-12-15` (run 49669817022), PASS, 16 tables
+matched, the `auth` tables with the OAuth ones included.
+
 #### Restore production (owner)
 
 `npm run restore:prod` (`tools/supabase/restore-prod.mjs`) restores
@@ -3093,6 +3125,10 @@ this machine. Only the owner runs it, in an interactive terminal: it
 refuses without a TTY, and `bash-guard.mjs` rule 2n denies it for agents
 in every spelling. Decision:
 `docs/decisions/2026-09-26-production-restore-is-an-owner-run-command-gated.md`.
+
+Rehearsal 2026-12-16: `restore:prod -- --backup 2026-12-15`, answered at the
+ref prompt with another ref, ended `restore:prod: ABORTED`; production
+unchanged. The migrations matched and 15 public tables were present.
 
 Prerequisites:
 
@@ -3409,8 +3445,9 @@ fingerprints back alone, and nothing reads them after R10.
 
 ### Usage monitoring
 
-`.github/workflows/usage.yml` reports production's free-plan usage every
-night at 03:47 UTC (30 minutes after the backup) and on dispatch. Its job
+`.github/workflows/usage.yml` reports production's free-plan usage daily
+(cron 03:47 UTC, 30 minutes after the backup's; GitHub starts it hours late)
+and on dispatch. Its job
 `report` runs in the Environment `production` and calls
 `node tools/supabase/usage.mjs --project prod`. The pure half is
 `tools/supabase/usage-lib.mjs`. Decisions: `docs/DECISIONS.md`,
@@ -3426,7 +3463,10 @@ call, not the dump".
 | MAU (estimate) | distinct users since the 1st of the month (UTC): `auth.users.last_sign_in_at`, union `auth.sessions` by `refreshed_at` (else `updated_at`); a lower bound; no source gives a `warn` row `no MAU source` | 50,000 | the month's rate so far; "resets first" when the crossing falls in the next month |
 | Accounts, Storage objects | `count(*)` | none | growth a day |
 | Realtime messages (24 h, lower bound) | `count(*)` of `realtime.messages` with `inserted_at` in the last 24 hours: one row per broadcast, delivered once per subscriber, so the billed messages are at least this many; 0 and a note without the table, `null` and a note when the role may not read it | none (the quota is 2 million a month, the dashboard's) | growth a day |
-| requests | Management API `usage.api-counts?interval=1day`, summed per service: an egress proxy, never bytes | none | none |
+| sign-ups | `count(*)` of `auth.users` with `created_at` in the last 24 hours; `warn` at 10 or more, never `fail` | none | none |
+| storage per account | the `homebrew-art` bytes of `storage.objects` per `owner_id`: the largest account and the count above 50 MB (5 % of the 1 GB plan: 20 such accounts fill it); `warn` above 50 MB or without `storage.objects` access, never `fail` | none | none |
+| backup | the newest successful `backup.yml` run (Actions API, the job's `GITHUB_TOKEN` with `actions: read`); `warn` past 36 h, `fail` past 72 h; not stored in the snapshot | none | none |
+| requests | Management API `usage.api-counts?interval=1day`, summed per service: an egress proxy, never bytes; no row without `SUPABASE_USAGE_TOKEN_PROD` (the owner's choice, 2026-12-16) | none | none |
 | lifecycle | the rows the hourly clean-up should have deleted more than 2 hours ago (`META.md` section 3, each retention plus 2 hours), and the newest `cron.job_run_details` row of `dhloot-lifecycle` | none | none |
 | keep-alive | one Data API call a night (below) | none | none |
 
@@ -3449,7 +3489,12 @@ commit. Other answers:
 
 | Answer | Row | Run |
 |---|---|---|
-| no `SUPABASE_USAGE_TOKEN_PROD` | `requests: no token`, `warn` | green |
+| no `SUPABASE_USAGE_TOKEN_PROD` | no row | green |
+| no successful `backup.yml` run for more than 36 h | `backup: newest successful backup <time>, <h> h ago`, `warn` | green |
+| no successful `backup.yml` run for more than 72 h, or none on record | the same line, or `backup: no successful backup run on record`, `FAIL` | red |
+| the Actions API answers non-2xx, times out (10 s) or has no `workflow_runs`; no `GITHUB_TOKEN` | `backup: not read (<reason>)` or `not read (no GITHUB_TOKEN)`, `warn` | green |
+| 10 or more new accounts in 24 h | `sign-ups: <n> new accounts in 24 h`, `warn` | green |
+| one account holds more than 50 MB of pictures | `storage per account: largest account <size>; <n> accounts above 50.0 MB`, `warn` | green |
 | HTTP 401 or 403 from the Management API | `requests`, `FAIL`: "the usage token is expired or lacks Usage Analytics read" | red |
 | HTTP 429, 5xx, the 10 s timeout (the body read included), a body without `result[]` | `requests: unavailable (<reason>)`, `warn` | green |
 | rows past their retention plus 2 hours; the job's newest run failed, started more than 2 hours ago, or is missing; no read access to `cron` | `lifecycle: the hourly clean-up has not run: N rows past their retention`, `... failed`, `... has not run since <time>`, `... has no run on record` or `no cron.job_run_details access`, `warn` | green |
@@ -3523,6 +3568,13 @@ read 2026-09-25):
 - GitHub emails a failed scheduled run to the user who created the
   workflow, or who last changed its cron or re-enabled it.
 
+The job `live` runs `node tools/check-site.mjs` against the site's host
+and with `--preview` against the link cards, with no secret and no
+install, so a defect between two deploys turns the run red and GitHub
+emails the owner. It costs about 30 Worker requests a day against the free
+quota of 100,000. Its root check also fails when the page loads Cloudflare
+Web Analytics, which the privacy pages say the site does not have.
+
 **Symptom.** GitHub emails that a `usage` run failed, or a run shows a
 `warn` annotation.
 
@@ -3533,9 +3585,13 @@ metric, the used percentage and the days left, or the check and its reason.
 default ("Supabase configuration"). The database or Storage: delete data,
 or accept the growth and plan the paid plan. The token: repeat setup steps
 2 and 3. A failed save in read-only mode: free space first; the summary is
-the alert.
+the alert. A `backup` row: open the `backup.yml` runs, fix the failed step,
+then dispatch it (`gh workflow run backup.yml`). The `live` job: read the
+failed check line, then follow "Quotas, recovery and failure".
 
-Owner setup, in order, after R11 is on `main`:
+Owner setup, in order, after R11 is on `main`. Steps 2, 3, 5 and 7 are
+optional: without the token the report has no `requests` row (the owner's
+choice, 2026-12-16).
 
 1. Confirm that `migrate-prod` applied the migration. Expected: the `check`
    run on `main` is green.
@@ -3555,15 +3611,15 @@ Owner setup, in order, after R11 is on `main`:
    lacks Usage Analytics read", and steps 2 and 3 rotate it.
 6. Dispatch once: `gh workflow run usage.yml`, then open the run. Expected:
    a green run whose summary has three limited rows (Database, Storage,
-   MAU), "forecast: n/a (1 of 7 days)", a requests line and "keep-alive:
-   reached". `keep-alive: not reached (HTTP 401)` or `(HTTP 403)` is a header
+   MAU), "forecast: n/a (1 of 7 days)", a requests line (with the token)
+   and "keep-alive: reached". `keep-alive: not reached (HTTP 401)` or `(HTTP 403)` is a header
    problem first (above), then a key that differs from the dashboard's
    publishable key. A Storage row `no storage.objects access` means
    `postgres` may not read `storage.objects`.
 7. The next day, open the organization's usage page, Log Query, for the
    production project. Expected: the dispatch day is not visibly above the
    days around it. If it is more than 1 GB above them, delete the secret
-   `SUPABASE_USAGE_TOKEN_PROD`; the report then shows `requests: no token`.
+   `SUPABASE_USAGE_TOKEN_PROD`; the report then has no `requests` row.
 8. Re-run the Security Advisor on production. Expected: 0 errors, 25
    warnings, 4 info ("Expected Security Advisor warnings").
 9. After seven nights, open the latest summary. Expected: a forecast on the
@@ -3738,9 +3794,12 @@ CI applies the migrations (`migrate-test` on every `e2e` run,
 **Owner steps, local, before the merge**, in order: (a) `git fetch`, read
 the release's closeout summary; (b) `npm run config:push -- --project
 test`; (c) the same for `prod`; (d) the Security Advisor and the Data API
-check on both projects; (e) the Google or Discord console steps the release
-names. After the deploy: (f) the manual OAuth check; (g) the restore drill
-with the private key, when the release asks for one.
+check on both projects, and the Performance Advisor, which reads 0 errors,
+2 warnings and 5 info ("Expected Security Advisor warnings"); (e) the
+Google or Discord console steps the release names. After the deploy: (f)
+the manual OAuth check; (g) the restore drill with the private key, when a
+migration landed on `main` since the newest receipt, or the newest receipt
+is older than 30 days ("Run the agent drill").
 
 **Orchestrator steps, after the owner's (a)-(e)**, in order: (a) confirm
 the branch's last CI run is green; (b) `git checkout main && git pull`;
@@ -4061,10 +4120,12 @@ assembly (`collect`, `guard`, `old-host`); the job's three steps call it.
   on every CI run outside `main`, with no secret, no environment and no
   write permission, and the credit requires it. `tests/derived.js` keeps
   its steps equal to `deploy`'s.
-- The published file count, 2026-10-29: 6573 files (run 40862137001);
-  `i/` and `i/en/` grow by one document each per record, so at three
-  times the records the site is about 19,700 files against Cloudflare's
-  20,000 per deployment. The guard prints the count and does not fail on it.
+- The published file count, 2026-12-16: 7785 files (run 49816828091);
+  `i/` and `i/en/` grow by one document each per record. The guard fails
+  above 18,000 files, below Cloudflare's 20,000 per deployment, so
+  `deploy-replay` stops a branch first; `SITE_FILE_LIMIT=<n>` in the
+  step's environment overrides the limit (`tools/collect-site.test.mjs`
+  sets 5).
 - The read API adds files (task `ai-mcp`, measured 2026-11-12): `apidata/`
   and `api/v1/catalog/` hold 108 files today (54 catalog chunks of at most 65536 B,
   4.02 MiB in all, one search shard of 204,395 B, the search index and

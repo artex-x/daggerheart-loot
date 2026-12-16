@@ -9,7 +9,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { fastPlan, findUp } from './lib.mjs';
+import { FAST_STAGES, fastPlan, findUp } from './lib.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 
@@ -52,14 +52,20 @@ function main(argv) {
   const plan = fastPlan(changedPaths(base));
   const steps = [
     [
+      'stage-table',
+      () =>
+        spawnSync(
+          process.execPath,
+          ['--test', '--test-reporter=dot', 'tools/check/lib.test.mjs'],
+          { cwd: ROOT, stdio: 'inherit' }
+        )
+    ],
+    [
       'stages',
       () =>
         spawnSync(
           process.execPath,
-          [
-            'tools/check/run.mjs',
-            '--only=format,lint:untyped,lint:typed,typecheck,test:golden'
-          ],
+          ['tools/check/run.mjs', `--only=${FAST_STAGES.join(',')}`],
           { cwd: ROOT, stdio: 'inherit' }
         )
     ]

@@ -154,10 +154,8 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: failure-output-browser-${{ matrix.shard }}
-          path: |
-            test-output/
-            dist-test/
-          retention-days: 14
+          path: test-output/
+          retention-days: 3
           if-no-files-found: ignore
 
   # The database layer: RLS, functions and the migration reversibility gate,
@@ -197,7 +195,7 @@ jobs:
   # (`SUPABASE_DB_URL_TEST`, a repository secret: branch runs need it); the
   # database is the record.
   e2e:
-    needs: [changes]
+    needs: [changes, check]
     if: ${{ (github.ref == 'refs/heads/main' || needs.changes.outputs.e2e == 'true') && !inputs.skip_e2e && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -277,6 +275,7 @@ jobs:
       - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
 
   # `deploy`'s steps before its first secret, on every run outside `main`, so
   # a defect of the collected site fails the task branch first. It publishes
@@ -306,6 +305,9 @@ jobs:
 
       - name: Bundle size budget (the shipped, configured build)
         run: npm run budget
+
+      - name: The shipped bundle carries no fake cloud
+        run: node tools/no-fake-in-prod.mjs --configured
 
       - name: Collect what the site is made of
         run: bash tools/collect-site.sh collect
@@ -350,6 +352,8 @@ jobs:
     environment: production
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
@@ -397,9 +401,17 @@ jobs:
   #
   # The next run of this job republishes whatever the tree looks like after the
   # revert, so reverting the offending commit is the whole procedure for a
-  # defect inside the site. Push-to-live is ~7-8 minutes end to end (the
-  # `browser` matrix dominates it - measured 7m21s on run 35241351714,
-  # 2026-09-17).
+  # defect inside the site. Push-to-live is about 21-26 minutes end to end:
+  # 26 min on run 48596530499 (2026-12-10), and about 21 min on run
+  # 49816828091 (push 14:13:37Z, the Cloudflare deploy at about 14:34Z,
+  # 2026-12-16).
+  #
+  # The fast path, about 2 min: re-run only the `deploy` job of the newest
+  # green `main` run before the bad one (`gh run rerun <run id> --job <deploy
+  # job id>`); its `needs` stay green. Use it only when that run is the newest
+  # green run before the bad deploy, and push the revert commit after it: the
+  # next push publishes its own tree, and an older run's re-run puts an older
+  # tree live.
   #
   # A revert of the move to Cloudflare Pages itself (a defect of the new host,
   # or a Cloudflare outage) is two commits, and never a `gh run rerun` of a
@@ -490,6 +502,9 @@ jobs:
       - name: Bundle size budget (the shipped, configured build)
         run: npm run budget
 
+      - name: The shipped bundle carries no fake cloud
+        run: node tools/no-fake-in-prod.mjs --configured
+
       # tools/collect-site.sh holds the published list, the guard and the old
       # host's assembly; `deploy-replay` runs these steps on every run outside
       # `main`.
@@ -533,11 +548,16 @@ jobs:
         run: node tools/check-site.mjs --preview https://daggerheart-loot.pages.dev/
 
       - uses: actions/configure-pages@v5
+      # One artifact name per attempt, so a re-run of a failed deploy finds one
+      # artifact (run 49816828091 refused its re-run: "Multiple artifacts named "github-pages"").
       - uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: _old
       - id: pages
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
 
       # It cannot un-publish anything and is not meant to: it is what turns the
       # run red so a person knows the revert above is needed. Runnable by hand

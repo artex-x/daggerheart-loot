@@ -92,6 +92,8 @@ export const STAGES = [
   { name: 'data', command: 'npm run data' },
   { name: 'derived', command: 'node tests/derived.js' },
   { name: 'dataint', command: 'node tests/dataint.js' },
+  { name: 'contracts', command: 'node tests/contracts.js' },
+  { name: 'craft', command: 'node tests/craft.js' },
   {
     name: 'selftest',
     command: 'node .claude/hooks/selftest.mjs',
@@ -129,6 +131,10 @@ export const STAGES = [
     command: 'node --test --test-reporter=dot tools/check-site.test.mjs'
   },
   {
+    name: 'test:collect-site',
+    command: 'node --test --test-reporter=dot tools/collect-site.test.mjs'
+  },
+  {
     name: 'test:golden',
     command: 'node --test --test-reporter=dot tests/app/golden.test.mjs'
   },
@@ -138,6 +144,20 @@ export const STAGES = [
     command: 'node --test --test-reporter=dot tests/e2e/lib.test.mjs'
   },
   { name: 'vitest', command: 'npm run test', select: VITEST }
+];
+
+/** The stages of `check:fast`, in table order. */
+export const FAST_STAGES = [
+  'format',
+  'lint:untyped',
+  'lint:typed',
+  'typecheck',
+  'data',
+  'derived',
+  'dataint',
+  'contracts',
+  'craft',
+  'test:golden'
 ];
 
 /**

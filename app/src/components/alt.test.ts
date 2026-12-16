@@ -250,7 +250,7 @@ describe('handing the roll over', () => {
     expect(text.match(/— ИЛИ —/g)).toHaveLength(3);
   });
 
-  it('toasts its own wording, not the generic text-copied message (D13, paid off)', async () => {
+  it('toasts its own wording, not the generic text-copied message', async () => {
     render(App, { env: at({ clipboard: fakeClipboard() }) });
     await press('Скопировать все варианты');
     expect(screen.getByText('Варианты скопированы')).toBeInTheDocument();

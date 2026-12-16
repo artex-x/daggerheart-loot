@@ -34,10 +34,10 @@ const path = require('path');
 const HERE = __dirname;
 
 /* Weight column: CI seconds, not a local guess. Measured on GitHub's
-   ubuntu-latest runners in run 42821823209 (the green `main` run of
-   2026-11-10; each suite prints `ok  <name> <what> <secs>s`), one reading
-   per row. The four `app/states` rows took 755.8, 504.9, 807.0 and 675.0 s
-   there, and the job's longest shard lasted about 14 min. A
+   ubuntu-latest runners in run 49816828091 (the green `browser` jobs of
+   2026-12-16; each suite prints `ok  <name> <what> <secs>s`), one reading
+   per row. The four `app/states` rows took 953.8, 706.1, 965.6 and 731.8 s
+   there, and the job's longest shard lasted about 18 min. A
    local run is advisory, the same doctrine
    `.claude/README.md` states for every other cost table in this repository.
    These numbers are the input to `--shard`'s bin packer below, so an entry
@@ -62,28 +62,28 @@ const HERE = __dirname;
    other row (`--exclude=app/golden`, still supported below, is for a local
    run that wants to skip them). */
 const SUITES = [
-  ['app/sweep', 'dist-test/: page sweep 768', 826.6, ['768']],
-  ['app/states', 'dist-test/: real input 3/4', 807.0, ['--shard=3/4']],
-  ['app/states', 'dist-test/: real input 1/4', 755.8, ['--shard=1/4']],
-  ['app/sweep', 'dist-test/: page sweep 390', 726.7, ['390']],
-  ['app/sweep', 'dist-test/: page sweep 360', 724.9, ['360']],
-  ['app/states', 'dist-test/: real input 4/4', 675.0, ['--shard=4/4']],
-  ['app/contracts', 'dist-test/: contracts and fixtures', 647.5],
-  ['app/states', 'dist-test/: real input 2/4', 504.9, ['--shard=2/4']],
-  ['app/print', 'dist-test/: card printing', 492.2],
-  ['app/sweep', 'dist-test/: page sweep 1180 ru', 455.1, ['1180', 'ru']],
-  ['app/sweep', 'dist-test/: page sweep 1180 en', 453.6, ['1180', 'en']],
-  ['app/golden', 'dist-test/: structural snapshots 2/4', 407.4, ['--shard=2/4']],
-  ['app/golden', 'dist-test/: structural snapshots 1/4', 383.8, ['--shard=1/4']],
-  ['app/golden', 'dist-test/: structural snapshots 3/4', 373.7, ['--shard=3/4']],
-  ['app/golden', 'dist-test/: structural snapshots 4/4', 336.1, ['--shard=4/4']],
-  ['app/typo', 'dist-test/: fonts and scale', 240.7],
-  ['app/hues', 'dist-test/: label colors', 89.2],
-  ['stub', 'stub pages i/', 7.0],
-  ['derived', 'derived files and catalog', 2.3],
-  ['dataint', 'data.js invariants', 0.6],
-  ['craft', 'upgrade chains', 0.2],
-  ['contracts', 'contracts and golden fixtures', 0.1]
+  ['app/sweep', 'dist-test/: page sweep 768', 989.5, ['768']],
+  ['app/states', 'dist-test/: real input 3/4', 965.6, ['--shard=3/4']],
+  ['app/states', 'dist-test/: real input 1/4', 953.8, ['--shard=1/4']],
+  ['app/sweep', 'dist-test/: page sweep 390', 824.4, ['390']],
+  ['app/sweep', 'dist-test/: page sweep 360', 777.6, ['360']],
+  ['app/contracts', 'dist-test/: contracts and fixtures', 739.7],
+  ['app/states', 'dist-test/: real input 4/4', 731.8, ['--shard=4/4']],
+  ['app/states', 'dist-test/: real input 2/4', 706.1, ['--shard=2/4']],
+  ['app/sweep', 'dist-test/: page sweep 1180 en', 530.8, ['1180', 'en']],
+  ['app/print', 'dist-test/: card printing', 524.9],
+  ['app/sweep', 'dist-test/: page sweep 1180 ru', 495.5, ['1180', 'ru']],
+  ['app/golden', 'dist-test/: structural snapshots 2/4', 457.4, ['--shard=2/4']],
+  ['app/golden', 'dist-test/: structural snapshots 3/4', 433.1, ['--shard=3/4']],
+  ['app/golden', 'dist-test/: structural snapshots 4/4', 425.1, ['--shard=4/4']],
+  ['app/golden', 'dist-test/: structural snapshots 1/4', 395.7, ['--shard=1/4']],
+  ['app/typo', 'dist-test/: fonts and scale', 257.4],
+  ['app/hues', 'dist-test/: label colors', 88.5],
+  ['stub', 'stub pages i/', 9.6],
+  ['derived', 'derived files and catalog', 4.5],
+  ['dataint', 'data.js invariants', 0.8],
+  ['craft', 'upgrade chains', 0.4],
+  ['contracts', 'contracts and golden fixtures', 0.3]
 ];
 
 const args = process.argv.slice(2);

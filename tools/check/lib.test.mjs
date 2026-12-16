@@ -12,6 +12,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import {
   ALWAYS,
+  FAST_STAGES,
   HOOKS,
   MAX_PASSES,
   STAGES,
@@ -365,6 +366,8 @@ describe('the stage table', () => {
         'data',
         'derived',
         'dataint',
+        'contracts',
+        'craft',
         'selftest',
         'test:preview',
         'test:artwork',
@@ -373,6 +376,7 @@ describe('the stage table', () => {
         'test:supabase',
         'test:audit-gate',
         'test:check-site',
+        'test:collect-site',
         'test:golden',
         'test:sw',
         'test:e2e-lib',
@@ -480,6 +484,16 @@ describe('selectStages', () => {
       selectStages(STAGES, { only: ['typecheck', 'format', 'test:golden'] }).map((s) => s.name),
       ['format', 'typecheck', 'test:golden']
     );
+  });
+
+  it('knows every stage of check:fast, the data and contract suites included', () => {
+    assert.deepEqual(
+      selectStages(STAGES, { only: FAST_STAGES }).map((s) => s.name),
+      FAST_STAGES
+    );
+    for (const name of ['data', 'derived', 'dataint', 'contracts', 'craft']) {
+      assert.ok(FAST_STAGES.includes(name), `FAST_STAGES lacks ${name}`);
+    }
   });
 });
 

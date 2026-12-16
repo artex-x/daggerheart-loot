@@ -114,7 +114,7 @@ describe("the print card's source line", () => {
     expect(printSrc(m, 'en')).toBe('Many Worlds Tavern · Sporopolis');
   });
 
-  it('names only the frame for a campaign-frame record (D11, paid off)', () => {
+  it('names only the frame for a campaign-frame record', () => {
     /* Used to print the full path (`Снаряжение · Сеттинги · <frame>`), the
        same special case the stat line's tier word got - both dropped
        together once the owner settled on treating frame equipment like any
