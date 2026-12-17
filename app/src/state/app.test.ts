@@ -63,6 +63,7 @@ import type {
   Session
 } from '../ports/index.js';
 import { fakeCloud, type FakeCloud, type FakeCloudOptions } from '../ports/fake-cloud.js';
+import { lazyCloud } from '../ports/lazy-cloud.js';
 import { SEED, uuid, type Seed } from '../ports/fake-cloud-seed.js';
 import { seedWith } from '../test/seed.js';
 import type { CloudList } from '../lib/cloudLists.js';
@@ -5975,5 +5976,185 @@ describe('a session end keeps the unsent list edits for the same user', () => {
     release();
     expect(app.held).toBeNull();
     app.stop();
+  });
+});
+
+describe('a chunk that fails to load', () => {
+  const t = dict('ru');
+  const gone = (): Promise<never> => Promise.reject(new Error('the chunk is gone'));
+
+  function booted(over: Partial<Env> = {}) {
+    const page = fakePage();
+    const app = new AppState(at('#/', { page, ...over }));
+    app.start();
+    return { app, page };
+  }
+
+  it('says nothing at the first failure, and a new version at the second', async () => {
+    const { app } = booted();
+    expect(await app.chunk(gone)).toBeNull();
+    expect(app.stale).toBe(false);
+    expect(app.toast).toBeNull();
+    expect(await app.chunk(gone)).toBeNull();
+    expect(app.stale).toBe(true);
+    expect(app.toast).toMatchObject({ msg: t.newVersion, mode: 'act' });
+    expect(app.toast?.action?.label).toBe(t.reloadPage);
+    expect(await app.chunk(() => Promise.resolve(7))).toBe(7);
+    app.stop();
+  });
+
+  it('says no toast to a caller that draws the line in place', async () => {
+    const { app } = booted();
+    await app.chunk(gone, true);
+    await app.chunk(gone, true);
+    expect(app.stale).toBe(true);
+    expect(app.toast).toBeNull();
+    app.stop();
+  });
+
+  it('counts nothing while the page reports no connection', async () => {
+    const { app, page } = booted();
+    page.fireOffline();
+    await app.chunk(gone);
+    await app.chunk(gone);
+    expect(app.stale).toBe(false);
+    page.fireOnline();
+    await app.chunk(gone);
+    expect(app.stale).toBe(false);
+    expect(app.toast).toBeNull();
+    app.stop();
+  });
+
+  it('reloads on the press, after the leave question when an editor holds edits', () => {
+    const free = booted();
+    free.app.reload();
+    expect(free.page.reloads()).toBe(1);
+    free.app.stop();
+    for (const answer of [false, true]) {
+      const dialog = fakeDialog(answer);
+      const { app, page } = booted({ dialog });
+      const release = app.guardLeave(() => true);
+      app.reload();
+      expect(dialog.asked).toEqual([t.leaveUnsaved]);
+      expect(page.reloads()).toBe(answer ? 1 : 0);
+      release();
+      app.stop();
+    }
+  });
+});
+
+describe('an account client that did not load', () => {
+  const t = dict('ru');
+
+  function booted(load: () => Promise<CloudPort>, hash = '#/lists') {
+    const page = fakePage();
+    const storage = memoryStorage();
+    const app = new AppState(
+      fakeEnv({ router: memoryRouter(hash), storage, page, cloud: lazyCloud(load) })
+    );
+    app.start();
+    return { app, page, storage };
+  }
+
+  it('signs nobody in and says nothing, then signs the reader in at the next visible tick', async () => {
+    vi.useFakeTimers();
+    try {
+      const load = vi
+        .fn<() => Promise<CloudPort>>()
+        .mockRejectedValueOnce(new Error('offline'))
+        .mockResolvedValue(fakeCloud(SEED, 'gm1'));
+      const { app } = booted(load);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(app.user).toBeNull();
+      expect(app.toast).toBeNull();
+      await vi.advanceTimersByTimeAsync(LIST_POLL_MS);
+      expect(app.user?.email).toBe('gm1@example.test');
+      expect(app.toast).toBeNull();
+      app.stop();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('says a new version when the read fails again', async () => {
+    vi.useFakeTimers();
+    try {
+      const { app } = booted(() => Promise.reject(new Error('gone')));
+      await vi.advanceTimersByTimeAsync(0);
+      expect(app.toast).toBeNull();
+      await vi.advanceTimersByTimeAsync(LIST_POLL_MS);
+      expect(app.user).toBeNull();
+      expect(app.stale).toBe(true);
+      expect(app.toast).toMatchObject({ msg: t.newVersion, mode: 'act' });
+      app.stop();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('reads nothing at a hidden tick, and reads again when shown', async () => {
+    vi.useFakeTimers();
+    try {
+      const load = vi
+        .fn<() => Promise<CloudPort>>()
+        .mockRejectedValueOnce(new Error('offline'))
+        .mockResolvedValue(fakeCloud(SEED, 'gm1'));
+      const { app, page, storage } = booted(load);
+      await vi.advanceTimersByTimeAsync(0);
+      page.fireHidden();
+      await vi.advanceTimersByTimeAsync(LIST_POLL_MS);
+      expect(load).toHaveBeenCalledOnce();
+      expect(app.user).toBeNull();
+      page.fireShown();
+      storage.fireExternalChange(null);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(app.user?.email).toBe('gm1@example.test');
+      app.stop();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('reads again when the connection returns', async () => {
+    vi.useFakeTimers();
+    try {
+      const load = vi
+        .fn<() => Promise<CloudPort>>()
+        .mockRejectedValueOnce(new Error('offline'))
+        .mockResolvedValue(fakeCloud(SEED, 'gm1'));
+      const { app, page } = booted(load);
+      await vi.advanceTimersByTimeAsync(0);
+      page.fireOnline();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(app.user?.email).toBe('gm1@example.test');
+      app.stop();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('the 45 s re-read of a hidden tab', () => {
+  it('reads nothing while the tab is hidden, and reads once shown', async () => {
+    vi.useFakeTimers();
+    try {
+      const cloud = fakeCloud(SEED, 'gm1', { live: false });
+      const page = fakePage();
+      const app = new AppState(
+        fakeEnv({ router: memoryRouter('#/lists'), storage: memoryStorage(), cloud, page })
+      );
+      app.start();
+      await vi.advanceTimersByTimeAsync(0);
+      const list = vi.spyOn(cloud.lists, 'list');
+      page.fireHidden();
+      await vi.advanceTimersByTimeAsync(LIST_POLL_MS);
+      expect(list).not.toHaveBeenCalled();
+      page.fireShown();
+      await vi.advanceTimersByTimeAsync(LIST_POLL_MS);
+      expect(list).toHaveBeenCalledOnce();
+      app.stop();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

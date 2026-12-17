@@ -144,7 +144,7 @@ describe('old section names', () => {
 describe('tables', () => {
   it('a name that does not exist falls to unknown, home-bound like any other unreadable address', () => {
     /* Was "not swapped for a default" - kept the table already on screen.
-       Q3 settled one rule for every unreadable address instead. */
+       One rule now covers every unreadable address. */
     expect(parseHash('#/tables/not_a_table').kind).toBe('unknown');
     expect(parseHash('#/tables/nope/f_tier-1_cls-phy').kind).toBe('unknown');
   });

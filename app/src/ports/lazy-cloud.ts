@@ -2,9 +2,12 @@
  *
  * `main.ts` mounts the app at once and hands it this; the Supabase client
  * is loaded on the first call, after first paint (docs/DECISIONS.md, "The
- * account client loads after first paint"). A chunk that never arrives -
- * offline, a deploy that replaced it - answers like a signed-out port that
- * refuses every change, so the page says "failed" rather than hanging. */
+ * account client loads after first paint"). With no stored session and no
+ * provider return, nothing loads until a call needs the client or another
+ * tab writes the session. A chunk that never arrives - offline, a deploy
+ * that replaced it - answers like a signed-out port that refuses every
+ * change, so the page says "failed" rather than hanging; `session()` alone
+ * rejects, so the app reads it again. The next call loads again. */
 
 import { keyFrom } from '../lib/homebrew.js';
 import type {
@@ -27,7 +30,8 @@ import type {
   Session,
   SharedRead,
   ShareRepository,
-  SharesRead
+  SharesRead,
+  StoragePort
 } from './types.js';
 
 const FAILED: AuthResult = { ok: false, error: 'failed' };
@@ -42,17 +46,49 @@ const UNSHARED: SharedRead = { ok: false };
 const UNREQUESTED: RequestsRead = { ok: false };
 const NO_HOMEBREW: HomebrewRead = { ok: false };
 
-export function lazyCloud(load: () => Promise<CloudPort>): CloudPort {
+/** Names the key supabase-js keeps the session under for the project at `url`
+ *  (docs/specs/STATE.md, the `sb-<ref>-auth-token` row). */
+export function authKeyOf(url: string): string {
+  return 'sb-' + (new URL(url.trim()).hostname.split('.')[0] ?? '') + '-auth-token';
+}
+
+/** What the boot knows before the client loads: the storage the session lives in, its
+ *  key, and whether a provider redirect opened this page. */
+interface LazyHint {
+  storage: StoragePort;
+  key: string;
+  redirect: boolean;
+}
+
+export function lazyCloud(load: () => Promise<CloudPort>, hint?: LazyHint): CloudPort {
   let loading: Promise<CloudPort | null> | null = null;
   let loaded: CloudPort | null = null;
+  /* The subscriptions to attach once a load succeeds. */
+  const ready = new Set<(p: CloudPort) => void>();
   const port = (): Promise<CloudPort | null> =>
     (loading ??= load().then(
-      (p) => (loaded = p),
-      () => null
+      (p) => {
+        loaded = p;
+        for (const attach of [...ready]) attach(p);
+        ready.clear();
+        return p;
+      },
+      () => {
+        loading = null;
+        return null;
+      }
     ));
+  /* Presence only: the value is supabase-js's to read. */
+  const signedOut = (): boolean =>
+    !loaded && hint !== undefined && !hint.redirect && hint.storage.get(hint.key) === null;
 
   const auth: AuthPort = {
-    session: async () => (await port())?.auth.session() ?? null,
+    session: async () => {
+      if (signedOut()) return null;
+      const p = await port();
+      if (!p) throw new Error('The account client did not load. Read the session again later.');
+      return p.auth.session();
+    },
     /* A port that never loaded is signed out; a loaded port's null (it could
        not read) passes through. */
     identities: async () => {
@@ -64,15 +100,33 @@ export function lazyCloud(load: () => Promise<CloudPort>): CloudPort {
     unlink: async (id) => (await port())?.auth.unlink(id) ?? FAILED,
     signOut: async (scope) => (await port())?.auth.signOut(scope) ?? FAILED,
     deleteAccount: async () => (await port())?.auth.deleteAccount() ?? FAILED,
-    redirectResult: async () => (await port())?.auth.redirectResult() ?? null,
+    redirectResult: async () => {
+      if (signedOut()) return null;
+      return (await port())?.auth.redirectResult() ?? null;
+    },
     onChange(fn: (s: Session | null) => void) {
       let off: (() => void) | null = null;
-      let cancelled = false;
-      void port().then((p) => {
-        if (p && !cancelled) off = p.auth.onChange(fn);
-      });
+      let unwatch: (() => void) | null = null;
+      const attach = (p: CloudPort): void => {
+        unwatch?.();
+        unwatch = null;
+        off = p.auth.onChange(fn);
+      };
+      if (loaded) attach(loaded);
+      else {
+        ready.add(attach);
+        if (hint && signedOut()) {
+          /* Another tab's sign-in writes the key; the shown-again signal has no key. */
+          const h = hint;
+          unwatch = h.storage.onExternalChange((k) => {
+            if ((k === h.key || k === null) && h.storage.get(h.key) !== null) void port();
+          });
+        } else void port();
+      }
       return () => {
-        cancelled = true;
+        ready.delete(attach);
+        unwatch?.();
+        unwatch = null;
         off?.();
       };
     }

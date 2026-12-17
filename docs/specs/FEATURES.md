@@ -1227,8 +1227,8 @@ address kept, and no add-to-list control is drawn.
   entry has left the data opens with no rows and the same toast. A ticked entry the list no longer holds
   leaves the selection when the page draws the list again. While the share's Realtime topic is
   joined it draws an owner's edit within about a second; it also reads the
-  list again when the tab is shown again, every 45 s while Realtime is not
-  joined, and every 5 minutes while it is, signed in or not; a failed first
+  list again when the tab is shown again, every 45 s while the tab is in sight
+  and Realtime is not joined, and every 5 minutes while it is, signed in or not; a failed first
   read is read again on the same signals, with no press. A visually hidden
   status says «Список обновлён» / "The list was updated" once per change of
   what the page draws, and nothing for a change the link does not show (a GM
@@ -1395,7 +1395,7 @@ address kept, and no add-to-list control is drawn.
   buffered or in flight, and a tab's own writes cause no re-read. Every page
   also reads the account again when the tab is shown again and every 5
   minutes while the owner's topic is joined; the index and an account list's
-  page read it every 45 s while Realtime is not joined. Each read waits until
+  page read it every 45 s while the tab is in sight and Realtime is not joined. Each read waits until
   no write is buffered or in flight. A re-read asks for each list's revision
   and fetches the heads of the lists whose revision moved (every list's head when
   more than 50 did). A page load reads each list's head with its entries' record
@@ -1587,8 +1587,8 @@ address kept, and no add-to-list control is drawn.
   answer that comes back decided, and a request that is gone (its list
   deleted, or removed by the hourly clean-up once it expired, `META.md`
   section 3), are read again with no toast. A new request arrives with no reload through the
-  owner's Realtime topic, or on the 45 s poll on the lists pages and the
-  shown-again signal while it is down. On every page an arrival after the
+  owner's Realtime topic, or on the 45 s poll on the lists pages while the tab is in
+  sight and the shown-again signal while it is down. On every page an arrival after the
   page's first requests read (never a request this tab decided) shows the
   action toast «Новый запрос по списку «%s»» / "New request for the
   list "%s"", for two or more on one list «Новых запросов по списку «%s»:
@@ -1619,7 +1619,7 @@ address kept, and no add-to-list control is drawn.
   минут». A background tab and a folded panel mark nothing, so no request
   starts its last hour unseen; the press on «и ещё N запросов» marks the
   list. A failed mark leaves the requests unread, and the page marks again
-  on the 45 s clock or when the tab is shown again. A list is marked read
+  on the 45 s clock while the tab is in sight or when the tab is shown again. A list is marked read
   only after a heads read of the page has answered. An apply or a decline is
   a read too. On the
   index an account card with pending requests says «2 запроса ждут ответа»
@@ -1646,7 +1646,7 @@ address kept, and no add-to-list control is drawn.
   one of them unread, in a visible tab. A notice expires 1 hour after it is
   read, or 30 days after it was made while unread, and the hourly clean-up
   deletes it (`META.md` section 3). A new notice arrives through the owner's
-  Realtime topic (`notice`), the 45 s poll and the shown-again signal, and the
+  Realtime topic (`notice`), the 45 s poll while the tab is in sight and the shown-again signal, and the
   hidden status says «Предмет в списке изменился». A failed hide says «Не
   получилось скрыть изменения. Проверьте соединение и попробуйте ещё раз.»
   and the notice returns on the next read.
@@ -1801,7 +1801,7 @@ address kept, and no add-to-list control is drawn.
   `#/s/` failure's shape); a malformed id (read with no request), an unknown
   id, an item deleted meanwhile, and a build with no sign-in configured draw
   the record page's not-found page, the address kept. The page re-reads
-  every 45 s, signed out too, and when the tab is shown again; it has no
+  every 45 s while the tab is in sight, signed out too, and when the tab is shown again; it has no
   Realtime topic, so an author's edit shows within 45 s. A re-read that fails
   keeps what is shown, an unchanged one redraws nothing, and an older answer
   that arrives after a newer one is dropped. «Обновлено N назад» / "Updated N
@@ -2514,7 +2514,7 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   file over 20 MB is refused at once («Файл больше 20 МБ - выберите файл
   поменьше.»). Otherwise the dialog «Обрезать картинку» opens (a lazy chunk;
   a failed load draws «Не получилось загрузить окно обрезки. ...» with
-  «Повторить», the file kept) and decodes the file: one it cannot open, a
+  «Повторить», the file kept; a second one draws the stale line, "Chrome") and decodes the file: one it cannot open, a
   short side under 160 px or a long side over 8000 px closes it with «Не
   получилось открыть картинку. ...», «Картинка меньше 160 пикселей ...» or
   «Картинка больше 8000 пикселей ...» under the field. The dialog shows a
@@ -2655,14 +2655,15 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
 - Another tab's or device's homebrew write arrives as the owner topic's
   `homebrew` message and reads the items again once; this tab's own is
   ignored. While the topic is down a homebrew page (`#/homebrew`, the editor,
-  an own `#/i/<key>` and `#/tables/homebrew`) reads again every 45 s,
+  an own `#/i/<key>` and `#/tables/homebrew`) reads again every 45 s while the tab
+  is in sight,
   and after a failed first read on every tick.
 - **Import** (m15): «Импорт из файла» / "Import from file", a
   toggle with a caret above the tab row, opens the field «Импорт предметов из
   файла JSON» in a panel under the row; its
   code loads on the first open as its own chunk, with «Загружаем...» meanwhile
   and «Не получилось загрузить импорт.» with a small «Повторить» after a failed
-  load. The field takes a `homebrew-v1` or `homebrew-v2` file or the data zip's
+  load, and the stale line after a second one ("Chrome"). The field takes a `homebrew-v1` or `homebrew-v2` file or the data zip's
   `homebrew.json` (the file field, the 5 MB bound, the zip and the text rules
   of «Импорт из файла», "Lists"); the file row (`ImportFileRow`) holds the links «Формат файла»
   (`schema/homebrew-v2.json`) and «ИИ-ассистенты» (the user page), and one line under it says what
@@ -2768,7 +2769,8 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   only a section their source holds. While the items load, or after their
   read failed, a download toasts «Ваши предметы ещё загружаются - это может
   занять минуту. Повторите чуть позже.»; a failed download or a chunk that did not load toasts «Не
-  получилось. Проверьте соединение и попробуйте ещё раз.».
+  получилось. Проверьте соединение и попробуйте ещё раз.», and a second chunk that did not
+  load the stale toast ("Chrome").
 - **Moving to another account**: the zip of «Скачать мои данные (ZIP)» loads
   back in two presses, its `homebrew.json` on «Мои предметы» first, then its
   `lists.json` on «Мои списки», so the lists link the moved items, not new copies
@@ -3304,6 +3306,21 @@ allow or refuse its access to the account.
   focused it is a gold plate pinned over the page's top-left corner, matching
   the live app rather than a gray chip that pushed the header down while
   focused.
+- **A tab older than the deploy.** A lazy chunk (the crop dialog, the homebrew import, the
+  zip of an import, the two downloads, the account client) that fails to load while the
+  browser reports a connection counts; a failure while offline does not, so the connection
+  line stays true. The first counted failure keeps the place's own line with «Повторить»
+  (one failure can be a dropped connection). The second one in a page load says the code is
+  stale, most likely because a deploy removed the file: the crop field and the import panel
+  draw «Вышла новая версия - обновите страницу.» / "A new version is out - reload the page."
+  with «Обновить страницу» / "Reload the page" in the same place; the downloads, the zip and
+  the account client say it as an action toast. The press asks the editor's leave question
+  as any navigation does, then reloads; the browser's own unsaved-changes prompts still ask
+  (`docs/decisions/2026-12-17-a-second-failed-chunk-load-says-a-new-version-is-out.md`).
+  An account client that did not load signs nobody in and is read again on the next 45 s
+  tick while the tab is in sight, when the tab is shown again and when the connection
+  returns; a reader with no stored session and no provider return never loads it until a
+  call needs it (`docs/specs/STATE.md`).
 - **Where a navigation lands.** A page a link or a job opens (a record's page link, a header
   job, a card) starts at the top of the window; a row or section anchor in the address scrolls
   to its target instead. Back, Forward and a reload keep the browser's own scroll restore, and
@@ -3573,7 +3590,10 @@ Each rule keeps its number: a review cites it by number.
   изменения.» / "Your session ended - sign in to save your changes."
   (`sessionEnded`) names the cause and the sign-in, not the connection: a
   new connection does not save the held edits ("Account and browser
-  lists").
+  lists"). Departure: the stale line «Вышла новая версия - обновите
+  страницу.» / "A new version is out - reload the page." (`newVersion`) with
+  «Обновить страницу» names the cause and the reload, not the connection: a
+  second chunk failure while online is most likely a deploy ("Chrome").
 - **3. Delete confirms**: a delete that cannot be undone ends its confirm
   with «Отменить удаление нельзя.» / "This cannot be undone.", after its
   consequence sentence («Его 3 предмета останутся в «Хоумбрю».»). Departure:

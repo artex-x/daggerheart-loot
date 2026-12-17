@@ -41,6 +41,7 @@ import {
   type NoticeRow,
   type OwnerRequest
 } from '../lib/requests.js';
+import { authKeyOf } from './lazy-cloud.js';
 import { callbackUrl, saveReturn, type Redirect, type RedirectWindow } from './redirect.js';
 import type {
   AppAnswer,
@@ -266,7 +267,7 @@ function accountClients(url: string, key: string, tab: string, storage?: AuthSto
   const auth = new AuthClient({
     url: new URL('auth/v1', base).href,
     headers: { Authorization: `Bearer ${key}`, apikey: key },
-    storageKey: `sb-${base.hostname.split('.')[0] ?? ''}-auth-token`,
+    storageKey: authKeyOf(trimmed),
     flowType: 'pkce',
     detectSessionInUrl: false,
     persistSession: true,

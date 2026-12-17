@@ -1750,6 +1750,36 @@ describe('the page going out of sight', () => {
     expect(fakePage().framed()).toBe(false);
     expect(fakePage({ framed: true }).framed()).toBe(true);
   });
+
+  it('reloads through the window and reads the connection from the navigator', () => {
+    const reload = vi.fn();
+    const navigator = { onLine: true };
+    const page = browserPage({
+      location: { reload },
+      navigator
+    } as unknown as Parameters<typeof browserPage>[0]);
+    page.reload();
+    expect(reload).toHaveBeenCalledOnce();
+    expect(page.online()).toBe(true);
+    navigator.onLine = false;
+    expect(page.online()).toBe(false);
+  });
+
+  it('has a fake that counts reloads and drops and returns the connection', () => {
+    const page = fakePage();
+    expect(page.reloads()).toBe(0);
+    page.reload();
+    expect(page.reloads()).toBe(1);
+    expect(page.online()).toBe(true);
+    page.fireOffline();
+    expect(page.online()).toBe(false);
+    const fn = vi.fn(() => {
+      expect(page.online()).toBe(true);
+    });
+    page.onOnline(fn);
+    page.fireOnline();
+    expect(fn).toHaveBeenCalledOnce();
+  });
 });
 
 describe('the clock', () => {

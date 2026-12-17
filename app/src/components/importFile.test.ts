@@ -17,11 +17,22 @@ afterEach(cleanup);
 
 const t = dict('ru');
 const utf8 = (s: string): Uint8Array<ArrayBuffer> => new TextEncoder().encode(s);
+/* The app's loader as it is when the chunk arrives. */
+const loads = <T>(load: () => Promise<T>): Promise<T | null> => load();
 
-function field(name: 'lists.json' | 'homebrew.json' = 'homebrew.json') {
+function field(
+  name: 'lists.json' | 'homebrew.json' = 'homebrew.json',
+  chunk: <T>(load: () => Promise<T>) => Promise<T | null> = loads
+) {
   const reads: FileRead[] = [];
   const onpick = vi.fn();
-  const view = render(ImportFile, { t, name, onpick, onread: (r: FileRead) => reads.push(r) });
+  const view = render(ImportFile, {
+    t,
+    name,
+    onpick,
+    onread: (r: FileRead) => reads.push(r),
+    chunk
+  });
   const input = view.container.querySelector<HTMLInputElement>('input[type="file"]')!;
   const pick = (files: File[]): void => {
     Object.defineProperty(input, 'files', { value: files, configurable: true });
@@ -94,6 +105,19 @@ describe('ImportFile', () => {
     pick([zip({ 'homebrew.json': utf8('{}') })]);
     await waitFor(() => {
       expect(reads.at(-1)).toEqual({ ok: false, reason: 'missing' });
+    });
+  });
+
+  it('refuses a zip as failed when its chunk did not load', async () => {
+    const { reads, pick } = field('lists.json', () => Promise.resolve(null));
+    pick([
+      new File(
+        [zipStored([{ name: 'lists.json', bytes: utf8('[]') }], new Date(0))],
+        'data.zip'
+      )
+    ]);
+    await waitFor(() => {
+      expect(reads.at(-1)).toEqual({ ok: false, reason: 'failed' });
     });
   });
 

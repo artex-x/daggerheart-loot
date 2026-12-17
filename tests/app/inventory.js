@@ -348,6 +348,20 @@ async function hbImportOpen(d) {
     await d.settle();
 }
 
+/* «Импорт из файла» pressed while its lazy chunk fails on every load: the first failure's
+   line, «Повторить», then the line of a second failure. */
+async function hbImportStale(d) {
+  await d.failChunk('HomebrewImport');
+  const more = '.pickrow [aria-haspopup="menu"]';
+  if (await d.count(more)) await d.openMore(more);
+  await clickEither(d, 'Импорт из файла', 'Import from file');
+  for (let i = 0; i < 40 && !(await d.text()).includes('Не получилось загрузить импорт.'); i++)
+    await d.settle();
+  await d.click('Повторить');
+  for (let i = 0; i < 40 && !(await d.text()).includes('Вышла новая версия'); i++)
+    await d.settle();
+}
+
 /* The lists index's head «Ещё» up to 760 px, and the first card's «Ещё». */
 const HEAD_MORE = '.headx .morewrap > [aria-haspopup="menu"]';
 const CARD_MORE = '.listcard-acts .morewrap > [aria-haspopup="menu"]';
@@ -3982,6 +3996,21 @@ const STATES = [
     as: 'gm1',
     why: '«Импорт из файла» pressed and expanded: the panel «Импорт предметов из файла JSON» with «Выбрать файл...», the links «Формат файла» and «ИИ-ассистенты» on its row and the line of what fits under it',
     enter: hbImportOpen
+  },
+  {
+    id: '#/homebrew ~ import stale as gm1',
+    route: '#/homebrew',
+    as: 'gm1',
+    why: "the import's chunk failed twice while online: the panel's line «Вышла новая версия - обновите страницу.» with «Обновить страницу» in place of «Повторить»",
+    enter: hbImportStale
+  },
+  {
+    id: '#/homebrew ~ import stale narrow as gm1',
+    route: '#/homebrew',
+    as: 'gm1',
+    width: 360,
+    why: "the same at 360 px, the import opened from the head's «Ещё»: the line wraps above its small «Обновить страницу»",
+    enter: hbImportStale
   },
   {
     id: '#/homebrew ~ import preview as gm1',

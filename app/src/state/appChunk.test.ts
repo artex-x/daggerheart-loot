@@ -32,8 +32,15 @@ describe('a homebrew download', () => {
       expect(app.cloudLists?.lists.length).toBeGreaterThan(0);
     });
     app.hideToast();
+    /* The second failure while online is most likely a deploy that removed the file. */
     await app.exportData();
-    expect(app.toast).toMatchObject({ msg: app.t.accountFailed, mode: 'err' });
+    expect(app.toast).toMatchObject({ msg: app.t.newVersion, mode: 'act' });
+    expect(app.toast?.action?.label).toBe(app.t.reloadPage);
+    app.setLang('en');
+    app.hideToast();
+    await app.exportData();
+    expect(app.toast?.msg).toBe('A new version is out - reload the page.');
+    expect(app.toast?.action?.label).toBe('Reload the page');
     expect(image.downloaded).toEqual([]);
     app.stop();
   });

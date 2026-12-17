@@ -90,6 +90,7 @@ import {
 import { isLastOn, pickKinds, type Chosen } from '../lib/std.js';
 import { KINDS, type Kind, type Lang, type Record_, type Section } from '../lib/types.js';
 import type {
+  AuthRedirect,
   AuthResult,
   Band,
   Env,
@@ -116,6 +117,11 @@ const DEFAULT_HOME = '#/roll/std';
 /** How often the index, an account list page and a share page re-read the account's
  *  lists, and the relative times move. */
 export const LIST_POLL_MS = 45_000;
+
+/* One failed chunk load can be a dropped connection; a second one while online is most
+   likely a deploy that removed the file (docs/decisions/
+   2026-12-17-a-second-failed-chunk-load-says-a-new-version-is-out.md). */
+const STALE_AFTER = 2;
 
 /** The longest a sign-out waits for the account's buffered writes: a write that
  *  hangs must never keep a reader signed in. */
@@ -603,6 +609,14 @@ export class AppState {
    *  another account - drawn in that provider's row on `#/account` until
    *  the next account action there. */
   alreadyLinked = $state<Provider | null>(null);
+  /** Whether this page load's code is most likely older than the deploy: a second chunk
+   *  load failed while online. A reload clears it (docs/specs/STATE.md). */
+  stale = $state(false);
+  #chunkFails = 0;
+  /* Whether the session read failed because the account client did not load, and the
+     read to try again; `#watchAccount` sets the closure. */
+  #accountUnread = false;
+  #rereadAccount: (() => void) | null = null;
   #stopRouter: (() => void) | null = null;
   #stopLinks: (() => void) | null = null;
   #stopAuth: (() => void) | null = null;
@@ -826,6 +840,7 @@ export class AppState {
       /* A write that waits for the network goes when the connection returns, not at the
          next 15 s retry. */
       this.#stopOnline = this.env.page.onOnline(() => {
+        if (this.#accountUnread) this.#rereadAccount?.();
         if (this.cloudLists?.sync === 'failed') this.cloudLists.retry();
       });
     }
@@ -858,6 +873,7 @@ export class AppState {
       }
       this.#refreshShared(true);
       if (this.route.kind === 'item') void this.itemView?.refresh();
+      if (this.#accountUnread) this.#rereadAccount?.();
       if (!this.user) return;
       if (this.#stale) this.#saveAccount();
       else void this.#pull();
@@ -870,18 +886,29 @@ export class AppState {
     this.#stopAuth = () => {
       live = false;
       this.#watching = false;
+      this.#accountUnread = false;
+      this.#rereadAccount = null;
       off();
       offShown();
     };
-    void cloud.auth.session().then(
-      (s) => {
-        if (live && !notified) this.#setUser(s);
-      },
-      () => {
-        if (live && !notified) this.#setUser(null);
-      }
-    );
-    void cloud.auth.redirectResult().then((r) => {
+    const read = (): void => {
+      this.#accountUnread = false;
+      void cloud.auth.session().then(
+        (s) => {
+          if (live && !notified) this.#setUser(s);
+        },
+        () => {
+          if (!live) return;
+          /* The account client did not load: read again on the next visible tick, when
+             shown again and when the connection returns. */
+          this.#accountUnread = true;
+          if (!notified) this.#setUser(null);
+          this.#chunkFailed(false);
+        }
+      );
+      void cloud.auth.redirectResult().then(onRedirect);
+    };
+    const onRedirect = (r: AuthRedirect | null): void => {
       if (!live || !r) return;
       /* A refused or cancelled consent keeps the held edits too: the plate offers the
          sign-in again. The answer can come before the session is known. */
@@ -900,7 +927,9 @@ export class AppState {
       } else {
         this.say((t) => t.accountFailed, { error: true });
       }
-    });
+    };
+    this.#rereadAccount = read;
+    read();
   }
 
   /* A new user pulls the account's preferences and lists; the same user
@@ -1011,11 +1040,19 @@ export class AppState {
     const encode = (text: string): Uint8Array => new TextEncoder().encode(text);
     const listsBytes = encode(bundleText(b));
     let homebrewSize = 0;
+    const zip = await this.chunk(() => import('../lib/zip.js'));
+    const withHomebrew =
+      !!own && (own.books.length > 0 || own.cards.length > 0 || own.items.length > 0);
+    const f =
+      zip && withHomebrew ? await this.chunk(() => import('../lib/homebrewFile.js')) : null;
+    if (!zip || (withHomebrew && !f)) {
+      if (!this.stale) this.say((t) => t.accountFailed, { error: true });
+      return;
+    }
     try {
-      const { zipStored } = await import('../lib/zip.js');
+      const { zipStored } = zip;
       const files = [{ name: 'lists.json', bytes: listsBytes }];
-      if (own && (own.books.length || own.cards.length || own.items.length)) {
-        const f = await import('../lib/homebrewFile.js');
+      if (own && f) {
         const text = f.homebrewText(f.toHomebrewFile(own.books, own.items, own.cards, now));
         const homebrewBytes = encode(text);
         homebrewSize = homebrewBytes.length;
@@ -1040,8 +1077,12 @@ export class AppState {
     const own = this.homebrew;
     if (!own || !this.#homebrewReady(null)) return;
     const now = this.#exportedAt();
+    const f = await this.chunk(() => import('../lib/homebrewFile.js'));
+    if (!f) {
+      if (!this.stale) this.say((t) => t.accountFailed, { error: true });
+      return;
+    }
     try {
-      const f = await import('../lib/homebrewFile.js');
       const rows = f.subsetOf(own, pick);
       const text = f.homebrewText(f.toHomebrewFile(rows.books, rows.items, rows.cards, now));
       await this.env.image.download(
@@ -1172,6 +1213,9 @@ export class AppState {
      owner's topic is not joined; a failed first read is retried on every route.
      `#/h/` has no topic and re-reads on every tick, signed out too. */
   #pollLists(): void {
+    /* A hidden tab reads nothing: the shown-again signal reads everything again. */
+    if (!this.env.page.visible()) return;
+    if (this.#accountUnread) this.#rereadAccount?.();
     this.now = Date.now();
     this.#refreshShared(false);
     if (this.route.kind === 'item') void this.itemView?.refresh();
@@ -1550,6 +1594,40 @@ export class AppState {
     if (!held || !draft || draft.key !== key || this.user?.userId !== held.user) return null;
     this.held = held.ops.length ? { user: held.user, ops: held.ops } : null;
     return draft;
+  }
+
+  /** Loads a lazy chunk; null after a failure. `inline` callers draw the failure in place,
+   *  so the stale toast never says the same cause twice. */
+  async chunk<T>(load: () => Promise<T>, inline = false): Promise<T | null> {
+    try {
+      return await load();
+    } catch {
+      this.#chunkFailed(inline);
+      return null;
+    }
+  }
+
+  /* Counts a failed chunk load while online, marks the page stale at the second, and says
+     the stale toast for a caller with no line of its own. */
+  #chunkFailed(inline: boolean): void {
+    if (!this.env.page.online()) return;
+    this.#chunkFails++;
+    if (this.#chunkFails >= STALE_AFTER) this.stale = true;
+    if (!this.stale || inline) return;
+    this.say((t) => t.newVersion, {
+      action: {
+        label: (t) => t.reloadPage,
+        go: () => {
+          this.reload();
+        }
+      }
+    });
+  }
+
+  /** Reloads the page after the editor's leave question, as any navigation asks it. */
+  reload(): void {
+    if (!this.#mayLeave()) return;
+    this.env.page.reload();
   }
 
   #mayLeave(): boolean {

@@ -163,6 +163,10 @@ export async function runFlows({ env, admin, member, browser, base }) {
 
   /* F0 and F1: the page probe, then the signed-out page. */
   await withPage(ctx, null, async (page, d) => {
+    /* A reader with no stored session never loads the account client (docs/specs/STATE.md,
+       the `sb-<ref>-auth-token` row). */
+    const requested = [];
+    page.on('request', (r) => requested.push(r.url()));
     await d.open('#/account');
     await probePage(page, env);
     console.log('e2e: F0 ok');
@@ -172,6 +176,10 @@ export async function runFlows({ env, admin, member, browser, base }) {
       'e2e F1: the header link to #/account does not read «Войти»',
       () => document.querySelector('header a[href="/account"]')?.textContent?.trim() === 'Войти'
     );
+    const client = requested.filter((u) => /\/assets\/supabase-[^/]*\.js/.test(u));
+    if (client.length > 0) {
+      throw new Error('e2e F1: the signed-out page loaded the account client: ' + client[0]);
+    }
     console.log('e2e: F1 ok');
   });
 

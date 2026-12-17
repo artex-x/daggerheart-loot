@@ -10,6 +10,8 @@ type PageWindow = Pick<Window, 'addEventListener' | 'removeEventListener'> & {
   top?: unknown;
   self?: unknown;
   document: Pick<Document, 'visibilityState' | 'addEventListener' | 'removeEventListener'>;
+  location: Pick<Location, 'reload'>;
+  navigator: Pick<Navigator, 'onLine'>;
 };
 
 export function browserPage(win: PageWindow = window): PagePort {
@@ -60,35 +62,55 @@ export function browserPage(win: PageWindow = window): PagePort {
       } catch {
         return true;
       }
+    },
+    reload() {
+      win.location.reload();
+    },
+    online() {
+      return win.navigator.onLine;
     }
   };
 }
 
 /** A page a test hides with `fireHidden()` and shows again with `fireShown()`, framed by
- *  another page with `framed`; `fireOnline()` reports the connection back;
- *  `unloadAsks()` answers whether a close would ask now. The app's shown-again signal is
- *  the storage port's, so a test fires both. */
+ *  another page with `framed`; `fireOffline()` drops the connection and `fireOnline()`
+ *  reports it back; `reloads()` counts the reloads; `unloadAsks()` answers whether a
+ *  close would ask now. The app's shown-again signal is the storage port's, so a test
+ *  fires both. */
 export function fakePage({ framed = false }: { framed?: boolean } = {}): PagePort & {
   fireHidden(): void;
   fireShown(): void;
+  fireOffline(): void;
   fireOnline(): void;
+  reloads(): number;
   unloadAsks(): boolean;
 } {
   const listeners = new Set<() => void>();
-  const online = new Set<() => void>();
+  const onlineFns = new Set<() => void>();
   const guards = new Set<() => boolean>();
   let shown = true;
+  let connected = true;
+  let reloaded = 0;
   return {
     framed: () => framed,
     onOnline(fn) {
-      online.add(fn);
+      onlineFns.add(fn);
       return () => {
-        online.delete(fn);
+        onlineFns.delete(fn);
       };
     },
-    fireOnline() {
-      for (const fn of [...online]) fn();
+    online: () => connected,
+    fireOffline() {
+      connected = false;
     },
+    fireOnline() {
+      connected = true;
+      for (const fn of [...onlineFns]) fn();
+    },
+    reload() {
+      reloaded++;
+    },
+    reloads: () => reloaded,
     onHidden(fn) {
       listeners.add(fn);
       return () => {

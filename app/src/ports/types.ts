@@ -309,6 +309,10 @@ export interface PagePort {
   visible(): boolean;
   /** Whether another page frames this one: the consent page then draws no button. */
   framed(): boolean;
+  /** Reloads the page; the `beforeunload` guards still ask. */
+  reload(): void;
+  /** Whether the browser reports a connection. */
+  online(): boolean;
 }
 
 /**
@@ -358,6 +362,7 @@ export interface AuthRedirect {
 }
 
 export interface AuthPort {
+  /** A lazy port rejects when its client did not load, so a caller can read again. */
   session(): Promise<Session | null>;
   /** `[]` signed out; `null` when a signed-in read failed, so a caller never
    *  mistakes "could not read" for "none connected". The fake never answers

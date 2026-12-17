@@ -36,6 +36,9 @@
 
   let { app, onclose, sending = $bindable(false) }: Props = $props();
 
+  /* The zip's chunk: a second failed load says the stale toast. */
+  const chunk: AppState['chunk'] = (load) => app.chunk(load);
+
   type View =
     | { kind: 'empty' }
     /* A refusal keeps its key, so the line follows a language switch. */
@@ -304,6 +307,7 @@
       waiting = null;
     }}
     {onread}
+    {chunk}
   />
 
   {#if waiting}

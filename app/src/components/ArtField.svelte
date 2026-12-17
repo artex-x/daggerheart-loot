@@ -105,7 +105,7 @@
     pending = file;
     chunkFailed = false;
     if (cropView) return;
-    const m = await import('./CropDialog.svelte').catch(() => null);
+    const m = await app.chunk(() => import('./CropDialog.svelte'), true);
     if (m) cropView = m.default;
     else chunkFailed = true;
   }
@@ -249,9 +249,11 @@
         <LoadState
           {t}
           failed
-          text={t.hbArtChunkFailed}
+          text={app.stale ? t.newVersion : t.hbArtChunkFailed}
+          label={app.stale ? t.reloadPage : undefined}
           onretry={() => {
-            if (pending) void openCrop(pending);
+            if (app.stale) app.reload();
+            else if (pending) void openCrop(pending);
           }}
         />
       {:else if pending && !cropView}

@@ -9,14 +9,19 @@ import App from '../App.svelte';
 import { fakeCloud } from '../ports/fake-cloud.js';
 import { SEED } from '../ports/fake-cloud-seed.js';
 import { fakeEnv, memoryRouter, memoryStorage } from '../ports/index.js';
+import { fakePage } from '../ports/page.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  chunk.always = false;
+});
 
-const chunk = vi.hoisted(() => ({ fail: true, gate: Promise.resolve() }));
+const chunk = vi.hoisted(() => ({ fail: true, always: false, gate: Promise.resolve() }));
 
 vi.mock('./HomebrewImport.svelte', async (importOriginal) => {
   await chunk.gate;
+  if (chunk.always) throw new Error('the chunk is gone');
   if (chunk.fail) {
     chunk.fail = false;
     throw new Error('the chunk did not load');
@@ -25,6 +30,35 @@ vi.mock('./HomebrewImport.svelte', async (importOriginal) => {
 });
 
 describe('the import chunk', () => {
+  /* First: vitest keeps the module once a later case loads it. */
+  it('says a new version after the second failed load, and reloads on the press', async () => {
+    chunk.always = true;
+    const page = fakePage();
+    const { container } = render(App, {
+      env: fakeEnv({
+        router: memoryRouter('#/homebrew'),
+        storage: memoryStorage(),
+        cloud: fakeCloud(SEED, 'gm1'),
+        page
+      })
+    });
+    await userEvent.click(await screen.findByRole('button', { name: 'Импорт из файла' }));
+    expect(await screen.findByText('Не получилось загрузить импорт.')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Повторить' }));
+    expect(await screen.findByText('Вышла новая версия - обновите страницу.')).toHaveAttribute(
+      'role',
+      'alert'
+    );
+    await expectNoA11yViolations(container);
+    await userEvent.click(screen.getByRole('button', { name: 'EN' }));
+    expect(
+      await screen.findByText('A new version is out - reload the page.')
+    ).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Reload the page' }));
+    expect(page.reloads()).toBe(1);
+    expect(document.querySelector('.toast')?.textContent.trim() ?? '').toBe('');
+  });
+
   it('says the failed load with «Повторить», then loads it on the press', async () => {
     let open: () => void = () => undefined;
     chunk.gate = new Promise<void>((r) => {

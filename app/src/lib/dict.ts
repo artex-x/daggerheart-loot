@@ -240,6 +240,9 @@ const ru = {
      this instead of leaving a blank middle under a working tab bar. */
   pageError: 'Что-то пошло не так на этой странице.',
   reloadPage: 'Обновить страницу',
+  /* A second chunk that failed to load while online: most likely a deploy
+     removed it (docs/specs/FEATURES.md, "Chrome"). */
+  newVersion: 'Вышла новая версия - обновите страницу.',
 
   /* The stat line needs three words the vocabulary maps do not carry */
   tier: 'Ранг',
@@ -1443,6 +1446,7 @@ const en: Dict = {
   noData: 'The data did not load. Reload the page.',
   pageError: 'Something went wrong on this page.',
   reloadPage: 'Reload the page',
+  newVersion: 'A new version is out - reload the page.',
 
   tier: 'Tier',
   eqTh: 'Thresholds',
