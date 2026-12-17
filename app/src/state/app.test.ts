@@ -6046,11 +6046,17 @@ describe('a chunk that fails to load', () => {
 describe('an account client that did not load', () => {
   const t = dict('ru');
 
-  function booted(load: () => Promise<CloudPort>, hash = '#/lists') {
+  function booted(load: () => Promise<CloudPort>, hash = '#/lists', gated = false) {
     const page = fakePage();
     const storage = memoryStorage();
+    const hint = { storage, key: 'sb-test-auth-token', redirect: false };
     const app = new AppState(
-      fakeEnv({ router: memoryRouter(hash), storage, page, cloud: lazyCloud(load) })
+      fakeEnv({
+        router: memoryRouter(hash),
+        storage,
+        page,
+        cloud: lazyCloud(load, gated ? hint : undefined)
+      })
     );
     app.start();
     return { app, page, storage };
@@ -6079,17 +6085,60 @@ describe('an account client that did not load', () => {
   it('says a new version when the read fails again', async () => {
     vi.useFakeTimers();
     try {
-      const { app } = booted(() => Promise.reject(new Error('gone')));
+      const { app, page } = booted(() => Promise.reject(new Error('gone')));
       await vi.advanceTimersByTimeAsync(0);
       expect(app.toast).toBeNull();
       await vi.advanceTimersByTimeAsync(LIST_POLL_MS);
       expect(app.user).toBeNull();
       expect(app.stale).toBe(true);
       expect(app.toast).toMatchObject({ msg: t.newVersion, mode: 'act' });
+      /* The reload is the only cure: the next re-reads say it no more. */
+      await vi.advanceTimersByTimeAsync(LIST_POLL_MS);
+      expect(app.toast).toBeNull();
+      page.fireOnline();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(app.toast).toBeNull();
       app.stop();
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it('counts each failed sign-in press of a tab with no session, and says a new version at the second', async () => {
+    const load = vi.fn(() => Promise.reject(new Error('gone')));
+    const { app } = booted(load, '#/account', true);
+    await vi.waitFor(() => {
+      expect(app.user).toBeNull();
+    });
+    expect(load).not.toHaveBeenCalled();
+    expect(app.user).toBeNull();
+    expect(await app.signIn('google')).toEqual({ ok: false, error: 'failed' });
+    expect(app.stale).toBe(false);
+    expect(app.toast).toBeNull();
+    expect(await app.signIn('google')).toEqual({ ok: false, error: 'failed' });
+    expect(app.stale).toBe(true);
+    expect(app.toast).toMatchObject({ msg: t.newVersion, mode: 'act' });
+    app.hideToast();
+    await app.signIn('google');
+    expect(app.toast).toMatchObject({ msg: t.newVersion, mode: 'act' });
+    app.stop();
+  });
+
+  it("counts a failed load that another tab's sign-in starts", async () => {
+    const load = vi.fn(() => Promise.reject(new Error('gone')));
+    const { app, storage } = booted(load, '#/', true);
+    await vi.waitFor(() => {
+      expect(app.user).toBeNull();
+    });
+    await app.signIn('google');
+    storage.set('sb-test-auth-token', '{}');
+    storage.fireExternalChange('sb-test-auth-token');
+    await vi.waitFor(() => {
+      expect(app.stale).toBe(true);
+    });
+    expect(load).toHaveBeenCalledTimes(2);
+    expect(app.toast).toMatchObject({ msg: t.newVersion, mode: 'act' });
+    app.stop();
   });
 
   it('reads nothing at a hidden tick, and reads again when shown', async () => {

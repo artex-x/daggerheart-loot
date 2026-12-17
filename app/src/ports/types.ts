@@ -736,6 +736,9 @@ export interface CloudPort {
   homebrew: HomebrewRepository;
   prints: PrintSetRepository;
   apps: AppRepository;
+  /** Calls `fn` once for each failed load of a lazy port's client; a port with no lazy
+   *  client has none. Returns an unsubscribe. */
+  onLoadFailed?(fn: () => void): () => void;
 }
 
 /**

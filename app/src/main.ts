@@ -57,6 +57,14 @@ if (import.meta.env.VITE_CLOUD_FAKE) {
      "Account"). The client itself loads after first paint, and only for a
      reader with a stored session or a provider return until a call needs it. */
   const redirect = takeRedirect();
+  /* A malformed address throws in the chunk, as before the hint, not at boot: the page
+     then runs signed out. */
+  let key: string | null;
+  try {
+    key = authKeyOf(import.meta.env.VITE_SUPABASE_URL);
+  } catch {
+    key = null;
+  }
   boot({
     ...env,
     cloud: lazyCloud(
@@ -68,11 +76,7 @@ if (import.meta.env.VITE_CLOUD_FAKE) {
             redirect
           )
         ),
-      {
-        storage: env.storage,
-        key: authKeyOf(import.meta.env.VITE_SUPABASE_URL),
-        redirect: redirect !== null
-      }
+      key === null ? undefined : { storage: env.storage, key, redirect: redirect !== null }
     )
   });
 } else {

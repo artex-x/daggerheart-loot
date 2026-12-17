@@ -7,7 +7,9 @@
  * tab writes the session. A chunk that never arrives - offline, a deploy
  * that replaced it - answers like a signed-out port that refuses every
  * change, so the page says "failed" rather than hanging; `session()` alone
- * rejects, so the app reads it again. The next call loads again. */
+ * rejects, so the app reads it again. The next call loads again, and each
+ * failed load is told once to `onLoadFailed`, so the app counts it toward
+ * a stale page whichever call started it. */
 
 import { keyFrom } from '../lib/homebrew.js';
 import type {
@@ -65,6 +67,7 @@ export function lazyCloud(load: () => Promise<CloudPort>, hint?: LazyHint): Clou
   let loaded: CloudPort | null = null;
   /* The subscriptions to attach once a load succeeds. */
   const ready = new Set<(p: CloudPort) => void>();
+  const failed = new Set<() => void>();
   const port = (): Promise<CloudPort | null> =>
     (loading ??= load().then(
       (p) => {
@@ -75,6 +78,7 @@ export function lazyCloud(load: () => Promise<CloudPort>, hint?: LazyHint): Clou
       },
       () => {
         loading = null;
+        for (const fn of [...failed]) fn();
         return null;
       }
     ));
@@ -239,5 +243,11 @@ export function lazyCloud(load: () => Promise<CloudPort>, hint?: LazyHint): Clou
     list: async () => (await port())?.apps.list() ?? NO_ITEMS,
     revoke: async (id) => (await port())?.apps.revoke(id) ?? false
   };
-  return { auth, prefs, lists, shares, events, requests, homebrew, prints, apps };
+  const onLoadFailed = (fn: () => void): (() => void) => {
+    failed.add(fn);
+    return () => {
+      failed.delete(fn);
+    };
+  };
+  return { auth, prefs, lists, shares, events, requests, homebrew, prints, apps, onLoadFailed };
 }

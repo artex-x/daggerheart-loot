@@ -613,6 +613,7 @@ export class AppState {
    *  load failed while online. A reload clears it (docs/specs/STATE.md). */
   stale = $state(false);
   #chunkFails = 0;
+  #staleSaid = false;
   /* Whether the session read failed because the account client did not load, and the
      read to try again; `#watchAccount` sets the closure. */
   #accountUnread = false;
@@ -631,7 +632,7 @@ export class AppState {
   #watching = false;
   #prefsFor: string | null = null;
   #edits = 0;
-  #stale = false;
+  #prefsUnsaved = false;
   #saving: Promise<void> | null = null;
   #savePending = false;
   /** The hash `go()` itself just wrote, so the router's own change handler
@@ -860,6 +861,11 @@ export class AppState {
     let live = true;
     let notified = false;
     this.#watching = true;
+    /* Every failed load of the account client counts, whichever call started it: the
+       session read, «Войти», a share or item page, another tab's sign-in. */
+    const offFailed = cloud.onLoadFailed?.(() => {
+      this.#chunkFailed(false, true);
+    });
     const off = cloud.auth.onChange((s) => {
       notified = true;
       this.#setUser(s);
@@ -875,7 +881,7 @@ export class AppState {
       if (this.route.kind === 'item') void this.itemView?.refresh();
       if (this.#accountUnread) this.#rereadAccount?.();
       if (!this.user) return;
-      if (this.#stale) this.#saveAccount();
+      if (this.#prefsUnsaved) this.#saveAccount();
       else void this.#pull();
       void this.cloudLists?.refresh().then(() => {
         this.#runPending();
@@ -888,6 +894,7 @@ export class AppState {
       this.#watching = false;
       this.#accountUnread = false;
       this.#rereadAccount = null;
+      offFailed?.();
       off();
       offShown();
     };
@@ -899,11 +906,10 @@ export class AppState {
         },
         () => {
           if (!live) return;
-          /* The account client did not load: read again on the next visible tick, when
-             shown again and when the connection returns. */
+          /* The account client did not load (`onLoadFailed` counted it): read again on the
+             next visible tick, when shown again and when the connection returns. */
           this.#accountUnread = true;
           if (!notified) this.#setUser(null);
-          this.#chunkFailed(false);
         }
       );
       void cloud.auth.redirectResult().then(onRedirect);
@@ -952,7 +958,7 @@ export class AppState {
     if (this.held && this.held.user !== s.userId) this.held = null;
     if (s.userId === this.#prefsFor) return;
     this.#prefsFor = s.userId;
-    this.#stale = false;
+    this.#prefsUnsaved = false;
     /* One user's answer never seeds another's row. */
     this.#notifyGm = 'ask';
     /* One user's choice never hides another user's items. */
@@ -1608,12 +1614,18 @@ export class AppState {
   }
 
   /* Counts a failed chunk load while online, marks the page stale at the second, and says
-     the stale toast for a caller with no line of its own. */
-  #chunkFailed(inline: boolean): void {
+     the stale toast for a caller with no line of its own. A failed account client load
+     (`once`) says it once per page load: most are 45 s re-reads that no press started. */
+  #chunkFailed(inline: boolean, once = false): void {
     if (!this.env.page.online()) return;
     this.#chunkFails++;
     if (this.#chunkFails >= STALE_AFTER) this.stale = true;
-    if (!this.stale || inline) return;
+    if (!this.stale || inline || (once && this.#staleSaid)) return;
+    this.#sayStale();
+  }
+
+  #sayStale(): void {
+    this.#staleSaid = true;
     this.say((t) => t.newVersion, {
       action: {
         label: (t) => t.reloadPage,
@@ -1790,7 +1802,8 @@ export class AppState {
   /**
    * The account page's sign-in. The remembered prompt rides the provider
    * redirect; a port that signs in at once (the fake) is taken back to the
-   * prompt's page here, and its action runs once the lists are read.
+   * prompt's page here, and its action runs once the lists are read. A
+   * refusal on a stale page says the stale toast here.
    */
   async signIn(provider: Provider): Promise<AuthResult> {
     const cloud = this.env.cloud;
@@ -1800,6 +1813,8 @@ export class AppState {
     const held = this.held;
     const sent = held ? { ...(after ?? { hash: '#/account' }), held } : after;
     const r = await cloud.auth.signIn(provider, sent ?? undefined);
+    /* Each failed press on a stale page says the new version; the caller then says nothing. */
+    if (!r.ok && this.stale) this.#sayStale();
     if (r.ok && after && this.user && this.signInFor === after) {
       this.go(after.hash);
       if (after.action) {
@@ -1988,7 +2003,7 @@ export class AppState {
   /* Signed in, the whole current object replaces the account's row. One
      save at a time: two in flight could land out of order and leave the row
      older than this tab. One asked for meanwhile runs once, afterwards, with
-     the newest values, and only the newest save sets `#stale`. */
+     the newest values, and only the newest save sets `#prefsUnsaved`. */
   #saveAccount(): void {
     const cloud = this.env.cloud;
     if (!cloud || !this.user) return;
@@ -2016,7 +2031,7 @@ export class AppState {
           this.#savePending = false;
           this.#saveAccount();
         } else {
-          this.#stale = !ok;
+          this.#prefsUnsaved = !ok;
         }
       });
   }

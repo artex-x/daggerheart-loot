@@ -3320,7 +3320,10 @@ allow or refuse its access to the account.
   An account client that did not load signs nobody in and is read again on the next 45 s
   tick while the tab is in sight, when the tab is shown again and when the connection
   returns; a reader with no stored session and no provider return never loads it until a
-  call needs it (`docs/specs/STATE.md`).
+  call needs it (`docs/specs/STATE.md`). Every failed load of the account client counts,
+  whichever call started it («Войти», a share or item page, another tab's sign-in, a
+  re-read); its stale toast shows once per page load, and again at each failed «Войти»
+  press, which then says no connection toast.
 - **Where a navigation lands.** A page a link or a job opens (a record's page link, a header
   job, a card) starts at the top of the window; a row or section anchor in the address scrolls
   to its target instead. Back, Forward and a reload keep the browser's own scroll restore, and

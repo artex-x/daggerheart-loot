@@ -412,6 +412,29 @@ describe('lazyCloud', () => {
     expect(status).not.toHaveBeenCalled();
   });
 
+  it('tells each failed load once to every listener, whichever call started it', async () => {
+    const real = fakeCloud(SEED);
+    const load = vi
+      .fn<() => Promise<CloudPort>>()
+      .mockRejectedValueOnce(new Error('gone'))
+      .mockRejectedValueOnce(new Error('gone'))
+      .mockResolvedValue(real);
+    const cloud = lazyCloud(load);
+    const fn = vi.fn();
+    const other = vi.fn();
+    cloud.onLoadFailed?.(fn);
+    const off = cloud.onLoadFailed?.(other);
+    await Promise.all([cloud.auth.signIn('google'), cloud.shares.read('t')]);
+    expect(fn).toHaveBeenCalledOnce();
+    expect(other).toHaveBeenCalledOnce();
+    off?.();
+    await cloud.lists.list();
+    expect(fn).toHaveBeenCalledTimes(2);
+    expect(other).toHaveBeenCalledOnce();
+    await cloud.lists.list();
+    expect(fn).toHaveBeenCalledTimes(2);
+  });
+
   it('answers down to a subscribe when the load fails', async () => {
     const { events } = lazyCloud(() => Promise.reject(new Error('offline')));
     const status = vi.fn();
@@ -457,8 +480,8 @@ describe('lazyCloud for a reader with no stored session', () => {
     ["the key's own event", KEY],
     ['the shown-again signal', null]
   ] as const) {
-    it(`loads once on ${name} after another tab writes the key`, async () => {
-      const { storage, load, cloud } = gated();
+    it(`loads once on ${name} after another tab writes the key, and attaches the subscription`, async () => {
+      const { storage, load, cloud, real } = gated();
       const seen: (Session | null)[] = [];
       cloud.auth.onChange((s) => seen.push(s));
       storage.set(KEY, STORED);
@@ -469,6 +492,9 @@ describe('lazyCloud for a reader with no stored session', () => {
       });
       expect((await cloud.auth.session())?.userId).toBe(uuid(1));
       expect(load).toHaveBeenCalledOnce();
+      expect(seen).toEqual([]);
+      await real.auth.signOut();
+      expect(seen).toEqual([null]);
     });
   }
 
