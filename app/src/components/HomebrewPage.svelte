@@ -262,7 +262,7 @@
 
   async function loadImport(): Promise<void> {
     importFailed = false;
-    const m = await import('./HomebrewImport.svelte').catch(() => null);
+    const m = await app.chunk(() => import('./HomebrewImport.svelte'), true);
     if (m) importView = m.default;
     else importFailed = true;
   }
@@ -389,8 +389,12 @@
             <LoadState
               {t}
               failed={importFailed}
-              text={t.hbImportChunkFailed}
-              onretry={() => void loadImport()}
+              text={app.stale ? t.newVersion : t.hbImportChunkFailed}
+              label={app.stale ? t.reloadPage : undefined}
+              onretry={() => {
+                if (app.stale) app.reload();
+                else void loadImport();
+              }}
             />
           {/if}
         </Panel>

@@ -180,28 +180,45 @@
 
   /* Decided once the store is first ready, and again only while the form is clean: a
      read that removes the row under a dirty form keeps the typed text and draws the
-     `gone` banner. */
+     `gone` banner. A draft a session end held for this item goes in place after the load,
+     with the revision it was loaded at, so a row changed meanwhile meets the conflict
+     banner and a row deleted meanwhile the `gone` banner. */
   $effect(() => {
     const ready = store.status === 'ready';
     const r = rowKey === null ? null : (store.item(rowKey) ?? null);
+    const carried = app.held?.draft !== undefined;
     untrack(() => {
       if (!ready || deleting) return;
       if (formLoaded && dirty) {
         if (rowKey !== null && r === null) banner = 'gone';
         return;
       }
+      const held = carried ? app.takeHeldDraft(rowKey) : null;
       if (rowKey !== null && r === null) {
-        missing = true;
-        return;
-      }
-      missing = false;
-      if (r === null) {
+        if (!held) {
+          missing = true;
+          return;
+        }
+        load(null);
+      } else if (r === null) {
         if (!formLoaded) load(null);
-        return;
-      }
-      if (!formLoaded || r.id !== loadedId || r.revision !== revision) load(r);
+      } else if (!formLoaded || r.id !== loadedId || r.revision !== revision) load(r);
+      missing = false;
+      if (!held) return;
+      draft = held.draft;
+      editIn = editLang(draft, app.lang);
+      revision = held.revision;
+      if (rowKey !== null && r === null) banner = 'gone';
     });
   });
+
+  /* A session end holds the dirty draft for the same user's sign-in; the chosen picture
+     file stays behind (docs/specs/FEATURES.md, "Homebrew"). */
+  $effect(() =>
+    app.carryDraft(() =>
+      dirty ? { key: rowKey, revision, draft: $state.snapshot(draft) } : null
+    )
+  );
 
   /* Every navigation and a closing tab ask while the form is dirty. */
   $effect(() => {
@@ -944,7 +961,11 @@
 <!-- Up to 760 px the lead is not drawn, as on `#/homebrew`. -->
 {#if app.user === null}
   <PageTitle title={t.myItems} sub={headSub} />
-  <SignInPrompt {app} lead={t.hbSignIn} after={{ hash: app.hash }} />
+  <SignInPrompt
+    {app}
+    lead={app.held ? t.sessionEnded : t.hbSignIn}
+    after={{ hash: app.hash }}
+  />
 {:else if app.user === undefined}
   <!-- The session is not known yet. -->
 {:else if store.status === 'error' && !formLoaded}

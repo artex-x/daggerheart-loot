@@ -10,10 +10,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   FREE_PLAN,
+  annotationsOf,
   bytesText,
   evaluate,
   exitCodeOf,
   fetchApiCounts,
+  fetchBackupRun,
   forecast,
   keepAlive,
   mauPlan,
@@ -35,6 +37,9 @@ const snapshot = (over = {}) => ({
   storage_objects: 0,
   mau: 10,
   auth_users: 20,
+  new_accounts_24h: 0,
+  storage_top_owner_bytes: 0,
+  storage_owners_over_cap: 0,
   ...over
 });
 const rowOf = (rows, key) => rows.find((r) => r.key === key || r.label === key);
@@ -424,11 +429,11 @@ describe('the lifecycle check', () => {
     );
   });
 
-  it('comesAfterTheRequestsRowAndShowsInTheSummary', () => {
+  it('comesAfterTheBackupRowAndShowsInTheSummary', () => {
     const rows = evaluate(snapshot({ lifecycle_overdue: 2 }), [], TODAY, { now: NOW });
     assert.deepEqual(
       rows.filter((r) => r.kind === 'check').map((r) => r.label),
-      ['requests', 'lifecycle', 'keep-alive']
+      ['sign-ups', 'storage per account', 'backup', 'lifecycle', 'keep-alive']
     );
     const text = renderSummary({
       today: TODAY,
@@ -441,6 +446,156 @@ describe('the lifecycle check', () => {
       text,
       /- lifecycle: the hourly clean-up has not run: 2 rows past their retention; the hourly clean-up has no run on record - warn/
     );
+  });
+});
+
+describe('the sign-ups and storage per account checks', () => {
+  const check = (over, label) => rowOf(evaluate(snapshot(over), [], TODAY, {}), label);
+
+  it('warnsAtTenNewAccountsInADayAndNeverFails', () => {
+    assert.deepEqual(
+      [9, 10, 500].map((n) => {
+        const r = check({ new_accounts_24h: n }, 'sign-ups');
+        return `${r.state}: ${r.note}`;
+      }),
+      [
+        'ok: 9 new accounts in 24 h',
+        'warn: 10 new accounts in 24 h',
+        'warn: 500 new accounts in 24 h'
+      ]
+    );
+    assert.equal(check({ new_accounts_24h: null }, 'sign-ups').state, 'warn');
+  });
+
+  it('warnsWhenOneAccountHoldsMoreThanFiftyMegabytesAndNeverFails', () => {
+    const ok = check(
+      { storage_top_owner_bytes: 50_000_000, storage_owners_over_cap: 0 },
+      'storage per account'
+    );
+    assert.equal(
+      `${ok.state}: ${ok.note}`,
+      'ok: largest account 50.0 MB; 0 accounts above 50.0 MB'
+    );
+    const warn = check(
+      { storage_top_owner_bytes: 900_000_000, storage_owners_over_cap: 3 },
+      'storage per account'
+    );
+    assert.equal(
+      `${warn.state}: ${warn.note}`,
+      'warn: largest account 900.0 MB; 3 accounts above 50.0 MB'
+    );
+    const blind = check(
+      { storage_top_owner_bytes: null, storage_owners_over_cap: null },
+      'storage per account'
+    );
+    assert.equal(`${blind.state}: ${blind.note}`, 'warn: no storage.objects access');
+    const rows = evaluate(
+      snapshot({
+        new_accounts_24h: 99,
+        storage_top_owner_bytes: 900_000_000,
+        storage_owners_over_cap: 3
+      }),
+      [],
+      TODAY,
+      {}
+    );
+    assert.equal(exitCodeOf(rows, false), 0);
+  });
+});
+
+describe('the backup check', () => {
+  const NOW = new Date('2026-09-27T12:00:00Z');
+  const backup = (result) =>
+    rowOf(evaluate(snapshot(), [], TODAY, { now: NOW, backup: result }), 'backup');
+  const hoursAgo = (h) => new Date(NOW.getTime() - h * 3600_000).toISOString();
+
+  it('isOkUpToThirtySixHoursWarnsAboveAndFailsAboveSeventyTwo', () => {
+    assert.deepEqual(
+      [10, 36, 37, 72, 73].map((h) => backup({ ok: true, at: hoursAgo(h) }).state),
+      ['ok', 'ok', 'warn', 'warn', 'fail']
+    );
+    assert.equal(
+      backup({ ok: true, at: hoursAgo(40) }).note,
+      `newest successful backup ${hoursAgo(40)}, 40 h ago`
+    );
+    const rows = evaluate(snapshot(), [], TODAY, {
+      now: NOW,
+      backup: { ok: true, at: hoursAgo(80) }
+    });
+    assert.equal(exitCodeOf(rows, false), 1);
+  });
+
+  it('failsWithNoSuccessfulRunOnRecord', () => {
+    const row = backup({ ok: true, at: null });
+    assert.equal(`${row.state}: ${row.note}`, 'fail: no successful backup run on record');
+  });
+
+  it('warnsWhenTheRunCannotBeRead', () => {
+    assert.deepEqual(
+      [backup(undefined), backup({ ok: false, reason: 'HTTP 404' })].map(
+        (r) => `${r.state}: ${r.note}`
+      ),
+      ['warn: not read (no GITHUB_TOKEN)', 'warn: not read (HTTP 404)']
+    );
+  });
+
+  it('readsTheNewestSuccessfulRunFromTheActionsApi', async () => {
+    const at = '2026-09-27T03:40:00Z';
+    const { impl, calls } = stubFetch(200, { workflow_runs: [{ created_at: at }] });
+    const r = await fetchBackupRun({ repo: 'o/r', token: 'tok', fetchImpl: impl });
+    assert.deepEqual(r, { ok: true, at });
+    assert.equal(
+      calls[0].url,
+      'https://api.github.com/repos/o/r/actions/workflows/backup.yml/runs?status=success&per_page=1'
+    );
+    assert.equal(calls[0].init.headers.Authorization, 'Bearer tok');
+    assert.equal(calls[0].init.headers.Accept, 'application/vnd.github+json');
+    const none = stubFetch(200, { workflow_runs: [] });
+    assert.deepEqual(await fetchBackupRun({ repo: 'o/r', token: 't', fetchImpl: none.impl }), {
+      ok: true,
+      at: null
+    });
+  });
+
+  it('answersNotReadFor404TimeoutAndABadBody', async () => {
+    assert.deepEqual(
+      await fetchBackupRun({ repo: 'o/r', token: 't', fetchImpl: stubFetch(404).impl }),
+      { ok: false, reason: 'HTTP 404' }
+    );
+    assert.deepEqual(
+      await fetchBackupRun({ repo: 'o/r', token: 't', fetchImpl: hangingFetch, timeoutMs: 20 }),
+      { ok: false, reason: 'timeout after 20 ms' }
+    );
+    assert.deepEqual(
+      await fetchBackupRun({
+        repo: 'o/r',
+        token: 't',
+        fetchImpl: stubFetch(200, { x: 1 }).impl
+      }),
+      { ok: false, reason: 'no workflow_runs' }
+    );
+  });
+});
+
+describe('the check rows', () => {
+  it('runInOrderAndShowTheRequestsRowOnlyWithAToken', () => {
+    const labels = (checks) =>
+      evaluate(snapshot(), [], TODAY, checks)
+        .filter((r) => r.kind === 'check')
+        .map((r) => r.label);
+    assert.deepEqual(labels({}), [
+      'sign-ups',
+      'storage per account',
+      'backup',
+      'lifecycle',
+      'keep-alive'
+    ]);
+    assert.deepEqual(
+      labels({ requests: { ok: true, counts: { auth: 0, rest: 0, storage: 0, realtime: 0 } } }),
+      ['sign-ups', 'storage per account', 'backup', 'requests', 'lifecycle', 'keep-alive']
+    );
+    const warnings = annotationsOf(evaluate(snapshot(), [], TODAY, {}));
+    assert.ok(!warnings.some((w) => w.includes('requests')), warnings.join('\n'));
   });
 });
 
@@ -544,7 +699,7 @@ describe('the Management API', () => {
     assert.equal(row.state, 'warn');
     assert.equal(row.note, 'unavailable (timeout after 20 ms)');
     assert.equal(exitCodeOf(rows, t.fatal), 0);
-    assert.equal(rowOf(evaluate(snapshot(), [], TODAY, {}), 'requests').note, 'no token');
+    assert.equal(rowOf(evaluate(snapshot(), [], TODAY, {}), 'requests'), undefined);
   });
 
   it('treatsStalledBodyAsUnavailable', async () => {

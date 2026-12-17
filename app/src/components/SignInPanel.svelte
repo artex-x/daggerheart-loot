@@ -30,7 +30,7 @@
     if (after) app.signInFor = after;
     try {
       const r = await app.signIn(p);
-      if (!r.ok) app.say((t) => t.accountFailed, { error: true });
+      if (!r.ok && !app.stale) app.say((t) => t.accountFailed, { error: true });
     } finally {
       going = null;
     }

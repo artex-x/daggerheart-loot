@@ -31,6 +31,7 @@ import {
   previewOf,
   problemLang,
   problemText,
+  readDraft,
   recordMatches,
   recordOption,
   type CardDraft,
@@ -693,5 +694,74 @@ describe('matchRecords', () => {
   it('tests one record against a folded query', () => {
     expect(recordMatches(all[2]!, 'bed')).toBe(true);
     expect(recordMatches(all[2]!, 'ring')).toBe(false);
+  });
+});
+
+describe('readDraft', () => {
+  const full: ItemDraft = {
+    ...draftOf(null),
+    kind: 'equip',
+    t: 'armor',
+    bookId: '00000000-0000-4000-8000-000000000301',
+    section: 'Глава',
+    ru: 'Щит',
+    tier: 'A',
+    eqTier: '2',
+    cls: 'mag',
+    tr: 'spellcast',
+    rg: 'veryfar',
+    dt: 'any',
+    bu: 'any',
+    dmgDie: 'd20',
+    dmgBonus: '+x',
+    altTr: 'agility',
+    altRg: 'melee',
+    altDmgDie: 'd4',
+    altDt: 'phy',
+    lineMode: 'in',
+    line: 'hb_lineaaaaaaaaaaaa',
+    craft: ['ci1'],
+    craftFrom: ['q1'],
+    refs: ['ci2']
+  };
+
+  it('reads what draftOf and the form make, as a copy', () => {
+    expect(readDraft(draftOf(null))).toEqual(draftOf(null));
+    const read = readDraft(JSON.parse(JSON.stringify(full)));
+    expect(read).toEqual(full);
+    expect(read?.craft).not.toBe(full.craft);
+  });
+
+  it('refuses a missing or an extra key, a wrong type and an unknown choice', () => {
+    const short: Partial<ItemDraft> = { ...full };
+    delete short.ru;
+    for (const bad of [
+      null,
+      [],
+      'draft',
+      short,
+      { ...full, extra: '' },
+      { ...full, ru: 1 },
+      { ...full, bookId: 3 },
+      { ...full, craft: 'ci1' },
+      { ...full, refs: [1] },
+      { ...full, kind: 'spell' },
+      { ...full, t: 'shield' },
+      { ...full, lineMode: 'old' },
+      { ...full, tier: '5' },
+      { ...full, eqTier: 'C' },
+      { ...full, cls: 'x' },
+      { ...full, tr: 'luck' },
+      { ...full, altTr: 'luck' },
+      { ...full, rg: 'near' },
+      { ...full, altRg: 'near' },
+      { ...full, dt: 'fire' },
+      { ...full, altDt: 'fire' },
+      { ...full, bu: '3' },
+      { ...full, dmgDie: 'd100' },
+      { ...full, altDmgDie: 'd3' }
+    ]) {
+      expect(readDraft(bad), JSON.stringify(bad)).toBeNull();
+    }
   });
 });

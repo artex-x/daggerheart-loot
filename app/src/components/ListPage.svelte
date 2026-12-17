@@ -113,6 +113,14 @@
     if (held && cloud && detail === 'absent') void cloud.detail([held.id]);
   });
 
+  /* A close asks while a write waits for the network, or while a session end holds writes
+     (most phone browsers ignore it). */
+  $effect(() =>
+    app.env.page.guardUnload(
+      () => cloud?.sync === 'failed' || (app.held !== null && app.held.ops.length > 0)
+    )
+  );
+
   /* The records of the items the list links from other accounts join this page's index:
      the store's edits keep the object, so a note or a quantity typed keeps the index too. */
   const linkedMap = $derived(own ? linkedOf(own) : null);
@@ -1136,7 +1144,11 @@
     </ErrorPage>
   {:else}
     <PageTitle title={sectionLabel('lists', t)} />
-    <SignInPrompt {app} lead={t.listSignInLead} after={{ hash: app.hash }} />
+    <SignInPrompt
+      {app}
+      lead={app.held ? t.sessionEnded : t.listSignInLead}
+      after={{ hash: app.hash }}
+    />
   {/if}
 {/snippet}
 

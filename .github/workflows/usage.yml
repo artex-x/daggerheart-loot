@@ -1,12 +1,14 @@
 name: usage
 
-# Nightly report of production's free-plan usage: sizes, rows, an MAU
-# estimate, request counts, a forecast. A limit near its end fails the
-# run, so GitHub emails the owner. .claude/README.md, "Usage monitoring".
+# Daily report of production's free-plan usage: sizes, rows, an MAU
+# estimate, request counts, a forecast, the age of the newest backup. A limit
+# near its end fails the run, so GitHub emails the owner. .claude/README.md,
+# "Usage monitoring".
 
 on:
-  # 30 minutes after backup.yml. GitHub disables this after 60 days
-  # without a push; any push re-arms it.
+  # 30 minutes after backup.yml. GitHub starts a scheduled run late: from
+  # 11:00Z to 23:03Z for a 03:17Z cron (measured 2026-12-15). GitHub disables
+  # this after 60 days without a push; any push re-arms it.
   schedule:
     - cron: '47 3 * * *'
   workflow_dispatch:
@@ -23,8 +25,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: production
+    # `actions: read` lets the report read the newest backup run.
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
@@ -38,3 +46,25 @@ jobs:
           SUPABASE_USAGE_TOKEN: ${{ secrets.SUPABASE_USAGE_TOKEN_PROD }}
           SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+
+  # The live site between deploys: a red run emails the owner. About 30
+  # requests a day against the Workers free quota of 100,000.
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      # No npm cache: this job installs nothing, and check-site imports only
+      # Node built-ins and the tracked preview/api/openapi.json.
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+      - name: The site's host answers correctly
+        run: node tools/check-site.mjs https://daggerheart-loot.pages.dev/
+      - name: The link cards answer correctly
+        run: node tools/check-site.mjs --preview https://daggerheart-loot.pages.dev/

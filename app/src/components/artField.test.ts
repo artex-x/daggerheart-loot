@@ -13,17 +13,22 @@ import { recordOf, withRecords } from '../lib/homebrew.js';
 import { fakeCloud } from '../ports/fake-cloud.js';
 import { SEED } from '../ports/fake-cloud-seed.js';
 import { fakeData, fakeEnv, fakeMedia, fakePicture, type FakeMedia } from '../ports/index.js';
+import { fakePage } from '../ports/page.js';
 import { AppState } from '../state/app.svelte.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
 import { readLoot } from '../test/loot.js';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  chunk.always = false;
+});
 
 Element.prototype.scrollIntoView = vi.fn();
 
-const chunk = vi.hoisted(() => ({ fail: false }));
+const chunk = vi.hoisted(() => ({ fail: false, always: false }));
 
 vi.mock('./CropDialog.svelte', async (importOriginal) => {
+  if (chunk.always) throw new Error('the chunk is gone');
   if (chunk.fail) {
     chunk.fail = false;
     throw new Error('the chunk did not load');
@@ -52,11 +57,13 @@ async function field(
     saved?: string | null;
     line?: string | null;
     media?: FakeMedia;
+    page?: FakePage;
   } = {}
 ) {
   const media = opts.media ?? fakeMedia();
+  const page = opts.page ?? fakePage();
   const app = new AppState(
-    fakeEnv({ cloud: fakeCloud(SEED, 'gm1'), media, data: fakeData(REAL) })
+    fakeEnv({ cloud: fakeCloud(SEED, 'gm1'), media, data: fakeData(REAL), page })
   );
   app.start();
   const store = app.homebrew;
@@ -74,6 +81,13 @@ async function field(
     get lang() {
       return app.lang;
     },
+    get stale() {
+      return app.stale;
+    },
+    chunk: (load: () => Promise<unknown>, inline?: boolean) => app.chunk(load, inline),
+    reload: () => {
+      app.reload();
+    },
     env: app.env,
     index
   } as unknown as AppState;
@@ -85,8 +99,10 @@ async function field(
     line: opts.line ?? null,
     glyph: 'kindConsumable'
   });
-  return { ...view, media, store };
+  return { ...view, media, store, app, page };
 }
+
+type FakePage = ReturnType<typeof fakePage>;
 
 const thumb = (): HTMLImageElement => document.querySelector('.th img') as HTMLImageElement;
 /* The empty square: no picture, the kind glyph alone. */
@@ -110,6 +126,27 @@ async function crop(file = png(1000, 1000)): Promise<void> {
 }
 
 describe('the crop chunk', () => {
+  /* First: vitest keeps the module once a later case loads it. */
+  it('says a new version after the second failed load, and reloads on the press', async () => {
+    chunk.always = true;
+    const { container, app, page } = await field();
+    await choose(png(1000, 1000));
+    expect(await screen.findByText(t.hbArtChunkFailed)).toHaveAttribute('role', 'alert');
+    await userEvent.click(button(t.retry));
+    expect(await screen.findByText('Вышла новая версия - обновите страницу.')).toHaveAttribute(
+      'role',
+      'alert'
+    );
+    await expectNoA11yViolations(container);
+    app.setLang('en');
+    expect(
+      await screen.findByText('A new version is out - reload the page.')
+    ).toBeInTheDocument();
+    await userEvent.click(button('Reload the page'));
+    expect(page.reloads()).toBe(1);
+    expect(app.toast).toBeNull();
+  });
+
   it('says a failed load with «Повторить», keeps the file and loads it on the press', async () => {
     chunk.fail = true;
     const { container } = await field();

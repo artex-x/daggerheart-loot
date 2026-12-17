@@ -7066,6 +7066,66 @@ async function testWorktreeGates() {
   }
 }
 
+// ---------- settings.json names each hook by the project dir (#366) ----------
+
+// A relative hook path resolves against the session's cwd: after a persisted
+// `cd app` node exited 1 (MODULE_NOT_FOUND), which Claude Code reads as a
+// non-blocking error, so every guard was silent (.claude/README.md, "Hooks").
+function testSettingsHookPaths() {
+  const settings = JSON.parse(
+    fs.readFileSync(path.join(hooksDir, '..', 'settings.json'), 'utf8')
+  );
+  const commands = [];
+  for (const groups of Object.values(settings.hooks || {})) {
+    for (const group of groups) {
+      for (const hook of group.hooks || []) commands.push(hook.command);
+    }
+  }
+  check(
+    '#366 settings.json: eight hook commands',
+    commands.length === 8,
+    String(commands.length)
+  );
+  const shape = /^node "\$\{CLAUDE_PROJECT_DIR\}\/\.claude\/hooks\/[a-z-]+\.mjs"$/;
+  for (const command of commands) {
+    check(`#366 settings.json: ${command} names the project dir`, shape.test(command));
+  }
+  const guard = commands.find((c) => c.includes('/bash-guard.mjs'));
+  check('#366 settings.json: bash-guard.mjs is wired', Boolean(guard));
+  if (!guard) return;
+  // Replaced here, not by the shell: Windows `shell: true` is cmd.exe, which
+  // does not expand `${...}`.
+  const repoRoot = path.resolve(hooksDir, '..', '..');
+  const result = spawnSync(
+    guard.replace('${CLAUDE_PROJECT_DIR}', repoRoot.replace(/\\/g, '/')),
+    {
+      shell: true,
+      cwd: path.join(repoRoot, 'app'),
+      input: JSON.stringify(bashPayload('git status | head -1')),
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        CLAUDE_CODE_REMOTE: '',
+        LOOT_HOOK_ROOT: scratchRoot,
+        LOOT_HOOK_STATE_DIR: scratchState,
+        DHLOOT_STACK_LOCK: scratchLockPath()
+      }
+    }
+  );
+  let json;
+  try {
+    json = JSON.parse((result.stdout || '').trim() || '{}');
+  } catch {
+    json = { __parseError: true };
+  }
+  check(
+    '#366 bash-guard from app/: exit 0',
+    result.status === 0,
+    `status=${result.status} stderr=${result.stderr}`
+  );
+  check('#366 bash-guard from app/: denies by rule 2w', isDeny({ json }), result.stdout);
+}
+
 // ---------- fail-open contract, all twelve scripts (#56-58) ----------
 
 function testFailOpen() {
@@ -7164,6 +7224,7 @@ async function main() {
     await testSessionStop();
     await testTaskBudget();
     await testStateCap();
+    testSettingsHookPaths();
     testFailOpen();
   } finally {
     teardownScratch();

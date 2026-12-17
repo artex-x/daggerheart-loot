@@ -450,7 +450,8 @@ describe('signed in as gm2', () => {
           kind: 'link',
           provider: 'discord',
           result: { ok: false, error: 'alreadyLinked' },
-          action: null
+          action: null,
+          held: null
         }
       })
     );

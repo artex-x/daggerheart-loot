@@ -1,6 +1,6 @@
 name: backup
 
-# Nightly backup of production: the schema and the `auth` and `public` data
+# Daily backup of production: the schema and the `auth` and `public` data
 # without the Auth sessions, each file encrypted to the owner's `age` public
 # key before it leaves this job. Nothing unencrypted is uploaded - a public
 # repository's artifacts are readable by anyone. The job fails closed: no
@@ -10,8 +10,9 @@ name: backup
 # Restore procedure: .claude/README.md, "Backups and restore".
 
 on:
-  # 03:17 UTC. GitHub disables this after 60 days without a push; any push
-  # re-arms it. The keep-alive is usage.yml's Data API call
+  # 03:17 UTC. GitHub starts a scheduled run late: from 11:00Z to 23:03Z
+  # for this cron (measured 2026-12-15). GitHub disables this after 60 days
+  # without a push; any push re-arms it. The keep-alive is usage.yml's Data API call
   # (docs/DECISIONS.md, 2026-09-25).
   schedule:
     - cron: '17 3 * * *'
@@ -39,6 +40,8 @@ jobs:
     environment: production
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:

@@ -133,7 +133,15 @@ guard() {
   echo "published:"; ls -A _site
   # Cloudflare Pages takes 20,000 files per deployment on the free plan
   # (.claude/README.md, "Preview host").
-  echo "published files: $(find _site -type f | wc -l)"
+  file_count=$(find _site -type f | wc -l)
+  echo "published files: $file_count"
+  # Fails below Cloudflare's cap, so deploy-replay stops a branch first and
+  # deploy stops on main before the upload.
+  file_limit=${SITE_FILE_LIMIT:-18000}
+  if [ "$file_count" -gt "$file_limit" ]; then
+    echo "::error::_site holds $file_count files, above $file_limit; Cloudflare Pages takes 20,000 per deployment"
+    exit 1
+  fi
 }
 
 old_host() {

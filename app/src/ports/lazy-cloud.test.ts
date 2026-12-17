@@ -4,8 +4,12 @@ import { describe, expect, it, vi } from 'vitest';
 import { HOMEBREW_KEY } from '../lib/homebrew.js';
 import { fakeCloud } from './fake-cloud.js';
 import { SEED, uuid } from './fake-cloud-seed.js';
-import { lazyCloud } from './lazy-cloud.js';
-import type { Session } from './types.js';
+import { authKeyOf, lazyCloud } from './lazy-cloud.js';
+import { memoryStorage } from './storage.js';
+import type { CloudPort, Session } from './types.js';
+
+const KEY = 'sb-abcdefgh-auth-token';
+const STORED = '{"access_token":"x"}';
 
 describe('lazyCloud', () => {
   it('loads nothing until it is used, then once', async () => {
@@ -289,13 +293,31 @@ describe('lazyCloud', () => {
     ).toBe(true);
   });
 
+  it('loads again after a failed load, and attaches an earlier subscription then', async () => {
+    const real = fakeCloud(SEED);
+    const load = vi
+      .fn<() => Promise<CloudPort>>()
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValue(real);
+    const { auth } = lazyCloud(load);
+    const seen: (Session | null)[] = [];
+    auth.onChange((s) => seen.push(s));
+    await expect(auth.session()).rejects.toThrow('did not load');
+    expect(await auth.session()).toBeNull();
+    expect(load).toHaveBeenCalledTimes(2);
+    await real.auth.signIn('google');
+    expect(seen.map((s) => s?.userId)).toEqual([uuid(1)]);
+  });
+
   it('answers signed out and refuses every change when the load fails', async () => {
     const { auth, prefs, lists, shares, requests, homebrew, prints, apps } = lazyCloud(() =>
       Promise.reject(new Error('offline'))
     );
     const fn = vi.fn();
     const off = auth.onChange(fn);
-    expect(await auth.session()).toBeNull();
+    await expect(auth.session()).rejects.toThrow(
+      'The account client did not load. Read the session again later.'
+    );
     expect(await auth.identities()).toEqual([]);
     expect(await auth.redirectResult()).toBeNull();
     const failed = { ok: false, error: 'failed' };
@@ -390,6 +412,29 @@ describe('lazyCloud', () => {
     expect(status).not.toHaveBeenCalled();
   });
 
+  it('tells each failed load once to every listener, whichever call started it', async () => {
+    const real = fakeCloud(SEED);
+    const load = vi
+      .fn<() => Promise<CloudPort>>()
+      .mockRejectedValueOnce(new Error('gone'))
+      .mockRejectedValueOnce(new Error('gone'))
+      .mockResolvedValue(real);
+    const cloud = lazyCloud(load);
+    const fn = vi.fn();
+    const other = vi.fn();
+    cloud.onLoadFailed?.(fn);
+    const off = cloud.onLoadFailed?.(other);
+    await Promise.all([cloud.auth.signIn('google'), cloud.shares.read('t')]);
+    expect(fn).toHaveBeenCalledOnce();
+    expect(other).toHaveBeenCalledOnce();
+    off?.();
+    await cloud.lists.list();
+    expect(fn).toHaveBeenCalledTimes(2);
+    expect(other).toHaveBeenCalledOnce();
+    await cloud.lists.list();
+    expect(fn).toHaveBeenCalledTimes(2);
+  });
+
   it('answers down to a subscribe when the load fails', async () => {
     const { events } = lazyCloud(() => Promise.reject(new Error('offline')));
     const status = vi.fn();
@@ -398,5 +443,92 @@ describe('lazyCloud', () => {
       expect(status).toHaveBeenCalledWith('down');
     });
     expect(events.tab).toBe('');
+  });
+});
+
+describe('lazyCloud for a reader with no stored session', () => {
+  const gated = (initial: Record<string, string> = {}, redirect = false) => {
+    const storage = memoryStorage(initial);
+    const real = fakeCloud(SEED, 'gm1');
+    const load = vi.fn(() => Promise.resolve(real));
+    return { storage, real, load, cloud: lazyCloud(load, { storage, key: KEY, redirect }) };
+  };
+
+  it('answers signed out and loads nothing with no key and no provider return', async () => {
+    const { load, cloud } = gated();
+    const fn = vi.fn();
+    cloud.auth.onChange(fn);
+    expect(await cloud.auth.session()).toBeNull();
+    expect(await cloud.auth.redirectResult()).toBeNull();
+    expect(load).not.toHaveBeenCalled();
+    expect(fn).not.toHaveBeenCalled();
+  });
+
+  it('loads for a stored key', async () => {
+    const { load, cloud } = gated({ [KEY]: STORED });
+    expect((await cloud.auth.session())?.email).toBe('gm1@example.test');
+    expect(load).toHaveBeenCalledOnce();
+  });
+
+  it('loads for a provider return', async () => {
+    const { load, cloud } = gated({}, true);
+    expect(await cloud.auth.redirectResult()).toBeNull();
+    expect(load).toHaveBeenCalledOnce();
+  });
+
+  for (const [name, fired] of [
+    ["the key's own event", KEY],
+    ['the shown-again signal', null]
+  ] as const) {
+    it(`loads once on ${name} after another tab writes the key, and attaches the subscription`, async () => {
+      const { storage, load, cloud, real } = gated();
+      const seen: (Session | null)[] = [];
+      cloud.auth.onChange((s) => seen.push(s));
+      storage.set(KEY, STORED);
+      storage.fireExternalChange(fired);
+      storage.fireExternalChange(fired);
+      await vi.waitFor(() => {
+        expect(load).toHaveBeenCalledOnce();
+      });
+      expect((await cloud.auth.session())?.userId).toBe(uuid(1));
+      expect(load).toHaveBeenCalledOnce();
+      expect(seen).toEqual([]);
+      await real.auth.signOut();
+      expect(seen).toEqual([null]);
+    });
+  }
+
+  it("loads nothing on another key's event", async () => {
+    const { storage, load, cloud } = gated();
+    cloud.auth.onChange(vi.fn());
+    storage.set('dhloot.prefs.v1', '{}');
+    storage.fireExternalChange('dhloot.prefs.v1');
+    await Promise.resolve();
+    expect(load).not.toHaveBeenCalled();
+  });
+
+  it('loads on demand for a call that needs the client', async () => {
+    const { load, cloud } = gated();
+    const read = await cloud.lists.list();
+    expect(read.ok).toBe(true);
+    expect(load).toHaveBeenCalledOnce();
+  });
+
+  it('loads nothing for a subscription removed before the key appears', async () => {
+    const { storage, load, cloud } = gated();
+    cloud.auth.onChange(vi.fn())();
+    storage.set(KEY, STORED);
+    storage.fireExternalChange(KEY);
+    await Promise.resolve();
+    expect(load).not.toHaveBeenCalled();
+  });
+
+  it("names the key from the project's address as supabase-js does", () => {
+    /* The keys supabase.test.ts pins for the account clients. */
+    expect(authKeyOf('https://abcdefghijklmnopqrst.supabase.co')).toBe(
+      'sb-abcdefghijklmnopqrst-auth-token'
+    );
+    expect(authKeyOf('https://ABC.supabase.co:443/')).toBe('sb-abc-auth-token');
+    expect(authKeyOf('http://127.0.0.1:54321')).toBe('sb-127-auth-token');
   });
 });

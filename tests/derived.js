@@ -3555,5 +3555,33 @@ pathCites
     ok(fs.existsSync(path.join(ROOT, cited)), 'a cited decision file is missing: ' + hit);
   });
 
+/* COVERAGE.md "Features to suites" names test files by a path relative to
+   one of these folders; a deleted or renamed file must leave the table too. */
+const SUITE_BASES = [
+  '',
+  'app/src',
+  'app/src/components',
+  'app/src/lib',
+  'app/src/state',
+  'app/src/ports',
+  'app',
+  'tools',
+  'preview/api'
+];
+{
+  const coverage = fs.readFileSync(path.join(ROOT, 'docs', 'specs', 'COVERAGE.md'), 'utf8');
+  const start = coverage.indexOf('\n## Features to suites');
+  const end = coverage.indexOf('\n## ', start + 1);
+  ok(start !== -1, 'docs/specs/COVERAGE.md has no "Features to suites" section');
+  const section = coverage.slice(start, end === -1 ? undefined : end);
+  for (const [, token] of section.matchAll(/`([^`\s]+)`/g)) {
+    if (!/\.(ts|mjs|js|svelte)$/.test(token) || /[*<>]/.test(token)) continue;
+    ok(
+      SUITE_BASES.some((base) => fs.existsSync(path.join(ROOT, base, token))),
+      'docs/specs/COVERAGE.md "Features to suites" names a missing file: ' + token
+    );
+  }
+}
+
 console.log(failed() ? '\n' + failed() + ' FAILED' : '\nderived files: everything matches');
 process.exit(failed() ? 1 : 0);

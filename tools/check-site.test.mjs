@@ -217,6 +217,24 @@ describe('checks() against broken sites', () => {
     );
   });
 
+  it('catches a root page that loads Cloudflare Web Analytics', async () => {
+    const broken = {
+      ...GOOD,
+      'index.html': {
+        type: 'text/html',
+        body: app(
+          'ru',
+          '',
+          '<script defer src="https://static.cloudflareinsights.com/beacon.min.js"></script>'
+        )
+      }
+    };
+    const bad = await runChecks(memoryReader(broken));
+    assert.deepEqual(bad, [
+      'the published page loads Cloudflare Web Analytics - the privacy pages say the site has no analytics; switch it off in the Pages project'
+    ]);
+  });
+
   it('catches a worker that still carries the retired shell cache', async () => {
     const broken = {
       ...GOOD,
@@ -437,7 +455,7 @@ describe('checks() shape', () => {
     // a refactor, because a refactor that dropped several checks would
     // still pass it.
     // The exact count and the exact sorted distinct path set close that.
-    assert.equal(list.length, 87);
+    assert.equal(list.length, 88);
     assert.equal(list.length, appChecks().length + fileChecks({ documents: true }).length);
     const paths = [
       ...new Set(list.map((c) => (typeof c.path === 'function' ? '<entry>' : c.path)))

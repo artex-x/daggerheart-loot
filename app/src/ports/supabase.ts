@@ -41,6 +41,7 @@ import {
   type NoticeRow,
   type OwnerRequest
 } from '../lib/requests.js';
+import { authKeyOf } from './lazy-cloud.js';
 import { callbackUrl, saveReturn, type Redirect, type RedirectWindow } from './redirect.js';
 import type {
   AppAnswer,
@@ -266,7 +267,7 @@ function accountClients(url: string, key: string, tab: string, storage?: AuthSto
   const auth = new AuthClient({
     url: new URL('auth/v1', base).href,
     headers: { Authorization: `Bearer ${key}`, apikey: key },
-    storageKey: `sb-${base.hostname.split('.')[0] ?? ''}-auth-token`,
+    storageKey: authKeyOf(trimmed),
     flowType: 'pkce',
     detectSessionInUrl: false,
     persistSession: true,
@@ -555,7 +556,8 @@ export function createCloud(
       hash: after?.hash ?? '#/account',
       kind,
       provider,
-      ...(after?.action ? { action: after.action } : {})
+      ...(after?.action ? { action: after.action } : {}),
+      ...(after?.held ? { held: after.held } : {})
     });
     const options = { redirectTo: callbackUrl(win.location.href) };
     try {
@@ -665,12 +667,12 @@ export function createCloud(
     },
     async redirectResult(): Promise<AuthRedirect | null> {
       if (!redirect) return null;
-      const { kind, provider, action } = redirect;
+      const { kind, provider, action, held } = redirect;
       if (redirect.error) {
-        return { kind, provider, result: refuse(linkError(redirect.error)), action };
+        return { kind, provider, result: refuse(linkError(redirect.error)), action, held };
       }
       if (!exchanged) return null;
-      return { kind, provider, result: await exchanged, action };
+      return { kind, provider, result: await exchanged, action, held };
     }
   };
 

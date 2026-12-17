@@ -66,6 +66,9 @@
 
   let { app, store, onclose, sending = $bindable(false) }: Props = $props();
 
+  /* The zip's chunk: a second failed load says the stale toast. */
+  const chunk: AppState['chunk'] = (load) => app.chunk(load);
+
   type Refusal =
     | 'importTooBig'
     | 'importZipTooBig'
@@ -496,6 +499,7 @@
       view = { kind: 'empty' };
     }}
     {onread}
+    {chunk}
   />
   <p class="hint">{t.hbImportFits}</p>
 

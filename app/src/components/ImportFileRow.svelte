@@ -5,6 +5,7 @@
   import ImportFile from './ImportFile.svelte';
   import type { Dict } from '../lib/dict.js';
   import type { DataFile, FileRead } from '../lib/zip.js';
+  import type { AppState } from '../state/app.svelte.js';
 
   interface Props {
     t: Dict;
@@ -16,13 +17,14 @@
     pagesDir: string;
     onpick: () => void;
     onread: (r: FileRead) => void;
+    chunk: AppState['chunk'];
   }
 
-  const { t, name, schema, pagesDir, onpick, onread }: Props = $props();
+  const { t, name, schema, pagesDir, onpick, onread, chunk }: Props = $props();
 </script>
 
 <div class="filerow">
-  <ImportFile {t} {name} {onpick} {onread} />
+  <ImportFile {t} {name} {onpick} {onread} {chunk} />
   <span class="links">
     <a href={schema} target="_blank" rel="noopener">{t.importFormat}</a>
     <a href={pagesDir + 'ai.html'} target="_blank" rel="noopener">{t.importAi}</a>

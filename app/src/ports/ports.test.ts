@@ -1702,6 +1702,23 @@ describe('the page going out of sight', () => {
     expect(handlers).toEqual([]);
   });
 
+  it('calls back when the connection returns, until the unsubscribe', () => {
+    const fn = vi.fn();
+    const off = browserPage().onOnline(fn);
+    window.dispatchEvent(new Event('online'));
+    off();
+    window.dispatchEvent(new Event('online'));
+    expect(fn).toHaveBeenCalledOnce();
+
+    const page = fakePage();
+    const fake = vi.fn();
+    const offFake = page.onOnline(fake);
+    page.fireOnline();
+    offFake();
+    page.fireOnline();
+    expect(fake).toHaveBeenCalledOnce();
+  });
+
   it('has a fake that answers whether an unload would ask', () => {
     const page = fakePage();
     expect(page.unloadAsks()).toBe(false);
@@ -1732,6 +1749,36 @@ describe('the page going out of sight', () => {
     expect(browserPage().framed()).toBe(false);
     expect(fakePage().framed()).toBe(false);
     expect(fakePage({ framed: true }).framed()).toBe(true);
+  });
+
+  it('reloads through the window and reads the connection from the navigator', () => {
+    const reload = vi.fn();
+    const navigator = { onLine: true };
+    const page = browserPage({
+      location: { reload },
+      navigator
+    } as unknown as Parameters<typeof browserPage>[0]);
+    page.reload();
+    expect(reload).toHaveBeenCalledOnce();
+    expect(page.online()).toBe(true);
+    navigator.onLine = false;
+    expect(page.online()).toBe(false);
+  });
+
+  it('has a fake that counts reloads and drops and returns the connection', () => {
+    const page = fakePage();
+    expect(page.reloads()).toBe(0);
+    page.reload();
+    expect(page.reloads()).toBe(1);
+    expect(page.online()).toBe(true);
+    page.fireOffline();
+    expect(page.online()).toBe(false);
+    const fn = vi.fn(() => {
+      expect(page.online()).toBe(true);
+    });
+    page.onOnline(fn);
+    page.fireOnline();
+    expect(fn).toHaveBeenCalledOnce();
   });
 });
 

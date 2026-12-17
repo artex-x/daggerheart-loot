@@ -3,7 +3,7 @@ import App from './App.svelte';
 import { seeded } from './lib/roll.js';
 import { browserEnv, queryClock, TEST_NOW } from './ports/index.js';
 import type { Env } from './ports/index.js';
-import { lazyCloud } from './ports/lazy-cloud.js';
+import { authKeyOf, lazyCloud } from './ports/lazy-cloud.js';
 import { takeConnect, takeRedirect } from './ports/redirect.js';
 /* The UI face, upright and italic, served from the build's own `/assets/`
    (DESIGN.md, "The Local Font Rule"). */
@@ -54,18 +54,29 @@ if (import.meta.env.VITE_CLOUD_FAKE) {
 } else if (import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) {
   /* A provider redirect is settled before mount, so the router reads the
      page the reader left, not the callback (docs/specs/FEATURES.md,
-     "Account"). The client itself loads after first paint. */
+     "Account"). The client itself loads after first paint, and only for a
+     reader with a stored session or a provider return until a call needs it. */
   const redirect = takeRedirect();
+  /* A malformed address throws in the chunk, as before the hint, not at boot: the page
+     then runs signed out. */
+  let key: string | null;
+  try {
+    key = authKeyOf(import.meta.env.VITE_SUPABASE_URL);
+  } catch {
+    key = null;
+  }
   boot({
     ...env,
-    cloud: lazyCloud(() =>
-      import('./ports/supabase.js').then((m) =>
-        m.createCloud(
-          import.meta.env.VITE_SUPABASE_URL,
-          import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-          redirect
-        )
-      )
+    cloud: lazyCloud(
+      () =>
+        import('./ports/supabase.js').then((m) =>
+          m.createCloud(
+            import.meta.env.VITE_SUPABASE_URL,
+            import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+            redirect
+          )
+        ),
+      key === null ? undefined : { storage: env.storage, key, redirect: redirect !== null }
     )
   });
 } else {

@@ -1,6 +1,8 @@
 /* The provider redirect's way back: what `takeRedirect` reads, keeps and
    cleans, over a stub window. */
 import { describe, expect, it, vi } from 'vitest';
+import { draftOf } from '../lib/homebrewForm.js';
+import { HELD_OPS_MAX, type HeldEdits } from '../lib/pending.js';
 import {
   callbackUrl,
   RETURN_KEY,
@@ -117,7 +119,8 @@ describe('takeRedirect', () => {
       error: null,
       kind: 'link',
       provider: 'discord',
-      action: null
+      action: null,
+      held: null
     });
     expect(store.has(RETURN_KEY)).toBe(false);
     expect(landed()).toBe(PAGE + '#/lists');
@@ -145,7 +148,8 @@ describe('takeRedirect', () => {
       error: 'access_denied',
       kind: 'signIn',
       provider: null,
-      action: null
+      action: null,
+      held: null
     });
     expect(landed()).toBe(PAGE + '#/account');
   });
@@ -180,7 +184,8 @@ describe('takeRedirect', () => {
       error: null,
       kind: 'signIn',
       provider: null,
-      action: null
+      action: null,
+      held: null
     });
     expect(store.has(RETURN_KEY)).toBe(false);
     expect(landed()).toBe(PAGE + '#/account');
@@ -197,7 +202,8 @@ describe('takeRedirect', () => {
       error: null,
       kind: 'signIn',
       provider: 'discord',
-      action
+      action,
+      held: null
     });
     expect(landed()).toBe(PAGE + hash);
   });
@@ -252,6 +258,54 @@ describe('takeRedirect', () => {
     expect(takeRedirect(win, NOW)?.action).toEqual({ do: 'saveList' });
   });
 
+  describe('the held edits', () => {
+    const USER = '00000000-0000-4000-8000-000000000001';
+    const LIST = '00000000-0000-4000-8000-000000000101';
+    const op = { list: LIST, write: { op: 'update' as const, id: LIST, patch: { name: 'Б' } } };
+    const draft = { key: null, revision: null, draft: draftOf(null) };
+    const held: HeldEdits = { user: USER, ops: [op], draft };
+    const back = { hash: '#/lists', kind: 'signIn' as const, provider: 'google' as const };
+
+    it('writes the held edits into the record and reads them back', () => {
+      const { win } = stubWin(PAGE + '?auth-callback=1&code=abc');
+      saveReturn(win, { ...back, held }, NOW);
+      expect(takeRedirect(win, NOW)?.held).toEqual(held);
+    });
+
+    it('keeps the way back and drops held edits it cannot read', () => {
+      const { win, landed } = stubWin(PAGE + '?auth-callback=1&code=abc', {
+        [RETURN_KEY]: record({ held: { ...held, user: 'gm1' } })
+      });
+      expect(takeRedirect(win, NOW)?.held).toBeNull();
+      expect(landed()).toBe(PAGE + '#/lists');
+    });
+
+    it('writes the record without the held edits when the storage refuses the long value', () => {
+      const { win, store } = stubWin(PAGE + '?auth-callback=1&code=abc');
+      const setItem = win.sessionStorage.setItem;
+      win.sessionStorage.setItem = (k, v) => {
+        if (v.includes('"held"')) throw new Error('QuotaExceededError');
+        setItem(k, v);
+      };
+      saveReturn(win, { ...back, held }, NOW);
+      expect(JSON.parse(store.get(RETURN_KEY) ?? '')).not.toHaveProperty('held');
+      const r = takeRedirect(win, NOW);
+      expect(r?.held).toBeNull();
+      expect(r?.provider).toBe('google');
+    });
+
+    it('carries the draft with no ops past the most held writes', () => {
+      const { win } = stubWin(PAGE + '?auth-callback=1&code=abc');
+      const ops = Array.from({ length: HELD_OPS_MAX + 1 }, () => op);
+      saveReturn(win, { ...back, held: { ...held, ops } }, NOW);
+      expect(takeRedirect(win, NOW)?.held).toEqual({ user: USER, ops: [], draft });
+
+      const bare = stubWin(PAGE + '?auth-callback=1&code=abc');
+      saveReturn(bare.win, { ...back, held: { user: USER, ops } }, NOW);
+      expect(JSON.parse(bare.store.get(RETURN_KEY) ?? '')).not.toHaveProperty('held');
+    });
+  });
+
   it.each([
     ['not JSON', '{'],
     ['not an object', '7'],
@@ -269,7 +323,8 @@ describe('takeRedirect', () => {
       error: null,
       kind: 'signIn',
       provider: null,
-      action: null
+      action: null,
+      held: null
     });
     expect(win.history.replaceState).toHaveBeenCalledWith(null, '', PAGE + '#/account');
   });

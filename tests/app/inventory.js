@@ -348,6 +348,20 @@ async function hbImportOpen(d) {
     await d.settle();
 }
 
+/* «Импорт из файла» pressed while its lazy chunk fails on every load: the first failure's
+   line, «Повторить», then the line of a second failure. */
+async function hbImportStale(d) {
+  await d.failChunk('HomebrewImport');
+  const more = '.pickrow [aria-haspopup="menu"]';
+  if (await d.count(more)) await d.openMore(more);
+  await clickEither(d, 'Импорт из файла', 'Import from file');
+  for (let i = 0; i < 40 && !(await d.text()).includes('Не получилось загрузить импорт.'); i++)
+    await d.settle();
+  await d.click('Повторить');
+  for (let i = 0; i < 40 && !(await d.text()).includes('Вышла новая версия'); i++)
+    await d.settle();
+}
+
 /* The lists index's head «Ещё» up to 760 px, and the first card's «Ещё». */
 const HEAD_MORE = '.headx .morewrap > [aria-haspopup="menu"]';
 const CARD_MORE = '.listcard-acts .morewrap > [aria-haspopup="menu"]';
@@ -2163,6 +2177,37 @@ const STATES = [
     }
   },
   {
+    id: SHOP + ' ~ session ended as gm1',
+    route: SHOP,
+    as: 'gm1',
+    why: 'a rename with no network, then a sign-out in another tab: the address kept, «Мои списки» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same',
+    enter: async (d) => {
+      await d.fake('setOffline', true);
+      await d.type(NAME.ru.rename, ' у моста');
+      await d.fake('auth.signOut');
+      for (let i = 0; i < 40 && !(await d.text()).includes('Сессия закончилась'); i++)
+        await d.settle();
+    },
+    /* a 7000ms error toast; arrived at afresh per language - see this file's header */
+    timed: true
+  },
+  {
+    id: SHOP + ' ~ session ended, narrow as gm1',
+    route: SHOP,
+    as: 'gm1',
+    width: 360,
+    why: 'the same session end at 360 px: «Мои списки» and the plate with its lead and «Войти», as the other sign-in plates at that width',
+    enter: async (d) => {
+      await d.fake('setOffline', true);
+      await d.type(NAME.ru.rename, ' у моста');
+      await d.fake('auth.signOut');
+      for (let i = 0; i < 40 && !(await d.text()).includes('Сессия закончилась'); i++)
+        await d.settle();
+    },
+    /* a 7000ms error toast; arrived at afresh per language - see this file's header */
+    timed: true
+  },
+  {
     id: EMPTY_LIST + ' as gm1',
     route: EMPTY_LIST,
     as: 'gm1',
@@ -3953,6 +3998,21 @@ const STATES = [
     enter: hbImportOpen
   },
   {
+    id: '#/homebrew ~ import stale as gm1',
+    route: '#/homebrew',
+    as: 'gm1',
+    why: "the import's chunk failed twice while online: the panel's line «Вышла новая версия - обновите страницу.» with «Обновить страницу» in place of «Повторить»",
+    enter: hbImportStale
+  },
+  {
+    id: '#/homebrew ~ import stale narrow as gm1',
+    route: '#/homebrew',
+    as: 'gm1',
+    width: 360,
+    why: "the same at 360 px, the import opened from the head's «Ещё»: the line wraps above its small «Обновить страницу»",
+    enter: hbImportStale
+  },
+  {
     id: '#/homebrew ~ import preview as gm1',
     route: '#/homebrew',
     as: 'gm1',
@@ -4567,6 +4627,20 @@ const STATES = [
       await d.fake('setOffline', true);
       await d.press('Сохранить');
     }
+  },
+  {
+    id: '#/homebrew/' + HB_AXE + ' ~ session ended as gm1',
+    route: '#/homebrew/' + HB_AXE,
+    as: 'gm1',
+    why: 'a typed name, then a sign-out in another tab: «Мои предметы» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same',
+    enter: async (d) => {
+      await d.type('Название', ' у моста');
+      await d.fake('auth.signOut');
+      for (let i = 0; i < 40 && !(await d.text()).includes('Сессия закончилась'); i++)
+        await d.settle();
+    },
+    /* a 7000ms error toast; arrived at afresh per language - see this file's header */
+    timed: true
   },
   {
     id: '#/homebrew/' + HB_RING + ' ~ deleted as gm1',

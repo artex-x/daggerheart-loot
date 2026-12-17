@@ -2,11 +2,12 @@
   SUPABASE_DB_URL=<the project's connection string> \
     node tools/supabase/usage.mjs --project test|prod
 
-  The nightly free-plan usage report (.github/workflows/usage.yml): reads
+  The daily free-plan usage report (.github/workflows/usage.yml): reads
   the sizes, the rows, an MAU estimate and the near-limit counts in one
   read-only transaction, the request counts through the Management API
-  (SUPABASE_USAGE_TOKEN, optional), makes the keep-alive Data API call
-  (SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY, optional), writes the summary,
+  (SUPABASE_USAGE_TOKEN, optional), the newest successful backup run
+  (GITHUB_REPOSITORY and GITHUB_TOKEN, optional), makes the keep-alive Data
+  API call (SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY, optional), writes the summary,
   then stores today's snapshot. A fail row, a fatal token answer or a
   failed save exits 1 after the summary. .claude/README.md, "Usage monitoring".
 */
@@ -17,12 +18,14 @@ import { connect } from './db.mjs';
 import { dbUrlProject, parseProjectArg } from './lib.mjs';
 import {
   KEEP_DAYS,
+  THRESHOLDS,
   WINDOW_DAYS,
   annotationsOf,
   dayOf,
   evaluate,
   exitCodeOf,
   fetchApiCounts,
+  fetchBackupRun,
   keepAlive,
   mauPlan,
   monthStart,
@@ -61,19 +64,42 @@ async function readStorage(db) {
   const [s] = await db`
     select to_regclass('storage.objects') is not null as present,
       coalesce(has_table_privilege(to_regclass('storage.objects'), 'select'), false) as readable`;
-  if (!s.present)
-    return { storage_bytes: 0, storage_objects: 0, storage_note: 'no storage.objects' };
+  if (!s.present) {
+    return {
+      storage_bytes: 0,
+      storage_objects: 0,
+      storage_top_owner_bytes: 0,
+      storage_owners_over_cap: 0,
+      storage_note: 'no storage.objects'
+    };
+  }
   if (!s.readable) {
     return {
       storage_bytes: null,
       storage_objects: null,
+      storage_top_owner_bytes: null,
+      storage_owners_over_cap: null,
       storage_note: 'no storage.objects access'
     };
   }
   const [r] = await db`
     select coalesce(sum((metadata->>'size')::bigint), 0)::bigint as bytes, count(*)::bigint as n
     from storage.objects`;
-  return { storage_bytes: num(r.bytes), storage_objects: num(r.n) };
+  return { storage_bytes: num(r.bytes), storage_objects: num(r.n), ...(await readOwners(db)) };
+}
+
+/* The homebrew pictures per account: the largest account's bytes and the
+   count of accounts above the warn size. Totals only; no id leaves the query. */
+async function readOwners(db) {
+  const [r] = await db`
+    with per_owner as (
+      select sum((metadata->>'size')::bigint) as bytes from storage.objects
+      where bucket_id = 'homebrew-art' group by owner_id
+    )
+    select coalesce(max(bytes), 0)::bigint as top,
+      count(*) filter (where bytes > ${THRESHOLDS.ownerStorageWarnBytes})::int as over
+    from per_owner`;
+  return { storage_top_owner_bytes: num(r.top), storage_owners_over_cap: r.over };
 }
 
 /* The rows of realtime.messages inserted in the last 24 hours: 0 without
@@ -198,8 +224,9 @@ async function readLifecycle(db) {
 }
 
 /** Returns today's metrics from `db` (a connection or a transaction):
- * `db_bytes`, the Storage figures, `mau`, `auth_users`,
- * `realtime_rows_24h`, `tables` (every
+ * `db_bytes`, the Storage figures (with the largest account's picture bytes
+ * and the accounts above the warn size), `mau`, `auth_users`,
+ * `new_accounts_24h`, `realtime_rows_24h`, `tables` (every
  * `public` table's exact rows and total bytes), `near_limits` and the
  * clean-up watch (`lifecycle_overdue`, `lifecycle_files`, `lifecycle_files_key`,
  * `lifecycle_last`). Totals only: no
@@ -208,6 +235,9 @@ export async function collect(db, now) {
   const [{ bytes }] =
     await db`select sum(pg_database_size(datname))::bigint as bytes from pg_database`;
   const [{ users }] = await db`select count(*)::bigint as users from auth.users`;
+  const [{ fresh }] = await db`
+    select count(*)::int as fresh from auth.users
+    where created_at >= now() - interval '24 hours'`;
   const names =
     await db`select tablename from pg_tables where schemaname = 'public' order by 1`;
   const tables = [];
@@ -259,6 +289,7 @@ export async function collect(db, now) {
     ...(await readStorage(db)),
     mau: await readMau(db, now),
     auth_users: num(users),
+    new_accounts_24h: fresh,
     ...(await readRealtime(db)),
     tables,
     near_limits: { ...near, ...sets },
@@ -332,8 +363,20 @@ async function main() {
       apiUrl && key
         ? await keepAlive({ url: apiUrl, key, fetchImpl: globalThis.fetch })
         : undefined;
+    const repo = process.env.GITHUB_REPOSITORY || null;
+    const githubToken = process.env.GITHUB_TOKEN || null;
+    // The backup age is read for the report only, never stored.
+    const backup =
+      repo && githubToken
+        ? await fetchBackupRun({ repo, token: githubToken, fetchImpl: globalThis.fetch })
+        : undefined;
     const metrics = { ...snapshot, requests_24h: requests?.ok ? requests.counts : null };
-    const rows = evaluate(metrics, history, today, { requests, keepAlive: kept, now });
+    const rows = evaluate(metrics, history, today, {
+      requests,
+      backup,
+      keepAlive: kept,
+      now
+    });
     emit(
       renderSummary({
         today,

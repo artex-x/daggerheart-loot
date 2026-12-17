@@ -79,7 +79,7 @@ import { plural } from '../lib/plural.js';
 import { LIST_PAGE } from '../lib/lists.js';
 import { isRoll } from '../lib/nav.js';
 import type { Subset } from '../lib/homebrewFile.js';
-import type { PendingAction, SignInAfter } from '../lib/pending.js';
+import type { HeldDraft, HeldEdits, PendingAction, SignInAfter } from '../lib/pending.js';
 import { readPrefs, type NotifyGm, type Prefs } from '../lib/prefs.js';
 import {
   printSetEntries,
@@ -90,6 +90,7 @@ import {
 import { isLastOn, pickKinds, type Chosen } from '../lib/std.js';
 import { KINDS, type Kind, type Lang, type Record_, type Section } from '../lib/types.js';
 import type {
+  AuthRedirect,
   AuthResult,
   Band,
   Env,
@@ -116,6 +117,11 @@ const DEFAULT_HOME = '#/roll/std';
 /** How often the index, an account list page and a share page re-read the account's
  *  lists, and the relative times move. */
 export const LIST_POLL_MS = 45_000;
+
+/* One failed chunk load can be a dropped connection; a second one while online is most
+   likely a deploy that removed the file (docs/decisions/
+   2026-12-17-a-second-failed-chunk-load-says-a-new-version-is-out.md). */
+const STALE_AFTER = 2;
 
 /** The longest a sign-out waits for the account's buffered writes: a write that
  *  hangs must never keep a reader signed in. */
@@ -388,6 +394,36 @@ export class AppState {
    * (docs/specs/STATE.md, "Session"). Raw: it crosses into sessionStorage.
    */
   signInFor = $state.raw<SignInAfter | null>(null);
+  /**
+   * The edits a session this tab did not end left unsent: the account's list writes and,
+   * once a sign-in prompt is pressed, the editor's draft. Sent after the same user signs in
+   * again, here or in another tab; dropped for another user and by the reader's own
+   * sign-out (docs/specs/FEATURES.md, "Account and browser lists"). Raw: it crosses into
+   * sessionStorage.
+   */
+  get held(): HeldEdits | null {
+    return this.#held;
+  }
+  set held(v: HeldEdits | null) {
+    this.#held = v;
+    this.#heldNow = v;
+  }
+  #held = $state.raw<HeldEdits | null>(null);
+  /* `held` outside the reactive graph: an effect's teardown reads a state's value from
+     before the change that destroys it, so `carryDraft`'s release reads this one. */
+  #heldNow: HeldEdits | null = null;
+  /** The last user signed in on this tab, kept through a sign-out: the editor remounts for
+   *  another user only. */
+  lastUserId = $state<string | null>(null);
+  /* True while this tab's own sign-out or account delete runs: that session end holds
+     nothing. */
+  #ending = false;
+  /* The open editor's draft, or null when it is clean (`carryDraft`). */
+  #draftFor: (() => HeldDraft | null) | null = null;
+  /* True for the one navigation `askSignIn` makes with held edits: it skips the leave
+     check, since the draft goes with the sign-in. */
+  #leaveFree = false;
+  #stopOnline: (() => void) | null = null;
   /* The action a sign-in finishes once the account's lists are read. A
      navigation or a sign-out forgets it, so it never runs on another page
      or for the next user. */
@@ -573,6 +609,15 @@ export class AppState {
    *  another account - drawn in that provider's row on `#/account` until
    *  the next account action there. */
   alreadyLinked = $state<Provider | null>(null);
+  /** Whether this page load's code is most likely older than the deploy: a second chunk
+   *  load failed while online. A reload clears it (docs/specs/STATE.md). */
+  stale = $state(false);
+  #chunkFails = 0;
+  #staleSaid = false;
+  /* Whether the session read failed because the account client did not load, and the
+     read to try again; `#watchAccount` sets the closure. */
+  #accountUnread = false;
+  #rereadAccount: (() => void) | null = null;
   #stopRouter: (() => void) | null = null;
   #stopLinks: (() => void) | null = null;
   #stopAuth: (() => void) | null = null;
@@ -587,7 +632,7 @@ export class AppState {
   #watching = false;
   #prefsFor: string | null = null;
   #edits = 0;
-  #stale = false;
+  #prefsUnsaved = false;
   #saving: Promise<void> | null = null;
   #savePending = false;
   /** The hash `go()` itself just wrote, so the router's own change handler
@@ -793,6 +838,12 @@ export class AppState {
       this.#stopHidden = this.env.page.onHidden(() => {
         void this.cloudLists?.flushNow();
       });
+      /* A write that waits for the network goes when the connection returns, not at the
+         next 15 s retry. */
+      this.#stopOnline = this.env.page.onOnline(() => {
+        if (this.#accountUnread) this.#rereadAccount?.();
+        if (this.cloudLists?.sync === 'failed') this.cloudLists.retry();
+      });
     }
     return () => {
       this.stop();
@@ -810,6 +861,11 @@ export class AppState {
     let live = true;
     let notified = false;
     this.#watching = true;
+    /* Every failed load of the account client counts, whichever call started it: the
+       session read, «Войти», a share or item page, another tab's sign-in. */
+    const offFailed = cloud.onLoadFailed?.(() => {
+      this.#chunkFailed(false, true);
+    });
     const off = cloud.auth.onChange((s) => {
       notified = true;
       this.#setUser(s);
@@ -823,8 +879,9 @@ export class AppState {
       }
       this.#refreshShared(true);
       if (this.route.kind === 'item') void this.itemView?.refresh();
+      if (this.#accountUnread) this.#rereadAccount?.();
       if (!this.user) return;
-      if (this.#stale) this.#saveAccount();
+      if (this.#prefsUnsaved) this.#saveAccount();
       else void this.#pull();
       void this.cloudLists?.refresh().then(() => {
         this.#runPending();
@@ -835,19 +892,34 @@ export class AppState {
     this.#stopAuth = () => {
       live = false;
       this.#watching = false;
+      this.#accountUnread = false;
+      this.#rereadAccount = null;
+      offFailed?.();
       off();
       offShown();
     };
-    void cloud.auth.session().then(
-      (s) => {
-        if (live && !notified) this.#setUser(s);
-      },
-      () => {
-        if (live && !notified) this.#setUser(null);
-      }
-    );
-    void cloud.auth.redirectResult().then((r) => {
+    const read = (): void => {
+      this.#accountUnread = false;
+      void cloud.auth.session().then(
+        (s) => {
+          if (live && !notified) this.#setUser(s);
+        },
+        () => {
+          if (!live) return;
+          /* The account client did not load (`onLoadFailed` counted it): read again on the
+             next visible tick, when shown again and when the connection returns. */
+          this.#accountUnread = true;
+          if (!notified) this.#setUser(null);
+        }
+      );
+      void cloud.auth.redirectResult().then(onRedirect);
+    };
+    const onRedirect = (r: AuthRedirect | null): void => {
       if (!live || !r) return;
+      /* A refused or cancelled consent keeps the held edits too: the plate offers the
+         sign-in again. The answer can come before the session is known. */
+      if (r.held) this.held = r.held;
+      this.#resendHeld();
       if (r.result.ok) {
         /* The real port has already put the address back to the prompt's page. */
         if (r.action) {
@@ -861,12 +933,15 @@ export class AppState {
       } else {
         this.say((t) => t.accountFailed, { error: true });
       }
-    });
+    };
+    this.#rereadAccount = read;
+    read();
   }
 
   /* A new user pulls the account's preferences and lists; the same user
      again (a token refresh) pulls nothing. Signing out clears nothing local,
-     but no account list stays on screen. */
+     but no account list stays on screen. A session end this tab did not start
+     holds the unsent edits for the same user; another user drops them. */
   #setUser(s: Session | null): void {
     const was = this.#prefsFor;
     this.user = s;
@@ -875,13 +950,15 @@ export class AppState {
       this.#notifyGm = 'ask';
       if (was !== null) {
         this.#forgetPending();
-        this.#listsSignedOut();
+        this.#listsSignedOut(!this.#ending, was);
       }
       return;
     }
+    this.lastUserId = s.userId;
+    if (this.held && this.held.user !== s.userId) this.held = null;
     if (s.userId === this.#prefsFor) return;
     this.#prefsFor = s.userId;
-    this.#stale = false;
+    this.#prefsUnsaved = false;
     /* One user's answer never seeds another's row. */
     this.#notifyGm = 'ask';
     /* One user's choice never hides another user's items. */
@@ -969,11 +1046,19 @@ export class AppState {
     const encode = (text: string): Uint8Array => new TextEncoder().encode(text);
     const listsBytes = encode(bundleText(b));
     let homebrewSize = 0;
+    const zip = await this.chunk(() => import('../lib/zip.js'));
+    const withHomebrew =
+      !!own && (own.books.length > 0 || own.cards.length > 0 || own.items.length > 0);
+    const f =
+      zip && withHomebrew ? await this.chunk(() => import('../lib/homebrewFile.js')) : null;
+    if (!zip || (withHomebrew && !f)) {
+      if (!this.stale) this.say((t) => t.accountFailed, { error: true });
+      return;
+    }
     try {
-      const { zipStored } = await import('../lib/zip.js');
+      const { zipStored } = zip;
       const files = [{ name: 'lists.json', bytes: listsBytes }];
-      if (own && (own.books.length || own.cards.length || own.items.length)) {
-        const f = await import('../lib/homebrewFile.js');
+      if (own && f) {
         const text = f.homebrewText(f.toHomebrewFile(own.books, own.items, own.cards, now));
         const homebrewBytes = encode(text);
         homebrewSize = homebrewBytes.length;
@@ -998,8 +1083,12 @@ export class AppState {
     const own = this.homebrew;
     if (!own || !this.#homebrewReady(null)) return;
     const now = this.#exportedAt();
+    const f = await this.chunk(() => import('../lib/homebrewFile.js'));
+    if (!f) {
+      if (!this.stale) this.say((t) => t.accountFailed, { error: true });
+      return;
+    }
     try {
-      const f = await import('../lib/homebrewFile.js');
       const rows = f.subsetOf(own, pick);
       const text = f.homebrewText(f.toHomebrewFile(rows.books, rows.items, rows.cards, now));
       await this.env.image.download(
@@ -1078,14 +1167,45 @@ export class AppState {
     );
   }
 
-  #listsSignedOut(): void {
+  /* `hold`: the session ended without this tab's own sign-out, so the unsent writes and
+     a dirty editor are held for `user` before the stores clear, and a held list's page
+     stays where it is. */
+  #listsSignedOut(hold: boolean, user: string): void {
+    if (hold) {
+      const ops = this.cloudLists?.unsent() ?? [];
+      const draft = this.#draftFor?.() ?? null;
+      if (ops.length || draft) {
+        const kept = this.held?.user === user ? this.held.draft : undefined;
+        this.held = { user, ops, ...(kept ? { draft: kept } : {}) };
+        this.say((t) => t.sessionEnded, { error: true });
+      }
+    } else {
+      this.held = null;
+    }
     this.closeAddSheet('left');
     this.cloudLists?.clear();
     this.ownerRequests?.clear();
     this.#dropArrival();
     this.homebrew?.clear();
     const r = this.route;
-    if (r.kind === 'storedList' && isCloudId(r.listId)) this.replace(sectionHash('lists'));
+    if (!this.held && r.kind === 'storedList' && isCloudId(r.listId)) {
+      this.replace(sectionHash('lists'));
+    }
+  }
+
+  /* Sends the held writes once the same user is signed in and the account is read; another
+     user drops them. The ops leave `held` before the send, so a second call sends nothing
+     twice; a draft stays for the editor (`takeHeldDraft`). */
+  #resendHeld(): void {
+    const held = this.held;
+    const lists = this.cloudLists;
+    if (!held || !this.user || lists?.status !== 'ready') return;
+    if (held.user !== this.user.userId) {
+      this.held = null;
+      return;
+    }
+    this.held = held.draft ? { user: held.user, ops: [], draft: held.draft } : null;
+    if (held.ops.length) lists.resend(held.ops);
   }
 
   /* A share page re-reads its list, signed in or not; the poll only while its
@@ -1099,6 +1219,9 @@ export class AppState {
      owner's topic is not joined; a failed first read is retried on every route.
      `#/h/` has no topic and re-reads on every tick, signed out too. */
   #pollLists(): void {
+    /* A hidden tab reads nothing: the shown-again signal reads everything again. */
+    if (!this.env.page.visible()) return;
+    if (this.#accountUnread) this.#rereadAccount?.();
     this.now = Date.now();
     this.#refreshShared(false);
     if (this.route.kind === 'item') void this.itemView?.refresh();
@@ -1454,7 +1577,73 @@ export class AppState {
     };
   }
 
+  /**
+   * Registers the open editor's draft, so a session end and a sign-in prompt can hold it.
+   * One at a time; returns its release, which also drops a hold left with nothing in it
+   * (the reader left the editor).
+   */
+  carryDraft(get: () => HeldDraft | null): () => void {
+    this.#draftFor = get;
+    return () => {
+      if (this.#draftFor !== get) return;
+      this.#draftFor = null;
+      const held = this.#heldNow;
+      if (held && !held.ops.length && !held.draft) this.held = null;
+    };
+  }
+
+  /** Answers and forgets the held draft of the item `key` (null: a new item) for the user
+   *  signed in now; null when there is none. */
+  takeHeldDraft(key: string | null): HeldDraft | null {
+    const held = this.held;
+    const draft = held?.draft;
+    if (!held || !draft || draft.key !== key || this.user?.userId !== held.user) return null;
+    this.held = held.ops.length ? { user: held.user, ops: held.ops } : null;
+    return draft;
+  }
+
+  /** Loads a lazy chunk; null after a failure. `inline` callers draw the failure in place,
+   *  so the stale toast never says the same cause twice. */
+  async chunk<T>(load: () => Promise<T>, inline = false): Promise<T | null> {
+    try {
+      return await load();
+    } catch {
+      this.#chunkFailed(inline);
+      return null;
+    }
+  }
+
+  /* Counts a failed chunk load while online, marks the page stale at the second, and says
+     the stale toast for a caller with no line of its own. A failed account client load
+     (`once`) says it once per page load: most are 45 s re-reads that no press started. */
+  #chunkFailed(inline: boolean, once = false): void {
+    if (!this.env.page.online()) return;
+    this.#chunkFails++;
+    if (this.#chunkFails >= STALE_AFTER) this.stale = true;
+    if (!this.stale || inline || (once && this.#staleSaid)) return;
+    this.#sayStale();
+  }
+
+  #sayStale(): void {
+    this.#staleSaid = true;
+    this.say((t) => t.newVersion, {
+      action: {
+        label: (t) => t.reloadPage,
+        go: () => {
+          this.reload();
+        }
+      }
+    });
+  }
+
+  /** Reloads the page after the editor's leave question, as any navigation asks it. */
+  reload(): void {
+    if (!this.#mayLeave()) return;
+    this.env.page.reload();
+  }
+
   #mayLeave(): boolean {
+    if (this.#leaveFree) return true;
     const check = this.#leaveCheck;
     if (!check?.()) return true;
     return this.env.dialog.confirm(this.t.leaveUnsaved);
@@ -1580,10 +1769,25 @@ export class AppState {
     return { ok: true, set: readPrintSet(r.set, (k) => this.index?.byId.has(k) ?? false) };
   }
 
-  /** A prompt's «Войти»: remembers the page and the action, then opens `#/account`. */
+  /** A prompt's «Войти»: remembers the page and the action, then opens `#/account`. With
+   *  held edits it takes the editor's draft into them and leaves with no leave check. */
   askSignIn(after: SignInAfter): void {
-    this.signInFor = after;
-    this.go('#/account');
+    const held = this.held;
+    if (!held) {
+      this.signInFor = after;
+      this.go('#/account');
+      return;
+    }
+    const draft = this.#draftFor?.() ?? held.draft;
+    const next: HeldEdits = { user: held.user, ops: held.ops, ...(draft ? { draft } : {}) };
+    this.held = next;
+    this.signInFor = { ...after, held: next };
+    this.#leaveFree = true;
+    try {
+      this.go('#/account');
+    } finally {
+      this.#leaveFree = false;
+    }
   }
 
   #forgetSignIn(): void {
@@ -1598,13 +1802,19 @@ export class AppState {
   /**
    * The account page's sign-in. The remembered prompt rides the provider
    * redirect; a port that signs in at once (the fake) is taken back to the
-   * prompt's page here, and its action runs once the lists are read.
+   * prompt's page here, and its action runs once the lists are read. A
+   * refusal on a stale page says the stale toast here.
    */
   async signIn(provider: Provider): Promise<AuthResult> {
     const cloud = this.env.cloud;
     if (!cloud) return { ok: false, error: 'failed' };
     const after = this.signInFor;
-    const r = await cloud.auth.signIn(provider, after ?? undefined);
+    /* Held edits ride the redirect also from a sign-in no prompt started. */
+    const held = this.held;
+    const sent = held ? { ...(after ?? { hash: '#/account' }), held } : after;
+    const r = await cloud.auth.signIn(provider, sent ?? undefined);
+    /* Each failed press on a stale page says the new version; the caller then says nothing. */
+    if (!r.ok && this.stale) this.#sayStale();
     if (r.ok && after && this.user && this.signInFor === after) {
       this.go(after.hash);
       if (after.action) {
@@ -1618,21 +1828,40 @@ export class AppState {
   /**
    * Signs out, for the account page and the account menu: the account's
    * buffered writes are sent first, for at most `SIGN_OUT_WAIT_MS`; a write
-   * that did not land is lost, as a sign-out loses it.
+   * that did not land is lost, as a sign-out loses it, and nothing is held.
    */
   async signOut(scope: 'local' | 'global' = 'local'): Promise<AuthResult> {
     const cloud = this.env.cloud;
     if (!cloud) return { ok: false, error: 'failed' };
-    const lists = this.cloudLists;
-    if (lists) {
-      let timer: ReturnType<typeof setTimeout> | undefined;
-      const waited = new Promise<void>((done) => {
-        timer = setTimeout(done, SIGN_OUT_WAIT_MS);
-      });
-      await Promise.race([lists.flushNow(), waited]);
-      clearTimeout(timer);
+    this.held = null;
+    this.#ending = true;
+    try {
+      const lists = this.cloudLists;
+      if (lists) {
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const waited = new Promise<void>((done) => {
+          timer = setTimeout(done, SIGN_OUT_WAIT_MS);
+        });
+        await Promise.race([lists.flushNow(), waited]);
+        clearTimeout(timer);
+      }
+      return await cloud.auth.signOut(scope);
+    } finally {
+      this.#ending = false;
     }
-    return cloud.auth.signOut(scope);
+  }
+
+  /** Deletes the account, for the account page; the session end it makes holds nothing. */
+  async deleteAccount(): Promise<AuthResult> {
+    const cloud = this.env.cloud;
+    if (!cloud) return { ok: false, error: 'failed' };
+    this.held = null;
+    this.#ending = true;
+    try {
+      return await cloud.auth.deleteAccount();
+    } finally {
+      this.#ending = false;
+    }
   }
 
   /** Runs the action a sign-in left, once the share page it waits for has read its list. */
@@ -1640,8 +1869,10 @@ export class AppState {
     this.#runPending();
   }
 
-  /* Waits for a user and the account's lists. */
+  /* Waits for a user and the account's lists. Every caller - the first read, «Повторить»,
+     the poll and the shown-again read - also sends the held edits. */
   #runPending(): void {
+    this.#resendHeld();
     const action = this.#pending;
     const lists = this.cloudLists;
     if (!action || !this.user || lists?.status !== 'ready') return;
@@ -1772,7 +2003,7 @@ export class AppState {
   /* Signed in, the whole current object replaces the account's row. One
      save at a time: two in flight could land out of order and leave the row
      older than this tab. One asked for meanwhile runs once, afterwards, with
-     the newest values, and only the newest save sets `#stale`. */
+     the newest values, and only the newest save sets `#prefsUnsaved`. */
   #saveAccount(): void {
     const cloud = this.env.cloud;
     if (!cloud || !this.user) return;
@@ -1800,7 +2031,7 @@ export class AppState {
           this.#savePending = false;
           this.#saveAccount();
         } else {
-          this.#stale = !ok;
+          this.#prefsUnsaved = !ok;
         }
       });
   }
@@ -1858,6 +2089,8 @@ export class AppState {
     this.#stopAuth = null;
     this.#stopHidden?.();
     this.#stopHidden = null;
+    this.#stopOnline?.();
+    this.#stopOnline = null;
     this.#stopSettings?.();
     this.#stopSettings = null;
     this.cloudLists?.unwatch();

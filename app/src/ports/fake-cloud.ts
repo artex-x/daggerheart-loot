@@ -185,6 +185,9 @@ export type FakeCloud = CloudPort & {
   /** A port of the same world signed in as `user`, or signed out without one: what one
    *  account writes another reads, as on the real project. */
   as(user?: string): CloudPort;
+  /** Signs `user` in on this port, as `auth.signIn` signs the seed's default user in; throws
+   *  for an unknown user, as `as` does. */
+  signInAs(user: string): void;
   /** The HTTP status of a picture file's public address: 200 while the bucket holds it,
    *  else 400, as Storage answers a missing object. */
   artStatus(name: string): number;
@@ -2362,6 +2365,11 @@ export function fakeCloud(seed: Seed, as?: string, options: FakeCloudOptions = {
     writeCount: () => requests,
     opCount: () => applied,
     artStatus: (name) => (artFiles.has(name) ? 200 : 400),
+    signInAs(who) {
+      if (!users.has(who)) throw new Error('fake cloud: unknown user "' + who + '"');
+      current = who;
+      notify();
+    },
     as(who) {
       if (who !== undefined && !users.has(who)) {
         throw new Error('fake cloud: unknown user "' + who + '"');

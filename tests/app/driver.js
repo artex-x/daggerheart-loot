@@ -982,6 +982,20 @@ function makeDriver(page, target, url = TARGETS[target], { waitUntil = 'networki
       });
     },
 
+    /** Fails every later load of the lazy chunk `name` (`/assets/<name>-<hash>.js`), as a
+     *  deploy that removed it would; every other request goes on. The service worker is
+     *  bypassed, so a cached copy cannot answer. */
+    async failChunk(name) {
+      const chunk = new RegExp('/assets/' + name + '-[^/]*\\.js(\\?|$)');
+      await page.setBypassServiceWorker(true);
+      await page.setRequestInterception(true);
+      page.on('request', (r) => {
+        if (r.isInterceptResolutionHandled()) return;
+        if (chunk.test(r.url())) void r.abort('failed');
+        else void r.continue();
+      });
+    },
+
     /** Gives the page's one file input the file at `path`, as the browser's picker
      *  would (CDP ignores `hidden`), then settles. */
     async upload(path) {

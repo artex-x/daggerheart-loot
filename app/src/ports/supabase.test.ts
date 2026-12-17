@@ -171,6 +171,7 @@ const redirect = (over: Partial<Redirect> = {}): Redirect => ({
   kind: 'link',
   provider: 'discord',
   action: null,
+  held: null,
   ...over
 });
 
@@ -425,7 +426,8 @@ describe('createCloud', () => {
       kind: 'link',
       provider: 'discord',
       result: { ok: true },
-      action: null
+      action: null,
+      held: null
     });
   });
 
@@ -438,7 +440,8 @@ describe('createCloud', () => {
       kind: 'link',
       provider: 'discord',
       result: { ok: false, error: 'alreadyLinked' },
-      action: null
+      action: null,
+      held: null
     });
     client.auth.exchangeCodeForSession.mockRejectedValueOnce(new Error('offline'));
     const thrown = make(redirect({ code: 'b', kind: 'signIn', provider: null }));
@@ -446,7 +449,8 @@ describe('createCloud', () => {
       kind: 'signIn',
       provider: null,
       result: { ok: false, error: 'failed' },
-      action: null
+      action: null,
+      held: null
     });
     expect(await thrown.auth.identities()).toHaveLength(2);
   });
@@ -458,13 +462,15 @@ describe('createCloud', () => {
       kind: 'link',
       provider: 'discord',
       result: { ok: false, error: 'alreadyLinked' },
-      action: null
+      action: null,
+      held: null
     });
     expect(await make(redirect({ error: 'access_denied' })).auth.redirectResult()).toEqual({
       kind: 'link',
       provider: 'discord',
       result: { ok: false, error: 'failed' },
-      action: null
+      action: null,
+      held: null
     });
     expect(await make(redirect()).auth.redirectResult()).toBeNull();
     expect(await make().auth.redirectResult()).toBeNull();
@@ -1978,12 +1984,35 @@ describe('a sign-in that a prompt started', () => {
       kind: 'signIn',
       provider: 'google',
       result: { ok: true },
-      action
+      action,
+      held: null
     });
     const refused = make(redirect({ error: 'access_denied', action }));
     expect(await refused.auth.redirectResult()).toMatchObject({
       result: { ok: false, error: 'failed' },
       action
+    });
+  });
+
+  it('carries the held edits through the redirect, on an ok and on a refusal', async () => {
+    client.auth.signInWithOAuth.mockResolvedValueOnce({ data: {}, error: null });
+    const LIST = '00000000-0000-4000-8000-000000000101';
+    const held = {
+      user: '00000000-0000-4000-8000-000000000001',
+      ops: [{ list: LIST, write: { op: 'remove' as const, id: LIST } }]
+    };
+    void make().auth.signIn('google', { hash: '#/lists', held });
+    await vi.waitFor(() => {
+      expect(client.auth.signInWithOAuth).toHaveBeenCalled();
+    });
+    expect(JSON.parse(store.get(RETURN_KEY) ?? '')).toMatchObject({ hash: '#/lists', held });
+    client.auth.exchangeCodeForSession.mockResolvedValueOnce({ data: {}, error: null });
+    const back = make(redirect({ code: 'c', kind: 'signIn', provider: 'google', held }));
+    expect(await back.auth.redirectResult()).toMatchObject({ result: { ok: true }, held });
+    const refused = make(redirect({ error: 'access_denied', held }));
+    expect(await refused.auth.redirectResult()).toMatchObject({
+      result: { ok: false, error: 'failed' },
+      held
     });
   });
 });

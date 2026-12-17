@@ -216,7 +216,7 @@
     if (busy) return;
     deleting = true;
     void act(
-      () => cloud?.auth.deleteAccount() ?? Promise.resolve({ ok: false, error: 'failed' }),
+      () => app.deleteAccount(),
       (r) => {
         if (r.ok) closeConfirm();
         app.say(r.ok ? (t) => t.accountDeleted : (t) => t.accountFailed, { error: !r.ok });

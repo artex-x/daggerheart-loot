@@ -1,6 +1,6 @@
 /*
-  Pure logic of the nightly usage report (usage.mjs, .github/workflows/usage.yml):
-  the free-plan limits, the forecast, the states, the summary, and the two
+  Pure logic of the daily usage report (usage.mjs, .github/workflows/usage.yml):
+  the free-plan limits, the forecast, the states, the summary, and the three
   HTTP calls over an injected fetch. No I/O of its own, so usage-lib.test.mjs
   covers it inside `npm run check`. .claude/README.md, "Usage monitoring".
 */
@@ -19,8 +19,15 @@ export const THRESHOLDS = Object.freeze({
   warnPct: 50,
   warnDays: 60,
   failPct: 80,
-  failDays: 14
+  failDays: 14,
+  newAccountsWarn: 10,
+  // 5 % of the free plan's 1 GB: 20 such accounts fill it.
+  ownerStorageWarnBytes: 50_000_000
 });
+
+/** The age of the newest successful backup run that warns, and that fails. */
+export const BACKUP_WARN_HOURS = 36;
+export const BACKUP_FAIL_HOURS = 72;
 
 export const WINDOW_DAYS = 28;
 export const MIN_POINTS = 7;
@@ -154,9 +161,46 @@ const INFO = [
 ];
 const MISSING_NOTE = { storage_bytes: 'no storage.objects access', mau: 'no MAU source' };
 
+function signUpsRow(snapshot) {
+  const row = { kind: 'check', label: 'sign-ups' };
+  const n = snapshot.new_accounts_24h;
+  if (n === null || n === undefined) return { ...row, state: 'warn', note: 'not counted' };
+  const note = `${n} new accounts in 24 h`;
+  return { ...row, state: n >= THRESHOLDS.newAccountsWarn ? 'warn' : 'ok', note };
+}
+
+function ownerStorageRow(snapshot) {
+  const row = { kind: 'check', label: 'storage per account' };
+  const top = snapshot.storage_top_owner_bytes;
+  const over = snapshot.storage_owners_over_cap;
+  if (top === null || top === undefined || over === null || over === undefined) {
+    return { ...row, state: 'warn', note: 'no storage.objects access' };
+  }
+  const cap = bytesText(THRESHOLDS.ownerStorageWarnBytes);
+  const note = `largest account ${bytesText(top)}; ${over} accounts above ${cap}`;
+  return { ...row, state: top > THRESHOLDS.ownerStorageWarnBytes ? 'warn' : 'ok', note };
+}
+
+/** Returns the `backup` row from fetchBackupRun's answer (absent: no
+ * token), measured at `now`. */
+export function backupRow(result, now) {
+  const row = { kind: 'check', label: 'backup' };
+  if (!result) return { ...row, state: 'warn', note: 'not read (no GITHUB_TOKEN)' };
+  if (!result.ok) return { ...row, state: 'warn', note: `not read (${result.reason})` };
+  if (!result.at) {
+    return { ...row, state: 'fail', note: 'no successful backup run on record' };
+  }
+  const hours = (now.getTime() - Date.parse(result.at)) / 3600_000;
+  const note = `newest successful backup ${result.at}, ${Math.round(hours)} h ago`;
+  if (hours > BACKUP_FAIL_HOURS) return { ...row, state: 'fail', note };
+  if (hours > BACKUP_WARN_HOURS) return { ...row, state: 'warn', note };
+  return { ...row, state: 'ok', note };
+}
+
+/* No token is the owner's choice (2026-12-16): no row, not a warning. */
 function requestsRow(requests) {
   const row = { kind: 'check', label: 'requests' };
-  if (!requests) return { ...row, state: 'warn', note: 'no token' };
+  if (!requests) return null;
   if (requests.ok) {
     const c = requests.counts;
     return {
@@ -218,14 +262,17 @@ function keepAliveRow(result) {
 }
 
 /** Returns the report's rows: the three limited metrics, the info
- * metrics, then the `requests`, `lifecycle` and `keep-alive` checks.
+ * metrics, then the `sign-ups`, `storage per account`, `backup`,
+ * `requests` (only with a token), `lifecycle` and `keep-alive` checks.
  * `history` holds only the days before `today`; today's snapshot is the
  * last point. A null `mau` or `storage_bytes` is a `warn` row that names
  * the missing source. `checks.requests` is fetchApiCounts' answer (absent:
- * no token); `checks.keepAlive` is keepAlive's (absent: no URL or key);
- * `checks.now` is the time the lifecycle job's newest run is measured
- * against (absent: the current time). */
+ * no token, no row); `checks.backup` is fetchBackupRun's (absent: no
+ * token); `checks.keepAlive` is keepAlive's (absent: no URL or key);
+ * `checks.now` is the time the lifecycle job's newest run and the backup
+ * age are measured against (absent: the current time). */
 export function evaluate(snapshot, history, today, checks = {}) {
+  const now = checks.now ?? new Date();
   const rows = [];
   for (const m of LIMITED) {
     const now = snapshot[m.key];
@@ -277,9 +324,14 @@ export function evaluate(snapshot, history, today, checks = {}) {
     });
   }
   rows.push(
-    requestsRow(checks.requests),
-    lifecycleRow(snapshot, checks.now ?? new Date()),
-    keepAliveRow(checks.keepAlive)
+    ...[
+      signUpsRow(snapshot),
+      ownerStorageRow(snapshot),
+      backupRow(checks.backup, now),
+      requestsRow(checks.requests),
+      lifecycleRow(snapshot, now),
+      keepAliveRow(checks.keepAlive)
+    ].filter(Boolean)
   );
   return rows;
 }
@@ -349,6 +401,29 @@ export async function fetchApiCounts({ ref, token, fetchImpl, timeoutMs = 10000 
   } catch {
     return { ok: false, fatal: false, reason: 'no result array' };
   }
+}
+
+/** Reads the start time of the newest successful run of backup.yml in
+ * `repo` (`owner/name`). Returns `{ ok: true, at }` (`at` null when no run
+ * succeeded) or `{ ok: false, reason }` for a non-2xx answer, a timeout or
+ * a body without `workflow_runs`. */
+export async function fetchBackupRun({ repo, token, fetchImpl, timeoutMs = 10000 }) {
+  const url = `https://api.github.com/repos/${repo}/actions/workflows/backup.yml/runs?status=success&per_page=1`;
+  const { res, body, reason } = await timedFetch(
+    fetchImpl,
+    url,
+    {
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+    },
+    timeoutMs,
+    (r) => (r.ok ? r.json().catch(() => null) : undefined)
+  );
+  if (!res) return { ok: false, reason };
+  if (!res.ok) return { ok: false, reason: `HTTP ${res.status}` };
+  if (!body || !Array.isArray(body.workflow_runs)) {
+    return { ok: false, reason: 'no workflow_runs' };
+  }
+  return { ok: true, at: body.workflow_runs[0]?.created_at ?? null };
 }
 
 /** Makes one Data API call with the publishable key: `get_shared_list`

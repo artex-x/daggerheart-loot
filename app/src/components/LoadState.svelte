@@ -12,12 +12,14 @@
     /** The failure line; the loading line is always `cloudLoading`. */
     text: string;
     onretry: () => void;
+    /** The button text; `t.retry` when none is given. */
+    label?: string | undefined;
     page?: boolean;
     /** The group's lead control, which takes the focus when the retry button leaves. */
     after?: (() => HTMLElement | null | undefined) | undefined;
   }
 
-  const { t, failed, text, onretry, page = false, after }: Props = $props();
+  const { t, failed, text, onretry, label, page = false, after }: Props = $props();
 
   let retry = $state<HTMLButtonElement | undefined>();
   /* Whether «Повторить» held the focus when it was pressed. */
@@ -45,9 +47,9 @@
 {#if failed}
   <p class="note err" role="alert">{text}</p>
   {#if page}
-    <Button variant="primary" onclick={press} bind:el={retry}>{t.retry}</Button>
+    <Button variant="primary" onclick={press} bind:el={retry}>{label ?? t.retry}</Button>
   {:else}
-    <Button size="sm" onclick={press} bind:el={retry}>{t.retry}</Button>
+    <Button size="sm" onclick={press} bind:el={retry}>{label ?? t.retry}</Button>
   {/if}
 {:else}
   <p class="note" role="status">{t.cloudLoading}</p>

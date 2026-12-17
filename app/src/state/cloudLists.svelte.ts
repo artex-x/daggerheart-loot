@@ -36,9 +36,9 @@ import {
   type EntryPatch,
   type EntryRow,
   type EntrySource,
+  type HeldOp,
   type ImportRow,
   type ListHead,
-  type ListOp,
   type ListRow,
   type NewListRow
 } from '../lib/cloudLists.js';
@@ -76,17 +76,10 @@ export type ListDetail = 'absent' | 'loading' | 'ready' | 'error';
 const DROPPED: ListOpResult = { ok: false, error: 'refused' };
 const NETWORK_WRITE: ListWrite = { ok: false, error: 'network' };
 
-interface Op {
-  /** A waiting op with the same key, not in flight, is replaced by a newer one. */
-  key?: string;
-  /** The list the op writes to. */
-  list: string;
-  /** A refused create takes the list's other waiting ops with it. */
-  create?: boolean;
+type Op = HeldOp & {
   /** The buffer's order: an op merged into is pushed again with the newest. */
   seq: number;
-  write: ListOp;
-}
+};
 
 const byUpdated = (a: CloudList, b: CloudList): number =>
   b.updated - a.updated || (a.id < b.id ? -1 : 1);
@@ -413,6 +406,25 @@ export class CloudLists {
     this.#cut = this.#seq;
     await this.#flush();
     return epoch === this.#epoch && !this.#queue.length;
+  }
+
+  /** Returns copies of the buffered writes in order, the request in flight included: what a
+   *  session end holds before `clear()` drops them. */
+  unsent(): HeldOp[] {
+    return this.#queue.map((o) => ({
+      ...(o.key !== undefined ? { key: o.key } : {}),
+      list: o.list,
+      ...(o.create !== undefined ? { create: o.create } : {}),
+      write: o.write
+    }));
+  }
+
+  /** Puts held writes back in the buffer in order and sends them now; the account is read
+   *  again after the send, so the page draws what the server holds. */
+  resend(ops: readonly HeldOp[]): void {
+    for (const op of ops) this.#enqueue({ ...op });
+    this.#reread = true;
+    void this.flushNow();
   }
 
   /** Signed out: nothing of the account stays, buffered writes included. */

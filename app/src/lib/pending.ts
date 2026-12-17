@@ -1,9 +1,11 @@
-/* What a sign-in prompt remembers: the page to come back to and the action
- * to finish there. It crosses the provider redirect in `dhloot.auth.return`
+/* What a sign-in prompt remembers: the page to come back to, the action
+ * to finish there, and the edits a session end held. It crosses the provider redirect in `dhloot.auth.return`
  * (docs/specs/STATE.md), so it is read back as untrusted data.
  * Pure module. docs/specs/FEATURES.md, "Account". */
 
+import { LIST_OPS, type HeldOp } from './cloudLists.js';
 import { isHomebrewKey } from './homebrew.js';
+import { readDraft, type ItemDraft } from './homebrewForm.js';
 import { printEntriesValid, type PrintSetEntry } from './printSet.js';
 
 /** An action a signed-out reader started and a sign-in finishes: reopen the add-to-list
@@ -25,11 +27,32 @@ export type PendingAction =
   | { do: 'print'; entries: PrintSetEntry[]; cut?: number }
   | { do: 'addDraw'; ids: string[] };
 
-/** Where a sign-in returns to, and what it finishes there. */
+/** The open editor's draft a session end keeps: the item's key (null for a new item), the
+ *  revision the draft was loaded at, and the form's values. */
+export interface HeldDraft {
+  key: string | null;
+  revision: number | null;
+  draft: ItemDraft;
+}
+
+/** What a session this tab did not end leaves unsent for `user`: the account's buffered
+ *  list writes in order, and the editor's draft (docs/specs/STATE.md, "Memory"). */
+export interface HeldEdits {
+  user: string;
+  ops: HeldOp[];
+  draft?: HeldDraft;
+}
+
+/** Where a sign-in returns to, what it finishes there, and the edits it sends. */
 export interface SignInAfter {
   hash: string;
   action?: PendingAction;
+  held?: HeldEdits;
 }
+
+/** The most held writes a record carries: far past one session's edits. */
+export const HELD_OPS_MAX = 5000;
+const HELD_KEY_MAX = 200;
 
 const KEY = /^[\w-]{1,64}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -71,6 +94,85 @@ function readPicked(v: unknown, ids: readonly string[]): Record<string, number> 
     out[id] = n;
   }
   return out;
+}
+
+const isUuid = (v: unknown): v is string => typeof v === 'string' && UUID.test(v);
+const isObject = (v: unknown): v is Record<string, unknown> =>
+  !!v && typeof v === 'object' && !Array.isArray(v);
+
+/* Whether the list id a write carries is `list`; a write that names entries only carries
+   none. */
+function carriesList(op: string, write: Record<string, unknown>, list: string): boolean {
+  switch (op) {
+    case 'create': {
+      const row = write['list'];
+      return isObject(row) && row['id'] === list;
+    }
+    case 'update':
+    case 'remove':
+      return write['id'] === list;
+    case 'add':
+    case 'reorder':
+      return write['list_id'] === list;
+    default:
+      return true;
+  }
+}
+
+/* The list id an op carries must be its item's `list`; an `id` or an `ids` member must be a
+   UUID. `update_entry`, `relink` and `remove_entries` carry no list id: their `id` is an
+   entry's. The server checks the rest under the same user's row level security. */
+function readHeldOp(v: unknown): HeldOp | null {
+  if (!isObject(v)) return null;
+  const { key, list, create, write } = v;
+  if (!isUuid(list)) return null;
+  if (key !== undefined && (typeof key !== 'string' || key.length > HELD_KEY_MAX)) return null;
+  if (create !== undefined && typeof create !== 'boolean') return null;
+  if (!isObject(write)) return null;
+  const op = write['op'];
+  if (typeof op !== 'string' || !(LIST_OPS as readonly string[]).includes(op)) return null;
+  const { id, ids } = write;
+  if (id !== undefined && !isUuid(id)) return null;
+  if (ids !== undefined && (!Array.isArray(ids) || !ids.every(isUuid))) return null;
+  if (!carriesList(op, write, list)) return null;
+  return {
+    ...(key !== undefined ? { key } : {}),
+    list,
+    ...(create !== undefined ? { create } : {}),
+    write: write as unknown as HeldOp['write']
+  };
+}
+
+function readHeldDraft(v: unknown): HeldDraft | null {
+  if (!isObject(v)) return null;
+  const { key, revision, draft } = v;
+  if (key !== null && (typeof key !== 'string' || !isHomebrewKey(key))) return null;
+  if (
+    revision !== null &&
+    (typeof revision !== 'number' || !Number.isInteger(revision) || revision < 0)
+  ) {
+    return null;
+  }
+  const d = readDraft(draft);
+  return d ? { key, revision, draft: d } : null;
+}
+
+/** Returns the held edits `v` describes, or null when its user, its ops or any one op is not
+ *  what this app writes, or when it holds nothing. A bad draft costs the draft alone. */
+export function readHeld(v: unknown): HeldEdits | null {
+  if (!isObject(v)) return null;
+  const { user, ops, draft } = v;
+  if (!isUuid(user)) return null;
+  if (!Array.isArray(ops) || ops.length > HELD_OPS_MAX) return null;
+  const read: HeldOp[] = [];
+  for (const o of ops) {
+    const op = readHeldOp(o);
+    if (!op) return null;
+    read.push(op);
+  }
+  const d = draft === undefined ? null : readHeldDraft(draft);
+  if (!read.length && !d) return null;
+  return { user, ops: read, ...(d ? { draft: d } : {}) };
 }
 
 /** Returns the action `v` describes, or null when any part of it is not one this app

@@ -13,7 +13,7 @@ import { canonJson, type HomebrewContent } from '../lib/homebrew.js';
 import { ICONS } from '../lib/icons.js';
 import { fakeCloud, type FakeCloud } from '../ports/fake-cloud.js';
 import { SEED, uuid } from '../ports/fake-cloud-seed.js';
-import { fakeEnv, memoryRouter, memoryStorage } from '../ports/index.js';
+import { fakeDialog, fakeEnv, memoryRouter, memoryStorage } from '../ports/index.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
 import {
   ALDER,
@@ -793,6 +793,131 @@ describe('the states around the form', () => {
     cloud.setOffline(false);
     await userEvent.click(screen.getByRole('button', { name: t.retry }));
     expect(await screen.findByLabelText(/Название/)).toHaveValue('Топор Тлеющих Углей');
+  });
+});
+
+describe('a session end', () => {
+  it('keeps a typed name through a session end and a same-user sign-in in another tab, and saves it', async () => {
+    const { container, app, cloud } = await editor(AXE);
+    const name = screen.getByLabelText(/Название/);
+    await userEvent.type(name, ' мой');
+    await cloud.auth.signOut();
+    await flush();
+    expect(screen.getByText(t.sessionEnded)).toBeInTheDocument();
+    expect(app.held).toEqual({ user: SEED.users.gm1.id, ops: [] });
+    await expectNoA11yViolations(container);
+    await cloud.auth.signIn('google');
+    expect(await screen.findByLabelText(/Название/)).toHaveValue('Топор Тлеющих Углей мой');
+    await save();
+    await toastSays(/сохран/);
+    expect((await stored(cloud, AXE))?.ru).toBe('Топор Тлеющих Углей мой');
+  });
+
+  it('shows another user a clean form', async () => {
+    const router = memoryRouter('#/homebrew/new');
+    const cloud = fakeCloud(SEED, 'gm1');
+    render(App, { env: fakeEnv({ cloud, router, storage: memoryStorage() }) });
+    await userEvent.type(await screen.findByLabelText(/Название/), 'Рог');
+    await cloud.auth.signOut();
+    expect(await screen.findByText(t.sessionEnded, { selector: '.signin-lead' })).toBeVisible();
+    cloud.signInAs('gm2');
+    expect(await screen.findByLabelText(/Название/)).toHaveValue('');
+  });
+
+  it('carries the draft through the plate «Войти» and the sign-in, with no leave confirm', async () => {
+    const router = memoryRouter('#/homebrew/' + AXE);
+    const cloud = fakeCloud(SEED, 'gm1');
+    const dialog = fakeDialog(false);
+    const { container } = render(App, {
+      env: fakeEnv({ cloud, router, dialog, storage: memoryStorage() })
+    });
+    await userEvent.type(await screen.findByLabelText(/Название/), ' мой');
+    await cloud.auth.signOut();
+    await userEvent.click(await screen.findByRole('button', { name: t.signIn }));
+    expect(router.hash()).toBe('#/account');
+    expect(dialog.asked).toEqual([]);
+    await userEvent.click(await screen.findByRole('button', { name: 'Войти через Google' }));
+    await waitFor(() => {
+      expect(router.hash()).toBe('#/homebrew/' + AXE);
+    });
+    expect(await screen.findByLabelText(/Название/)).toHaveValue('Топор Тлеющих Углей мой');
+    await expectNoA11yViolations(container);
+  });
+
+  /* Types into `hash`'s form, ends the session and presses the plate's «Войти»; `back`
+     signs in again from the account page. */
+  async function carried(hash: string, type: () => Promise<void>) {
+    const router = memoryRouter(hash);
+    const cloud = fakeCloud(SEED, 'gm1');
+    const view = render(App, {
+      env: fakeEnv({ cloud, router, dialog: fakeDialog(false), storage: memoryStorage() })
+    });
+    await screen.findByLabelText(/Название/);
+    await type();
+    await cloud.auth.signOut();
+    await userEvent.click(await screen.findByRole('button', { name: t.signIn }));
+    const back = async (): Promise<void> => {
+      await userEvent.click(await screen.findByRole('button', { name: 'Войти через Google' }));
+      await waitFor(() => {
+        expect(router.hash()).toBe(hash);
+      });
+    };
+    return { ...view, cloud, router, back };
+  }
+
+  const typeName = (): Promise<void> =>
+    userEvent.type(screen.getByLabelText(/Название/), ' мой');
+
+  it('keeps a carried draft of a deleted item, and saves it as a new one', async () => {
+    const { container, cloud, router, back } = await carried('#/homebrew/' + AXE, typeName);
+    const other = cloud.as('gm1');
+    const read = await other.homebrew.load();
+    const axe = read.ok ? read.items.find((i) => i.key === AXE) : undefined;
+    expect((await other.homebrew.removeItem(axe!.id)).ok).toBe(true);
+    await back();
+    expect(await screen.findByText(t.hbGone, BOX)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Название/)).toHaveValue('Топор Тлеющих Углей мой');
+    await expectNoA11yViolations(container);
+    await userEvent.click(screen.getByRole('button', { name: t.hbSaveAsNew }));
+    /* No toast check: the session-end error toast still shows, and «создан» waits for it. */
+    await waitFor(() => {
+      expect(router.hash()).not.toBe('#/homebrew/' + AXE);
+    });
+    const key = router.hash().replace('#/homebrew/', '');
+    expect(key).not.toBe(AXE);
+    expect((await stored(cloud, key))?.ru).toBe('Топор Тлеющих Углей мой');
+    await expectNoA11yViolations(container);
+  });
+
+  it('draws the conflict banner on the save of a carried draft of a changed item', async () => {
+    const { container, cloud, back } = await carried('#/homebrew/' + AXE, typeName);
+    const other = cloud.as('gm1');
+    const read = await other.homebrew.load();
+    const axe = read.ok ? read.items.find((i) => i.key === AXE) : undefined;
+    const written = await other.homebrew.updateItem(
+      axe!.id,
+      { content: { ...axe!.content, ru: 'Чужой топор' }, book_id: axe!.book_id },
+      axe!.revision
+    );
+    expect(written.ok).toBe(true);
+    await back();
+    expect(await screen.findByLabelText(/Название/)).toHaveValue('Топор Тлеющих Углей мой');
+    await save();
+    expect(await screen.findByText(t.hbConflict, BOX)).toBeInTheDocument();
+    expect((await stored(cloud, AXE))?.ru).toBe('Чужой топор');
+    await expectNoA11yViolations(container);
+  });
+
+  it('opens a carried English-only draft on the English boxes', async () => {
+    const { container, back } = await carried('#/homebrew/new', async () => {
+      await press(t.hbTextLang, 'EN - пусто');
+      await userEvent.type(screen.getByLabelText(/Название/), 'Horn');
+    });
+    await back();
+    await waitFor(() => {
+      expect(screen.getByLabelText(/Название/)).toHaveValue('Horn');
+    });
+    await expectNoA11yViolations(container);
   });
 });
 

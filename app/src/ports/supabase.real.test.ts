@@ -93,14 +93,16 @@ describe('the account clients from the real packages', () => {
       error: null,
       kind: 'signIn',
       provider: 'google',
-      action: null
+      action: null,
+      held: null
     };
     const cloud = createCloud(ORIGIN, KEY, redirect, window, memory());
     expect(await cloud.auth.redirectResult()).toEqual({
       kind: 'signIn',
       provider: 'google',
       result: { ok: true },
-      action: null
+      action: null,
+      held: null
     });
     const exchange = sent.find((r) => r.url.startsWith(ORIGIN + '/auth/v1/'));
     expect(exchange?.url).toBe(ORIGIN + '/auth/v1/token?grant_type=pkce');

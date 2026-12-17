@@ -16,7 +16,8 @@ function row(lang: 'ru' | 'en') {
     schema: '/schema/import-v3.json',
     pagesDir: lang === 'ru' ? '/pages/' : '/pages/en/',
     onpick: vi.fn(),
-    onread: vi.fn()
+    onread: vi.fn(),
+    chunk: <T>(load: () => Promise<T>) => load()
   });
 }
 

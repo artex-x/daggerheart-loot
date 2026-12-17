@@ -240,6 +240,9 @@ const ru = {
      this instead of leaving a blank middle under a working tab bar. */
   pageError: 'Что-то пошло не так на этой странице.',
   reloadPage: 'Обновить страницу',
+  /* A second chunk that failed to load while online: most likely a deploy
+     removed it (docs/specs/FEATURES.md, "Chrome"). */
+  newVersion: 'Вышла новая версия - обновите страницу.',
 
   /* The stat line needs three words the vocabulary maps do not carry */
   tier: 'Ранг',
@@ -425,6 +428,7 @@ const ru = {
   itemNotLoaded: 'Предмет не загружен',
   listSignInLead:
     'Войдите, чтобы открыть список: он открывается только в аккаунте, где его создали.',
+  sessionEnded: 'Сессия закончилась - войдите, чтобы сохранить изменения.',
   listGoneAccount: 'Этого списка нет в вашем аккаунте',
   listGoneAccountSub: 'Его удалили, или он сохранён в другом аккаунте.',
   listGoneAs: 'Вы вошли как %s.',
@@ -1442,6 +1446,7 @@ const en: Dict = {
   noData: 'The data did not load. Reload the page.',
   pageError: 'Something went wrong on this page.',
   reloadPage: 'Reload the page',
+  newVersion: 'A new version is out - reload the page.',
 
   tier: 'Tier',
   eqTh: 'Thresholds',
@@ -1585,6 +1590,7 @@ const en: Dict = {
   listCopied: 'List copied',
   itemNotLoaded: 'Item not loaded',
   listSignInLead: 'Sign in to open this list: it opens only in the account where it was made.',
+  sessionEnded: 'Your session ended - sign in to save your changes.',
   listGoneAccount: 'This list is not in your account',
   listGoneAccountSub: 'It was deleted, or it is in another account.',
   listGoneAs: 'You are signed in as %s.',

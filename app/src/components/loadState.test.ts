@@ -93,3 +93,21 @@ describe('the retry that leaves', () => {
     expect(document.activeElement).toBe(button);
   });
 });
+
+describe('the button text', () => {
+  it('draws a given label in place of «Повторить», and the press calls back', async () => {
+    const onretry = vi.fn();
+    const { container } = render(LoadState, {
+      t,
+      failed: true,
+      text: t.newVersion,
+      label: t.reloadPage,
+      onretry
+    });
+    expect(screen.getByText(t.newVersion)).toHaveAttribute('role', 'alert');
+    expect(screen.queryByRole('button', { name: t.retry })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: t.reloadPage }));
+    expect(onretry).toHaveBeenCalledOnce();
+    await expectNoA11yViolations(container);
+  });
+});

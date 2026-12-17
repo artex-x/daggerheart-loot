@@ -31,6 +31,8 @@ import {
   toHomebrewFile,
   toHomebrewRows
 } from '../lib/homebrewFile.js';
+import { draftOf } from '../lib/homebrewForm.js';
+import type { HeldDraft, HeldEdits } from '../lib/pending.js';
 import type { Loot } from '../lib/data.js';
 import { dict } from '../lib/dict.js';
 import { cardVersion } from '../lib/hash.js';
@@ -52,8 +54,16 @@ import {
   memoryRouter,
   memoryStorage
 } from '../ports/index.js';
-import type { CloudPort, Env, FakeStoragePort, RouterPort, Session } from '../ports/index.js';
+import type {
+  AuthRedirect,
+  CloudPort,
+  Env,
+  FakeStoragePort,
+  RouterPort,
+  Session
+} from '../ports/index.js';
 import { fakeCloud, type FakeCloud, type FakeCloudOptions } from '../ports/fake-cloud.js';
+import { lazyCloud } from '../ports/lazy-cloud.js';
 import { SEED, uuid, type Seed } from '../ports/fake-cloud-seed.js';
 import { seedWith } from '../test/seed.js';
 import type { CloudList } from '../lib/cloudLists.js';
@@ -1715,7 +1725,8 @@ describe('the account session', () => {
         kind: 'link',
         provider: 'discord',
         result: { ok: false, error: 'alreadyLinked' },
-        action: null
+        action: null,
+        held: null
       }
     });
     const app = new AppState(at('#/account', { cloud }));
@@ -1734,7 +1745,8 @@ describe('the account session', () => {
             kind: 'signIn',
             provider: null,
             result: { ok: false, error: 'failed' },
-            action: null
+            action: null,
+            held: null
           }
         })
       })
@@ -1752,7 +1764,13 @@ describe('the account session', () => {
     const worked = new AppState(
       at('#/account', {
         cloud: fakeCloud(SEED, 'gm1', {
-          returned: { kind: 'link', provider: 'discord', result: { ok: true }, action: null }
+          returned: {
+            kind: 'link',
+            provider: 'discord',
+            result: { ok: true },
+            action: null,
+            held: null
+          }
         })
       })
     );
@@ -1768,7 +1786,8 @@ describe('the account session', () => {
         kind: 'link',
         provider: 'discord',
         result: { ok: false, error: 'alreadyLinked' },
-        action: null
+        action: null,
+        held: null
       }
     });
     const app = new AppState(at('#/roll/std', { cloud }));
@@ -2308,7 +2327,7 @@ describe('account lists', () => {
   it('drops a draw that a provider redirect brings back to another page', async () => {
     const action = { do: 'addDraw' as const, ids: ['ci1'] };
     const cloud = fakeCloud(SEED, 'gm1', {
-      returned: { kind: 'signIn', provider: 'google', result: { ok: true }, action }
+      returned: { kind: 'signIn', provider: 'google', result: { ok: true }, action, held: null }
     });
     const { app } = started(cloud, '#/tables/eq_weapon');
     await flush();
@@ -2344,7 +2363,7 @@ describe('account lists', () => {
   it('finishes the action a provider redirect brought back, once the lists are read', async () => {
     const action = { do: 'addToList' as const, key: 'sel', ids: ['ci1'] };
     const cloud = fakeCloud(SEED, 'gm1', {
-      returned: { kind: 'signIn', provider: 'google', result: { ok: true }, action }
+      returned: { kind: 'signIn', provider: 'google', result: { ok: true }, action, held: null }
     });
     const { app } = started(cloud, '#/tables/eq_weapon');
     await flush();
@@ -2357,7 +2376,7 @@ describe('account lists', () => {
   it('drops a save an older build left for an old #/l/ address, and makes no list', async () => {
     const action = { do: 'saveList' as const };
     const cloud = fakeCloud(SEED, 'gm1', {
-      returned: { kind: 'signIn', provider: 'google', result: { ok: true }, action }
+      returned: { kind: 'signIn', provider: 'google', result: { ok: true }, action, held: null }
     });
     const hash = '#/l/0JvQsNCy0LrQsAozLnZvY3h-Y2kxKjIsY2MyMSo1KjUwLHEzMzcqMSoxMg';
     const { app } = started(cloud, hash);
@@ -2373,7 +2392,7 @@ describe('account lists', () => {
   it('forgets a waiting action on sign-out', async () => {
     const action = { do: 'addToList' as const, key: 'sel', ids: ['ci1'] };
     const cloud = fakeCloud(SEED, 'gm1', {
-      returned: { kind: 'signIn', provider: 'google', result: { ok: true }, action }
+      returned: { kind: 'signIn', provider: 'google', result: { ok: true }, action, held: null }
     });
     const read = cloud.lists.list.bind(cloud.lists);
     let answer: () => void = () => undefined;
@@ -2399,7 +2418,7 @@ describe('account lists', () => {
   it('drops a save that returns to a page that is not a shared list', async () => {
     const action = { do: 'saveList' as const };
     const cloud = fakeCloud(SEED, 'gm1', {
-      returned: { kind: 'signIn', provider: 'google', result: { ok: true }, action }
+      returned: { kind: 'signIn', provider: 'google', result: { ok: true }, action, held: null }
     });
     const { app } = started(cloud, '#/lists');
     await flush();
@@ -2684,7 +2703,7 @@ describe('account lists', () => {
   it('copies a share link once a sign-in that a prompt started comes back', async () => {
     const action = { do: 'saveList' as const };
     const cloud = fakeCloud(SEED, 'gm2', {
-      returned: { kind: 'signIn', provider: 'google', result: { ok: true }, action }
+      returned: { kind: 'signIn', provider: 'google', result: { ok: true }, action, held: null }
     });
     const { app } = started(cloud, '#/s/gm-token-1');
     await flush();
@@ -5668,5 +5687,523 @@ describe('ownKeyFor', () => {
     expect(now).not.toBe(gm2);
     expect(app.ownKeyFor(NONE)).toBe(derivedKey(now as string, NONE));
     app.stop();
+  });
+});
+
+describe('a session end keeps the unsent list edits for the same user', () => {
+  const flush = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
+  const SHOP = '00000000-0000-4000-8000-000000000101';
+  const loot: Loot = {
+    items: {
+      core_item: [
+        { id: 'ci1', src: 'core', kind: 'item', en: 'A', ende: '', ru: 'А', rud: '', roll: 1 }
+      ]
+    }
+  };
+
+  function started(cloud: FakeCloud, hash = '#/lists', over: Partial<Env> = {}) {
+    const page = fakePage();
+    const router = memoryRouter(hash);
+    const app = new AppState(
+      fakeEnv({ router, storage: memoryStorage(), cloud, page, data: fakeData(loot), ...over })
+    );
+    app.start();
+    return { app, page, router };
+  }
+
+  /* The name of `list` as `user` reads it from the fake. */
+  async function nameOn(
+    cloud: FakeCloud,
+    user: string,
+    list: string
+  ): Promise<string | undefined> {
+    const read = await cloud.as(user).lists.list();
+    return read.ok ? read.lists.find((l) => l.id === list)?.name : undefined;
+  }
+
+  /* gm1 renames the shop offline, so the write waits unsent. */
+  async function renamedOffline(cloud: FakeCloud, hash?: string) {
+    const s = started(cloud, hash);
+    await flush();
+    await flush();
+    cloud.setOffline(true);
+    s.app.cloudLists?.rename(SHOP, 'Новая лавка');
+    await s.app.cloudLists?.flushNow();
+    expect(s.app.cloudLists?.sync).toBe('failed');
+    return s;
+  }
+
+  it('sends the held write after the same user signs in again', async () => {
+    const cloud = fakeCloud(SEED, 'gm1');
+    const { app } = await renamedOffline(cloud);
+    await cloud.auth.signOut();
+    cloud.setOffline(false);
+    await cloud.auth.signIn('google');
+    await flush();
+    await flush();
+    await app.cloudLists?.flushNow();
+    expect(await nameOn(cloud, 'gm1', SHOP)).toBe('Новая лавка');
+    app.stop();
+  });
+
+  it("leaves the first user's write unsent when another user signs in", async () => {
+    const cloud = fakeCloud(SEED, 'gm1');
+    const { app } = await renamedOffline(cloud);
+    await cloud.auth.signOut();
+    cloud.setOffline(false);
+    cloud.signInAs('gm2');
+    await flush();
+    await flush();
+    await app.cloudLists?.flushNow();
+    expect(await nameOn(cloud, 'gm1', SHOP)).toBe('Лавка кузнеца');
+    expect(app.held).toBeNull();
+    app.stop();
+  });
+
+  it('sends a failed buffer at once when the connection returns', async () => {
+    const cloud = fakeCloud(SEED, 'gm1');
+    const { app, page } = await renamedOffline(cloud);
+    cloud.setOffline(false);
+    page.fireOnline();
+    await flush();
+    await flush();
+    expect(await nameOn(cloud, 'gm1', SHOP)).toBe('Новая лавка');
+    expect(app.cloudLists?.sync).toBe('saved');
+    app.stop();
+  });
+
+  const GM1 = SEED.users.gm1.id;
+  const renameOp = (name: string) => ({
+    key: 'list:' + SHOP + ':name',
+    list: SHOP,
+    write: { op: 'update' as const, id: SHOP, patch: { name } }
+  });
+  const heldEdits = (name: string, user = GM1): HeldEdits => ({ user, ops: [renameOp(name)] });
+  const returned = (held: HeldEdits, ok = true): AuthRedirect => ({
+    kind: 'signIn',
+    provider: 'google',
+    result: ok ? { ok: true } : { ok: false, error: 'failed' },
+    action: null,
+    held
+  });
+
+  it('holds the write, toasts the session end and keeps the list page, then sends it after the first read', async () => {
+    const cloud = fakeCloud(SEED, 'gm1');
+    const { app, router } = await renamedOffline(cloud, '#/lists/' + SHOP);
+    await cloud.auth.signOut();
+    expect(app.held?.user).toBe(GM1);
+    expect(app.held?.ops.map((o) => o.write)).toEqual([renameOp('Новая лавка').write]);
+    expect(app.toast).toMatchObject({ msg: dict('ru').sessionEnded, mode: 'err' });
+    expect(router.hash()).toBe('#/lists/' + SHOP);
+    expect(app.cloudLists?.status).toBe('idle');
+    cloud.setOffline(false);
+    const apply = vi.spyOn(cloud.lists, 'apply');
+    await cloud.auth.signIn('google');
+    expect(apply).not.toHaveBeenCalled();
+    await flush();
+    await flush();
+    await app.cloudLists?.flushNow();
+    await flush();
+    expect(apply).toHaveBeenCalledOnce();
+    expect(app.held).toBeNull();
+    expect(app.cloudLists?.get(SHOP)?.name).toBe('Новая лавка');
+    app.stop();
+  });
+
+  it('holds nothing on the reader own sign-out or account delete, and toasts nothing', async () => {
+    const cloud = fakeCloud(SEED, 'gm1');
+    const { app } = await renamedOffline(cloud);
+    vi.useFakeTimers();
+    try {
+      const out = app.signOut();
+      await vi.advanceTimersByTimeAsync(SIGN_OUT_WAIT_MS);
+      expect(await out).toEqual({ ok: true });
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(app.held).toBeNull();
+    expect(app.toast).toBeNull();
+    app.stop();
+
+    const doomed = fakeCloud(SEED, 'gm1');
+    const second = await renamedOffline(doomed);
+    expect(await second.app.deleteAccount()).toEqual({ ok: true });
+    expect(second.app.held).toBeNull();
+    expect(second.app.toast).toBeNull();
+    second.app.stop();
+    expect(await new AppState(at('#/account')).deleteAccount()).toEqual({
+      ok: false,
+      error: 'failed'
+    });
+  });
+
+  it('resends the ops a redirect brings back for the same user, and drops them for another', async () => {
+    const same = fakeCloud(SEED, 'gm1', { returned: returned(heldEdits('С возвратом')) });
+    const a = started(same);
+    await flush();
+    await flush();
+    await a.app.cloudLists?.flushNow();
+    expect(await nameOn(same, 'gm1', SHOP)).toBe('С возвратом');
+    expect(a.app.held).toBeNull();
+    a.app.stop();
+
+    const other = fakeCloud(SEED, 'gm2', { returned: returned(heldEdits('Чужая')) });
+    const b = started(other);
+    await flush();
+    await flush();
+    expect(b.app.held).toBeNull();
+    expect(await nameOn(other, 'gm1', SHOP)).toBe('Лавка кузнеца');
+    b.app.stop();
+  });
+
+  it('keeps the held ops of a refused consent, and sends them after the same user signs in', async () => {
+    const cloud = fakeCloud(SEED, undefined, { returned: returned(heldEdits('Позже'), false) });
+    const { app } = started(cloud);
+    await flush();
+    await flush();
+    expect(app.user).toBeNull();
+    expect(app.held?.ops).toHaveLength(1);
+    await cloud.auth.signIn('google');
+    await flush();
+    await flush();
+    await app.cloudLists?.flushNow();
+    expect(await nameOn(cloud, 'gm1', SHOP)).toBe('Позже');
+    app.stop();
+  });
+
+  it('keeps the held ops when the redirect answers before the session, and sends them once', async () => {
+    const cloud = fakeCloud(SEED, 'gm1', { returned: returned(heldEdits('Один раз')) });
+    let answer: () => void = () => undefined;
+    const session = cloud.auth.session.bind(cloud.auth);
+    cloud.auth.session = () =>
+      new Promise((r) => {
+        answer = () => {
+          void session().then(r);
+        };
+      });
+    const apply = vi.spyOn(cloud.lists, 'apply');
+    const { app } = started(cloud);
+    await flush();
+    expect(app.user).toBeUndefined();
+    expect(app.held?.ops).toHaveLength(1);
+    answer();
+    await flush();
+    await flush();
+    await app.cloudLists?.flushNow();
+    /* A second caller of the resend sends nothing twice. */
+    await app.retryLists();
+    await app.cloudLists?.flushNow();
+    expect(apply).toHaveBeenCalledOnce();
+    expect(await nameOn(cloud, 'gm1', SHOP)).toBe('Один раз');
+    app.stop();
+  });
+
+  it('sends the held ops after a failed first read once «Повторить» reads again', async () => {
+    const cloud = fakeCloud(SEED, 'gm1', { returned: returned(heldEdits('После повтора')) });
+    vi.spyOn(cloud.lists, 'list').mockResolvedValueOnce({ ok: false });
+    const { app } = started(cloud);
+    await flush();
+    await flush();
+    expect(app.cloudLists?.status).toBe('error');
+    expect(app.held?.ops).toHaveLength(1);
+    await app.retryLists();
+    await app.cloudLists?.flushNow();
+    expect(await nameOn(cloud, 'gm1', SHOP)).toBe('После повтора');
+    app.stop();
+  });
+
+  it('gives the port the held edits on a sign-in no prompt started', async () => {
+    const cloud = fakeCloud(SEED, 'gm1');
+    const { app } = await renamedOffline(cloud, '#/account');
+    await cloud.auth.signOut();
+    expect(app.signInFor).toBeNull();
+    const signIn = vi
+      .spyOn(cloud.auth, 'signIn')
+      .mockResolvedValue({ ok: false, error: 'failed' });
+    await app.signIn('google');
+    expect(signIn).toHaveBeenCalledWith('google', { hash: '#/account', held: app.held });
+    expect(app.held?.ops).toHaveLength(1);
+    app.stop();
+  });
+
+  it('opens the account page with no leave check and carries the editor draft with the ops', async () => {
+    const dialog = fakeDialog(false);
+    const cloud = fakeCloud(SEED, 'gm1');
+    const { app } = started(cloud, '#/homebrew/new', { dialog });
+    await flush();
+    await flush();
+    const draft: HeldDraft = {
+      key: null,
+      revision: null,
+      draft: { ...draftOf(null), ru: 'Меч' }
+    };
+    const releaseDraft = app.carryDraft(() => draft);
+    const releaseLeave = app.guardLeave(() => true);
+    await cloud.auth.signOut();
+    expect(app.held).toEqual({ user: GM1, ops: [] });
+    app.askSignIn({ hash: '#/homebrew/new' });
+    expect(app.hash).toBe('#/account');
+    expect(dialog.asked).toEqual([]);
+    expect(app.held).toEqual({ user: GM1, ops: [], draft });
+    expect(app.signInFor).toEqual({ hash: '#/homebrew/new', held: app.held });
+    /* Every other navigation still asks. */
+    app.go('#/roll/std');
+    expect(dialog.asked).toHaveLength(1);
+    expect(app.hash).toBe('#/account');
+    releaseLeave();
+    releaseDraft();
+    expect(app.held?.draft).toBe(draft);
+    await cloud.auth.signIn('google');
+    expect(app.takeHeldDraft('hb_other')).toBeNull();
+    expect(app.takeHeldDraft(null)).toBe(draft);
+    expect(app.held).toBeNull();
+    app.stop();
+  });
+
+  it('drops a draft-only hold when the reader leaves the editor', async () => {
+    const cloud = fakeCloud(SEED, 'gm1');
+    const { app } = started(cloud, '#/homebrew/new');
+    await flush();
+    await flush();
+    const release = app.carryDraft(() => ({
+      key: null,
+      revision: null,
+      draft: { ...draftOf(null), ru: 'Меч' }
+    }));
+    await cloud.auth.signOut();
+    expect(app.held).toEqual({ user: GM1, ops: [] });
+    expect(app.toast?.msg).toBe(dict('ru').sessionEnded);
+    release();
+    expect(app.held).toBeNull();
+    app.stop();
+  });
+});
+
+describe('a chunk that fails to load', () => {
+  const t = dict('ru');
+  const gone = (): Promise<never> => Promise.reject(new Error('the chunk is gone'));
+
+  function booted(over: Partial<Env> = {}) {
+    const page = fakePage();
+    const app = new AppState(at('#/', { page, ...over }));
+    app.start();
+    return { app, page };
+  }
+
+  it('says nothing at the first failure, and a new version at the second', async () => {
+    const { app } = booted();
+    expect(await app.chunk(gone)).toBeNull();
+    expect(app.stale).toBe(false);
+    expect(app.toast).toBeNull();
+    expect(await app.chunk(gone)).toBeNull();
+    expect(app.stale).toBe(true);
+    expect(app.toast).toMatchObject({ msg: t.newVersion, mode: 'act' });
+    expect(app.toast?.action?.label).toBe(t.reloadPage);
+    expect(await app.chunk(() => Promise.resolve(7))).toBe(7);
+    app.stop();
+  });
+
+  it('says no toast to a caller that draws the line in place', async () => {
+    const { app } = booted();
+    await app.chunk(gone, true);
+    await app.chunk(gone, true);
+    expect(app.stale).toBe(true);
+    expect(app.toast).toBeNull();
+    app.stop();
+  });
+
+  it('counts nothing while the page reports no connection', async () => {
+    const { app, page } = booted();
+    page.fireOffline();
+    await app.chunk(gone);
+    await app.chunk(gone);
+    expect(app.stale).toBe(false);
+    page.fireOnline();
+    await app.chunk(gone);
+    expect(app.stale).toBe(false);
+    expect(app.toast).toBeNull();
+    app.stop();
+  });
+
+  it('reloads on the press, after the leave question when an editor holds edits', () => {
+    const free = booted();
+    free.app.reload();
+    expect(free.page.reloads()).toBe(1);
+    free.app.stop();
+    for (const answer of [false, true]) {
+      const dialog = fakeDialog(answer);
+      const { app, page } = booted({ dialog });
+      const release = app.guardLeave(() => true);
+      app.reload();
+      expect(dialog.asked).toEqual([t.leaveUnsaved]);
+      expect(page.reloads()).toBe(answer ? 1 : 0);
+      release();
+      app.stop();
+    }
+  });
+});
+
+describe('an account client that did not load', () => {
+  const t = dict('ru');
+
+  function booted(load: () => Promise<CloudPort>, hash = '#/lists', gated = false) {
+    const page = fakePage();
+    const storage = memoryStorage();
+    const hint = { storage, key: 'sb-test-auth-token', redirect: false };
+    const app = new AppState(
+      fakeEnv({
+        router: memoryRouter(hash),
+        storage,
+        page,
+        cloud: lazyCloud(load, gated ? hint : undefined)
+      })
+    );
+    app.start();
+    return { app, page, storage };
+  }
+
+  it('signs nobody in and says nothing, then signs the reader in at the next visible tick', async () => {
+    vi.useFakeTimers();
+    try {
+      const load = vi
+        .fn<() => Promise<CloudPort>>()
+        .mockRejectedValueOnce(new Error('offline'))
+        .mockResolvedValue(fakeCloud(SEED, 'gm1'));
+      const { app } = booted(load);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(app.user).toBeNull();
+      expect(app.toast).toBeNull();
+      await vi.advanceTimersByTimeAsync(LIST_POLL_MS);
+      expect(app.user?.email).toBe('gm1@example.test');
+      expect(app.toast).toBeNull();
+      app.stop();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('says a new version when the read fails again', async () => {
+    vi.useFakeTimers();
+    try {
+      const { app, page } = booted(() => Promise.reject(new Error('gone')));
+      await vi.advanceTimersByTimeAsync(0);
+      expect(app.toast).toBeNull();
+      await vi.advanceTimersByTimeAsync(LIST_POLL_MS);
+      expect(app.user).toBeNull();
+      expect(app.stale).toBe(true);
+      expect(app.toast).toMatchObject({ msg: t.newVersion, mode: 'act' });
+      /* The reload is the only cure: the next re-reads say it no more. */
+      await vi.advanceTimersByTimeAsync(LIST_POLL_MS);
+      expect(app.toast).toBeNull();
+      page.fireOnline();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(app.toast).toBeNull();
+      app.stop();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('counts each failed sign-in press of a tab with no session, and says a new version at the second', async () => {
+    const load = vi.fn(() => Promise.reject(new Error('gone')));
+    const { app } = booted(load, '#/account', true);
+    await vi.waitFor(() => {
+      expect(app.user).toBeNull();
+    });
+    expect(load).not.toHaveBeenCalled();
+    expect(app.user).toBeNull();
+    expect(await app.signIn('google')).toEqual({ ok: false, error: 'failed' });
+    expect(app.stale).toBe(false);
+    expect(app.toast).toBeNull();
+    expect(await app.signIn('google')).toEqual({ ok: false, error: 'failed' });
+    expect(app.stale).toBe(true);
+    expect(app.toast).toMatchObject({ msg: t.newVersion, mode: 'act' });
+    app.hideToast();
+    await app.signIn('google');
+    expect(app.toast).toMatchObject({ msg: t.newVersion, mode: 'act' });
+    app.stop();
+  });
+
+  it("counts a failed load that another tab's sign-in starts", async () => {
+    const load = vi.fn(() => Promise.reject(new Error('gone')));
+    const { app, storage } = booted(load, '#/', true);
+    await vi.waitFor(() => {
+      expect(app.user).toBeNull();
+    });
+    await app.signIn('google');
+    storage.set('sb-test-auth-token', '{}');
+    storage.fireExternalChange('sb-test-auth-token');
+    await vi.waitFor(() => {
+      expect(app.stale).toBe(true);
+    });
+    expect(load).toHaveBeenCalledTimes(2);
+    expect(app.toast).toMatchObject({ msg: t.newVersion, mode: 'act' });
+    app.stop();
+  });
+
+  it('reads nothing at a hidden tick, and reads again when shown', async () => {
+    vi.useFakeTimers();
+    try {
+      const load = vi
+        .fn<() => Promise<CloudPort>>()
+        .mockRejectedValueOnce(new Error('offline'))
+        .mockResolvedValue(fakeCloud(SEED, 'gm1'));
+      const { app, page, storage } = booted(load);
+      await vi.advanceTimersByTimeAsync(0);
+      page.fireHidden();
+      await vi.advanceTimersByTimeAsync(LIST_POLL_MS);
+      expect(load).toHaveBeenCalledOnce();
+      expect(app.user).toBeNull();
+      page.fireShown();
+      storage.fireExternalChange(null);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(app.user?.email).toBe('gm1@example.test');
+      app.stop();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('reads again when the connection returns', async () => {
+    vi.useFakeTimers();
+    try {
+      const load = vi
+        .fn<() => Promise<CloudPort>>()
+        .mockRejectedValueOnce(new Error('offline'))
+        .mockResolvedValue(fakeCloud(SEED, 'gm1'));
+      const { app, page } = booted(load);
+      await vi.advanceTimersByTimeAsync(0);
+      page.fireOnline();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(app.user?.email).toBe('gm1@example.test');
+      app.stop();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('the 45 s re-read of a hidden tab', () => {
+  it('reads nothing while the tab is hidden, and reads once shown', async () => {
+    vi.useFakeTimers();
+    try {
+      const cloud = fakeCloud(SEED, 'gm1', { live: false });
+      const page = fakePage();
+      const app = new AppState(
+        fakeEnv({ router: memoryRouter('#/lists'), storage: memoryStorage(), cloud, page })
+      );
+      app.start();
+      await vi.advanceTimersByTimeAsync(0);
+      const list = vi.spyOn(cloud.lists, 'list');
+      page.fireHidden();
+      await vi.advanceTimersByTimeAsync(LIST_POLL_MS);
+      expect(list).not.toHaveBeenCalled();
+      page.fireShown();
+      await vi.advanceTimersByTimeAsync(LIST_POLL_MS);
+      expect(list).toHaveBeenCalledOnce();
+      app.stop();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

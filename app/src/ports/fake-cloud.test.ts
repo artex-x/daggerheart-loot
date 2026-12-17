@@ -68,6 +68,19 @@ describe('the fake cloud', () => {
     expect((await world.auth.session())?.userId).toBe(SEED.users.gm1.id);
   });
 
+  it('signs a named user in and notifies, and refuses an unknown one', async () => {
+    const cloud = fakeCloud(SEED);
+    const seen: (string | undefined)[] = [];
+    cloud.auth.onChange((s) => seen.push(s?.userId));
+    cloud.signInAs('gm3');
+    expect((await cloud.auth.session())?.userId).toBe(SEED.users.gm3.id);
+    expect(seen).toEqual([SEED.users.gm3.id]);
+    expect(() => {
+      cloud.signInAs('nobody');
+    }).toThrow(/unknown user/);
+    expect((await cloud.auth.session())?.userId).toBe(SEED.users.gm3.id);
+  });
+
   describe("the contract's notes-heavy import", () => {
     const gm1 = SEED.users.gm1;
     const users = { member: { as: 'gm1', userId: gm1.id, email: gm1.email }, doomed: 'gm2' };
@@ -203,7 +216,8 @@ describe('the fake cloud', () => {
       kind: 'link',
       provider: 'discord',
       result: { ok: false, error: 'alreadyLinked' },
-      action: null
+      action: null,
+      held: null
     } as const;
     const { auth } = fakeCloud(SEED, 'gm2', { returned });
     expect(await auth.redirectResult()).toEqual(returned);

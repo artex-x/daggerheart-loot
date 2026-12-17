@@ -10,6 +10,7 @@
   import { decodeText, FILE_MAX_BYTES, ZIP_MAX_BYTES } from '../lib/bundle.js';
   import type { Dict } from '../lib/dict.js';
   import type { DataFile, FileRead } from '../lib/zip.js';
+  import type { AppState } from '../state/app.svelte.js';
 
   interface Props {
     t: Dict;
@@ -18,9 +19,12 @@
     /** A new file was chosen: the panel drops what it showed. */
     onpick: () => void;
     onread: (r: FileRead) => void;
+    /** The app's chunk loader: a failed load answers null, and a second one says the
+     *  stale toast. */
+    chunk: AppState['chunk'];
   }
 
-  const { t, name, onpick, onread }: Props = $props();
+  const { t, name, onpick, onread, chunk }: Props = $props();
 
   let fileName = $state('');
   let input = $state<HTMLInputElement | undefined>(undefined);
@@ -58,7 +62,7 @@
         ? { ok: false, reason: 'notJson' }
         : { ok: true, text, sibling: false, other: [], more: 0 };
     }
-    const zip = await import('../lib/zip.js').catch(() => null);
+    const zip = await chunk(() => import('../lib/zip.js'));
     if (!zip) return { ok: false, reason: 'failed' };
     const r = zip.readDataZip(bytes, name);
     if (r.ok) return r;
