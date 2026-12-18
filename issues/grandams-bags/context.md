@@ -11,6 +11,11 @@
   - `images\` - 24 PNGs `<English name> v1.png`, 1254x1254 (counted 2026-12-17: all 24 present)
   - the book PDF, `image-context\` (prompts, item files, the book's art crops)
 
+## Book revision (2026-12-18)
+- The publisher issued a revised PDF: `C:\Users\Ignat\Downloads\Grandams-Bags-of-Magic-Mischief-and-Merriment-1.pdf` (same 16 pages, same size). Compared with the first PDF by text extraction and by page render: only page 13 differs, in one two-line box.
+- The change: the Black Hole Pudding description was a copy of the Tannenweb Staff description (the layout error in `gb-audit.md`); it now reads a flavor line about Grandam baking tiny hungry stars into the pudding. It is flavor and is not shipped, so no record, translation or picture changes.
+- Use the `-1` PDF as the book reference for B1 page checks.
+
 ## Decisions already settled
 Owner's recommended options; B1 writes them to a decision file under `docs/decisions/`.
 - One source `gb`, name "Grandam's Bags of Magic, Mischief and Merriment", short label "Grandam's Bags". Ids gb1-gb24, roll = the printed d24 number, one flat list of 24, no sections.
