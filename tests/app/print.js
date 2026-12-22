@@ -2151,15 +2151,14 @@ const { ok } = rep;
                   if (pt(e) < 4.49) out.push(id + 'tier word ' + pt(e).toFixed(2) + 'pt');
                 }
                 /* The named rules-text shortfall: two RU compact color cards cut at their
-                   floor under a burden mark print at 3.4cqw. */
+                   floor under a burden mark print smaller, each at its own size. */
                 const under =
-                  ru &&
-                  compactSheet &&
-                  !c.classList.contains('bw') &&
-                  ['voa4_t4i', 'voa4_a3'].includes(c.dataset.pid);
+                  ru && compactSheet && !c.classList.contains('bw')
+                    ? { voa4_t4i: 3.4, voa4_a3: 3.3 }[c.dataset.pid]
+                    : undefined;
                 for (const e of c.querySelectorAll('.pc-text')) {
                   const size = parseFloat(getComputedStyle(e).fontSize) / cqw;
-                  if (size < (under ? 3.4 : compactSheet ? 3.7 : 2.6) - 0.05)
+                  if (size < (under ?? (compactSheet ? 3.7 : 2.6)) - 0.05)
                     out.push(id + 'rules text ' + size.toFixed(2) + 'cqw');
                 }
                 /* The weight scale: only the name and the tier number are

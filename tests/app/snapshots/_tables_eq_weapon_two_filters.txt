@@ -75,7 +75,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 112Инфернальные КастетыУникальноеThe Dragon's VaultФизическое · ... [namelen=221 namehash=fa8832f6]
 12Кошель СтарателяPistolheartМагическое · Влияние · Вплотную · d... [namelen=190 namehash=a470b05a]
 134Меч НежитиУникальноеThe Dragon's VaultФизическое · Проворност... [namelen=196 namehash=bd73f149]
-1Благословенный Нож Шеф-ПовараУникальноеVault of AgesФизическое ... [namelen=317 namehash=12c52ab3]
+1Благословенный Нож Шеф-ПовараУникальноеVault of AgesФизическое ... [namelen=330 namehash=60a9a58c]
 1Нестареющее Око ЗверяArazo's ArtifactsФизическое · Проворность ... [namelen=345 namehash=e194794c]
 2
 24Боевой Молот БазаArazo's ArtifactsФизическое · Сила · Вплотную... [namelen=223 namehash=1c0c1fd5]

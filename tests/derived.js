@@ -3440,6 +3440,25 @@ ok(
   badRolls.length === 0,
   'roll term casing or number in Russian text: ' + badRolls.map((x) => x.id).join()
 );
+/* A rest limit reads «раз до следующего ... отдыха»: «раз за отдых» reads as a
+   rest move (docs/specs/I18N.md, "Rules"). */
+const REST_ZA = /(?<![а-яё])раза? за (?:продолжительный |короткий )?отдых/i;
+const REST_CAPITAL =
+  /(?<![А-Яа-яЁё])[Рр]аза? (?:до следующего|во время) (?:Продолжительн|Коротк)/;
+ok(
+  REST_ZA.test('Один раз за отдых') &&
+    REST_ZA.test('Раз за продолжительный отдых') &&
+    !REST_ZA.test('Один раз за сессию') &&
+    !REST_ZA.test('За каждый продолжительный отдых') &&
+    REST_CAPITAL.test('раз до следующего Короткого отдыха') &&
+    !REST_CAPITAL.test('раз до следующего короткого отдыха'),
+  'REST_ZA or REST_CAPITAL misses its form'
+);
+const REFS = Object.entries(L.refs || {}).map(([key, r]) => ({ id: 'refs.' + key, ...r }));
+const badRests = [...ALL, ...SETS, ...REFS].filter(
+  (x) => REST_ZA.test(x.rud || '') || REST_CAPITAL.test(x.rud || '')
+);
+ok(badRests.length === 0, 'rest limit wording in rud: ' + badRests.map((x) => x.id).join());
 const stubDir = path.join(ROOT, 'i');
 const badStubs = fs
   .readdirSync(stubDir)

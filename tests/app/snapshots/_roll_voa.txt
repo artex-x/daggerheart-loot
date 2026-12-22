@@ -45,7 +45,7 @@ RootWebArea "Vault of Ages - Генератор лута Daggerheart" [url=/roll
     ... StaticText x10 of 14 same-shape siblings elided
     link "Благословенный Нож Шеф-Повара" [description=Открыть страницу url=/i/voa1_t1a]
     StaticText " 0"
-    StaticText "Еда, приготовленная этим ножом, всегда вкусна и готовится вдвое ..." [namelen=186 namehash=62309a64]
+    StaticText "Еда, приготовленная этим ножом, всегда вкусна и готовится вдвое ..." [namelen=199 namehash=ce51a101]
     button "В список" [expanded=false]
     button "Поделиться"
     button "Ещё" [expanded=false haspopup=menu]

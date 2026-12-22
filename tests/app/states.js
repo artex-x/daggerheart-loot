@@ -8962,8 +8962,8 @@ function rowTextOf(page, loggedRow = null) {
 
 /** 106. The Row Text Rule and the Field Measure Rule (DESIGN.md "Components", "Named
  *  Rules"): at 1180, 1440 and 1920 px a row's text takes the free width of its row (no cap),
- *  a clamped description is cut only when it is longer than its clamp, at most 15% of the
- *  described rows clamp (the Vault of Ages rules text, the ten rows of `/s/` and the `mt`
+ *  a clamped description is cut only when it is longer than its clamp, at most 16% of the
+ *  described rows clamp (owner, 2026-12-22; the Vault of Ages rules text, the ten rows of `/s/` and the `mt`
  *  weapon rows are logged only), whole lines, no sideways cut and no word break, the owner's two rows whole at 1440
  *  and 1920; the clamp is 3 lines up to 600 px and from 1000 px, 2 between, with a 1.55
  *  line height from 1000 px; the `/s/` tail and its GM note hold no gold; a search box is at
@@ -9022,7 +9022,7 @@ async function rowTextAndFieldMeasure() {
             where + 'the description line height is not 1.55 - ' + m.lineHeights.slice(0, 3)
           );
           if (!LOGGED.has(id) && m.described >= 20)
-            ok(share <= 15, where + 'more than 15% of described rows clamp - ' + share);
+            ok(share <= 16, where + 'more than 16% of described rows clamp - ' + share);
           if (width >= 1440)
             for (const name of ['Фляга Путника', 'Мешок Собирателя', "Wanderer's Flask"])
               ok(!m.names.includes(name), where + '«' + name + '» is clamped');

@@ -80,7 +80,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 128Защита Королевы ПауковУникальноеThe Dragon's VaultФизическое ... [namelen=324 namehash=8d4ab158]
 14Разделочный НожPistolheartФизическое · Проворность · Вплотную ... [namelen=246 namehash=8a2373b0]
 15Дровяной ТопорPistolheartФизическое · Сила · Вплотную · d6+1 ф... [namelen=238 namehash=aa8e28f3]
-15Рассекатель ЗавесыУникальноеVault of AgesФизическое · Влияние ... [namelen=369 namehash=026ddff1]
+15Рассекатель ЗавесыУникальноеVault of AgesФизическое · Влияние ... [namelen=382 namehash=43175013]
 16Мешочек с ПескомPistolheartФизическое · Сила · Вплотную · d4+3... [namelen=179 namehash=5c6c6268]
 16Щит АрктураArazo's ArtifactsФизическое · Сила · Вплотную · d8 ... [namelen=254 namehash=6c1fd3cd]
 1Боевая Летучая МышьУникальноеВоюющие НорыФизическое · Инстинкт ... [namelen=244 namehash=c6f8a99a]
@@ -89,7 +89,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 22Щит Охотника на ЖуковУникальноеWondrous EnvironmentsФизическое... [namelen=231 namehash=d3b36315]
 23Голодный Кулачный КлинокУникальноеVault of AgesФизическое · Ис... [namelen=399 namehash=bfa05c40]
 25Зуб Аку-ХаптлекаУникальноеVault of AgesФизическое · Проворност... [namelen=672 namehash=b9758087]
-27Щит Стекла СудьбыУникальноеVault of AgesФизическое · Инстинкт ... [namelen=479 namehash=f4cc5605]
+27Щит Стекла СудьбыУникальноеVault of AgesФизическое · Инстинкт ... [namelen=492 namehash=1a085fbb]
 28Святой ЩитУникальноеVault of AgesМагическое · Инстинкт · Вплот... [namelen=331 namehash=a68f9d75]
 2Взыскательный БаклерУникальноеВоюющие НорыФизическое · Искуснос... [namelen=250 namehash=a6fd4f87]
 3

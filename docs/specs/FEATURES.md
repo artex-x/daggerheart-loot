@@ -2980,7 +2980,8 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   least in Source Sans 3, measured 2026-11-06), and the d4 value (4.5 pt, the
   triangle is narrow). One more on the compact color sheet in Russian: the
   rules text of `voa4_t4i` and `voa4_a3`, cut at the 3.7cqw floor under a
-  burden mark, prints at 3.4cqw (4.2 pt; measured 2026-11-06), with no mark
+  burden mark, prints at 3.4cqw (4.2 pt; measured 2026-11-06) on `voa4_t4i` and at
+  3.3cqw (4.1 pt; owner, 2026-12-22) on `voa4_a3`, with no mark
   over a tag or the name (2026-11-06, a default while the owner was away, by
   the rule of the `DAMAGE` label: a named shortfall is better than a collision
   on paper). The same holds for Mighty Treasures on the compact color sheet, where the

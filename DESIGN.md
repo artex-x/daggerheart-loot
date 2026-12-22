@@ -1057,7 +1057,7 @@ prints an en dash. The bottom line holds the source alone, right-aligned in the
 whole width. When the picture gives way to a long text, the text moves up to just
 under the marks drawn over the art, and no mark covers a tag or the name: text
 still cut at its floor there goes under the floor, a named shortfall (two RU
-compact cards at 3.4cqw, 4.2 pt; `FEATURES.md`, "Print"). Text is fitted by
+compact cards at 3.4cqw and 3.3cqw; `FEATURES.md`, "Print"). Text is fitted by
 measuring the rendered box, which is why reduced motion sets transition duration
 to `0s` rather than removing transitions: a zero duration still applies the end
 state on the same frame, and the fitting routine reads layout back immediately.
@@ -1101,9 +1101,11 @@ room for the eye's return. Rows stay one column at every width, and the layouts 
 to 760px do not change. A row with a short description stays partly empty on the pages
 that keep the stat sentence; the equipment tables from 1440px draw stat columns (The Stat
 Columns Rule), where the description is four lines. Owner, 2026-11-05.
-`tests/app/states.js` case 106 measures it: at most 15% of described rows clamp, and the
+`tests/app/states.js` case 106 measures it: at most 16% of described rows clamp, and the
 long rules text of the Vault of Ages, the `/s/` rows and the `mt` weapon rows is logged,
-not counted (owner, 2026-12-10).
+not counted (owner, 2026-12-10). The ceiling was 15% until the longer RU rest wording
+(`docs/specs/I18N.md`, "Rules") put 15.33% of the searched rows over it (owner,
+2026-12-22).
 
 **The Stat Columns Rule.** From 1440px a weapon or armor row on `/tables/eq_*` draws its
 stat parts in aligned columns right of its text, in place of the stat sentence: a weapon

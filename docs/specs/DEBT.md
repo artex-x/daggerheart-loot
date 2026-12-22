@@ -16,8 +16,9 @@ the task that owes them".
 
 - **Where**: `app/src/components/PrintCard.svelte` (`SHORTFALL`), on the RU compact color
   sheet.
-- **What**: `voa4_t4i` and `voa4_a3` print their rules text at 3.4cqw (4.2 pt), under the
-  compact floor of 3.7cqw, so their burden and tier marks clear the tags and the name
+- **What**: `voa4_t4i` prints its rules text at 3.4cqw (4.2 pt) and `voa4_a3` at 3.3cqw
+  (4.1 pt; the longer rest-limit wording, owner, 2026-12-22), under the compact floor of
+  3.7cqw, so their burden and tier marks clear the tags and the name
   (`FEATURES.md`, "Print").
 - **Why deferred**: at the floor the text overruns the card, and a smaller mark or a cut text
   changes the Figma layout. A shorter Russian text (6-7 % fewer characters, tried on

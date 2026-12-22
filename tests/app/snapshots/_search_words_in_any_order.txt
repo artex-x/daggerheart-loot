@@ -28,7 +28,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
     button "Снаряжение" [pressed=false]
     button "№ 19 Рецепт Малого ЗельяЛечения ПРЕДМЕТ В качестве Хода Отдыха в..." [namelen=136 namehash=1e9befcf]
     ... button x3 of 7 same-shape siblings elided
-    button "№ 29 Фляга Путника ПРЕДМЕТ VAULT OF AGES Стоимость Призыва: 1 Эт..." [namelen=243 namehash=c1ceb0f7]
+    button "№ 29 Фляга Путника ПРЕДМЕТ VAULT OF AGES Стоимость Призыва: 1 Эт..." [namelen=256 namehash=52f09a9a]
     button "№ 14 Мешок Собирателя ПРЕДМЕТ ВОЮЮЩИЕ НОРЫ Вы получаете следующи..." [namelen=268 namehash=407bdce6]
   contentinfo ""
     navigation "Страницы сайта"
@@ -64,7 +64,7 @@ daggerheart.com
 № 14Мешок СобирателяПредметВоюющие НорыВы получаете следующий Хо... [namelen=263 namehash=aa989887]
 № 19Зелье ЛеченияРасходникИзлечите 1d4+1 Ран.
 № 19Рецепт Малого Зелья ЛеченияПредметВ качестве Хода Отдыха вы ... [namelen=134 namehash=c4eb43bf]
-№ 29Фляга ПутникаПредметVault of AgesСтоимость Призыва: 1Эта фля... [namelen=238 namehash=d7278096]
+№ 29Фляга ПутникаПредметVault of AgesСтоимость Призыва: 1Эта фля... [namelen=251 namehash=af916402]
 № 43Большое Зелье ЛеченияРасходникИзлечите 1d4+2 Ран.
 № 7Малое Зелье ЛеченияРасходникИзлечите 1d4 Ран.
 
