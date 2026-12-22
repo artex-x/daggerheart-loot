@@ -119,11 +119,13 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
     button "На экране" [pressed=true]
     button "На печати" [pressed=false]
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
-    ... StaticText x18 of 22 same-shape siblings elided
+    ... StaticText x19 of 23 same-shape siblings elided
     heading "Топор Тлеющих Углей" [level=2]
-    StaticText "4-6"
     StaticText "Пламя"
+    StaticText "Не сохранено: по ссылке видна прежняя версия"
     button "В список" [expanded=false]
+    button "Скопировать ссылку" [description=Не сохранено: по ссылке видна прежняя версия]
+    button "Поделиться"
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -182,12 +184,14 @@ daggerheart.com
 Одноручное/двуручное
 Основное оружие
 Очень далеко
+Поделиться
 Поиск
 Получается из
 Предмет
 Проворность
 Расходник
 Сила
+Скопировать ссылку
 Снаряжение
 Сохранить
 Список
@@ -321,11 +325,13 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
     button "On screen" [pressed=true]
     button "In print" [pressed=false]
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
-    ... StaticText x18 of 22 same-shape siblings elided
+    ... StaticText x19 of 23 same-shape siblings elided
     heading "Топор Тлеющих Углей" [level=2]
-    StaticText "4-6"
     StaticText "Пламя"
+    StaticText "Not saved: the link shows the previous version"
     button "Add to list" [expanded=false]
+    button "Copy link" [description=Not saved: the link shows the previous version]
+    button "Share"
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -352,6 +358,7 @@ Both
 Bulleted list
 Close
 Consumable
+Copy link
 Delete
 Died4d6d8d10d12d20
 EN
@@ -392,6 +399,7 @@ Save
 Search
 Second stat set
 Secondary weapon
+Share
 Skip to content
 Spellcast
 Strength

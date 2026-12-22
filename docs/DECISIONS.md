@@ -15,6 +15,7 @@ deleted.
 ## Index
 
 - 2026-12-21 - [Grandam's Bags is source gb, one flat pool of 24](decisions/2026-12-21-grandams-bags-is-source-gb-one-flat-pool-of-24.md)
+- 2026-12-21 - [The editor copies the stored item's link and never saves on that press](decisions/2026-12-21-the-editor-copies-the-stored-link-and-never-saves-on-that-press.md)
 - 2026-12-17 - [A second failed chunk load says a new version is out](decisions/2026-12-17-a-second-failed-chunk-load-says-a-new-version-is-out.md)
 - 2026-12-16 - [A session end holds the unsent edits for the same user](decisions/2026-12-16-a-session-end-holds-the-unsent-edits-for-the-same-user.md)
 - 2026-12-10 - [Mighty Treasures is one flat list with no volume sections](decisions/2026-12-10-mighty-treasures-is-one-flat-list-with-no-volume-sections.md)

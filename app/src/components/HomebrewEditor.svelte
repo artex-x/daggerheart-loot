@@ -11,7 +11,8 @@
      a save that creates replaces the address and keeps this form mounted. The fold
      «Связи» holds the relations; the preview reads its own index, with the draft in place
      of the stored row, so it draws the draft's ladder, set and reverse links. Its view
-     switch shows the screen card or the print card, which warns when it cuts off text
+     switch shows the screen card or the print card, which warns when it cuts off text.
+     The screen card's foot holds the link state and the stored item's actions
      (docs/specs/FEATURES.md, "Homebrew";
      docs/decisions/2026-09-30-the-homebrew-editor-keeps-its-save-button-with-a-guard.md). */
   import { tick, untrack } from 'svelte';
@@ -31,6 +32,7 @@
   import Panel from './Panel.svelte';
   import PrintPreview from './PrintPreview.svelte';
   import PrintSwitches from './PrintSwitches.svelte';
+  import RecordActions from './RecordActions.svelte';
   import RecordCard from './RecordCard.svelte';
   import Seg from './Seg.svelte';
   import Sheet from './Sheet.svelte';
@@ -42,7 +44,7 @@
   import { newArtName, shownArt, type ArtValue } from '../lib/art.js';
   import { limitText } from '../lib/cloudLists.js';
   import { lineMembers } from '../lib/data.js';
-  import { dict, type Msg } from '../lib/dict.js';
+  import { dict, type Dict, type Msg } from '../lib/dict.js';
   import { HOMEBREW_HASH, homebrewItemHash } from '../lib/hash.js';
   import {
     BOOK_NAME_MAX,
@@ -434,8 +436,13 @@
     return (t) => t.hbSaveNetwork;
   }
 
-  /* After a write that created or wrote over the row: the draft is what is stored, and the
-     picture written (`undefined`: the row's own, unchanged). */
+  /* What the save in flight sends. The form stays editable meanwhile, so the baseline
+     after the answer is this, not the form. */
+  let sent: { draft: string; art: ArtValue; name: string };
+  const sentDraft = (): ItemDraft => JSON.parse(sent.draft) as ItemDraft;
+
+  /* After a write that created or wrote over the row: the sent draft is what is stored, and
+     the picture written (`undefined`: the row's own, unchanged). */
   function settled(
     id: string,
     rev: number,
@@ -451,14 +458,15 @@
       const held = rowKey === null ? undefined : store.item(rowKey);
       if (held) loadedArt = held.art ?? null;
     }
-    art = { kind: 'keep' };
+    /* A picture chosen during the save stays for the next one. */
+    if (art === sent.art) art = { kind: 'keep' };
     revision = rev;
     base = content;
-    loaded = JSON.stringify(draft);
-    heldTier = draft.tier;
-    heldEqTier = draft.eqTier;
+    loaded = sent.draft;
+    heldTier = sentDraft().tier;
+    heldEqTier = sentDraft().eqTier;
     banner = null;
-    const name = title;
+    const { name } = sent;
     app.say((t) => (made ? t.hbCreated : t.hbSaved).replace('%s', name));
   }
 
@@ -472,7 +480,7 @@
     retried = false
   ): Promise<void> {
     const written = a === undefined ? loadedArt : a;
-    const r = await store.createItem(pair, draft.bookId, content, written);
+    const r = await store.createItem(pair, sentDraft().bookId, content, written);
     if (!r.ok) {
       if (artGone(r)) await renamed(retried, (n) => create(pair, content, n, true));
       else refused = refusedLine(r);
@@ -496,10 +504,9 @@
       banner = 'gone';
       return;
     }
+    const { bookId } = sentDraft();
     const patch =
-      a === undefined
-        ? { content, book_id: draft.bookId }
-        : { content, book_id: draft.bookId, art: a };
+      a === undefined ? { content, book_id: bookId } : { content, book_id: bookId, art: a };
     const r = await store.updateItem(r0, patch, forced ? null : revision);
     if (r.ok) settled(r0.id, r.revision, content, a);
     else if (r.error === 'conflict' || r.error === 'gone') banner = r.error;
@@ -528,6 +535,7 @@
       preview: app.env.media.preview(v.full)
     };
     art = next;
+    sent.art = art;
     const name = await upload(next);
     if (name !== null) await again(name);
   }
@@ -592,6 +600,7 @@
     busy = true;
     try {
       const content = contentOf(draft, origin, key) as HomebrewContent;
+      sent = { draft: JSON.stringify(draft), art, name: title };
       const picture = await artToSend();
       if (picture) await send(content, picture.art);
     } finally {
@@ -806,6 +815,32 @@
   ]);
   const narrow = $derived(app.band === 'narrow');
   const stored = $derived(rowKey !== null && !!row);
+  /* The stored record, never the draft: a link and a share text show what a reader gets. */
+  const storedRecord = $derived(
+    rowKey === null ? undefined : store.records.find((r) => r.id === rowKey)
+  );
+  /* A key with no record has no line: this tab's delete removes the row first. */
+  const linkState = $derived<'new' | 'saved' | 'unsaved' | null>(
+    rowKey === null
+      ? 'new'
+      : !storedRecord || banner === 'gone'
+        ? null
+        : dirty
+          ? 'unsaved'
+          : 'saved'
+  );
+  const linkText = $derived(
+    linkState === 'new'
+      ? t.hbLinkNew
+      : linkState === 'unsaved'
+        ? t.hbLinkUnsaved
+        : t.hbLinkSaved
+  );
+  /* Taken at the press, so a later save does not reword a shown toast. */
+  const linkMsg: Msg = $derived(
+    dirty ? (d: Dict) => d.hbLinkCopiedSaved : (d: Dict) => d.linkCopied
+  );
+  const footSize = $derived(app.large ? 'md' : 'sm');
 
   /* A band change takes the sheet away with no `close` event. */
   $effect.pre(() => {
@@ -896,14 +931,31 @@
   </div>
 {/snippet}
 
+<!-- Whether the stored item's link shows the form. No live region: it follows the typing. -->
+{#snippet linkLine(id: string)}
+  <p class="lstate" class:unsaved={linkState === 'unsaved'} class:unmade={linkState === 'new'}>
+    <span class="dot" aria-hidden="true"></span><span {id}>{linkText}</span>
+  </p>
+{/snippet}
+
 <!-- A saved item goes into a list as a reference: unsaved edits reach it with «Сохранить». -->
-{#snippet addPick()}
-  {#if rowKey !== null}
-    <!-- The menu speaks the interface language, whatever the card's. -->
-    <div style="display: contents" lang={app.lang}>
-      <AddToList {app} key={rowKey} ids={[rowKey]} primary />
-    </div>
-  {/if}
+{#snippet cardFoot()}
+  <!-- The foot speaks the interface language, whatever the card's. -->
+  <div style="display: contents" lang={app.lang}>
+    {@render linkLine('hb-link-card')}
+    {#if storedRecord && app.index}
+      <AddToList {app} key={storedRecord.id} ids={[storedRecord.id]} primary size={footSize} />
+      <RecordActions
+        {app}
+        index={app.index}
+        it={storedRecord}
+        row="link"
+        size={footSize}
+        {linkMsg}
+        describedby="hb-link-card"
+      />
+    {/if}
+  </div>
 {/snippet}
 
 <!-- The preview's body: the card draws in one place per band, the column or the sheet. -->
@@ -950,7 +1002,8 @@
         onartfail={() => {
           previewBroken = true;
         }}
-        pick={rowKey !== null && row ? addPick : undefined}
+        dossier={app.large}
+        pick={linkState ? cardFoot : undefined}
       />
     {/if}
   {/if}
@@ -1459,6 +1512,20 @@
         </details>
 
         <div class="ebar" bind:this={ebar}>
+          {#if narrow && storedRecord && linkState && app.index}
+            <div class="linkline">
+              {@render linkLine('hb-link-bar')}
+              <RecordActions
+                {app}
+                index={app.index}
+                it={storedRecord}
+                row="copy"
+                size="sm"
+                {linkMsg}
+                describedby="hb-link-bar"
+              />
+            </div>
+          {/if}
           <Button
             variant="primary"
             size={narrow ? 'sm' : 'md'}
@@ -1563,6 +1630,27 @@
   @media (min-width: 1100px) {
     .hbedit {
       grid-template-columns: minmax(0, 720px) 420px;
+    }
+  }
+
+  /* From 1440 px the preview takes the free width and draws as the dossier. */
+  @media (min-width: 1440px) {
+    .hbedit {
+      grid-template-columns: minmax(0, 720px) minmax(0, 1fr);
+    }
+
+    /* The dossier card has no padding, so the scroll box would cut a focus ring at its
+       right and bottom edges. */
+    .preview {
+      padding-inline-end: 4px;
+      padding-bottom: 4px;
+    }
+  }
+
+  /* A shorter picture keeps the actions in view at 1280x800. */
+  @media (min-width: 800px) and (max-width: 1439px) {
+    .preview :global(.card.full .card-media) {
+      max-height: clamp(240px, 100dvh - 560px, 420px);
     }
   }
 
@@ -1756,11 +1844,55 @@
     gap: var(--gap-sm);
   }
 
+  /* The link state line and its dot, in the preview card's foot and the phone bar. */
+  .lstate {
+    flex: 1 0 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: var(--t-data);
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .lstate.unsaved {
+    color: var(--gold-soft);
+  }
+
+  .dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: calc((1lh - 8px) / 2);
+    background: var(--cons);
+  }
+
+  .unsaved .dot {
+    background: var(--gold);
+  }
+
+  .unmade .dot {
+    background: var(--muted2);
+  }
+
+  .linkline {
+    flex: 1 0 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+  }
+
+  .linkline .lstate {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
   /* The form's bar up to 760 px, on the ground of `Sheet.svelte`'s foot. A keyboard leaves no
      room for it on a short window. */
   @media (max-width: 760px) {
     .ebar {
-      flex-wrap: nowrap;
       margin: 0 -18px;
       padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
       background: var(--surface);
@@ -1773,6 +1905,14 @@
 
     .ebar > :global(.btn) {
       flex: 1 1 auto;
+      justify-content: center;
+    }
+
+    /* Beats the narrow insets of 380 px below: the icon button keeps its 44x44. */
+    .ebar .linkline :global(.btn.sm) {
+      flex: none;
+      width: 44px;
+      padding: 0;
       justify-content: center;
     }
 

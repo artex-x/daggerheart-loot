@@ -499,6 +499,8 @@ export class AppState {
 
   /** The layout band: DESIGN.md, "The Two Breakpoints Rule". */
   band = $state<Band>('wide');
+  /** From 1440 px: the editor's preview draws as the dossier. */
+  large = $state(false);
 
   /**
    * A page's own selection bar, drawn by `SelBar` in the bar's one place in place of its
@@ -656,6 +658,7 @@ export class AppState {
     } else this.lang = readLang(env);
     this.#home = homeOf(env.storage.get(HOME_KEY));
     this.band = env.viewport.band();
+    this.large = env.viewport.large();
     const local = readLocalPrefs(env);
     this.#tablesView = local.view;
     this.#printBW = local.printBw;
@@ -825,6 +828,7 @@ export class AppState {
     });
     this.#stopBand = this.env.viewport.onchange((b) => {
       this.band = b;
+      this.large = this.env.viewport.large();
     });
     this.#stopSettings = this.env.storage.onExternalChange((key) => {
       if (key === null || SETTINGS_KEYS.includes(key)) this.#followSettings();

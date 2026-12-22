@@ -1,9 +1,10 @@
 <script lang="ts">
   /* Everything a person does with one record. The record page, the dialog and a roll
      result draw «Поделиться» on the action row and the four copies as items of its «Ещё»
-     menu.
+     menu; the editor's preview draws «Скопировать ссылку» and «Поделиться», and its
+     phone bar the icon-only copy.
 
-     One component renders both rows, because the handlers are shared and
+     One component renders every row, because the handlers are shared and
      splitting them would mean two copies of the clipboard logic.
 
      It takes the record and the index rather than reading them off `app`, so
@@ -15,6 +16,7 @@
   import { artSrc } from '../lib/desc.js';
   import { isHomebrewKey } from '../lib/homebrew.js';
   import { imageFileName, share, shareName, type ShareBlock } from '../lib/share.js';
+  import type { Msg } from '../lib/dict.js';
   import type { AppState } from '../state/app.svelte.js';
   import type { Index } from '../lib/data.js';
   import type { IconName } from '../lib/icons.js';
@@ -24,8 +26,13 @@
     app: AppState;
     index: Index;
     it: Record_;
-    /** «Поделиться» on the action row, or the copies as items of «Ещё». */
-    row: 'share' | 'menu';
+    /** «Поделиться» on the action row, or the copies as items of «Ещё»; `link` is the copy
+     *  button and «Поделиться», `copy` the icon-only copy button. */
+    row: 'share' | 'menu' | 'link' | 'copy';
+    /** The toast after a copied link; `linkCopied` by default. */
+    linkMsg?: Msg | undefined;
+    /** The copy button's `aria-describedby`. */
+    describedby?: string | undefined;
     /** The live `contextNote` (`git show 23c00a6^:app.js`): while a list is open, copying
      *  one of its entries appends the players' note it carries there. Passed
      *  in rather than looked up here - this component does not know what a
@@ -34,7 +41,7 @@
     /** Row `menu`: called first in each item, so the menu closes and the focus returns
      *  before the clipboard call. */
     onpicked?: (() => void) | undefined;
-    /** Row `share`: `sm` on a roll result's row. */
+    /** The buttons of rows `share`, `link` and `copy`. */
     size?: 'md' | 'sm';
     /** Row `menu`: «Поделиться» leads the copies, where the row holds another action in its
      *  place (a «Вся база» result's «Перебросить»). */
@@ -49,7 +56,9 @@
     extra,
     onpicked,
     size = 'md',
-    withShare = false
+    withShare = false,
+    linkMsg,
+    describedby
   }: Props = $props();
 
   const t = $derived(app.t);
@@ -134,10 +143,7 @@
      (a 32 KB record measured 5.6 ms on this host). */
   async function copyLink(): Promise<void> {
     const link = app.linkToRecord(it);
-    await app.copied(
-      () => app.env.clipboard.writeText(link),
-      (t) => t.linkCopied
-    );
+    await app.copied(() => app.env.clipboard.writeText(link), linkMsg ?? ((t) => t.linkCopied));
   }
 
   /**
@@ -189,8 +195,17 @@
   ]);
 </script>
 
-{#if row === 'share'}
+{#if row === 'share' || row === 'link'}
+  {#if row === 'link'}
+    <Button {size} {describedby} onclick={() => void copyLink()}
+      ><Icon name="link" />{t.copyLink}</Button
+    >
+  {/if}
   <Button {size} onclick={() => void send()}><Icon name="share" />{t.share}</Button>
+{:else if row === 'copy'}
+  <Button {size} {describedby} label={t.copyLink} onclick={() => void copyLink()}
+    ><Icon name="link" /></Button
+  >
 {:else}
   {#each menuItems as m (m.label)}
     <button

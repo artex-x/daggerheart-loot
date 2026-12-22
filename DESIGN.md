@@ -471,7 +471,8 @@ full-width element does not invent its own container or its own gutter. From
 1472px the column stays 1440px and centered; a reading surface keeps its measure
 at the column's left edge: the dossier at most 980px (`--dossier-w`), the
 editor's form at most 720px (it bites from about a 1206px window), and the account at
-most 1100px; text inside them keeps its class's measure (The Measure Rule).
+most 1100px; from 1440px the editor's preview takes the rest of the column beside the
+form; text inside them keeps its class's measure (The Measure Rule).
 
 **The Two Breakpoints Rule.** The system has two, and a third step for the header.
 From 761px the brand, the three jobs, the language switch and the account
@@ -492,7 +493,9 @@ side column at the right of the rows from 1000px (owner, 2026-11-06), and the ro
 column is a size container: under 760px of it a row's controls take a line under its
 text. The print page draws one card per row, at most 420px wide, with a bottom dock up to
 760px, and the A4 sheet from 761px. A container step is a component rule, not a system breakpoint. The `viewport` port (`app/src/ports/viewport.ts`) is the one place
-that reads the width in code; CSS reads the same two numbers. Every other media
+that reads the width in code; CSS reads the same two numbers. The port also answers
+`large`, from 1440px, for the editor's dossier preview: a component step, not a system
+breakpoint. Every other media
 query in the code belongs to one component and its own measured problem. Do
 not add another system breakpoint. `/account` signed in uses the 1000px step too:
 one column below it, two from it, in the DOM order of the one column.
@@ -523,9 +526,12 @@ line, so a picked kind adds no line above the first result.
 picture beside the text from 761px and 4:3 above it below, no plate on a page. The
 name is drawn once. The dialog is a sheet at the bottom with a sticky dock up to 760px, not
 sticky in a window shorter than 481px, where two rows would take almost half of the
-height: a component rule, not a breakpoint. «В список», «Поделиться», «Печать» and
+height: a component rule, not a breakpoint. From 1440px the editor's preview is a
+dossier too, with three controls («В список», «Скопировать ссылку», «Поделиться») under
+its link state line. «В список», «Поделиться», «Печать» and
 «Ещё» are the same four labeled controls on every record surface at every width;
-«Изменить» joins for the author. One exception: a roll result holds three controls, no
+«Изменить» joins for the author. Two exceptions. The editor's preview holds its three
+controls at every width. A roll result holds three controls, no
 «Печать», and a plain «В список», because the page's gold primary is the roll; on «Вся
 база» the three are «Перебросить», «В список» and «Ещё», which holds «Поделиться» first,
 because a reroll of one card is the per-card action of a draw. The
@@ -575,7 +581,9 @@ header's controls carry a negative `scroll-margin-top` that cancels the page's `
 **The Same Label Rule.** A label does not change with the width, and a control
 is never only an icon where its label fits: the three jobs keep their labels at
 360px, the signed-out account control keeps «Войти» / "Sign in" at every width,
-and the pin and the help are labeled buttons («Открывать при запуске» /
+the editor's phone bar draws its copy button as an icon, named «Скопировать ссылку»,
+beside the link state line, where the label does not fit at 320px; and the pin and the
+help are labeled buttons («Открывать при запуске» /
 "Open on start", «Справка» / "Help"; the catalog's help is named for its
 panel, «Об этих данных» / "About this data"). Up to 760px the pin and the help
 are items of «Ещё» on the catalog, the roller, `/homebrew`, `/search` and
@@ -780,8 +788,9 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   the contents.
 - **Background:** the plate gradient, a Seam border, the Plate shadow.
 - **Padding:** 13px 15px 14px, with 8px between rows of content.
-- **Layout:** `full` stacks the image above the body, or, as a dossier, sets it
-  beside the text (The Dossier Rule); `face` is a roll
+- **Layout:** `full` stacks the image above the body, or, as a dossier (the record
+  page, the dialog, the editor's preview from 1440px), sets it beside the text (The
+  Dossier Rule); `face` is a roll
   result: the picture 4:3 with a fade, the body drawn over its foot, and the row face,
   96px beside the text, wherever the roll does not sit on one line (The Roll Page
   Rule). Its action row sits under the plate, because a popover cannot leave a

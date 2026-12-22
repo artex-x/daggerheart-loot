@@ -13,8 +13,17 @@ import { canonJson, type HomebrewContent } from '../lib/homebrew.js';
 import { ICONS } from '../lib/icons.js';
 import { fakeCloud, type FakeCloud } from '../ports/fake-cloud.js';
 import { SEED, uuid } from '../ports/fake-cloud-seed.js';
-import { fakeDialog, fakeEnv, memoryRouter, memoryStorage } from '../ports/index.js';
+import {
+  type fakeClipboard,
+  fakeDialog,
+  fakeEnv,
+  type fakeShare,
+  memoryRouter,
+  memoryStorage
+} from '../ports/index.js';
+import type { AppState } from '../state/app.svelte.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
+import { emptyRanges } from '../test/layout.js';
 import {
   ALDER,
   AXE,
@@ -1988,5 +1997,250 @@ describe('the picture', () => {
     expect(read.items.find((i) => i.content.ru === 'Топор Тлеющих Углей мой')?.art).toBe(
       'ci1.webp'
     );
+  });
+});
+
+describe('the link state and the actions', () => {
+  const foot = (): HTMLElement => document.querySelector('.cardpick') as HTMLElement;
+  const line = (): string | undefined => foot().querySelector('.lstate')?.textContent.trim();
+  const actions = (): (string | undefined)[] =>
+    within(foot())
+      .queryAllByRole('button')
+      .map((b) => b.textContent.trim());
+  const copyButton = (): HTMLElement =>
+    within(foot()).getByRole('button', { name: t.copyLink });
+  const clipboard = (app: AppState): string | undefined =>
+    (app.env.clipboard as ReturnType<typeof fakeClipboard>).last.text;
+  const shared = (app: AppState): ReturnType<typeof fakeShare>['last'] =>
+    (app.env.share as ReturnType<typeof fakeShare>).last;
+  const linkOf = (app: AppState, key: string): string => {
+    const it = app.homebrew?.records.find((r) => r.id === key);
+    if (!it) throw new Error(`The store has no record ${key}. Use a seeded key.`);
+    return app.linkToRecord(it);
+  };
+
+  it('tells a new item that its link comes with the save and offers no action', async () => {
+    const { container } = await editor(null);
+    expect(line()).toBe(t.hbLinkNew);
+    expect(foot().querySelector('.lstate')).toHaveClass('unmade');
+    expect(actions()).toEqual([]);
+    expect(container.querySelector('.linkline')).toBeNull();
+    await expectNoA11yViolations(container);
+    cleanup();
+    const narrow = await editor(null, { band: 'narrow' });
+    expect(narrow.container.querySelector('.linkline')).toBeNull();
+  });
+
+  it('copies the stored link of a clean item from the three actions of the card', async () => {
+    const { app, container } = await editor(AXE);
+    expect(line()).toBe(t.hbLinkSaved);
+    expect(actions()).toEqual([t.toList, t.copyLink, t.share]);
+    expect(copyButton()).toHaveAccessibleDescription(t.hbLinkSaved);
+    await userEvent.click(copyButton());
+    expect(clipboard(app)).toBe(linkOf(app, AXE));
+    expect(clipboard(app)).toContain('/h/');
+    await toastSays(t.linkCopied);
+    await expectNoA11yViolations(container);
+  });
+
+  it('warns a dirty form and still copies the stored link, naming the saved version', async () => {
+    const { app, container } = await editor(AXE);
+    const before = linkOf(app, AXE);
+    await userEvent.type(screen.getByLabelText(/Название/), '!');
+    expect(line()).toBe(t.hbLinkUnsaved);
+    expect(foot().querySelector('.lstate')).toHaveClass('unsaved');
+    expect(copyButton()).toHaveAccessibleDescription(t.hbLinkUnsaved);
+    await userEvent.click(copyButton());
+    expect(clipboard(app)).toBe(before);
+    await toastSays(t.hbLinkCopiedSaved);
+    await expectNoA11yViolations(container);
+  });
+
+  it('shares the stored name and link of a dirty form, and copies where no sheet exists', async () => {
+    const { app } = await editor(AXE);
+    const link = linkOf(app, AXE);
+    await userEvent.type(screen.getByLabelText(/Название/), ' черновик');
+    const press = (): Promise<void> =>
+      userEvent.click(within(foot()).getByRole('button', { name: t.share }));
+    await press();
+    await waitFor(() => {
+      expect(shared(app).title).toBe('Топор Тлеющих Углей');
+    });
+    expect(shared(app).url).toBe(link);
+    /* What the port hands the browser ends with the link. */
+    expect(shared(app).sent?.text).toContain(link);
+    expect(shared(app).sent?.text).not.toContain('черновик');
+    vi.spyOn(app.env.share, 'share').mockResolvedValue('unsupported');
+    await press();
+    await toastSays(t.hbLinkCopiedSaved);
+    expect(clipboard(app)).toBe(link);
+  });
+
+  it('turns to saved and offers the actions after the first save of a new item', async () => {
+    const { container } = await editor(null);
+    await userEvent.type(screen.getByLabelText(/Название/), 'Рог');
+    await save();
+    await toastSays('Предмет «Рог» создан');
+    await waitFor(() => {
+      expect(line()).toBe(t.hbLinkSaved);
+    });
+    expect(actions()).toEqual([t.toList, t.copyLink, t.share]);
+    await expectNoA11yViolations(container);
+  });
+
+  /* Holds one write until `release`, so a test can change the form while a save is in flight. */
+  const held = (cloud: FakeCloud, method: 'createItem' | 'updateItem'): (() => void) => {
+    let release = (): void => undefined;
+    const gate = new Promise<void>((r) => (release = r));
+    const real = cloud.homebrew[method].bind(cloud.homebrew) as (
+      ...a: unknown[]
+    ) => Promise<never>;
+    vi.spyOn(cloud.homebrew, method).mockImplementationOnce((...a: unknown[]) =>
+      gate.then(() => real(...a))
+    );
+    return () => {
+      release();
+    };
+  };
+
+  it('keeps what was typed during a save unsaved and asks before leaving', async () => {
+    const { cloud, app, dialog } = await editor(AXE, { answer: false });
+    const release = held(cloud, 'updateItem');
+    await userEvent.type(screen.getByLabelText(/Название/), '!');
+    await save();
+    await userEvent.type(screen.getByLabelText(/Название/), '?');
+    release();
+    await toastSays('Сохранено: «Топор Тлеющих Углей!»');
+    expect((await stored(cloud, AXE))?.ru).toBe('Топор Тлеющих Углей!');
+    expect(screen.getByLabelText(/Название/)).toHaveValue('Топор Тлеющих Углей!?');
+    expect(line()).toBe(t.hbLinkUnsaved);
+    app.go('#/lists');
+    expect(dialog.asked).toEqual([t.leaveUnsaved]);
+    expect(app.hash).toBe('#/homebrew/' + AXE);
+  });
+
+  it('keeps what was typed during the first save of a new item unsaved', async () => {
+    const { cloud, app, dialog } = await editor(null, { answer: false });
+    const release = held(cloud, 'createItem');
+    await userEvent.type(screen.getByLabelText(/Название/), 'Рог');
+    await save();
+    await userEvent.type(screen.getByLabelText(/Название/), ' тура');
+    release();
+    await toastSays('Предмет «Рог» создан');
+    await waitFor(() => {
+      expect(line()).toBe(t.hbLinkUnsaved);
+    });
+    expect(dialog.asked).toEqual([]);
+    app.go('#/lists');
+    expect(dialog.asked).toEqual([t.leaveUnsaved]);
+  });
+
+  it('keeps a picture choice made during a save for the next save', async () => {
+    const { cloud } = await editor(AXE);
+    const release = held(cloud, 'updateItem');
+    await userEvent.type(screen.getByLabelText(/Название/), '!');
+    await save();
+    await userEvent.click(screen.getByRole('button', { name: t.hbArtRemove }));
+    release();
+    await toastSays(/^Сохранено/);
+    expect(line()).toBe(t.hbLinkUnsaved);
+    expect(screen.getByRole('button', { name: t.hbArtChoose })).toBeInTheDocument();
+  });
+
+  it('draws no line and no action for an item deleted elsewhere', async () => {
+    const { cloud, store, container } = await editor(RING);
+    await userEvent.type(screen.getByLabelText(/Название/), ' мой');
+    const read = (await cloud.homebrew.load()) as {
+      ok: true;
+      items: { key: string; id: string }[];
+    };
+    await cloud.homebrew.removeItem(read.items.find((i) => i.key === RING)!.id);
+    await store.read();
+    expect(await screen.findByText(t.hbGone, BOX)).toBeInTheDocument();
+    expect(foot()).toBeNull();
+    await expectNoA11yViolations(container);
+  });
+
+  it('keeps the actions enabled under the conflict banner', async () => {
+    const { cloud, container } = await editor(AXE);
+    const read = (await cloud.homebrew.load()) as {
+      ok: true;
+      items: { key: string; id: string; content: HomebrewContent; book_id: string | null }[];
+    };
+    const axe = read.items.find((i) => i.key === AXE)!;
+    await cloud.homebrew.updateItem(
+      axe.id,
+      { content: { ...axe.content, ru: 'Чужое' }, book_id: axe.book_id },
+      null
+    );
+    await userEvent.type(screen.getByLabelText(/Название/), '!');
+    await save();
+    expect(await screen.findByText(t.hbConflict, BOX)).toBeInTheDocument();
+    for (const b of within(foot()).getAllByRole('button')) expect(b).toBeEnabled();
+    expect(actions()).toHaveLength(3);
+    await expectNoA11yViolations(container);
+  });
+
+  it('starts the phone bar with the line and the icon copy button, and the sheet draws the foot', async () => {
+    const { app, container } = await editor(AXE, { band: 'narrow' });
+    const bar = container.querySelector('.ebar') as HTMLElement;
+    const first = bar.firstElementChild as HTMLElement;
+    expect(first).toHaveClass('linkline');
+    expect(first.querySelector('.lstate')).toHaveTextContent(t.hbLinkSaved);
+    const copy = within(first).getByRole('button', { name: t.copyLink });
+    expect(copy.textContent.trim()).toBe('');
+    expect(copy).toHaveAccessibleDescription(t.hbLinkSaved);
+    await userEvent.click(copy);
+    expect(clipboard(app)).toBe(linkOf(app, AXE));
+    await expectNoA11yViolations(container);
+    await userEvent.click(screen.getByRole('button', { name: t.hbPreview }));
+    await waitFor(() => {
+      expect(foot()).not.toBeNull();
+    });
+    expect(line()).toBe(t.hbLinkSaved);
+    expect(actions()).toEqual([t.toList, t.copyLink, t.share]);
+  });
+
+  it('draws the preview as a dossier from 1440 px only', async () => {
+    const card = (): Element | null => document.querySelector('.preview .card');
+    await editor(AXE);
+    expect(card()).not.toHaveClass('dossier');
+    cleanup();
+    const { container } = await editor(AXE, { large: true });
+    expect(card()).toHaveClass('dossier');
+    expect(actions()).toEqual([t.toList, t.copyLink, t.share]);
+    await expectNoA11yViolations(container);
+  });
+
+  it('speaks the interface language in the foot and the bar, whatever the text language', async () => {
+    const en = dict('en');
+    const lang = (el: Element | null): string | null =>
+      el?.closest('[lang]')?.getAttribute('lang') ?? null;
+    await editor(AXE, { lang: 'en' });
+    await press(en.hbTextLang, 'RU');
+    expect(line()).toBe(en.hbLinkSaved);
+    expect(lang(foot().querySelector('.lstate'))).toBe('en');
+    await userEvent.type(screen.getByLabelText(/Name/), '!');
+    expect(line()).toBe(en.hbLinkUnsaved);
+    await userEvent.click(within(foot()).getByRole('button', { name: en.copyLink }));
+    await toastSays(en.hbLinkCopiedSaved);
+    cleanup();
+    await editor(null, { lang: 'en' });
+    expect(line()).toBe(en.hbLinkNew);
+    cleanup();
+    const { container } = await editor(AXE, { lang: 'en', band: 'narrow' });
+    const bar = container.querySelector('.linkline') as HTMLElement;
+    expect(bar).toHaveTextContent(en.hbLinkSaved);
+    expect(within(bar).getByRole('button', { name: en.copyLink })).toBeInTheDocument();
+    await expectNoA11yViolations(container);
+  });
+
+  it('draws no line and no action in the print view', async () => {
+    emptyRanges();
+    await editor(AXE);
+    await press(t.hbPreviewShow, t.hbPreviewPrint);
+    expect(document.querySelector('.preview .lstate')).toBeNull();
+    expect(screen.queryByRole('button', { name: t.copyLink })).toBeNull();
+    expect(screen.queryByRole('button', { name: t.share })).toBeNull();
   });
 });

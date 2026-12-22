@@ -269,7 +269,10 @@ export type Band = 'narrow' | 'mid' | 'wide';
 export interface ViewportPort {
   /** Returns the band the window is in now. */
   band(): Band;
-  /** Calls `cb` with the new band on each change; returns the unsubscribe. */
+  /** Returns true from 1440 px, a component step above the bands. */
+  large(): boolean;
+  /** Calls `cb` with the new band on each change, a `large` change too; returns the
+   *  unsubscribe. */
   onchange(cb: (band: Band) => void): () => void;
 }
 

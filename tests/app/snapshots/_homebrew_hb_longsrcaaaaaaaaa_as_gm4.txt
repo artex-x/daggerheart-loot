@@ -73,7 +73,10 @@ RootWebArea "Фляга туманов - Генератор лута Daggerheart
     StaticText "МАСТЕРСКАЯ СТАРОГО ОРУЖЕЙНИКА ИЗ ДОЛИНЫ ТУМАНОВ ЗА ПЕРЕВАЛОМ У С..." [namelen=85 namehash=1aec063f]
     heading "Фляга туманов" [level=2]
     StaticText "Туман из фляги скрывает вас до конца сцены."
+    StaticText "Сохранено"
     button "В список" [expanded=false]
+    button "Скопировать ссылку" [description=Сохранено]
+    button "Поделиться"
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -112,10 +115,12 @@ daggerheart.com
 НетПылающие близнецыУбранство Святого+ Новый комплект...
 Новая карта правил
 Нумерованный список
+Поделиться
 Поиск
 Получается из
 Предмет
 Расходник
+Скопировать ссылку
 Снаряжение
 Сохранить
 Список
@@ -197,7 +202,10 @@ RootWebArea "Mist Flask - Daggerheart Loot Generator" [url=/en/homebrew/hb_longs
     StaticText "МАСТЕРСКАЯ СТАРОГО ОРУЖЕЙНИКА ИЗ ДОЛИНЫ ТУМАНОВ ЗА ПЕРЕВАЛОМ У С..." [namelen=85 namehash=1aec063f]
     heading "Фляга туманов" [level=2]
     StaticText "Туман из фляги скрывает вас до конца сцены."
+    StaticText "Saved"
     button "Add to list" [expanded=false]
+    button "Copy link" [description=Saved]
+    button "Share"
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -221,6 +229,7 @@ Bulleted list
 Choose a file
 Choose from items
 Consumable
+Copy link
 Delete
 EN
 Equipment
@@ -244,6 +253,7 @@ Roll
 Rule cards
 Save
 Search
+Share
 Skip to content
 Table
 Tables

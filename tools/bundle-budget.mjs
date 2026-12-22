@@ -43,16 +43,18 @@ const code = walk(DIST).filter(
    (CI run 49887641229, the session-end hold; the limit is 352), 352.5 kB on 2026-12-17
    (the test project's real values, the stale-tab line and the gated account client; the
    limit is 353), 353.0 kB on 2026-12-21 (placeholder values, the Grandam's Bags help and
-   dictionary; the limit is 354) - while the unconfigured one `check:built` measures, 275.0 kB on
+   dictionary; the limit is 354), 354.0 kB on 2026-12-22 (CI run 51054114239, the editor's link
+   state and actions; the limit is 355) - while the unconfigured one `check:built` measures, 275.0 kB on
    2026-11-11, 278.9 kB on 2026-11-13 (the consent page and the connected apps) and 279.0 kB
    on 2026-11-17 (the account page's link to the AI page), 280.3 kB on 2026-11-19 (the take count's two steps) and 285.3 kB on 2026-11-25 (the add sheet of task 73; the limit is 286) and 286.4 kB on 2026-12-02 (the Formidable Flasks family picker and help; the limit is 287) and 291.4 kB on 2026-12-09 (the «Вся база» roll mode; the limit is 292) and 292.9 kB on 2026-12-16 (the session-end hold;
-   the limit is 293) and 293.3 kB on 2026-12-17 (the stale-tab line; the limit is 294) and 293.7 kB on 2026-12-21 (the Grandam's Bags help), must stay under 294. A batch whose total passes a
+   the limit is 293) and 293.3 kB on 2026-12-17 (the stale-tab line; the limit is 294) and 293.7 kB on 2026-12-21 (the Grandam's Bags help) and 294.7 kB on 2026-12-22 (the editor's link state and
+   actions; the limit is 295), must stay under 295. A batch whose total passes a
    budget raises it to its measured total rounded up to the next whole kB, never past
    370 configured and 300 unconfigured (owner, 2026-11-04; 2026-12-10 confirmed by the owner; decisions
    "The configured bundle ceiling rises to 370 kB" and "The unconfigured bundle
    ceiling rises to 300 kB"). */
 const withAccount = code.some((f) => /[\\/]assets[\\/]supabase-[^\\/]*\.js$/.test(f));
-const BUDGET_KB = withAccount ? 354 : 294; // gzip, code only
+const BUDGET_KB = withAccount ? 355 : 295; // gzip, code only
 const WHICH = withAccount ? 'with the account client chunk' : 'no account client chunk';
 
 let total = 0;

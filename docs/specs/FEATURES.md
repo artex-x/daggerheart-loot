@@ -1781,7 +1781,8 @@ address kept, and no add-to-list control is drawn.
   «Скопировать ссылку» copies it and «Поделиться» carries it, in the language
   on screen (`https://daggerheart-loot.pages.dev/h/<uuid>?v=<v>`, `/en/h/` in
   English; `CONTRACTS.md` section 5), and a build with no preview host hands
-  out the item address `<site>[en/]#/h/<uuid>`. While
+  out the item address `<site>[en/]#/h/<uuid>`. The editor's preview and bar
+  copy and share the same link. While
   the author's items fail to load, the page keeps the heading «Не получилось
   загрузить ваши предметы» over the alert «Не получилось загрузить ваши
   предметы.» and a primary «Повторить», not the not-found page.
@@ -2427,22 +2428,40 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   and focuses the set's
   button. The card follows «Вид» and «Тип снаряжения» at once: the type's badge
   and glyph draw with no tier. It draws no stat block until a tier is chosen: a
-  tier is never shown that the author did not choose. The card of a saved item has
-  «В список»: it adds the stored item as a link, so unsaved
-  edits reach the list with «Сохранить»; a new item has none before its
-  first save. The type and the weapon values stay in the form while another
-  kind or type is chosen.
+  tier is never shown that the author did not choose. The type and the weapon
+  values stay in the form while another kind or type is chosen.
+  The foot of the screen card, in the column and in the sheet, holds a link state
+  line, a dot and a text, in the interface language: a new item reads «Ссылка
+  появится после сохранения» / "Save the item to get its link" (muted dot), a
+  stored item with a clean form «Сохранено» / "Saved" (green dot), a dirty one «Не
+  сохранено: по ссылке видна прежняя версия» / "Not saved: the link shows the
+  previous version" (gold dot and gold text). Under the line a stored item has, in
+  this order, «В список», «Скопировать ссылку» and «Поделиться»; a new item has
+  none before its first save. Up to 760 px the sticky bar of a stored item starts
+  with the line and an icon-only copy button, 44x44, named «Скопировать ссылку».
+  All of them take the stored item, never the form: «В список» adds it as a link,
+  so unsaved edits reach the list with «Сохранить», and the copy and the share
+  hand out its preview link and stored text ("Records"). No press saves: a
+  clipboard call after an await loses the user gesture on Safari. The copy
+  toast reads «Ссылка скопирована»; for a dirty form «Ссылка скопирована: по ней
+  видна сохранённая версия» / "Link copied: it shows the saved version". The
+  actions stay enabled while the form is dirty, saving or in conflict; under the
+  «gone» banner there is no line and no action. From 1440 px the preview takes
+  the rest of the row and its screen card is a dossier (DESIGN.md, "The Dossier
+  Rule"); below that, from 800 px, its picture is as tall as the window less
+  560 px, from 240 to 420 px, so the
+  actions show at 1280x800 without scrolling the column (owner, 2026-12-22).
 - **The print view**: above the card, «Показать карточку» / "Show the card"
   with «На экране» / "On screen" (pressed at each mount) and «На печати» /
   "In print". «На печати» draws the print card ("Print") at the preview
   column's width, at most 420 px (the column is 340 px from 800 px and 420 px
-  from 1100 px; under 800 px the content width; from 1100 px the form beside it is at most
-  720 px): the cell is 63x88 mm or 44x63
+  from 1100 px, the rest of the row from 1440 px; under 800 px the content width; from
+  1100 px the form beside it is at most 720 px), centered: the cell is 63x88 mm or 44x63
   mm times a scale cut to two decimals, and the card multiplies every `mm` and
   `pt` value of its stylesheet by it (the rest is in `cqw`), never a transform,
   so the fit and the clip verdict are the print page's. It keeps the set line
   and the text language of the form, in place of the screen card and its
-  «В список». The print bar's two switches sit beside the view
+  foot. The print bar's two switches sit beside the view
   switch and are its visit pick: a pick here is the print page's, and the
   reverse; the editor draws no note about the default. The switches wrap and
   speak the interface language. While the print card still cuts off text
@@ -2564,7 +2583,8 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   which would say that a save is undone. A refusal line under the buttons redraws in the
   language on screen after a switch. A new item's save replaces the address with
   `#/homebrew/<key>` and keeps the form and the focus; an edit writes over
-  the revision the form loaded. A create toasts «Предмет «%s» создан», an
+  the revision the form loaded. The form stays editable during a save: a change or
+  a picture chosen then stays unsaved, and the form stays dirty. A create toasts «Предмет «%s» создан», an
   edit «Сохранено: «%s»». The limit
   draws «Не сохранено. Достигнут предел своих предметов: N. ...» under the
   buttons, a lost network «Не получилось сохранить. Проверьте соединение и

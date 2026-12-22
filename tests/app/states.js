@@ -5530,7 +5530,9 @@ async function homebrewHeadAndBar() {
 
 /** 92. The editor (docs/specs/FEATURES.md, "The editor"): the three groups, no «?» and no star,
  *  the sticky bar and the preview sheet up to 760 px, the stored item's bar at 320 px, the
- *  pairs from 1000 px, the sticky column from 800 px, the long name, one message per field. */
+ *  pairs from 1000 px, the sticky column from 800 px, the long name, one message per field, the
+ *  preview's actions in view at 1280x800, the dossier preview from 1440 px and the bar's link
+ *  line up to 760 px. */
 async function editorLayoutAndSheet() {
   const at = '92 (the editor): ';
   for (const lang of ['ru', 'en']) {
@@ -5577,7 +5579,7 @@ async function editorLayoutAndSheet() {
               bar.pos === 'sticky' && bar.bottom === bar.h && bar.inside,
               where + 'the bar - ' + JSON.stringify(bar)
             );
-            ok(bar.n === (hash.endsWith('new') ? 2 : 3), where + 'the bar holds ' + bar.n);
+            ok(bar.n === (hash.endsWith('new') ? 2 : 4), where + 'the bar holds ' + bar.n);
             ok(m.cards === 0, where + 'a card behind the sheet');
             await d.press(w('Предпросмотр', 'Preview'));
             const inSheet = await page.$$eval('dialog[open] .card', (c) => c.length);
@@ -5586,7 +5588,10 @@ async function editorLayoutAndSheet() {
             await d.settle();
             ok(
               await page.evaluate(
-                () => document.activeElement === document.querySelectorAll('.ebar .btn')[1]
+                (name) =>
+                  !!document.activeElement?.closest('.ebar') &&
+                  document.activeElement.textContent.trim() === name,
+                w('Предпросмотр', 'Preview')
               ),
               where + 'the sheet did not return the focus'
             );
@@ -5604,7 +5609,7 @@ async function editorLayoutAndSheet() {
     }
   }
 
-  /* The three buttons of a stored item at 320 in RU, the longest bar: inside the bar's own
+  /* The four buttons of a stored item at 320 in RU, the longest bar: inside the bar's own
      box, not only the window, and no word cut. */
   {
     const { ctx, page, d } = await fresh({ width: 320, height: 568 });
@@ -5628,11 +5633,117 @@ async function editorLayoutAndSheet() {
         };
       });
       ok(
-        bar.n === 3 && bar.inside && !bar.cut && !bar.sideways,
+        bar.n === 4 && bar.inside && !bar.cut && !bar.sideways,
         at + '320 ru: the bar of a stored item - ' + JSON.stringify(bar)
       );
     } finally {
       await ctx.close();
+    }
+  }
+
+  /* The seeded axe shows its actions with no scroll of the sticky preview column. */
+  {
+    const { ctx, page, d } = await fresh({ width: 1280, height: 800 });
+    try {
+      await d.open('#/homebrew/hb_emberaxeaaaaaaaa', { as: 'gm1' });
+      await waitIn(page, () => !!document.querySelector('.preview .cardpick'));
+      await d.settle();
+      const m = await page.evaluate(() => {
+        const col = document.querySelector('.preview');
+        const box = col.getBoundingClientRect();
+        const foot = col.querySelector('.cardpick').getBoundingClientRect();
+        return {
+          foot: Math.round(foot.bottom),
+          col: Math.round(box.bottom),
+          scrolled: col.scrollTop,
+          picture: Math.round(col.querySelector('.card-media').getBoundingClientRect().height)
+        };
+      });
+      fs.writeSync(1, '  editor: 1280x800 ru: ' + JSON.stringify(m) + '\n');
+      ok(
+        m.foot <= m.col && m.scrolled === 0,
+        at + '1280x800: the actions are below the preview column - ' + JSON.stringify(m)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+
+  for (const width of [1439, 1600]) {
+    const where = at + width + ': ';
+    const { ctx, page, d } = await fresh({ width, height: 900 });
+    try {
+      await d.open('#/homebrew/hb_emberaxeaaaaaaaa', { as: 'gm1' });
+      await waitIn(page, () => !!document.querySelector('.preview .cardpick'));
+      await d.settle();
+      const m = await page.evaluate(() => {
+        const col = document.querySelector('.preview');
+        const card = col.querySelector('.card');
+        return {
+          col: col.getBoundingClientRect().width,
+          dossier: card.classList.contains('dossier'),
+          picture: card.querySelector('.card-media').getBoundingClientRect().right,
+          body: card.querySelector('.card-body').getBoundingClientRect().left
+        };
+      });
+      if (width === 1439) ok(!m.dossier, where + 'a dossier below 1440 - ' + JSON.stringify(m));
+      else
+        ok(
+          m.dossier && m.picture <= m.body && m.col > 420,
+          where + 'the preview is not a dossier - ' + JSON.stringify(m)
+        );
+    } finally {
+      await ctx.close();
+    }
+  }
+
+  /* The bar of a dirty stored item: its link line, the icon button, the scroll padding and
+     the toast over the bar. */
+  for (const lang of ['ru', 'en']) {
+    for (const [width, height] of [
+      [320, 568],
+      [360, 640],
+      [760, 900]
+    ]) {
+      const where = at + 'bar ' + width + ' ' + lang + ': ';
+      const { ctx, page, d } = await fresh({ width, height, lang });
+      try {
+        await d.open('#/homebrew/hb_emberaxeaaaaaaaa', { as: 'gm1', lang });
+        await waitIn(page, () => !!document.querySelector('.ebar .linkline'));
+        await d.type(lang === 'ru' ? 'Описание' : 'Description', 'Новая строка');
+        await d.settle();
+        const m = await page.evaluate(() => {
+          const el = document.querySelector('.ebar');
+          const copy = el.querySelector('.linkline .btn').getBoundingClientRect();
+          return {
+            copy: [Math.round(copy.width), Math.round(copy.height)],
+            cut: [...el.querySelectorAll('.btn')].some((b) => b.scrollWidth > b.clientWidth),
+            sideways:
+              document.documentElement.scrollWidth > document.documentElement.clientWidth,
+            bar: el.getBoundingClientRect().height,
+            pad: parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom)
+          };
+        });
+        ok(
+          m.copy[0] === 44 && m.copy[1] === 44,
+          where + 'the copy button is ' + m.copy.join('x')
+        );
+        ok(!m.cut && !m.sideways, where + 'a button cut or a sideways scroll');
+        ok(
+          Math.abs(m.pad - m.bar) <= 1,
+          where + 'the scroll padding ' + m.pad + ' for a ' + m.bar + ' px bar'
+        );
+        await page.click('.ebar .linkline .btn');
+        await waitIn(page, () => !!document.querySelector('.toast')?.textContent.trim());
+        await d.settle();
+        const t = await page.evaluate(() => ({
+          toast: document.querySelector('.toast').getBoundingClientRect().bottom,
+          bar: document.querySelector('.ebar').getBoundingClientRect().top
+        }));
+        ok(t.toast <= t.bar + 0.5, where + 'the toast covers the bar - ' + JSON.stringify(t));
+      } finally {
+        await ctx.close();
+      }
     }
   }
 
@@ -7508,7 +7619,7 @@ function measureWide() {
     /* Not the dialog's card, which is centered in the window by design; and the form's panel,
        since the form sits inside the panel's padding. */
     dossierL: [...document.querySelectorAll('.card.dossier')]
-      .filter((e) => !e.closest('dialog'))
+      .filter((e) => !e.closest('dialog, .preview'))
       .map((e) => e.getBoundingClientRect().left),
     formL: [...document.querySelectorAll('.hbform')].map(
       (e) => e.parentElement.getBoundingClientRect().left
@@ -7638,9 +7749,11 @@ async function pageColumnOnWideWindows() {
         m.form.every((w) => w <= 720.5),
         where + 'the editor form is wider than 720 px'
       );
+      /* From 1440 px the preview takes the column less the 720 px form and the gap. */
+      const want = width >= 1440 ? m.mainW - 720 - 18 : 420;
       ok(
-        m.preview.every((w) => Math.abs(w - 420) <= 1),
-        where + 'the preview is not 420 px'
+        m.preview.every((w) => Math.abs(w - want) <= 1),
+        where + 'the preview is ' + m.preview.join('/') + ' px, not ' + want
       );
       ok(
         m.account.every((w) => w <= 1100.5),
@@ -11459,9 +11572,14 @@ async function stickyColumnsFit() {
         where + 'at scroll ' + y + ' the last section is out of reach - ' + JSON.stringify(m)
       );
       await page.mouse.move(m.x, m.y);
-      await page.mouse.wheel({ deltaY: 300 });
-      await new Promise((r) => setTimeout(r, 400));
-      const moved = await page.evaluate(() => scrollY);
+      /* A fractional content height leaves under 1 px that `scrollTop` cannot reach, and
+         Chrome spends a whole wheel on it (measured 2026-12-22): a second wheel is allowed. */
+      let moved = m.before;
+      for (let i = 0; i < 2 && moved <= m.before; i++) {
+        await page.mouse.wheel({ deltaY: 300 });
+        await new Promise((r) => setTimeout(r, 400));
+        moved = await page.evaluate(() => scrollY);
+      }
       ok(
         moved > m.before,
         where + 'at scroll ' + y + ' the wheel at the end did not move the page - ' + moved

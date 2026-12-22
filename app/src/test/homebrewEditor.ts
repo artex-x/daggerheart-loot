@@ -58,6 +58,8 @@ export async function editor(
     media?: FakeMedia;
     /* The layout band; wide by default. */
     band?: Band;
+    /* From 1440 px; false by default. */
+    large?: boolean;
     /* The fonts port; answers at once by default. */
     fonts?: FontsPort;
   } = {}
@@ -73,7 +75,8 @@ export async function editor(
   const storage = memoryStorage(opts.lang ? { 'dhloot.lang.v1': opts.lang } : {});
   const data = opts.real ? { data: fakeData(REAL) } : {};
   const media = opts.media ?? fakeMedia();
-  const viewport = opts.band ? { viewport: fakeViewport(opts.band) } : {};
+  const viewport =
+    opts.band || opts.large ? { viewport: fakeViewport(opts.band ?? 'wide', opts.large) } : {};
   const fonts = opts.fonts ? { fonts: opts.fonts } : {};
   const app = new AppState(
     fakeEnv({ cloud, router, dialog, page, storage, media, ...data, ...viewport, ...fonts })

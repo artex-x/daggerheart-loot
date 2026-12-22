@@ -107,6 +107,8 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
           option "Холодное оружие" [selected=true]
           option "+ Новый раздел..." [selected=false]
       DisclosureTriangle "Связи" [expanded=false]
+      StaticText "Сохранено"
+      button "Скопировать ссылку" [description=Сохранено]
       button "Сохранить"
       button "Предпросмотр"
       button "Ещё" [expanded=true haspopup=menu]
@@ -176,6 +178,7 @@ daggerheart.com
 Проворность
 Расходник
 Сила
+Скопировать ссылку
 Снаряжение
 Сохранить
 Список
@@ -297,6 +300,8 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
           option "Blades" [selected=true]
           option "+ New section..." [selected=false]
       DisclosureTriangle "Relations" [expanded=false]
+      StaticText "Saved"
+      button "Copy link" [description=Saved]
       button "Save"
       button "Preview"
       button "More" [expanded=true haspopup=menu]
@@ -328,6 +333,7 @@ Both
 Bulleted list
 Close
 Consumable
+Copy link
 Delete
 Died4d6d8d10d12d20
 EN

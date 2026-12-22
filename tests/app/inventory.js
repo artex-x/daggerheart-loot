@@ -5086,6 +5086,38 @@ const STATES = [
       await d.click('EN', 1);
     }
   },
+  /* The link state and the stored item's actions on an unsaved form (docs/specs/FEATURES.md,
+     "Homebrew"). */
+  {
+    id: '#/homebrew/' + HB_AXE + ' ~ unsaved 1600 as gm1',
+    route: '#/homebrew/' + HB_AXE,
+    as: 'gm1',
+    width: 1600,
+    why: '«Описание» typed, not saved: under the dossier preview (picture beside the text) the gold line «Не сохранено: по ссылке видна прежняя версия» with its gold dot, then «В список», «Скопировать ссылку», «Поделиться»',
+    enter: async (d) => {
+      await d.type('Описание', 'Новая строка');
+    }
+  },
+  {
+    id: '#/homebrew/' + HB_AXE + ' ~ unsaved 1100 as gm1',
+    route: '#/homebrew/' + HB_AXE,
+    as: 'gm1',
+    width: 1100,
+    why: '«Описание» typed, not saved: at the foot of the plate card the gold line «Не сохранено: по ссылке видна прежняя версия» with its gold dot, then «В список», «Скопировать ссылку», «Поделиться»',
+    enter: async (d) => {
+      await d.type('Описание', 'Новая строка');
+    }
+  },
+  {
+    id: '#/homebrew/' + HB_AXE + ' ~ unsaved narrow as gm1',
+    route: '#/homebrew/' + HB_AXE,
+    as: 'gm1',
+    width: 360,
+    why: '«Описание» typed, not saved: the sticky bar starts with the gold line «Не сохранено: по ссылке видна прежняя версия», its gold dot and the icon-only copy button, above «Сохранить», «Предпросмотр» and «Ещё»',
+    enter: async (d) => {
+      await d.type('Описание', 'Новая строка');
+    }
+  },
   {
     id: '#/homebrew/rules ~ new card preview as gm1',
     route: '#/homebrew/rules',

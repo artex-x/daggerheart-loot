@@ -1044,6 +1044,10 @@ describe('the layout band', () => {
     app.start();
     viewport.set('mid');
     expect(app.band).toBe('mid');
+    expect(app.large).toBe(false);
+    viewport.set('wide', true);
+    expect(app.large).toBe(true);
+    viewport.set('mid', false);
     app.stop();
     viewport.set('wide');
     expect(app.band).toBe('mid');

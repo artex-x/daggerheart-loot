@@ -134,7 +134,7 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
     button "На экране" [pressed=true]
     button "На печати" [pressed=false]
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
-    ... StaticText x22 of 26 same-shape siblings elided
+    ... StaticText x23 of 27 same-shape siblings elided
     heading "Топор Тлеющих Углей" [level=2]
     button "Палаш" [description=Палаш]
     button "Улучшенный Палаш" [description=Улучшенный Палаш]
@@ -144,11 +144,13 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
     link "Длинный Меч" [url=/i/q2]
     link "Уголёк" [url=/i/dve19]
     link "Искра" [url=/i/dve20]
-    StaticText "Пылает"
     StaticText ", она должна отметить 1 Рану во время своей активации."
     DisclosureTriangle "Клеймо Ольхи СВОЙСТВО ОРУЖИЯ" [expanded=false]
     DisclosureTriangle "Медленный ОГРОМНАЯ ЗЕЛЁНАЯ СЛИЗЬ · СВОЙСТВО ПРОТИВНИКА · ПАССИВН..." [expanded=false namelen=66 namehash=48799063]
+    StaticText "Не сохранено: по ссылке видна прежняя версия"
     button "В список" [expanded=false]
+    button "Скопировать ссылку" [description=Не сохранено: по ссылке видна прежняя версия]
+    button "Поделиться"
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -212,6 +214,7 @@ daggerheart.com
 Очень далеко
 Палаш
 Первоклассный Спальный Мешок
+Поделиться
 Поиск
 Получается из
 Предмет
@@ -219,6 +222,7 @@ daggerheart.com
 Продвинутый Палаш
 Расходник
 Сила
+Скопировать ссылку
 Снаряжение
 Сохранить
 Список
@@ -374,7 +378,7 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
     button "On screen" [pressed=true]
     button "In print" [pressed=false]
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
-    ... StaticText x22 of 26 same-shape siblings elided
+    ... StaticText x23 of 27 same-shape siblings elided
     heading "Топор Тлеющих Углей" [level=2]
     button "Палаш" [description=Палаш]
     button "Улучшенный Палаш" [description=Улучшенный Палаш]
@@ -384,11 +388,13 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
     link "Длинный Меч" [url=/i/en/q2]
     link "Уголёк" [url=/i/en/dve19]
     link "Искра" [url=/i/en/dve20]
-    StaticText "Пылает"
     StaticText ", она должна отметить 1 Рану во время своей активации."
     DisclosureTriangle "Клеймо Ольхи СВОЙСТВО ОРУЖИЯ" [expanded=false]
     DisclosureTriangle "Медленный ОГРОМНАЯ ЗЕЛЁНАЯ СЛИЗЬ · СВОЙСТВО ПРОТИВНИКА · ПАССИВН..." [expanded=false namelen=66 namehash=48799063]
+    StaticText "Not saved: the link shows the previous version"
     button "Add to list" [expanded=false]
+    button "Copy link" [description=Not saved: the link shows the previous version]
+    button "Share"
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -415,6 +421,7 @@ Both
 Bulleted list
 Close
 Consumable
+Copy link
 Delete
 Died4d6d8d10d12d20
 EN
@@ -460,6 +467,7 @@ Save
 Search
 Second stat set
 Secondary weapon
+Share
 Skip to content
 Spellcast
 Strength

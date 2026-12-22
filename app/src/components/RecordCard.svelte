@@ -58,8 +58,9 @@
      * heading of it.
      */
     variant?: 'full' | 'face';
-    /** The record page and the dialog: no plate, the picture beside the text from 761 px
-     *  and 4:3 above it below (DESIGN.md, "The Dossier Rule"). */
+    /** The record page, the dialog and the editor's preview from 1440 px: no plate, the
+     *  picture beside the text from 761 px and 4:3 above it below (DESIGN.md, "The Dossier
+     *  Rule"). */
     dossier?: boolean;
     /** `h1` where the card is the page. */
     heading?: 'h1' | 'h2';
