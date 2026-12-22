@@ -1,0 +1,9 @@
+# 2026-12-21 - Grandam's Bags is source gb, one flat pool of 24
+
+- Task: `grandams-bags` (owner, 2026-12-17: the recommended options; the slug and the index budget are defaults that the owner has not confirmed).
+- Decision: one source `gb`, ids gb1-gb24, the roll is the printed d24 number, one flat list with no sections. The short name "Grandam's Bags" is the label in both languages and the frozen `source` value; "Grandam's Bags of Magic, Mischief and Merriment" stands on the product link and in the credits. The URL id is `grandams_bags`, as `arazos_artifacts` for "The Guide to Arazo's Artifacts".
+- Decision: the text is the item card's feature, the fuller of the two prints, plus the description sentences that state a rule (`gb3`, `gb9`); no poem and no flavor. No rule cards: Frostbitten is defined in the text of `gb1`.
+- Decision: the two weapons (`gb1` tier 1, `gb21` tier 2) stand in the weapon table too, with printed stats; `gb21` deals physical d6+3, as its card says and its table does not. The printed tier of the other 22 entries is not shipped, so the whole-catalog draw fits them to every tier from 1 to 4.
+- Decision: print errors are fixed: "Mistletoe" for "Missletoe", "Toy Soldier" (the table and the card text; the card title says "Tin Soldier"), "Flask of Comfort" for "Comort"; `gb8` keeps its six results as a list, without its copied "Comforting" label, and "PC's" is "PCs".
+- Decision: `INDEX_BUDGET` of `catalog-index.csv` rises from 196608 to 200000 bytes (`docs/specs/CONTRACTS.md` section 4); the `llms.txt` words "under 200 KB" stay true. The next source needs a larger number or a new file name.
+- Rejected: the full name as the label and the URL id (too long for a chip, a tab and a badge); the short table summaries as the text (they lose rules); a printed tier chip on the 22 entries (as Mighty Treasures); magic damage on `gb21` (the card wins over the table); a new index file name now (a break for every reader, for 1.1 kB).

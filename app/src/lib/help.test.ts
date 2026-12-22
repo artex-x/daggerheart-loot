@@ -21,7 +21,8 @@ const SECTIONS = [
   'vh',
   'fa',
   'ff',
-  'mt'
+  'mt',
+  'gb'
 ];
 
 /** What one part reads as, so a paragraph can be compared as plain text. */
@@ -118,6 +119,7 @@ describe('the help for a section', () => {
       fa: ['Об этой книге', 'About this book'],
       ff: ['Об этой книге', 'About this book'],
       mt: ['Об этой книге', 'About this book'],
+      gb: ['Об этой книге', 'About this book'],
       community: ['Об этих предметах', 'About these items']
     };
     for (const section of SECTIONS) {
@@ -197,6 +199,25 @@ describe('the help for a section', () => {
     expect(textOf(helpFor('mt', 'en'), 1)).not.toContain('split by volume');
     expect(textOf(helpFor('mt', 'ru'), 2)).toContain('карточек правил у книги нет');
     expect(textOf(helpFor('mt', 'en'), 2)).toContain('the book has no rule cards');
+  });
+
+  it("links the product page of Grandam's Bags and counts its 24 entries", () => {
+    for (const lang of LANGS) {
+      expect(linksOf(helpFor('gb', lang))).toEqual([
+        {
+          href: 'https://heartofdaggers.com/products/grandams-bags-of-magic-mischief-and-merriment/',
+          label: "Grandam's Bags of Magic, Mischief and Merriment"
+        }
+      ]);
+    }
+    expect(textOf(helpFor('gb', 'ru'), 0)).toContain(
+      '24 позиций книги - 18 предметов, 4 расходника и 2 единицы оружия'
+    );
+    expect(textOf(helpFor('gb', 'en'), 0)).toContain(
+      '24 entries - 18 items, 4 consumables and 2 weapons'
+    );
+    expect(textOf(helpFor('gb', 'ru'), 2)).toContain('карточек правил у книги нет');
+    expect(textOf(helpFor('gb', 'en'), 2)).toContain('the book has no rule cards');
   });
 
   it('counts the roll pool of Arazo and Pistolheart and sends the other tiers to the card', () => {

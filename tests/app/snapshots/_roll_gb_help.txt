@@ -1,0 +1,167 @@
+# #/roll/gb ~ help
+# route: #/roll/grandams_bags
+# why: the help panel, unfolded: the counts by kind, no rule cards, one product link
+
+## ru :: tree
+RootWebArea "Grandam's Bags - Генератор лута Daggerheart" [url=/roll/grandams_bags]
+  link "К содержимому" [url=/roll/grandams_bags#main]
+  banner ""
+    link "Лут DAGGERHEART" [url=/roll/std]
+      StaticText "Лут"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=true]
+    button "EN" [pressed=false]
+    link "Войти" [url=/account]
+    navigation "Разделы"
+      link "Бросок" [url=/roll/grandams_bags]
+      link "Таблицы" [url=/tables]
+      link "Поиск" [url=/search]
+  main ""
+    heading "Бросок" [level=1]
+    navigation "Режим броска"
+      link "Обычные правила" [url=/roll/std]
+      link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
+      button "Grandam's Bags" [haspopup=dialog]
+    button "Открывать при запуске" [pressed=false]
+    button "Об этой книге" [expanded=true]
+    StaticText "Бросок выбирает из 24 позиций книги - 18 предметов, 4 расходника..." [namelen=144 namehash=1b424d2f]
+    StaticText "Оружие - с рангом и характеристиками из книги; оно есть и в табл..." [namelen=112 namehash=e632c42e]
+    ... StaticText x20 of 24 same-shape siblings elided
+    link "Grandam's Bags of Magic, Mischief and Merriment" [url=https://heartofdaggers.com/products/grandams-bags-of-magic-mischief-and-merriment/]
+    button "Бросить 1-24"
+    button "На единицу меньше" [disabled=true]
+    textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
+    button "На единицу больше"
+    heading "Бросок 1" [level=2]
+    status ""
+      StaticText "Омела"
+    button "Открыть карточку"
+    link "Омела" [description=Открыть страницу url=/i/gb1]
+    StaticText "Обморожена"
+    StaticText ", она должна отмечать Стресс каждый раз, когда совершает Бросок ..." [namelen=73 namehash=39f06351]
+    button "В список" [expanded=false]
+    button "Поделиться"
+    button "Ещё" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Страницы сайта"
+      link "Установить как приложение" [url=/pages/install.html]
+      link "Конфиденциальность" [url=/pages/privacy.html]
+      link "Условия использования" [url=/pages/terms.html]
+      link "ИИ-ассистенты" [url=/pages/ai.html]
+      link "API" [url=/pages/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+
+## ru :: controls
+?Об этой книге
+API
+EN
+Grandam's Bags
+Grandam's Bags of Magic, Mischief and Merriment
+RU
+daggerheart.com
+Альтернативные таблицы
+Бросить 1-24
+Бросок
+В список
+Войти
+Вся база
+Ещё
+ИИ-ассистенты
+К содержимому
+Конфиденциальность
+ЛутDaggerheart
+На единицу больше
+На единицу меньше
+Обычные правила
+Омела
+Открывать при запуске
+Открыть карточку
+Поделиться
+Поиск
+Результат броска
+Таблицы
+Условия использования
+Установить как приложение
+
+## en :: tree
+RootWebArea "Grandam's Bags - Daggerheart Loot Generator" [url=/en/roll/grandams_bags]
+  link "Skip to content" [url=/en/roll/grandams_bags#main]
+  banner ""
+    link "Loot DAGGERHEART" [url=/en/roll/std]
+      StaticText "Loot"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=false]
+    button "EN" [pressed=true]
+    link "Sign in" [url=/en/account]
+    navigation "Sections"
+      link "Roll" [url=/en/roll/grandams_bags]
+      link "Tables" [url=/en/tables]
+      link "Search" [url=/en/search]
+  main ""
+    heading "Roll" [level=1]
+    navigation "Roll mode"
+      link "Standard rules" [url=/en/roll/std]
+      link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
+      button "Grandam's Bags" [haspopup=dialog]
+    button "Open on start" [pressed=false]
+    button "About this book" [expanded=true]
+    StaticText "A roll picks from the book's 24 entries - 18 items, 4 consumable..." [namelen=148 namehash=154b1232]
+    StaticText "The weapons keep their printed tier and stats, and they are in t..." [namelen=127 namehash=8aeae64a]
+    ... StaticText x20 of 24 same-shape siblings elided
+    link "Grandam's Bags of Magic, Mischief and Merriment" [url=https://heartofdaggers.com/products/grandams-bags-of-magic-mischief-and-merriment/]
+    button "Roll 1-24"
+    button "One lower" [disabled=true]
+    textbox "Roll result" [value=1 multiline=false readonly=false required=false]
+    button "One higher"
+    heading "Roll 1" [level=2]
+    status ""
+      StaticText "Mistletoe"
+    button "Open card"
+    link "Mistletoe" [description=Open page url=/i/en/gb1]
+    StaticText "Frostbitten"
+    StaticText ", they must mark a Stress whenever they make an action roll."
+    button "Add to list" [expanded=false]
+    button "Share"
+    button "More" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Site pages"
+      link "Install as an app" [url=/pages/en/install.html]
+      link "Privacy" [url=/pages/en/privacy.html]
+      link "Terms of use" [url=/pages/en/terms.html]
+      link "AI assistants" [url=/pages/en/ai.html]
+      link "API" [url=/pages/en/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+
+## en :: controls
+?About this book
+AI assistants
+API
+Add to list
+Alternate tables
+EN
+Grandam's Bags
+Grandam's Bags of Magic, Mischief and Merriment
+Install as an app
+LootDaggerheart
+Mistletoe
+More
+One higher
+One lower
+Open card
+Open on start
+Privacy
+RU
+Roll
+Roll 1-24
+Roll result
+Search
+Share
+Sign in
+Skip to content
+Standard rules
+Tables
+Terms of use
+Whole catalog
+daggerheart.com

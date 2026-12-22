@@ -52,6 +52,7 @@ describe('the label rule (S1)', () => {
     assert.equal(isLabelled({ src: 'vh' }), false);
     assert.equal(isLabelled({ src: 'mwt' }), true);
     assert.equal(isLabelled({ src: 'mt' }), true);
+    assert.equal(isLabelled({ src: 'gb' }), true);
     assert.equal(isLabelled({ src: 'wondrous' }), false);
     assert.equal(en('Sharp: very'), 'Sharp: very');
   });
@@ -79,10 +80,20 @@ describe('the label rule (S1)', () => {
       en('Vampirism: x\nCurse - Feed the Blade: y', ctx),
       '***Vampirism:*** x\n***Curse - Feed the Blade:*** y'
     );
+    assert.equal(
+      en('A Life of Its Own: Once per rest', { id: 'gb17', labelled: true, ref: '' }),
+      '***A Life of Its Own:*** Once per rest'
+    );
   });
 
-  it('strikes no line until the owner strikes one', () => {
-    assert.equal(STRUCK.size, 0);
+  it('strikesAProseHeadThatTheLengthRuleTakesForALabel', () => {
+    assert.deepEqual([...STRUCK], ['gb9:ru:1']);
+    const line = 'Они настраиваются на владельца: не издают ни звука.';
+    assert.equal(ru(line, { id: 'gb9', labelled: true, ref: '' }), line);
+    assert.equal(
+      ru(line, { id: 'gb8', labelled: true, ref: '' }),
+      '***Они настраиваются на владельца:*** не издают ни звука.'
+    );
   });
 });
 
@@ -219,6 +230,8 @@ describe('the condition rule (S4)', () => {
     assert.equal(ru('Цель становится Уязвимой.'), 'Цель становится *Уязвимой*.');
     assert.equal(ru('Цель становится уязвимой.'), 'Цель становится уязвимой.');
     assert.ok(CONDITIONS.en.includes('Roped') && CONDITIONS.ru.includes('Заарканенная'));
+    assert.equal(en('While Frostbitten, they stop.'), 'While *Frostbitten*, they stop.');
+    assert.equal(ru('Пока цель Обморожена, она стоит.'), 'Пока цель *Обморожена*, она стоит.');
   });
 
   it('formats a label, a cost and a condition on one line', () => {

@@ -374,9 +374,10 @@ const { ok } = rep;
     ['vh', 'kind-consumable'],
     ['fa', 'kind-equip'],
     ['ff', 'family-wild'],
-    ['mt', 'kind-equip']
+    ['mt', 'kind-equip'],
+    ['gb', 'kind-equip']
   ];
-  /* One context reused across all 40 opens (25 probes, 15 whole tables) - same
+  /* One context reused across all 42 opens (26 probes, 16 whole tables) - same
    * reasoning as the address-grammar loop above: no probe here seeds
    * storage, so a full `d.open` navigation already starts each one clean. */
   const { ctx: pCtx, page: pPage, d: pD } = await fresh({ width: 1280, height: 900 });

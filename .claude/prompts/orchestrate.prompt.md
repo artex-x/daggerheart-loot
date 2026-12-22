@@ -284,14 +284,14 @@ The agent frontmatter is the default:
 |---|---|---|---|
 | planner | `opus` | `high` | design is judgment-heavy and small next to the implementation it saves |
 | reviewer | `opus` | `high` | a missed contract or RLS defect costs more than the review |
-| implementer | `sonnet` | `medium` | Sonnet 5.5 is strongest on multistep coding in a real repository, at half the Opus price |
+| implementer | `sonnet` | `medium` | Sonnet 5.6 suits well-scoped multistep coding, at half the Opus price ($2 and $10 against $4 and $20 per million input and output tokens; platform.claude.com/docs/en/about-claude/pricing, read 2026-12-21) |
 | add-source | `opus` | `medium` | record and mechanic design is judgment, not transcription |
 | refresh-artwork | `sonnet` | `low` | hash-proven, mechanical conversion whose prompt names every check |
 
 Effort runs from `low` to `high`. `medium` is the official starting level for
-agentic coding on Sonnet 5.5 and Opus 5.5; at `low`, Sonnet 5.5 is more
-likely to report a change done without running its check, so `low` suits
-only a role whose prompt names each check. Every role pins its level, so a
+agentic coding on Sonnet 5.6 and Opus 5.6; at `low`, Sonnet 5.6 checks its
+work less (platform.claude.com/docs/en/build-with-claude/effort), so `low`
+suits only a role whose prompt names each check. Every role pins its level, so a
 raised session effort does not reach the workers. The frontmatter key
 overrides the session. The Agent tool has an `effort` parameter at 2.1.293,
 but its precedence against the frontmatter key is unmeasured, so do not pass
@@ -330,8 +330,7 @@ tier.
 
 ### Writer tier: `sonnet` by default, `opus` for a batch that needs judgment
 
-Sonnet 5.5 finishes agentic coding in fewer requests than Sonnet 5 and scores
-higher at `medium` than Sonnet 5 did at `high`; the early stops recorded at
+Sonnet 5.6 is the tier for well-scoped coding; the early stops recorded at
 `git show b2eec64:.claude/improvements.md` were an older Sonnet. Opus stays
 the better choice for the hardest long-horizon work, so a batch that meets
 any test below is dispatched with `model: opus`:
@@ -354,7 +353,8 @@ table above gives the add-source and refresh-artwork tiers.
 
 ### Planner tier: `opus` by default, `fable` only with the human's yes
 
-Fable costs 2.5 times Opus per token and runs longer turns, so it is the
+Fable costs twice as much as Opus per token ($8 and $40; the same page, read
+2026-12-21) and runs longer turns, so it is the
 last resort, not the tier for hard work. `planner.md`'s frontmatter is
 `opus` and stays so; a new plan on `max` names no `model`; a next-batch
 refresh names `model: sonnet` unless the table sends it to `opus`. Opus at

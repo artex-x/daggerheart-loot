@@ -19,7 +19,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
   main ""
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
-    StaticText "Поиск сразу по 1699 позициям - добыча, расходники и снаряжение."
+    StaticText "Поиск сразу по 1723 позициям - добыча, расходники и снаряжение."
     searchbox "Поиск по названию или описанию..." [value="двуручное" focused=true]
     button "Выбрать"
     button "Все" [pressed=true]
@@ -27,7 +27,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
     button "Расходники" [pressed=false]
     button "Снаряжение" [pressed=false]
     button "№ 51 Гарпун Левиафана ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ WONDROUS ENVIRO..." [namelen=382 namehash=32854680]
-    ... button x279 of 283 same-shape siblings elided
+    ... button x281 of 285 same-shape siblings elided
     button "Эфирный Двуручный Меч ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ HOPE & FEAR Ран..." [namelen=218 namehash=0b58f4ad]
     button "Арбалет Гравитации ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ HOPE & FEAR Ранг 4..." [namelen=367 namehash=ed783e89]
   contentinfo ""
@@ -296,9 +296,11 @@ daggerheart.com
 № 1Верная МотыгаОсновное оружиеУникальноеЛес ПариРанг 3 · Магиче... [namelen=253 namehash=728b1600]
 № 1Искатель ВраговОсновное оружиеУникальноеДолина БоговРанг 2 · ... [namelen=303 namehash=9e264c15]
 № 1Одолженная ЛапаОсновное оружиеУникальноеОплот ШершнейРанг 2 ·... [namelen=204 namehash=61dfefb9]
+№ 1ОмелаОсновное оружиеУникальноеGrandam's BagsРанг 1 · Магическ... [namelen=320 namehash=214047c9]
 № 1Расплавленный КлинокОсновное оружиеУникальноеMighty Treasures... [namelen=815 namehash=1ed56fd6]
 № 1Эфирная ВинтовкаОсновное оружиеУникальноеDread GM ToolboxРанг... [namelen=314 namehash=c2b7dabe]
 № 20Скипетр Древнего ВладыкиОсновное оружиеУникальноеMighty Trea... [namelen=650 namehash=d87ca289]
+№ 21Посох Еловой ПаутиныОсновное оружиеУникальноеGrandam's BagsР... [namelen=347 namehash=410badc8]
 № 22Копьё-КамертонОсновное оружиеArazo's ArtifactsРанг 1 · Физич... [namelen=350 namehash=08d7d77c]
 № 23Алебарда УрзоОсновное оружиеArazo's ArtifactsРанг 1 · Физиче... [namelen=209 namehash=f98ef092]
 № 24Боевой Молот БазаОсновное оружиеArazo's ArtifactsРанг 1 · Фи... [namelen=249 namehash=0ae288b6]
@@ -361,7 +363,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
   main ""
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
-    StaticText "Search all 1699 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=c9e0e798]
+    StaticText "Search all 1723 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=e407ab6b]
     searchbox "Search by name or description..." [value="двуручное" focused=true]
     button "All" [pressed=true]
     button "Items" [pressed=false]

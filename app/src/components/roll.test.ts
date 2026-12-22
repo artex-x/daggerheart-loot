@@ -333,6 +333,20 @@ describe('the whole-table supplements over the real data', () => {
     expect(heading('Фляга Путника')).toBeInTheDocument();
   });
 
+  it("rolls Grandam's Bags over 24 entries, a weapon at 21 and the last at 24", async () => {
+    open('#/roll/gb');
+    expect(screen.getByRole('button', { name: 'Бросить 1-24' })).toBeInTheDocument();
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+    expect(heading('Омела')).toBeInTheDocument();
+    cleanup();
+    await typed('#/roll/gb', '21');
+    expect(heading('Посох Еловой Паутины')).toBeInTheDocument();
+    cleanup();
+    await typed('#/roll/gb', '30');
+    expect(field().value).toBe('24');
+    expect(heading('Суд над Скрягой')).toBeInTheDocument();
+  });
+
   it('rolls Formidable Flasks a d6 inside each family: a basic flask at 1, All In at 6', async () => {
     open('#/roll/ff');
     expect(screen.getByRole('button', { name: 'Бросить d6' })).toBeInTheDocument();

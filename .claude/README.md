@@ -45,7 +45,7 @@ selection" names the plan of the account. These facts set the two columns
 | Weekly limits | paid plans add weekly limits to the five-hour window | claude.com/pricing |
 | Fable | Pro: only through paid usage credits, outside the plan's limits; Max: up to 50% of the weekly limits | claude.com/pricing; support.claude.com/en/articles/15424964 |
 | Opus, Sonnet, Haiku | included on Pro and on Max | claude.com/pricing |
-| Default model | Opus 5.5 on Pro and on Max | code.claude.com/docs/en/model-config |
+| Default model | Opus 5.6 on Pro and on Max (read 2026-12-21) | code.claude.com/docs/en/model-config |
 
 Opus costs several times more per turn than Sonnet, and Sonnet more than
 Haiku (support.claude.com/en/articles/14552983). All models share the
@@ -508,6 +508,9 @@ load-bearing:
   into `rtk npm run check` before any hook sees it - live-probed,
   `rtk-coverage` B1). The piped form still works and `check-observer.mjs`
   still accepts its prefix, but there is no reason to build one now.
+- **Keep nothing of value in `test-output/`.** `tests/run-all.js` deletes the
+  directory at its start, golden compare texts and draft scripts included
+  (measured 2026-12-22: a `dataint` run removed a finished golden shard).
 - **The timeout is how the call survives.** The tool never kills a
   command; when it outlives its `timeout` it is moved to the
   background (`Command did not complete within its 120s timeout and
@@ -1606,8 +1609,8 @@ Facts settled during measurement (`agent-effort`, 2026-09-11):
 - An edit to `.claude/agents/*.md` takes effect in the next session, not the
   current one (the probe above).
 - Model default effort is `high` on every model that supports effort, except
-  Opus 5.5, Sonnet 5.5 and Haiku 5.5, which default to `medium`
-  (code.claude.com/docs/en/model-config, read 2026-10-08). This is why a
+  Opus 5.5 and later, Sonnet 5.5 and later and Haiku 5.5, which default to
+  `medium` (code.claude.com/docs/en/model-config, read 2026-12-21). This is why a
   single `high` reading under a `high` session proves nothing; contrast
   levels must be `low` vs `high`.
 - `set_session_effort` refuses the calling session and targets sessions, not
@@ -2654,14 +2657,14 @@ the database's part. `docs/DECISIONS.md`, 2026-09-30, "The list_entries
 touch and limit triggers run once per statement".
 
 **The configured bundle budget.** `tools/bundle-budget.mjs` has two limits:
-294 kB for the unconfigured build and 353 kB for the configured one, which
+294 kB for the unconfigured build and 354 kB for the configured one, which
 carries the account client chunk. A batch whose total passes a budget raises
 it to the measured total rounded up to the next whole kB (a printed 250.3
 gives 251; the tool compares the unrounded total, so a printed whole number
 such as 251.0 can pass 251: add 1 kB), never past 370 kB configured and 300 kB
 unconfigured (owner, 2026-11-04: "we can increase budget up to 300", and
 2026-12-09: the owner raised the configured ceiling by a decision file; the owner confirmed the 370 step on 2026-12-10). `npm run check:built` builds `dist/`
-unconfigured and so measures only the 294 kB limit. The 353 kB limit runs in
+unconfigured and so measures only the 294 kB limit. The 354 kB limit runs in
 CI's `e2e` job, after `npm run e2e` leaves the configured build in `dist/`,
 and in `deploy`. The lists release passed `check:built` locally and failed
 this step in CI (run 36228323330). A batch that adds code to the app or to
@@ -2673,7 +2676,7 @@ drops every `E2E_*` name, the secret key included, before the build:
 node --env-file=.env.test.local --input-type=module -e "import { buildEnv } from './tests/e2e/lib.mjs'; import { spawnSync } from 'node:child_process'; process.exit(spawnSync('npm run build && npm run budget', { shell: true, stdio: 'inherit', env: buildEnv(process.env) }).status ?? 1);"
 ```
 
-Expected: `within the 353 kB budget (with the account client chunk)`; on 2026-12-17 (`global-review` B4: the stale-tab line and the gated account client) both limits rose, to 294 (293.3 kB measured) and 353 (352.5 kB measured with the test project's real values); on 2026-12-09 (`mighty-treasures`: the Mighty Treasures help and dictionary) the configured ceiling rose to 370 and its limit to 351 (350.1 kB measured with the test project's real values; the unconfigured 292.0 kB stays under 292); earlier that day (the «Вся база» roll mode) the limits rose to 292 (291.4 kB measured) and 350 (349.5 kB measured with placeholder values); on 2026-12-02 the unconfigured limit rose to 287 (286.4 kB measured); on 2026-11-25 (the add sheet, task 73) both limits rose, to 286 (285.3 kB measured) and 345 (the configured one estimated: 339 plus the 5.3 kB the unconfigured build grew); on 2026-11-19 (the note group's CSS) the unconfigured limit rose to 281 (280.1 kB measured; the configured limit stays 339); on 2026-11-17 (`ai-mcp` B5d: the account page's link to the AI page) the unconfigured limit rose to 280 (279.0 kB measured; the configured limit stays 338); on 2026-11-13 (`ai-mcp` B5a: the consent page, the connected apps and `AppRepository`) both limits rose, to 279 (278.9 kB measured) and 338 (336.9 kB measured with placeholder `VITE_SUPABASE_*` values, as no `.env.test.local` was in that worktree; 1 kB more for CI's real values); on 2026-11-11 both limits rose, to 276 (275.0 kB measured) and 333 (about 332.0 kB estimated; no .env.test.local here, CI's e2e measures it); earlier that day both rose to 275 (274.4 kB measured) and 332 (about 331.4 kB estimated), and before them the
+Expected: `within the 354 kB budget (with the account client chunk)`; on 2026-12-21 (`grandams-bags`: the Grandam's Bags help and dictionary) the configured limit rose to 354 (353.0 kB measured with placeholder values; the unconfigured 293.7 kB stays under 294); on 2026-12-17 (`global-review` B4: the stale-tab line and the gated account client) both limits rose, to 294 (293.3 kB measured) and 353 (352.5 kB measured with the test project's real values); on 2026-12-09 (`mighty-treasures`: the Mighty Treasures help and dictionary) the configured ceiling rose to 370 and its limit to 351 (350.1 kB measured with the test project's real values; the unconfigured 292.0 kB stays under 292); earlier that day (the «Вся база» roll mode) the limits rose to 292 (291.4 kB measured) and 350 (349.5 kB measured with placeholder values); on 2026-12-02 the unconfigured limit rose to 287 (286.4 kB measured); on 2026-11-25 (the add sheet, task 73) both limits rose, to 286 (285.3 kB measured) and 345 (the configured one estimated: 339 plus the 5.3 kB the unconfigured build grew); on 2026-11-19 (the note group's CSS) the unconfigured limit rose to 281 (280.1 kB measured; the configured limit stays 339); on 2026-11-17 (`ai-mcp` B5d: the account page's link to the AI page) the unconfigured limit rose to 280 (279.0 kB measured; the configured limit stays 338); on 2026-11-13 (`ai-mcp` B5a: the consent page, the connected apps and `AppRepository`) both limits rose, to 279 (278.9 kB measured) and 338 (336.9 kB measured with placeholder `VITE_SUPABASE_*` values, as no `.env.test.local` was in that worktree; 1 kB more for CI's real values); on 2026-11-11 both limits rose, to 276 (275.0 kB measured) and 333 (about 332.0 kB estimated; no .env.test.local here, CI's e2e measures it); earlier that day both rose to 275 (274.4 kB measured) and 332 (about 331.4 kB estimated), and before them the
 configured limit rose to 331 (330.7 to 330.8 kB measured by CI's e2e); on 2026-11-07 both
 limits rose: 272.3 kB unconfigured, measured, and about 329.4 kB
 configured, estimated (no `.env.test.local` in that worktree; CI's `e2e` job measures it); 327.3 kB
@@ -3885,7 +3888,7 @@ re-litigates them:
 
 ### Source kits of the newer supplements
 
-A refresh of the `ph`, `lr`, `vh`, `fa`, `ff` or `mt` text or art starts from the owner's kits,
+A refresh of the `ph`, `lr`, `vh`, `fa`, `ff`, `mt` or `gb` text or art starts from the owner's kits,
 which stay outside the repository (never commit a PDF or a PNG). Text
 extraction: `pdftotext` from `C:\tools\poppler\poppler-26.02.0\Library\bin`.
 
@@ -3897,6 +3900,7 @@ extraction: `pdftotext` from `C:\tools\poppler\poppler-26.02.0\Library\bin`.
 | `fa` | `C:\Users\Ignat\Downloads\Fitzgibbons Antiques and Oddities` | `FAO-V1_DH-Pages-2.pdf` and `FAO-V2_DH-Pages-1.pdf` (A.E. Van Fleet), the A-Z list of each volume, then its print-card pages; `images/` holds 36 PNGs (`<Name> v<N>.png`; Warding Parasol is v2), `final-art-registry.json`, `card-text-audit.md` |
 | `ff` | `C:\Users\Ignat\Downloads\Formidable Flasks` | `Formidable-Flasks.pdf` (the one-page d6 x d6 table) and `Formidable-Flasks-and-how-to-brew-them.pdf` (Honey Roll), the 36 flasks, the brewing rules and the d12 side effects; `images/` holds 42 PNGs, `final-art-registry.json`, `records-draft.json`, `card-text-audit.md` |
 | `mt` | `C:\Users\Ignat\Downloads\Mighty Treasures` | `Mighty_Treasures_Volume_1.pdf` and `Mighty-Treasures-Volume-2.pdf` (Jakob Brunner), one card per item; `images/` holds 28 PNGs (`<Name> v<N>.png`; Phoenix Staff, Evertouch Ring and Ring of Inventions are v2, Traveler's Flask is v3 and is mapped to `mt28` by id, as `voa4_t1e` and `aa57` share its name), `final-art-registry.json`, `records-draft.json`, `card-text-audit.md` |
+| `gb` | `C:\Users\Ignat\Downloads\Grandam's Bags` | the revised book PDF is `C:\Users\Ignat\Downloads\Grandams-Bags-of-Magic-Mischief-and-Merriment-1.pdf` (Faidwen Homebrewery, 16 pages), a d24 table of short summaries, then one full card per item (the card wins); `images/` holds 24 PNGs (`<Name> v1.png`), `final-art-registry.json`, `records-draft.json` (English), `card-text-audit.md` |
 
 Source quirks that a text refresh meets again:
 

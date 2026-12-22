@@ -25,7 +25,8 @@
     "vh": "owner",
     "fa": "owner",
     "ff": "owner",
-    "mt": "owner"
+    "mt": "owner",
+    "gb": "owner"
   },
   "records": {
     "ci1": { "license": "dpcgl", "page": 75 },

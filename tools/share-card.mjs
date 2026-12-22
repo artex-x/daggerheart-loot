@@ -212,6 +212,7 @@ export const PATH_TEXT = {
     fa: "Fitzgibbon's Antiques & Oddities",
     ff: 'Formidable Flasks',
     mt: 'Mighty Treasures',
+    gb: "Grandam's Bags",
     eq: 'Снаряжение',
     other: 'Прочее',
     alt: 'Альт. таблицы',
@@ -243,6 +244,7 @@ export const PATH_TEXT = {
     fa: "Fitzgibbon's Antiques & Oddities",
     ff: 'Formidable Flasks',
     mt: 'Mighty Treasures',
+    gb: "Grandam's Bags",
     eq: 'Equipment',
     other: 'Other',
     alt: 'Alt. tables',
@@ -279,6 +281,7 @@ export const TABLE_PATH = {
   fa: ['fa'],
   ff: ['ff'],
   mt: ['mt'],
+  gb: ['gb'],
   eq_weapon: ['eq', 'weapon'],
   eq_secondary: ['eq', 'secondary'],
   eq_armor: ['eq', 'armor'],
@@ -304,7 +307,8 @@ export const TABLE_SLUG = {
   vh: 'escape_the_veiled_halls',
   fa: 'fitzgibbons_antiques_and_oddities',
   ff: 'formidable_flasks',
-  mt: 'mighty_treasures'
+  mt: 'mighty_treasures',
+  gb: 'grandams_bags'
 };
 const EQ_TABLE_OF = { weapon: 'eq_weapon', secondary: 'eq_secondary', armor: 'eq_armor' };
 
@@ -313,7 +317,7 @@ export function tableOf(it) {
   if (it.starting) return 'other_starting';
   if (it.src === 'voa') return 'voa';
   if (it.src === 'arazo') return 'arazo';
-  if (['mwt', 'ph', 'lr', 'vh', 'fa', 'ff', 'mt'].includes(it.src)) return it.src;
+  if (['mwt', 'ph', 'lr', 'vh', 'fa', 'ff', 'mt', 'gb'].includes(it.src)) return it.src;
   if (it.eq && !it.roll) return EQ_TABLE_OF[it.eq.t];
   if (['wondrous', 'dread', 'dv', 'community'].includes(it.src)) return it.src;
   if (it.src === 'core' || it.src === 'hnf')

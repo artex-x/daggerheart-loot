@@ -212,6 +212,18 @@
     }
   },
   {
+    "hash": "#/roll/grandams_bags",
+    "why": "Grandam's Bags, one pool of 24",
+    "resolves": {
+      "hash": "#/roll/grandams_bags",
+      "tab": "roll",
+      "mode": "#/roll/grandams_bags",
+      "rows": 0,
+      "printCards": 0,
+      "picked": []
+    }
+  },
+  {
     "hash": "#/roll/core",
     "why": "legacy: folds into roll/std with only Core picked",
     "resolves": {
@@ -278,10 +290,10 @@
       "hash": "#/tables/eq_weapon",
       "tab": "tables",
       "mode": null,
-      "rows": 527,
+      "rows": 529,
       "printCards": 0,
       "picked": [],
-      "count": "527"
+      "count": "529"
     }
   },
   {
@@ -521,6 +533,34 @@
     }
   },
   {
+    "hash": "#/tables/grandams_bags",
+    "why": "one flat table, the fourteenth supplement",
+    "resolves": {
+      "hash": "#/tables/grandams_bags",
+      "tab": "tables",
+      "mode": null,
+      "rows": 24,
+      "printCards": 0,
+      "picked": [],
+      "count": "24"
+    }
+  },
+  {
+    "hash": "#/tables/grandams_bags/f_kind-equip",
+    "why": "a kind filter: the two weapons",
+    "resolves": {
+      "hash": "#/tables/grandams_bags/f_kind-equip",
+      "tab": "tables",
+      "mode": null,
+      "rows": 2,
+      "printCards": 0,
+      "picked": [
+        "kind:equip"
+      ],
+      "count": "2 из 24"
+    }
+  },
+  {
     "hash": "#/tables/escape_the_veiled_halls/f_room-laboratory",
     "why": "a retired room filter: the group is unknown, so the table stays whole",
     "resolves": {
@@ -571,7 +611,7 @@
         "tier:2",
         "cls:mag"
       ],
-      "count": "52 из 527"
+      "count": "52 из 529"
     }
   },
   {
@@ -586,7 +626,7 @@
       "picked": [
         "range:melee"
       ],
-      "count": "219 из 527"
+      "count": "219 из 529"
     }
   },
   {
@@ -596,12 +636,12 @@
       "hash": "#/tables/eq_weapon/f_burden-2",
       "tab": "tables",
       "mode": null,
-      "rows": 282,
+      "rows": 284,
       "printCards": 0,
       "picked": [
         "burden:2"
       ],
-      "count": "282 из 527"
+      "count": "284 из 529"
     }
   },
   {
@@ -611,13 +651,13 @@
       "hash": "#/tables/eq_weapon/f_tier-1-2",
       "tab": "tables",
       "mode": null,
-      "rows": 255,
+      "rows": 257,
       "printCards": 0,
       "picked": [
         "tier:1",
         "tier:2"
       ],
-      "count": "255 из 527"
+      "count": "257 из 529"
     }
   },
   {
@@ -632,7 +672,7 @@
       "picked": [
         "tier:A"
       ],
-      "count": "1 из 527"
+      "count": "1 из 529"
     }
   },
   {
@@ -702,7 +742,7 @@
         "tier:1",
         "cls:phy"
       ],
-      "count": "70 из 527"
+      "count": "70 из 529"
     }
   },
   {
@@ -712,10 +752,10 @@
       "hash": "#/tables/eq_weapon/f_nosuch-1",
       "tab": "tables",
       "mode": null,
-      "rows": 527,
+      "rows": 529,
       "printCards": 0,
       "picked": [],
-      "count": "527"
+      "count": "529"
     }
   },
   {
@@ -1418,6 +1458,18 @@
     }
   },
   {
+    "hash": "#/roll/gb",
+    "why": "the old id of #/roll/grandams_bags, read as it without rewriting the address",
+    "resolves": {
+      "hash": "#/roll/gb",
+      "tab": "roll",
+      "mode": "#/roll/grandams_bags",
+      "rows": 0,
+      "printCards": 0,
+      "picked": []
+    }
+  },
+  {
     "hash": "#/roll/community",
     "why": "the old id of #/roll/community_items, read as it without rewriting the address",
     "resolves": {
@@ -1673,6 +1725,19 @@
       "printCards": 0,
       "picked": [],
       "count": "28"
+    }
+  },
+  {
+    "hash": "#/tables/gb",
+    "why": "the old id of #/tables/grandams_bags, read as it without rewriting the address",
+    "resolves": {
+      "hash": "#/tables/gb",
+      "tab": "tables",
+      "mode": null,
+      "rows": 24,
+      "printCards": 0,
+      "picked": [],
+      "count": "24"
     }
   },
   {

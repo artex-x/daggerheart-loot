@@ -29,7 +29,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "Любые" [pressed=false]
     button "По типам" [pressed=true]
     StaticText "Основное оружие"
-    ... StaticText x50 of 54 same-shape siblings elided
+    ... StaticText x56 of 60 same-shape siblings elided
     button "Основное оружие: На единицу меньше"
     textbox "Основное оружие" [value=1 multiline=false readonly=false required=false]
     ... button x19 of 23 same-shape siblings elided
@@ -41,11 +41,11 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     ... button x4 of 8 same-shape siblings elided
     button "Артефакты" [pressed=false]
     button "Проклятые предметы" [pressed=false]
-    button "Источник все 15 книг, без сеттингов" [expanded=false]
+    button "Источник все 16 книг, без сеттингов" [expanded=false]
     heading "Бросок: 5 предметов" [level=2]
     status ""
-      StaticText "Харроклив, Улучшенный Дровяной Топор, Одеяние Посланника, Вечный..." [namelen=91 namehash=610b5b80]
-    link "Харроклив" [description=Открыть страницу url=/i/voa2_t3d]
+      StaticText "Клинок Браксуса, Улучшенный Дровяной Топор, Одеяние Посланника, ..." [namelen=99 namehash=13ebe5fb]
+    link "Клинок Браксуса" [description=Открыть страницу url=/i/voa3_t3b]
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     link "Улучшенный Дровяной Топор" [description=Открыть страницу url=/i/ph58]
@@ -53,13 +53,13 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "Ещё" [expanded=false haspopup=menu]
     link "Одеяние Посланника" [description=Открыть страницу url=/i/voa2_t2c]
     button "Ещё" [expanded=false haspopup=menu]
-    link "Вечный Трут" [description=Открыть страницу url=/i/cm71]
+    link "Семя Фаункорня" [description=Открыть страницу url=/i/cm79]
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     button "Открыть карточку"
-    StaticText "WONDROUS ENVIRONMENTS"
-    link "Лепесток Эхо-Орхидеи" [description=Открыть страницу url=/i/w37]
-    StaticText "Употребление лепестка при взгляде на существо открывает его наме..." [namelen=150 namehash=62d428e2]
+    link "Порошок Печалекорня" [description=Открыть страницу url=/i/w42]
+    StaticText "Оглушены"
+    StaticText ", вы не можете использовать реакции и совершать другие действия,..." [namelen=95 namehash=a89fd2b9]
     button "Перебросить"
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
@@ -89,7 +89,6 @@ daggerheart.com
 Бросить
 Бросок
 В список
-Вечный Трут
 Войти
 Все
 Все в список
@@ -100,10 +99,10 @@ daggerheart.com
 Дополнения
 Ещё
 ИИ-ассистенты
-Источниквсе 15 книг, без сеттингов
+Источниквсе 16 книг, без сеттингов
 К содержимому
+Клинок Браксуса
 Конфиденциальность
-Лепесток Эхо-Орхидеи
 ЛутDaggerheart
 Любые
 Обычные правила
@@ -116,6 +115,7 @@ daggerheart.com
 Перебросить
 По типам
 Поиск
+Порошок Печалекорня
 Предметы
 Предметы: На единицу больше
 Предметы: На единицу меньше
@@ -123,12 +123,12 @@ daggerheart.com
 Расходники
 Расходники: На единицу больше
 Расходники: На единицу меньше
+Семя Фаункорня
 Скопировать все
 Таблицы
 Улучшенный Дровяной Топор
 Условия использования
 Установить как приложение
-Харроклив
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
@@ -157,7 +157,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "Any" [pressed=false]
     button "By type" [pressed=true]
     StaticText "Primary weapon"
-    ... StaticText x50 of 54 same-shape siblings elided
+    ... StaticText x56 of 60 same-shape siblings elided
     button "Primary weapon: One lower"
     textbox "Primary weapon" [value=1 multiline=false readonly=false required=false]
     ... button x19 of 23 same-shape siblings elided
@@ -169,11 +169,11 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     ... button x4 of 8 same-shape siblings elided
     button "Artifacts" [pressed=false]
     button "Cursed objects" [pressed=false]
-    button "Source all 15 books, no frames" [expanded=false]
+    button "Source all 16 books, no frames" [expanded=false]
     heading "Roll: 5 items" [level=2]
     status ""
-      StaticText "Harrowcleave, Improved Wood Axe, Envoy's Attire, Everflame Kindl..." [namelen=86 namehash=0edc806b]
-    link "Harrowcleave" [description=Open page url=/i/en/voa2_t3d]
+      StaticText "Blade of Braxus, Improved Wood Axe, Envoy's Attire, Faunroot See..." [namelen=83 namehash=ad3afbbe]
+    link "Blade of Braxus" [description=Open page url=/i/en/voa3_t3b]
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     link "Improved Wood Axe" [description=Open page url=/i/en/ph58]
@@ -181,13 +181,13 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "More" [expanded=false haspopup=menu]
     link "Envoy's Attire" [description=Open page url=/i/en/voa2_t2c]
     button "More" [expanded=false haspopup=menu]
-    link "Everflame Kindling" [description=Open page url=/i/en/cm71]
+    link "Faunroot Seed" [description=Open page url=/i/en/cm79]
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     button "Open card"
-    StaticText "WONDROUS ENVIRONMENTS"
-    link "Echo Orchid Petal" [description=Open page url=/i/en/w37]
-    StaticText "Consuming a petal while looking at a creature gives you insight ..." [namelen=168 namehash=fd4cc8f7]
+    link "Griefroot Powder" [description=Open page url=/i/en/w42]
+    StaticText "Stunned"
+    StaticText ", you can't use reactions and can't take any other actions until..." [namelen=90 namehash=993653a2]
     button "Reroll"
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
@@ -216,6 +216,7 @@ Armor
 Armor: One higher
 Armor: One lower
 Artifacts
+Blade of Braxus
 By type
 Consumables
 Consumables: One higher
@@ -223,10 +224,9 @@ Consumables: One lower
 Copy all
 Cursed objects
 EN
-Echo Orchid Petal
 Envoy's Attire
-Everflame Kindling
-Harrowcleave
+Faunroot Seed
+Griefroot Powder
 Improved Wood Axe
 Install as an app
 Items
@@ -249,7 +249,7 @@ Secondary weapon: One higher
 Secondary weapon: One lower
 Sign in
 Skip to content
-Sourceall 15 books, no frames
+Sourceall 16 books, no frames
 Standard rules
 Supplements
 Tables

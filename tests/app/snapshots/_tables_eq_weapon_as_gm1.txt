@@ -48,7 +48,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       ... button x28 of 32 same-shape siblings elided
       StaticText "ИСТОЧНИК"
       button "Все" [pressed=true]
-      button "и ещё 6" [expanded=false]
+      button "и ещё 7" [expanded=false]
       ... StaticText x3 of 7 same-shape siblings elided
       ... button x3 of 7 same-shape siblings elided
       StaticText "ХВАТ"
@@ -58,7 +58,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Есть улучшение" [pressed=false]
       button "Уникальные" [pressed=false]
     heading "Ранг 1" [level=2]
-    ... button x531 of 535 same-shape siblings elided
+    ... button x533 of 537 same-shape siblings elided
     heading "Ранг 2" [level=2]
     heading "Ранг 3" [level=2]
     heading "Ранг 4" [level=2]
@@ -139,6 +139,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 1Короткоствольный РевольверФизическое · Проворность · Средне · d... [namelen=84 namehash=8fcf4015]
 1Нестареющее Око ЗверяФизическое · Проворность · Вплотную · d10 ... [namelen=80 namehash=2c33e1dc]
 1Одолженная ЛапаМагическое · Знание · Далеко · d6+6 маг · Двуруч... [namelen=67 namehash=66e4e5c6]
+1ОмелаМагическое · Искусность · Далеко · d6+3 маг · Двуручное
 1Расплавленный КлинокМагическое · Сила · Вплотную · d10+11 маг ·... [namelen=74 namehash=c7d1773b]
 1ЧаккаФизическое · Проворность · Далеко · d6+3 физ · Одноручное
 1Эфирная ВинтовкаМагическое · Инстинкт · Очень далеко · d8+8 маг... [namelen=76 namehash=10d5613e]
@@ -146,6 +147,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 20Железный КонстебльФизическое · Сила · Вплотную · d8+5 физ · Од... [namelen=72 namehash=e83830d0]
 20Скипетр Древнего ВладыкиМагическое · Влияние · Далеко · d6+9 м... [namelen=78 namehash=9b96dc9a]
 21Драконий КортикФизическое · Искусность · Вплотную · d8+4 физ ·... [namelen=75 namehash=a2adedf4]
+21Посох Еловой ПаутиныФизическое · Знание · Далеко · d6+3 физ · ... [namelen=73 namehash=491d2e24]
 22Копьё-КамертонФизическое · Искусность · Близко · d10+2 физ · Д... [namelen=72 namehash=c2f57ff6]
 23Алебарда УрзоФизическое · Влияние · Близко · d12+1 физ · Двуру... [namelen=68 namehash=f6d46d37]
 23Всадник ВолнМагическое · Инстинкт · Вплотную · d8+7 маг · Одно... [namelen=70 namehash=802201c8]
@@ -666,7 +668,7 @@ daggerheart.com
 ШэнбяоФизическое · Влияние · Средне · d8+9 физ · Двуручное
 Шёлковый ЛукФизическое · Проворность · Очень далеко · d6+5 физ ·... [namelen=74 namehash=c5bde405]
 Эфирный Двуручный МечМагическое · Инстинкт · Близко · d10+9 маг ... [namelen=75 namehash=55121bb3]
-и ещё 6
+и ещё 7
 
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=gm1]
@@ -713,7 +715,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
       ... button x28 of 32 same-shape siblings elided
       StaticText "SOURCE"
       button "All" [pressed=true]
-      button "and 6 more" [expanded=false]
+      button "and 7 more" [expanded=false]
       ... StaticText x3 of 7 same-shape siblings elided
       ... button x3 of 7 same-shape siblings elided
       StaticText "BURDEN"
@@ -723,7 +725,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
       button "Upgradable" [pressed=false]
       button "Unique" [pressed=false]
     heading "Tier 1" [level=2]
-    ... button x531 of 535 same-shape siblings elided
+    ... button x533 of 537 same-shape siblings elided
     heading "Tier 2" [level=2]
     heading "Tier 3" [level=2]
     heading "Tier 4" [level=2]
@@ -803,6 +805,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
 1ChukkaPhysical · Agility · Far · d6+3 phy · One-Handed
 1FoeseekerMagic · Instinct · Very Close · d8+4 mag · Two-Handed
 1Lent LegMagic · Knowledge · Far · d6+6 mag · Two-Handed
+1MistletoeMagic · Finesse · Far · d6+3 mag · Two-Handed
 1Molten BladeMagic · Strength · Melee · d10+11 mag · Two-Handed
 1Snubnose RevolverPhysical · Agility · Close · d8+2 phy · One-Ha... [namelen=68 namehash=0907e495]
 1The Ageless Eye of the BeastPhysical · Agility · Melee · d10 ph... [namelen=78 namehash=a9da0014]
@@ -811,6 +814,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
 20Iron ConstablePhysical · Strength · Melee · d8+5 phy · One-Han... [namelen=67 namehash=7b16ea34]
 20Scepter of the Elder LordMagic · Presence · Far · d6+9 mag · T... [namelen=73 namehash=577c60ea]
 21Drake DirkPhysical · Finesse · Melee · d8+4 phy · One-Handed
+21Tannenweb StaffPhysical · Knowledge · Far · d6+3 phy · Two-Han... [namelen=67 namehash=91fd7368]
 22Tuning SpearPhysical · Finesse · Very Close · d10+2 phy · Two-... [namelen=70 namehash=8e411fbe]
 23Urzo's HalberdPhysical · Presence · Very Close · d12+1 phy · T... [namelen=73 namehash=427dced0]
 23WaveriderMagic · Instinct · Melee · d8+7 mag · One-Handed
@@ -1330,5 +1334,5 @@ Whisk WandMagic · Knowledge · Far · d6+1 mag · One-Handed
 Widogast PendantMagic · Knowledge · Close · d10+5 mag · One-Hand... [namelen=66 namehash=674579fd]
 Wondrous Environments
 Yutari BloodbowMagic · Finesse · Far · d6+4 mag · Two-Handed
-and 6 more
+and 7 more
 daggerheart.com

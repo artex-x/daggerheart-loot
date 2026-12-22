@@ -1776,6 +1776,7 @@
                       "fa",
                       "ff",
                       "mt",
+                      "gb",
                       "community"
                     ]
                   },
@@ -1814,7 +1815,7 @@
           },
           {
             "name": "list_rolls",
-            "description": "List the roll sections.\n\nReturns the sixteen roll sections with their mode, parts and options. Cache it: it changes with a data deploy only.",
+            "description": "List the roll sections.\n\nReturns the seventeen roll sections with their mode, parts and options. Cache it: it changes with a data deploy only.",
             "inputSchema": {
               "type": "object",
               "properties": {},
@@ -1972,6 +1973,7 @@
                       "fa",
                       "ff",
                       "mt",
+                      "gb",
                       "community"
                     ]
                   },
@@ -2078,7 +2080,7 @@
                 },
                 "source": {
                   "type": "string",
-                  "description": "A source id: core, hnf, wondrous, community, dread, frame (the campaign frames), voa, dv, arazo, mwt, ph, lr, vh, fa, ff or mt (the id of a record's source)."
+                  "description": "A source id: core, hnf, wondrous, community, dread, frame (the campaign frames), voa, dv, arazo, mwt, ph, lr, vh, fa, ff, mt or gb (the id of a record's source)."
                 },
                 "table": {
                   "type": "string",

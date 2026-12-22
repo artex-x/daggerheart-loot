@@ -6,7 +6,7 @@ in `CONTRACTS.md`.
 
 ## Rolling
 
-Sixteen modes. Each keeps its own input in memory only. A mode starts at its
+Seventeen modes. Each keeps its own input in memory only. A mode starts at its
 first row on every visit: a switch between two modes carries no number
 across. «Вся база» has no first row: a visit starts with one random record.
 
@@ -28,12 +28,13 @@ across. «Вся база» has no first row: a visit starts with one random rec
 | Fitzgibbon's Antiques & Oddities | 1-36 | 1 | `fa {n}` |
 | Formidable Flasks | family + 1-6 | 1 | `ff {f, n}` |
 | Mighty Treasures | 1-28 | 1 | `mt {n}` |
+| Grandam's Bags | 1-24 | 1 | `gb {n}` |
 
 - One roll row per item: an upgrade line is rolled once, at its head, so a line and a
   single item have the same chance. Its other tiers open from the card, whose «Ранг» /
   "Tier" row lists them. A rung has no `roll` (owner, 2026-11-05;
   `docs/decisions/2026-11-07-one-roll-row-per-item-an-upgrade-line-is-rolled-at-its-head.md`).
-- The sixteen roll pages share one layout (`RollPage`). Up to 760 px the `h1` and
+- The seventeen roll pages share one layout (`RollPage`). Up to 760 px the `h1` and
   the lead are read, not drawn; the picker row comes first (the mode picker and
   «Ещё»), then the roll controls; one results line holds «Бросок N» / "Roll N" and
   «Настроить» / "Set up".
@@ -110,12 +111,12 @@ across. «Вся база» has no first row: a visit starts with one random rec
   one and the supplements: the homebrew group's source tabs hold the GM's own
   text, so `/tables/homebrew` alone may draw a taller row, and the supplements
   draw one tab, the picker.
-- The sixteen roll sections share the header's roll job «Бросок» / "Roll" and draw
+- The seventeen roll sections share the header's roll job «Бросок» / "Roll" and draw
   the mode picker in the picker row up to 760 px and the four mode pills of the page
   head from 761 px ("Chrome";
   `docs/decisions/2026-11-10-the-roll-modes-are-a-picker-row-up-to-760-px.md`, which
   amends `docs/decisions/2026-10-29-the-header-has-three-jobs-and-a-mode-row.md`). The
-  thirteen supplement modes (Wondrous Environments to Mighty Treasures) are the
+  fourteen supplement modes (Wondrous Environments to Grandam's Bags) are the
   links of the sheet's «Дополнения» / "Supplements" group, in table order, each a
   link to its section; the open one is current. A mode switch keeps the keyboard
   focus on the lit control (the picker up to 760 px; the pressed pill, or the
@@ -177,6 +178,11 @@ across. «Вся база» has no first row: a visit starts with one random rec
   2026-12-04 and 2026-12-09;
   `docs/decisions/2026-12-09-mighty-treasures-is-source-mt-one-pool-of-28-by-volume.md`,
   `docs/decisions/2026-12-10-mighty-treasures-is-one-flat-list-with-no-volume-sections.md`).
+  Grandam's Bags is one pool of 24 in the order of the book's d24 table, rolled at random;
+  its table is one flat list; its two weapons keep their printed tier and stats and stand in
+  the weapon table too; the printed tier of the other 22 entries is not shipped, and it has
+  no rule cards: Frostbitten is defined in the text of `gb1` (owner, 2026-12-17;
+  `docs/decisions/2026-12-21-grandams-bags-is-source-gb-one-flat-pool-of-24.md`).
   Escape the Veiled Halls is one flat list with no rooms (owner, 2026-11-07;
   `docs/decisions/2026-11-07-escape-the-veiled-halls-is-one-flat-list-with-no-rooms.md`).
   The tables page sections `mwt` by realm, `ph` by volume and `ff` by family (`sectionProps.ts`), and a
@@ -260,10 +266,10 @@ are `app/src/lib/catalogRoll.ts`).
     first, the neutral pressed default; a pick is gold; several picks are allowed; «Все»
     clears them. The tier values: 1-4, «Артефакты», «Проклятые предметы» (the five Vault
     of Ages cursed objects).
-  - The fold «Источник» / "Source", closed, whose summary names the choice («все 15 книг,
-    без сеттингов» / "all 15 books, no frames", «Core, Hope & Fear» for one book,
-    «5 книг» / "5 books" for two or more, «15 книг + Пир зверей» for one frame, «15 книг + 2
-    сеттинга» / "15 books + 2 frames" for two or more: the books and frames past one are a
+  - The fold «Источник» / "Source", closed, whose summary names the choice («все 16 книг,
+    без сеттингов» / "all 16 books, no frames", «Core, Hope & Fear» for one book,
+    «5 книг» / "5 books" for two or more, «16 книг + Пир зверей» for one frame, «16 книг + 2
+    сеттинга» / "16 books + 2 frames" for two or more: the books and frames past one are a
     count, as the line is one line at 360 px; the collapsed «Настроить» line follows the same
     rule), holds «Книги»
     (the books in book order, then «Предметы сообществ»; past 12 chips the row draws the first
@@ -311,15 +317,15 @@ are `app/src/lib/catalogRoll.ts`).
 
 ## Tables and search
 
-- 25 tables (`TABLE_IDS`), each with its own search box and a list/grid switch;
-  the twenty-fifth, `homebrew`, has its group chip signed in only.
+- 26 tables (`TABLE_IDS`), each with its own search box and a list/grid switch;
+  the twenty-sixth, `homebrew`, has its group chip signed in only.
 - The navigation has two levels. The group chips are Core, Hope & Fear, the
   alternate tables, «Дополнения» / "Supplements", Equipment, Other and, signed
   in, Homebrew (`TABLE_NAV`), a group labeled «Группа» / "Group" for
   assistive technology. Under them the book or section of the group are
   underlined tabs, a group labeled by the group's name; the current tab is
   gold text on a gold underline (`aria-current="page"`). «Дополнения» opens
-  Wondrous Environments and is lit on each supplement table. Its thirteen books, by
+  Wondrous Environments and is lit on each supplement table. Its fourteen books, by
   their own names in `SUPPLEMENTS` order, are the table picker's at every
   width: ten tabs needed 1331 px for one line (measured 2026-11-07), and a second line puts the rows
   below the First-Screen Rule up to about 1380 px
@@ -415,7 +421,7 @@ are `app/src/lib/catalogRoll.ts`).
   "Nothing found", one cause sentence that names the query, the chosen values
   or both («Нет совпадений с «%q» среди фильтров: %v.»), and the primary
   «Сбросить фильтры» / "Reset the filters" while a filter is chosen.
-- Search covers all 1699 records: names, descriptions and stat lines, both
+- Search covers all 1723 records: names, descriptions and stat lines, both
   languages at once; `#/search` shows the first 300 matches - the cap is that
   page's alone, a table's own box is not capped. A signed-in author's own items
   rank with the catalog's matches, the catalog's record first on a tie, and the
@@ -452,8 +458,8 @@ are `app/src/lib/catalogRoll.ts`).
   chips («зелье», «меч», «лечения зелья»; "potion", "sword", "healing
   potions"), each of which finds a record. A press fills the box and the box
   keeps the focus. The plate is the one place that states both languages: from 761 px
-  the page lead reads «Поиск сразу по 1699 позициям - добыча, расходники и снаряжение.» /
-  "Search all 1699 entries at once - loot, consumables and equipment." (owner,
+  the page lead reads «Поиск сразу по 1723 позициям - добыча, расходники и снаряжение.» /
+  "Search all 1723 entries at once - loot, consumables and equipment." (owner,
   2026-11-06).
 - **Nothing found** on `#/search`: the plate, «Ничего не найдено», one cause
   naming the query («Нет совпадений с «%q» в названиях и описаниях.»), or the
@@ -3185,7 +3191,7 @@ right, so the tab order and the reading order agree
   are the starting-section select and the pin ("Chrome"). The section has no
   lead line and no hint: five rows with six controls, each saving the account
   row, every segmented control neutral: «Язык» (the RU/EN switch); «Раздел при
-  запуске» / "Section on start" (a select over the nineteen sections and «Мои
+  запуске» / "Section on start" (a select over the twenty sections and «Мои
   предметы» last, which pins `#/homebrew`; choosing
   «Таблицы» pins `#/tables/core_item`, the table a bare `#/tables` opens
   on, never the bare address (`STATE.md`, "localStorage keys"); a pinned
@@ -3495,7 +3501,7 @@ allow or refuse its access to the account.
   «Поиск» / "Search" (the magnifier). «Бросок» opens the last roll section of
   the tab, else the pinned start section when it is a roll section, else
   `#/roll/std`. The lit job carries `aria-current="page"`, gold text and the
-  gold underline: «Бросок» on the sixteen roll sections, «Таблицы» on every table,
+  gold underline: «Бросок» on the seventeen roll sections, «Таблицы» on every table,
   «Поиск» on search. No job is lit on a record, an item, a print sheet, a share
   link, the lists, a list page, the account page or «Мои предметы».
   `#/lists` is reached from the account menu (`ROUTES.md`, "Sections"). The
@@ -3510,7 +3516,7 @@ allow or refuse its access to the account.
   short page, after a navigation and while a menu, a sheet, a dialog, a text field
   or a drag owns the page; a keyboard focus inside it brings it back. A focused control and
   a linked target stop clear of its full height, so a Tab never lands under it.
-- The sixteen roll sections draw the picker row up to 760 px: the first row of `main`,
+- The seventeen roll sections draw the picker row up to 760 px: the first row of `main`,
   8 px under the header, 40 px tall (DESIGN.md, "The Head Order Rule"). It holds the
   mode picker, named «Режим броска: <имя>» / "Roll mode: <name>", which reads the page's
   name (one or two lines, no book line, `aria-haspopup="dialog"`, `data-section` the
@@ -3526,7 +3532,7 @@ allow or refuse its access to the account.
   gold fill and `aria-current="page"`; each carries `data-section`.
 - The picker, and from 761 px the «Дополнения» button, opens the mode sheet: a `Sheet`
   titled «Бросок» / "Roll", with «Закрыть» / "Close", the links «Обычные правила»,
-  «Альтернативные таблицы» and «Вся база», the caption «Дополнения» / "Supplements" and the thirteen
+  «Альтернативные таблицы» and «Вся база», the caption «Дополнения» / "Supplements" and the fourteen
   supplements in table order. A row is 44 px, the open one gold with
   `aria-current="page"`, and the body scrolls at a short window (at 360x640 the list is
   taller than the sheet) with the open row in view. A press opens the mode and closes the
@@ -3611,9 +3617,9 @@ Each rule keeps its number: a review cites it by number.
   and the start-section option; `/roll/catalog` is «Вся база» / "Whole catalog" in the pill,
   the sheet row, the tab title and the start-section option. The lit pill reads its page's
   name. Departures: the
-  sixteen roll pages and `/tables/*` are headed by their job, «Бросок» / "Roll" and
+  seventeen roll pages and `/tables/*` are headed by their job, «Бросок» / "Roll" and
   «Таблицы» / "Tables", and the lit pill or tab names the page; the menu button
-  «Дополнения» / "Supplements" names the thirteen supplement pages as one group and
+  «Дополнения» / "Supplements" names the fourteen supplement pages as one group and
   shows the open supplement's name from 761 px; up to 760 px the roll picker reads the
   page's name and has no group button.
 - **5. Toasts**: a create says «<Что> «%s» создан(а)» / "<What> "%s"

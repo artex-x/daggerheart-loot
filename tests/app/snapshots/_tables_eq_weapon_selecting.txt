@@ -43,7 +43,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       ... button x28 of 32 same-shape siblings elided
       StaticText "ИСТОЧНИК"
       button "Все" [pressed=true]
-      button "и ещё 5" [expanded=false]
+      button "и ещё 6" [expanded=false]
       ... StaticText x3 of 7 same-shape siblings elided
       ... button x3 of 7 same-shape siblings elided
       StaticText "ХВАТ"
@@ -55,9 +55,9 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     heading "Ранг 1" [level=2]
     button "Ссылка на раздел"
     checkbox "Палаш" [checked=false]
-    ... button x529 of 533 same-shape siblings elided
+    ... button x531 of 535 same-shape siblings elided
     checkbox "Длинный Меч" [checked=false]
-    ... checkbox x523 of 527 same-shape siblings elided
+    ... checkbox x525 of 529 same-shape siblings elided
     heading "Ранг 2" [level=2]
     heading "Ранг 3" [level=2]
     heading "Ранг 4" [level=2]
@@ -148,6 +148,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 1Короткоствольный РевольверPistolheartФизическое · Проворность ·... [namelen=221 namehash=ff0a7ec4]
 1Нестареющее Око ЗверяArazo's ArtifactsФизическое · Проворность ... [namelen=345 namehash=e194794c]
 1Одолженная ЛапаУникальноеОплот ШершнейМагическое · Знание · Дал... [namelen=178 namehash=d2082968]
+1ОмелаУникальноеGrandam's BagsМагическое · Искусность · Далеко ·... [namelen=294 namehash=e047ce00]
 1Расплавленный КлинокУникальноеMighty TreasuresМагическое · Сила... [namelen=789 namehash=bbc27b8d]
 1ЧаккаУникальноеДромФизическое · Проворность · Далеко · d6+3 физ... [namelen=186 namehash=a0207234]
 1Эфирная ВинтовкаУникальноеDread GM ToolboxМагическое · Инстинкт... [namelen=288 namehash=461a844d]
@@ -155,6 +156,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 20Железный КонстебльУникальноеVault of AgesФизическое · Сила · В... [namelen=284 namehash=7778f743]
 20Скипетр Древнего ВладыкиУникальноеMighty TreasuresМагическое ·... [namelen=624 namehash=0ee0a107]
 21Драконий КортикУникальноеFitzgibbon's Antiques & OdditiesФизич... [namelen=253 namehash=f13ff8ee]
+21Посох Еловой ПаутиныУникальноеGrandam's BagsФизическое · Знани... [namelen=321 namehash=e398a72a]
 22Копьё-КамертонArazo's ArtifactsФизическое · Искусность · Близк... [namelen=324 namehash=c7314e1c]
 23Алебарда УрзоArazo's ArtifactsФизическое · Влияние · Близко · ... [namelen=183 namehash=06bc92ea]
 23Всадник ВолнУникальноеVault of AgesМагическое · Инстинкт · Впл... [namelen=412 namehash=624fa52d]
@@ -711,6 +713,7 @@ daggerheart.com
 Обрез
 Одноручное
 Одолженная Лапа
+Омела
 Омерзительная Лютня
 Оружие
 Открывать при запуске
@@ -750,6 +753,7 @@ daggerheart.com
 Посох АугмыУникальноеHope & FearМагическое · Инстинкт · Далеко ·... [namelen=221 namehash=dd7e15e0]
 Посох Бесконечности
 Посох БесконечностиУникальноеHope & FearФизическое · Влияние · В... [namelen=336 namehash=ffbee19d]
+Посох Еловой Паутины
 Посох Запредельной Пустоты
 Посох Крови
 Посох КровиУникальноеМагическое · Инстинкт · Далеко · d20+7 маг ... [namelen=162 namehash=0adb5045]
@@ -1204,7 +1208,7 @@ daggerheart.com
 Ядовитое Жало
 Янтарный Молот
 Ярость Зантака
-и ещё 5
+и ещё 6
 
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
@@ -1247,7 +1251,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
       ... button x28 of 32 same-shape siblings elided
       StaticText "SOURCE"
       button "All" [pressed=true]
-      button "and 5 more" [expanded=false]
+      button "and 6 more" [expanded=false]
       ... StaticText x3 of 7 same-shape siblings elided
       ... button x3 of 7 same-shape siblings elided
       StaticText "BURDEN"
@@ -1259,9 +1263,9 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     heading "Tier 1" [level=2]
     button "Link to this section"
     checkbox "Broadsword" [checked=false]
-    ... button x529 of 533 same-shape siblings elided
+    ... button x531 of 535 same-shape siblings elided
     checkbox "Longsword" [checked=false]
-    ... checkbox x523 of 527 same-shape siblings elided
+    ... checkbox x525 of 529 same-shape siblings elided
     heading "Tier 2" [level=2]
     heading "Tier 3" [level=2]
     heading "Tier 4" [level=2]
@@ -1351,6 +1355,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
 1ChukkaUniqueThe DromePhysical · Agility · Far · d6+3 phy · One-... [namelen=179 namehash=e990dce7]
 1FoeseekerUniqueGodsvaleMagic · Instinct · Very Close · d8+4 mag... [namelen=248 namehash=528a4e12]
 1Lent LegUniqueHornet HoldMagic · Knowledge · Far · d6+6 mag · T... [namelen=147 namehash=cd373c02]
+1MistletoeUniqueGrandam's BagsMagic · Finesse · Far · d6+3 mag ·... [namelen=271 namehash=ebef4634]
 1Molten BladeUniqueMighty TreasuresMagic · Strength · Melee · d1... [namelen=725 namehash=81adc3c2]
 1Snubnose RevolverPistolheartPhysical · Agility · Close · d8+2 p... [namelen=185 namehash=346de07c]
 1The Ageless Eye of the BeastArazo's ArtifactsPhysical · Agility... [namelen=343 namehash=b3812d37]
@@ -1359,6 +1364,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
 20Iron ConstableUniqueVault of AgesPhysical · Strength · Melee ·... [namelen=269 namehash=823bfe08]
 20Scepter of the Elder LordUniqueMighty TreasuresMagic · Presenc... [namelen=689 namehash=b6c00c81]
 21Drake DirkUniqueFitzgibbon's Antiques & OdditiesPhysical · Fin... [namelen=218 namehash=81abe237]
+21Tannenweb StaffUniqueGrandam's BagsPhysical · Knowledge · Far ... [namelen=287 namehash=8fd3b196]
 22Tuning SpearArazo's ArtifactsPhysical · Finesse · Very Close ·... [namelen=301 namehash=c9b07f22]
 23Urzo's HalberdArazo's ArtifactsPhysical · Presence · Very Clos... [namelen=187 namehash=1f17c7e7]
 23WaveriderUniqueVault of AgesMagic · Instinct · Melee · d8+7 ma... [namelen=363 namehash=9d1b1740]
@@ -2179,6 +2185,7 @@ Meridian CutlassUniquePhysical · Presence · Melee · d10+5 phy · ... [namelen
 Mi-Go Mist Projector
 Midas Scythe
 Midas ScytheUniqueMagic · Knowledge · Melee · d10+9 mag · Two-Ha... [namelen=156 namehash=9c887ffe]
+Mistletoe
 Molten Blade
 Monolith Smasher
 Mossblossom Staff
@@ -2341,6 +2348,7 @@ Sword of Undeath
 Tables
 Talon Blades
 Talon BladesUniquePhysical · Finesse · Close · d10+7 phy · Two-H... [namelen=156 namehash=9f4e3959]
+Tannenweb Staff
 Taryan's Morningstar
 Taunting Saber
 Temprus
@@ -2407,5 +2415,5 @@ Yithian Lightning Gun
 Yutari Bloodbow
 Yutari BloodbowUniqueMagic · Finesse · Far · d6+4 mag · Two-Hand... [namelen=153 namehash=0c99f97b]
 Zanthak's Rage
-and 5 more
+and 6 more
 daggerheart.com

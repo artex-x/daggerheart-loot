@@ -147,7 +147,7 @@ describe('the table navigation', () => {
         'aria-pressed',
         'true'
       );
-      expect(sheet.getAllByRole('link')).toHaveLength(13);
+      expect(sheet.getAllByRole('link')).toHaveLength(14);
       expect(sheet.getByRole('link', { name: 'Vault of Ages' })).toHaveAttribute(
         'aria-current',
         'page'

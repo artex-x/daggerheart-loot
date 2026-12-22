@@ -95,7 +95,8 @@ export const BOOK_SRC: readonly string[] = [
   'vh',
   'fa',
   'ff',
-  'mt'
+  'mt',
+  'gb'
 ];
 
 /* The equipment `src` row's candidates, off `EQ_SRC` in app.js: the books

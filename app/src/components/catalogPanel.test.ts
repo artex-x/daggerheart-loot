@@ -178,7 +178,7 @@ describe('«Настроить»', () => {
     ).toEqual(['Все', '1', '2', '3', '4', 'Артефакты', 'Проклятые предметы']);
     const fold = within(panel).getByRole('button', { name: /Источник/ });
     expect(fold).toHaveAttribute('aria-expanded', 'false');
-    expect(fold.textContent).toContain('все 15 книг, без сеттингов');
+    expect(fold.textContent).toContain('все 16 книг, без сеттингов');
     await expectNoA11yViolations(container);
     await userEvent.click(fold);
     expect(within(panel).getByRole('group', { name: 'Книги' })).toBeInTheDocument();
@@ -188,18 +188,18 @@ describe('«Настроить»', () => {
       expect(b).toHaveAttribute('aria-pressed', 'false');
     }
     await userEvent.click(within(frames).getByRole('button', { name: 'Пир зверей' }));
-    expect(fold.textContent).toContain('15 книг + Пир зверей');
+    expect(fold.textContent).toContain('16 книг + Пир зверей');
     const off = within(frames)
       .getAllByRole('button')
       .find((b) => b.getAttribute('aria-pressed') === 'false') as HTMLElement;
     await userEvent.click(off);
-    expect(fold.textContent).toContain('15 книг + 2 сеттинга');
+    expect(fold.textContent).toContain('16 книг + 2 сеттинга');
     await expectNoA11yViolations(container);
   });
 
   it.each([
-    ['ru', /Источник/, 'Книги', 'и ещё 5', 'и ещё 4', 'свернуть'],
-    ['en', /Source/, 'Books', 'and 5 more', 'and 4 more', 'less']
+    ['ru', /Источник/, 'Книги', 'и ещё 6', 'и ещё 5', 'свернуть'],
+    ['en', /Source/, 'Books', 'and 6 more', 'and 5 more', 'less']
   ] as const)(
     'folds the books row, keeps a picked hidden book in view and opens (%s)',
     async (lang, source, group, moreAll, moreLeft, less) => {
@@ -219,9 +219,9 @@ describe('«Настроить»', () => {
       expect(chips()).toHaveLength(11);
       const fold = within(row()).getByRole('button', { name: new RegExp(moreAll) });
       await userEvent.click(fold);
-      expect(chips()).toHaveLength(16);
+      expect(chips()).toHaveLength(17);
       expect(fold).toHaveTextContent(new RegExp(less, 'i'));
-      const last = chips()[15] as HTMLElement;
+      const last = chips()[16] as HTMLElement;
       const name = last.textContent.trim();
       await userEvent.click(last);
       await userEvent.click(fold);
@@ -241,15 +241,15 @@ describe('«Настроить»', () => {
     await userEvent.click(settings());
     const panel = document.getElementById('rp-set') as HTMLElement;
     const fold = within(panel).getByRole('button', { name: /Source/ });
-    expect(fold.textContent).toContain('all 15 books, no frames');
+    expect(fold.textContent).toContain('all 16 books, no frames');
     await userEvent.click(fold);
     const frames = within(panel).getByRole('group', { name: 'Frames' });
     const [first, second] = within(frames).getAllByRole('button') as [HTMLElement, HTMLElement];
     await userEvent.click(first);
     expect(fold.textContent).not.toMatch(/\+ \d+ frame/);
-    expect(fold.textContent).toMatch(/15 books \+ \S/);
+    expect(fold.textContent).toMatch(/16 books \+ \S/);
     await userEvent.click(second);
-    expect(fold.textContent).toContain('15 books + 2 frames');
+    expect(fold.textContent).toContain('16 books + 2 frames');
   });
 
   it.each([

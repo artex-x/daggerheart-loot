@@ -65,7 +65,8 @@ const NAMES = {
     other_frames: { n: 95 },
     mwt: { n: 109 },
     vh: { n: 15 },
-    mt: { n: 28 }
+    mt: { n: 28 },
+    gb: { n: 24 }
   },
   communities: {
     Highborne: { ru: 'Великородное', n: 10 },
@@ -1742,6 +1743,9 @@ describe('/tables/: a catalog table', () => {
       meta((await card('/en/tables/mighty_treasures/f_vol-1')).body, 'og:description'),
       'Open in the loot generator'
     );
+    const gb = await card('/tables/gb');
+    assert.equal(meta(gb.body, 'og:title'), 'Grandam&#39;s Bags');
+    assert.equal(meta(gb.body, 'og:description'), '24 позиции');
   });
 
   it('labels a filter with no count', async () => {

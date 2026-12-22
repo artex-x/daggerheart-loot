@@ -29,8 +29,12 @@ const LABEL_MAX = 34;
 const LABEL_MAX_IN_LIST = 40;
 
 /** Lines that keep their colon as prose, `id:lang:line` (1-based): the owner's
- *  strikes in the label audit. None were struck on 2026-10-14. */
-export const STRUCK = new Set([]);
+ *  strikes in the label audit (none on 2026-10-14), and prose that the length rule takes
+ *  for a label. */
+export const STRUCK = new Set([
+  /* «Они настраиваются на владельца:» is four words of prose; the English has no colon. */
+  'gb9:ru:1'
+]);
 
 /** Lines whose head is a label that the length rule misses, `id:lang:line`. */
 export const LABELS = new Set([
@@ -38,7 +42,9 @@ export const LABELS = new Set([
   'dve38:en:2',
   /* "A little bit of luck" and "The mind is the bow" have five words. */
   'mt24:en:1',
-  'mt25:en:1'
+  'mt25:en:1',
+  /* "A Life of Its Own" has five words; the Russian label has two. */
+  'gb17:en:1'
 ]);
 
 /** Stat lines of a beastform or transformation card: a stat, not a feature name. */
@@ -95,6 +101,7 @@ export const FEATURE_CONDITIONS = [
     src: 'w81, ref enrapture; SRD p. 215'
   },
   { en: ['Enveloped'], ru: [], src: 'ref huge-green-ooze; SRD p. 137' },
+  { en: ['Frostbitten'], ru: ['Обмороженной', 'Обморожена'], src: 'gb1' },
   { en: ['Hexed'], ru: ['Проклясть', 'Проклятое'], src: 'dv22; SRD p. 29' },
   {
     en: ['Impaired'],
@@ -534,10 +541,10 @@ function wordsRe(words, lang) {
 const CONDITION_RE = { en: wordsRe(CONDITIONS.en, 'en'), ru: wordsRe(CONDITIONS.ru, 'ru') };
 
 /** Returns whether a record's text names its properties, as a catalog book does:
- *  equipment, Vault of Ages, Arazo's Artifacts, Many Worlds Tavern, The Last Round Table
- *  and Mighty Treasures. */
+ *  equipment, Vault of Ages, Arazo's Artifacts, Many Worlds Tavern, The Last Round Table,
+ *  Mighty Treasures and Grandam's Bags. */
 export function isLabelled(record) {
-  return !!record.eq || ['voa', 'arazo', 'mwt', 'lr', 'mt'].includes(record.src);
+  return !!record.eq || ['voa', 'arazo', 'mwt', 'lr', 'mt', 'gb'].includes(record.src);
 }
 
 /** Returns the label of a line by the rule the app used before 2026-10-15

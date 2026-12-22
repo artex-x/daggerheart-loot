@@ -31,20 +31,20 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     StaticText "СКОЛЬКО"
     button "Любые" [pressed=true]
     button "По типам" [pressed=false]
-    StaticText "из 1302"
-    ... StaticText x3 of 7 same-shape siblings elided
+    StaticText "из 1326"
+    ... StaticText x5 of 9 same-shape siblings elided
     button "Все" [pressed=true]
     ... button x4 of 8 same-shape siblings elided
     button "Артефакты" [pressed=false]
     button "Проклятые предметы" [pressed=false]
-    button "Источник все 15 книг, без сеттингов" [expanded=false]
+    button "Источник все 16 книг, без сеттингов" [expanded=false]
     heading "Бросок: 1 предмет" [level=2]
     status ""
-      StaticText "Одеяло от Призраков"
+      StaticText "Ожерелье Мнимой Маскировки"
     button "Открыть карточку"
-    StaticText "THE DRAGON'S VAULT"
-    link "Одеяло от Призраков" [description=Открыть страницу url=/i/dv34]
-    StaticText "Пока вы спите или отдыхаете под этим одноместным одеялом, призра..." [namelen=104 namehash=6e593ff4]
+    link "Ожерелье Мнимой Маскировки" [description=Открыть страницу url=/i/dv48]
+    StaticText "потратить Надежду"
+    StaticText ", чтобы до конца сцены изменить маскировку на более высокий или ..." [namelen=78 namehash=44669c96]
     button "Перебросить"
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
@@ -77,13 +77,13 @@ daggerheart.com
 Дополнения
 Ещё
 ИИ-ассистенты
-Источниквсе 15 книг, без сеттингов
+Источниквсе 16 книг, без сеттингов
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
 Любые
 Обычные правила
-Одеяло от Призраков
+Ожерелье Мнимой Маскировки
 Открывать при запуске
 Открыть карточку
 Перебросить
@@ -126,20 +126,20 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     StaticText "HOW MANY"
     button "Any" [pressed=true]
     button "By type" [pressed=false]
-    StaticText "of 1302"
-    ... StaticText x3 of 7 same-shape siblings elided
+    StaticText "of 1326"
+    ... StaticText x5 of 9 same-shape siblings elided
     button "All" [pressed=true]
     ... button x4 of 8 same-shape siblings elided
     button "Artifacts" [pressed=false]
     button "Cursed objects" [pressed=false]
-    button "Source all 15 books, no frames" [expanded=false]
+    button "Source all 16 books, no frames" [expanded=false]
     heading "Roll: 1 item" [level=2]
     status ""
-      StaticText "Ghostproof Blanket"
+      StaticText "Necklace of Perceived Disguise"
     button "Open card"
-    StaticText "THE DRAGON'S VAULT"
-    link "Ghostproof Blanket" [description=Open page url=/i/en/dv34]
-    StaticText "While you sleep or rest underneath this one-person blanket, you ..." [namelen=100 namehash=b6dc8eaa]
+    link "Necklace of Perceived Disguise" [description=Open page url=/i/en/dv48]
+    StaticText "spend a Hope"
+    StaticText " to alter the disguise to higher or lower status for the scene."
     button "Reroll"
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
@@ -167,13 +167,13 @@ Artifacts
 By type
 Cursed objects
 EN
-Ghostproof Blanket
 How many items
 How many items: One higher
 How many items: One lower
 Install as an app
 LootDaggerheart
 More
+Necklace of Perceived Disguise
 Open card
 Open on start
 Privacy
@@ -183,7 +183,7 @@ Roll
 Search
 Sign in
 Skip to content
-Sourceall 15 books, no frames
+Sourceall 16 books, no frames
 Standard rules
 Supplements
 Tables

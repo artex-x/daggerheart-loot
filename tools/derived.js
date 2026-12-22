@@ -34,7 +34,8 @@ const SRC = {
   vh: 'Escape the Veiled Halls',
   fa: "Fitzgibbon's Antiques & Oddities",
   ff: 'Formidable Flasks',
-  mt: 'Mighty Treasures'
+  mt: 'Mighty Treasures',
+  gb: "Grandam's Bags"
 };
 const RANGE = {
   melee: 'Melee',
@@ -218,6 +219,7 @@ const CARD_TABLES = [
   'fa',
   'ff',
   'mt',
+  'gb',
   'other_starting',
   'other_frames',
   'alt_item',

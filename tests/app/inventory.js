@@ -1176,7 +1176,7 @@ const STATES = [
   {
     id: '#/roll/fa',
     route: '#/roll/fitzgibbons_antiques_and_oddities',
-    why: "Fitzgibbon's Antiques & Oddities: one pool of 36, no picker, the button picks 1-36 at random, the thirteen supplements"
+    why: "Fitzgibbon's Antiques & Oddities: one pool of 36, no picker, the button picks 1-36 at random, the fourteen supplements"
   },
   {
     id: '#/roll/fa ~ help',
@@ -1220,6 +1220,21 @@ const STATES = [
     id: '#/roll/mt ~ help',
     route: '#/roll/mighty_treasures',
     why: 'the help panel, unfolded: two volumes, no rule cards, one link per volume',
+    enter: async (d) => {
+      await d.click('Об этой книге');
+    }
+  },
+
+  /* Grandam's Bags: one pool of 24, one flat table. */
+  {
+    id: '#/roll/gb',
+    route: '#/roll/grandams_bags',
+    why: "Grandam's Bags: one pool of 24, no picker, the button picks 1-24 at random, the first record Mistletoe, a weapon"
+  },
+  {
+    id: '#/roll/gb ~ help',
+    route: '#/roll/grandams_bags',
+    why: 'the help panel, unfolded: the counts by kind, no rule cards, one product link',
     enter: async (d) => {
       await d.click('Об этой книге');
     }
@@ -1633,7 +1648,7 @@ const STATES = [
   {
     id: '#/tables/ph ~ table picker',
     route: '#/tables/pistolheart',
-    why: 'from 761 px the supplements tab is the picker: its sheet, «Дополнения» pressed, thirteen books, Pistolheart current',
+    why: 'from 761 px the supplements tab is the picker: its sheet, «Дополнения» pressed, fourteen books, Pistolheart current',
     enter: async (d) => {
       await d.click('Таблица: Pistolheart');
     }
@@ -1670,6 +1685,11 @@ const STATES = [
     id: '#/tables/mt',
     route: '#/tables/mighty_treasures',
     why: 'one flat body over two volumes, like the Fitzgibbon table: no volume headings, 28 rows, a kind row'
+  },
+  {
+    id: '#/tables/gb',
+    route: '#/tables/grandams_bags',
+    why: 'one flat body, the last supplement: 24 rows, a kind row with three kinds'
   },
   {
     id: '#/tables/other_starting',
@@ -3900,7 +3920,7 @@ const STATES = [
     id: '#/roll/vault_of_ages ~ picker sheet',
     route: '#/roll/vault_of_ages',
     width: 360,
-    why: 'the mode picker sheet open on Vault of Ages: the title «Бросок», the two own modes, the caption «Дополнения» and thirteen supplements in table order, Vault of Ages current',
+    why: 'the mode picker sheet open on Vault of Ages: the title «Бросок», the three own modes, the caption «Дополнения» and fourteen supplements in table order, Vault of Ages current',
     enter: async (d) => {
       await d.click('Режим броска: Vault of Ages');
     }
@@ -3908,7 +3928,7 @@ const STATES = [
   {
     id: '#/roll/vault_of_ages ~ supplements sheet',
     route: '#/roll/vault_of_ages',
-    why: 'from 761 px «Дополнения» opens the same sheet, centered: the title «Бросок», the two own modes, the caption and thirteen supplements, Vault of Ages current',
+    why: 'from 761 px «Дополнения» opens the same sheet, centered: the title «Бросок», the three own modes, the caption and fourteen supplements, Vault of Ages current',
     enter: async (d) => {
       await d.press('Vault of Ages');
     }

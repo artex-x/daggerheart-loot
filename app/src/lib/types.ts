@@ -60,6 +60,7 @@ export const TABLE_IDS = [
   'fa',
   'ff',
   'mt',
+  'gb',
   'other_starting',
   'other_frames',
   'alt_item',
@@ -79,7 +80,7 @@ export function isTableId(v: string): v is TableId {
   return (TABLE_IDS as readonly string[]).includes(v);
 }
 
-/** The nineteen sections: what may be pinned as the start. The tab bar draws five tabs
+/** The twenty sections: what may be pinned as the start. The tab bar draws five tabs
  *  over them; the supplements share one (`nav.ts`). */
 export const SECTIONS = [
   'roll/std',
@@ -98,6 +99,7 @@ export const SECTIONS = [
   'roll/fa',
   'roll/ff',
   'roll/mt',
+  'roll/gb',
   'tables',
   'lists',
   'search'

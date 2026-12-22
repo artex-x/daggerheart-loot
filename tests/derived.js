@@ -39,7 +39,7 @@ ok(
 );
 /* llms.txt promises an agent the index in one fetch, "under 200 KB"; past
    the budget, docs/specs/CONTRACTS.md section 4 names the breach path. */
-const INDEX_BUDGET = 196608;
+const INDEX_BUDGET = 200000;
 const indexCsv = D.catalogIndexCsv(L);
 const indexBytes = Buffer.byteLength(indexCsv);
 ok(
@@ -1041,8 +1041,8 @@ ok(
   'equipment grew a new kind: ' + Object.keys(BY_T).join()
 );
 ok(
-  EVERY_EQ.length === L.eq.length + 416,
-  'equipment outside the two base books is not 416, but ' + (EVERY_EQ.length - L.eq.length)
+  EVERY_EQ.length === L.eq.length + 418,
+  'equipment outside the two base books is not 418, but ' + (EVERY_EQ.length - L.eq.length)
 );
 /* Every piece of equipment must carry a tier. Wondrous's is derived from the
    book: the "Loot items by environment" table ties an item to a location,
@@ -1788,6 +1788,7 @@ const OUTSIDE = [
   "Fitzgibbon's Antiques & Oddities",
   'Formidable Flasks',
   'Mighty Treasures',
+  "Grandam's Bags of Magic, Mischief and Merriment",
   'Community Magic Items',
   'Alternate Loot & Consumable Tables'
 ];
@@ -3180,6 +3181,43 @@ ok(
 );
 const mtRow = parsed.find((r) => r[idx.id] === 'mt20');
 ok(!!mtRow && mtRow[idx.volume] === '', 'catalog.csv: mt20 has a volume');
+
+console.log("Grandam's Bags");
+/* One flat pool of 24, the id number the printed d24 roll; the two weapons keep their
+   printed tier and stats (gb21 physical, as its card says); no other tier, no rarity, no
+   rule card (docs/decisions, 2026-12-21). */
+const gb = L.items.gb;
+ok(gb.length === 24, 'items.gb is not 24, but ' + gb.length);
+ok(
+  gb.every((x, i) => x.id === 'gb' + (i + 1) && x.roll === i + 1),
+  'items.gb is not gb1..gb24 with rolls 1..24'
+);
+ok(
+  gb.filter((x) => x.kind === 'item' && !x.eq).length === 18 &&
+    gb.filter((x) => x.kind === 'consumable' && !x.eq).length === 4 &&
+    gb.filter((x) => x.kind === 'equip' && x.eq).length === 2,
+  'items.gb is not 18 items, 4 consumables and 2 weapons'
+);
+ok(
+  gb.every((x) =>
+    ['tier_printed', 'tier', 'vol', 'rarity', 'print_rarity', 'refs', 'note', 'links'].every(
+      (k) => !(k in x)
+    )
+  ),
+  'items.gb ships a working field, a rarity, an item tier, a volume or a rule card'
+);
+ok(
+  JSON.stringify(
+    gb
+      .filter((x) => x.eq)
+      .map((x) => [x.id, x.eq.t, x.eq.tier, x.eq.tr, x.eq.rg, x.eq.dmg, x.eq.dt, x.eq.bu])
+  ) ===
+    JSON.stringify([
+      ['gb1', 'weapon', 1, 'finesse', 'far', 'd6+3', 'mag', 2],
+      ['gb21', 'weapon', 2, 'knowledge', 'far', 'd6+3', 'phy', 2]
+    ]),
+  'items.gb weapons do not carry their printed stats'
+);
 
 console.log('Vault of Ages Volume 4');
 const voa4ById = Object.fromEntries(

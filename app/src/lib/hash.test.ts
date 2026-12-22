@@ -704,6 +704,12 @@ describe('the URL ids of the source products', () => {
     );
     expect(groupsFor('mt')).toEqual(['kind']);
     expect(passes({ vol: ['2'] }, groupsFor('mt'), () => '1')).toBe(true);
+    expect(sectionHash('roll/gb')).toBe('#/roll/grandams_bags');
+    expect(tablesHash('gb', { filter: { kind: ['equip'] } })).toBe(
+      '#/tables/grandams_bags/f_kind-equip'
+    );
+    expect(groupsFor('gb')).toEqual(['kind']);
+    expect(parseHash('#/tables/gb')).toMatchObject({ kind: 'tables', table: 'gb' });
     expect(tablesHash('hnf_item')).toBe('#/tables/hope_and_fear_item');
     expect(tablesHash('core_item')).toBe('#/tables/core_item');
   });

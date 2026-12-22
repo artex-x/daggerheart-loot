@@ -34,7 +34,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Список" [pressed=false]
     button "Сетка" [pressed=true]
     button "Ссылка на таблицу"
-    StaticText "Показано 65 из 527"
+    StaticText "Показано 66 из 529"
     button "Выбрать"
     complementary "Фильтры"
       heading "Фильтры" [level=2]
@@ -45,7 +45,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       ... button x28 of 32 same-shape siblings elided
       StaticText "ИСТОЧНИК"
       button "Все" [pressed=true]
-      button "и ещё 5" [expanded=false]
+      button "и ещё 6" [expanded=false]
       ... StaticText x3 of 7 same-shape siblings elided
       ... button x3 of 7 same-shape siblings elided
       StaticText "ХВАТ"
@@ -55,7 +55,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Есть улучшение" [pressed=false]
       button "Уникальные" [pressed=false]
     heading "Ранг 1" [level=2]
-    ... button x68 of 72 same-shape siblings elided
+    ... button x69 of 73 same-shape siblings elided
     heading "Ранг 2" [level=2]
     heading "Ранг 3" [level=2]
     heading "Ранг 4" [level=2]
@@ -88,6 +88,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 13ХаррокливФизическое · Сила · Вплотную · d12+7 физ · Двуручное
 18Клинок Священного СветаФизическое · Проворность · Вплотную · d... [namelen=84 namehash=de14996c]
 19Ядовитое ЖалоФизическое · Искусность · Вплотную · d8+7 физ · О... [namelen=73 namehash=58c228ad]
+1ОмелаМагическое · Искусность · Далеко · d6+3 маг · Двуручное
 1Расплавленный КлинокМагическое · Сила · Вплотную · d10+11 маг ·... [namelen=74 namehash=c7d1773b]
 1Эфирная ВинтовкаМагическое · Инстинкт · Очень далеко · d8+8 маг... [namelen=76 namehash=10d5613e]
 2
@@ -199,7 +200,7 @@ daggerheart.com
 Установить как приложение
 Физическое
 Эфирный Двуручный МечМагическое · Инстинкт · Близко · d10+9 маг ... [namelen=75 namehash=55121bb3]
-и ещё 5
+и ещё 6
 
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
@@ -233,7 +234,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     button "List" [pressed=false]
     button "Grid" [pressed=true]
     button "Link to this table"
-    StaticText "65 of 527 shown"
+    StaticText "66 of 529 shown"
     button "Select"
     complementary "Filters"
       heading "Filters" [level=2]
@@ -244,7 +245,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
       ... button x28 of 32 same-shape siblings elided
       StaticText "SOURCE"
       button "All" [pressed=true]
-      button "and 5 more" [expanded=false]
+      button "and 6 more" [expanded=false]
       ... StaticText x3 of 7 same-shape siblings elided
       ... button x3 of 7 same-shape siblings elided
       StaticText "BURDEN"
@@ -254,7 +255,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
       button "Upgradable" [pressed=false]
       button "Unique" [pressed=false]
     heading "Tier 1" [level=2]
-    ... button x68 of 72 same-shape siblings elided
+    ... button x69 of 73 same-shape siblings elided
     heading "Tier 2" [level=2]
     heading "Tier 3" [level=2]
     heading "Tier 4" [level=2]
@@ -288,6 +289,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
 18Blade of the Holy LightPhysical · Agility · Melee · d8+10 phy ... [namelen=76 namehash=56233deb]
 19Poison StingPhysical · Finesse · Melee · d8+7 phy · One-Handed
 1Aether RifleMagic · Instinct · Very Far · d8+8 mag · Two-Handed
+1MistletoeMagic · Finesse · Far · d6+3 mag · Two-Handed
 1Molten BladeMagic · Strength · Melee · d10+11 mag · Two-Handed
 2
 26Wyverntail WhipPhysical · Agility · Very Close · d10 phy · One... [namelen=71 namehash=66b52790]
@@ -397,5 +399,5 @@ Very Far
 Weapons
 WhipswordPhysical · Finesse · Very Close · d8 phy · One-Handed
 Wondrous Environments
-and 5 more
+and 6 more
 daggerheart.com

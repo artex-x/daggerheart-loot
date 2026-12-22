@@ -1,0 +1,217 @@
+# #/tables/gb
+# route: #/tables/grandams_bags
+# why: one flat body, the last supplement: 24 rows, a kind row with three kinds
+
+## ru :: tree
+RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/grandams_bags]
+  link "К содержимому" [url=/tables/grandams_bags#main]
+  banner ""
+    link "Лут DAGGERHEART" [url=/roll/std]
+      StaticText "Лут"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=true]
+    button "EN" [pressed=false]
+    link "Войти" [url=/account]
+    navigation "Разделы"
+      link "Бросок" [url=/roll/std]
+      link "Таблицы" [url=/tables]
+      link "Поиск" [url=/search]
+  main ""
+    heading "Таблицы" [level=1]
+    navigation "Таблицы"
+      link "Core" [url=/tables/core_item]
+      link "Hope & Fear" [url=/tables/hope_and_fear_item]
+      link "Альт. таблицы" [url=/tables/alt_item]
+      link "Дополнения" [url=/tables/wondrous_environments]
+      link "Снаряжение" [url=/tables/eq_weapon]
+      link "Прочее" [url=/tables/other_starting]
+    button "Открывать при запуске" [pressed=false]
+    button "Об этих данных" [expanded=false]
+    button "Таблица: Grandam's Bags" [haspopup=dialog]
+    searchbox "Поиск по названию или описанию..."
+    button "Список" [pressed=true]
+    button "Сетка" [pressed=false]
+    button "Ссылка на таблицу"
+    button "Выбрать"
+    complementary "Фильтры"
+      heading "Фильтры" [level=2]
+      StaticText "ТИП"
+      button "Все" [pressed=true]
+      button "Предметы" [pressed=false]
+      button "Расходники" [pressed=false]
+      button "Снаряжение" [pressed=false]
+    ... button x22 of 26 same-shape siblings elided
+    button "23 Чёрный Инжирный Пудинг РАСХОДНИК Липкие Пальцы: Бросьте пудин..." [namelen=284 namehash=a8cff7ac]
+    button "24 Суд над Скрягой ПРЕДМЕТ Тройная Расплата: Один раз за продолж..." [namelen=276 namehash=7f10a76a]
+  contentinfo ""
+    navigation "Страницы сайта"
+      link "Установить как приложение" [url=/pages/install.html]
+      link "Конфиденциальность" [url=/pages/privacy.html]
+      link "Условия использования" [url=/pages/terms.html]
+      link "ИИ-ассистенты" [url=/pages/ai.html]
+      link "API" [url=/pages/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+
+## ru :: controls
+10Пакет Гама с Бесконечным Эгг-ногомПредметПинта: Один раз до сл... [namelen=408 namehash=adb3b7f8]
+11Звезда Самой Долгой НочиПредметПутеводный Свет: Один раз до сл... [namelen=239 namehash=1cf316d7]
+12Лента Сбежавших СанейПредметКатание на Санях: Один раз за прод... [namelen=313 namehash=928b480a]
+13Игрушечный СолдатикРасходникПоследний Рубеж: Когда вы или союз... [namelen=274 namehash=1cb8ea0c]
+14Карманная Метель БабулиПредметЗимняя Пелена: Один раз за продо... [namelen=297 namehash=2391fcc9]
+15Сбежавший Мешок КрампусаПредметСписок Непослушных: Мешок ничег... [namelen=287 namehash=7f96558a]
+16Жёлудь-ПитомецПредметПод Ногами: Один раз до следующего отдыха... [namelen=225 namehash=4f881063]
+17Старый ЦилиндрПредметСобственная Жизнь: Один раз за продолжите... [namelen=318 namehash=0ee3c647]
+18Пудинг Чёрной ДырыРасходникКосмический Коллапс: Бросьте пригор... [namelen=334 namehash=8b0ad81b]
+19Космически Ужасный СвитерПредметЖуткий Узор: Один раз до следу... [namelen=307 namehash=b45d0658]
+1ОмелаОсновное оружиеУникальноеРанг 1 · Магическое · Искусность ... [namelen=304 namehash=fcf06724]
+20Маска Серой КобылыПредметРифмы и Веселье: Пока вы носите маску... [namelen=262 namehash=c5c383e8]
+21Посох Еловой ПаутиныОсновное оружиеУникальноеРанг 2 · Физическ... [namelen=331 namehash=a699fc60]
+22Фигурка Йольского КозлаПредметОгненная Скачка: Развяжите ленту... [namelen=312 namehash=8c00aae9]
+23Чёрный Инжирный ПудингРасходникЛипкие Пальцы: Бросьте пудинг в... [namelen=281 namehash=dacff6f8]
+24Суд над СкрягойПредметТройная Расплата: Один раз за продолжите... [namelen=273 namehash=cd2de76a]
+2Рукавицы ПредкаПредметКогда вы заблудились в незнакомом месте, ... [namelen=272 namehash=96311f04]
+3Снежный МешочекПредметЭтот маленький поясной мешочек может беск... [namelen=234 namehash=f7ee387d]
+4Пряничный ПомощникРасходникЭто зачарованное пряничное печенье м... [namelen=273 namehash=83e76835]
+5Чулок Бесконечных ПодарковПредметОдин раз за продолжительный от... [namelen=366 namehash=6d9319c4]
+6Фляга УютаПредметВо время отдыха вы можете волшебным образом пр... [namelen=372 namehash=1f7444b4]
+7Уютный СвитерПредметУют: Один раз за сцену, когда вы тратите На... [namelen=153 namehash=ad49a7d6]
+8Праздничная ХлопушкаПредметПусть два персонажа игроков совершат... [namelen=824 namehash=67542e90]
+9Серебряные КолокольчикиПредметОни настраиваются на владельца: н... [namelen=595 namehash=11f1a401]
+?Об этих данных
+API
+Core
+EN
+Hope & Fear
+RU
+daggerheart.com
+Альт. таблицы
+Бросок
+Войти
+Все
+Выбрать
+Дополнения
+ИИ-ассистенты
+К содержимому
+Конфиденциальность
+ЛутDaggerheart
+Открывать при запуске
+Поиск
+Поиск по названию или описанию...
+Предметы
+Прочее
+Расходники
+Сетка
+Снаряжение
+Список
+Ссылка на таблицу
+Таблица: Grandam's Bags
+Таблицы
+Условия использования
+Установить как приложение
+
+## en :: tree
+RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/grandams_bags]
+  link "Skip to content" [url=/en/tables/grandams_bags#main]
+  banner ""
+    link "Loot DAGGERHEART" [url=/en/roll/std]
+      StaticText "Loot"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=false]
+    button "EN" [pressed=true]
+    link "Sign in" [url=/en/account]
+    navigation "Sections"
+      link "Roll" [url=/en/roll/std]
+      link "Tables" [url=/en/tables]
+      link "Search" [url=/en/search]
+  main ""
+    heading "Tables" [level=1]
+    navigation "Tables"
+      link "Core" [url=/en/tables/core_item]
+      link "Hope & Fear" [url=/en/tables/hope_and_fear_item]
+      link "Alt. tables" [url=/en/tables/alt_item]
+      link "Supplements" [url=/en/tables/wondrous_environments]
+      link "Equipment" [url=/en/tables/eq_weapon]
+      link "Other" [url=/en/tables/other_starting]
+    button "Open on start" [pressed=false]
+    button "About this data" [expanded=false]
+    button "Table: Grandam's Bags" [haspopup=dialog]
+    searchbox "Search by name or description..."
+    button "List" [pressed=true]
+    button "Grid" [pressed=false]
+    button "Link to this table"
+    button "Select"
+    complementary "Filters"
+      heading "Filters" [level=2]
+      StaticText "TYPE"
+      button "All" [pressed=true]
+      button "Items" [pressed=false]
+      button "Consumables" [pressed=false]
+      button "Equipment" [pressed=false]
+    ... button x22 of 26 same-shape siblings elided
+    button "23 Black Figgy Pudding CONSUMABLE Sticky Fingers: Throw the pudd..." [namelen=292 namehash=aaf37725]
+    button "24 Miser's Judgment ITEM Threefold Reckoning: Once per long rest..." [namelen=251 namehash=5e4a82af]
+  contentinfo ""
+    navigation "Site pages"
+      link "Install as an app" [url=/pages/en/install.html]
+      link "Privacy" [url=/pages/en/privacy.html]
+      link "Terms of use" [url=/pages/en/terms.html]
+      link "AI assistants" [url=/pages/en/ai.html]
+      link "API" [url=/pages/en/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+
+## en :: controls
+10Gum's Carton of Endless EggnogItemPint: Once per rest, open on... [namelen=367 namehash=0166ab3f]
+11Star of the Longest NightItemGuiding Light: Once per rest, whe... [namelen=186 namehash=b0727333]
+12Ribbon of the Runaway SleighItemSleigh Ride: Once per long res... [namelen=258 namehash=35056ebd]
+13Toy SoldierConsumableLast Stand: When you or an ally within Ve... [namelen=242 namehash=4b2c1c79]
+14Grandam's Pocket SnowstormItemWinter's Veil: Once per long res... [namelen=247 namehash=bd5c3fb2]
+15Krampus's Runaway SackItemNaughty List: The sack weighs nothin... [namelen=248 namehash=5006764d]
+16Pet AcornItemUnderfoot: Once per rest, make an Instinct Roll a... [namelen=197 namehash=038f872a]
+17The Old Top HatItemA Life of Its Own: Once per long rest, plac... [namelen=296 namehash=953def55]
+18Black Hole PuddingConsumableCosmic Collapse: Throw a handful a... [namelen=304 namehash=f4eec476]
+19Cosmically Horrible SweaterItemDreadful Pattern: Once per rest... [namelen=290 namehash=6a2a4323]
+1MistletoePrimary weaponUniqueTier 1 · Magic · Finesse · Far · d... [namelen=280 namehash=e303bc3a]
+20Mask of the Grey MareItemRhyme and Revelry: While wearing the ... [namelen=263 namehash=d76c3e6f]
+21Tannenweb StaffPrimary weaponUniqueTier 2 · Physical · Knowled... [namelen=296 namehash=83bc5291]
+22Yule Goat FigurineItemBlazing Ride: Untie the ribbon to summon... [namelen=252 namehash=18e9dfc6]
+23Black Figgy PuddingConsumableSticky Fingers: Throw the pudding... [namelen=289 namehash=e7901127]
+24Miser's JudgmentItemThreefold Reckoning: Once per long rest, s... [namelen=248 namehash=3e123dfa]
+2Ancestor's MittensItemWhen you become lost in an unfamiliar pla... [namelen=236 namehash=a629c67d]
+3Snow BagItemThis little belt pouch can hold one small item cold... [namelen=174 namehash=333e1134]
+4Gingerbread HelperConsumableThis enchanted gingerbread cookie c... [namelen=240 namehash=97a109d3]
+5Stocking of Endless GiftsItemOnce per long rest, you can roll y... [namelen=307 namehash=a50b6a42]
+6Flask of ComfortItemDuring a Rest you may magically produce hot... [namelen=313 namehash=8389909f]
+7Cozy SweaterItemComforting: Once per scene, when you spend a Ho... [namelen=136 namehash=33a070e2]
+8Party CrackerItemHave two PCs each make a Hope Fate Roll adding... [namelen=691 namehash=acc78bf7]
+9Silver BellsItemThey attune to the wearer, making no sound when... [namelen=493 namehash=297ab9b6]
+?About this data
+AI assistants
+API
+All
+Alt. tables
+Consumables
+Core
+EN
+Equipment
+Grid
+Hope & Fear
+Install as an app
+Items
+Link to this table
+List
+LootDaggerheart
+Open on start
+Other
+Privacy
+RU
+Roll
+Search
+Search by name or description...
+Select
+Sign in
+Skip to content
+Supplements
+Table: Grandam's Bags
+Tables
+Terms of use
+daggerheart.com

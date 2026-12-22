@@ -140,6 +140,7 @@ describe('naming a source key with no record behind it', () => {
     expect(srcName('fa', 'en')).toBe("Fitzgibbon's Antiques & Oddities");
     expect(srcName('ff', 'ru')).toBe('Formidable Flasks');
     expect(srcName('mt', 'en')).toBe('Mighty Treasures');
+    expect(srcName('gb', 'ru')).toBe("Grandam's Bags");
   });
 
   it('names the community loot, which a share link offers as a source', () => {
@@ -221,6 +222,13 @@ describe('which table a record is printed in', () => {
   it("keeps a Mighty Treasures weapon and item in its book's table, as their roll says", () => {
     expect(tableOf(index.byId.get('mt1') as Record_)).toBe('mt');
     expect(tableOf(index.byId.get('mt28') as Record_)).toBe('mt');
+  });
+
+  it("keeps a Grandam's Bags weapon and item in its book's table, as their roll says", () => {
+    expect(tableOf(index.byId.get('gb1') as Record_)).toBe('gb');
+    expect(tableOf(index.byId.get('gb24') as Record_)).toBe('gb');
+    expect(whereFrom(rec({ src: 'gb' }), 'ru')).toBe("Grandam's Bags");
+    expect(srcLabel(rec({ src: 'gb' }), 'en')).toBe("Grandam's Bags");
   });
 
   it('places every record in the data somewhere', () => {

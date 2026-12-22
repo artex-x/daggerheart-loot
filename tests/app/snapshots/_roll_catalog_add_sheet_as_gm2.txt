@@ -38,11 +38,11 @@ daggerheart.com
 Дополнения
 Ещё
 Закрыть
+Зеркало Фей
 ИИ-ассистенты
-Источниквсе 15 книг, без сеттингов
+Источниквсе 16 книг, без сеттингов
 К содержимому
 Конфиденциальность
-Лунносеменной Фонарь
 ЛутDaggerheart
 Любые
 Новый список
@@ -62,7 +62,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
-Фляга Бодрости
+Фляга Прозрения
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog?as=gm2]
@@ -98,13 +98,13 @@ Close
 Copy all
 Cursed objects
 EN
-Flask of Vigor
+Fey Mirror
+Flask of Sight
 How many items
 How many items: One higher
 How many items: One lower
 Install as an app
 LootDaggerheart
-Moonseed Lantern
 More
 New list
 Open card
@@ -115,7 +115,7 @@ Reroll
 Roll
 Search
 Skip to content
-Sourceall 15 books, no frames
+Sourceall 16 books, no frames
 Standard rules
 Supplements
 Tables

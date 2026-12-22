@@ -31,32 +31,33 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     StaticText "СКОЛЬКО"
     button "Любые" [pressed=true]
     button "По типам" [pressed=false]
-    StaticText "из 1302"
-    ... StaticText x33 of 37 same-shape siblings elided
+    StaticText "из 1326"
+    ... StaticText x36 of 40 same-shape siblings elided
     button "Все" [pressed=true]
     ... button x4 of 8 same-shape siblings elided
     button "Артефакты" [pressed=false]
     button "Проклятые предметы" [pressed=false]
-    button "Источник все 15 книг, без сеттингов" [expanded=false]
+    button "Источник все 16 книг, без сеттингов" [expanded=false]
     heading "Бросок: 6 предметов" [level=2]
     status ""
-      StaticText "Дука Саламет, Лунносеменной Фонарь, Книга Литарис, Алконитовый К..." [namelen=101 namehash=c17074ec]
-    link "Дука Саламет" [description=Открыть страницу url=/i/dve16]
+      StaticText "Уголёк, Зеркало Фей, Хрустальная Чаша, Расстроитель, Шкура Йети,..." [namelen=80 namehash=ff797436]
+    link "Уголёк" [description=Открыть страницу url=/i/dve19]
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
-    link "Лунносеменной Фонарь" [description=Открыть страницу url=/i/cm86]
+    link "Зеркало Фей" [description=Открыть страницу url=/i/di15]
     ... button x3 of 7 same-shape siblings elided
     button "Ещё" [expanded=false haspopup=menu]
-    link "Книга Литарис" [description=Открыть страницу url=/i/dv11]
+    link "Хрустальная Чаша" [description=Открыть страницу url=/i/dv24]
     ... button x2 of 6 same-shape siblings elided
-    link "Алконитовый Кристалл" [description=Открыть страницу url=/i/w4]
-    link "Рог Черепахи" [description=Открыть страницу url=/i/w97]
+    link "Расстроитель" [description=Открыть страницу url=/i/w30]
+    link "Шкура Йети" [description=Открыть страницу url=/i/w118]
+    DisclosureTriangle "Крупный зверь ЗВЕРИНАЯ ФОРМА · РАНГ 2" [expanded=false]
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     button "Открыть карточку"
-    link "Фляга Бодрости" [description=Открыть страницу url=/i/ff1]
-    StaticText "5: В следующий раз, когда вы должны отметить последнюю Рану, вме..." [namelen=98 namehash=ee898c1a]
-    StaticText "6: Увеличьте все ваши Пороги Урона на 3 до следующего отдыха"
+    link "Фляга Прозрения" [description=Открыть страницу url=/i/ff5]
+    StaticText "5: Мастер раскрывает вам секрет о текущей или следующей сцене"
+    StaticText "6: Вы получаете преимущество на Броски Знания и Инстинкта до сле..." [namelen=78 namehash=527754b4]
     button "Перебросить"
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
@@ -78,7 +79,6 @@ API
 EN
 RU
 daggerheart.com
-Алконитовый Кристалл
 Альтернативные таблицы
 Артефакты
 Бросить
@@ -89,14 +89,12 @@ daggerheart.com
 Все в список
 Вся база
 Дополнения
-Дука Саламет
 Ещё
+Зеркало Фей
 ИИ-ассистенты
-Источниквсе 15 книг, без сеттингов
+Источниквсе 16 книг, без сеттингов
 К содержимому
-Книга Литарис
 Конфиденциальность
-Лунносеменной Фонарь
 ЛутDaggerheart
 Любые
 Обычные правила
@@ -106,15 +104,18 @@ daggerheart.com
 По типам
 Поиск
 Проклятые предметы
-Рог Черепахи
+Расстроитель
 Сколько предметов
 Сколько предметов: На единицу больше
 Сколько предметов: На единицу меньше
 Скопировать все
 Таблицы
+Уголёк
 Условия использования
 Установить как приложение
-Фляга Бодрости
+Фляга Прозрения
+Хрустальная Чаша
+Шкура Йети
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
@@ -145,32 +146,33 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     StaticText "HOW MANY"
     button "Any" [pressed=true]
     button "By type" [pressed=false]
-    StaticText "of 1302"
-    ... StaticText x33 of 37 same-shape siblings elided
+    StaticText "of 1326"
+    ... StaticText x36 of 40 same-shape siblings elided
     button "All" [pressed=true]
     ... button x4 of 8 same-shape siblings elided
     button "Artifacts" [pressed=false]
     button "Cursed objects" [pressed=false]
-    button "Source all 15 books, no frames" [expanded=false]
+    button "Source all 16 books, no frames" [expanded=false]
     heading "Roll: 6 items" [level=2]
     status ""
-      StaticText "Duka Salamet, Moonseed Lantern, Book of Litaris, Alconite Crysta..." [namelen=96 namehash=ee5cc480]
-    link "Duka Salamet" [description=Open page url=/i/en/dve16]
+      StaticText "Ember, Fey Mirror, Crystal Chalice, Detuner, Yeti Coat, Flask of..." [namelen=70 namehash=f645305f]
+    link "Ember" [description=Open page url=/i/en/dve19]
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
-    link "Moonseed Lantern" [description=Open page url=/i/en/cm86]
+    link "Fey Mirror" [description=Open page url=/i/en/di15]
     ... button x3 of 7 same-shape siblings elided
     button "More" [expanded=false haspopup=menu]
-    link "Book of Litaris" [description=Open page url=/i/en/dv11]
+    link "Crystal Chalice" [description=Open page url=/i/en/dv24]
     ... button x2 of 6 same-shape siblings elided
-    link "Alconite Crystal" [description=Open page url=/i/en/w4]
-    link "Tortoise Horn" [description=Open page url=/i/en/w97]
+    link "Detuner" [description=Open page url=/i/en/w30]
+    link "Yeti Coat" [description=Open page url=/i/en/w118]
+    DisclosureTriangle "Powerful Beast BEASTFORM · TIER 2" [expanded=false]
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     button "Open card"
-    link "Flask of Vigor" [description=Open page url=/i/en/ff1]
-    StaticText "5: The next time you would be reduced to 0 HP, remain at 1 HP in..." [namelen=69 namehash=9cbcba46]
-    StaticText "6: Increase all of your damage thresholds by 3 until your next r..." [namelen=67 namehash=1f119125]
+    link "Flask of Sight" [description=Open page url=/i/en/ff5]
+    StaticText "5: The Game Master reveals to you a secret about the current sce..." [namelen=78 namehash=c427fcf0]
+    StaticText "6: You gain advantage on Knowledge and Instinct rolls until your..." [namelen=74 namehash=b8258620]
     button "Reroll"
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
@@ -191,25 +193,25 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
 AI assistants
 API
 Add to list
-Alconite Crystal
 All
 All to a list
 Alternate tables
 Any
 Artifacts
-Book of Litaris
 By type
 Copy all
+Crystal Chalice
 Cursed objects
-Duka Salamet
+Detuner
 EN
-Flask of Vigor
+Ember
+Fey Mirror
+Flask of Sight
 How many items
 How many items: One higher
 How many items: One lower
 Install as an app
 LootDaggerheart
-Moonseed Lantern
 More
 Open card
 Open on start
@@ -220,11 +222,11 @@ Roll
 Search
 Sign in
 Skip to content
-Sourceall 15 books, no frames
+Sourceall 16 books, no frames
 Standard rules
 Supplements
 Tables
 Terms of use
-Tortoise Horn
 Whole catalog
+Yeti Coat
 daggerheart.com

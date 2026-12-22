@@ -41,8 +41,8 @@ rewrite answers. `tests/contracts.js` checks that each
 route of `routes.json` is covered and that the worker takes no rewritten path.
 `routes.json` pins each route's resolved address, its lit job and its lit mode. In particular:
 
-- the nineteen section names (`roll/catalog`, «Вся база», since 2026-12-03; `roll/mt` since 2026-12-09), and the three legacy ones that fold into `roll/std` (`roll/all` among them)
-- the URL ids of the source products (owner, 2026-10-21): the sections `roll/wondrous_environments`, `roll/dread_gm_toolbox`, `roll/vault_of_ages`, `roll/dragons_vault`, `roll/arazos_artifacts`, `roll/community_items`, `roll/many_worlds_tavern`, `roll/pistolheart`, `roll/last_round_table` and `roll/escape_the_veiled_halls` (2026-11-07) `roll/fitzgibbons_antiques_and_oddities` (2026-11-18), `roll/formidable_flasks` (2026-12-02) and `roll/mighty_treasures` (2026-12-09), and the tables `hope_and_fear_item`, `hope_and_fear_consumable`, `wondrous_environments`, `dread_gm_toolbox`, `vault_of_ages`, `dragons_vault`, `arazos_artifacts`, `community_items`, `many_worlds_tavern`, `pistolheart`, `last_round_table`, `escape_the_veiled_halls`, `fitzgibbons_antiques_and_oddities`, `formidable_flasks` and `mighty_treasures`; the app writes these. An old id still opens the same page (`roll/dread`, `#/tables/dv`, `hnf_item` and the rest, which are the internal ids); the address is not rewritten
+- the twenty section names (`roll/catalog`, «Вся база», since 2026-12-03; `roll/mt` since 2026-12-09; `roll/gb` since 2026-12-21), and the three legacy ones that fold into `roll/std` (`roll/all` among them)
+- the URL ids of the source products (owner, 2026-10-21): the sections `roll/wondrous_environments`, `roll/dread_gm_toolbox`, `roll/vault_of_ages`, `roll/dragons_vault`, `roll/arazos_artifacts`, `roll/community_items`, `roll/many_worlds_tavern`, `roll/pistolheart`, `roll/last_round_table` and `roll/escape_the_veiled_halls` (2026-11-07) `roll/fitzgibbons_antiques_and_oddities` (2026-11-18), `roll/formidable_flasks` (2026-12-02), `roll/mighty_treasures` (2026-12-09) and `roll/grandams_bags` (2026-12-21), and the tables `hope_and_fear_item`, `hope_and_fear_consumable`, `wondrous_environments`, `dread_gm_toolbox`, `vault_of_ages`, `dragons_vault`, `arazos_artifacts`, `community_items`, `many_worlds_tavern`, `pistolheart`, `last_round_table`, `escape_the_veiled_halls`, `fitzgibbons_antiques_and_oddities`, `formidable_flasks`, `mighty_treasures` and `grandams_bags`; the app writes these. An old id still opens the same page (`roll/dread`, `#/tables/dv`, `hnf_item` and the rest, which are the internal ids); the address is not rewritten
 - the table names in `#/tables/<table>`, including `other_starting` and `other_frames`; legacy `frames` resolves to `other_frames` without rewriting the pasted hash; the tables page's three copy buttons (the table, its filter, one block) hand out the preview host's address of the table (section 5), except on `homebrew`, and `<site>#/tables/...` keeps opening
 - the filter grammar `f_group-value[-value][.group-value]`, **including the
   group key spelling**: `range` and `burden`, not `rg` and `bu`
@@ -134,6 +134,7 @@ shared list. Never renumber a record that has shipped.
 | `fa` | Fitzgibbon's Antiques & Oddities, one flat list, A-Z in Volume 1, then A-Z in Volume 2; the id number is the roll; the record carries no volume |
 | `ff` | Formidable Flasks, book order: the six basic flasks of the one-page table, then the six families of Volume 2, six flasks each; the roll is the printed d6 inside the record's `family` |
 | `mt` | Mighty Treasures, one flat list in book order over two volumes; the id number is the roll; the record carries no volume |
+| `gb` | Grandam's Bags, one flat list in the order of the book's d24 table; the id number is the roll |
 | `cm` | Community items |
 | `f` | Campaign frame equipment |
 | `q` | Core and Hope & Fear equipment |
@@ -164,9 +165,9 @@ shared list. Never renumber a record that has shipped.
   fetch (`llms.txt`, "Read this first"): the columns of `catalog.csv` without
   `url`, `text_ru` and `text_en`, in the same order, with the same rows, row
   order and quoting, from `tools/derived.js`'s `catalogIndexCsv(L)`. Budget:
-  at most 196608 bytes, which `tests/derived.js` holds; 195286 bytes at 1699
-  records, measured 2026-12-09, about 115 bytes a row, so the budget holds
-  about 1710 records, about 11 more than today. A column may be added at
+  at most 200000 bytes, which `tests/derived.js` holds; 197706 bytes at 1723
+  records, measured 2026-12-21, about 115 bytes a row, so the budget holds
+  about 1742 records, about 19 more than today. A column may be added at
   the end, as `realm` was (2026-10-21, the last column of both files: a Many
   Worlds Tavern record's realm in English, empty elsewhere), then `volume`
   (2026-11-07: a Pistolheart record's volume number, empty elsewhere; a Mighty
@@ -179,8 +180,8 @@ shared list. Never renumber a record that has shipped.
   no new file name, because Escape the Veiled Halls became one flat list
   (`docs/decisions/2026-11-07-escape-the-veiled-halls-is-one-flat-list-with-no-rooms.md`).
   The `roll` column is empty on an upgrade line's rungs. An ingest that passes the
-  budget raises `INDEX_BUDGET` and the `llms.txt` words "under 200 KB" in
-  one commit, or publishes a new file name. Not committed, like `names.json`.
+  budget raises `INDEX_BUDGET` and, past 200000 bytes, the `llms.txt` words
+  "under 200 KB" in one commit, or publishes a new file name. Not committed, like `names.json`.
 - `names.json` - what the preview host reads at request time
   (`docs/specs/META.md` section 3): one line, `JSON.stringify(v) + '\n'`
   from `tools/derived.js`'s `namesJson(L)`, with `format`
@@ -199,8 +200,8 @@ shared list. Never renumber a record that has shipped.
   that `catalog.csv` lost its `room` column, and the `mtVolumes` key, added on
   2026-12-09, left it on 2026-12-10 in `version` 1, for the reason that Mighty
   Treasures became one flat list. Budget: at most 196608 bytes, which
-  `tests/derived.js` holds; 116729 bytes at 1699 records, measured
-  2026-12-09. Not committed, like `i/`.
+  `tests/derived.js` holds; 118363 bytes at 1723 records, measured
+  2026-12-21. Not committed, like `i/`.
 - `i/<id>.html` - a stub page per record with Open Graph markup, in Russian;
   `i/en/<id>.html` - the same page in English. Each redirects to the record's
   path on the site. The old host's mirror publishes them; the site publishes,

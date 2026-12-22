@@ -1,6 +1,6 @@
 # #/roll/vault_of_ages ~ picker sheet
 # route: #/roll/vault_of_ages
-# why: the mode picker sheet open on Vault of Ages: the title «Бросок», the two own modes, the caption «Дополнения» and thirteen supplements in table order, Vault of Ages current
+# why: the mode picker sheet open on Vault of Ages: the title «Бросок», the three own modes, the caption «Дополнения» and fourteen supplements in table order, Vault of Ages current
 
 ## ru :: tree
 RootWebArea "Vault of Ages - Генератор лута Daggerheart" [url=/roll/vault_of_ages]
@@ -23,6 +23,7 @@ RootWebArea "Vault of Ages - Генератор лута Daggerheart" [url=/roll
     link "Fitzgibbon's Antiques & Oddities" [url=/roll/fitzgibbons_antiques_and_oddities]
     link "Formidable Flasks" [url=/roll/formidable_flasks]
     link "Mighty Treasures" [url=/roll/mighty_treasures]
+    link "Grandam's Bags" [url=/roll/grandams_bags]
 
 ## ru :: controls
 API
@@ -32,6 +33,7 @@ EN
 Escape the Veiled Halls
 Fitzgibbon's Antiques & Oddities
 Formidable Flasks
+Grandam's Bags
 Many Worlds Tavern
 Mighty Treasures
 Pistolheart
@@ -87,6 +89,7 @@ RootWebArea "Vault of Ages - Daggerheart Loot Generator" [url=/en/roll/vault_of_
     link "Fitzgibbon's Antiques & Oddities" [url=/en/roll/fitzgibbons_antiques_and_oddities]
     link "Formidable Flasks" [url=/en/roll/formidable_flasks]
     link "Mighty Treasures" [url=/en/roll/mighty_treasures]
+    link "Grandam's Bags" [url=/en/roll/grandams_bags]
 
 ## en :: controls
 AI assistants
@@ -102,6 +105,7 @@ EN
 Escape the Veiled Halls
 Fitzgibbon's Antiques & Oddities
 Formidable Flasks
+Grandam's Bags
 Install as an app
 LootDaggerheart
 Many Worlds Tavern

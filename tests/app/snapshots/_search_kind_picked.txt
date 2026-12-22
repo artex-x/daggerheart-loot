@@ -19,7 +19,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
   main ""
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
-    StaticText "Поиск сразу по 1699 позициям - добыча, расходники и снаряжение."
+    StaticText "Поиск сразу по 1723 позициям - добыча, расходники и снаряжение."
     searchbox "Поиск по названию или описанию..." [value=меч focused=true]
     button "Выбрать"
     button "Все" [pressed=false]
@@ -28,9 +28,9 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
     button "Снаряжение" [pressed=true]
     StaticText "Снаряжение"
     StaticText " · "
-    StaticText "Показано 96 из 155"
+    StaticText "Показано 97 из 158"
     button "№ 89 Меч Хрустального Духа ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ THE DRAGON..." [namelen=290 namehash=c785ce3e]
-    ... button x93 of 97 same-shape siblings elided
+    ... button x94 of 98 same-shape siblings elided
     button "Божественный Пластинчатый Доспех БРОНЯ УНИКАЛЬНОЕ HOPE & FEAR Ра..." [namelen=155 namehash=7bbcaef6]
     button "Латы Ужаса БРОНЯ УНИКАЛЬНОЕ HOPE & FEAR Ранг 4 · Пороги 14/38 · ..." [namelen=207 namehash=0f5a4a70]
   contentinfo ""
@@ -135,6 +135,7 @@ daggerheart.com
 № 143Ночной ПокровБроняУникальноеThe Dragon's VaultРанг 2 · Поро... [namelen=303 namehash=5d5b23ec]
 № 18Клинок Священного СветаОсновное оружиеУникальноеMighty Treas... [namelen=654 namehash=33f4f303]
 № 19Ядовитое ЖалоОсновное оружиеУникальноеMighty TreasuresРанг 3... [namelen=586 namehash=d1a13ebd]
+№ 1ОмелаОсновное оружиеУникальноеGrandam's BagsРанг 1 · Магическ... [namelen=320 namehash=214047c9]
 № 1Расплавленный КлинокОсновное оружиеУникальноеMighty Treasures... [namelen=815 namehash=1ed56fd6]
 № 1Эфирная ВинтовкаОсновное оружиеУникальноеDread GM ToolboxРанг... [namelen=314 namehash=c2b7dabe]
 № 23Голодный Кулачный КлинокВторичное оружиеУникальноеVault of A... [namelen=426 namehash=f9f9b5fd]
@@ -178,7 +179,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
   main ""
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
-    StaticText "Search all 1699 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=c9e0e798]
+    StaticText "Search all 1723 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=e407ab6b]
     searchbox "Search by name or description..." [value=меч focused=true]
     button "Select"
     button "All" [pressed=false]
@@ -187,9 +188,9 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
     button "Equipment" [pressed=true]
     StaticText "Equipment"
     StaticText " · "
-    StaticText "96 of 155 shown"
+    StaticText "97 of 158 shown"
     button "No. 89 Crystal Spirit Sword PRIMARY WEAPON UNIQUE THE DRAGON'S V..." [namelen=267 namehash=a2138fa0]
-    ... button x93 of 97 same-shape siblings elided
+    ... button x94 of 98 same-shape siblings elided
     button "Godbound Laminar ARMOR UNIQUE HOPE & FEAR Tier 4 · Thresholds 13..." [namelen=127 namehash=9ea4610b]
     button "Circle-Forged Dreadplate ARMOR UNIQUE HOPE & FEAR Tier 4 · Thres..." [namelen=229 namehash=f10e69bf]
   contentinfo ""
@@ -277,6 +278,7 @@ No. 143NightshroudArmorUniqueThe Dragon's VaultTier 2 · Threshol... [namelen=28
 No. 18Blade of the Holy LightPrimary weaponUniqueMighty Treasure... [namelen=606 namehash=993dc66e]
 No. 19Poison StingPrimary weaponUniqueMighty TreasuresTier 3 · P... [namelen=516 namehash=469b13ae]
 No. 1Aether RiflePrimary weaponUniqueDread GM ToolboxTier 3 · Ma... [namelen=285 namehash=7f038249]
+No. 1MistletoePrimary weaponUniqueGrandam's BagsTier 1 · Magic ·... [namelen=298 namehash=c5f61d39]
 No. 1Molten BladePrimary weaponUniqueMighty TreasuresTier 4 · Ma... [namelen=752 namehash=fa94f254]
 No. 23Hungry Fist BladeSecondary weaponUniqueVault of AgesTier 4... [namelen=414 namehash=7ced0f60]
 No. 25Wyrmscale HauberkArmorArazo's ArtifactsTier 1 · Thresholds... [namelen=204 namehash=c947c2fa]

@@ -29,7 +29,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "Любые" [pressed=false]
     button "По типам" [pressed=true]
     StaticText "Основное оружие"
-    ... StaticText x48 of 52 same-shape siblings elided
+    ... StaticText x50 of 54 same-shape siblings elided
     button "Основное оружие: На единицу меньше"
     textbox "Основное оружие" [value=1 multiline=false readonly=false required=false]
     ... button x19 of 23 same-shape siblings elided
@@ -41,11 +41,11 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "2" [pressed=true]
     button "Артефакты" [pressed=false]
     button "Проклятые предметы" [pressed=false]
-    button "Источник все 15 книг, без сеттингов" [expanded=false]
+    button "Источник все 16 книг, без сеттингов" [expanded=false]
     heading "Бросок: 5 предметов" [level=2]
     status ""
-      StaticText "Кровоглот, Улучшенный Мешочек с Песком, Одеяние Посланника, Амул..." [namelen=92 namehash=910d01f6]
-    link "Кровоглот" [description=Открыть страницу url=/i/dve8]
+      StaticText "Драконий Клык, Улучшенный Мешочек с Песком, Одеяние Посланника, ..." [namelen=106 namehash=23930519]
+    link "Драконий Клык" [description=Открыть страницу url=/i/dve14]
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     link "Улучшенный Мешочек с Песком" [description=Открыть страницу url=/i/ph62]
@@ -53,13 +53,13 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "Ещё" [expanded=false haspopup=menu]
     link "Одеяние Посланника" [description=Открыть страницу url=/i/voa2_t2c]
     button "Ещё" [expanded=false haspopup=menu]
-    link "Амулет Скарабея" [description=Открыть страницу url=/i/cm70]
+    link "Сапоги Первопроходца" [description=Открыть страницу url=/i/cm77]
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     button "Открыть карточку"
     StaticText "WONDROUS ENVIRONMENTS"
-    link "Опорная Паутина" [description=Открыть страницу url=/i/w77]
-    StaticText "Когда конструкция в пределах Близкой дистанции начинает рушиться..." [namelen=249 namehash=e6004740]
+    link "Оберег Мореплавателя" [description=Открыть страницу url=/i/w78]
+    StaticText "Этот символ переносится на корпус лодки при прикосновении к её б..." [namelen=156 namehash=77bf97d6]
     button "Перебросить"
     button "В список" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
@@ -82,7 +82,6 @@ EN
 RU
 daggerheart.com
 Альтернативные таблицы
-Амулет Скарабея
 Артефакты
 Броня
 Броня: На единицу больше
@@ -98,17 +97,17 @@ daggerheart.com
 Вторичное оружие: На единицу больше
 Вторичное оружие: На единицу меньше
 Дополнения
+Драконий Клык
 Ещё
 ИИ-ассистенты
-Источниквсе 15 книг, без сеттингов
+Источниквсе 16 книг, без сеттингов
 К содержимому
 Конфиденциальность
-Кровоглот
 ЛутDaggerheart
 Любые
+Оберег Мореплавателя
 Обычные правила
 Одеяние Посланника
-Опорная Паутина
 Основное оружие
 Основное оружие: На единицу больше
 Основное оружие: На единицу меньше
@@ -124,6 +123,7 @@ daggerheart.com
 Расходники
 Расходники: На единицу больше
 Расходники: На единицу меньше
+Сапоги Первопроходца
 Скопировать все
 Таблицы
 Улучшенный Мешочек с Песком
@@ -157,7 +157,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "Any" [pressed=false]
     button "By type" [pressed=true]
     StaticText "Primary weapon"
-    ... StaticText x48 of 52 same-shape siblings elided
+    ... StaticText x50 of 54 same-shape siblings elided
     button "Primary weapon: One lower"
     textbox "Primary weapon" [value=1 multiline=false readonly=false required=false]
     ... button x19 of 23 same-shape siblings elided
@@ -169,11 +169,11 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "2" [pressed=true]
     button "Artifacts" [pressed=false]
     button "Cursed objects" [pressed=false]
-    button "Source all 15 books, no frames" [expanded=false]
+    button "Source all 16 books, no frames" [expanded=false]
     heading "Roll: 5 items" [level=2]
     status ""
-      StaticText "Bloodgorger, Improved Sand Pouch, Envoy's Attire, Scarab Amulet,..." [namelen=77 namehash=cdb3bdee]
-    link "Bloodgorger" [description=Open page url=/i/en/dve8]
+      StaticText "Draketooth, Improved Sand Pouch, Envoy's Attire, Pathfinder's Bo..." [namelen=84 namehash=83faa09c]
+    link "Draketooth" [description=Open page url=/i/en/dve14]
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     link "Improved Sand Pouch" [description=Open page url=/i/en/ph62]
@@ -181,13 +181,13 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "More" [expanded=false haspopup=menu]
     link "Envoy's Attire" [description=Open page url=/i/en/voa2_t2c]
     button "More" [expanded=false haspopup=menu]
-    link "Scarab Amulet" [description=Open page url=/i/en/cm70]
+    link "Pathfinder's Boots" [description=Open page url=/i/en/cm77]
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     button "Open card"
     StaticText "WONDROUS ENVIRONMENTS"
-    link "Scaffold Web" [description=Open page url=/i/en/w77]
-    StaticText "When a structure within Very Close range of you is collapsing yo..." [namelen=199 namehash=103d65b4]
+    link "Seaworthy Charm" [description=Open page url=/i/en/w78]
+    StaticText "This symbol will transfer itself onto the body of a boat when pr..." [namelen=163 namehash=320db1d3]
     button "Reroll"
     button "Add to list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
@@ -216,13 +216,13 @@ Armor
 Armor: One higher
 Armor: One lower
 Artifacts
-Bloodgorger
 By type
 Consumables
 Consumables: One higher
 Consumables: One lower
 Copy all
 Cursed objects
+Draketooth
 EN
 Envoy's Attire
 Improved Sand Pouch
@@ -234,6 +234,7 @@ LootDaggerheart
 More
 Open card
 Open on start
+Pathfinder's Boots
 Primary weapon
 Primary weapon: One higher
 Primary weapon: One lower
@@ -241,15 +242,14 @@ Privacy
 RU
 Reroll
 Roll
-Scaffold Web
-Scarab Amulet
 Search
+Seaworthy Charm
 Secondary weapon
 Secondary weapon: One higher
 Secondary weapon: One lower
 Sign in
 Skip to content
-Sourceall 15 books, no frames
+Sourceall 16 books, no frames
 Standard rules
 Supplements
 Tables

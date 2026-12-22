@@ -73,6 +73,8 @@ const NINE = 'ci1-q1-q313-cc1-voa2_a3-q23-w51-q35-di11';
 const LONG = 'voa2_a3-voa2_a1-voa2_c4-voa2_c3-voa2_t4e-voa2_t4d-voa2_c1-voa2_a6-di11';
 /* The nine longest Mighty Treasures cards; mt20 carries two stat strips. */
 const MT_LONG = 'mt1-mt20-mt3-mt18-mt17-mt16-mt2-mt9-mt21';
+/* The longest Grandam's Bags cards, with both weapons and the two lists. */
+const GB_LONG = 'gb8-gb9-gb10-gb6-gb1-gb21-gb17-gb18-gb5';
 /* Six burden marks in the black-and-white head, and one loot card - the same
  * route as `tests/app/inventory.js`'s `DV_SET`. */
 const DV_SET = 'dve19-dve20-dve26-dve30-dve50-dve54-dv14';
@@ -1583,28 +1585,40 @@ const { ok } = rep;
     unclipped.every((v) => v <= 1),
     'voa4_t4i-voa4_a3 compact: the text spills: ' + unclipped.join(',')
   );
-  /* The longest Mighty Treasures cards (two stat strips, a tier band, a two-handed mark) fit
-     every sheet in both languages: no spill, no mark over a tag or a name (FEATURES.md, "Print"). */
-  async function mtLong(d2, page2, langTag, bwFn, compactFn) {
-    for (const [isBw, isCompact] of [
-      [false, false],
-      [true, false],
-      [false, true],
-      [true, true]
-    ]) {
-      const where = 'MT_LONG' + langTag + (isBw ? ' bw' : '') + (isCompact ? ' compact' : '');
-      await openAs(d2, MT_LONG, isBw, isCompact, bwFn, compactFn);
-      await crowded(where, page2);
-      const spill = await page2.$$eval('.pc-text', (e) =>
-        e.map((x) => x.scrollHeight - x.clientHeight)
-      );
-      ok(
-        spill.every((v) => v <= 1),
-        where + ': the text spills: ' + spill.join(',')
-      );
-    }
+  /* The longest cards of Mighty Treasures (two stat strips, a tier band, a two-handed mark)
+     and of Grandam's Bags (a six-line list) fit every sheet in both languages: no spill, no
+     mark over a tag or a name (FEATURES.md, "Print"). */
+  async function longSets(d2, page2, langTag, bwFn, compactFn) {
+    for (const [set, ids] of [
+      ['MT_LONG', MT_LONG],
+      ['GB_LONG', GB_LONG]
+    ])
+      for (const [isBw, isCompact] of [
+        [false, false],
+        [true, false],
+        [false, true],
+        [true, true]
+      ]) {
+        const where = set + langTag + (isBw ? ' bw' : '') + (isCompact ? ' compact' : '');
+        await openAs(d2, ids, isBw, isCompact, bwFn, compactFn);
+        await crowded(where, page2);
+        const texts = await page2.$$eval('.pcard:not(.blank) .pc-text', (e) =>
+          e.map((x) => ({
+            id: x.closest('.pcard').getAttribute('data-pid'),
+            size: x.style.fontSize,
+            spill: x.scrollHeight - x.clientHeight
+          }))
+        );
+        console.log(
+          '  ' + where + ', text: ' + texts.map((t) => t.id + ' ' + t.size).join(', ')
+        );
+        ok(
+          texts.length === 9 && texts.every((t) => t.spill <= 1),
+          where + ': the text spills: ' + texts.map((t) => t.id + ' ' + t.spill).join(', ')
+        );
+      }
   }
-  await mtLong(d, page, '', bw, compact);
+  await longSets(d, page, '', bw, compact);
   await openPrint(d, 'voa2_a3-voa2_a1-voa2_c4-voa2_c3-voa2_t4e-voa2_t4d-voa2_c1-voa2_a6-di11');
 
   /* The list marker is a black en dash, not the default disc (FEATURES.md, "Print"). */
@@ -2574,7 +2588,7 @@ const { ok } = rep;
   pageEn.on('pageerror', (e) => pageErrsEn.push(e.message));
   await cardFit(dEn, bwEn, colourEn, compactEn, ' en');
   await smallFields(dEn, pageEn, ' en', bwEn, compactEn);
-  await mtLong(dEn, pageEn, ' en', bwEn, compactEn);
+  await longSets(dEn, pageEn, ' en', bwEn, compactEn);
 
   /* ---------- the card's own name, capped at three lines ----------
      "Look first, then shrink": `.pc-name` stays out of `fit()`'s shrink

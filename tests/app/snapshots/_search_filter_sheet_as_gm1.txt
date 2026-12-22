@@ -16,7 +16,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?
     button "Расходники" [pressed=false]
     button "Снаряжение" [pressed=false]
     button "Сбросить" [disabled=true]
-    button "Показать 156"
+    button "Показать 159"
 
 ## ru :: controls
 API
@@ -64,7 +64,7 @@ daggerheart.com
 Плетённый Углями ДоспехБроняУникальноеРанг 4 · Пороги 13/36 · Бр... [namelen=140 namehash=6e1a5c7f]
 Поиск
 Поиск по названию или описанию...
-Показать 156
+Показать 159
 Поющий МечОсновное оружиеУникальноеHope & FearРанг 3 · Физическо... [namelen=242 namehash=d74104bb]
 Предметы
 Продвинутая Кольчуга из Змиевой ЧешуиБроняArazo's ArtifactsРанг ... [namelen=241 namehash=3e238855]
@@ -130,7 +130,9 @@ daggerheart.com
 № 17Плащ ДюнПредметThe Dragon's VaultОдин раз до следующего Прод... [namelen=358 namehash=a740269c]
 № 18Клинок Священного СветаОсновное оружиеУникальноеMighty Treas... [namelen=654 namehash=33f4f303]
 № 18Ледяное МаслоРасходникDread GM ToolboxПокрывает предмет разм... [namelen=207 namehash=39fbef79]
+№ 19Космически Ужасный СвитерПредметGrandam's BagsЖуткий Узор: О... [namelen=323 namehash=ee3fe4ad]
 № 19Ядовитое ЖалоОсновное оружиеУникальноеMighty TreasuresРанг 3... [namelen=586 namehash=d1a13ebd]
+№ 1ОмелаОсновное оружиеУникальноеGrandam's BagsРанг 1 · Магическ... [namelen=320 namehash=214047c9]
 № 1Расплавленный КлинокОсновное оружиеУникальноеMighty Treasures... [namelen=815 namehash=1ed56fd6]
 № 1Узы ДушиПредметАртефактVault of AgesСтоимость Призыва: 3Выбер... [namelen=831 namehash=3f2ad4c7]
 № 1Фляга БодростиРасходникFormidable FlasksКогда вы получаете эт... [namelen=436 namehash=de252888]
@@ -199,6 +201,7 @@ daggerheart.com
 № 9Доспех ВладычестваБроняУникальноеMighty TreasuresРанг 2 · Пор... [namelen=607 namehash=5fc23a37]
 № 9Клятва РавновесияОсновное оружиеУникальноеАртефактVault of Ag... [namelen=879 namehash=dd3ba50c]
 № 9Пиратская Карта СокровищПредметМорскоеЭта зачарованная карта ... [namelen=300 namehash=25a39442]
+№ 9Серебряные КолокольчикиПредметGrandam's BagsОни настраиваются... [namelen=611 namehash=f06269e1]
 № 9Часы Хранителя ВремениПредметVault of AgesСтоимость Призыва: ... [namelen=316 namehash=d8f0d6fc]
 
 ## en :: tree
@@ -214,7 +217,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm1]
     button "Consumables" [pressed=false]
     button "Equipment" [pressed=false]
     button "Reset" [disabled=true]
-    button "Show 156"
+    button "Show 159"
 
 ## en :: controls
 AI assistants
@@ -309,10 +312,12 @@ No. 17Charm of VacitosItemVault of AgesRecall Cost: 1Once per lo... [namelen=147
 No. 17Cloak of the DunesItemThe Dragon's VaultOnce per long rest... [namelen=346 namehash=87f24851]
 No. 18Blade of the Holy LightPrimary weaponUniqueMighty Treasure... [namelen=606 namehash=993dc66e]
 No. 18Frost OilConsumableDread GM ToolboxCoats an item no bigger... [namelen=180 namehash=b6325884]
+No. 19Cosmically Horrible SweaterItemGrandam's BagsDreadful Patt... [namelen=308 namehash=8c434129]
 No. 19Poison StingPrimary weaponUniqueMighty TreasuresTier 3 · P... [namelen=516 namehash=469b13ae]
 No. 1Aether RiflePrimary weaponUniqueDread GM ToolboxTier 3 · Ma... [namelen=285 namehash=7f038249]
 No. 1Anima ColligationemItemArtifactVault of AgesRecall Cost: 3C... [namelen=809 namehash=4c4e1e08]
 No. 1Flask of VigorConsumableFormidable FlasksWhen you get this ... [namelen=389 namehash=bae37235]
+No. 1MistletoePrimary weaponUniqueGrandam's BagsTier 1 · Magic ·... [namelen=298 namehash=c5f61d39]
 No. 1Molten BladePrimary weaponUniqueMighty TreasuresTier 4 · Ma... [namelen=752 namehash=fa94f254]
 No. 20Executioner's CoinItemVault of AgesRecall Cost: 1Make a Sp... [namelen=344 namehash=f6de0b85]
 No. 20Green Ooze OilConsumableDread GM ToolboxCoats an item no b... [namelen=263 namehash=c139b43c]
@@ -378,6 +383,7 @@ No. 95Elemental LongbowPrimary weaponUniqueThe Dragon's VaultTie... [namelen=433
 No. 9Dominion ArmorArmorUniqueMighty TreasuresTier 2 · Threshold... [namelen=546 namehash=9e7958ef]
 No. 9Oath of BalancePrimary weaponUniqueArtifactVault of AgesArt... [namelen=777 namehash=217ebe3d]
 No. 9Pirate's Treasure MapItemSeaborneThis enchanted map constan... [namelen=301 namehash=a02b0d4a]
+No. 9Silver BellsItemGrandam's BagsThey attune to the wearer, ma... [namelen=511 namehash=91b5446a]
 No. 9Timekeeper's WatchItemVault of AgesRecall Cost: 2If you hav... [namelen=267 namehash=c4da6931]
 Privacy
 RU
@@ -390,7 +396,7 @@ Search by name or description...
 Select
 ShadowbladePrimary weaponHope & FearTier 1 · Magic · Presence · ... [namelen=171 namehash=fa6df3d2]
 ShortswordSecondary weaponTier 1 · Physical · Agility · Melee · ... [namelen=148 namehash=1bd545e4]
-Show 156
+Show 159
 Singing SwordPrimary weaponUniqueHope & FearTier 3 · Physical · ... [namelen=202 namehash=cf053f4f]
 Skip to content
 Tables

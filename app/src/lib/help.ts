@@ -827,6 +827,44 @@ const MT: Record<Lang, Help> = {
   }
 };
 
+const GB_BOOK: HelpLink = {
+  href: 'https://heartofdaggers.com/products/grandams-bags-of-magic-mischief-and-merriment/',
+  label: "Grandam's Bags of Magic, Mischief and Merriment"
+};
+
+const GB: Record<Lang, Help> = {
+  ru: {
+    button: 'Об этой книге',
+    paragraphs: [
+      p(
+        'Бросок выбирает из 24 позиций книги - 18 предметов, 4 расходника и 2 единицы оружия, в порядке её таблицы d24. Кнопка выбирает позицию случайно.'
+      ),
+      p(
+        'Оружие - с рангом и характеристиками из книги; оно есть и в таблице оружия - там его отбирает фильтр «Источник».'
+      ),
+      p(
+        'Состояние, которое вводит оружие, описано прямо в его тексте, поэтому карточек правил у книги нет.'
+      ),
+      { parts: ['Источник: ', GB_BOOK, ' (Faidwen Homebrewery).'] }
+    ]
+  },
+  en: {
+    button: 'About this book',
+    paragraphs: [
+      p(
+        "A roll picks from the book's 24 entries - 18 items, 4 consumables and 2 weapons, in the order of its d24 table. The button picks an entry at random."
+      ),
+      p(
+        'The weapons keep their printed tier and stats, and they are in the weapon table too - the "Source" filter picks them out there.'
+      ),
+      p(
+        'The condition a weapon brings is defined in its own text, so the book has no rule cards.'
+      ),
+      { parts: ['Source: ', GB_BOOK, ' (Faidwen Homebrewery).'] }
+    ]
+  }
+};
+
 const HELP: Record<string, Record<Lang, Help>> = {
   std: STD,
   alt: ALT,
@@ -843,6 +881,7 @@ const HELP: Record<string, Record<Lang, Help>> = {
   fa: FA,
   ff: FF,
   mt: MT,
+  gb: GB,
   tables: TABLES
 };
 

@@ -97,12 +97,13 @@ const FIX = path.join(__dirname, '..', 'docs', 'fixtures');
     'vh',
     'fa',
     'ff',
-    'mt'
+    'mt',
+    'gb'
   ];
   const slugs = Object.values(TABLE_SLUG).concat(
     SECTION_IDS.map((id) => 'roll/' + TABLE_SLUG[id])
   );
-  ok(slugs.length === 28, 'the URL ids are not 15 tables and 13 sections, but ' + slugs.length);
+  ok(slugs.length === 30, 'the URL ids are not 16 tables and 14 sections, but ' + slugs.length);
   [
     ['llms.txt', machine],
     ['CONTRACTS.md', contractsText],
