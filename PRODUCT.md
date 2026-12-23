@@ -32,7 +32,8 @@ leaving the session. The players read and keep what they received.
 
 ## Positioning
 
-The catalog, the rolls and the print layout run on the client. Lists are
+The catalog, the rolls and the print layout run on the client. Printing needs a
+sign-in, because a print set is stored in the account. Lists are
 account lists since R10 (`docs/decisions/`, 2026-10-28): a signed-in person
 keeps them in the one backend, and a share link (`/s/<token>`) opens a list for
 the players without an account and without tracking. The product carries every
@@ -99,10 +100,11 @@ The app is served over HTTP only; running from `file://` was retired on
 - The artwork in `img/` and `og/` is fan content produced by the project author.
 - The code is MIT. Game text belongs to its rights holders.
 - The Darrington Press Community Gaming License attribution block is required
-  text. The statement that the project is not affiliated with, or endorsed by,
-  Darrington Press or Critical Role is required text.
-- The takedown promise in the README is a commitment: a rights holder who opens
-  an issue gets the material removed.
+  text. The statement that the project is unofficial and is neither affiliated
+  with nor endorsed by Darrington Press or Critical Role is required text. It
+  stands in the footer, on the terms pages, in `llms.txt`, README and LICENSE.
+- The takedown promise is a commitment: a rights holder who opens an issue or
+  writes to daggerheart.loot@gmail.com gets the material removed.
 
 ## Evidence on Hand
 
@@ -122,13 +124,15 @@ The app is served over HTTP only; running from `file://` was retired on
 
 1. **The session does not stop.** A result must arrive in one action, and it
    must be readable at a glance from across a table.
-2. **The address is the product.** State that a person may want to keep, send or
-   reopen belongs in the URL.
+2. **The address is the product.** The address holds the route, the filters and
+   the open item, so a person can keep, send and reopen them. The search text
+   and a roll result stay in memory.
 3. **Both languages are complete at all times.** There is no partial state to
    design for and no fallback to hide behind.
 4. **The source book is the authority.** The product reports what the books
    print. It does not derive, correct or improve the data.
-5. **Nothing leaves the client.** No account, no upload, no tracking, no server.
+5. **No tracking.** No analytics, cookies, ads or third-party scripts. Data
+   leaves the device only for a signed-in feature or a share link.
 
 ## Accessibility & Inclusion
 

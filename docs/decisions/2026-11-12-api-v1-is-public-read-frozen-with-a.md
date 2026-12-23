@@ -1,5 +1,6 @@
 # 2026-11-12 - API v1 is public read, frozen, with a v2 beside it for a break
 
+- Amended by "The API version rises with each addition and stands in the ETag" (2026-12-22): what the version number says inside v1.
 - Task: `ai-mcp` (owner, 2026-11-10: Q1, Q2 = A, CORS; planner, 2026-11-12).
 - Decision: `/api/v1/` is public and read-only (tier T0, no key; an `Authorization` header is ignored and never forwarded).
   Its paths, parameter names, field names, `format` values and CORS rule are frozen once published

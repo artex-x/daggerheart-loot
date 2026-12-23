@@ -792,9 +792,9 @@ describe('the taken count and the total', () => {
     const parts = [
       share(rec('ci1'), index, 'ru', { suffix: ' ×2' }),
       share(rec('cc21'), index, 'ru', {
-        suffix: ' ×2 — ' + priceText(50, 'bag', 'ru') + ' за штуку'
+        suffix: ' ×2 - ' + priceText(50, 'bag', 'ru') + ' за штуку'
       }),
-      share(rec('q337'), index, 'ru', { suffix: ' — ' + priceText(12, 'bag', 'ru') })
+      share(rec('q337'), index, 'ru', { suffix: ' - ' + priceText(12, 'bag', 'ru') })
     ];
     expect(clip.last.text).toBe(
       [...parts.map((p) => p.text), 'Итого: 1 мешок 1 горсть (без цены: 1)'].join('\n\n')

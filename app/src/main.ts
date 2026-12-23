@@ -26,6 +26,7 @@ void env.pwa.register();
 void env.pwa.persist();
 
 function boot(withCloud: Env): void {
+  document.getElementById('boot')?.remove();
   mount(App, { target: root, props: { env: withCloud } });
 }
 
@@ -49,6 +50,7 @@ if (import.meta.env.VITE_CLOUD_FAKE) {
       p.id = 'boot-error';
       p.setAttribute('role', 'alert');
       p.textContent = err instanceof Error ? err.message : String(err);
+      document.getElementById('boot')?.remove();
       root.append(p);
     });
 } else if (import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) {

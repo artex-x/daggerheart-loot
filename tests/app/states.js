@@ -12917,6 +12917,53 @@ async function oneSignInPlate() {
   }
 }
 
+/** 135. The host's 404 page (docs/specs/META.md section 7), which the app never draws: an id
+ *  with no file and a nested path at 360 px, with both halves, the line of a link that may
+ *  work again, the 40 px links and axe. The links name the live site, so none is pressed. */
+async function notFoundPage() {
+  const { ctx, page } = await fresh({ width: 360, height: 800 });
+  try {
+    for (const route of ['i/nope', 'en/nowhere/deep']) {
+      const where = '135 (the 404 page): /' + route + ': ';
+      const res = await page.goto(baseUrl() + route, { waitUntil: 'load' });
+      ok(res.status() === 404, where + 'the status is ' + res.status());
+      const m = await page.evaluate(() => ({
+        marker: !!document.querySelector('#app-404'),
+        h1: [...document.querySelectorAll('h1')].map((h) => h.textContent.trim()),
+        h2: [...document.querySelectorAll('h2')].map((h) => h.textContent.trim()),
+        lines: [...document.querySelectorAll('p')].map((p) => p.textContent.trim()),
+        links: [...document.querySelectorAll('p a')].map(
+          (a) => a.getBoundingClientRect().height
+        ),
+        sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth
+      }));
+      ok(m.marker, where + 'no #app-404');
+      ok(
+        m.h1.length === 1 && m.h1[0] === 'Страницы по этому адресу нет',
+        where + 'the h1 is ' + JSON.stringify(m.h1)
+      );
+      ok(
+        m.h2.length === 1 && m.h2[0] === 'No page at this address',
+        where + 'the h2 is ' + JSON.stringify(m.h2)
+      );
+      for (const line of [
+        'Если ссылка уже открывалась, попробуйте позже: она может снова заработать.',
+        'If the link opened before, try again later: it may work again.'
+      ])
+        ok(m.lines.includes(line), where + 'no line «' + line + '»');
+      ok(
+        m.links.length === 4 && m.links.every((h) => h >= 40),
+        where + 'the links are ' + m.links.join(', ') + ' px tall'
+      );
+      ok(!m.sideways, where + 'the page scrolls sideways');
+      const found = await axe(page);
+      ok(!found.length, where + 'axe: ' + found.map((v) => v.id).join(', '));
+    }
+  } finally {
+    await ctx.close();
+  }
+}
+
 const CASES = [
   ['1 (new list from the card)', newListFromCard],
   ['2 (selection bar)', newListFromBar],
@@ -13044,7 +13091,8 @@ const CASES = [
   ['131 (one sign-in plate)', oneSignInPlate],
   ['132 (the note group)', noteGroup],
   ['133 (the owner row notes and rail)', ownerRowNotes],
-  ['134 (the add sheet keeps its summary in view)', addSheetSummaryInView]
+  ['134 (the add sheet keeps its summary in view)', addSheetSummaryInView],
+  ['135 (the 404 page)', notFoundPage]
 ];
 
 /* `--only=<text>` keeps the cases whose label holds the text, as `golden.js` narrows its states. */

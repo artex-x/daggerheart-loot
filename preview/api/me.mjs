@@ -10,6 +10,7 @@
   token reaches. The token is forwarded with the publishable key, never logged, cached or
   echoed. The worker stores nothing.
 */
+import { canonJson } from '../../app/src/lib/homebrew.ts';
 import { READ_MS, drop, readText } from './read.mjs';
 import { ApiError } from './service.mjs';
 
@@ -410,6 +411,35 @@ export async function uuidV5(ns, name) {
   b[8] = (b[8] & 0x3f) | 0x80;
   const h = [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
+const V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+/** Returns whether a lower-case uuid is random (version 4). */
+export const isRandomId = (id) => V4.test(id);
+
+/** Returns `id`, the id of a new homebrew item, or throws the 400 of an id that is not random:
+ *  whoever knows an item's id reads the item. */
+export function newItemId(id) {
+  if (isRandomId(id)) return id;
+  throw bad(
+    'The id of a new homebrew item must be a random uuid (version 4), because it is the public address of the item. Make a new one.'
+  );
+}
+
+/**
+ * Returns the name space of an import's ids: a UUIDv5 of the reader and the file's JSON under
+ * `importId`, so one `import_id` with another file or another reader makes other ids. The JSON
+ * is compared by value: a re-indented file is the same file.
+ */
+export async function importSpace(importId, user, file) {
+  let text = file;
+  try {
+    text = canonJson(JSON.parse(file));
+  } catch {
+    /* Not JSON, or nested past the stack: the parser that follows answers its 400. */
+  }
+  return uuidV5(importId, `${user}:${text}`);
 }
 
 /* ---------- pictures ---------- */

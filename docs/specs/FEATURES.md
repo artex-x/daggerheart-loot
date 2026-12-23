@@ -840,7 +840,7 @@ are `app/src/lib/catalogRoll.ts`).
   later stays skipped: choose the file again.
 - Optional quantity and price per entry; both travel into copied text. The
   price is the price of one unit: after a count over 1 the copied line reads
-  "×2 — 7 мешков 5 горстей за штуку" / "×2 — 7 bags 5 handfuls each", in the
+  "×2 - 7 мешков 5 горстей за штуку" / "×2 - 7 bags 5 handfuls each", in the
   selection copy and in "Скопировать текст" alike.
 - Prices display as book units (default) or coins; the mode is per list and
   rides in the link.
@@ -3156,8 +3156,10 @@ right, so the tab order and the reading order agree
   аккаунта.» and «Повторить» when the read failed; «Выход» - «Выйти» and «Выйти на
   всех устройствах» with no note («Выйти на всех устройствах» also ends the
   session on the reader's other devices at their next token refresh);
-  «Удаление аккаунта» - the hint «Аккаунт и все связанные с ним данные будут
-  удалены навсегда.» and «Удалить аккаунт...», which opens an inline
+  «Удаление аккаунта» - the hint «Аккаунт и ваши данные удаляются сразу,
+  подключённые приложения теряют доступ. Зашифрованная резервная копия хранит ваши
+  данные ещё до 30 дней; копии ваших предметов, которые сохранили другие, останутся
+  у них.» and «Удалить аккаунт...», which opens an inline
   confirmation: «Будут удалены:» / "This deletes:" and a list of what goes -
   the number of lists, while the lists are read; one line of own items,
   sources, sets and rule cards, while the own items are read, a count of zero
@@ -3308,7 +3310,7 @@ allow or refuse its access to the account.
   подключение заново в приложении.» and «На главную», for an id of another
   shape, no id, an id Auth does not hold, a project whose OAuth server is
   off, and a page another page frames (the host also answers
-  `frame-ancestors 'none'` and `X-Frame-Options: DENY` on these paths,
+  `frame-ancestors 'none'` and `X-Frame-Options: DENY` on every page,
   `CONTRACTS.md` section 1). A build with no sign-in configured draws the
   not-found page.
 - The page has no input: no keyboard case beyond the two buttons; nothing is
@@ -3454,14 +3456,17 @@ allow or refuse its access to the account.
   `display: none` and leaves the accessibility tree; its action button is `--surface2` with a
   `--line2` border. The error toast takes the Alarm Red fill (`--danger`) with
   dark ink (`--ink-on-gold`, about 5.6:1). No toast is gold.
-- The footer carries the full DPCGL license notice (`dict.ts`'s
-  `footBefore`, `footLink`, `footAfter`, the text `tests/derived.js` pins)
-  on every page, folded in a native `<details>`: its `<summary>` is one line,
+- The footer carries, on every page, the sources, the credit of the Russian
+  text and the not-affiliated line (`dict.ts`'s `footBefore`), then the full
+  DPCGL license notice (`LICENSE_NOTICE`): English in both languages, in an
+  element with `lang="en"`. `tests/derived.js` holds each sentence to its other
+  copies. The text is folded in a native `<details>`: its `<summary>` is one line,
   «Daggerheart © Darrington Press - DPCGL - Источники и лицензия» /
   "Daggerheart © Darrington Press - DPCGL - Sources and license"
   (`footSummary`). A click or Enter opens it; the summary takes the global
   focus ring. DPCGL clause 4.1 asks for the notice in the shared material
-  and sets no visibility rule (checked against the license of 2025-07-30).
+  and sets no visibility rule (checked against the license of 2026-08-26); the
+  community content logo of clause 4.2 is for commercial sharing only.
 - A footer nav row above the license notice links the site's static pages
   (`META.md` section 9, "Static pages"), on every page, in this order:
   «Установить как приложение» / "Install as an app",
@@ -3628,7 +3633,8 @@ Each rule keeps its number: a review cites it by number.
   with «Отменить удаление нельзя.» / "This cannot be undone.", after its
   consequence sentence («Его 3 предмета останутся в «Хоумбрю».»). Departure:
   the account delete asks for the typed word instead of the browser's
-  confirm; its hint says «будут удалены навсегда» (owner, 2026-10-22), and its
+  confirm; its hint says what goes at once, that an encrypted backup keeps the
+  data for up to 30 more days, and that copies others saved stay with them, and its
   confirm lists what goes («Будут удалены:») and ends in the one filled danger
   button.
 - **4. One name**: the menu item, the page heading and the tab name a page
@@ -3721,8 +3727,10 @@ Each rule keeps its number: a review cites it by number.
   never past the cap. Departure: the list notes stop at 4000 with no
   counter.
 - **14. Text**: every string has RU and EN with the same facts and both
-  plural sets; ASCII punctuation (` - `, not an em dash); «ёлочки» in
-  Russian, straight quotes in English.
+  plural sets; ASCII punctuation (` - `, not an em dash, and `1-2` for a
+  range); «ёлочки» in Russian, straight quotes in English. Departure: the
+  print card's list marker and its placeholder for an absent value are drawn
+  dash glyphs.
 - **15. Labels and help** (owner, 2026-10-02):
   (a) every field of a form has a visible label that names the thing in the
   game's own term, as `daggerheart.su` writes it («Порог Ощутимого урона»,

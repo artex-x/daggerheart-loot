@@ -44,6 +44,7 @@ import {
   confirmed,
   cursorOf,
   idsField,
+  importSpace,
   intField,
   limitReached,
   meError,
@@ -797,17 +798,18 @@ async function exportLists(ctx, { query }) {
 }
 
 /**
- * Returns the import's plan, every id a UUIDv5 under `importId` (CONTRACTS.md section 6,
- * "Imports"): `list:<i>`, `entry:<i>:<j>`, `copy:<key>` for a copy item, `card:<key>` for a
- * copy card and `key:<n>` behind a later variant's key. The same file and `import_id` make the
- * same ids, so `import_lists` and `import_homebrew` read a retry as one.
+ * Returns the import's plan, every id a UUIDv5 under `space`, the import's name space
+ * (`importSpace`; CONTRACTS.md section 6, "Imports"): `list:<i>`, `entry:<i>:<j>`,
+ * `copy:<key>` for a copy item, `card:<key>` for a copy card and `key:<n>` behind a later
+ * variant's key. The same file and `import_id` make the same ids, so `import_lists` and
+ * `import_homebrew` read a retry as one.
  */
-async function planOf(lists, importId, account) {
+async function planOf(lists, space, account) {
   const ids = [];
   for (const [i, l] of lists.entries()) {
-    ids.push(await uuidV5(importId, `list:${String(i)}`));
+    ids.push(await uuidV5(space, `list:${String(i)}`));
     for (let j = 0; j < l.entries.length; j++) {
-      ids.push(await uuidV5(importId, `entry:${String(i)}:${String(j)}`));
+      ids.push(await uuidV5(space, `entry:${String(i)}:${String(j)}`));
     }
   }
   const variants = lists.reduce(
@@ -816,7 +818,7 @@ async function planOf(lists, importId, account) {
   );
   const keys = [];
   for (let n = 0; n < variants; n++)
-    keys.push(keyFrom(bytesOf(await uuidV5(importId, `key:${String(n)}`))));
+    keys.push(keyFrom(bytesOf(await uuidV5(space, `key:${String(n)}`))));
   let at = 0;
   let k = 0;
   const plan = importPlan(lists, {
@@ -825,8 +827,8 @@ async function planOf(lists, importId, account) {
     newKey: () => keys[k++] ?? keys[0]
   });
   if (plan.copies) {
-    for (const item of plan.copies.items) item.id = await uuidV5(importId, `copy:${item.key}`);
-    for (const card of plan.copies.cards) card.id = await uuidV5(importId, `card:${card.key}`);
+    for (const item of plan.copies.items) item.id = await uuidV5(space, `copy:${item.key}`);
+    for (const card of plan.copies.cards) card.id = await uuidV5(space, `card:${card.key}`);
   }
   return plan;
 }
@@ -860,6 +862,7 @@ async function importFile(ctx, { body }) {
     return importHomebrew(ctx, body, file);
   }
   const importId = uuidField(body, 'import_id') ?? crypto.randomUUID();
+  const space = await importSpace(importId, ctx.user, file);
   const dryRun = boolField(body, 'dry_run') === true;
   const [facts, items, cards, held] = await Promise.all([
     ctx.service.catalogFacts(),
@@ -872,7 +875,7 @@ async function importFile(ctx, { body }) {
      `copy:<key>`) count as not held, so each entry links the same copy again. */
   const itemKeys = new Set();
   for (const x of needed(items) ?? []) {
-    if (x.id !== (await uuidV5(importId, `copy:${String(x.key)}`))) itemKeys.add(x.key);
+    if (x.id !== (await uuidV5(space, `copy:${String(x.key)}`))) itemKeys.add(x.key);
   }
   const cardKeys = keysOf(cards);
   const listIds = new Set((needed(held) ?? []).map((x) => x.id));
@@ -897,7 +900,7 @@ async function importFile(ctx, { body }) {
     }
     return importAnswer(importId, true, check, null, null);
   }
-  const plan = await planOf(parsed.lists, importId, {
+  const plan = await planOf(parsed.lists, space, {
     hasItem,
     hasCard: (key) => cardKeys.has(key),
     keyFor,

@@ -922,6 +922,8 @@ function assertApp(html, lang) {
 function assertAppHeaders(res) {
   assert.equal(res.headers.get('Cache-Control'), 'no-store');
   assert.equal(res.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+  assert.equal(res.headers.get('Content-Security-Policy'), "frame-ancestors 'none'");
+  assert.equal(res.headers.get('X-Frame-Options'), 'DENY');
   assert.equal(res.headers.get('Referrer-Policy'), null);
   assert.equal(res.headers.get('Set-Cookie'), null);
   assert.equal(res.headers.get('Content-Type'), 'text/html; charset=utf-8');
@@ -1167,6 +1169,21 @@ describe('the Pages control files', () => {
     ]) {
       assert.ok(headers.includes(path + '\n  X-Robots-Tag: noindex'), path);
     }
+  });
+
+  it('refuses a frame on every file in one block, and keeps the hashed files for a year', () => {
+    const headers = readFileSync(pub('_headers'), 'utf8');
+    assert.ok(
+      headers.includes(
+        "\n/*\n  Content-Security-Policy: frame-ancestors 'none'\n  X-Frame-Options: DENY\n"
+      )
+    );
+    /* Pages joins the values of two matching blocks with a comma. */
+    assert.equal(headers.match(/^ {2}X-Frame-Options:/gm).length, 1);
+    assert.equal(headers.match(/^ {2}Content-Security-Policy:/gm).length, 1);
+    assert.ok(
+      headers.includes('\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n')
+    );
   });
 
   it("holds no robots.txt: the site's own file is served at the root", () => {

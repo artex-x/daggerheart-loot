@@ -216,7 +216,7 @@ describe('handing the whole roll over', () => {
     const text = clip.last.rich?.plain ?? '';
     expect(text).toContain('core предмет 1');
     expect(text).toContain('hnf расходник 1');
-    expect(text.match(/— ИЛИ —/g)).toHaveLength(3);
+    expect(text.match(/- ИЛИ -/g)).toHaveLength(3);
   });
 
   it('toasts its own wording, not the generic text-copied message', async () => {

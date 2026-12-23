@@ -15,6 +15,14 @@
 
 import type { Lang, Section } from './types.js';
 
+/** The license notice around its link: English in both languages, verbatim by the license. */
+export const LICENSE_NOTICE = {
+  before:
+    'Daggerheart © Darrington Press. This product includes materials from the Daggerheart System Reference Document 2.0, © Critical Role, LLC. under the terms of the Darrington Press Community Gaming (DPCGL) License. More information can be found at ',
+  link: 'daggerheart.com',
+  after: '. There are no previous modifications by others.'
+};
+
 const ru = {
   /* The chrome that has no text of its own, and so has no other place to be
      named. Without these the tab bar and the language group are unlabeled to
@@ -115,13 +123,10 @@ const ru = {
   stepDown: 'На единицу меньше',
   stepUp: 'На единицу больше',
 
-  /* The license notice, in three parts so the link is an element rather than
-     markup in a string. The verbatim citation lives entirely in the first
-     part - tests/derived.js pins it in app.js, and it must read the same here. */
+  /* The footer's text before `LICENSE_NOTICE`: the sources, the credit of the Russian text and
+     the not-affiliated line. tests/derived.js pins the last two in each of their copies. */
   footBefore:
-    "Данные: Daggerheart Core Set, Hope & Fear, Wondrous Environments, Dread GM Toolbox, Vault of Ages, The Dragon's Vault, The Guide to Arazo's Artifacts, Many Worlds Tavern: Sporopolis, Wagerwood, Warrin' Warrens, Godsvale, Hornet Hold, The Drome, Pistolheart Volumes 1-3, The Last Round Table, Escape the Veiled Halls, Fitzgibbon's Antiques & Oddities Volumes 1-2, Formidable Flasks, Formidable Flasks and How to Brew Them, Mighty Treasures Volumes 1-2, Grandam's Bags of Magic, Mischief and Merriment, Community Magic Items, Alternate Loot & Consumable Tables. Русский текст указан по источникам; лицензия на него не заявляется: daggerheart.su для Core, любительский перевод для Hope & Fear и фреймов кампаний, таблица сообщества для снаряжения Hope & Fear. Daggerheart © Darrington Press. This product includes materials from the Daggerheart System Reference Document 2.0, © Critical Role, LLC. under the terms of the Darrington Press Community Gaming (DPCGL) License. More information can be found at ",
-  footLink: 'daggerheart.com',
-  footAfter: '. There are no previous modifications by others.',
+    "Данные: Daggerheart Core Set, Hope & Fear, Wondrous Environments, Dread GM Toolbox, Vault of Ages, The Dragon's Vault, The Guide to Arazo's Artifacts, Many Worlds Tavern: Sporopolis, Wagerwood, Warrin' Warrens, Godsvale, Hornet Hold, The Drome, Pistolheart Volumes 1-3, The Last Round Table, Escape the Veiled Halls, Fitzgibbon's Antiques & Oddities Volumes 1-2, Formidable Flasks, Formidable Flasks and How to Brew Them, Mighty Treasures Volumes 1-2, Grandam's Bags of Magic, Mischief and Merriment, Community Magic Items, Alternate Loot & Consumable Tables. Русский текст указан по источникам; лицензия на него не заявляется: daggerheart.su для Core и для карточек правил, которые там есть, любительский перевод для Hope & Fear и фреймов кампаний, таблица сообщества для снаряжения Hope & Fear, любительский перевод этого проекта для остальных источников. Проект неофициальный: он не связан с Darrington Press и Critical Role и не одобрен ими.",
   /* The folded notice's one visible line; the full text above sits under it. */
   footSummary: 'Daggerheart © Darrington Press - DPCGL - Источники и лицензия',
   /* The footer's nav row: the site's static pages (pages/<id>.html). */
@@ -555,7 +560,8 @@ const ru = {
   signOut: 'Выйти',
   signOutAll: 'Выйти на всех устройствах',
   deleteHead: 'Удаление аккаунта',
-  deleteHint: 'Аккаунт и все связанные с ним данные будут удалены навсегда.',
+  deleteHint:
+    'Аккаунт и ваши данные удаляются сразу, подключённые приложения теряют доступ. Зашифрованная резервная копия хранит ваши данные ещё до 30 дней; копии ваших предметов, которые сохранили другие, останутся у них.',
   deleteOpen: 'Удалить аккаунт...',
   deleteTypeWord: 'Чтобы подтвердить, введите слово',
   deleteWord: 'удалить',
@@ -1355,9 +1361,7 @@ const en: Dict = {
   stepUp: 'One higher',
 
   footBefore:
-    "Data: Daggerheart Core Set, Hope & Fear, Wondrous Environments, Dread GM Toolbox, Vault of Ages, The Dragon's Vault, The Guide to Arazo's Artifacts, Many Worlds Tavern: Sporopolis, Wagerwood, Warrin' Warrens, Godsvale, Hornet Hold, The Drome, Pistolheart Volumes 1-3, The Last Round Table, Escape the Veiled Halls, Fitzgibbon's Antiques & Oddities Volumes 1-2, Formidable Flasks, Formidable Flasks and How to Brew Them, Mighty Treasures Volumes 1-2, Grandam's Bags of Magic, Mischief and Merriment, Community Magic Items, Alternate Loot & Consumable Tables. The Russian text is credited by source and carries no license claim: daggerheart.su for Core, a fan translation for Hope & Fear and the campaign frames, and a community sheet for the Hope & Fear equipment. Daggerheart © Darrington Press. This product includes materials from the Daggerheart System Reference Document 2.0, © Critical Role, LLC. under the terms of the Darrington Press Community Gaming (DPCGL) License. More information can be found at ",
-  footLink: 'daggerheart.com',
-  footAfter: '. There are no previous modifications by others.',
+    "Data: Daggerheart Core Set, Hope & Fear, Wondrous Environments, Dread GM Toolbox, Vault of Ages, The Dragon's Vault, The Guide to Arazo's Artifacts, Many Worlds Tavern: Sporopolis, Wagerwood, Warrin' Warrens, Godsvale, Hornet Hold, The Drome, Pistolheart Volumes 1-3, The Last Round Table, Escape the Veiled Halls, Fitzgibbon's Antiques & Oddities Volumes 1-2, Formidable Flasks, Formidable Flasks and How to Brew Them, Mighty Treasures Volumes 1-2, Grandam's Bags of Magic, Mischief and Merriment, Community Magic Items, Alternate Loot & Consumable Tables. The Russian text is credited by source and carries no license claim: daggerheart.su for Core and for the rulebook cards it prints, a fan translation for Hope & Fear and the campaign frames, a community sheet for the Hope & Fear equipment, and this project's own fan translation for every other source. This project is unofficial and is neither affiliated with nor endorsed by Darrington Press or Critical Role.",
   footSummary: 'Daggerheart © Darrington Press - DPCGL - Sources and license',
   footNavLabel: 'Site pages',
   installLink: 'Install as an app',
@@ -1715,7 +1719,8 @@ const en: Dict = {
   signOut: 'Sign out',
   signOutAll: 'Sign out everywhere',
   deleteHead: 'Delete account',
-  deleteHint: 'The account and all the data linked to it will be deleted for good.',
+  deleteHint:
+    'The account and your data are deleted at once, and the connected apps lose access. An encrypted backup keeps your data for up to 30 more days; copies of your items that others saved stay with them.',
   deleteOpen: 'Delete account...',
   deleteTypeWord: 'To confirm, type the word',
   deleteWord: 'delete',

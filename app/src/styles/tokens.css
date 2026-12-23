@@ -280,3 +280,28 @@ textarea::placeholder {
     scroll-behavior: auto !important;
   }
 }
+
+/* The loading shell of `app/index.html`, until `main.ts` removes it; without script the
+   `<noscript>` text stands alone. */
+#boot {
+  width: var(--wrap);
+  margin-inline: auto;
+  padding-block: var(--gap-plate);
+  color: var(--muted);
+}
+
+#boot .boot-brand {
+  color: var(--txt);
+  font-weight: 600;
+}
+
+html[lang='ru'] #boot [lang='en'],
+html[lang='en'] #boot [lang='ru'] {
+  display: none;
+}
+
+@media (scripting: none) {
+  #boot {
+    display: none;
+  }
+}

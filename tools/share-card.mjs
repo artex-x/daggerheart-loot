@@ -500,7 +500,7 @@ function cardText(lang, ctx) {
     (craft.length ? ' ' + craft.join('. ') + '.' : '') +
     (set.length ? ' ' + set.join('. ') : '');
   const desc = ctx.caps ? fit(joined, ctx.caps.meta) : joined;
-  const docTitle = name === t.site ? t.site : `${esc(name)} — ${t.site}`;
+  const docTitle = name === t.site ? t.site : `${esc(name)} - ${t.site}`;
   return { t, name, craft, set, desc, docTitle };
 }
 

@@ -393,7 +393,13 @@ describe('the footer nav', () => {
       'Daggerheart © Darrington Press - DPCGL - Источники и лицензия'
     );
     expect(summary.tagName).toBe('SUMMARY');
-    expect(details!.textContent).toContain('Daggerheart System Reference Document 2.0');
+    expect(details!.textContent).toContain(
+      'Проект неофициальный: он не связан с Darrington Press и Critical Role и не одобрен ими.'
+    );
+    const notice = details!.querySelector('[lang="en"]');
+    expect(notice!.textContent).toMatch(
+      /^Daggerheart © Darrington Press\. .*Reference Document 2\.0.* at daggerheart\.com\. There are no previous modifications by others\.$/
+    );
     expect(details!.querySelector('a')).toHaveAttribute('href', 'https://www.daggerheart.com');
     await expectNoA11yViolations(container);
     await userEvent.click(summary);

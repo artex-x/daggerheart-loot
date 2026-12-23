@@ -877,6 +877,57 @@ describe('POST /me/imports (lists)', () => {
     assert.equal(fake.state.db.items.length, 2);
   });
 
+  it('imports a second file under one import_id as its own lists', async () => {
+    const other = JSON.stringify({
+      format: 'daggerheart-loot/lists',
+      version: 2,
+      lists: [{ name: 'Second', entries: [{ id: 'ci2' }, { id: 'ci3' }, { id: 'cc2' }] }]
+    });
+    await post({ file: FILE, import_id: IMPORT_ID });
+    const before = structuredClone(fake.state.db);
+    const second = await post({ file: other, import_id: IMPORT_ID });
+    assert.deepEqual(second.body.created, { lists: 1 });
+    const made = fake.state.db.lists.find((l) => l.name === 'Second');
+    assert.deepEqual(
+      entriesOf(made.id).map((e) => e.item_key),
+      ['ci2', 'ci3', 'cc2']
+    );
+    for (const l of before.lists) {
+      assert.deepEqual(listOf(l.id), l);
+      assert.deepEqual(
+        entriesOf(l.id),
+        before.entries.filter((e) => e.list_id === l.id)
+      );
+    }
+    for (const file of [FILE, JSON.stringify(JSON.parse(FILE), null, 2)]) {
+      const again = await post({ file, import_id: IMPORT_ID });
+      assert.deepEqual(again.body.created, { lists: 0 });
+    }
+    assert.equal(fake.state.db.lists.length, 3);
+    assert.equal(fake.state.db.entries.length, 6);
+  });
+
+  it('gives another reader other ids for the same file and import_id', async () => {
+    await post({ file: FILE, import_id: IMPORT_ID });
+    const mine = fake.state.db.lists.map((l) => l.id);
+    const res = await me('/imports', {
+      method: 'POST',
+      body: { file: FILE, import_id: IMPORT_ID },
+      token: mint({ sub: OTHER })
+    }).then(read);
+    assert.equal(res.status, 200);
+    assert.deepEqual(res.body.created, { lists: 2 });
+    const theirs = fake.state.db.lists.filter((l) => l.owner_id === OTHER).map((l) => l.id);
+    assert.equal(theirs.length, 2);
+    assert.ok(theirs.every((x) => !mine.includes(x)));
+  });
+
+  it('answers 400 to a deeply nested file', async () => {
+    const nested = '['.repeat(3000) + ']'.repeat(3000);
+    assert.equal((await post({ file: nested, import_id: IMPORT_ID })).status, 400);
+    assert.equal(writes().length, 0);
+  });
+
   it('refuses a file past 32768 bytes, a ZIP, a homebrew file that fails its check and a bad file', async () => {
     const big = JSON.stringify({
       format: 'daggerheart-loot/lists',

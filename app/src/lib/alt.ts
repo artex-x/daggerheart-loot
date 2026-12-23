@@ -36,11 +36,11 @@ export const RARITIES: readonly Rarity[] = RARITY_ORDER;
  * `tierSet`; owner, 2026-12-03 and 2026-12-09).
  */
 export const RARITY_TIERS: Record<Rarity, string> = {
-  common: '1–2',
-  uncommon: '1–2',
-  rare: '2–3',
-  very_rare: '3–4',
-  legendary: '3–4'
+  common: '1-2',
+  uncommon: '1-2',
+  rare: '2-3',
+  very_rare: '3-4',
+  legendary: '3-4'
 };
 
 export interface AltPick {

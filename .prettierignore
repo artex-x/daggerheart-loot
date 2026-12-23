@@ -63,3 +63,7 @@ supabase/.branches/
 # Markdown is wrapped by hand: in the READMEs and specs a line break carries
 # meaning, and the license notice has to stay on one line (tests/derived.js pins it).
 *.md
+
+# A mock in an open task's directory is untracked scratch (CLAUDE.md, "Task and session
+# protocol"); one task's mock must not fail the format check of another.
+issues/**/*.html

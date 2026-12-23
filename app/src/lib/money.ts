@@ -247,5 +247,5 @@ export function guessWhy(
       : it.tier != null
         ? voaTierName(it.tier, t)
         : t.guessNoRarity;
-  return `${src} · ${String(band[0])}–${String(band[1])} ${t.goldUnit}`;
+  return `${src} · ${String(band[0])}-${String(band[1])} ${t.goldUnit}`;
 }

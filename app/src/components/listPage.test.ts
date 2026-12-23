@@ -832,7 +832,7 @@ describe('the taken count, the total and a partial removal', () => {
     const index = buildIndex(LOOT);
     const rec = (id: string) => index.byId.get(id)!;
     const parts = [
-      share(rec('cc1'), index, 'ru', { suffix: ' — ' + priceText(750, 'bag', 'ru') }),
+      share(rec('cc1'), index, 'ru', { suffix: ' - ' + priceText(750, 'bag', 'ru') }),
       share(rec('q1'), index, 'ru')
     ];
     expect(clip.last.text).toBe(

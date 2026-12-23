@@ -104,6 +104,37 @@ function dataScript(): Plugin {
   };
 }
 
+/* The app document's policy, as a meta: the Supabase origin is a build value, and the record,
+   English and worker documents all copy this one head. A meta cannot refuse a frame, so that
+   is a header (docs/specs/META.md section 4). */
+function csp(supabaseUrl: string): Plugin {
+  const CHARSET = '<meta charset="utf-8">';
+  return {
+    name: 'dhloot-csp',
+    apply: 'build',
+    transformIndexHtml(html) {
+      if (!html.includes(CHARSET))
+        throw new Error(
+          'The app document has no <meta charset="utf-8">. Keep it first in app/index.html'
+        );
+      const origin = supabaseUrl && ' ' + new URL(supabaseUrl).origin;
+      const policy = [
+        "default-src 'self'",
+        "script-src 'self'",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob:" + origin,
+        "connect-src 'self'" + origin + origin.replace(' http', ' ws'),
+        "object-src 'none'",
+        "base-uri 'none'"
+      ].join('; ');
+      return html.replace(
+        CHARSET,
+        () => CHARSET + '\n<meta http-equiv="Content-Security-Policy" content="' + policy + '">'
+      );
+    }
+  };
+}
+
 /* The same root files for `npm run dev`. The dev server resolves every URL
    under `app/`, where none of these exist, so without this `data.js` is a 404
    and the page draws nothing. `build` never runs it. */
@@ -183,7 +214,8 @@ export default defineConfig(({ command, mode }) => {
       artwork(OUT),
       noscriptData(OUT),
       appDocuments(OUT),
-      rootFiles()
+      rootFiles(),
+      csp(cloudEnv['VITE_SUPABASE_URL'] ?? '')
     ],
     /* JSON literals, so a branch of main.ts a build does not take - the
        fake's in `dist/`, the Supabase client's in an unconfigured build -

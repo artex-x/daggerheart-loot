@@ -482,17 +482,23 @@ stop working entirely. Training scrapers are excluded separately in `robots.txt`
 | `en` / `ende` | English name and description |
 | `ru` / `rud` | Russian name and description |
 | `roll` | number in its own table; empty on an upgrade line's rungs |
-| `kind` | `item`, `consumable` or `equip` |
-| `img` | file name in `img/`, same as `id`; may be empty |
+| `kind` | `item`, `consumable` or `equip`; a record with `eq` is equipment of type `eq.t` whatever its `kind` says |
+| `img` | file name in `img/`: `<id>.webp`, or the head's file for a rung of an upgrade line; no record is without one today |
 | `craft` | optional: a list of the `id`s this upgrades into, for example `["cc8"]` |
 | `refs` | optional: keys into `window.LOOT.refs` |
 | `set` | optional: the key of the set the record belongs to; its bonus is `window.LOOT.sets[key]` |
 | `tier` | Vault of Ages only: `1`-`4`, `A` for artifacts, `C` for cursed |
 | `recall` | Vault of Ages only: Recall Cost |
 | `print_rarity` | Many Worlds Tavern and Fitzgibbon's loot only: the rarity the book prints for the item; only the whole-catalog tier rule reads it |
+| `realm` | Many Worlds Tavern only: the realm |
+| `vol` | Pistolheart only: the volume number |
+| `family` | Formidable Flasks only: the part or family |
+| `starting` | `true` on a starting item, which no table rolls |
+| `frame` | the campaign frame the record belongs to |
+| `community` / `community_ru` | Community items only: the community, in English and Russian |
 
-To fix a translation, edit `ru` / `rud`. To remove a record, delete the object
-and renumber `roll` on the rest. Where `img` is empty the app draws the glyph of
+To fix a translation, edit `ru` / `rud`. To remove a record, delete the object.
+Never renumber or reuse a shipped `id`. Where `img` is empty the app draws the glyph of
 the record's kind and hides the **Image** button, so a record can be added before
 its illustration exists; the same happens when a listed file fails to load.
 
@@ -500,7 +506,7 @@ Thirty-four records carry `craft`, the list of `id`s they turn into - Core
 ingredients that become potions and the Core recipes (17), the Wondrous Environments
 ingredients (12), the two Frostwyrd upgrades, the two Veiled Halls potions and the Alewife Almanac. Only one
 direction is stored; the reverse ("Made from") is built at load, so the two
-halves cannot drift apart. Thirty-six descriptions point at rulebook cards and
+halves cannot drift apart. Some descriptions point at rulebook cards and
 adversaries through `refs`; that text travels with the item into copies and
 shares, so a player gets everything in one message.
 
@@ -587,6 +593,7 @@ is a caption, not a category - and the stat line carries no color of its own.
 | Mighty Treasures | 28 | [Mighty Treasures Volume 1](https://heartofdaggers.com/products/mighty-treasures-volume-1/), [2](https://heartofdaggers.com/products/mighty-treasures-volume-2/) | fan translation |
 | Grandam's Bags | 24 | [Grandam's Bags of Magic, Mischief and Merriment](https://heartofdaggers.com/products/grandams-bags-of-magic-mischief-and-merriment/) | fan translation |
 | Community items | 90 | [Community Magic Items](https://www.drivethrurpg.com/en/product/558159/community-magic-items-a-daggerheart-compatible-toolkit) | fan translation, community names per [daggerheart.su](https://ru.daggerheart.su/community) |
+| Starting items | 30 | Daggerheart SRD, Hope & Fear, Motherboard | Core from [daggerheart.su](https://ru.daggerheart.su/), the rest a fan translation |
 | Campaign frames | 94 | Beast Feast, Colossus, Dark Heart, Motherboard | fan translation |
 | Weapons | 239 | Daggerheart SRD, Hope & Fear | Core from [daggerheart.su](https://ru.daggerheart.su/), H&F from a community sheet |
 | Secondary weapons | 73 | Daggerheart SRD, Hope & Fear | as above |
@@ -641,15 +648,17 @@ play at the table:
   rights holders.
 
 The Russian text is credited by source and carries no license claim:
-[daggerheart.su](https://ru.daggerheart.su/) for Core, a fan translation for
-Hope & Fear and the campaign frames, and a community sheet for the Hope & Fear
-equipment.
+[daggerheart.su](https://ru.daggerheart.su/) for Core and for the rulebook cards
+it prints, a fan translation for Hope & Fear and the campaign frames, a community
+sheet for the Hope & Fear equipment, and this project's own fan translation for
+every other source.
 
 > This product includes materials from the Daggerheart System Reference Document 2.0, © Critical Role, LLC. under the terms of the Darrington Press Community Gaming (DPCGL) License. More information can be found at https://www.daggerheart.com. There are no previous modifications by others.
 
-Daggerheart © Darrington Press. This project is not affiliated with, or endorsed
-by, Darrington Press or Critical Role.
+Daggerheart © Darrington Press. This project is unofficial and is neither
+affiliated with nor endorsed by Darrington Press or Critical Role.
 
 If you hold rights to something here and want it removed,
-[open an issue](https://github.com/artex-x/daggerheart-loot/issues) and it will
-be removed.
+[open an issue](https://github.com/artex-x/daggerheart-loot/issues) or write to
+[daggerheart.loot@gmail.com](mailto:daggerheart.loot@gmail.com), and it will be
+removed.

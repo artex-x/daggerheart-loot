@@ -56,6 +56,7 @@ const seen = await page.evaluate(() => {
   const scripts = [...document.querySelectorAll('script[src]')];
   return {
     mounted: !!document.querySelector('#app')?.childElementCount,
+    shell: document.getElementById('boot') !== null,
     data: typeof window.LOOT === 'object' && window.LOOT !== null,
     /* Root-absolute: the app runs at every route path (docs/specs/META.md section 4). */
     srcs: scripts.map((s) => s.getAttribute('src')),
@@ -65,6 +66,13 @@ const seen = await page.evaluate(() => {
 });
 
 ok(seen.mounted, 'the app did not render over HTTP');
+ok(!seen.shell, 'the loading shell is still drawn beside the app');
+const served = await (await fetch(root)).text();
+ok(served.includes('<div id="boot">'), 'the served document has no loading shell');
+ok(
+  served.includes('<meta http-equiv="Content-Security-Policy"'),
+  'the served document has no CSP meta'
+);
 ok(seen.data, 'the data did not arrive: window.LOOT is empty');
 ok(
   seen.modules.length === 1 && /^\/assets\/index-[\w-]+\.js$/.test(seen.modules[0] ?? ''),

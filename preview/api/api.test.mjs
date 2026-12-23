@@ -26,6 +26,8 @@ const FIXTURES = join(ROOT, 'docs', 'fixtures', 'api', 'v1');
 const CATALOG = JSON.parse(readFileSync(join(FIXTURES, 'catalog.json'), 'utf8'));
 const OPENAPI = JSON.parse(readFileSync(join(ROOT, 'preview', 'api', 'openapi.json'), 'utf8'));
 const UPDATE = process.env.UPDATE_API_FIXTURES === '1';
+/** The ETag of a projection: the data and the API version. */
+const projectionTag = (dv) => `"${dv}-${OPENAPI.info.version}"`;
 
 const SITE = 'https://daggerheart-loot.pages.dev/';
 const HOST = 'https://daggerheart-loot.pages.dev';
@@ -216,7 +218,7 @@ describe('reads', () => {
     assert.equal(res.headers.get('content-type'), 'application/json; charset=utf-8');
     assert.equal(res.headers.get('cache-control'), 'public, max-age=300');
     const body = await fixture('rolls', res);
-    assert.equal(res.headers.get('etag'), `"${body.data_version}"`);
+    assert.equal(res.headers.get('etag'), projectionTag(body.data_version));
     assert.equal(body.sections.length, 17);
     await fixture('tables', await call('/api/v1/tables'));
   });
@@ -285,10 +287,12 @@ describe('reads', () => {
     assert.equal(body.id, body.key);
     assert.equal(
       res.headers.get('etag'),
-      '"' + JSON.parse(FILES.get('apidata/version.json')).data_version + '"'
+      projectionTag(JSON.parse(FILES.get('apidata/version.json')).data_version)
     );
     const weapon = await fixture('record-q23', await call('/api/v1/records/q23'));
     assert.equal(weapon.stats.alt.range, 'melee');
+    assert.equal(weapon.rights.license, 'dpcgl');
+    assert.match(weapon.link.ru, /\/i\/q23\?v=/);
     const owner = await call('/api/v1/records/ci2');
     assert.equal((await owner.json()).rights.license, 'owner');
   });
@@ -297,6 +301,18 @@ describe('reads', () => {
     const res = await call('/api/v1/openapi.json');
     assert.equal(res.status, 200);
     assert.deepEqual(await res.json(), OPENAPI);
+  });
+
+  it('names the API version in the ETag of a projection, so a release revalidates', async () => {
+    const res = await call('/api/v1/tables');
+    const { data_version: dv } = await res.json();
+    assert.equal(res.headers.get('etag'), `"${dv}-1.6.0"`);
+    const bare = await call('/api/v1/tables', { headers: { 'If-None-Match': `"${dv}"` } });
+    assert.equal(bare.status, 200);
+    const held = await call('/api/v1/tables', {
+      headers: { 'If-None-Match': res.headers.get('etag') }
+    });
+    assert.equal(held.status, 304);
   });
 
   it('derives the OpenAPI ETag from the document, so an edit without a version bump revalidates', async () => {
@@ -1276,7 +1292,7 @@ describe('the catalog search', () => {
     assert.equal(res.status, 200);
     assertApiHeaders(res);
     assert.equal(res.headers.get('cache-control'), 'public, max-age=300');
-    assert.equal(res.headers.get('etag'), `"${DV}"`);
+    assert.equal(res.headers.get('etag'), projectionTag(DV));
     const body = await fixture('records-q', res);
     assert.equal(body.format, 'daggerheart-loot/api-search');
     assert.ok(body.total > 0 && body.rows.length === body.total);
@@ -1676,7 +1692,7 @@ describe('the batch read', () => {
     assert.equal(res.status, 200);
     assertApiHeaders(res);
     assert.equal(res.headers.get('cache-control'), 'public, max-age=300');
-    assert.equal(res.headers.get('etag'), `"${DV}"`);
+    assert.equal(res.headers.get('etag'), projectionTag(DV));
     const body = await fixture('records-by-id', res);
     assert.equal(body.format, 'daggerheart-loot/api-record-batch');
     assert.equal(body.data_version, DV);
@@ -1689,7 +1705,7 @@ describe('the batch read', () => {
       assert.deepEqual(record, await (await call('/api/v1/records/' + record.id)).json());
     }
     const cached = await call('/api/v1/records-by-id?ids=q23,zzzz,ci1', {
-      headers: { 'If-None-Match': `"${DV}"` }
+      headers: { 'If-None-Match': projectionTag(DV) }
     });
     assert.equal(cached.status, 304);
   });
@@ -2103,7 +2119,7 @@ describe('the file formats', () => {
       assertApiHeaders(res);
       assert.equal(res.headers.get('cache-control'), 'public, max-age=300');
       const body = await fixture('file-format-' + kind, res);
-      assert.equal(res.headers.get('etag'), `"${body.data_version}"`);
+      assert.equal(res.headers.get('etag'), projectionTag(body.data_version));
       assert.equal(body.kind, kind);
       const schema = JSON.parse(
         readFileSync(join(ROOT, body.file.schema.slice(SITE.length)), 'utf8')

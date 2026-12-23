@@ -10,7 +10,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "Закрыть" [focused=true]
     StaticText "В книге цен нет: Core (с. 105) оставляет их мастеру. Порядок вел..." [namelen=222 namehash=c1eb9171]
     StaticText "Первоклассный Спальный Мешок"
-    StaticText "Обычная · 80–120 зол."
+    StaticText "Обычная · 80-120 зол."
     StaticText "1 мешок"
     button "Проставить эти цены"
 
@@ -76,7 +76,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "Close" [focused=true]
     StaticText "The book has no prices: Core (p. 105) leaves them to the GM. The..." [namelen=241 namehash=f45be63d]
     StaticText "Premium Bedroll"
-    StaticText "Common · 80–120 gp"
+    StaticText "Common · 80-120 gp"
     StaticText "1 bag"
     button "Set these prices"
 

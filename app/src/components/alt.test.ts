@@ -247,7 +247,7 @@ describe('handing the roll over', () => {
     await press('Скопировать все варианты');
     const text = clip.last.rich?.plain ?? '';
     expect(text).toContain('предмет 1');
-    expect(text.match(/— ИЛИ —/g)).toHaveLength(3);
+    expect(text.match(/- ИЛИ -/g)).toHaveLength(3);
   });
 
   it('toasts its own wording, not the generic text-copied message', async () => {

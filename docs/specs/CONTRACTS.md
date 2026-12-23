@@ -66,11 +66,12 @@ route of `routes.json` is covered and that the worker takes no rewritten path.
   `<site>connect?authorization_id=<id>` (also `//connect` and `en/connect`),
   which Supabase Auth sends, becomes it before the router reads the bar; the
   page reads only an id of 32 characters of `a-z0-9` and draws the expired page
-  for any other. `/connect`, `/connect/*`, `/en/connect` and `/en/connect/*`
-  answer `Content-Security-Policy: frame-ancestors 'none'` and
-  `X-Frame-Options: DENY` (`preview/public/_headers`; `tools/check-site.mjs`
-  holds both); the page itself draws the expired page in a frame (`ROUTES.md`,
-  "Connect an app")
+  for any other. Every static file (`/*` in `preview/public/_headers`) and the
+  Worker's app document (`APP_HEADERS` in `preview/worker.mjs`) answer
+  `Content-Security-Policy: frame-ancestors 'none'` and
+  `X-Frame-Options: DENY`; `tools/check-site.mjs --preview` holds both on the
+  consent page, the root and a Worker path. The consent page itself draws
+  the expired page in a frame (`ROUTES.md`, "Connect an app")
 - `#/homebrew`, `#/homebrew/new` and `#/homebrew/<key>`, the author's own
   items and their editor, and the tabs `#/homebrew/sources`,
   `#/homebrew/sets[/<key>]` and `#/homebrew/rules[/<key>]` (a key opens that
@@ -557,7 +558,8 @@ frozen, with a v2 beside it for a break"). It needs no key. Every operation outs
 `/api/v1/me/` is tier T0: it ignores an `Authorization` header and never forwards it, so every
 Supabase read runs as the anon reader and an answer never depends on the caller. The
 account tier under `/api/v1/me/` is "Account API" below.
-Fixtures: `docs/fixtures/api/v1/`, checked by `preview/api/api.test.mjs` byte for
+Fixtures: `docs/fixtures/api/v1/`, built from a pinned small catalog (`catalog.json`), so
+their values are examples; checked by `preview/api/api.test.mjs` byte for
 byte and by `tests/contracts.js`; the MCP endpoint's are `docs/fixtures/mcp/`, checked
 by `preview/api/mcp.test.mjs`.
 
@@ -598,7 +600,12 @@ each answer's `format` and the CORS rule. A new optional parameter, a new field,
 new resource and a wider value list change in place; anything else is `/api/v2/`
 beside v1. A client ignores unknown fields. A client that meets an error `code` it
 does not know acts on the HTTP status; a `code` keeps its status and meaning for
-good. Every answer names its `format` and `version`.
+good. Every answer names its `format` and `version`. The version (`info.version`,
+`api_version`) is not the path's `v1`: an addition raises the minor number and a fix the
+patch number, in the same commit. One exception, for security: since 1.6.0 the id of a
+**new** homebrew item must be a version 4 uuid, because it is the item's public address
+(decision "A new item's id is random and an import id belongs to one file"); held rows keep
+their ids, and a create that names a held row answers as before.
 
 **Links.** A record's `link` is what the app's `linkToRecord` hands out (section 5, "The
 record link"): `<site>i/<id>?v=<v>` and `<site>i/en/<id>?v=<v>` for a catalog record, with
@@ -613,10 +620,15 @@ person reads is a pair `{ "ru", "en" }` built by the app's own functions: an emp
 Russian side takes the English text, English never takes Russian. The error answer
 is `{ "format": "daggerheart-loot/api-error", "version": 1, "error": { "code",
 "message" } }`; the message is English, names a field and never echoes a value.
-Projection answers carry `ETag: "<data_version>"`; the OpenAPI document's `ETag` is its
+Projection answers carry `ETag: "<data_version>-<api_version>"`, opaque to a client; the OpenAPI document's `ETag` is its
 version and a hash of its bytes. They carry `Cache-Control: public,
 max-age=300` and answer 304 to a matching `If-None-Match`; rolls, homebrew items and
 shared lists are `no-store`.
+
+An answer that is not JSON with a `format` of this section comes from the host, not from
+the API: the daily quota or a platform limit is spent, and Pages fails open and answers its
+HTML 404 page. A client reads it as unavailable, tries again after 00:00 UTC, and never reads
+it as `not_found`, also at status 404. The static `/api/v1/catalog/` keeps its own rule (above).
 
 | Status | `code` | When |
 |---|---|---|
@@ -722,7 +734,7 @@ draw through an account tool"). The body holds exactly one of `count` (1 to
 `weapon`, `secondary`, `armor`, `item`, `consumable`, each 0-10, a missing key 0, the total
 1 to `limits.draw_records`; another key is 400, while an unknown body field is ignored), and
 `tiers` (a non-empty list of `1`-`4`, `A`, `C`; left out, every record, the untiered ones
-included), `books` (a non-empty list of the 15 loot source ids, `community` included; left
+included), `books` (a non-empty list of the 16 loot source ids, `community` included; left
 out, every book), `frames` (0-4 frame ids; left out or empty, none) and `exclude` (0-50
 record ids; left out or empty, none). An empty `tiers` or `books` is 400. `tiers` applies
 the app's tier rule: the book tier where printed, else a rarity gives its tiers by the
@@ -802,7 +814,8 @@ nosniff` and a CSP with `sandbox`. `OPTIONS` on bare `/api` and on any path unde
 `/api/` outside `/api/v1/catalog/` and `/api/v1/me/` answers 204 with
 `Access-Control-Allow-Methods: GET, POST, OPTIONS`,
 `Access-Control-Allow-Headers: Content-Type` and `Access-Control-Max-Age: 86400`,
-and reads no file. Each preflight is one Functions request on the shared quota.
+and reads no file. A browser revalidates a cached answer with its `ETag` by itself, so no
+header is listed for it. Each preflight is one Functions request on the shared quota.
 `_headers` never carries an `Access-Control-Allow-Origin` line.
 
 **Account API.** `/api/v1/me/` is the reader's own data through a connected app
@@ -914,9 +927,12 @@ The rules every account operation keeps:
 - Sync. The heads of `GET /api/v1/me/lists` are the account's sync heads; a list whose
   `rev` moved is read again, an id no page lists is deleted. Sync on a user action, a
   background sync at most once per 15 minutes per user.
-- Retries. A create takes a client-made uuid (a retry is 200, never a second row);
-  an import takes `import_id`, from which every id it makes is a UUIDv5 (`list:<i>`,
-  `entry:<i>:<j>`, `copy:<key>`, `card:<key>`), so a retry adds nothing twice.
+- Retries. A create takes a client-made uuid (a retry is 200, never a second row; an
+  id of another account is 409 `conflict`: send a new id); an import takes `import_id`,
+  and every id it makes is a UUIDv5 (`list:<i>`, `entry:<i>:<j>`, `copy:<key>`,
+  `card:<key>`) under a name space of `import_id`, the reader and the file's JSON, white
+  space and key order aside, so a retry adds nothing twice. One `import_id` belongs to one
+  file: another file under it imports as its own.
 - Preconditions. A list `DELETE` requires `If-Match` (428 without, 412 when moved, 204
   when gone). A change relative to the current values (a price `raise_percent` or
   `discount_percent`, an entry delete that takes part of a quantity) requires
@@ -931,7 +947,8 @@ The rules every account operation keeps:
   for a ZIP or a file that is not a lists file. `dry_run` writes nothing and answers
   the file check (`api-file-check`) and `would_create`; an apply makes the snapshots'
   own items first (`import_homebrew`), then every list (`import_lists`); a lists import
-  never overwrites, and a held list id adds only its missing entries.
+  never overwrites, and a held list id adds only its missing entries. The ids come from
+  `import_id`, the reader and the file ("Retries").
 - Exports. A page holds whole lists up to 32768 bytes of file; a single list past it
   is 422 `answer_too_large` with the app link. A homebrew file page holds whole items
   up to 32768 bytes with the sources and cards they name; the first page also holds
@@ -943,7 +960,9 @@ The rules every account operation keeps:
   sent one, else 412; an id of another account or a held key 409), `If-Match:
   "<rev>"` to replace that revision (the read-back rule), or `If-Match: *` to write
   over any revision; on MCP no `rev` creates, and `overwrite: true` or `rev: "*"` is
-  `If-Match: *`. `overwrite: true` with a numeric rev is 400. A new row's key is the last 10 bytes of its id unless the body names one; a key
+  `If-Match: *`. `overwrite: true` with a numeric rev is 400. The id of a new item (the
+  path's, or `new_item.id` on a list) must be a version 4 uuid, else 400 `bad_request` with
+  nothing written; an id the account holds is not checked. A new row's key is the last 10 bytes of its id unless the body names one; a key
   never changes. A save never writes the picture. Content the app's checks refuse is
   422 `invalid_content` with nothing written: `contentProblems`, then a source or
   section the account does not hold (a section the row already stores passes: a
@@ -956,13 +975,15 @@ The rules every account operation keeps:
   of the file goes to its target (`targets`: `"home"`, `"new"`, `{ held }`, `{ file }`,
   `{ custom, lang }`; else the app's default); `mode: "update"` rewrites held items and
   cards only with `expect_overwrites` equal to the dry run's `would_overwrite`. Every
-  id and new key is a UUIDv5 of `import_id` (`id:<slot>`, `key:<slot>`), so a retry,
-  a custom target's source included, adds nothing twice.
+  id and new key is a UUIDv5 (`id:<slot>`, `key:<slot>`) under the name space of
+  "Retries", so a retry, a custom target's source included, adds nothing twice, and
+  another file under the same `import_id` imports as its own.
 - Copies. `POST /api/v1/me/homebrew-items/copies` is «Сохранить себе»: one own item
   (its key from the copy's `id`), the picture copied, and in one `apply_list_writes`
   call a `relink` of each own list row that links the other account's item. An `id` of
   an own item that is not this copy (its content differs, the names aside) and an `id`
-  of another account's item are 409 `conflict` with nothing written.
+  of another account's item are 409 `conflict` with nothing written; the `id` of a copy
+  not made yet must be a version 4 uuid, else 400 `bad_request`.
 - Account reads. A save, a member change and an import read the other rows' names and
   members only; a read past its cap is 422 `answer_too_large` with the app link,
   never 503.

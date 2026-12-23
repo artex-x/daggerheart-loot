@@ -25,7 +25,7 @@ import { join } from 'node:path';
  *  check runs before a deploy has happened at all. */
 export const UNKNOWN_PATH = 'this-path-does-not-exist-9f2c.html';
 
-/** The 404 page's own marker (404.html carries `<div id="app-404">`,
+/** The 404 page's own marker (404.html carries `<main id="app-404">`,
  *  matching the convention `<div id="app">` already sets in index.html). */
 export const NOT_FOUND_MARKER = 'id="app-404"';
 
@@ -118,8 +118,17 @@ export function checks() {
   return [...appChecks(), ...fileChecks({ documents: true })];
 }
 
+/** Whether a page's CSP meta limits scripts to the site and refuses plugins. */
+function hasPolicy(body) {
+  const policy = /<meta http-equiv="Content-Security-Policy" content="([^"]*)">/.exec(
+    body
+  )?.[1];
+  return !!policy?.includes("script-src 'self';") && policy.includes("object-src 'none'");
+}
+
 /** The checks that `path` answers the app document: 200, html, noindex, `<div id="app">`
- *  and exactly one entry module; `<html lang="en">` when `en`. */
+ *  and exactly one entry module, the CSP meta, the loading shell; `<html lang="en">` when
+ *  `en`. */
 function appDocumentChecks(path, en = false) {
   return [
     { path, ...status200(path) },
@@ -132,6 +141,16 @@ function appDocumentChecks(path, en = false) {
       path,
       test: (body) => /<div\s+id="app"/.test(body) && entryOf(body) !== null,
       message: `${path} is not the app document: no <div id="app"> or not exactly one entry module`
+    },
+    {
+      path,
+      test: hasPolicy,
+      message: `${path} has no Content-Security-Policy meta with script-src 'self' and object-src 'none'`
+    },
+    {
+      path,
+      test: (body) => body.includes('<div id="boot">'),
+      message: `${path} has no <div id="boot">, the loading shell`
     },
     ...(en
       ? [
@@ -475,8 +494,8 @@ export function mirrorChecks() {
  *  document for each malformed run, for a well-formed uuid no item has and for a
  *  well-formed token no list holds - which prove the secrets, both card reads and the
  *  worker's read of the app document - a table card that read names.json, and the
- *  route paths that _redirects answers with the app document, and the consent page's two
- *  frame headers. */
+ *  route paths that _redirects answers with the app document, the two frame headers on the
+ *  consent page, the root and a worker path, and the entry module's year-long cache. */
 export function previewChecks() {
   const isApp = (body) => /<div\s+id="app"/.test(body) && entryOf(body) !== null;
   const card404 = (path, why) => [
@@ -555,17 +574,31 @@ export function previewChecks() {
       /* Not following a redirect: a 302 home would read as the root's app document. */
       appDocumentChecks(path, en).map((c) => ({ ...c, manual: true }))
     ),
-    /* The consent page answers no frame (docs/specs/CONTRACTS.md section 1). */
-    ...['connect/' + 'a'.repeat(32), 'en/connect/' + 'a'.repeat(32)].map((path) => ({
+    /* No page answers a frame (docs/specs/CONTRACTS.md section 1): `_headers` sends the
+     * two headers on the static files, the worker on its own answers (`s/x`). */
+    ...[
+      ['connect/' + 'a'.repeat(32), 200],
+      ['en/connect/' + 'a'.repeat(32), 200],
+      ['', 200],
+      ['s/x', 404]
+    ].map(([path, status]) => ({
       path,
       manual: true,
       test: (body, meta) =>
-        meta.status === 200 &&
+        meta.status === status &&
         /frame-ancestors 'none'/.test(meta.csp ?? '') &&
         /^DENY$/i.test(meta.frame ?? ''),
       message: (meta) =>
-        `${path} answered ${meta.status} with Content-Security-Policy "${meta.csp ?? ''}" and X-Frame-Options "${meta.frame ?? ''}", not frame-ancestors 'none' and DENY`
+        `${path || 'root'} answered ${meta.status} with Content-Security-Policy "${meta.csp ?? ''}" and X-Frame-Options "${meta.frame ?? ''}", not frame-ancestors 'none' and DENY`
     })),
+    /* A hashed name never changes its bytes (docs/specs/META.md section 9). */
+    {
+      path: entryPath,
+      test: (body, meta) =>
+        /immutable/.test(meta.cache ?? '') && /max-age=31536000/.test(meta.cache ?? ''),
+      message: (meta) =>
+        `the entry module ${meta.url} sends Cache-Control "${meta.cache ?? ''}", not immutable for a year`
+    },
     /* The app never writes /en/i/; one 301 sends it to the record's English path. */
     {
       path: 'en/i/w1',
@@ -900,6 +933,7 @@ export function fetchReader(root, timeoutMs = 15_000) {
       maxAge: res.headers.get('access-control-max-age') || '',
       frame: res.headers.get('x-frame-options') || '',
       csp: res.headers.get('content-security-policy') || '',
+      cache: res.headers.get('cache-control') || '',
       auth: res.headers.get('www-authenticate') || '',
       body
     };

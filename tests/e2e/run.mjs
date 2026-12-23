@@ -1,14 +1,23 @@
 /* Layer 4: the real adapter and the account flows on the hosted test
  * project - `npm run e2e`. In order: the variables, the project guard, the
- * Node probe, the sweep and the member, the cloud contract over the real
- * adapter, the configured build, the page probe and the flows, then the
- * cleanup, whatever happened. docs/specs/COVERAGE.md, "Test layers". */
+ * Node probe, the sweeps and the member, the cloud contract over the real
+ * adapter, the account API with a connected app's token, the configured build,
+ * the page probe and the flows, then the cleanup, whatever happened.
+ * docs/specs/COVERAGE.md, "Test layers". */
 
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import puppeteer from 'puppeteer';
-import { adminClient, clearPrefs, ensureUser, revokeMember, sweep } from './admin.mjs';
+import { runAccountApi } from './account-api.mjs';
+import {
+  adminClient,
+  clearPrefs,
+  ensureUser,
+  revokeMember,
+  sweep,
+  sweepApps
+} from './admin.mjs';
 import { runRealContract } from './contract.mjs';
 import { runFlows } from './flows.mjs';
 import { assertTestProject, buildEnv, missingVars, redactAddresses } from './lib.mjs';
@@ -35,6 +44,7 @@ try {
 
   admin = adminClient(env);
   await sweep(admin, env.E2E_USER_EMAIL);
+  await sweepApps(admin);
   const member = await ensureUser(admin, env.E2E_USER_EMAIL);
   /* No row, so F2 sees a first sign-in seed it. */
   await clearPrefs(admin, member.id);
@@ -42,6 +52,9 @@ try {
 
   await runRealContract(env, admin, member);
   console.log('e2e: contract ok (cases A-S, and the real-only checks)');
+
+  await runAccountApi(env, admin);
+  console.log('e2e: account API ok (lists, items, imports, a disconnect)');
 
   /* The deploy job's own build, configured for the test project; `dist/`
      is left so until `npm run build` or `check:built` rebuilds it. */
@@ -71,6 +84,12 @@ try {
       await sweep(admin, env.E2E_USER_EMAIL);
       await revokeMember(env, admin, env.E2E_USER_EMAIL);
       console.log('e2e: cleanup ok');
+    } catch (e) {
+      failure ??= 'cleanup: ' + (e instanceof Error ? e.message : String(e));
+    }
+    /* Its own try: a failed user sweep must not leave the OAuth client behind. */
+    try {
+      await sweepApps(admin);
     } catch (e) {
       failure ??= 'cleanup: ' + (e instanceof Error ? e.message : String(e));
     }

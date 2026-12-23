@@ -164,8 +164,8 @@ const isFile = (file) => fs.existsSync(file) && fs.statSync(file).isFile();
 
 /** A static server over `dir` on a free port of 127.0.0.1: files, `<path>.html` for an
  *  extensionless path and a 308 to the slash form of a folder (as Pages answers), the
- *  app document at the paths the host answers with it, no listing, 404 for anything
- *  else. Port 0, never a fixed one: run-all.js runs the suites in parallel, and each
+ *  app document at the paths the host answers with it, no listing, `404.html` with status
+ *  404 for anything else, as Pages answers. Port 0, never a fixed one: run-all.js runs the suites in parallel, and each
  *  process gets its own port, so its own origin and storage. */
 function serveDist(dir) {
   const server = http.createServer((req, res) => {
@@ -192,7 +192,9 @@ function serveDist(dir) {
     }
     const type = TYPES[path.extname(file)];
     if (!file.startsWith(dir + path.sep) || !type || !isFile(file)) {
-      res.writeHead(404).end();
+      /* The collect step publishes it from the root; a build does not hold it. */
+      res.writeHead(404, { 'content-type': TYPES['.html'] });
+      res.end(fs.readFileSync(path.join(ROOT, '404.html')));
       return;
     }
     res.writeHead(200, { 'content-type': type, date: new Date().toUTCString() });

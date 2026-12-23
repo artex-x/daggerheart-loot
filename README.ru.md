@@ -496,17 +496,23 @@ build:test`) - `npm run check` не собирает.
 | `en` / `ende` | английские название и описание |
 | `ru` / `rud` | русские название и описание |
 | `roll` | номер в своей таблице; пусто у рангов линейки улучшений |
-| `kind` | `item`, `consumable` или `equip` |
-| `img` | имя файла в `img/`, совпадает с `id`; можно оставить пустым |
+| `kind` | `item`, `consumable` или `equip`; запись с полем `eq` - снаряжение типа `eq.t`, каким бы ни был её `kind` |
+| `img` | имя файла в `img/`: `<id>.webp`, а у ранга линейки улучшений - файл её первой вещи; сейчас картинка есть у каждой записи |
 | `craft` | необязательное: список `id` того, во что предмет улучшается, например `["cc8"]` |
 | `refs` | необязательное: ключи в `window.LOOT.refs` |
 | `set` | необязательное: ключ комплекта, в который входит запись; его общее свойство - `window.LOOT.sets[key]` |
 | `tier` | только Vault of Ages: `1`-`4`, `A` у артефактов, `C` у проклятых |
 | `recall` | только Vault of Ages: Стоимость Призыва |
 | `print_rarity` | только добыча Many Worlds Tavern и Fitzgibbon's: редкость, напечатанная в книге; её читает только правило ранга во «Вся база» |
+| `realm` | только Many Worlds Tavern: мир |
+| `vol` | только Pistolheart: номер тома |
+| `family` | только Formidable Flasks: часть или семейство |
+| `starting` | `true` у стартового предмета; ни одна таблица его не бросает |
+| `frame` | фрейм кампании, к которому относится запись |
+| `community` / `community_ru` | только предметы сообществ: сообщество по-английски и по-русски |
 
 Чтобы поправить перевод, меняются `ru` / `rud`. Чтобы убрать запись, удаляется
-объект и пересчитывается `roll` у остальных. Если `img` пустой, приложение рисует
+объект. Выпущенный `id` никогда не перенумеровывается и не используется снова. Если `img` пустой, приложение рисует
 значок вида записи, а кнопка «Картинка» пропадает, поэтому запись можно
 добавить, не дожидаясь иллюстрации; то же происходит, когда файл есть в данных,
 но не загрузился.
@@ -515,7 +521,7 @@ build:test`) - `npm run check` не собирает.
 ингредиенты Core, становящиеся зельями, и рецепты из Core (17), ингредиенты
 Wondrous Environments (12), два улучшения Фроствирда, два зелья Veiled Halls и Альманах Пивоварихи.
 Хранится только одно направление, обратная связь («Получается из») строится при
-загрузке, поэтому две половины цепочки не могут разъехаться. Тридцать шесть описаний
+загрузке, поэтому две половины цепочки не могут разъехаться. Некоторые описания
 ссылаются полем `refs` на карты и противников; их текст уезжает вместе с
 предметом в копирование и отправку, чтобы игрок получил всё одним сообщением.
 
@@ -601,6 +607,7 @@ of Ages и Dread GM Toolbox несут такой же блок `eq`,
 | Mighty Treasures | 28 | [Mighty Treasures Volume 1](https://heartofdaggers.com/products/mighty-treasures-volume-1/), [2](https://heartofdaggers.com/products/mighty-treasures-volume-2/) | любительский перевод |
 | Grandam's Bags | 24 | [Grandam's Bags of Magic, Mischief and Merriment](https://heartofdaggers.com/products/grandams-bags-of-magic-mischief-and-merriment/) | любительский перевод |
 | Предметы сообществ | 90 | [Community Magic Items](https://www.drivethrurpg.com/en/product/558159/community-magic-items-a-daggerheart-compatible-toolkit) | любительский перевод, названия сообществ по [daggerheart.su](https://ru.daggerheart.su/community) |
+| Стартовые предметы | 30 | Daggerheart SRD, Hope & Fear, Motherboard | Core - [daggerheart.su](https://ru.daggerheart.su/), остальное - любительский перевод |
 | Снаряжение фреймов | 94 | Beast Feast, Colossus, Dark Heart, Motherboard | любительский перевод |
 | Оружие | 239 | Daggerheart SRD, Hope & Fear | Core - [daggerheart.su](https://ru.daggerheart.su/), H&F - таблица сообщества |
 | Вторичное оружие | 73 | Daggerheart SRD, Hope & Fear | там же |
@@ -657,13 +664,16 @@ d119 совпадает со степенями свободы, перекос �
   принадлежат их правообладателям.
 
 Русский текст указан по источникам; лицензия на него не заявляется:
-[daggerheart.su](https://ru.daggerheart.su/) для Core, любительский перевод для
-Hope & Fear и фреймов кампаний, таблица сообщества для снаряжения Hope & Fear.
+[daggerheart.su](https://ru.daggerheart.su/) для Core и для карточек правил,
+которые там есть, любительский перевод для Hope & Fear и фреймов кампаний, таблица
+сообщества для снаряжения Hope & Fear, любительский перевод этого проекта для
+остальных источников.
 
 > This product includes materials from the Daggerheart System Reference Document 2.0, © Critical Role, LLC. under the terms of the Darrington Press Community Gaming (DPCGL) License. More information can be found at https://www.daggerheart.com. There are no previous modifications by others.
 
-Daggerheart © Darrington Press. Проект не связан с Darrington Press и Critical
-Role и не одобрен ими.
+Daggerheart © Darrington Press. Проект неофициальный: он не связан с
+Darrington Press и Critical Role и не одобрен ими.
 
 Если вы правообладатель и хотите, чтобы ваши материалы отсюда убрали -
-[заведите issue](https://github.com/artex-x/daggerheart-loot/issues), уберу.
+[заведите issue](https://github.com/artex-x/daggerheart-loot/issues) или напишите на
+[daggerheart.loot@gmail.com](mailto:daggerheart.loot@gmail.com), уберу.

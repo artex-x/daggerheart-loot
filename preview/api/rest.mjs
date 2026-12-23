@@ -444,7 +444,7 @@ function indexOf(site) {
       account_answer_bytes: ME_READ_MAX,
       account_page_rows: PAGE_MAX,
       daily_quota:
-        'The API, the MCP endpoints and the link cards share one daily quota of 100,000 requests; past it they answer an error until 00:00 UTC.'
+        'The API, the MCP endpoints and the link cards share one daily quota of 100,000 requests. Past it the host answers in place of the API until 00:00 UTC, with an HTML page: read any answer that is not JSON as unavailable, never as not_found.'
     }
   };
 }
@@ -595,6 +595,10 @@ async function dispatch(request, env, url) {
       body,
       file
     });
+    /* A release can change the projection of the same data, so its ETag names both versions. */
+    if (result.etag !== undefined) {
+      result = { ...result, etag: `${result.etag}-${openapi.info.version}` };
+    }
   }
   if (result.etag === undefined) {
     return respond(method, 200, result.body, { 'Cache-Control': 'no-store' });

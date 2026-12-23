@@ -34,15 +34,15 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Сетка" [pressed=false]
     button "Ссылка на таблицу"
     button "Выбрать"
-    heading "Обычная · Ранг 1–2" [level=2]
+    heading "Обычная · Ранг 1-2" [level=2]
     ... button x123 of 127 same-shape siblings elided
     heading "НАДЕЖДА" [level=3]
     heading "СТРАХ" [level=3]
-    heading "Необычная · Ранг 1–2" [level=2]
+    heading "Необычная · Ранг 1-2" [level=2]
     ... heading x6 of 10 same-shape siblings elided
-    heading "Редкая · Ранг 2–3" [level=2]
-    heading "Очень редкая · Ранг 3–4" [level=2]
-    heading "Легендарная · Ранг 3–4" [level=2]
+    heading "Редкая · Ранг 2-3" [level=2]
+    heading "Очень редкая · Ранг 3-4" [level=2]
+    heading "Легендарная · Ранг 3-4" [level=2]
     heading "НАДЕЖДА" [level=3]
     heading "СТРАХ" [level=3]
     button "11 Слёзы Бессмертного Героя HOPE & FEAR Выпив это зелье, вы недо..." [namelen=358 namehash=f63f94cf]
@@ -240,15 +240,15 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/alt_consumable
     button "Grid" [pressed=false]
     button "Link to this table"
     button "Select"
-    heading "Common · Tier 1–2" [level=2]
+    heading "Common · Tier 1-2" [level=2]
     ... button x123 of 127 same-shape siblings elided
     heading "HOPE" [level=3]
     heading "FEAR" [level=3]
-    heading "Uncommon · Tier 1–2" [level=2]
+    heading "Uncommon · Tier 1-2" [level=2]
     ... heading x6 of 10 same-shape siblings elided
-    heading "Rare · Tier 2–3" [level=2]
-    heading "Very rare · Tier 3–4" [level=2]
-    heading "Legendary · Tier 3–4" [level=2]
+    heading "Rare · Tier 2-3" [level=2]
+    heading "Very rare · Tier 3-4" [level=2]
+    heading "Legendary · Tier 3-4" [level=2]
     heading "HOPE" [level=3]
     heading "FEAR" [level=3]
     button "11 Tears of the Undying Hero HOPE & FEAR When you drink this pot..." [namelen=342 namehash=b4c298f3]

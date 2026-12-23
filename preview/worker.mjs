@@ -80,10 +80,13 @@ const BASE_HEADERS = {
 /* The app document's: no Referrer-Policy, because no-referrer empties
    document.referrer, which the static pages' back script reads. no-store keeps a
    crawler from a stored old card; the cost is no back-forward cache
-   (.claude/README.md, "Cross-host limits"). */
+   (.claude/README.md, "Cross-host limits"). No frame may hold it, as on the static files:
+   _headers does not reach a worker answer (docs/specs/CONTRACTS.md section 1). */
 const APP_HEADERS = {
   'Cache-Control': 'no-store',
-  'X-Robots-Tag': 'noindex, nofollow'
+  'X-Robots-Tag': 'noindex, nofollow',
+  'Content-Security-Policy': "frame-ancestors 'none'",
+  'X-Frame-Options': 'DENY'
 };
 
 function answer(method, status, body, extra = {}, base = BASE_HEADERS) {

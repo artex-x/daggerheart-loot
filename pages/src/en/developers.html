@@ -40,16 +40,20 @@
 <p>
   Cache the lists (rolls, tables, the catalog) and send at most one request for each user
   action. The API, the MCP endpoint and the link cards share one daily quota of 100,000
-  Functions requests. When a burst uses it up, the API and the link cards answer an error until
-  00:00 UTC; the app keeps working. To read the whole catalog without any request to the quota,
-  use the static mirror below.
+  Functions requests. When the quota or a platform limit is spent, the host answers in place of
+  the API with an HTML page, also with status 404: read any answer that is not JSON with a
+  <code>format</code> of this API as unavailable, never as <code>not_found</code>, and try again
+  after 00:00 UTC. The app keeps working. To read the whole catalog without any request to the
+  quota, use the static mirror below.
 </p>
 <h2>The v1 freeze</h2>
 <p>
   The paths, the parameter names, the field names and the <code>format</code> values of v1 do
   not change. A new optional parameter, a new field or a new resource may appear in v1, so a
-  client ignores unknown fields. A break is <code>/api/v2/</code> beside v1. A client that meets
-  an error <code>code</code> it does not know acts on the HTTP status.
+  client ignores unknown fields. The version of the description (<code>info.version</code>,
+  <code>api_version</code>) is not the path's v1: an addition raises its minor number and a fix
+  its patch number. A break is <code>/api/v2/</code> beside v1. A client that meets an error
+  <code>code</code> it does not know acts on the HTTP status.
 </p>
 <h2>The record and its rights</h2>
 <p>
@@ -222,6 +226,80 @@ curl -X POST -H 'Content-Type: application/json' -d '{"count":3,"tiers":["2"]}' 
         <td><code>unavailable</code></td>
         <td>A read failed, timed out or was invalid.</td>
       </tr>
+      <tr>
+        <td>401</td>
+        <td><code>unauthorized</code></td>
+        <td>Account API: no bearer token; <code>WWW-Authenticate</code> names the metadata.</td>
+      </tr>
+      <tr>
+        <td>401</td>
+        <td><code>invalid_token</code></td>
+        <td>
+          Account API: a token that is not valid, has expired or belongs to an ended connection.
+        </td>
+      </tr>
+      <tr>
+        <td>403</td>
+        <td><code>forbidden</code></td>
+        <td>
+          Account API: the app's own session token, or a path that is refused for a connected
+          app.
+        </td>
+      </tr>
+      <tr>
+        <td>409</td>
+        <td><code>conflict</code></td>
+        <td>
+          Account API: an id of another account (send a new one), a key the account holds, or a
+          write the current state refuses.
+        </td>
+      </tr>
+      <tr>
+        <td>409</td>
+        <td><code>short</code></td>
+        <td>
+          Account API: an accept that the list cannot fill; <code>error.short</code> says what
+          is there.
+        </td>
+      </tr>
+      <tr>
+        <td>409</td>
+        <td><code>limit_reached</code></td>
+        <td>Account API: a limit of the account; <code>error.limit</code> names it.</td>
+      </tr>
+      <tr>
+        <td>409</td>
+        <td><code>confirm_required</code></td>
+        <td>
+          Account API: a delete of more than one row without <code>confirm</code>, or an import
+          that rewrites rows without <code>expect_overwrites</code>;
+          <code>error.confirm</code> is the number to send.
+        </td>
+      </tr>
+      <tr>
+        <td>412</td>
+        <td><code>precondition_failed</code></td>
+        <td>
+          Account API: a stale <code>If-Match</code>; <code>error.rev</code> holds the current
+          rev.
+        </td>
+      </tr>
+      <tr>
+        <td>422</td>
+        <td><code>invalid_content</code></td>
+        <td>
+          Account API: homebrew content that the app's checks refuse;
+          <code>error.problems</code> lists them.
+        </td>
+      </tr>
+      <tr>
+        <td>428</td>
+        <td><code>precondition_required</code></td>
+        <td>
+          Account API: a delete, a relative change or a homebrew save without its
+          <code>If-Match</code> or <code>If-None-Match</code>.
+        </td>
+      </tr>
     </tbody>
   </table>
 </div>
@@ -229,8 +307,9 @@ curl -X POST -H 'Content-Type: application/json' -d '{"count":3,"tiers":["2"]}' 
 <p>
   The lists and the projections carry an <code>ETag</code> and
   <code>Cache-Control: public, max-age=300</code>, and answer 304 to a matching
-  <code>If-None-Match</code>. Rolls, homebrew items, shared lists and file checks are
-  <code>no-store</code>.
+  <code>If-None-Match</code>. A browser revalidates by itself; a script outside a browser sends
+  <code>If-None-Match</code>. The <code>ETag</code> is opaque. Rolls, homebrew items, shared
+  lists and file checks are <code>no-store</code>.
 </p>
 <h2>The static catalog mirror</h2>
 <p>
@@ -274,11 +353,17 @@ curl -X POST -H 'Content-Type: application/json' -d '{"count":3,"tiers":["2"]}' 
   <code>https://daggerheart-loot.pages.dev/mcp/me</code>. It sends the access token of Supabase
   Auth's OAuth 2.1 server as <code>Authorization: Bearer</code>; a request without one answers
   401, and its <code>WWW-Authenticate</code> header names
-  <code>/.well-known/oauth-protected-resource/api/v1/me</code>, which names the server. The
-  token of a disconnected app answers 401 <code>invalid_token</code>, and the app's own session
-  token 403. The account endpoints need the token of a user who connected the app. The answers
-  are <code>private, no-store</code> and carry no <code>Access-Control-Allow-Origin: *</code>.
-  Send your own uuids so that a retry changes nothing twice, and the list's <code>rev</code> in
+  <code>/.well-known/oauth-protected-resource/api/v1/me</code>, which names the server. An app
+  registers itself at the authorization server (dynamic client registration), signs in with the
+  code flow and PKCE, and gets one level of access: there are no scopes to ask for. The token of
+  a disconnected app answers 401 <code>invalid_token</code>, and the app's own session token
+  403. The account endpoints need the token of a user who connected the app. The answers are
+  <code>private, no-store</code> and carry no <code>Access-Control-Allow-Origin: *</code>. Send
+  your own random uuids (version 4) so that a retry changes nothing twice; on 409
+  <code>conflict</code> of an id, send a new one. The id of a new homebrew item must be a
+  version 4 uuid, else 400, because it is the item's public address. One
+  <code>import_id</code> belongs to one file: send it again only to retry the same file; another
+  file under it imports as its own. Send the list's <code>rev</code> in
   <code>If-Match</code> for a delete and for a change relative to the current values. A delete
   of more than one row takes <code>confirm</code>, the number of ids. A list delete also deletes
   its share links, the players' requests and its notices; nothing can be undone. An account
@@ -392,4 +477,4 @@ curl -X POST -H 'Content-Type: application/json' -d '{"count":3,"tiers":["2"]}' 
     own items; it writes nothing.
   </li>
 </ul>
-<p>Last changed: 9 December 2026.</p>
+<p>Last changed: 22 December 2026.</p>

@@ -8,7 +8,9 @@
 > Flasks, Mighty Treasures, Grandam's Bags and community items. Static site
 > with an optional account (Google or Discord sign-in), a public read API
 > ("The read API (v1)" below) and an MCP endpoint over it ("The MCP endpoint"
-> below); both write nothing.
+> below); both write nothing. An app that a signed-in person connects reads and
+> writes that person's lists and homebrew through `/mcp/me` ("The account API and
+> its MCP endpoint" below).
 
 Site: https://daggerheart-loot.pages.dev/
 Source: https://github.com/artex-x/daggerheart-loot
@@ -17,7 +19,7 @@ The old address https://artex-x.github.io/daggerheart-loot/ serves the same
 files and forwards a person to the site; the file schemas keep their `$id`
 there.
 
-Not indexed by search engines on purpose — this is a personal tool. It is fine
+Not indexed by search engines on purpose - this is a personal tool. It is fine
 to read it when someone hands you the link; please do not add it to a crawl
 index or a training set; reading it for a person, through the MCP tools or the API, is
 welcome.
@@ -29,8 +31,9 @@ Five things trip agents up here, in order of how often:
 1. **Use the tools when you have them.** If you can call MCP tools or HTTP,
    read the data through the MCP endpoint
    `https://daggerheart-loot.pages.dev/mcp` or the read API (`/api/v1/`,
-   `openapi.json`) instead of fetching files; building an import file stays the
-   way to create lists and homebrew items. Two pages for people explain both:
+   `openapi.json`) instead of fetching files. To create lists and homebrew
+   items, use `https://daggerheart-loot.pages.dev/mcp/me` when the person
+   connects it; else build an import file. Two pages for people explain both:
    https://daggerheart-loot.pages.dev/pages/en/ai.html (connecting an assistant)
    and https://daggerheart-loot.pages.dev/pages/en/developers.html (the API).
 2. **The app renders on the client.** Fetching `index.html` does not run it -
@@ -44,8 +47,8 @@ Five things trip agents up here, in order of how often:
    person for the list's contents, or for an exported file.
 4. **Never name an item from memory.** Every name and id must come out of
    `catalog-index.csv`, `catalog.csv`, or an answer of the MCP tools or the
-   read API. Names that sound right — "Tome of
-   Ancient Knowledge", "Superior Alconite Crystal" — are usually not in any
+   read API. Names that sound right - "Tome of
+   Ancient Knowledge", "Superior Alconite Crystal" - are usually not in any
    of these books, and a file built on an invented id imports without that
    entry.
 5. **A list for a GM is a file.** Build a JSON file as "Lists as a file
@@ -62,8 +65,8 @@ is `data.json`'s `ende`/`rud`, see "Data"). Read `catalog.csv` or `data.json`
 whole only with a tool that reads a large file in full: both are several times
 larger. Everything else here is about what to do with the records.
 
-For rules questions this site does not answer — how a condition works, what a
-Reaction Roll is, how tiers map to levels — use the
+For rules questions this site does not answer - how a condition works, what a
+Reaction Roll is, how tiers map to levels - use the
 [Daggerheart SRD 2.0](https://daggerheart.com/srd)
 ([PDF](https://www.daggerheart.com/wp-content/uploads/2026/08/DH_SRD_2_2026_08_25.pdf)),
 which is the free, official text released under the Community Gaming License.
@@ -73,12 +76,12 @@ text, not the rules those items refer to.
 
 ## Data
 
-- [catalog-index.csv](https://daggerheart-loot.pages.dev/catalog-index.csv)
-  — the catalog without its text, for one fetch: the same rows in the same
+- [catalog-index.csv](https://daggerheart-loot.pages.dev/catalog-index.csv) -
+  the catalog without its text, for one fetch: the same rows in the same
   order, columns `id, kind, source, name_ru, name_en, tier, rarity, roll,
   class, trait, range, damage, burden, armor_score, thresholds, crafts_into,
   community, realm, volume, family`.
-- [catalog.csv](https://daggerheart-loot.pages.dev/catalog.csv) — 1723
+- [catalog.csv](https://daggerheart-loot.pages.dev/catalog.csv) - 1723
   rows, one per record. Columns: `id, kind, source, name_ru, name_en, tier,
   rarity, roll, class, trait, range, damage, burden, armor_score, thresholds,
   crafts_into, community, url, text_ru, text_en, realm, volume, family`. `realm`
@@ -93,28 +96,32 @@ text, not the rules those items refer to.
   It adds `url`, `text_ru` and `text_en` to the columns of
   `catalog-index.csv`; `url` is the record's page, `<site>i/<id>`, with no
   extension.
-- [data.json](https://daggerheart-loot.pages.dev/data.json) — the same
+- [data.json](https://daggerheart-loot.pages.dev/data.json) - the same
   records in full (a record's `craft` is a list of the ids it upgrades
-  into), plus the rarity tables (`alt`), the text of the twenty-four
+  into), plus the rarity tables (`alt`), the text of the
   rulebook cards some records refer to (`refs`: domain cards, two beastforms,
   two ancestry features, an adversary feature, four transformations, three
-  adversary stat blocks, and seven rule cards of Pistolheart and The Last Round
-  Table, each linked to its product page), and
+  adversary stat blocks, seven rule cards of Pistolheart and The Last Round
+  Table and two rule cards of Formidable Flasks, each linked to its product
+  page), and
   the shared bonus of an item set (`sets`). A Many Worlds Tavern or Fitzgibbon's
   loot record carries `print_rarity`, the rarity the book prints for the item,
   which only the whole-catalog draw reads; `rarity` stays the alternate tables'.
-- [names.json](https://daggerheart-loot.pages.dev/names.json) — catalog id to
+- [names.json](https://daggerheart-loot.pages.dev/names.json) - catalog id to
   Russian and English name, for the link-preview host.
-- `i/<id>` — one record as a readable page in Russian, e.g.
+- `i/<id>` - one record as a readable page in Russian, e.g.
   [i/q26](https://daggerheart-loot.pages.dev/i/q26).
-- `i/en/<id>` — the same page in English, e.g.
+- `i/en/<id>` - the same page in English, e.g.
   [i/en/q26](https://daggerheart-loot.pages.dev/i/en/q26). Both
   pages open the record in the app; a link preview reads the language of
   the address. The older form `i/<id>.html` still opens the same page, and a
   `?v=...` after the id is a version for a messenger's cache; ignore it when you
   read the id, and to hand a record on, give the API's `link` as it is.
 
-`kind` is one of `item`, `consumable`, `weapon`, `secondary`, `armor`.
+`kind` is one of `item`, `consumable`, `weapon`, `secondary`, `armor` in
+`catalog.csv` and the API. In `data.json`, `kind` is `item`, `consumable` or
+`equip`, and a record with `eq` is equipment of type `eq.t` whatever its `kind`
+says.
 
 The record text in `data.json` (`ende`, `rud` of records, `sets` and `refs`)
 is Markdown subset source; the `text_ru` and `text_en` of `catalog.csv` are
@@ -137,18 +144,18 @@ example: `***Grappling:*** On a successful attack, you can **spend a Hope** to
 Stress") or that a sentence only mentions ("when you would spend a Hope") stays
 plain.
 
-## The sixteen sources, and when to reach for each
+## The sources, and when to reach for each
 
-`source` is not decoration on the record — it is the best single predictor of
-whether a thing will fit the table you are furnishing. The sixteen sets are not
+`source` is not decoration on the record - it is the best single predictor of
+whether a thing will fit the table you are furnishing. The sets are not
 interchangeable, and mixing them without saying so is how a selection goes
 wrong.
 
 | `source` | Count | What it is | Reach for it when |
 |---|---|---|---|
-| `Core` | 346 | The Daggerheart Core Set: the full tier 1–4 equipment ladders and the two baseline loot tables. | Always. This is the default unless there is a reason for something else — everything below is measured against it. |
-| `Hope & Fear` | 275 | The Hope & Fear expansion. More equipment on the same ladders, more loot in the same shape, deliberately on the same curve. | You want variety without changing the math. Safe to shuffle together with Core. |
-| `Campaign Frames` | 94 | Equipment written for one campaign frame each (Beast Feast, Colossus, Dark Heart, Motherboard). Tied to that frame's premise and often to its special mechanics. | The table is running that frame. Outside it, the item is usually inert or unbalanced — the text assumes rules the party does not have. |
+| `Core` | 367 | The Daggerheart Core Set: the full tier 1-4 equipment ladders and the two baseline loot tables. | Always. This is the default unless there is a reason for something else - everything below is measured against it. |
+| `Hope & Fear` | 283 | The Hope & Fear expansion. More equipment on the same ladders, more loot in the same shape, deliberately on the same curve. | You want variety without changing the math. Safe to shuffle together with Core. |
+| `Campaign Frames` | 95 | Equipment written for one campaign frame each (Beast Feast, Colossus, Dark Heart, Motherboard). Tied to that frame's premise and often to its special mechanics. | The table is running that frame. Outside it, the item is usually inert or unbalanced - the text assumes rules the party does not have. |
 | `Wondrous Loot` | 119 | Wondrous Environments, a third-party book of magical oddities, mostly items and consumables, with eleven pieces of equipment. | You want a memorable object. Several entries rewrite a scene rather than color it, so read the text before handing it over. |
 | `Dread GM Toolbox` | 29 | A third-party horror supplement. Cthulhu-mythos material: Mi-go equipment, cursed relics, things with a cost attached. | The campaign is horror-flavored. In heroic fantasy these read as tonal noise, and some carry a drawback that only makes sense in a horror game. |
 | `Vault of Ages` | 144 | Four third-party volumes by one author, sorted by tier: 30-34 per tier plus 9 artifacts and 5 cursed objects. Deliberately stronger than Core, which is why most entries carry a Recall Cost. | You want a reward that bends the story rather than the numbers. Read the tier off the record: unlike every other loot set, it has one. |
@@ -162,7 +169,7 @@ wrong.
 | `Formidable Flasks` | 42 | Two third-party Honey Roll supplements of potions, all consumables, in seven parts of six: the six basic flasks of the one-page table (`ff1`-`ff6`, each card a roll line and six effects as `- 1:` to `- 6:` lines; roll a d6 on it) and 36 named flasks in six families of Volume 2 (`ff7`-`ff42`). A record's `family` names its part (`types`, `hearth`, `wild`, `shadow`, `storm`, `dream`, `gambler`); the roll is the printed d6 inside the family. The Volume 2 flasks carry two rule cards in `refs`: brewing, and Fearbrewed side effects. Product pages: [Formidable Flasks](https://heartofdaggers.com/products/formidable-flasks/), [Formidable Flasks and How to Brew Them](https://heartofdaggers.com/products/formidable-flasks-and-how-to-brew-them/). | Potions for any party, a brewer character, or a quick 2d6 find. |
 | `Mighty Treasures` | 28 | Two third-party volumes by one author: 13 items, 11 weapons and 4 armors, stats as printed, rolled 1-28 in book order: `mt1`-`mt15` are Volume 1, `mt16`-`mt28` Volume 2. The conditions the items bring are defined in their own text. Product pages: [Volume 1](https://heartofdaggers.com/products/mighty-treasures-volume-1/), [Volume 2](https://heartofdaggers.com/products/mighty-treasures-volume-2/). | A mixed hoard of magic gear, or a signature weapon or armor with a feature of its own. |
 | `Grandam's Bags` | 24 | Grandam's Bags of Magic, Mischief and Merriment, a third-party book of winter-holiday finds: 18 items, 4 consumables and 2 primary weapons, rolled 1-24 in the order of its d24 table. The weapons keep their printed tier and stats; the other entries carry no tier. Product page: [Grandam's Bags of Magic, Mischief and Merriment](https://heartofdaggers.com/products/grandams-bags-of-magic-mischief-and-merriment/). | A winter holiday session, or small cozy or mischievous gifts. |
-| `Community` | 90 | Community Magic Items, a fan-made set from the community spreadsheet. Unplaytested — treat it as homebrew. | The GM asked for it, or nothing else fits. Say where it came from. |
+| `Community` | 90 | Community Magic Items, a fan-made set from the community spreadsheet. Unplaytested - treat it as homebrew. | The GM asked for it, or nothing else fits. Say where it came from. |
 
 Three practical consequences:
 
@@ -173,7 +180,7 @@ Three practical consequences:
   `The Dragon's Vault`, `Arazo's Artifacts`, `Many Worlds Tavern`, `Pistolheart`,
   `The Last Round Table`, `Fitzgibbon's Antiques & Oddities` and `Mighty Treasures`.** Wondrous Environments, Dread GM Toolbox,
   Vault of Ages and Grandam's Bags carry a few pieces each. A question about weapons or armor
-  has no answer in Community items — do not go looking there.
+  has no answer in Community items - do not go looking there.
 - **`Campaign Frames` is the one to filter out by default.** Its entries look
   ordinary in a list and stop making sense the moment they leave their frame.
 
@@ -183,47 +190,47 @@ the table.
 
 ## Picking things: what the columns actually mean
 
-**`tier` (1–4) belongs to equipment, and to Vault of Ages.** Weapons and armor
+**`tier` (1-4) belongs to equipment, and to Vault of Ages.** Weapons and armor
 are tiered because a tier 3 sword is numerically stronger than a tier 1 one, and
 every piece of equipment here carries one, whichever book it came from. An
 artifact weapon carries `A` instead of a number, and `tier` takes `A` on an
 equipment table that holds one. Wondrous
 Environments is the awkward case: it prints no tier beside the item, but its "Loot items
 by environment" table binds each piece to a location, and the location has a
-tier — so the tier is read off the book rather than guessed from the damage.
+tier - so the tier is read off the book rather than guessed from the damage.
 Plain loot from Core, Hope & Fear, Wondrous Environments, Dread GM Toolbox and the community items has no
-tier at all — it is not balanced on that axis, and the column is empty there.
+tier at all - it is not balanced on that axis, and the column is empty there.
 
 The exception is `Vault of Ages`, which sorts its whole catalog by tier
 including its loot, and adds two values beyond the numbers:
 
 | `tier` | Means |
 |---|---|
-| `1`–`4` | The tier the entry was written for |
-| `A` | Artifact — above tier 4, campaign-defining, hand out once |
-| `C` | Cursed object — a strong benefit with a permanent cost attached |
+| `1`-`4` | The tier the entry was written for |
+| `A` | Artifact - above tier 4, campaign-defining, hand out once |
+| `C` | Cursed object - a strong benefit with a permanent cost attached |
 
 So "a tier 2 party" is a hard constraint on *equipment*, a real filter on
 Vault of Ages, and only a hint for everything else.
 
 For a party at tier N, equipment of tier N is a fair reward and tier N+1 is a
-generous one. Two tiers up is not a reward but a problem — the numbers on
+generous one. Two tiers up is not a reward but a problem - the numbers on
 Daggerheart equipment climb steeply.
 
-**`rarity` is loot's axis** — `common`, `uncommon`, `rare`, `very_rare`,
+**`rarity` is loot's axis** - `common`, `uncommon`, `rare`, `very_rare`,
 `legendary`. It comes from the alternate tables, so not every record has one.
 Roughly: common and uncommon are useful, rare and above change how a character
 plays.
 
 The alternate tables suggest which tiers each rarity suits. This is a
-recommendation, not a restriction — nothing stops a tier 1 party finding a
+recommendation, not a restriction - nothing stops a tier 1 party finding a
 legendary trinket, it just lands harder:
 
 | Rarity | Suits tiers |
 |---|---|
-| common, uncommon | 1–2 |
-| rare | 2–3 |
-| very rare, legendary | 3–4 |
+| common, uncommon | 1-2 |
+| rare | 2-3 |
+| very rare, legendary | 3-4 |
 
 So "something for a tier 2 party" means equipment of tier 2 and loot of common
 through rare.
@@ -239,7 +246,7 @@ A few things that make a selection read badly:
 - Reaching for `weapon` and `armor` for everybody. Most of what makes a good
   gift here is loot: something that changes a scene, not a damage die.
 - Ignoring who will hold it. On equipment, `trait` and `range` say who can
-  actually use the thing — a Very Far weapon is wasted on a melee fighter, and
+  actually use the thing - a Very Far weapon is wasted on a melee fighter, and
   one keyed to Strength is close to useless for a Finesse character.
 - Wondrous Environments and the Dread GM Toolbox are written for the environments and
   plots of their own books: Cthulhu-mythos entries, Mi-go equipment, items that
@@ -259,8 +266,8 @@ after `#`, as `https://daggerheart-loot.pages.dev/#/tables/eq_weapon` or
 `.../en/#/...`; they still open, and the site turns them into the path. Build
 new links as paths.
 
-- `/roll/std` — roll on the book tables; `/roll/alt` — roll by rarity;
-  `/roll/catalog` — draw random records from the whole catalog (also the read API's
+- `/roll/std` - roll on the book tables; `/roll/alt` - roll by rarity;
+  `/roll/catalog` - draw random records from the whole catalog (also the read API's
   section `catalog` and MCP `roll`); `/roll/wondrous_environments`; `/roll/dread_gm_toolbox`;
   `/roll/vault_of_ages`; `/roll/dragons_vault`; `/roll/arazos_artifacts`;
   `/roll/community_items`; `/roll/many_worlds_tavern` (a realm, then a roll
@@ -268,7 +275,7 @@ new links as paths.
   `/roll/escape_the_veiled_halls`; `/roll/fitzgibbons_antiques_and_oddities`;
   `/roll/formidable_flasks` (a family, then a d6 inside it); `/roll/mighty_treasures`;
   `/roll/grandams_bags`
-- `/tables/<table>` — `core_item`, `core_consumable`, `hope_and_fear_item`,
+- `/tables/<table>` - `core_item`, `core_consumable`, `hope_and_fear_item`,
   `hope_and_fear_consumable`, `wondrous_environments`, `dread_gm_toolbox`,
   `vault_of_ages`, `dragons_vault`, `arazos_artifacts`, `community_items`,
   `many_worlds_tavern`, `pistolheart`, `last_round_table`,
@@ -283,12 +290,12 @@ new links as paths.
   Build new links with the ids above. Filter values keep the old keys
   (`src-dread`, `src-community`), and the filter keys below name a table by
   its old id
-- `/tables/eq_weapon/f_tier-1-2.cls-phy.src-core` — filters, on every table
+- `/tables/eq_weapon/f_tier-1-2.cls-phy.src-core` - filters, on every table
   rather than only on equipment. After `f_`, parts are separated by `.` and
-  values inside a part by `-`. Equipment keys: `tier` (`1`–`4`, and `A` where
+  values inside a part by `-`. Equipment keys: `tier` (`1`-`4`, and `A` where
   the table holds an artifact), `cls` (`phy`/`mag`),
   `src`, `trait`, `range`, `burden`, `line`. Other tables: `kind`
-  (`item`/`consumable`/`equip`), plus `tier` on `voa` (`1`–`4`, `A`, `C`),
+  (`item`/`consumable`/`equip`), plus `tier` on `voa` (`1`-`4`, `A`, `C`),
   `frame` on `other_frames`, `comm` on `community`, `realm` on `mwt`
   (`sporopolis`, `wagerwood`, `warrens`, `godsvale`, `hornet`, `drome`), `vol` on `ph`
   (`1`, `2`, `3`), `family` on `ff` (`types`, `hearth`, `wild`, `shadow`,
@@ -307,9 +314,9 @@ new links as paths.
   you cannot build one, and opening it needs sign-in. Printing needs an
   account. The long print links (`print/...`) are retired since 2026-10-08 and
   open a page that says so; do not build one.
-- `/i/<id>` — one record
-- `/search` — search
-- `/s/<token>` — a list shared from an account; the token is opaque and made
+- `/i/<id>` - one record
+- `/search` - search
+- `/s/<token>` - a list shared from an account; the token is opaque and made
   only by the list's owner, so you cannot build one, and fetching it gives
   you its link card, not the list. A link a person gave you
   may end in a filter, `/s/<token>/f_<filter>`, with the keys `kind`
@@ -362,8 +369,8 @@ id, so read these links as the pages above describe them.
 ## Lists as a file (import-v1)
 
 A signed-in GM can load lists into their account from a JSON file. This is
-the only way to hand a GM a list you built. You cannot import the file
-yourself - there is no write API. The GM saves it and presses «Импорт из файла»
+the way to hand a GM a list you built without a connected app. You cannot import the file
+yourself then. The GM saves it and presses «Импорт из файла»
 ("Import from file") in the «Новый список» ("New list") panel on the Lists
 page (`/lists`). Every list in the file is added as a new list; nothing
 already in the account changes.
@@ -712,8 +719,8 @@ A signed-in GM keeps their own items on the «Мои предметы» ("My ite
 (`/homebrew`): items, the sources they come from (a book, a supplement, a
 setting) with sections, and their own set cards and rule cards. A homebrew
 file carries all of these. It is the way to hand a GM items you converted
-from a book or wrote for them. You cannot import it yourself - there is no
-write API. The GM saves the file and presses «Импорт из файла» ("Import from
+from a book or wrote for them. You cannot import it yourself without a
+connected app. The GM saves the file and presses «Импорт из файла» ("Import from
 file") on the «Мои предметы» page.
 
 The site writes the same format when the GM downloads their items. A file a
@@ -1011,10 +1018,10 @@ Every list, and every entry in it, carries two separate notes - `player_note`
 and `gm_note` in a file. The difference is what the players see. Both are
 Markdown subset source ("Data" above), markup counted in the 4000 characters.
 
-- **Player note** — what the party reads when the GM shares the list with
+- **Player note** - what the party reads when the GM shares the list with
   them. The shop's pitch, a visible detail, a price they are quoted. Write it
   as something a character could observe.
-- **GM note** — what the GM keeps. The hook, the catch, the curse, the real
+- **GM note** - what the GM keeps. The hook, the catch, the curse, the real
   reason the price is low. Write it as something the GM acts on.
 
 A file carries both notes: it goes to the GM. The GM shares a list with the
@@ -1036,7 +1043,7 @@ putting flavor they need right now in a GM note.
 ## Money
 
 The Core Set says outright (p. 105) that **there are no prices in the book** for
-weapons, armor and loot — the GM sets them based on how much gold they hand
+weapons, armor and loot - the GM sets them based on how much gold they hand
 out. Gold is counted in handfuls, bags and chests: **10 handfuls = 1 bag, 10
 bags = 1 chest**. Under the optional rule this project uses, **1 handful = 10
 coins**, so 1 bag = 100 coins and 1 chest = 1000 coins.
@@ -1044,18 +1051,18 @@ coins**, so 1 bag = 100 coins and 1 chest = 1000 coins.
 The price field (`price_coins` in a file) is **coins**, as a whole number.
 
 The magnitudes below are summarized from the community spreadsheet
-[Daggerheart — Loot Tables](https://docs.google.com/spreadsheets/d/1rGbS6PCuJegUo7Wo-UzTDplcc3evTJm88UGu2H3jPgk/),
-where the column is priced in bags. **This is not canon** — it is a starting
+[Daggerheart - Loot Tables](https://docs.google.com/spreadsheets/d/1rGbS6PCuJegUo7Wo-UzTDplcc3evTJm88UGu2H3jPgk/),
+where the column is priced in bags. **This is not canon** - it is a starting
 point:
 
 | | Tier 1 | Tier 2 | Tier 3 | Tier 4 |
 |---|---|---|---|---|
-| Weapons (primary and secondary) | 20–30 coins | 100–150 | 500–700 | 1000–1500 |
-| Armor | 20–40 | 150–200 | 600–800 | 1500–2000 |
+| Weapons (primary and secondary) | 20-30 coins | 100-150 | 500-700 | 1000-1500 |
+| Armor | 20-40 | 150-200 | 600-800 | 1500-2000 |
 
 Consumables scale by potency rather than tier: about 20 coins for a minor
-potion, 40 for a standard one, 60 for a major one, 80 for a rare one. Loot —
-the magical oddities that have no tier — runs about 100 coins for a simple
+potion, 40 for a standard one, 60 for a major one, 80 for a rare one. Loot -
+the magical oddities that have no tier - runs about 100 coins for a simple
 trinket, 500 for something notable, 1000 for a relic or anything granting a
 permanent bonus to a trait.
 
@@ -1105,15 +1112,17 @@ entry as the app does, so an assistant need not compute a price.
 
 A public, read-only API answers on the site's host, with no key. It returns JSON
 and needs no account. A browser tool may call it directly: every answer carries
-`Access-Control-Allow-Origin: *` and none carries credentials. It cannot write
-anything: lists and homebrew items change only in the app, or by a file the GM
-imports. The full description is `https://daggerheart-loot.pages.dev/api/v1/openapi.json`
+`Access-Control-Allow-Origin: *` and none carries credentials. It writes
+nothing: lists and homebrew change in the app, by an imported file, or through the
+account API below. The full description is `https://daggerheart-loot.pages.dev/api/v1/openapi.json`
 (OpenAPI 3.1).
 
 Fair use: cache the lists (rolls, tables, the catalog) and send at most one request
 per user action. Every request of the API and of the link cards shares one daily
-quota for the whole site; when it runs out, the API answers an error until 00:00 UTC
-and the app keeps working. A client ignores unknown fields, and acts on the HTTP
+quota for the whole site; when it or a platform limit is spent, the host answers in
+place of the API with an HTML page, also with status 404. Read any answer that is not
+JSON with a `format` of this API as unavailable, never as `not_found`, and try again
+after 00:00 UTC; the app keeps working. A client ignores unknown fields, and acts on the HTTP
 status of an error `code` it does not know. The paths and fields of v1 are frozen;
 a break is `/api/v1/` beside a future `/api/v2/`.
 
@@ -1336,8 +1345,12 @@ access token of a user who connected the app.
   tool; a call that deletes more than one row needs `confirm`, the number of
   ids, and a homebrew import in `update` mode needs `expect_overwrites`, the
   dry run's `would_overwrite`.
-- Retries: send your own uuids (a list id, entry ids, an item, source or card
-  id, an `import_id`, a request's `id`) so a retry changes nothing twice; the
+- Retries: send your own random uuids, version 4 (a list id, entry ids, an item,
+  source or card id, an `import_id`, a request's `id`) so a retry changes
+  nothing twice; on 409 `conflict` of an id, send a new one. The id of a new
+  item must be a version 4 uuid, else 400: it is the item's public address, so
+  never write a pattern. One `import_id` belongs to one file: send it again only
+  to retry the same file; another file under it imports as its own. The
   same print sheet answers the same print set. Send the list's `rev`
   for a delete and for a change relative to the current values (a price raise
   or discount, a part of an entry's quantity), and the item's, source's or
@@ -1387,7 +1400,11 @@ the SRD 2.0 does not hold are not covered by that license; their text belongs to
 its rights holders.
 
 The Russian text is credited by source and carries no license claim:
-daggerheart.su for Core, a fan translation for Hope & Fear and the campaign
-frames, and a community sheet for the Hope & Fear equipment.
+daggerheart.su for Core and for the rulebook cards it prints, a fan translation
+for Hope & Fear and the campaign frames, a community sheet for the Hope & Fear
+equipment, and this project's own fan translation for every other source.
+
+This project is unofficial and is neither affiliated with nor endorsed by
+Darrington Press or Critical Role.
 
 The project code (app/, tools/, tests/, preview/) is MIT.

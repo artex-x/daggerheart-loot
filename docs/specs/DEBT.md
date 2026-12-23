@@ -106,3 +106,18 @@ the task that owes them".
   `add` modes of the same component on every page, and no owner rule asks for it yet.
 - **How to verify the fix**: a component test presses the arrow keys in the sheet's rows and
   reads the checked row and the single tab stop moving with them.
+
+## Homebrew art leftovers (task `57-debt`, owner first)
+
+### D149 - the picture bucket takes any bytes that say they are a picture
+
+- **Where**: `supabase/migrations/20261014120000_homebrew_art.sql` (the MIME list of the
+  `homebrew-art` bucket); `preview/api/me-homebrew.mjs` (`webpSize`, the check it goes around).
+- **What**: the bucket reads the declared type only. The account API checks the WebP header, but
+  the app uploads straight to Storage, so a signed-in session can put any file of 200 KB or less
+  at a public URL by declaring `image/webp` or `image/jpeg`. Storage answers the declared
+  picture type, so a browser does not run the file.
+- **Why deferred**: a nit of the security review; the fix is a check in the database or every
+  upload through the Worker, which costs a request of the daily limit for each picture.
+- **How to verify the fix**: a `tests/db/` or Worker test uploads a body that is no picture as
+  `image/webp` and reads a refusal.

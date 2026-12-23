@@ -113,6 +113,42 @@ export async function sweep(admin, email) {
   }
 }
 
+/** The name of the run's OAuth client; the sweep finds a killed run's by it. */
+const APP_NAME = 'dhloot-e2e';
+
+/** A public OAuth client (no secret, PKCE) of this run. */
+export async function appClient(admin) {
+  guard(admin);
+  const { data, error } = await admin.auth.admin.oauth.createClient({
+    client_name: APP_NAME,
+    redirect_uris: ['http://127.0.0.1/callback'],
+    token_endpoint_auth_method: 'none'
+  });
+  if (error) throw fail('creating the OAuth client (' + String(error.code) + ')', error);
+  return data;
+}
+
+/** Deletes every OAuth client of the e2e's name, a killed run's included. */
+export async function sweepApps(admin) {
+  guard(admin);
+  /* Every page is read before the first delete, which would move the pages. The hosted
+     server answers the whole list for any `page` (measured 2026-12-22), so the read ends at a
+     page with no new client; auth-js keeps only the first digit of `nextPage`. */
+  const names = new Map();
+  for (let page = 1; ; page++) {
+    const { data, error } = await admin.auth.admin.oauth.listClients({ page, perPage: 100 });
+    if (error) throw fail('listing OAuth clients (' + String(error.code) + ')', error);
+    const fresh = (data.clients ?? []).filter((c) => !names.has(c.client_id));
+    if (!fresh.length) break;
+    for (const c of fresh) names.set(c.client_id, c.client_name);
+  }
+  const ids = [...names].filter(([, name]) => name === APP_NAME).map(([id]) => id);
+  for (const id of ids) {
+    const { error } = await admin.auth.admin.oauth.deleteClient(id);
+    if (error) throw fail('deleting an OAuth client', error);
+  }
+}
+
 /** The user's preferences row, or null when there is none. */
 export async function prefsOf(admin, userId) {
   guard(admin);

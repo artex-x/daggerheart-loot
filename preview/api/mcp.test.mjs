@@ -970,7 +970,7 @@ describe('the published price guess', () => {
       '.';
     const byTier = new Map();
     for (const r of RARITIES) {
-      const tier = RARITY_TIERS[r].replace(/–/g, '-');
+      const tier = RARITY_TIERS[r];
       byTier.set(tier, [...(byTier.get(tier) ?? []), r]);
     }
     const tiers =

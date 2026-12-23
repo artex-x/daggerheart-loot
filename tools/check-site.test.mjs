@@ -54,10 +54,15 @@ const SITE = 'https://daggerheart-loot.pages.dev/';
 const stub = (link) =>
   '<meta property="og:image" content="og/1.jpg">' +
   `<meta property="og:url" content="${SITE}${link}">`;
+const POLICY =
+  '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; ' +
+  "script-src 'self'; object-src 'none'\">";
+const BOOT = '<div id="boot"><p>Loading...</p></div>';
 /* The app document the build writes; `card` is the head of one path. */
 const app = (lang = 'ru', card = '', body = '') =>
-  `<!doctype html>\n<html lang="${lang}">\n<meta name="robots" content="noindex, nofollow">` +
+  `<!doctype html>\n<html lang="${lang}">\n${POLICY}<meta name="robots" content="noindex, nofollow">` +
   card +
+  BOOT +
   '<div id="app"></div>' +
   body +
   '<script type="module" crossorigin src="/assets/index-a1B2.js"></script>';
@@ -304,6 +309,8 @@ describe('checks() against broken sites', () => {
       'i/en/w1.html has an og:url that does not end with i/en/w1',
       'i/en/w1.html is not an html page with noindex ("text/html")',
       'i/en/w1.html is not the app document: no <div id="app"> or not exactly one entry module',
+      `i/en/w1.html has no Content-Security-Policy meta with script-src 'self' and object-src 'none'`,
+      'i/en/w1.html has no <div id="boot">, the loading shell',
       'i/en/w1.html is not the English app document: no <html lang="en">',
       "i/en/w1.html does not carry the record's text in a <noscript> block"
     ]);
@@ -328,6 +335,8 @@ describe('checks() against broken sites', () => {
     assert.deepEqual(bad, [
       'i/w1.html is not an html page with noindex ("text/html")',
       'i/w1.html is not the app document: no <div id="app"> or not exactly one entry module',
+      `i/w1.html has no Content-Security-Policy meta with script-src 'self' and object-src 'none'`,
+      'i/w1.html has no <div id="boot">, the loading shell',
       "i/w1.html does not carry the record's text in a <noscript> block",
       'i/en/w1.html has an og:url that does not end with i/en/w1'
     ]);
@@ -369,8 +378,33 @@ describe('checks() against broken sites', () => {
     };
     const bad = await runChecks(memoryReader(broken));
     assert.deepEqual(bad, [
-      'en/index.html is not the app document: no <div id="app"> or not exactly one entry module'
+      'en/index.html is not the app document: no <div id="app"> or not exactly one entry module',
+      `en/index.html has no Content-Security-Policy meta with script-src 'self' and object-src 'none'`,
+      'en/index.html has no <div id="boot">, the loading shell'
     ]);
+  });
+
+  it('catches an app document with no CSP meta, and one whose policy lets any script run', async () => {
+    const good = GOOD['en/index.html'].body;
+    for (const body of [
+      good.replace(POLICY, ''),
+      good.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'")
+    ]) {
+      const bad = await runChecks(
+        memoryReader({ ...GOOD, 'en/index.html': { type: 'text/html', body } })
+      );
+      assert.deepEqual(bad, [
+        `en/index.html has no Content-Security-Policy meta with script-src 'self' and object-src 'none'`
+      ]);
+    }
+  });
+
+  it('catches an app document with no loading shell', async () => {
+    const body = GOOD['en/index.html'].body.replace(BOOT, '');
+    const bad = await runChecks(
+      memoryReader({ ...GOOD, 'en/index.html': { type: 'text/html', body } })
+    );
+    assert.deepEqual(bad, ['en/index.html has no <div id="boot">, the loading shell']);
   });
 
   it('reads the entry module from /assets/ and from ./assets/', () => {
@@ -455,7 +489,7 @@ describe('checks() shape', () => {
     // a refactor, because a refactor that dropped several checks would
     // still pass it.
     // The exact count and the exact sorted distinct path set close that.
-    assert.equal(list.length, 88);
+    assert.equal(list.length, 94);
     assert.equal(list.length, appChecks().length + fileChecks({ documents: true }).length);
     const paths = [
       ...new Set(list.map((c) => (typeof c.path === 'function' ? '<entry>' : c.path)))
@@ -662,6 +696,8 @@ describe('previewChecks() against the preview host', () => {
     'get_file_format'
   ].map((name) => ({ name }));
   const CONNECT = 'connect/' + 'a'.repeat(32);
+  const NO_FRAME = { csp: "frame-ancestors 'none'", frame: 'DENY' };
+  const ENTRY = entryOf(app('ru'));
   /* A host that answers as the preview host does; `over` replaces one path's answer. */
   const host = (over = {}) => {
     const files = {
@@ -708,6 +744,10 @@ describe('previewChecks() against the preview host', () => {
       'manual:i/w1.html': { status: 308, location: '/i/w1', body: '' },
       'h/not-a-uuid': { status: 404, body: app('ru', CARD) },
       's/x': { status: 404, body: app('ru', CARD) },
+      'manual:s/x': { status: 404, ...NO_FRAME, body: app('ru', CARD) },
+      '': { status: 200, body: app('ru') },
+      'manual:': { status: 200, ...NO_FRAME, body: app('ru') },
+      [ENTRY]: { status: 200, cache: 'public, max-age=31536000, immutable', body: 'x' },
       'p/x': { status: 404, body: app('ru', CARD) },
       [TOKEN]: { status: 404, body: app('ru', CARD) },
       [ITEM]: { status: 404, body: app('ru', CARD) },
@@ -725,7 +765,7 @@ describe('previewChecks() against the preview host', () => {
       ...Object.fromEntries(
         [CONNECT, 'en/' + CONNECT].map((p) => [
           'manual:' + p,
-          { status: 200, csp: "frame-ancestors 'none'", frame: 'DENY', body: app('ru') }
+          { status: 200, ...NO_FRAME, body: app('ru') }
         ])
       ),
       ...API,
@@ -748,19 +788,41 @@ describe('previewChecks() against the preview host', () => {
         maxAge: f.maxAge,
         frame: f.frame ?? '',
         csp: f.csp ?? '',
+        cache: f.cache ?? '',
         auth: f.auth ?? '',
         body: f.body
       };
     };
   };
 
-  it('names a consent page that a frame may hold', async () => {
+  for (const [name, path, status] of [
+    ['a consent page', CONNECT, 200],
+    ['a root', '', 200],
+    ['a worker answer', 's/x', 404]
+  ]) {
+    it(`names ${name} that a frame may hold`, async () => {
+      const bad = await runChecks(
+        host({ ['manual:' + path]: { status, csp: '', frame: '', body: app('ru') } }),
+        previewChecks()
+      );
+      assert.equal(bad.length, 1);
+      assert.ok(bad[0].startsWith(path || 'root'), bad[0]);
+      assert.match(bad[0], /not frame-ancestors 'none' and DENY/);
+    });
+  }
+
+  it('names an entry module that a repeat visit asks for again', async () => {
     const bad = await runChecks(
-      host({ ['manual:' + CONNECT]: { status: 200, csp: '', frame: '', body: app('ru') } }),
+      host({
+        [ENTRY]: { status: 200, cache: 'public, max-age=0, must-revalidate', body: 'x' }
+      }),
       previewChecks()
     );
     assert.equal(bad.length, 1);
-    assert.match(bad[0], /not frame-ancestors 'none' and DENY/);
+    assert.match(
+      bad[0],
+      /sends Cache-Control "public, max-age=0, must-revalidate", not immutable/
+    );
   });
 
   it('reports nothing for a host that answers every check', async () => {
@@ -1005,10 +1067,12 @@ describe('previewChecks() against the preview host', () => {
 
   it('is the exact set of preview paths', () => {
     const list = previewChecks();
-    assert.equal(list.length, 87);
+    assert.equal(list.length, 108);
     assert.deepEqual(
-      [...new Set(list.map((c) => c.path))].sort(),
+      [...new Set(list.map((c) => (typeof c.path === 'function' ? '<entry>' : c.path)))].sort(),
       [
+        '',
+        '<entry>',
         '.well-known/oauth-protected-resource/api/v1/me',
         '.well-known/oauth-protected-resource/mcp/me',
         'api',

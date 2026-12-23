@@ -62,9 +62,11 @@
 <!-- The data arrives as a classic script rather than as a module import: it
      is cached apart from the bundle, and the app needs no async bootstrap to
      read it. CONTRACTS.md section 4. -->
-<script defer src="/data.js"></script>
+<script defer src="/data.js" fetchpriority="high"></script>
 </head>
 <body>
+<!-- Drawn until main.ts mounts the app; html[lang] shows one language (styles/tokens.css). -->
+<div id="boot"><p class="boot-brand"><span lang="ru">Лут Daggerheart</span><span lang="en">Daggerheart Loot</span></p><p><span lang="ru">Загружаем...</span><span lang="en">Loading...</span></p></div>
 <div id="app"></div>
 <!-- A reader without JS used to land on an empty page and leave with nothing -
      which is how a model handed a link to a list decided the site was

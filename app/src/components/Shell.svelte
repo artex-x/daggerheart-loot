@@ -8,7 +8,7 @@
   import SelBar from './SelBar.svelte';
   import TabBar from './TabBar.svelte';
   import Toast from './Toast.svelte';
-  import { sectionLabel } from '../lib/dict.js';
+  import { LICENSE_NOTICE, sectionLabel } from '../lib/dict.js';
   import { ACCOUNT_HASH } from '../lib/hash.js';
   import { headerAt, nextHeader } from '../lib/headerScroll.js';
   import { nameOf } from '../lib/i18n.js';
@@ -469,9 +469,14 @@
   <details class="foot-licence">
     <summary>{app.t.footSummary}</summary>
     <p>
-      {app.t.footBefore}<a href="https://www.daggerheart.com" target="_blank" rel="noopener"
-        >{app.t.footLink}</a
-      >{app.t.footAfter}
+      {app.t.footBefore}
+      <span lang="en"
+        >{LICENSE_NOTICE.before}<a
+          href="https://www.daggerheart.com"
+          target="_blank"
+          rel="noopener">{LICENSE_NOTICE.link}</a
+        >{LICENSE_NOTICE.after}</span
+      >
     </p>
   </details>
 </footer>

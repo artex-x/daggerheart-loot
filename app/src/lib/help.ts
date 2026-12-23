@@ -739,9 +739,9 @@ const TABLES: Record<Lang, Help> = {
       {
         lead: 'Источники.',
         parts: [
-          ' Книги и дополнения Daggerheart, полный список - в подвале сайта; Core Set и Hope & Fear - с учётом эрраты. Русские названия - перевод ',
+          ' Книги и дополнения Daggerheart, полный список - в подвале сайта; Core Set и Hope & Fear - с учётом эрраты. Русский текст Core - перевод ',
           DAGGERHEART_SU,
-          ', для Hope & Fear - таблица сообщества.'
+          '; остальные переводы названы там же, в подвале.'
         ]
       },
       {
@@ -764,9 +764,9 @@ const TABLES: Record<Lang, Help> = {
       {
         lead: 'Sources.',
         parts: [
-          ' Daggerheart books and supplements, listed in full in the site footer; the Core Set and Hope & Fear with the errata applied. Russian names: the ',
+          ' Daggerheart books and supplements, listed in full in the site footer; the Core Set and Hope & Fear with the errata applied. The Russian text of Core is the ',
           DAGGERHEART_SU,
-          ' translation, and the community table for Hope & Fear.'
+          ' translation; the footer credits the others.'
         ]
       },
       {

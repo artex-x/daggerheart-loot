@@ -8,6 +8,7 @@
  * These suites check the rewrite against itself, with real input: does it
  * draw every address, is every control named, does axe find anything, is the
  * typography on the agreed scale. */
+const fs = require('fs');
 const path = require('path');
 const puppeteer = require('puppeteer');
 const { makeDriver, prepare } = require('./driver.js');
@@ -153,7 +154,7 @@ async function sharedPage({ width = 1180, height = 900, lang, storage } = {}) {
   return { page, d };
 }
 
-const AXE_PATH = require.resolve('axe-core/axe.min.js');
+const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
 /**
  * Runs axe over the page as it stands, with `color-contrast` on - the one
@@ -172,7 +173,8 @@ const AXE_PATH = require.resolve('axe-core/axe.min.js');
  * the array itself to print what.
  */
 async function axe(page) {
-  await page.addScriptTag({ path: AXE_PATH });
+  /* Not a script tag: the app document's `script-src 'self'` refuses an inline one. */
+  await page.evaluate(AXE);
   const rules = { 'color-contrast': { enabled: true } };
   return page.evaluate(async (r) => {
     const res = await window.axe.run(document, { rules: r });

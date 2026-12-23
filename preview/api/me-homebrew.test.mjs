@@ -1056,6 +1056,30 @@ describe('POST /me/imports (homebrew)', () => {
     assert.equal(fake.state.db.items.length, 2);
   });
 
+  it('gives a second file under one import_id its own source and counts the held rows', async () => {
+    const targets = { [K(5)]: { custom: 'My rings', lang: 'en' } };
+    await post({ import_id: IMPORT, targets });
+    const second = JSON.stringify({
+      ...FILE,
+      items: [{ key: K(3), kind: 'item', en: 'Bell', book: K(5), section: K(6) }]
+    });
+    const other = { [K(5)]: { custom: 'My bells', lang: 'en' } };
+    const made = await post({ file: second, import_id: IMPORT, targets: other });
+    assert.equal(made.status, 200);
+    assert.deepEqual(
+      fake.state.db.books.map((b) => b.content.en),
+      ['My rings', 'My bells']
+    );
+    const edited = JSON.stringify({
+      ...FILE,
+      items: FILE.items.map((i) => ({ ...i, ende: 'New.' }))
+    });
+    const ask = await post({ file: edited, import_id: IMPORT, mode: 'update' });
+    assert.equal(ask.status, 409);
+    assert.equal(ask.body.error.code, 'confirm_required');
+    assert.equal(ask.body.error.confirm, 2);
+  });
+
   it('puts the items into a held target source', async () => {
     seedBook({ id: B(2), key: K(8), content: { en: 'Mine' } });
     const done = await post({ import_id: IMPORT, targets: { [K(5)]: { held: B(2) } } });
@@ -1157,6 +1181,69 @@ describe('POST /me/lists/{id}/entries with new_item', () => {
     assert.equal(res.status, 409);
     assert.equal(res.body.error.code, 'limit_reached');
     assert.equal(fake.state.db.items.length, 0);
+  });
+});
+
+describe('the id of a new item', () => {
+  const V1 = 'c232ab00-9414-11ec-b3c8-9f6bdeced846';
+  const V5 = '2ed6657d-e927-568b-95e1-2665a8aea6a2';
+  const V7 = '019e4b7a-1c2d-7a3f-9b10-5c6d7e8f9012';
+  const V4 = '9b2f4c1e-7d3a-4f60-8a15-c0d1e2f3a4b5';
+  const lamp = { kind: 'item', en: 'Lamp' };
+  const create = (iid) =>
+    me('/homebrew-items/' + iid, { method: 'PUT', none: true, body: { content: lamp } });
+
+  it('must be a version 4 uuid on each way to make an item; else 400 and no write', async () => {
+    fake.seedList({ id: L(1) }, []);
+    const ways = [
+      create,
+      (iid) =>
+        me(`/lists/${L(1)}/entries`, {
+          method: 'POST',
+          body: { new_item: { id: iid, name: 'Torch' } }
+        }),
+      (iid) => me('/homebrew-items/copies', { method: 'POST', body: { from: 'ci1', id: iid } })
+    ];
+    for (const way of ways) {
+      for (const iid of [V1, V5, V7, '00000000-0000-0000-0000-000000000001']) {
+        const res = await read(await way(iid));
+        assert.equal(res.status, 400, iid);
+        assert.equal(res.body.error.code, 'bad_request');
+        assert.match(res.body.error.message, /version 4/);
+      }
+    }
+    assert.equal(writes().length, 0);
+    assert.equal(fake.state.db.items.length, 0);
+    assert.equal((await create(V4)).status, 201);
+  });
+
+  it('is not checked on a held row: an update saves, a create answers 200 or 412', async () => {
+    seedItem({ id: V5, key: keyOf(V5), content: lamp });
+    assert.equal((await create(V5)).status, 200);
+    const mcpSame = await callMe('save_homebrew_item', { item_id: V5, content: lamp });
+    assert.equal(mcpSame.isError, undefined);
+    const other = await read(
+      await me('/homebrew-items/' + V5, {
+        method: 'PUT',
+        none: true,
+        body: { content: { ...lamp, en: 'Other' } }
+      })
+    );
+    assert.equal(other.status, 412);
+    assert.equal(other.body.error.rev, '1');
+    const mcpOther = await callMe('save_homebrew_item', {
+      item_id: V5,
+      content: { ...lamp, en: 'Other' }
+    });
+    assert.equal(mcpOther.isError, true);
+    assert.match(JSON.stringify(mcpOther), /precondition_failed/);
+    const saved = await me('/homebrew-items/' + V5, {
+      method: 'PUT',
+      rev: 1,
+      body: { content: { ...lamp, en: 'Other' } }
+    });
+    assert.equal(saved.status, 200);
+    assert.equal(fake.state.db.items.length, 1);
   });
 });
 

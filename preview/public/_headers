@@ -19,17 +19,12 @@
 /api/v1/catalog/*
   X-Robots-Tag: noindex
   X-Content-Type-Options: nosniff
-# The consent page of a connected app answers no frame: a click on it could be someone else's
-# (docs/specs/CONTRACTS.md section 1; tools/check-site.mjs holds the two headers).
-/connect
+# No page answers a frame: a click in one could be someone else's (docs/specs/CONTRACTS.md
+# section 1; tools/check-site.mjs holds the two headers). Keep the two headers in this block only:
+# Pages joins the values of two matching blocks with a comma, and DENY, DENY is no value.
+/*
   Content-Security-Policy: frame-ancestors 'none'
   X-Frame-Options: DENY
-/connect/*
-  Content-Security-Policy: frame-ancestors 'none'
-  X-Frame-Options: DENY
-/en/connect
-  Content-Security-Policy: frame-ancestors 'none'
-  X-Frame-Options: DENY
-/en/connect/*
-  Content-Security-Policy: frame-ancestors 'none'
-  X-Frame-Options: DENY
+# The names are content hashes, so a file never changes (docs/specs/META.md section 9).
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

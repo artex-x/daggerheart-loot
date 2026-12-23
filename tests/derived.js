@@ -422,7 +422,7 @@ SITE_PAGES.PAGES.forEach(function ({ id, desc }) {
        page is served at its own path, so a relative link works on Pages and on
        any server. */
     ok(
-      !/(href|src)="[^"]*\/daggerheart-loot\//.test(html),
+      !/(href|src)="(?!https:\/\/github\.com\/)[^"]*\/daggerheart-loot\//.test(html),
       'pages/' + rel + ' carries a root-anchored link; site pages link relatively'
     );
     ok(!html.includes('%APP%'), 'pages/' + rel + ' still holds %APP%; page() replaces it');
@@ -994,6 +994,34 @@ const llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
 /* The record count is named both in the site description and here - let a
    divergence be loud */
 ok(llms.indexOf(String(ALL.length)) > 0, 'llms.txt has the wrong record count');
+/* ASCII punctuation: a hyphen in place of an en or em dash. */
+ok(!/[\u2013\u2014]/.test(llms), 'llms.txt holds an en or em dash');
+/* The source table counts what a reader of catalog.csv counts by `source`. */
+const bySource = {};
+parsed.forEach((r) => {
+  bySource[r[idx.source]] = (bySource[r[idx.source]] || 0) + 1;
+});
+const sourceRows = [...llms.matchAll(/^\| `([^`]+)` \| (\d+) \| /gm)].map((m) => [m[1], +m[2]]);
+ok(
+  sourceRows.length === Object.keys(bySource).length,
+  'llms.txt: the source table has ' + sourceRows.length + ' rows'
+);
+sourceRows.forEach(([name, n]) =>
+  ok(
+    bySource[name] === n,
+    'llms.txt: ' + name + ' is counted ' + n + ', actually ' + bySource[name]
+  )
+);
+/* The Sources tables of the READMEs split the books by kind, so only their sum is held. */
+[
+  ['README.md', '\n## Sources\n'],
+  ['README.ru.md', '\n## Источники\n']
+].forEach(function ([file, heading]) {
+  const text = fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\r/g, '');
+  const section = text.split(heading)[1].split('\n## ')[0];
+  const sum = [...section.matchAll(/^\| [^|]+ \| (\d+) \| /gm)].reduce((n, m) => n + +m[1], 0);
+  ok(sum === ALL.length, file + ': the Sources counts add up to ' + sum);
+});
 
 console.log('Dread GM Toolbox');
 /* This section is built like Wondrous: its own list, its own roll, its own
@@ -1697,79 +1725,102 @@ console.log('folded print vectors');
    of four, and there was nothing to notice it.
 
    The same wording stands in LICENSE and in both terms pages, which this
-   block reads too. It also checks that the whole book Hope & Fear is not
-   listed as outside the license (on 25 August 2026 DPCGL 2.0 added it to the
-   list of covered games); only a record that the SRD 2.0 does not hold is
-   outside, and README.md, README.ru.md, LICENSE and llms.txt name those
-   records and the supplements the same way. */
+   block reads too. The footer draws LICENSE_NOTICE itself (shell.test.ts), so
+   that constant is the one copy the others are held to. The block also checks
+   that the whole book Hope & Fear is not listed as outside the license (on 25
+   August 2026 DPCGL 2.0 added it to the list of covered games); only a record
+   that the SRD 2.0 does not hold is outside, and README.md, README.ru.md,
+   LICENSE and llms.txt name those records and the supplements the same way. */
 console.log('source citation');
-const CITE =
-  'Daggerheart System Reference Document 2.0, © Critical Role, LLC.' +
-  ' under the terms of the Darrington Press Community Gaming (DPCGL)' +
-  ' License.';
+const { LICENSE_NOTICE, dict } = require(path.join(ROOT, 'app', 'src', 'lib', 'dict.ts'));
+/* A text as it reads: no tag, a markdown link as its text, white space folded. */
+const flatText = (s) =>
+  s
+    .replace(/<[^>]*>/g, '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\s+/g, ' ');
+const flatFile = (file) => flatText(fs.readFileSync(path.join(ROOT, file), 'utf8'));
+const CITE = (LICENSE_NOTICE.before + LICENSE_NOTICE.link + LICENSE_NOTICE.after).replace(
+  /^Daggerheart © Darrington Press\. /,
+  ''
+);
 [
   'README.md',
   'README.ru.md',
   'llms.txt',
   'LICENSE',
   'pages/src/terms.html',
-  'pages/src/en/terms.html'
+  'pages/src/en/terms.html',
+  'preview/api/openapi.json',
+  'app/src/lib/apiRecord.ts'
 ].forEach(function (file) {
-  const raw = fs.readFileSync(path.join(ROOT, file), 'utf8');
-  const text = (file.endsWith('.html') ? raw.replace(/<[^>]*>/g, ' ') : raw).replace(
-    /\s+/g,
-    ' '
-  );
+  const text = flatFile(file).replace(/https:\/\/www\.daggerheart\.com/g, LICENSE_NOTICE.link);
   ok(text.indexOf(CITE) >= 0, file + ': missing the verbatim source citation');
   ok(
     text.indexOf('Reference Document 1.0') < 0,
     file + ': the citation still points at SRD 1.0'
   );
 });
-/* In the footer - in both languages: it is exactly what gets shared. The
-   footer is now assembled from three dictionary parts (footBefore/footLink/
-   footAfter) rather than one string with markup - the whole verbatim
-   citation lives entirely in footBefore. */
-const dictTs = fs.readFileSync(path.join(ROOT, 'app', 'src', 'lib', 'dict.ts'), 'utf8');
-const feet = dictTs.match(/footBefore:\s*\n?\s*(?:'[^']*'|"[^"]*")/g) || [];
-ok(feet.length === 2, 'footers are not two, but ' + feet.length);
-feet.forEach(function (f, i) {
-  ok(
-    f.indexOf(CITE) >= 0,
-    'the ' + (i ? 'English' : 'Russian') + ' footer has no source citation'
-  );
-});
-/* The sentence that credits the Russian text by source, word for word in every copy: the
-   English one in README.md, LICENSE, llms.txt and the English footer, the Russian one in
-   README.ru.md and the Russian footer. A markdown link counts as its text. */
+/* The sentence that credits the Russian text by source and the not-affiliated line, word
+   for word in every copy. */
 const RU_CREDIT = {
   en:
-    'The Russian text is credited by source and carries no license claim: daggerheart.su for Core,' +
-    ' a fan translation for Hope & Fear and the campaign frames, and a community sheet for the' +
-    ' Hope & Fear equipment.',
+    'The Russian text is credited by source and carries no license claim: daggerheart.su for Core' +
+    ' and for the rulebook cards it prints, a fan translation for Hope & Fear and the campaign' +
+    " frames, a community sheet for the Hope & Fear equipment, and this project's own fan" +
+    ' translation for every other source.',
   ru:
-    'Русский текст указан по источникам; лицензия на него не заявляется: daggerheart.su для Core,' +
-    ' любительский перевод для Hope & Fear и фреймов кампаний, таблица сообщества для снаряжения' +
-    ' Hope & Fear.'
+    'Русский текст указан по источникам; лицензия на него не заявляется: daggerheart.su для Core' +
+    ' и для карточек правил, которые там есть, любительский перевод для Hope & Fear и фреймов' +
+    ' кампаний, таблица сообщества для снаряжения Hope & Fear, любительский перевод этого' +
+    ' проекта для остальных источников.'
 };
-const flatText = (s) => s.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ');
+const NOT_AFFILIATED = {
+  en: 'This project is unofficial and is neither affiliated with nor endorsed by Darrington Press or Critical Role.',
+  ru: 'Проект неофициальный: он не связан с Darrington Press и Critical Role и не одобрен ими.'
+};
 [
   ['README.md', 'en'],
   ['LICENSE', 'en'],
   ['llms.txt', 'en'],
   ['README.ru.md', 'ru']
-].forEach(function (row) {
+].forEach(function ([file, lang]) {
   ok(
-    flatText(fs.readFileSync(path.join(ROOT, row[0]), 'utf8')).indexOf(RU_CREDIT[row[1]]) >= 0,
-    row[0] + ': the sentence that credits the Russian text differs from the footer wording'
+    flatFile(file).indexOf(RU_CREDIT[lang]) >= 0,
+    file + ': the sentence that credits the Russian text differs from the footer wording'
   );
 });
-['ru', 'en'].forEach(function (lang, i) {
+[
+  ['README.md', 'en'],
+  ['LICENSE', 'en'],
+  ['llms.txt', 'en'],
+  ['preview/api/openapi.json', 'en'],
+  ['pages/src/en/terms.html', 'en'],
+  ['README.ru.md', 'ru'],
+  ['pages/src/terms.html', 'ru']
+].forEach(function ([file, lang]) {
   ok(
-    flatText(feet[i] || '').indexOf(RU_CREDIT[lang]) >= 0,
-    'the ' +
-      (lang === 'ru' ? 'Russian' : 'English') +
-      ' footer sentence that credits the Russian text differs'
+    flatFile(file).indexOf(NOT_AFFILIATED[lang]) >= 0,
+    file + ': the not-affiliated line is missing or differs from the footer wording'
+  );
+});
+['ru', 'en'].forEach(function (lang) {
+  const foot = dict(lang).footBefore;
+  ok(foot.indexOf(RU_CREDIT[lang]) >= 0, 'the ' + lang + ' footer credit sentence differs');
+  ok(foot.indexOf(NOT_AFFILIATED[lang]) >= 0, 'the ' + lang + ' footer has no such line');
+});
+/* LICENSE is plain text, so it holds the bare address where the others link it. */
+const CONTACT = 'daggerheart.loot@gmail.com';
+[
+  ['README.md', 'mailto:' + CONTACT],
+  ['README.ru.md', 'mailto:' + CONTACT],
+  ['LICENSE', CONTACT],
+  ['pages/src/terms.html', 'mailto:' + CONTACT],
+  ['pages/src/en/terms.html', 'mailto:' + CONTACT]
+].forEach(function ([file, contact]) {
+  ok(
+    fs.readFileSync(path.join(ROOT, file), 'utf8').indexOf(contact) >= 0,
+    file + ': the takedown contact is missing'
   );
 });
 /* The old caveat listed Hope & Fear among what the license does not cover.

@@ -167,7 +167,7 @@ describe('the band label', () => {
       rud: '',
       eq: { t: 'weapon', tier: 2 }
     };
-    expect(guessWhy(weapon, none, ru)).toBe('Ранг 2 · 100–150 зол.');
+    expect(guessWhy(weapon, none, ru)).toBe('Ранг 2 · 100-150 зол.');
   });
 
   it('prices an artifact weapon as the artifact section, not as a rank', () => {
@@ -183,7 +183,7 @@ describe('the band label', () => {
       eq: { t: 'weapon', tier: 'A' }
     };
     expect(guessBand(weapon, none)).toEqual([1500, 2500]);
-    expect(guessWhy(weapon, none, ru)).toBe('Артефакты · 1500–2500 зол.');
+    expect(guessWhy(weapon, none, ru)).toBe('Артефакты · 1500-2500 зол.');
   });
 
   it('names the rarity, for loot the alternate tables know', () => {
@@ -197,7 +197,7 @@ describe('the band label', () => {
       rud: ''
     };
     const rare = (): Rarity => 'rare';
-    expect(guessWhy(loot, rare, ru)).toBe('Редкая · 400–600 зол.');
+    expect(guessWhy(loot, rare, ru)).toBe('Редкая · 400-600 зол.');
   });
 
   it('names the Vault of Ages tier, where there is no rarity to read', () => {
@@ -211,7 +211,7 @@ describe('the band label', () => {
       rud: '',
       tier: 'A'
     };
-    expect(guessWhy(voa, none, ru)).toBe('Артефакты · 1500–2500 зол.');
+    expect(guessWhy(voa, none, ru)).toBe('Артефакты · 1500-2500 зол.');
   });
 
   it('names the other Vault of Ages sections and its numbered tiers', () => {
@@ -225,7 +225,7 @@ describe('the band label', () => {
       rud: '',
       tier: 'C'
     };
-    expect(guessWhy(cursed, none, ru)).toBe('Проклятые предметы · 1500–2500 зол.');
+    expect(guessWhy(cursed, none, ru)).toBe('Проклятые предметы · 1500-2500 зол.');
 
     const tier2: Record_ = {
       id: 'voa1_i1',
@@ -237,7 +237,7 @@ describe('the band label', () => {
       rud: '',
       tier: 2
     };
-    expect(guessWhy(tier2, none, ru)).toBe('Ранг 2 · 150–250 зол.');
+    expect(guessWhy(tier2, none, ru)).toBe('Ранг 2 · 150-250 зол.');
   });
 
   it('admits there is nothing to go on, for equipment outside every band', () => {
@@ -266,7 +266,7 @@ describe('the band label', () => {
       ru: '',
       rud: ''
     };
-    expect(guessWhy(loot, () => 'rare', en)).toBe('Rare · 400–600 gp');
+    expect(guessWhy(loot, () => 'rare', en)).toBe('Rare · 400-600 gp');
   });
 });
 

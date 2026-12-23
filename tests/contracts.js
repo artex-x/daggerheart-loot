@@ -443,6 +443,37 @@ const FIX = path.join(__dirname, '..', 'docs', 'fixtures');
     ]) {
       ok(contractsText.includes(needle), 'CONTRACTS.md does not mention ' + needle);
     }
+    for (const [p, ops] of Object.entries(openapi.paths)) {
+      if (p.startsWith('/api/v1/me/')) continue;
+      for (const [m, op] of Object.entries(ops)) {
+        ok('405' in op.responses, m.toUpperCase() + ' ' + p + ' does not list its 405');
+      }
+    }
+    /* An agent learns the id rules only from the text it reads: a new homebrew item's id is
+       a version 4 uuid, and one import_id belongs to one file. */
+    const devPage = (name) =>
+      fs.readFileSync(path.join(__dirname, '..', 'pages', 'src', name), 'utf8');
+    for (const [file, text, needles] of [
+      [
+        'CONTRACTS.md',
+        contractsText,
+        ['version 4 uuid', 'One `import_id` belongs to one file']
+      ],
+      ['llms.txt', machine, ['version 4 uuid', 'One `import_id` belongs to one file']],
+      [
+        'pages/src/en/developers.html',
+        devPage('en/developers.html'),
+        ['version 4 uuid', 'One <code>import_id</code> belongs to one file']
+      ],
+      [
+        'pages/src/developers.html',
+        devPage('developers.html'),
+        ['uuid версии 4', 'Один <code>import_id</code> - для одного файла']
+      ]
+    ]) {
+      const flat = text.replace(/\s+/g, ' ');
+      for (const needle of needles) ok(flat.includes(needle), file + ' does not say ' + needle);
+    }
 
     /* The MCP endpoint (CONTRACTS.md section 6): its URL, its tools and its answers. The tools
        are the operations of openapi.json that carry x-mcp-tool and no security. */

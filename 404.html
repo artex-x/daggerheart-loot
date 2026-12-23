@@ -36,20 +36,24 @@
 </style>
 </head>
 <body>
-  <div class="w" id="app-404">
+  <main class="w" id="app-404">
     <!-- The app's own not-found page in both languages (`NoPage.svelte`): its heading,
-         its cause and its two actions. One `h1`; the English half is its `h2`. -->
+         its cause and its two actions, and one line more: this page also answers a working
+         link past the daily worker limit (docs/specs/META.md section 7). One `h1`; the
+         English half is its `h2`. -->
     <h1>Страницы по этому адресу нет</h1>
     <p>Ссылка могла устареть или быть набрана с ошибкой.</p>
+    <p>Если ссылка уже открывалась, попробуйте позже: она может снова заработать.</p>
     <p><a href="https://daggerheart-loot.pages.dev/roll/std">На главную</a>
        · <a href="https://daggerheart-loot.pages.dev/tables">Открыть таблицы</a></p>
     <hr>
     <div lang="en">
       <h2>No page at this address</h2>
       <p>The link may be old or mistyped.</p>
+      <p>If the link opened before, try again later: it may work again.</p>
       <p><a href="https://daggerheart-loot.pages.dev/en/roll/std">Home</a>
          · <a href="https://daggerheart-loot.pages.dev/en/tables">Open the tables</a></p>
     </div>
-  </div>
+  </main>
 </body>
 </html>

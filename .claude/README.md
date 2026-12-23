@@ -2378,6 +2378,11 @@ pgrst.db_pre_request` runs as the migration's `postgres` on the local stack.
 role, the claims, `request.method` and `request.path` itself and runs the guard,
 with client tokens minted as claims and an `auth.sessions` row the case inserts.
 
+Measured on the test project, 2026-12-22 (`npm run e2e`, the secret key):
+`auth.admin.oauth` creates, lists and deletes a client. `listClients` answers
+the whole list for any `page`, so a loop that ends at an empty page never
+ends (`sweepApps` in `tests/e2e/admin.mjs` ends at a page with no new client).
+
 Measured on the local stack, 2026-11-14 (CLI 2.117.0, the base set to `true`
 for the run; a throwaway user and a dynamically registered public client):
 the client's refresh token at the plain `/auth/v1/token?grant_type=refresh_token`
@@ -2657,14 +2662,14 @@ the database's part. `docs/DECISIONS.md`, 2026-09-30, "The list_entries
 touch and limit triggers run once per statement".
 
 **The configured bundle budget.** `tools/bundle-budget.mjs` has two limits:
-295 kB for the unconfigured build and 355 kB for the configured one, which
+296 kB for the unconfigured build and 355 kB for the configured one, which
 carries the account client chunk. A batch whose total passes a budget raises
 it to the measured total rounded up to the next whole kB (a printed 250.3
 gives 251; the tool compares the unrounded total, so a printed whole number
 such as 251.0 can pass 251: add 1 kB), never past 370 kB configured and 300 kB
 unconfigured (owner, 2026-11-04: "we can increase budget up to 300", and
 2026-12-09: the owner raised the configured ceiling by a decision file; the owner confirmed the 370 step on 2026-12-10). `npm run check:built` builds `dist/`
-unconfigured and so measures only the 295 kB limit. The 355 kB limit runs in
+unconfigured and so measures only the 296 kB limit. The 355 kB limit runs in
 CI's `e2e` job, after `npm run e2e` leaves the configured build in `dist/`,
 and in `deploy`. The lists release passed `check:built` locally and failed
 this step in CI (run 36228323330). A batch that adds code to the app or to
@@ -2676,7 +2681,7 @@ drops every `E2E_*` name, the secret key included, before the build:
 node --env-file=.env.test.local --input-type=module -e "import { buildEnv } from './tests/e2e/lib.mjs'; import { spawnSync } from 'node:child_process'; process.exit(spawnSync('npm run build && npm run budget', { shell: true, stdio: 'inherit', env: buildEnv(process.env) }).status ?? 1);"
 ```
 
-Expected: `within the 355 kB budget (with the account client chunk)`; on 2026-12-22 (the editor's link state and actions) both limits rose, to 295 (294.7 kB measured) and 355 (354.0 kB measured by CI run 51054114239; 353.9 kB with placeholder values); on 2026-12-21 (`grandams-bags`: the Grandam's Bags help and dictionary) the configured limit rose to 354 (353.0 kB measured with placeholder values; the unconfigured 293.7 kB stays under 294); on 2026-12-17 (`global-review` B4: the stale-tab line and the gated account client) both limits rose, to 294 (293.3 kB measured) and 353 (352.5 kB measured with the test project's real values); on 2026-12-09 (`mighty-treasures`: the Mighty Treasures help and dictionary) the configured ceiling rose to 370 and its limit to 351 (350.1 kB measured with the test project's real values; the unconfigured 292.0 kB stays under 292); earlier that day (the «Вся база» roll mode) the limits rose to 292 (291.4 kB measured) and 350 (349.5 kB measured with placeholder values); on 2026-12-02 the unconfigured limit rose to 287 (286.4 kB measured); on 2026-11-25 (the add sheet, task 73) both limits rose, to 286 (285.3 kB measured) and 345 (the configured one estimated: 339 plus the 5.3 kB the unconfigured build grew); on 2026-11-19 (the note group's CSS) the unconfigured limit rose to 281 (280.1 kB measured; the configured limit stays 339); on 2026-11-17 (`ai-mcp` B5d: the account page's link to the AI page) the unconfigured limit rose to 280 (279.0 kB measured; the configured limit stays 338); on 2026-11-13 (`ai-mcp` B5a: the consent page, the connected apps and `AppRepository`) both limits rose, to 279 (278.9 kB measured) and 338 (336.9 kB measured with placeholder `VITE_SUPABASE_*` values, as no `.env.test.local` was in that worktree; 1 kB more for CI's real values); on 2026-11-11 both limits rose, to 276 (275.0 kB measured) and 333 (about 332.0 kB estimated; no .env.test.local here, CI's e2e measures it); earlier that day both rose to 275 (274.4 kB measured) and 332 (about 331.4 kB estimated), and before them the
+Expected: `within the 355 kB budget (with the account client chunk)`; on 2026-12-22 (`global-review` B6: the footer credit, the not-affiliated line and the delete hint) the unconfigured limit rose to 296 (295.0 kB measured; the configured 354.2 kB stays under 355); earlier that day (the editor's link state and actions) both limits rose, to 295 (294.7 kB measured) and 355 (354.0 kB measured by CI run 51054114239; 353.9 kB with placeholder values); on 2026-12-21 (`grandams-bags`: the Grandam's Bags help and dictionary) the configured limit rose to 354 (353.0 kB measured with placeholder values; the unconfigured 293.7 kB stays under 294); on 2026-12-17 (`global-review` B4: the stale-tab line and the gated account client) both limits rose, to 294 (293.3 kB measured) and 353 (352.5 kB measured with the test project's real values); on 2026-12-09 (`mighty-treasures`: the Mighty Treasures help and dictionary) the configured ceiling rose to 370 and its limit to 351 (350.1 kB measured with the test project's real values; the unconfigured 292.0 kB stays under 292); earlier that day (the «Вся база» roll mode) the limits rose to 292 (291.4 kB measured) and 350 (349.5 kB measured with placeholder values); on 2026-12-02 the unconfigured limit rose to 287 (286.4 kB measured); on 2026-11-25 (the add sheet, task 73) both limits rose, to 286 (285.3 kB measured) and 345 (the configured one estimated: 339 plus the 5.3 kB the unconfigured build grew); on 2026-11-19 (the note group's CSS) the unconfigured limit rose to 281 (280.1 kB measured; the configured limit stays 339); on 2026-11-17 (`ai-mcp` B5d: the account page's link to the AI page) the unconfigured limit rose to 280 (279.0 kB measured; the configured limit stays 338); on 2026-11-13 (`ai-mcp` B5a: the consent page, the connected apps and `AppRepository`) both limits rose, to 279 (278.9 kB measured) and 338 (336.9 kB measured with placeholder `VITE_SUPABASE_*` values, as no `.env.test.local` was in that worktree; 1 kB more for CI's real values); on 2026-11-11 both limits rose, to 276 (275.0 kB measured) and 333 (about 332.0 kB estimated; no .env.test.local here, CI's e2e measures it); earlier that day both rose to 275 (274.4 kB measured) and 332 (about 331.4 kB estimated), and before them the
 configured limit rose to 331 (330.7 to 330.8 kB measured by CI's e2e); on 2026-11-07 both
 limits rose: 272.3 kB unconfigured, measured, and about 329.4 kB
 configured, estimated (no `.env.test.local` in that worktree; CI's `e2e` job measures it); 327.3 kB
@@ -4181,7 +4186,8 @@ assembly (`collect`, `guard`, `old-host`); the job's three steps call it.
 - Functions requests count against the Workers free plan: 100,000 a day,
   reset at 00:00 UTC, shared by every Worker and Pages Function of the
   account, 10 ms CPU per request. Static files are free. Past the quota
-  Cloudflare answers error 1027.
+  Pages fails open: a static file still answers, and a Worker path (a card,
+  the API, the MCP endpoint) gets the static 404 page, HTML with status 404.
 - A deliberate quota burn is possible: anyone can send 100,000 requests in
   one UTC day, and the free plan has no rate-limit rule for a Pages project.
   Every card path (`/h/`, `/s/`, `/p/`, `/tables/<table>` and their `/en/`
@@ -4557,13 +4563,13 @@ the app on GitHub Pages.
 | `og:image` format | Measured 2026-10-14, Telegram Desktop: a WebP and a JPEG picture both drawn; own pictures stay WebP |
 | Card content type | Non-issue: the Worker answers `text/html; charset=utf-8`, the app document or the card page |
 | Redirects for crawlers | Non-issue: every card answer is 200, 404 or 503 with the card in the head and no redirect; only the host guard answers 301; a frozen `.html` record URL answers one 308; the card page of a failed shell read redirects a person only |
-| App-document headers | `Cache-Control: no-store` and `X-Robots-Tag: noindex, nofollow`, no `Referrer-Policy`: `no-referrer` empties `document.referrer`, which the static pages' back script reads. Costs: a `no-store` document is not kept in the back-forward cache, so Back to a card path (after the sign-in's `leave()`, for one) reloads the page and reads the card again |
+| App-document headers | `Cache-Control: no-store`, `X-Robots-Tag: noindex, nofollow` and the two frame headers (`docs/specs/CONTRACTS.md` section 1), no `Referrer-Policy`: `no-referrer` empties `document.referrer`, which the static pages' back script reads. Costs: a `no-store` document is not kept in the back-forward cache, so Back to a card path (after the sign-in's `leave()`, for one) reloads the page and reads the card again |
 | Shell read | Costs: one `env.ASSETS` read of `index.html` per card request (not a subrequest), never cached, so the document always pairs with the same deployment's hashed assets; a failed read answers the card page |
 | User-Agent check | Rejected: an unknown crawler would get the redirect and the site card |
 | Supabase session | Costs: a card answer is the app itself on the app's origin, whose `localStorage` holds the session (`sb-<ref>-auth-token`); the card fields go through `share-card.mjs`'s escaping (`esc`), and the fallback card page's script through the `\u003c` rule on its target, which now guard the session. No defect is known; a `Content-Security-Policy: sandbox` header cannot go on an app document |
 | The English language seed | No hop: an `/en/` or `/i/en/` address seeds English in the app when nothing is stored (`docs/specs/I18N.md`); the fallback card page and the mirror's English stubs store it before they redirect |
 | Cookies | Non-issue: the Worker sets none; the app keeps its session in `localStorage` |
-| CSP and mixed content | Non-issue for mixed content: every URL is `https`. The app has no CSP; see the session row for the card on the app's origin |
+| CSP and mixed content | Non-issue for mixed content: every URL is `https`. The app document has a CSP meta from the build (`docs/specs/META.md` section 4), so a card answer that is the app document has it too; the fallback card page has none |
 | PWA scope | The app's scope is the host root, so a tapped card link is inside it; whether a messenger opens it in the installed app is the platform's choice, so a `/p/` reader may still have to sign in in the browser |
 | Telegram cache | The app writes `?v=<version>` on `/h/`, `/s/` and a record link `i/<id>`, in the copy and in the address bar, so an edit is a new URL; an old message keeps its old card, also after a delete or a revoke. A bar address pasted before the `path-urls` landing was `<site>#/...` and keeps the site card |
 | Rate limits | Costs: 100,000 requests a day (above) |

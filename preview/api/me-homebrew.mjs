@@ -57,9 +57,12 @@ import {
   confirmed,
   cursorOf,
   idsField,
+  importSpace,
+  isRandomId,
   limitReached,
   meError,
   needed,
+  newItemId,
   notFound,
   outcomeOf,
   pageOf,
@@ -493,6 +496,9 @@ async function itemProblems(ctx, content, key, bookId, selfId, held = null) {
  * is never written here. Used by the item save and by «Свой предмет» on a list.
  */
 export async function createItemRow(ctx, { id, key, book, content }) {
+  /* An imported item has a version 5 id, and a save without `rev` on /mcp/me is a create: a
+     held row goes on to its 200 or 412, since "Make a new one" there makes a duplicate item. */
+  if (!isRandomId(id) && !(await rowOf(ctx, 'homebrew_items', 'id', id))) newItemId(id);
   const problems = await itemProblems(ctx, content, key, book, id);
   if (problems.length) throw invalid(problems, problemText);
   return createRow(
@@ -766,6 +772,7 @@ async function saveItemCopy(ctx, { body }) {
   }
   let row = await readItem(ctx, id);
   const made = !row;
+  if (made) newItemId(id);
   const tooLarge = contextTooLarge(ctx, 'items or cards');
   const [items, cards] = await Promise.all([
     made
@@ -1615,13 +1622,15 @@ function targetValue(t) {
  * account's rows, each key the account does not hold changed to its derived key, every source
  * of the file sent to its target (`targets`, else `defaultTarget`), then `import_homebrew` in
  * one call, every row or none. `mode: "update"` rewrites the held items and cards only with
- * `expect_overwrites` equal to their count. Every id and new key comes from `import_id`.
+ * `expect_overwrites` equal to their count. Every id and new key comes from `import_id`,
+ * the reader and the file (`importSpace`).
  */
 export async function importHomebrew(ctx, body, file) {
   const mode = body.mode ?? 'add';
   if (mode !== 'add' && mode !== 'update')
     throw bad('The field mode must be one of: add, update.');
   const importId = uuidField(body, 'import_id') ?? crypto.randomUUID();
+  const space = await importSpace(importId, ctx.user, file);
   const dryRun = boolField(body, 'dry_run') === true;
   if (
     body.targets !== undefined &&
@@ -1716,9 +1725,9 @@ export async function importHomebrew(ctx, body, file) {
   const made = new Set();
   for (const [i, t] of targets.entries()) {
     if (t.kind !== 'custom') continue;
-    const key = keyFrom(bytesOf(await uuidV5(importId, `key:custom:${String(i)}`)));
+    const key = keyFrom(bytesOf(await uuidV5(space, `key:custom:${String(i)}`)));
     const mine = held.books.find((b) => b.key === key);
-    if (mine && mine.id === (await uuidV5(importId, `id:book:${key}`))) made.add(mine.id);
+    if (mine && mine.id === (await uuidV5(space, `id:book:${key}`))) made.add(mine.id);
   }
   targets.forEach((t, i) => {
     const key = original(rows[i]);
@@ -1759,7 +1768,7 @@ export async function importHomebrew(ctx, body, file) {
   const madeHere = async (rows, kind) => {
     const out = [];
     for (const r of rows) {
-      if (r.id !== (await uuidV5(importId, `id:${kind}:${r.key}`))) out.push(r);
+      if (r.id !== (await uuidV5(space, `id:${kind}:${r.key}`))) out.push(r);
     }
     return out;
   };
@@ -1791,13 +1800,13 @@ export async function importHomebrew(ctx, body, file) {
       { confirm: overwrites }
     );
   }
-  /* The panel keeps its ids and keys per file; here every one is a UUIDv5 of import_id, and a
+  /* The panel keeps its ids and keys per file; here every one is a UUIDv5 of the import, and a
      row's own new source keeps the file's key once this import made it. */
   const slots = new Map();
   for (const [i, row] of rows.entries()) {
     if (!row.book) continue;
     const mine = held.books.find((b) => b.key === row.book.key);
-    if (mine && mine.id === (await uuidV5(importId, `id:book:${row.book.key}`))) {
+    if (mine && mine.id === (await uuidV5(space, `id:book:${row.book.key}`))) {
       slots.set(`key:new:${String(i)}`, row.book.key);
     }
   }
@@ -1821,7 +1830,7 @@ export async function importHomebrew(ctx, body, file) {
     plan();
     for (const k of want) {
       if (slots.has(k)) continue;
-      const v = await uuidV5(importId, k);
+      const v = await uuidV5(space, k);
       slots.set(k, k.startsWith('key:') ? keyFrom(bytesOf(v)) : v);
     }
   }

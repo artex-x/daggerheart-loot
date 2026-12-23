@@ -230,8 +230,8 @@ export function shareRoll(
   const skip = new Set(items.map((it) => it.id));
   const parts = items.map((it) => share(it, index, lang, { skip }));
   return {
-    text: parts.map((p) => p.text).join(`\n\n— ${or} —\n\n`),
-    html: parts.map((p) => p.html).join(`<br><br><b>— ${or} —</b><br><br>`)
+    text: parts.map((p) => p.text).join(`\n\n- ${or} -\n\n`),
+    html: parts.map((p) => p.html).join(`<br><br><b>- ${or} -</b><br><br>`)
   };
 }
 
@@ -316,7 +316,7 @@ export function priceTail(
 ): string {
   if (!gold) return '';
   const price = priceText(gold, mode, lang);
-  return ` — ${qty && qty > 1 ? t.eachPrice.replace('%s', price) : price}`;
+  return ` - ${qty && qty > 1 ? t.eachPrice.replace('%s', price) : price}`;
 }
 
 /**

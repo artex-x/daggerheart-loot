@@ -14,6 +14,10 @@ deleted.
 
 ## Index
 
+- 2026-12-22 - [A new item's id is random and an import id belongs to one file](decisions/2026-12-22-a-new-items-id-is-random-and-an-import-id-belongs-to-one-file.md)
+- 2026-12-22 - [The API version rises with each addition and stands in the ETag](decisions/2026-12-22-the-api-version-rises-with-each-addition-and-stands-in-the-etag.md)
+- 2026-12-22 - [The app document carries a CSP meta and every page refuses a frame](decisions/2026-12-22-the-app-document-carries-a-csp-meta-and-refuses-frames.md)
+- 2026-12-22 - [The site carries the license notice and no community content logo](decisions/2026-12-22-the-site-carries-the-license-notice-and-no-community-content-logo.md)
 - 2026-12-21 - [Grandam's Bags is source gb, one flat pool of 24](decisions/2026-12-21-grandams-bags-is-source-gb-one-flat-pool-of-24.md)
 - 2026-12-21 - [The editor copies the stored item's link and never saves on that press](decisions/2026-12-21-the-editor-copies-the-stored-link-and-never-saves-on-that-press.md)
 - 2026-12-17 - [A second failed chunk load says a new version is out](decisions/2026-12-17-a-second-failed-chunk-load-says-a-new-version-is-out.md)

@@ -340,6 +340,31 @@ What stays:
   as `img/`), and `tools/smoke-http.mjs` asserts every `noscript a[href]`
   resolves to a real file under `dist/`.
 
+The app document carries its Content Security Policy in a `<meta>` that the
+build writes after the charset line (`csp` in `vite.config.mts`), so the root,
+the record and English documents and the Worker's app document have one source:
+
+| Directive | Value |
+|---|---|
+| `default-src` | `'self'` |
+| `script-src` | `'self'`: no inline script, no `eval` |
+| `style-src` | `'self' 'unsafe-inline'`: Svelte writes style attributes, and the `<noscript>` text has them |
+| `img-src` | `'self' data: blob:` and the Supabase origin (own pictures) |
+| `connect-src` | `'self'` and the Supabase origin, `https:` and `wss:` (Realtime) |
+| `object-src`, `base-uri` | `'none'` |
+
+It is a meta and not a header because the Supabase origin is a build value; an
+unconfigured build names no origin. A new external origin needs an edit there. A
+meta cannot refuse a frame, so that is a header on every page (`CONTRACTS.md`
+section 1). The Worker's fallback card page, which has an inline script, the
+static pages and `404.html` carry no meta
+(`docs/DECISIONS.md`, "The app document carries a CSP meta and every page refuses a frame").
+
+Until the module runs, the document shows a loading shell, `<div id="boot">`
+beside `#app`: the name and «Загружаем...» / "Loading...", one language by
+`html[lang]`. `main.ts` removes it before it mounts the app. Without script
+only the `<noscript>` text shows.
+
 The main landmark's id moved from `view` to `main`, alongside the skip link,
 after checking `#view` appears in no spec, fixture, or route grammar
 (`CONTRACTS.md` names routes, ids, links, and asset paths, never a DOM id);
@@ -401,7 +426,10 @@ languages on the one page at once (`docs/specs/I18N.md`) rather than
 switching on a stored preference, since there is no script here to read one.
 The English half sits in a `<div lang="en">`, under its own `h2`: the page has one
 `h1`. Both halves say what the app's own not-found page says (`NoPage.svelte`): «Страницы
-по этому адресу нет», its cause, «На главную» and «Открыть таблицы». There is no per-language 404
+по этому адресу нет», its cause, «На главную» and «Открыть таблицы». Each half has one line that
+the app's page does not: a link that opened before may work again later. The host serves this page
+for a Worker path (`/s/`, `/h/`, `/p/`, `/tables/`) when the daily Worker limit runs out (fail
+open), so a working link answers it until 00:00 UTC. There is no per-language 404
 (issue 64): Pages serves one `404.html` for every miss, whatever the path,
 so a variant could only be a script that picks a language from the path
 (`/en/` or `/i/en/`). That was rejected: the page is script-free by design,
@@ -555,6 +583,10 @@ pictures and hashed build files. It holds no offline shell (2026-09-24,
   picture costs one conditional request, usually a 304, and a picture
   replaced at the same path shows from its second view (not measured on a
   device).
+- Cloudflare Pages sends `Cache-Control: public, max-age=31536000, immutable`
+  on `/assets/*` (`preview/public/_headers`): the names are content hashes, so
+  a repeat visit reads the bundle with no request, with or without the worker.
+  `tools/check-site.mjs --preview` holds it on the entry module.
 - Thumbnails and full pictures have separate caches. At 1500 the thumbnail
   cache holds every row picture of every table (about 2 KB each), so no
   table scroll evicts a row's own picture, and the 300 full pictures a GM

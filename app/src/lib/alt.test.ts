@@ -135,6 +135,6 @@ describe('a critical success', () => {
 
 describe('the rarity chips', () => {
   it('caption every rarity with the tiers the book recommends it for', () => {
-    expect(RARITIES.map((r) => RARITY_TIERS[r])).toEqual(['1–2', '1–2', '2–3', '3–4', '3–4']);
+    expect(RARITIES.map((r) => RARITY_TIERS[r])).toEqual(['1-2', '1-2', '2-3', '3-4', '3-4']);
   });
 });

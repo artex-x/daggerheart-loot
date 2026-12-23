@@ -53,7 +53,7 @@ RootWebArea "Аккаунт - Генератор лута Daggerheart" [url=/acc
     button "Выйти"
     button "Выйти на всех устройствах"
     heading "УДАЛЕНИЕ АККАУНТА" [level=2]
-    StaticText "Аккаунт и все связанные с ним данные будут удалены навсегда."
+    StaticText "Аккаунт и ваши данные удаляются сразу, подключённые приложения т..." [namelen=208 namehash=fd8f8074]
     button "Удалить аккаунт..." [expanded=false]
   contentinfo ""
     navigation "Страницы сайта"
@@ -145,7 +145,7 @@ RootWebArea "Account - Daggerheart Loot Generator" [url=/en/account?as=gm4]
     button "Sign out"
     button "Sign out everywhere"
     heading "DELETE ACCOUNT" [level=2]
-    StaticText "The account and all the data linked to it will be deleted for go..." [namelen=67 namehash=04586c07]
+    StaticText "The account and your data are deleted at once, and the connected..." [namelen=197 namehash=97eee5b2]
     button "Delete account..." [expanded=false]
   contentinfo ""
     navigation "Site pages"

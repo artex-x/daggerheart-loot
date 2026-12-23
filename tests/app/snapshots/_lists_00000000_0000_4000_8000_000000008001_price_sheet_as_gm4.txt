@@ -15,7 +15,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "Сделать скидку"
     StaticText "Минус - скидка, плюс - наценка. Считается от текущей цены."
     ... StaticText x2 of 6 same-shape siblings elided
-    StaticText "Обычная · 80–120 зол."
+    StaticText "Обычная · 80-120 зол."
     StaticText "1 мешок"
     button "Убрать цену (1)"
     button "Проставить эти цены"
@@ -100,7 +100,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "Discount"
     StaticText "Minus discounts, plus marks up. Counted from the current price."
     ... StaticText x2 of 6 same-shape siblings elided
-    StaticText "Common · 80–120 gp"
+    StaticText "Common · 80-120 gp"
     StaticText "1 bag"
     button "Clear price (1)"
     button "Set these prices"

@@ -282,5 +282,10 @@ describe('the tables help, «Об этих данных»', () => {
     expect(help?.paragraphs.every((para) => !!para.lead)).toBe(true);
     expect(help?.button).toBe(lang === 'ru' ? 'Об этих данных' : 'About this data');
     expect(linksOf(help).map((l) => l.label)).toEqual(['daggerheart.su']);
+    expect(textOf(help, 0)).toContain(
+      lang === 'ru'
+        ? 'Русский текст Core - перевод daggerheart.su; остальные переводы названы там же, в подвале.'
+        : 'The Russian text of Core is the daggerheart.su translation; the footer credits the others.'
+    );
   });
 });
