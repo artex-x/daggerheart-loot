@@ -690,15 +690,14 @@
     padding: 0 10px;
     border-radius: var(--r-sm);
     background: var(--bg2);
-    border: 1px solid var(--line2);
+    border: 1px solid var(--field-line);
     color: var(--txt);
     font: inherit;
   }
 
   select:focus {
-    outline: none;
     border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgb(216 171 94 / 14%);
+    outline-offset: 0;
   }
 
   @media (max-width: 600px) {

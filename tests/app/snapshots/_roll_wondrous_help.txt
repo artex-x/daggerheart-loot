@@ -36,14 +36,14 @@ RootWebArea "Wondrous Environments - Генератор лута Daggerheart" [u
     heading "Бросок 1" [level=2]
     status ""
       StaticText "Смола Бездны"
-    button "Открыть карточку"
+    button "Открыть карточку: Смола Бездны"
     StaticText "WONDROUS ENVIRONMENTS"
     link "Смола Бездны" [description=Открыть страницу url=/i/w1]
     StaticText "Вы можете бросить флакон этой смолы в цель в пределах Далекой ди..." [namelen=127 namehash=0130265a]
     DisclosureTriangle "Неистовое опутывание МУДРОСТЬ · УРОВЕНЬ 1 · ЗАКЛИНАНИЕ" [expanded=false]
-    button "В список" [expanded=false]
-    button "Поделиться"
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Смола Бездны" [expanded=false]
+    button "Поделиться: Смола Бездны"
+    button "Ещё: Смола Бездны" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -52,6 +52,7 @@ RootWebArea "Wondrous Environments - Генератор лута Daggerheart" [u
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 ?Об этой таблице
@@ -63,10 +64,10 @@ daggerheart.com
 Альтернативные таблицы
 Бросить 1-119
 Бросок
-В список
+В список: Смола Бездны
 Войти
 Вся база
-Ещё
+Ещё: Смола Бездны
 ИИ-ассистенты
 К содержимому
 Конфиденциальность
@@ -75,8 +76,8 @@ daggerheart.com
 На единицу меньше
 Обычные правила
 Открывать при запуске
-Открыть карточку
-Поделиться
+Открыть карточку: Смола Бездны
+Поделиться: Смола Бездны
 Поиск
 Результат броска
 Смола Бездны
@@ -118,14 +119,14 @@ RootWebArea "Wondrous Environments - Daggerheart Loot Generator" [url=/en/roll/w
     heading "Roll 1" [level=2]
     status ""
       StaticText "Abyssal Sap"
-    button "Open card"
+    button "Open card: Abyssal Sap"
     StaticText "WONDROUS ENVIRONMENTS"
     link "Abyssal Sap" [description=Open page url=/i/en/w1]
     StaticText "You can throw a vial of this sap at a target within Far range to..." [namelen=111 namehash=8af0f270]
     DisclosureTriangle "Vicious Entangle SAGE · LEVEL 1 · SPELL" [expanded=false]
-    button "Add to list" [expanded=false]
-    button "Share"
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Abyssal Sap" [expanded=false]
+    button "Share: Abyssal Sap"
+    button "More: Abyssal Sap" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -134,21 +135,22 @@ RootWebArea "Wondrous Environments - Daggerheart Loot Generator" [url=/en/roll/w
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 ?About this table
 AI assistants
 API
 Abyssal Sap
-Add to list
+Add to list: Abyssal Sap
 Alternate tables
 EN
 Install as an app
 LootDaggerheart
-More
+More: Abyssal Sap
 One higher
 One lower
-Open card
+Open card: Abyssal Sap
 Open on start
 Privacy
 RU
@@ -156,7 +158,7 @@ Roll
 Roll 1-119
 Roll result
 Search
-Share
+Share: Abyssal Sap
 Sign in
 Skip to content
 Standard rules

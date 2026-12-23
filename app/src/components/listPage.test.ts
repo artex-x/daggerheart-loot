@@ -303,7 +303,7 @@ describe('the money picker', () => {
 
   it('names the price «Цена» and draws no «?» on the page', async () => {
     const { container } = await openA();
-    expect(screen.getAllByRole('spinbutton', { name: 'Цена' })).toHaveLength(3);
+    expect(screen.getAllByRole('spinbutton', { name: /^Цена: / })).toHaveLength(3);
     expect(screen.queryByRole('button', { name: /^(Подсказка|Справка)/ })).toBeNull();
     expect(container.querySelector('.helpbtn, .help-btn, .ghint, .nhelp')).toBeNull();
   });
@@ -452,6 +452,19 @@ async function openRoll(): Promise<HTMLElement> {
 }
 
 describe('the roll panel', () => {
+  it('forgets the rolled number on the next list', async () => {
+    const { router } = await openA({ random: () => 0 }, A_HASH, [
+      listOf(802, 'Другой', [{ key: 'ci1' }, { key: 'q1' }])
+    ]);
+    await openRoll();
+    await userEvent.click(screen.getByRole('button', { name: 'Бросить 1-3' }));
+    expect(screen.getByRole('textbox', { name: 'Результат броска' })).not.toHaveValue('');
+    router.navigate('#/lists/' + uuid(802));
+    await screen.findByDisplayValue('Другой');
+    await openRoll();
+    expect(screen.getByRole('textbox', { name: 'Результат броска' })).toHaveValue('');
+  });
+
   it('is absent with one known entry, a closed button with more than one', async () => {
     await openA();
     const btn = screen.getByRole('button', { name: 'Бросить по списку' });
@@ -626,6 +639,21 @@ describe('the actions under a ticked selection', () => {
     await userEvent.clear(field);
     await userEvent.type(field, '5');
     expect(panel.getByRole('button', { name: 'Поднять цену' })).toBeInTheDocument();
+  });
+
+  it.each([
+    ['an emptied field', (field: HTMLElement) => userEvent.clear(field)],
+    ['a selected value', (field: HTMLElement) => userEvent.tripleClick(field)]
+  ])('reads a discount typed over %s as typed', async (_, empty) => {
+    const { container } = await openA();
+    await tickRow(1); // cc1, priced
+    await userEvent.click(screen.getByRole('button', { name: 'Цены' }));
+    const panel = within(container.querySelector('.guess') as HTMLElement);
+    const field = panel.getByRole('textbox', { name: 'Изменить на, %' });
+    await empty(field);
+    await userEvent.keyboard('-30');
+    expect(field).toHaveValue('-30');
+    expect(panel.getByRole('button', { name: 'Сделать скидку' })).toBeInTheDocument();
   });
 
   it('applies the guessed price, toasts, folds the panel, and undoes it', async () => {
@@ -890,6 +918,88 @@ describe('the taken count, the total and a partial removal', () => {
   });
 });
 
+describe('the names and the focus of a row', () => {
+  it('names the fields and the row by the record', async () => {
+    await openA();
+    expect(
+      screen.getByRole('spinbutton', { name: 'Позиция в списке: Зелье' })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('spinbutton', { name: 'Цена: Зелье' })).toBeInTheDocument();
+    expect(screen.getByRole('spinbutton', { name: 'Кол-во: Зелье' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Заметка, заполнена' })).toBeInTheDocument();
+    const rows = [...document.querySelectorAll<HTMLElement>('button.row-main')];
+    expect(rows.map((r) => r.querySelector('b')!.textContent.trim())).toEqual(ROW_NAMES);
+    for (const [i, row] of rows.entries()) {
+      expect(row).toHaveAccessibleName(ROW_NAMES[i]!);
+      expect(row).not.toHaveAccessibleName(/Стресс|Лечит/);
+    }
+  });
+
+  it('keeps the focus in the name field on Enter', async () => {
+    await openA();
+    const name = screen.getByRole('textbox', { name: 'Название списка' });
+    await userEvent.click(name);
+    await userEvent.keyboard('{Enter}');
+    expect(name).toHaveFocus();
+    expect(name).toHaveValue('Тайник');
+  });
+
+  /* jsdom fires no `change` on Enter in a number field; the event is sent as the browser
+     sends it, with the focus in the field. */
+  const typePosition = (name: string, value: string): void => {
+    const pos = screen.getByRole('spinbutton', { name });
+    pos.focus();
+    void fireEvent.change(pos, { target: { value } });
+  };
+
+  it('keeps the focus on the moved row after a typed position', async () => {
+    await openA();
+    typePosition('Позиция в списке: Меч', '1');
+    await waitFor(() => {
+      expect(screen.getByRole('spinbutton', { name: 'Позиция в списке: Меч' })).toHaveFocus();
+    });
+    expect(screen.getByRole('spinbutton', { name: 'Позиция в списке: Меч' })).toHaveValue(1);
+  });
+
+  it('empties the hidden move status a second after the move', async () => {
+    const { container } = await openA();
+    typePosition('Позиция в списке: Меч', '1');
+    const said = (): string =>
+      [...container.querySelectorAll('.said[role="status"]')]
+        .map((r) => r.textContent.trim())
+        .join('');
+    await waitFor(() => {
+      expect(said()).toContain('Меч');
+    });
+    await waitFor(
+      () => {
+        expect(said()).toBe('');
+      },
+      { timeout: 2000 }
+    );
+  });
+
+  it('focuses the restored row after «Вернуть», for one row and for the selection', async () => {
+    const { container } = await openA();
+    const restored = (): HTMLElement | null =>
+      container.querySelector('.lrow[data-index="1"] button.row-main');
+    await userEvent.click(screen.getByRole('button', { name: 'Ещё: Зелье' }));
+    await userEvent.click(screen.getByRole('menuitem', { name: dict('ru').removeItem }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Вернуть' }));
+    await waitFor(() => {
+      expect(restored()).toHaveFocus();
+    });
+
+    await selecting();
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Зелье' }));
+    await userEvent.click(screen.getByRole('button', { name: `${dict('ru').del} (1)` }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Вернуть' }));
+    await waitFor(() => {
+      expect(restored()).toHaveFocus();
+    });
+  });
+});
+
 describe('a row', () => {
   it('draws no relation line and no Core tag: the dialog holds them', async () => {
     const CRAFTED: Loot = {
@@ -913,7 +1023,7 @@ describe('a row', () => {
 
   it('moves on a committed position and resets on an out-of-range one', async () => {
     const { cloud, page } = await openA();
-    const pos = screen.getAllByRole('spinbutton', { name: 'Позиция в списке' });
+    const pos = screen.getAllByRole('spinbutton', { name: /^Позиция в списке/ });
     expect(pos).toHaveLength(3);
 
     await userEvent.click(pos[2] as HTMLElement);
@@ -922,7 +1032,7 @@ describe('a row', () => {
     await userEvent.tab();
     expect((await readList(cloud, page, A_ID))?.ids).toEqual(['q1', 'ci1', 'cc1']);
 
-    const posAfter = screen.getAllByRole('spinbutton', { name: 'Позиция в списке' });
+    const posAfter = screen.getAllByRole('spinbutton', { name: /^Позиция в списке/ });
     await userEvent.click(posAfter[0] as HTMLElement);
     await userEvent.clear(posAfter[0] as HTMLElement);
     await userEvent.type(posAfter[0] as HTMLElement, '99');
@@ -962,7 +1072,7 @@ describe('a row', () => {
 
   it('holds a typed quantity to 99', async () => {
     const { cloud, page } = await openA();
-    const qty = screen.getAllByRole('spinbutton', { name: 'Кол-во' })[0] as HTMLElement;
+    const qty = screen.getAllByRole('spinbutton', { name: /^Кол-во: / })[0] as HTMLElement;
     await userEvent.type(qty, '150');
     expect((await readList(cloud, page, A_ID))?.meta?.['ci1']?.qty).toBe(99);
     expect(qty).toHaveValue(99);
@@ -970,7 +1080,7 @@ describe('a row', () => {
 
   it('draws the held quantity back into the field when a key after 99 changes nothing stored', async () => {
     const { cloud, page } = await openA();
-    const qty = screen.getAllByRole('spinbutton', { name: 'Кол-во' })[0] as HTMLElement;
+    const qty = screen.getAllByRole('spinbutton', { name: /^Кол-во: / })[0] as HTMLElement;
     await userEvent.type(qty, '99');
     await userEvent.type(qty, '0');
     expect((await readList(cloud, page, A_ID))?.meta?.['ci1']?.qty).toBe(99);
@@ -979,7 +1089,7 @@ describe('a row', () => {
 
   it('holds a negative quantity at none and empties the field', async () => {
     const { cloud, page } = await openA();
-    const qty = screen.getAllByRole('spinbutton', { name: 'Кол-во' })[1] as HTMLElement;
+    const qty = screen.getAllByRole('spinbutton', { name: /^Кол-во: / })[1] as HTMLElement;
     await fireEvent.input(qty, { target: { value: '-5' } });
     expect((await readList(cloud, page, A_ID))?.meta?.['cc1']?.qty).toBeUndefined();
     expect(qty).toHaveValue(null);
@@ -995,7 +1105,7 @@ async function openRowNote(name: string): Promise<HTMLElement> {
 
 /** Presses an item of the row «Ещё» of `name`. */
 async function rowMenu(name: string, item: string): Promise<void> {
-  await userEvent.click(screen.getByRole('button', { name: 'Ещё: ' + name }));
+  await userEvent.click(await screen.findByRole('button', { name: 'Ещё: ' + name }));
   await userEvent.click(screen.getByRole('menuitem', { name: item }));
 }
 
@@ -1418,14 +1528,14 @@ describe('announcing a reorder', () => {
     await openA();
     const region = reorderRegion();
 
-    const pos = screen.getAllByRole('spinbutton', { name: 'Позиция в списке' });
+    const pos = screen.getAllByRole('spinbutton', { name: /^Позиция в списке/ });
     await userEvent.click(pos[0] as HTMLElement);
     await userEvent.clear(pos[0] as HTMLElement);
     await userEvent.type(pos[0] as HTMLElement, '1');
     await userEvent.tab();
     expect(region).toHaveTextContent(''); // ci1 was already position 1
 
-    const posAfter = screen.getAllByRole('spinbutton', { name: 'Позиция в списке' });
+    const posAfter = screen.getAllByRole('spinbutton', { name: /^Позиция в списке/ });
     await userEvent.click(posAfter[2] as HTMLElement);
     await userEvent.clear(posAfter[2] as HTMLElement);
     await userEvent.type(posAfter[2] as HTMLElement, '1');
@@ -1437,7 +1547,7 @@ describe('announcing a reorder', () => {
     await openA({ storage: memoryStorage({ 'dhloot.lang.v1': 'en' }) });
     const region = reorderRegion();
 
-    const pos = screen.getAllByRole('spinbutton', { name: 'Position in the list' });
+    const pos = screen.getAllByRole('spinbutton', { name: /^Position in the list: / });
     await userEvent.click(pos[2] as HTMLElement);
     await userEvent.clear(pos[2] as HTMLElement);
     await userEvent.type(pos[2] as HTMLElement, '1');
@@ -1575,7 +1685,7 @@ describe('an account list', () => {
     const cloud = fakeCloud(SEED, 'gm1');
     const { container, page } = openAs(cloud);
     await screen.findByRole('textbox', { name: 'Название списка' });
-    const more = screen.getByRole('button', { name: 'Ещё: Спальный мешок' });
+    const more = await screen.findByRole('button', { name: 'Ещё: Спальный мешок' });
     const row = more.closest('.lrow');
     /* «Заметка» and «Ещё» replace the three icon buttons from 761 px. */
     expect(
@@ -2197,7 +2307,7 @@ describe('every stored entry of an account list', () => {
     expect(within(row).queryByRole('checkbox')).toBeNull();
     expect(container.querySelectorAll('.lrow')).toHaveLength(2);
     expect(sub(container)).toBe('2 позиции из 100 · Сохранено');
-    expect(within(row).getByRole('spinbutton', { name: 'Позиция в списке' })).toHaveAttribute(
+    expect(within(row).getByRole('spinbutton', { name: /^Позиция в списке/ })).toHaveAttribute(
       'max',
       '2'
     );
@@ -2306,8 +2416,8 @@ describe('the compact row up to 760 px', () => {
     const open = document.getElementById(
       potion.getAttribute('aria-controls') ?? ''
     ) as HTMLElement;
-    expect(within(open).getByRole('spinbutton', { name: 'Позиция в списке' })).toHaveValue(2);
-    expect(within(open).getByRole('spinbutton', { name: 'Цена' })).toHaveValue(750);
+    expect(within(open).getByRole('spinbutton', { name: /^Позиция в списке/ })).toHaveValue(2);
+    expect(within(open).getByRole('spinbutton', { name: /^Цена: / })).toHaveValue(750);
     expect(within(open).getByText('Светится в темноте').closest('.hitnote')).not.toHaveClass(
       'gm'
     );
@@ -2543,7 +2653,7 @@ describe('search and filter on the owner page', () => {
     const pos = within(container.querySelector('.lrow') as HTMLElement).getByRole(
       'spinbutton',
       {
-        name: 'Позиция в списке'
+        name: /^Позиция в списке/
       }
     );
     expect(pos).toHaveValue(shown[0]);
@@ -2667,14 +2777,14 @@ describe('the compact head up to 999 px and the side plate from 1000 px', () => 
     });
   });
 
-  it('wraps the whole name in the side plate: Enter adds no line break and ends the edit', async () => {
+  it('wraps the whole name in the side plate: Enter adds no line break and keeps the focus', async () => {
     const { container, cloud, page } = await openA();
     const field = screen.getByRole('textbox', { name: 'Название списка' });
     expect(field.tagName).toBe('TEXTAREA');
     expect(field.closest('.lside')).not.toBeNull();
     await userEvent.click(field);
     await userEvent.keyboard('{End}{Enter}');
-    expect(field).not.toHaveFocus();
+    expect(field).toHaveFocus();
     expect(field).toHaveValue('Тайник');
     expect((await readList(cloud, page, A_ID))?.name).toBe('Тайник');
     await expectNoA11yViolations(container);

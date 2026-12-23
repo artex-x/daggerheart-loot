@@ -32,17 +32,17 @@ RootWebArea "Список второго ГМа - Генератор лута Da
       button "Открыть" [expanded=false]
     status ""
     button "Выбрать"
-    spinbutton "Позиция в списке" [value=1 valuetext=1 required=false valuemin=1 valuemax=2]
-    button "Скипетр ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Магическое · Влияние · Далеко ·..." [namelen=189 namehash=9e077fb5]
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Позиция в списке: Скипетр" [value=1 valuetext=1 required=false valuemin=1 valuemax=2]
+    button "Скипетр" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Магическое · Влияние · Далеко · d6 маг · Двуручное]
+    spinbutton "Кол-во: Скипетр" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Цена: Скипетр" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Ещё: Скипетр" [expanded=false haspopup=menu]
-    spinbutton "Позиция в списке" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
-    button "Топор Тлеющих Углей ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ ХОУМБРЮ Ранг 2 · ..." [namelen=175 namehash=6ed89ceb]
+    spinbutton "Позиция в списке: Топор Тлеющих Углей" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
+    button "Топор Тлеющих Углей" [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ ХОУМБРЮ Ранг 2 · Магическое · Характеристика Заклинателя · Вплотную · d10+2 маг · Двуручное]
     StaticText "КОЛ-ВО"
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Кол-во: Топор Тлеющих Углей" [valuetext= required=false valuemin=1 valuemax=99]
     StaticText "ЦЕНА"
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Цена: Топор Тлеющих Углей" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Заметка" [expanded=false]
     button "Ещё: Топор Тлеющих Углей" [expanded=false haspopup=menu]
     button "Добавить свой предмет" [expanded=false]
@@ -78,20 +78,24 @@ daggerheart.com
 ИИ-ассистенты
 Изменить
 К содержимому
+Кол-во: Скипетр
+Кол-во: Топор Тлеющих Углей
 Конфиденциальность
 ЛутDaggerheart
 Название списка
 Открыть
 Печать
 Поделиться
-Позиция в списке
+Позиция в списке: Скипетр
+Позиция в списке: Топор Тлеющих Углей
 Поиск
-СкипетрОсновное оружиеРанг 1 · Магическое · Влияние · Далеко · d... [namelen=186 namehash=9aee2e9c]
+Скипетр
 Таблицы
-Топор Тлеющих УглейОсновное оружиеУникальноеХоумбрюРанг 2 · Маги... [namelen=170 namehash=bada2c00]
+Топор Тлеющих Углей
 Условия использования
 Установить как приложение
-Цена
+Цена: Скипетр
+Цена: Топор Тлеющих Углей
 
 ## en :: tree
 RootWebArea "Список второго ГМа - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-000000000201?as=gm2]
@@ -122,17 +126,17 @@ RootWebArea "Список второго ГМа - Daggerheart Loot Generator" [u
       button "Open" [expanded=false]
     status ""
     button "Select"
-    spinbutton "Position in the list" [value=1 valuetext=1 required=false valuemin=1 valuemax=2]
-    button "Scepter PRIMARY WEAPON Tier 1 · Magic · Presence · Far · d6 mag ..." [namelen=159 namehash=e0a6b95f]
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Position in the list: Scepter" [value=1 valuetext=1 required=false valuemin=1 valuemax=2]
+    button "Scepter" [description=PRIMARY WEAPON Tier 1 · Magic · Presence · Far · d6 mag · Two-Handed]
+    spinbutton "Qty: Scepter" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Price: Scepter" [valuetext= required=false valuemin=0 valuemax=99999]
     button "More: Scepter" [expanded=false haspopup=menu]
-    spinbutton "Position in the list" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
-    button "Ember Axe PRIMARY WEAPON UNIQUE HOMEBREW Tier 2 · Magic · Spellc..." [namelen=153 namehash=1d6ffd00]
+    spinbutton "Position in the list: Ember Axe" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
+    button "Ember Axe" [description=PRIMARY WEAPON UNIQUE HOMEBREW Tier 2 · Magic · Spellcast · Melee · d10+2 mag · Two-Handed]
     StaticText "QTY"
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Qty: Ember Axe" [valuetext= required=false valuemin=1 valuemax=99]
     StaticText "PRICE"
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Price: Ember Axe" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Note" [expanded=false]
     button "More: Ember Axe" [expanded=false haspopup=menu]
     button "Add your own item" [expanded=false]
@@ -157,7 +161,7 @@ Account: gm2@example.test
 Add your own item
 EN
 Edit
-Ember AxePrimary weaponUniqueHomebrewTier 2 · Magic · Spellcast ... [namelen=148 namehash=2625b500]
+Ember Axe
 Install as an app
 List name
 LootDaggerheart
@@ -167,14 +171,18 @@ More: Scepter
 Note
 Notes
 Open
-Position in the list
-Price
+Position in the list: Ember Axe
+Position in the list: Scepter
+Price: Ember Axe
+Price: Scepter
 Print
 Privacy
+Qty: Ember Axe
+Qty: Scepter
 RU
 Roll
 Roll on this list
-ScepterPrimary weaponTier 1 · Magic · Presence · Far · d6 mag · ... [namelen=156 namehash=5cf0702e]
+Scepter
 Search
 Select
 Share

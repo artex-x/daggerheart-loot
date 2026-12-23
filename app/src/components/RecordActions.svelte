@@ -14,6 +14,7 @@
   import Button from './Button.svelte';
   import Icon from './Icon.svelte';
   import { artSrc } from '../lib/desc.js';
+  import { nameOf } from '../lib/i18n.js';
   import { isHomebrewKey } from '../lib/homebrew.js';
   import { imageFileName, share, shareName, type ShareBlock } from '../lib/share.js';
   import type { Msg } from '../lib/dict.js';
@@ -46,6 +47,8 @@
     /** Row `menu`: «Поделиться» leads the copies, where the row holds another action in its
      *  place (a «Вся база» result's «Перебросить»). */
     withShare?: boolean;
+    /** Row `share`: «Поделиться» names the record, where a page draws several. */
+    named?: boolean;
   }
 
   const {
@@ -58,7 +61,8 @@
     size = 'md',
     withShare = false,
     linkMsg,
-    describedby
+    describedby,
+    named = false
   }: Props = $props();
 
   const t = $derived(app.t);
@@ -201,7 +205,11 @@
       ><Icon name="link" />{t.copyLink}</Button
     >
   {/if}
-  <Button {size} onclick={() => void send()}><Icon name="share" />{t.share}</Button>
+  <Button
+    {size}
+    label={named ? `${t.share}: ${nameOf(it, app.lang)}` : undefined}
+    onclick={() => void send()}><Icon name="share" />{t.share}</Button
+  >
 {:else if row === 'copy'}
   <Button {size} {describedby} label={t.copyLink} onclick={() => void copyLink()}
     ><Icon name="link" /></Button

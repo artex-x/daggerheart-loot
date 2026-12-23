@@ -84,6 +84,20 @@ const TWO = (cloud: ReturnType<typeof fakeCloud>): void => {
   ]);
 };
 
+/* The server finds the stock short where the page's own read does not: a full apply of
+   the newest request is refused. */
+const refuseFull = (cloud: ReturnType<typeof fakeCloud>): void => {
+  const real = cloud.requests.apply.bind(cloud.requests);
+  cloud.requests.apply = (id, available) =>
+    available
+      ? real(id, available)
+      : Promise.resolve({
+          ok: false,
+          error: 'short',
+          short: [{ item: 'cc1', want: 3, have: 1 }]
+        });
+};
+
 /* The panel folds to its head on each page visit; the helper opens it. */
 const unfold = async (p: HTMLElement): Promise<HTMLElement> => {
   const head = p.querySelector<HTMLButtonElement>('.reqhead button');
@@ -140,6 +154,9 @@ describe('the requests panel', () => {
     const p = await panel();
     expect(within(p).getByRole('heading', { level: 2 })).toHaveTextContent(
       'Новое в списке (2)'
+    );
+    expect(p.querySelector('#reqpanel-body > :first-child')).toHaveTextContent(
+      t.requestExpiryNote
     );
     const [gm, player] = requestsOf(p);
     // The drawn panel reads both requests, so each has its last hour from the same read.
@@ -220,15 +237,12 @@ describe('the requests panel', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('shows the short lines of a refused apply, then takes what is there', async () => {
+  it('offers a request short of stock only «Принять доступное», and takes what is there', async () => {
     const { container } = openShop(TWO);
     const p = await panel();
     const gm = requestsOf(p)[0] as HTMLElement;
-    await userEvent.click(within(gm).getByRole('button', { name: 'Принять' }));
-    expect(await within(gm).findByRole('alert')).toHaveTextContent(
-      'Не хватает: Зелье - просят 9, есть 5. Ничего не списано.'
-    );
     expect(within(gm).queryByRole('button', { name: 'Принять' })).toBeNull();
+    expect(within(gm).queryByRole('alert')).toBeNull();
     await expectNoA11yViolations(container);
     await userEvent.click(within(gm).getByRole('button', { name: 'Принять доступное' }));
     expect(await screen.findByText('Запрос принят: списано 6 шт.')).toBeInTheDocument();
@@ -237,6 +251,22 @@ describe('the requests panel', () => {
     expect(p.querySelector('.decided li')).toHaveTextContent(
       'По ссылке для мастера · только что · принят: списано 6 шт.'
     );
+    await expectNoA11yViolations(container);
+  });
+
+  it('shows the short lines of an apply the server refuses', async () => {
+    const { container } = openShop((cloud) => {
+      cloud.request('player-token-1', [{ item: 'cc1', qty: 3 }]);
+      refuseFull(cloud);
+    });
+    const p = await panel();
+    const req = (await requestsDrawn(p))[0] as HTMLElement;
+    await userEvent.click(within(req).getByRole('button', { name: 'Принять' }));
+    expect(await within(req).findByRole('alert')).toHaveTextContent(
+      'Не хватает: Зелье - просят 3, есть 1. Ничего не списано.'
+    );
+    expect(within(req).queryByRole('button', { name: 'Принять' })).toBeNull();
+    expect(within(req).getByRole('button', { name: 'Принять доступное' })).toBeInTheDocument();
     await expectNoA11yViolations(container);
   });
 
@@ -249,10 +279,6 @@ describe('the requests panel', () => {
     const req = requestsOf(p)[0] as HTMLElement;
     expect(cells(req)).toEqual(['Меч', 'нет в списке', 'без цены']);
     expect(req.querySelector('.short')).toHaveTextContent('нет в списке');
-    await userEvent.click(within(req).getByRole('button', { name: 'Принять' }));
-    expect(await within(req).findByRole('alert')).toHaveTextContent(
-      'Не хватает: Меч - просят 1, есть 0. Ничего не списано.'
-    );
     expect(
       within(req)
         .getAllByRole('button')
@@ -271,9 +297,9 @@ describe('the requests panel', () => {
     await waitFor(() => {
       expect(p.querySelector('.req')).toBeNull();
     });
-    expect(within(p).getByRole('heading', { level: 2 })).toHaveTextContent(
-      'Новое в списке (0)'
-    );
+    expect(within(p).getByRole('heading', { level: 2 })).toHaveTextContent(/^Новое в списке$/);
+    /* No request waits, so no line states its expiry. */
+    expect(p.textContent).not.toContain(t.requestExpiryNote);
     await userEvent.click(within(p).getByRole('button', { name: 'Решённые в этот раз (1)' }));
     expect(p.querySelector('.decided li .st-no')).toHaveTextContent('отклонён');
     await expectNoA11yViolations(container);
@@ -987,6 +1013,37 @@ describe('the read mark after a failure', () => {
   });
 });
 
+describe('the panel after a move to another list', () => {
+  /* The page of the next list is a remount: the old panel's `focus(null)` must not be the
+     last word. */
+  it("reads the next list's notices on each later read", async () => {
+    const router = memoryRouter('#/lists/' + SHOP);
+    const cloud = fakeCloud(SEED, 'gm1');
+    TWO(cloud);
+    const next = uuid(103);
+    const share = await cloud.shares.create(next, 'player');
+    if (!share.ok) throw new Error('no share for the second list');
+    cloud.request(share.token, [{ item: 'ci1', qty: 1 }]);
+    cloud.request(share.token, [{ item: 'q1', qty: 1 }]);
+    render(App, { env: fakeEnv({ router, data: fakeData(LOOT), cloud }) });
+    await panel();
+    router.navigate('#/lists/' + next);
+    await waitFor(() => {
+      expect(screen.getByRole('textbox', { name: 'Название списка' })).toHaveValue('Трофеи');
+    });
+    const p = await panel();
+    await waitFor(() => {
+      expect(requestsOf(p)).toHaveLength(2);
+    });
+    const reads = vi.spyOn(cloud.requests, 'notices');
+    const [first] = requestsOf(p) as [HTMLElement];
+    await userEvent.click(within(first).getByRole('button', { name: 'Отклонить' }));
+    await waitFor(() => {
+      expect(reads).toHaveBeenCalledWith(next);
+    });
+  });
+});
+
 describe('the panel slot while the requests load', () => {
   it('draws «Загружаем...» in the panel slot while the first read is out', async () => {
     const { container } = openShop((cloud) => {
@@ -1095,11 +1152,14 @@ describe('the focus after an answer (rule 20)', () => {
   });
 
   it("goes to the same request's «Принять доступное» after a refused apply", async () => {
-    openShop(TWO);
+    openShop((cloud) => {
+      cloud.request('player-token-1', [{ item: 'cc1', qty: 3 }]);
+      refuseFull(cloud);
+    });
     const p = await panel();
-    const gm = requestsOf(p)[0] as HTMLElement;
-    await userEvent.click(within(gm).getByRole('button', { name: 'Принять' }));
-    const avail = await within(gm).findByRole('button', { name: 'Принять доступное' });
+    const req = (await requestsDrawn(p))[0] as HTMLElement;
+    await userEvent.click(within(req).getByRole('button', { name: 'Принять' }));
+    const avail = await within(req).findByRole('button', { name: 'Принять доступное' });
     await waitFor(() => {
       expect(document.activeElement).toBe(avail);
     });

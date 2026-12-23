@@ -43,7 +43,7 @@ function pageUrl(root, route, search) {
    write went in R10, so no app write needs it now (docs/specs/COVERAGE.md). */
 const URL_DEBOUNCE_MS = 150;
 
-/** Waits until no table draws its rows in later tasks (`TableRows.svelte`). */
+/** Waits until nothing draws its rows in later tasks (`DrawShare.svelte`). */
 async function drawn(page) {
   await page.waitForFunction(() => !document.querySelector('[data-drawing]'), {
     timeout: 20000
@@ -221,7 +221,7 @@ function makeDriver(page, target, url = TARGETS[target], { waitUntil = 'networki
      * `?hold=<name>:<mode>`: the fake's lines, linked items or lists' rows read never
      * answers (`stall`) or fails (`fail`), so a loading or failed state holds.
      */
-    async open(route, { as, holdToasts, items, sections, sources, lang, hold } = {}) {
+    async open(route, { as, holdToasts, items, sections, sources, entries, lang, hold } = {}) {
       const query = new URLSearchParams();
       if (as) query.set('as', as);
       if (lang) query.set('lang', lang);
@@ -229,6 +229,7 @@ function makeDriver(page, target, url = TARGETS[target], { waitUntil = 'networki
       if (items) query.set('items', String(items));
       if (sections) query.set('sections', String(sections));
       if (sources) query.set('sources', String(sources));
+      if (entries) query.set('entries', String(entries));
       if (hold) query.set('hold', hold);
       const qs = query.toString();
       const search = qs ? '?' + qs : '';

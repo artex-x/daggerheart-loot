@@ -80,6 +80,7 @@ RootWebArea "Whispering Cap - Генератор лута Daggerheart" [url=/hom
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 1
@@ -204,6 +205,7 @@ RootWebArea "Whispering Cap - Daggerheart Loot Generator" [url=/en/homebrew/hb_w
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 1

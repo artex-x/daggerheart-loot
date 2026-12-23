@@ -108,7 +108,10 @@
       <!-- With no sign-in configured `#/tables/homebrew` is not found, address kept. -->
       <TablesPage {app} />
     {:else if app.route.kind === 'storedList' && app.cloudLists}
-      <ListPage {app} />
+      <!-- A new id remounts the page: its search, ticks, roll and panels are its own. -->
+      {#key app.route.listId}
+        <ListPage {app} />
+      {/key}
     {:else if app.route.kind === 'share'}
       {#if app.index}
         <SharedListPage {app} index={app.index} token={app.route.token} />

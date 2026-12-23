@@ -913,7 +913,7 @@ function priceSentence() {
     `weapon or secondary, tier 1-4: ${eq('weapon')}; armor, tier 1-4: ${eq('armor')}; ` +
     `item, common to legendary: ${loot('item')}; consumable, common to legendary: ${loot('consumable')}. ` +
     `An artifact weapon (tier A) prices as a ${rarityOfBand(eqBand('weapon', 'A'))} item; ` +
-    `loot with no rarity takes its Vault of Ages tier (${tiers}), else ${rarityOfBand(lootBand('item'))}.`
+    `loot with no rarity takes its printed tier (${tiers}), else ${rarityOfBand(lootBand('item'))}.`
   );
 }
 

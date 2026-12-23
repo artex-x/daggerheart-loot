@@ -42,13 +42,13 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "Материнская Плата" [pressed=false]
     status ""
       StaticText "Ожерелье Мнимой Маскировки"
-    button "Открыть карточку"
+    button "Открыть карточку: Ожерелье Мнимой Маскировки"
     link "Ожерелье Мнимой Маскировки" [description=Открыть страницу url=/i/dv48]
     StaticText "потратить Надежду"
     StaticText ", чтобы до конца сцены изменить маскировку на более высокий или ..." [namelen=78 namehash=44669c96]
-    button "Перебросить"
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
+    button "Перебросить: Ожерелье Мнимой Маскировки"
+    button "В список: Ожерелье Мнимой Маскировки" [expanded=false]
+    button "Ещё: Ожерелье Мнимой Маскировки" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -57,6 +57,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 1
@@ -80,10 +81,11 @@ daggerheart.com
 Артефакты
 Бросить
 Бросок
-В список
+В список: Ожерелье Мнимой Маскировки
 Войти
 Все
 Ещё
+Ещё: Ожерелье Мнимой Маскировки
 ИИ-ассистенты
 Источниквсе 16 книг, без сеттингов
 К содержимому
@@ -94,8 +96,8 @@ daggerheart.com
 Материнская Плата
 Настроить
 Ожерелье Мнимой Маскировки
-Открыть карточку
-Перебросить
+Открыть карточку: Ожерелье Мнимой Маскировки
+Перебросить: Ожерелье Мнимой Маскировки
 Пир зверей
 По типам
 Поиск
@@ -150,13 +152,13 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "Motherboard" [pressed=false]
     status ""
       StaticText "Necklace of Perceived Disguise"
-    button "Open card"
+    button "Open card: Necklace of Perceived Disguise"
     link "Necklace of Perceived Disguise" [description=Open page url=/i/en/dv48]
     StaticText "spend a Hope"
     StaticText " to alter the disguise to higher or lower status for the scene."
-    button "Reroll"
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
+    button "Reroll: Necklace of Perceived Disguise"
+    button "Add to list: Necklace of Perceived Disguise" [expanded=false]
+    button "More: Necklace of Perceived Disguise" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -165,6 +167,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 1
@@ -173,7 +176,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
 4
 AI assistants
 API
-Add to list
+Add to list: Necklace of Perceived Disguise
 All
 Any
 Arazo's Artifacts
@@ -194,13 +197,14 @@ Install as an app
 LootDaggerheart
 Many Worlds Tavern
 More
+More: Necklace of Perceived Disguise
 Motherboard
 Necklace of Perceived Disguise
-Open card
+Open card: Necklace of Perceived Disguise
 Pistolheart
 Privacy
 RU
-Reroll
+Reroll: Necklace of Perceived Disguise
 Roll
 Roll mode: Whole catalog
 Search

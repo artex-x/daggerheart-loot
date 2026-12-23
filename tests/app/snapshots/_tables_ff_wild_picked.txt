@@ -57,6 +57,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 1Настойка Совиного ГлазаДо следующего отдыха вы видите при тускл... [namelen=163 namehash=89fea80c]
@@ -160,6 +161,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/formidable_fla
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 1Owl-Eye TinctureUntil your next rest, you can see in dim light ... [namelen=139 namehash=cff5be6d]

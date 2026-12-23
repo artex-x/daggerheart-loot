@@ -46,21 +46,21 @@ RootWebArea "Альтернативные таблицы - Генератор л
     link "Таблица предметов" [url=/tables/alt_item/legendary]
     link "Таблица расходников" [url=/tables/alt_consumable/legendary]
     link "Глиняный Спутник" [description=Открыть страницу url=/i/ci50]
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Глиняный Спутник" [expanded=false]
+    button "Ещё: Глиняный Спутник" [expanded=false haspopup=menu]
     link "Самоцвет Проворства" [description=Открыть страницу url=/i/ci53]
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Самоцвет Проворства" [expanded=false]
+    button "Ещё: Самоцвет Проворства" [expanded=false haspopup=menu]
     link "Усыпляющий Сок" [description=Открыть страницу url=/i/cc50]
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
-    button "Открыть карточку"
+    button "В список: Усыпляющий Сок" [expanded=false]
+    button "Ещё: Усыпляющий Сок" [expanded=false haspopup=menu]
+    button "Открыть карточку: Квинтэссенциальный Разделитель"
     StaticText "HOPE & FEAR"
     link "Квинтэссенциальный Разделитель" [description=Открыть страницу url=/i/hc53]
     StaticText "Этим магическим клинком можно разрубить одну магическую или мета..." [namelen=162 namehash=9ca03761]
-    button "В список" [expanded=false]
-    button "Поделиться"
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Квинтэссенциальный Разделитель" [expanded=false]
+    button "Поделиться: Квинтэссенциальный Разделитель"
+    button "Ещё: Квинтэссенциальный Разделитель" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -69,6 +69,7 @@ RootWebArea "Альтернативные таблицы - Генератор л
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 ?Об этих таблицах
@@ -79,12 +80,18 @@ daggerheart.com
 Альтернативные таблицы
 Бросить кости
 Бросок
-В список
+В список: Глиняный Спутник
+В список: Квинтэссенциальный Разделитель
+В список: Самоцвет Проворства
+В список: Усыпляющий Сок
 Войти
 Вся база
 Глиняный Спутник
 Дополнения
-Ещё
+Ещё: Глиняный Спутник
+Ещё: Квинтэссенциальный Разделитель
+Ещё: Самоцвет Проворства
+Ещё: Усыпляющий Сок
 ИИ-ассистенты
 К содержимому
 Квинтэссенциальный Разделитель
@@ -101,9 +108,15 @@ daggerheart.com
 Обычная
 Обычные правила
 Открывать при запуске
-Открыть карточку
+Открыть карточку: Глиняный Спутник
+Открыть карточку: Квинтэссенциальный Разделитель
+Открыть карточку: Самоцвет Проворства
+Открыть карточку: Усыпляющий Сок
 Очень редкая
-Поделиться
+Поделиться: Глиняный Спутник
+Поделиться: Квинтэссенциальный Разделитель
+Поделиться: Самоцвет Проворства
+Поделиться: Усыпляющий Сок
 Поиск
 Предметы
 Расходники
@@ -161,21 +174,21 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
     link "Items table" [url=/en/tables/alt_item/legendary]
     link "Consumables table" [url=/en/tables/alt_consumable/legendary]
     link "Clay Companion" [description=Open page url=/i/en/ci50]
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Clay Companion" [expanded=false]
+    button "More: Clay Companion" [expanded=false haspopup=menu]
     link "Gem of Alacrity" [description=Open page url=/i/en/ci53]
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Gem of Alacrity" [expanded=false]
+    button "More: Gem of Alacrity" [expanded=false haspopup=menu]
     link "Sleeping Sap" [description=Open page url=/i/en/cc50]
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
-    button "Open card"
+    button "Add to list: Sleeping Sap" [expanded=false]
+    button "More: Sleeping Sap" [expanded=false haspopup=menu]
+    button "Open card: Quintessential Severant"
     StaticText "HOPE & FEAR"
     link "Quintessential Severant" [description=Open page url=/i/en/hc53]
     StaticText "You can use this magic blade to cut one magical or metaphysical ..." [namelen=168 namehash=d436046a]
-    button "Add to list" [expanded=false]
-    button "Share"
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Quintessential Severant" [expanded=false]
+    button "Share: Quintessential Severant"
+    button "More: Quintessential Severant" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -184,12 +197,16 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 ?About these tables
 AI assistants
 API
-Add to list
+Add to list: Clay Companion
+Add to list: Gem of Alacrity
+Add to list: Quintessential Severant
+Add to list: Sleeping Sap
 Alternate tables
 Clay Companion
 Common
@@ -209,8 +226,14 @@ Items
 Items table
 Legendary
 LootDaggerheart
-More
-Open card
+More: Clay Companion
+More: Gem of Alacrity
+More: Quintessential Severant
+More: Sleeping Sap
+Open card: Clay Companion
+Open card: Gem of Alacrity
+Open card: Quintessential Severant
+Open card: Sleeping Sap
 Open on start
 Privacy
 Quintessential Severant
@@ -219,7 +242,10 @@ Rare
 Roll
 Roll the dice
 Search
-Share
+Share: Clay Companion
+Share: Gem of Alacrity
+Share: Quintessential Severant
+Share: Sleeping Sap
 Sign in
 Skip to content
 Sleeping Sap

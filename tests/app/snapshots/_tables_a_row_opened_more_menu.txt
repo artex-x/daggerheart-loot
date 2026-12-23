@@ -23,6 +23,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       menuitem "Скопировать изображение"
       menuitem "Скопировать ссылку"
       menuitem "Сохранить себе" [description=Сначала вход в аккаунт]
+    status ""
 
 ## ru :: controls
 10Подвешенный ЖезлЭтот плоский жезл исписан рунами. Когда вы акт... [namelen=212 namehash=0646e468]
@@ -147,6 +148,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
       menuitem "Copy image"
       menuitem "Copy link"
       menuitem "Save to My items" [description=Signs you in first]
+    status ""
 
 ## en :: controls
 10Suspended RodThis flat rod is inscribed with runes. When you a... [namelen=224 namehash=240e3b9d]

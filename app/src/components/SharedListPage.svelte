@@ -422,6 +422,9 @@
       <div class="shhead">
         <PageTitle title={shared.name || t.untitled} {sub} />
       </div>
+      {#if view?.shared?.audience === 'gm'}
+        <p class="gmline">{t.gmLinkLine}</p>
+      {/if}
       {#if (pubOpen && shared.note) || (gmOpen && shared.hnote)}
         <div class="notes hitnotes">
           {#if pubOpen}<HitNote
@@ -550,6 +553,7 @@
         <TableRows
           primary
           numLabeled
+          named
           {entries}
           view="list"
           lang={app.lang}
@@ -629,7 +633,7 @@
     }
   }
 
-  /* The list's name: one line up to 760 px, three lines from 761 px, cut with an ellipsis. */
+  /* The list's name: three lines at every width, cut with an ellipsis. */
   .shhead :global(.page-h) {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -641,11 +645,6 @@
   /* Tighter steps up to 760 px: the first entry must start in the first screen at 360x640
      (DESIGN.md, "The First-Screen Rule"). */
   @media (max-width: 760px) {
-    .shhead :global(.page-h) {
-      -webkit-line-clamp: 1;
-      line-clamp: 1;
-    }
-
     .shhead :global(.page-sub) {
       margin-bottom: 10px;
     }
@@ -665,6 +664,13 @@
       justify-content: center;
       margin-block: min(0px, calc((24px - var(--thumb)) / 2));
     }
+  }
+
+  /* A GM link says it: the link holds notes a players' link does not. */
+  .gmline {
+    margin: -6px 0 10px;
+    font-size: var(--t-data);
+    color: var(--muted2);
   }
 
   .ownline {

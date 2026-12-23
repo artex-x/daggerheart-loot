@@ -46,23 +46,23 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     status ""
       StaticText "Клинок Браксуса, Улучшенный Дровяной Топор, Одеяние Посланника, ..." [namelen=99 namehash=13ebe5fb]
     link "Клинок Браксуса" [description=Открыть страницу url=/i/voa3_t3b]
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Клинок Браксуса" [expanded=false]
+    button "Ещё: Клинок Браксуса" [expanded=false haspopup=menu]
     link "Улучшенный Дровяной Топор" [description=Открыть страницу url=/i/ph58]
     ... button x2 of 6 same-shape siblings elided
-    button "Ещё" [expanded=false haspopup=menu]
+    button "Ещё: Улучшенный Дровяной Топор" [expanded=false haspopup=menu]
     link "Одеяние Посланника" [description=Открыть страницу url=/i/voa2_t2c]
-    button "Ещё" [expanded=false haspopup=menu]
+    button "Ещё: Одеяние Посланника" [expanded=false haspopup=menu]
     link "Семя Фаункорня" [description=Открыть страницу url=/i/cm79]
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
-    button "Открыть карточку"
+    button "В список: Семя Фаункорня" [expanded=false]
+    button "Ещё: Семя Фаункорня" [expanded=false haspopup=menu]
+    button "Открыть карточку: Порошок Печалекорня"
     link "Порошок Печалекорня" [description=Открыть страницу url=/i/w42]
     StaticText "Оглушены"
     StaticText ", вы не можете использовать реакции и совершать другие действия,..." [namelen=95 namehash=a89fd2b9]
-    button "Перебросить"
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
+    button "Перебросить: Порошок Печалекорня"
+    button "В список: Порошок Печалекорня" [expanded=false]
+    button "Ещё: Порошок Печалекорня" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -71,6 +71,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 1
@@ -88,7 +89,11 @@ daggerheart.com
 Броня: На единицу меньше
 Бросить
 Бросок
-В список
+В список: Клинок Браксуса
+В список: Одеяние Посланника
+В список: Порошок Печалекорня
+В список: Семя Фаункорня
+В список: Улучшенный Дровяной Топор
 Войти
 Все
 Все в список
@@ -97,7 +102,11 @@ daggerheart.com
 Вторичное оружие: На единицу больше
 Вторичное оружие: На единицу меньше
 Дополнения
-Ещё
+Ещё: Клинок Браксуса
+Ещё: Одеяние Посланника
+Ещё: Порошок Печалекорня
+Ещё: Семя Фаункорня
+Ещё: Улучшенный Дровяной Топор
 ИИ-ассистенты
 Источниквсе 16 книг, без сеттингов
 К содержимому
@@ -111,8 +120,16 @@ daggerheart.com
 Основное оружие: На единицу больше
 Основное оружие: На единицу меньше
 Открывать при запуске
-Открыть карточку
-Перебросить
+Открыть карточку: Клинок Браксуса
+Открыть карточку: Одеяние Посланника
+Открыть карточку: Порошок Печалекорня
+Открыть карточку: Семя Фаункорня
+Открыть карточку: Улучшенный Дровяной Топор
+Перебросить: Клинок Браксуса
+Перебросить: Одеяние Посланника
+Перебросить: Порошок Печалекорня
+Перебросить: Семя Фаункорня
+Перебросить: Улучшенный Дровяной Топор
 По типам
 Поиск
 Порошок Печалекорня
@@ -174,23 +191,23 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     status ""
       StaticText "Blade of Braxus, Improved Wood Axe, Envoy's Attire, Faunroot See..." [namelen=83 namehash=ad3afbbe]
     link "Blade of Braxus" [description=Open page url=/i/en/voa3_t3b]
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Blade of Braxus" [expanded=false]
+    button "More: Blade of Braxus" [expanded=false haspopup=menu]
     link "Improved Wood Axe" [description=Open page url=/i/en/ph58]
     ... button x2 of 6 same-shape siblings elided
-    button "More" [expanded=false haspopup=menu]
+    button "More: Improved Wood Axe" [expanded=false haspopup=menu]
     link "Envoy's Attire" [description=Open page url=/i/en/voa2_t2c]
-    button "More" [expanded=false haspopup=menu]
+    button "More: Envoy's Attire" [expanded=false haspopup=menu]
     link "Faunroot Seed" [description=Open page url=/i/en/cm79]
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
-    button "Open card"
+    button "Add to list: Faunroot Seed" [expanded=false]
+    button "More: Faunroot Seed" [expanded=false haspopup=menu]
+    button "Open card: Griefroot Powder"
     link "Griefroot Powder" [description=Open page url=/i/en/w42]
     StaticText "Stunned"
     StaticText ", you can't use reactions and can't take any other actions until..." [namelen=90 namehash=993653a2]
-    button "Reroll"
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
+    button "Reroll: Griefroot Powder"
+    button "Add to list: Griefroot Powder" [expanded=false]
+    button "More: Griefroot Powder" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -199,6 +216,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 1
@@ -207,7 +225,11 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
 4
 AI assistants
 API
-Add to list
+Add to list: Blade of Braxus
+Add to list: Envoy's Attire
+Add to list: Faunroot Seed
+Add to list: Griefroot Powder
+Add to list: Improved Wood Axe
 All
 All to a list
 Alternate tables
@@ -233,15 +255,27 @@ Items
 Items: One higher
 Items: One lower
 LootDaggerheart
-More
-Open card
+More: Blade of Braxus
+More: Envoy's Attire
+More: Faunroot Seed
+More: Griefroot Powder
+More: Improved Wood Axe
+Open card: Blade of Braxus
+Open card: Envoy's Attire
+Open card: Faunroot Seed
+Open card: Griefroot Powder
+Open card: Improved Wood Axe
 Open on start
 Primary weapon
 Primary weapon: One higher
 Primary weapon: One lower
 Privacy
 RU
-Reroll
+Reroll: Blade of Braxus
+Reroll: Envoy's Attire
+Reroll: Faunroot Seed
+Reroll: Griefroot Powder
+Reroll: Improved Wood Axe
 Roll
 Search
 Secondary weapon

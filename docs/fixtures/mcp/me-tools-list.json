@@ -1579,7 +1579,7 @@
           },
           {
             "name": "send_request",
-            "description": "Send a purchase request to another reader's shared list.\n\nSends the list's owner a request for the lines { key, quantity } through a share link, as «Сообщить владельцу» on a shared list does: key is an entry's key from GET /api/v1/shared-lists/{token}, quantity 1-99. The owner decides; the reader sees no answer here. Send your own id so a retry sends nothing twice. A list the reader owns is 409 conflict (change it directly); an item no longer in the list is 409 conflict; an unknown or stopped link is 404; the owner's limits (pending requests, lines, 5 a minute per link) are 409 limit_reached.",
+            "description": "Send a purchase request to another reader's shared list.\n\nSends the list's owner a request for the lines { key, quantity } through a share link, as «Отправить запрос владельцу» on a shared list does: key is an entry's key from GET /api/v1/shared-lists/{token}, quantity 1-99. The owner decides; the reader sees no answer here. Send your own id so a retry sends nothing twice. A list the reader owns is 409 conflict (change it directly); an item no longer in the list is 409 conflict; an unknown or stopped link is 404; the owner's limits (pending requests, lines, 5 a minute per link) are 409 limit_reached.",
             "inputSchema": {
               "type": "object",
               "properties": {

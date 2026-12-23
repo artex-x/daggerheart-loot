@@ -598,7 +598,9 @@ describe('the toast of an accepted request', () => {
     const send = vi.spyOn(cloud.requests, 'send');
     const view = await open(cloud);
     await tickAll();
-    await userEvent.click(within(bar()).getByRole('button', { name: 'Сообщить владельцу' }));
+    await userEvent.click(
+      within(bar()).getByRole('button', { name: 'Отправить запрос владельцу' })
+    );
     await screen.findByText('Запрос отправлен владельцу списка.');
     const id = send.mock.calls[0]?.[0] as string;
     expect(cloud.decide(id, 'applied')).toBe(true);
@@ -661,7 +663,9 @@ describe('the toast of an accepted request', () => {
     const send = vi.spyOn(cloud.requests, 'send');
     await open(cloud);
     await tickAll();
-    await userEvent.click(within(bar()).getByRole('button', { name: 'Сообщить владельцу' }));
+    await userEvent.click(
+      within(bar()).getByRole('button', { name: 'Отправить запрос владельцу' })
+    );
     await screen.findByText('Запрос отправлен владельцу списка.');
     await userEvent.click(
       screen.getAllByRole('button', { name: /Вещь ci1/ })[0] as HTMLElement

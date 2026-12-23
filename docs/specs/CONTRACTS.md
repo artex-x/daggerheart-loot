@@ -704,7 +704,8 @@ has its own path, and search rows carry a built summary").
 middle `guessPrice`, the guess the app writes on a list entry, or `null` when the record
 gives no band; a catalog record's is built at build time. An equipment band of tier 1-4
 is the SRD 2.0's Average Costs range of the tier (p. 91), one for weapons, secondaries and armor. A
-loot band is a guess from community spreadsheets, by rarity (decision "The price guess
+loot band is a guess from community spreadsheets, by rarity. Loot with no rarity takes the
+band of its printed tier (Vault of Ages, Mighty Treasures) (decision "The price guess
 follows the SRD for equipment and community sheets for loot"). The values are data: they
 can change with a patch number. A row of an equipment table
 (`eq_weapon`, `eq_secondary`, `eq_armor`) carries `statline` after `rung`, equal to its

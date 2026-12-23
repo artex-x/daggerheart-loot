@@ -732,7 +732,7 @@ export async function runFlows({ env, admin, member, browser, base }) {
             document.querySelector('input[aria-label="Взять: Первоклассный Спальный Мешок"]')
               ?.value === '1'
         );
-        await b.press('Сообщить владельцу');
+        await b.press('Отправить запрос владельцу');
         await waitText(pageB, 'F12', 'Запрос отправлен владельцу списка.');
         await within10(pageA, 'F12: the owner page did not draw the request in 10 s', () =>
           document.body.textContent.includes('Новое в списке (1)')

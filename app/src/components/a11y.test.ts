@@ -166,7 +166,7 @@ const STATES: {
   {
     what: 'the record over the page, which has the focus trap',
     route: '#/roll/wondrous',
-    enter: () => press('Открыть карточку')
+    enter: () => press(/^Открыть карточку/)
   },
   {
     what: 'the add-to-list menu, with two lists to choose from',
@@ -539,7 +539,8 @@ describe('states reached by pressing something', () => {
  * on disk, so a new component fails until somebody says which state exercises
  * it. Coverage already forces a component to be *rendered* by some test; this
  * is what forces it to be rendered while axe is watching, which is a different
- * question and the one that was going unasked.
+ * question and the one that was going unasked. A state of this file is named
+ * `a11y.test.ts`.
  */
 const COVERED: Record<string, string> = {
   'AccountMenu.svelte': 'the account menu open, in the state above, and accountMenu.test.ts',
@@ -553,7 +554,7 @@ const COVERED: Record<string, string> = {
     "connectPage.test.ts, the consent card's «Аккаунт», and accountPage.test.ts, the unread identities",
   'SignInPanel.svelte': 'accountPage.test.ts and connectPage.test.ts, signed out',
   'Actions.svelte': 'the card actions on every record state above, and record.test.ts',
-  'AddToList.svelte': 'the add-to-list menu, in the state above',
+  'AddToList.svelte': 'a11y.test.ts: the add-to-list menu state above',
   'AddSheet.svelte':
     'addSheet.test.ts with no list chosen, and with a chosen list, both folds open and a held row',
   'ListRows.svelte':
@@ -573,7 +574,7 @@ const COVERED: Record<string, string> = {
   'ListFind.svelte': 'listFind.test.ts with the sheet closed and open, and both list pages',
   'SelMode.svelte':
     'tables.test.ts, searchPage.test.ts, homebrewPage.test.ts and both list pages',
-  'HelpBox.svelte': "PageHead's help panel states above",
+  'HelpBox.svelte': "a11y.test.ts: PageHead's help panel states above",
   'HomebrewEditor.svelte':
     'homebrewEditor.test.ts in every kind, the problems and the banners; the failed save above',
   'HomebrewBulk.svelte':
@@ -609,13 +610,14 @@ const COVERED: Record<string, string> = {
   'QuickItem.svelte': 'quickItem.test.ts, and the refused own-item panel above',
   'FormField.svelte': 'the own-item panel above, and every field of homebrewEditor.test.ts',
   'TextArea.svelte': 'the own-item panel above, and the description in homebrewEditor.test.ts',
-  'HelpButton.svelte': "PageHead's help panel states above, closed and open",
+  'HelpButton.svelte': "a11y.test.ts: PageHead's help panel states above, closed and open",
   'HitNote.svelte':
     "the list page's priced, noted entry with the roll panel open above, the shared list below, and a formatted note in sharedListPage.test.ts, and the folded and the open long note in hitNote.test.ts",
   'ListPage.svelte': 'listPage.test.ts, and both list-page states below',
   'ListCard.svelte':
     'listsPage.test.ts, its cards with «Ещё», ticked and with the waiting chip',
-  'OrGrid.svelte': 'the Core rules panel, which is the only screen with a choice',
+  'OrGrid.svelte':
+    'a11y.test.ts and std.test.ts: the Core rules panel, the only screen with a choice',
   'StdPanel.svelte': 'std.test.ts, and both pressed states below',
   'Button.svelte':
     'the roll button and the card actions, on every roll page; the second set disclosure in homebrewEditor.test.ts',
@@ -629,8 +631,8 @@ const COVERED: Record<string, string> = {
   'ArtWell.svelte':
     'artWell.test.ts with the glyph alone and under a picture, and its callers in record.test.ts, tables.test.ts, listsPage.test.ts and artField.test.ts',
   'Badge.svelte': 'badge.test.ts, record.test.ts, tables.test.ts, and the lists index above',
-  'ChipRow.svelte': 'the same rows',
-  'Die.svelte': 'the roll button on every roll page',
+  'ChipRow.svelte': 'std.test.ts and alt.test.ts: the source, kind and rarity rows',
+  'Die.svelte': 'std.test.ts and alt.test.ts: the roll button',
   'Empty.svelte':
     "tables.test.ts's nothing-found plates with the glyph, and the lists index above",
   'FilterPanel.svelte':
@@ -641,33 +643,35 @@ const COVERED: Record<string, string> = {
     'sheet.test.ts open with its head and foot, and the filter and picker sheets in tables.test.ts',
   'TableNav.svelte':
     'tableNav.test.ts: the picker sheet open, the groups and the tabs parts at mid and wide; tables.test.ts',
-  'Field.svelte': 'the number field on every roll page, and the rows above it',
-  'Icon.svelte': 'the card actions and the pin toggle',
+  'Field.svelte': 'std.test.ts and alt.test.ts: the roll result field and the rows above it',
+  'Icon.svelte': 'record.test.ts: the card actions',
   'Crumb.svelte': 'crumb.test.ts, and the editor and print page heads in their own tests',
   'ListsPage.svelte': 'listsPage.test.ts, and the state above',
   'LoadState.svelte':
     'the loading and failed account reads above; homebrewCatalog.test.ts failed, with axe; homebrewPage.test.ts, homebrewEditor.test.ts and record.test.ts loading and failed',
-  'NoticeBox.svelte': 'the editor and print page clip warnings',
+  'NoticeBox.svelte': 'homebrewEditor.test.ts and printPage.test.ts: the clip warnings',
   'StatusRegion.svelte':
-    'itemPage, sharedListPage, listPage, requestsPanel, homebrewEditor, printPage and homebrewPage tests, each with axe',
+    'itemPage.test.ts, sharedListPage.test.ts, listPage.test.ts, requestsPanel.test.ts, homebrewEditor.test.ts, printPage.test.ts and homebrewPage.test.ts, each with axe',
   'CardVector.svelte':
     "printPage.test.ts's axe cases of both layouts and sizes, the 180-weapon sheet, and homebrewPrintPreview.test.ts",
   'NoData.svelte': "record.test.ts's no-data case, and every page test's own",
-  'NumberField.svelte': 'the number row on every roll page',
-  'NumRow.svelte': 'the number row on every roll page, and the lists index above',
+  'NumberField.svelte': 'std.test.ts and alt.test.ts: the number row',
+  'NumRow.svelte': 'std.test.ts and alt.test.ts: the number row; a11y.test.ts, the lists index',
   'PageHead.svelte':
     'pageHead.test.ts with the pills in the row and below it; the heading of every roll page, with both help states above; homebrewPage.test.ts pinned and open',
   'PickerRollPanel.svelte':
     'sections.test.ts: Vault of Ages, communities and the realms, and in English above',
   'PageTitle.svelte':
     "record.test.ts's record and not-found pages, listPage/printPage/sharedListPage.test.ts",
-  'Panel.svelte': 'every roll page state above, the lists index and search',
+  'Panel.svelte': 'a11y.test.ts: every roll page state above, the lists index and search',
   'PickQty.svelte':
     "the taken-count fields in listPage.test.ts's and sharedListPage.test.ts's own a11y cases",
+  'DrawShare.svelte':
+    "draws no element: tables.test.ts's and both list pages' states hold the rows it cuts",
   'RecordActions.svelte': 'record.test.ts, and inside the modal above',
   'RecordCard.svelte': 'record.test.ts, and inside the modal above',
   'RecordHost.svelte':
-    'the first state above (through RollPanel), and every page test that opens the modal',
+    'a11y.test.ts: the first state above (through RollPanel), and every page test that opens the modal',
   'RecordModal.svelte': 'the first state above, and the tier ladder in record.test.ts',
   'RecordPage.svelte': 'record.test.ts',
   'RequestsPanel.svelte':
@@ -722,7 +726,7 @@ const COVERED: Record<string, string> = {
     "listPage.test.ts's save status cases and listsPage.test.ts's «Не сохранено» on the index, each with axe",
   'SyncStatus.svelte':
     "listPage.test.ts's account list sub line and listsPage.test.ts's failed count line, each with axe",
-  'TabBar.svelte': 'the frame, on every state',
+  'TabBar.svelte': 'a11y.test.ts and shell.test.ts: the frame, on every state',
   'TextInput.svelte':
     'the lists index above, and the delete confirmation open above (accountPage.test.ts)',
   'TableLink.svelte': "record.test.ts and itemPage.test.ts: the author's table link",
@@ -732,6 +736,25 @@ const COVERED: Record<string, string> = {
   'UpdatedLine.svelte':
     'itemPage.test.ts just now, minutes and days, and the share links in sharedListPage.test.ts'
 };
+
+/* The sibling tests that never run axe. A new test file runs it, or is named here. */
+const NO_AXE = [
+  'button.test.ts',
+  'homebrewEditor.index.test.ts',
+  'homebrewPage.timed.test.ts',
+  'importPanel.timed.test.ts',
+  'keepRowFocus.test.ts',
+  'listPage.timed.test.ts',
+  'orGrid.test.ts',
+  'overlay.test.ts',
+  'stickyTop.test.ts'
+];
+
+const TESTS = Object.fromEntries(
+  Object.entries(
+    import.meta.glob('./*.test.ts', { query: '?raw', import: 'default', eager: true })
+  ).map(([path, text]) => [path.replace('./', ''), text])
+);
 
 describe('the guard', () => {
   it('has an axe-covered state named for every component', () => {
@@ -746,9 +769,23 @@ describe('the guard', () => {
     expect(onDisk).toEqual(Object.keys(COVERED).sort());
   });
 
-  it('says something about each, rather than carrying an empty promise', () => {
+  it('knows every test file that runs no axe check', () => {
+    const without = Object.keys(TESTS)
+      .filter((name) => !TESTS[name]?.includes('expectNoA11yViolations('))
+      .sort();
+    expect(without).toEqual(NO_AXE);
+  });
+
+  it('names an existing axe test for each component', () => {
+    /* Vite leaves this file out of its own glob. */
+    const known = [...Object.keys(TESTS), 'a11y.test.ts'];
     for (const [file, where] of Object.entries(COVERED)) {
-      expect(where.length, file).toBeGreaterThan(10);
+      const names = where.match(/[\w.]+\.test\.ts/g) ?? [];
+      expect(names.length, file).toBeGreaterThan(0);
+      for (const name of names) {
+        expect(known, file).toContain(name);
+        expect(NO_AXE, file).not.toContain(name);
+      }
     }
   });
 });

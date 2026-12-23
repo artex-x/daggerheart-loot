@@ -87,14 +87,54 @@ describe('the tab title', () => {
     expect(document.title).toBe('Генератор лута Daggerheart');
   });
 
-  it('shows a share link’s name on screen but keeps the plain tab title', async () => {
+  it('titles a shared list, a print set and a connection request with their headings', async () => {
+    for (const [hash, name] of [
+      ['#/s/player-token-1', 'Лавка кузнеца'],
+      ['#/p/AAAAAAAAAAAA', dict('ru').printTitle],
+      ['#/connect/abc', dict('ru').connectTitle]
+    ] as const) {
+      render(App, { env: at(hash, { data: fakeData(LOOT), cloud: fakeCloud(SEED) }) });
+      await waitFor(() => {
+        expect(document.title).toBe(name + ' - Генератор лута Daggerheart');
+      });
+      cleanup();
+    }
+  });
+
+  it('keeps the plain title on a share link that is gone', async () => {
     render(App, {
-      env: at('#/s/player-token-1', { data: fakeData(LOOT), cloud: fakeCloud(SEED) })
+      env: at('#/s/nope-token', { data: fakeData(LOOT), cloud: fakeCloud(SEED) })
     });
-    expect(
-      await screen.findByRole('heading', { level: 1, name: 'Лавка кузнеца' })
-    ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+    });
     expect(document.title).toBe('Генератор лута Daggerheart');
+  });
+
+  it('says the page name in the toast region for a second after a header press', async () => {
+    const router = memoryRouter('#/i/ci1');
+    const { container } = render(App, {
+      env: fakeEnv({ router, data: fakeData(LOOT) })
+    });
+    const region = container.querySelector('.toast.page')!;
+    expect(region).toHaveAttribute('role', 'status');
+    expect(region.textContent.trim()).toBe('');
+    /* The fake router takes a link press by its own `click`; the press leaves the focus
+       on the header link. */
+    const brand = within(container.querySelector<HTMLElement>('header')!).getByRole('link', {
+      name: /Daggerheart/
+    });
+    brand.focus();
+    router.click(brand.getAttribute('href')!);
+    await waitFor(() => {
+      expect(region.textContent.trim()).toBe('Обычные правила');
+    });
+    await waitFor(
+      () => {
+        expect(region.textContent.trim()).toBe('');
+      },
+      { timeout: 2000 }
+    );
   });
 });
 

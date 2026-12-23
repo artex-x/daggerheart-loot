@@ -40,6 +40,8 @@
     disabled?: boolean;
     /** `md` on the record's action row; the bar and the editor's preview keep `sm`. */
     size?: 'md' | 'sm';
+    /** The button's name where the page draws one for each of several records. */
+    label?: string | undefined;
   }
 
   const {
@@ -51,7 +53,8 @@
     meta,
     returnToRecord = false,
     disabled = false,
-    size = 'sm'
+    size = 'sm',
+    label
   }: Props = $props();
 
   const t = $derived(app.t);
@@ -352,6 +355,7 @@
       expanded={open}
       caret
       {disabled}
+      {label}
       onclick={toggle}><Icon name="plus" />{t.toList}</Button
     >
     {#if open}
@@ -373,6 +377,7 @@
           }}
           showRows={target !== 'prompt'}
           onnew={target === 'wait' ? undefined : openNew}
+          newNote={target === 'prompt' ? t.needsSignIn : undefined}
           creating={newListFor ? creating : undefined}
         />
       </div>
@@ -512,15 +517,15 @@
     padding: 0 11px;
     border-radius: 8px;
     background: var(--bg2);
-    border: 1px solid var(--line2);
+    border: 1px solid var(--field-line);
     color: var(--txt);
     font: inherit;
     font-size: var(--t-data);
   }
 
   .picker-new input:focus {
-    outline: none;
     border-color: var(--gold);
+    outline-offset: 0;
   }
 
   /* off the 600px block in style.css - the menu grows to fill the width on a

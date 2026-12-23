@@ -323,19 +323,18 @@
     padding: 0 14px;
     border-radius: var(--r-sm);
     background: var(--bg2);
-    border: 1px solid var(--line2);
+    border: 1px solid var(--field-line);
     color: var(--txt);
     font: inherit;
   }
 
   input:focus {
-    outline: none;
     border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgb(216 171 94 / 14%);
+    outline-offset: 0;
   }
 
   input:disabled {
-    opacity: 0.6;
+    opacity: var(--disabled-opacity);
   }
 
   .drop {

@@ -21,6 +21,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       StaticText "Карты правил"
       StaticText "0"
     StaticText "39 предметов из 100"
+    status ""
 
 ## ru :: controls
 API
@@ -106,6 +107,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
       StaticText "Rule cards"
       StaticText "0"
     StaticText "39 items of 100"
+    status ""
 
 ## en :: controls
 AI assistants

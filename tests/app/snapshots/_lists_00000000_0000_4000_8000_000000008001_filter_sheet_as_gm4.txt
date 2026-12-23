@@ -25,6 +25,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "Есть улучшение" [pressed=false]
     button "Сбросить" [disabled=true]
     button "Показать 14"
+    status ""
 
 ## ru :: controls
 1
@@ -114,6 +115,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "Upgradable" [pressed=false]
     button "Reset" [disabled=true]
     button "Show 14"
+    status ""
 
 ## en :: controls
 1

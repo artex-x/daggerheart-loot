@@ -51,6 +51,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 10Пакет Гама с Бесконечным Эгг-ногомПредметПинта: Один раз до сл... [namelen=408 namehash=adb3b7f8]
@@ -158,6 +159,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/grandams_bags]
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 10Gum's Carton of Endless EggnogItemPint: Once per rest, open on... [namelen=367 namehash=0166ab3f]

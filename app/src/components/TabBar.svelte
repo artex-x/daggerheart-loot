@@ -44,6 +44,13 @@
     gap: 4px;
   }
 
+  /* 200% zoom on a 360 px phone is a 180 px window. */
+  @media (max-width: 300px) {
+    .tabs {
+      flex-wrap: wrap;
+    }
+  }
+
   a {
     flex: none;
     text-decoration: none;

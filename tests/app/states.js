@@ -2827,7 +2827,7 @@ async function sendARequest() {
       await d.press('Снять выделение');
       await d.tick('Первоклассный Спальный Мешок');
     }
-    await d.press('Сообщить владельцу');
+    await d.press('Отправить запрос владельцу');
     ok(
       await waitIn(page, sentDisabled),
       at + 'send ' + String(n) + ' did not leave «Запрос отправлен» disabled'
@@ -2843,7 +2843,7 @@ async function sendARequest() {
   ok(JSON.stringify(await keys()) === before, at + 'a send wrote to browser storage');
   await d.press('Снять выделение');
   await d.tick('Первоклассный Спальный Мешок');
-  await d.press('Сообщить владельцу');
+  await d.press('Отправить запрос владельцу');
   ok(
     await waitIn(page, bodyHas, 'Слишком много запросов по этой ссылке: подождите минуту.'),
     at + 'the sixth send in a minute did not say the rate'
@@ -3800,7 +3800,7 @@ async function ownItemRowAndNoteBox() {
 }
 
 /** 65. The requests panel of «Лавка кузнеца» at 360x640 as `gm1` with four requests, the
- *  newest of seven lines: three requests and five lines drawn, the panel under 1000 px,
+ *  newest of seven lines: three requests and five lines drawn, the panel under 1040 px,
  *  the first «Принять» within one screen under the panel head, nothing sideways; the
  *  line fold opens in place and keeps the focus (docs/specs/FEATURES.md, "Account and
  *  browser lists"). */
@@ -3831,8 +3831,8 @@ async function requestsPanelFolds() {
   const m = await page.evaluate(() => {
     const panel = document.querySelector('.reqpanel');
     const head = panel?.querySelector('h2')?.getBoundingClientRect();
-    const take = [...(panel?.querySelectorAll('button') ?? [])].find(
-      (b) => b.textContent.trim() === 'Принять'
+    const take = [...(panel?.querySelectorAll('button') ?? [])].find((b) =>
+      b.textContent.trim().startsWith('Принять')
     );
     return {
       reqs: panel?.querySelectorAll('.req').length ?? 0,
@@ -3844,7 +3844,9 @@ async function requestsPanelFolds() {
   });
   ok(m.reqs === 3, at + 'not three requests drawn - ' + JSON.stringify(m));
   ok(m.lines === 5, at + 'the first request does not draw five lines - ' + JSON.stringify(m));
-  ok(m.height > 0 && m.height < 1000, at + 'the panel is not under 1000 px - ' + m.height);
+  /* The expiry line at the head of the body is part of the panel: 1018 px measured
+     2026-12-23. */
+  ok(m.height > 0 && m.height < 1040, at + 'the panel is not under 1040 px - ' + m.height);
   ok(
     m.take !== null && m.take <= 640,
     at + 'the first «Принять» is past one screen under the head - ' + JSON.stringify(m)
@@ -5872,12 +5874,14 @@ const FIRST_SCREEN = [
   /* The thumb-size «Сохранить себе» (DESIGN.md, "The First-Screen Rule", 2026-11-06); the 309 px
      stays by docs/decisions/2026-11-11-craft-links-and-the-shared-first-entry-stay.md. */
   { state: '#/s/player-token-1', shipped: true, exception: 309 },
-  /* From 761 px the 120-character name takes three lines (DESIGN.md, "The First-Screen Rule"). */
+  /* The 120-character name takes three lines (DESIGN.md, "The First-Screen Rule"). */
   {
     state: '#/s/player-token-1 ~ long name',
     shipped: true,
-    exception: { 360: 309, 1180: 312 }
+    exception: { 360: 382, 1180: 312 }
   },
+  /* A GM link adds its line under the name (DESIGN.md, "The First-Screen Rule"). */
+  { state: '#/s/gm-token-1', shipped: true, exception: { 360: 356, 1180: 300 } },
   /* The folded requests strip above the rows (docs/specs/FEATURES.md, "Lists"). */
   {
     state: '#/lists/00000000-0000-4000-8000-000000000101 ~ requests as gm1',
@@ -12533,7 +12537,7 @@ async function statColumns() {
 /** 129. The shared page's bar on a phone (docs/specs/FEATURES.md, "Shared lists"; DESIGN.md "The
  *  Phone-First Rule"): at 360x640 and 320x568, RU and EN, with two entries ticked the bar is at
  *  most 137 px, «В список», «Печать» and «Ещё» share one row inside the bar, «Скопировать текст»
- *  and «Сообщить владельцу» are the two items of «Ещё», inside the window; the notify item sends
+ *  and «Отправить запрос владельцу» are the two items of «Ещё», inside the window; the notify item sends
  *  and then reads sent and disabled. */
 async function sharedBarFolds() {
   const at = '129 (the shared bar on a phone): ';
@@ -12970,6 +12974,495 @@ async function notFoundPage() {
   }
 }
 
+/** 136. A long list draws its rows in chunks (docs/specs/FEATURES.md, "Lists"): at 360x640 as
+ *  `gm1` with 100 and 300 entries the first draw holds at most 60 rows, each later task adds at
+ *  most 60, every row follows, and the median time to the first rows of three runs is at most
+ *  1000 ms. */
+async function rowsInChunks() {
+  for (const n of [100, 300]) {
+    const at = '136 (rows in chunks): ' + n + ' entries: ';
+    const times = [];
+    for (let run = 0; run < 3; run++) {
+      const { ctx, page, d } = await fresh({ width: 360, height: 640 });
+      try {
+        await page.evaluateOnNewDocument(() => {
+          const seen = (window.__rowDraws = []);
+          new MutationObserver(() => {
+            const rows = document.querySelectorAll('.lrow').length;
+            if (rows && rows !== seen[seen.length - 1]?.rows)
+              seen.push({ rows, at: performance.now() });
+          }).observe(document, { childList: true, subtree: true });
+        });
+        await d.open(SHOP, { as: 'gm1', entries: n });
+        ok(
+          await waitIn(
+            page,
+            (want) =>
+              document.querySelectorAll('.lrow').length === want &&
+              !document.querySelector('.lrows[data-drawing]'),
+            n
+          ),
+          at + 'not every row drew'
+        );
+        const draws = await page.evaluate(() => window.__rowDraws);
+        ok(draws[0]?.rows <= 60, at + 'the first draw holds ' + draws[0]?.rows + ' rows');
+        ok(
+          draws.every((x, i) => i === 0 || x.rows - draws[i - 1].rows <= 60),
+          at + 'a task added more than 60 rows - ' + draws.map((x) => x.rows).join(', ')
+        );
+        times.push(draws[0]?.at ?? Infinity);
+      } finally {
+        await ctx.close();
+      }
+    }
+    const median = [...times].sort((a, b) => a - b)[1];
+    fs.writeSync(1, '  first rows: ' + n + ' entries, median ' + median.toFixed(0) + ' ms\n');
+    ok(median <= 1000, at + 'the first rows took a median of ' + median.toFixed(0) + ' ms');
+  }
+}
+
+/** 137. An edit keeps the focus on its row (docs/specs/FEATURES.md, "Consistency rules", rule
+ *  20): Enter in the list name, a typed position, and «Вернуть» after one removal and after a
+ *  removal of the selection. */
+async function focusAfterListEdits() {
+  const at = '137 (focus after list edits): ';
+  const { ctx, page, d } = await fresh({ width: 1180, height: 900 });
+  const focused = () =>
+    page.evaluate(() => ({
+      cls: document.activeElement?.className ?? '',
+      tag: document.activeElement?.tagName ?? '',
+      row: document.activeElement?.closest('.lrow')?.getAttribute('data-index') ?? null
+    }));
+  const onRow = (index) =>
+    waitIn(
+      page,
+      (i) =>
+        document.activeElement?.matches('button.row-main') &&
+        document.activeElement.closest('.lrow')?.getAttribute('data-index') === i,
+      String(index)
+    );
+  try {
+    await d.open(SHOP, { as: 'gm1' });
+    ok(await waitIn(page, () => !!document.querySelector('.lrow')), at + 'no rows');
+
+    await page.focus('textarea.titleinput');
+    await page.keyboard.press('Enter');
+    let got = await focused();
+    ok(got.tag === 'TEXTAREA', at + 'Enter left the name field - ' + JSON.stringify(got));
+
+    await page.click('.lrow[data-index="3"] .lrow-n');
+    await page.keyboard.down('Control');
+    await page.keyboard.press('a');
+    await page.keyboard.up('Control');
+    await page.keyboard.type('2');
+    await page.keyboard.press('Enter');
+    await d.settle();
+    got = await focused();
+    ok(
+      got.cls === 'lrow-n' || String(got.cls).split(' ').includes('lrow-n'),
+      at + 'the position left its field - ' + JSON.stringify(got)
+    );
+    ok(got.row === '1', at + 'the focus is not on the moved row - ' + JSON.stringify(got));
+
+    /* A focus the reader moved away from the typed position stays where it went. */
+    const typePosition = async (index, n) => {
+      await page.click('.lrow[data-index="' + index + '"] .lrow-n');
+      await page.keyboard.down('Control');
+      await page.keyboard.press('a');
+      await page.keyboard.up('Control');
+      await page.keyboard.type(n);
+    };
+    await typePosition(3, '2');
+    await page.click('.lrow[data-index="5"] input[data-gold]');
+    await d.settle();
+    ok(
+      await page.evaluate(() =>
+        document.activeElement?.matches('.lrow[data-index="5"] input[data-gold]')
+      ),
+      at + 'a click on a price lost the focus - ' + JSON.stringify(await focused())
+    );
+
+    await typePosition(4, '3');
+    await page.keyboard.press('Tab');
+    await d.settle();
+    ok(await onRow(2), at + 'Tab lost the focus - ' + JSON.stringify(await focused()));
+
+    const scepter = await page.evaluate(
+      () =>
+        document
+          .querySelector('[aria-label="Ещё: Скипетр"]')
+          ?.closest('.lrow')
+          ?.getAttribute('data-index') ?? null
+    );
+    ok(scepter !== null, at + 'no row of «Скипетр»');
+    await d.press('Ещё: Скипетр');
+    await d.press('Убрать из списка');
+    await d.press('Вернуть');
+    ok(
+      await onRow(scepter),
+      at + '«Вернуть» did not focus the row - ' + JSON.stringify(await focused())
+    );
+
+    await d.click('Выбрать');
+    await page.click('.lrow[data-index="2"] .lrow-pick input');
+    await d.press('Удалить (1)');
+    await d.press('Вернуть');
+    ok(
+      await onRow(2),
+      at +
+        '«Вернуть» after the selection did not focus the row - ' +
+        JSON.stringify(await focused())
+    );
+  } finally {
+    await ctx.close();
+  }
+}
+
+/** 138. The question «Сообщить владельцу списка...» on a phone (docs/specs/FEATURES.md,
+ *  "Purchase requests: the send"): at 360 and 320, RU and EN, «Сообщить» is at least 88 px wide
+ *  and whole, the checkbox line is whole, the bar stays in the window and the toast above it. */
+async function notifyQuestionOnPhone() {
+  for (const width of [360, 320]) {
+    for (const lang of ['ru', 'en']) {
+      const at = '138 (the question on a phone): ' + width + ' ' + lang + ': ';
+      const { ctx, page, d } = await fresh({ width, height: 640 });
+      try {
+        await d.open('#/s/player-token-1', { as: 'gm2' });
+        ok(
+          await waitIn(page, () => !!document.querySelector('button.selmode')),
+          at + 'no rows'
+        );
+        if (lang === 'en') await d.click('EN');
+        await page.click('button.selmode');
+        await d.settle();
+        await page.click('[data-row="ci1"] .selbox input');
+        await page.click('[data-row="cc1"] .selbox input');
+        await page.click('.selbarwrap .seldrop > .btn');
+        ok(
+          await waitIn(page, () => !!document.querySelector('dialog[open] .pickchips .lrow')),
+          at + 'no add sheet'
+        );
+        await page.click('dialog[open] .pickchips .lrow');
+        ok(
+          await waitIn(
+            page,
+            () =>
+              document.querySelector('dialog[open] .sheet-foot button.primary')?.disabled ===
+              false
+          ),
+          at + '«Добавить» did not turn on'
+        );
+        await page.click('dialog[open] .sheet-foot button.primary');
+        ok(await waitIn(page, () => !!document.querySelector('.notifyq')), at + 'no question');
+        await new Promise((r) => setTimeout(r, 300));
+        const m = await page.evaluate(() => {
+          const q = document.querySelector('.notifyq');
+          const yes = q.querySelector('button');
+          const label = q.querySelector('label');
+          const bar = document.querySelector('.selbarwrap').getBoundingClientRect();
+          const toast = document.querySelector('.toast.page:popover-open');
+          return {
+            yes: yes.getBoundingClientRect().width,
+            yesCut: yes.scrollWidth - yes.clientWidth,
+            labelCut: label.scrollWidth - label.clientWidth,
+            labelRight: label.getBoundingClientRect().right,
+            bar: bar.height,
+            barTop: bar.top,
+            toast: toast ? toast.getBoundingClientRect().bottom : null,
+            sideways: document.documentElement.scrollWidth > innerWidth
+          };
+        });
+        const json = JSON.stringify(m);
+        ok(m.yes >= 88 && m.yesCut <= 0, at + '«Сообщить» is cut or narrow - ' + json);
+        ok(m.labelCut <= 0 && m.labelRight <= width, at + 'the checkbox line is cut - ' + json);
+        ok(m.bar < 640 && !m.sideways, at + 'the bar leaves the window - ' + json);
+        ok(
+          m.toast !== null && m.toast <= m.barTop + 0.5,
+          at + 'the toast covers the bar - ' + json
+        );
+      } finally {
+        await ctx.close();
+      }
+    }
+  }
+}
+
+/** 139. The shared head and the idle toast region (docs/specs/FEATURES.md, "Lists" and
+ *  "Chrome"): a 200-character name takes three lines and an ellipsis at 360 and at most three at 1180, a GM link
+ *  says so, and the idle toast stays in the tree, draws nothing and is off under print. */
+async function sharedHeadAndIdleRegion() {
+  for (const width of [360, 1180]) {
+    const at = '139 (the shared head and the idle region): ' + width + ': ';
+    const { ctx, page, d } = await fresh({ width, height: 720 });
+    try {
+      await d.open('#/s/gm-token-1');
+      ok(
+        await waitIn(page, () => !!document.querySelector('.said[data-live="live"]')),
+        at + 'the share topic did not join'
+      );
+      await d.fake('play', SHOP_ID, {
+        name: 'Лавка кузнеца у старого моста '.repeat(7).slice(0, 200)
+      });
+      ok(
+        await waitIn(page, () => document.querySelector('.shhead h1').textContent.length > 150),
+        at + 'the long name did not draw'
+      );
+      const m = await page.evaluate(() => {
+        const h = document.querySelector('.shhead .page-h');
+        const toast = document.querySelector('.toast.page');
+        const box = toast.getBoundingClientRect();
+        return {
+          lines: h.clientHeight / parseFloat(getComputedStyle(h).lineHeight),
+          cut: h.scrollHeight > h.clientHeight,
+          gm: document.querySelector('.gmline')?.textContent.trim() ?? '',
+          role: toast.getAttribute('role'),
+          display: getComputedStyle(toast).display,
+          w: box.width,
+          h: box.height
+        };
+      });
+      const json = JSON.stringify(m);
+      ok(
+        width === 360 ? m.lines > 2.5 && m.lines < 3.5 && m.cut : m.lines < 3.5,
+        at + 'the name does not take its lines - ' + json
+      );
+      ok(m.gm === 'Ссылка мастера: видны заметки мастера', at + 'no GM line - ' + json);
+      ok(
+        m.role === 'status' && m.display !== 'none' && m.w <= 1 && m.h <= 1,
+        at + 'the idle toast is out of the tree or draws - ' + json
+      );
+      await page.emulateMediaType('print');
+      ok(
+        (await page.evaluate(
+          () => getComputedStyle(document.querySelector('.toast.page')).display
+        )) === 'none',
+        at + 'the idle toast prints'
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+}
+
+/** 140. A field draws the ring of every other control, also under forced colors
+ *  (docs/specs/FEATURES.md, "Chrome"): at rest no outline and a `--field-line` border; focused a
+ *  2 px solid outline, gold or the die's color. A number box and a quantity group draw it for the
+ *  input inside. A stepper button's ring stays inside the box, and a disabled one has the one
+ *  disabled opacity. */
+async function fieldRing() {
+  /* [route or inventory state id, signed in as, the field, the box that draws the ring,
+     the border side at rest, color] */
+  const rows = [
+    ['#/search', null, 'input[type=search]'],
+    ['#/roll/std', null, '.numbox input', '.numbox'],
+    ['#/roll/alt', null, '.numbox.hope input', '.numbox.hope', 'Top', '--hope'],
+    ['#/homebrew/hb_emberaxeaaaaaaaa', 'gm1', 'main input[type=text]'],
+    ['#/homebrew/hb_emberaxeaaaaaaaa', 'gm1', 'main textarea'],
+    ['#/homebrew/hb_emberaxeaaaaaaaa', 'gm1', 'main select'],
+    [SHOP, 'gm1', '.titleinput'],
+    [SHOP, 'gm1', '.lrow-n', null, null],
+    [SHOP, 'gm1', '.lrow-meta input'],
+    ['#/account', 'gm1', '#display-home'],
+    [
+      LIST_A_ID + ' ~ compact, selecting as gm4',
+      null,
+      '.lrow-take .qgroup input',
+      '.lrow-take .qgroup'
+    ]
+  ];
+  for (const forced of ['none', 'active']) {
+    for (const [route, as, field, box, side = 'Top', gold = '--gold'] of rows) {
+      const at = '140 (the field ring): ' + route + ' ' + field + ' forced ' + forced + ': ';
+      const state = route.includes(' ~ ');
+      const { ctx, page, d } = state
+        ? await openState(route, 1180, 900, 'ru')
+        : await fresh({ width: 1180, height: 900 });
+      try {
+        await page.emulateMediaFeatures([
+          { name: 'prefers-reduced-motion', value: 'reduce' },
+          { name: 'forced-colors', value: forced }
+        ]);
+        if (!state) await d.open(route, as ? { as } : undefined);
+        ok(await waitIn(page, (s) => !!document.querySelector(s), field), at + 'no such field');
+        await d.settle();
+        const read = () =>
+          page.evaluate(
+            (sel, edge, token) => {
+              const el = document.querySelector(sel);
+              const probe = document.body.appendChild(document.createElement('i'));
+              const color = (name) => {
+                probe.style.color = 'var(' + name + ')';
+                return getComputedStyle(probe).color;
+              };
+              const s = getComputedStyle(el);
+              const res = {
+                style: s.outlineStyle,
+                width: s.outlineWidth,
+                color: s.outlineColor,
+                border: edge ? s['border' + edge + 'Color'] : null,
+                line: color('--field-line'),
+                ring: color(token)
+              };
+              probe.remove();
+              return res;
+            },
+            box ?? field,
+            side,
+            gold
+          );
+        await page.evaluate(() => document.activeElement?.blur());
+        const rest = await read();
+        ok(rest.style === 'none', at + 'an outline at rest - ' + JSON.stringify(rest));
+        if (side && forced === 'none')
+          ok(rest.border === rest.line, at + 'the border is not --field-line - ' + rest.border);
+        await page.keyboard.press('Tab');
+        await page.focus(field);
+        await d.settle();
+        const on = await read();
+        ok(
+          on.style === 'solid' && on.width === '2px',
+          at + 'no 2 px ring - ' + JSON.stringify(on)
+        );
+        if (forced === 'none')
+          ok(on.color === on.ring, at + 'the ring color - ' + JSON.stringify(on));
+      } finally {
+        await ctx.close();
+      }
+    }
+  }
+  const { ctx, page, d } = await fresh({ width: 1180, height: 900 });
+  try {
+    await d.open('#/roll/std');
+    ok(await waitIn(page, () => !!document.querySelector('.numbox input')), '140: no stepper');
+    await page.focus('.numbox input');
+    await page.keyboard.press('Tab');
+    const step = await page.evaluate(() => {
+      const el = document.activeElement;
+      const off = document.querySelector('.numbox button:disabled');
+      return {
+        onButton: !!el?.matches('.numbox button'),
+        offset: getComputedStyle(el).outlineOffset,
+        off: off ? getComputedStyle(off).opacity : null
+      };
+    });
+    ok(
+      step.onButton && step.offset === '-2px' && step.off === '0.5',
+      '140 (the field ring): the stepper buttons - ' + JSON.stringify(step)
+    );
+  } finally {
+    await ctx.close();
+  }
+}
+
+/** 141. The add sheet and its toast with motion on (docs/specs/FEATURES.md, "Purchase requests:
+ *  the send"): the focus stays in the sheet, then off `body`; the toast slides in inside the
+ *  window and nothing scrolls sideways. */
+async function addSheetWithMotion() {
+  const at = '141 (the add sheet with motion on): ';
+  const { ctx, page, d } = await fresh({ width: 360, height: 640 });
+  try {
+    await d.open('#/s/player-token-1', { as: 'gm2' });
+    await waitIn(page, bodyHas, 'Лавка кузнеца');
+    await d.accountLists(manyLists(7));
+    await page.emulateMediaFeatures([
+      { name: 'prefers-reduced-motion', value: 'no-preference' }
+    ]);
+    await d.tick('Первоклассный Спальный Мешок');
+    await d.tick('Скипетр');
+    await d.press('В список');
+    await d.settle();
+    await d.press('Список 3');
+    ok(
+      await waitIn(page, () => !!document.querySelector('dialog[open] .sum:is(div)')),
+      at + 'no summary after the tap'
+    );
+    await d.settle();
+    const sheet = await page.evaluate(() => ({
+      inside: !!document.activeElement?.closest('dialog[open]'),
+      sideways: document.documentElement.scrollWidth > innerWidth
+    }));
+    ok(sheet.inside && !sheet.sideways, at + 'the sheet - ' + JSON.stringify(sheet));
+    await d.press('Добавить');
+    ok(
+      await waitIn(page, () => !!document.querySelector('.toast.page:popover-open')),
+      at + 'no toast'
+    );
+    await new Promise((r) => setTimeout(r, 400));
+    await d.settle();
+    const m = await page.evaluate(() => {
+      const toast = document.querySelector('.toast.page:popover-open');
+      const box = toast?.getBoundingClientRect();
+      return {
+        duration: toast ? getComputedStyle(toast).animationDuration : null,
+        inside:
+          !!box &&
+          box.left >= 0 &&
+          box.right <= innerWidth &&
+          box.top >= 0 &&
+          box.bottom <= innerHeight,
+        sideways: document.documentElement.scrollWidth > innerWidth,
+        onBody: document.activeElement === document.body
+      };
+    });
+    ok(
+      m.duration === '0.2s' && m.inside && !m.sideways && !m.onBody,
+      at + 'the toast - ' + JSON.stringify(m)
+    );
+  } finally {
+    await ctx.close();
+  }
+}
+
+/** 142. The header at 200 % zoom on a 360 px phone, a 180 px window (docs/specs/FEATURES.md,
+ *  "Chrome"): every control is inside the window; at 360 the three jobs share one row. */
+async function headerAtZoom() {
+  for (const lang of ['ru', 'en']) {
+    for (const as of [null, 'gm1']) {
+      for (const [width, height] of [
+        [180, 320],
+        [360, 640]
+      ]) {
+        const at = '142 (the header at 200% zoom): ' + width + ' ' + lang + ' ' + as + ': ';
+        const { ctx, page, d } = await fresh({ width, height, lang });
+        try {
+          await d.open('#/roll/std', as ? { as } : undefined);
+          ok(await waitIn(page, () => !!document.querySelector('nav.tabs a')), at + 'no jobs');
+          await d.settle();
+          const m = await page.evaluate(() => {
+            const tabs = document.querySelector('nav.tabs');
+            const out = [...document.querySelectorAll('.topbar a, .topbar button')]
+              .map((el) => [el.textContent.trim(), el.getBoundingClientRect()])
+              .filter(
+                ([, r]) =>
+                  r.width > 0 &&
+                  (r.left < -0.5 ||
+                    r.right > innerWidth + 0.5 ||
+                    r.top < -0.5 ||
+                    r.bottom > innerHeight + 0.5)
+              )
+              .map(([name, r]) => name + ' ' + Math.round(r.left) + '-' + Math.round(r.right));
+            return {
+              out,
+              cut: tabs.scrollWidth - tabs.clientWidth,
+              head: document.querySelector('.topbar').getBoundingClientRect().height,
+              rows: new Set([...tabs.querySelectorAll('a')].map((a) => a.offsetTop)).size,
+              window: innerHeight
+            };
+          });
+          const json = JSON.stringify(m);
+          if (width === 180) {
+            ok(m.out.length === 0, at + 'a control leaves the window - ' + json);
+            ok(m.cut <= 0, at + 'the jobs are cut - ' + json);
+            ok(m.head < m.window, at + 'the header fills the window - ' + json);
+          } else ok(m.rows === 1, at + 'the jobs do not share one row - ' + json);
+        } finally {
+          await ctx.close();
+        }
+      }
+    }
+  }
+}
+
 const CASES = [
   ['1 (new list from the card)', newListFromCard],
   ['2 (selection bar)', newListFromBar],
@@ -13098,7 +13591,14 @@ const CASES = [
   ['132 (the note group)', noteGroup],
   ['133 (the owner row notes and rail)', ownerRowNotes],
   ['134 (the add sheet keeps its summary in view)', addSheetSummaryInView],
-  ['135 (the 404 page)', notFoundPage]
+  ['135 (the 404 page)', notFoundPage],
+  ['136 (rows in chunks)', rowsInChunks],
+  ['137 (focus after list edits)', focusAfterListEdits],
+  ['138 (the question on a phone)', notifyQuestionOnPhone],
+  ['139 (the shared head and the idle region)', sharedHeadAndIdleRegion],
+  ['140 (a field draws the focus ring)', fieldRing],
+  ['141 (the add sheet with motion on)', addSheetWithMotion],
+  ['142 (the header at 200% zoom)', headerAtZoom]
 ];
 
 /* `--only=<text>` keeps the cases whose label holds the text, as `golden.js` narrows its states. */

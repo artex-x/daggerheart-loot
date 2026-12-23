@@ -3,7 +3,7 @@
 # why: «Броня» and Ранг «2»: «0 из 10», «Ничего не найдено» and «Сбросить всё», no rows and no «Выбрать все»
 
 ## ru :: tree
-RootWebArea "Генератор лута Daggerheart" [url=/s/player-token-1/f_kind-armor.tier-2?v=<v>]
+RootWebArea "Лавка кузнеца - Генератор лута Daggerheart" [url=/s/player-token-1/f_kind-armor.tier-2?v=<v>]
   dialog "Фильтры" [modal=true]
     heading "Фильтры · 2" [level=2]
     button "Ссылка на фильтры"
@@ -25,6 +25,7 @@ RootWebArea "Генератор лута Daggerheart" [url=/s/player-token-1/f_k
     button "Уникальные" [pressed=false]
     button "Сбросить"
     button "Показать 0"
+    status ""
 
 ## ru :: controls
 1
@@ -80,7 +81,7 @@ daggerheart.com
 Фильтры · 2
 
 ## en :: tree
-RootWebArea "Daggerheart Loot Generator" [url=/en/s/player-token-1/f_kind-armor.tier-2?v=<v>]
+RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/player-token-1/f_kind-armor.tier-2?v=<v>]
   dialog "Filters" [modal=true]
     heading "Filters · 2" [level=2]
     button "Filter link"
@@ -102,6 +103,7 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/s/player-token-1/f_kind-armor.
     button "Unique" [pressed=false]
     button "Reset"
     button "Show 0"
+    status ""
 
 ## en :: controls
 1

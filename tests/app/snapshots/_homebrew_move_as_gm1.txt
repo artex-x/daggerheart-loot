@@ -19,6 +19,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       option "Холодное оружие" [selected=false]
     button "Отмена"
     button "Переместить"
+    status ""
 
 ## ru :: controls
 API
@@ -80,6 +81,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
       option "Blades" [selected=false]
     button "Cancel"
     button "Move"
+    status ""
 
 ## en :: controls
 AI assistants

@@ -255,7 +255,7 @@ describe('the whole-table supplements over the real data', () => {
 
   it('opens the card of a rolled head and finds its other tiers there', async () => {
     await typed('#/roll/arazo', '7');
-    await userEvent.click(screen.getAllByRole('button', { name: 'Открыть карточку' })[0]!);
+    await userEvent.click(screen.getAllByRole('button', { name: /^Открыть карточку: / })[0]!);
     const dialog = screen.getByRole('dialog');
     for (const name of [
       'Улучшенный Лук из Эльфийских Волос',
@@ -446,7 +446,7 @@ describe('the record over the page', () => {
     render(App, { env: at('#/roll/wondrous', { random: lands(5, 20) }) });
     await userEvent.click(screen.getByRole('button', { name: 'Бросить d20' }));
     /* The picture is the way in, as it is in the live app. */
-    await userEvent.click(screen.getAllByRole('button', { name: 'Открыть карточку' })[0]!);
+    await userEvent.click(screen.getAllByRole('button', { name: /^Открыть карточку: / })[0]!);
   };
 
   it('opens the record without leaving the page behind it', async () => {

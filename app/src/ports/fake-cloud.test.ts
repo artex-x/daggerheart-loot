@@ -973,6 +973,20 @@ describe('installFakeCloud', () => {
     }
   });
 
+  it('fills the first list to ?entries= catalog entries and raises the limit', async () => {
+    const port = installFakeCloud('?as=gm1&entries=300');
+    const read = await port.lists.rows([uuid(101)]);
+    const keys = (read.ok ? read.lists[0]!.list_entries : []).map((e) => e.item_key);
+    expect(keys).toHaveLength(300);
+    expect(new Set(keys).size).toBe(300);
+    const listed = await port.lists.list();
+    expect(listed.ok && listed.entryLimit).toBe(300);
+    for (const bad of ['0', '1001', '2.5', 'x']) {
+      const plain = await installFakeCloud('?as=gm1&entries=' + bad).lists.rows([uuid(101)]);
+      expect(plain.ok && plain.lists[0]!.list_entries).toHaveLength(10);
+    }
+  });
+
   it('gives the first source ?sections= more sections with ?items=, and ignores it alone or out of range', async () => {
     const read = await installFakeCloud('?as=gm1&items=66&sections=20').homebrew.load();
     if (!read.ok) throw new Error('The fake did not read.');

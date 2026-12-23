@@ -1,6 +1,6 @@
 # #/homebrew/new ~ armour as gm1
 # route: #/homebrew/new
-# why: «Снаряжение» and «Броня»: «Ранг» * 1-4, «Показатель брони» *, the caption «Пороги урона» * over two labeled boxes «Порог Ощутимого урона» and «Порог Тяжёлого урона»
+# why: «Снаряжение» and «Броня»: «Ранг» * 1-4, «Показатель брони» *, the caption «Пороги урона» * over two labeled boxes «Порог Ощутимого урона» and «Порог Тяжелого урона»
 # as: gm1
 
 ## ru :: tree
@@ -60,8 +60,8 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
         textbox "Показатель брони" [multiline=false readonly=false required=true]
         StaticText "Порог Ощутимого урона"
         textbox "Порог Ощутимого урона" [multiline=false readonly=false required=true]
-        StaticText "Порог Тяжёлого урона"
-        textbox "Порог Тяжёлого урона" [multiline=false readonly=false required=true]
+        StaticText "Порог Тяжелого урона"
+        textbox "Порог Тяжелого урона" [multiline=false readonly=false required=true]
       region "Где лежит"
         heading "Где лежит" [level=2]
         StaticText "Источник"
@@ -86,6 +86,7 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 1
@@ -218,6 +219,7 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 1

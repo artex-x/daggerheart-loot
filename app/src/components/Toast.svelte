@@ -16,9 +16,10 @@
      styles this component's own `.toast` rule below undoes.
 
      The element stays mounted whether or not a toast is showing - `hidePopover`
-     needs it to exist - and always sets its `role` and `aria-live`. An idle popover is
-     `display: none` and leaves the accessibility tree; a test that means "a shown toast"
-     reads `.toast:popover-open`.
+     needs it to exist - and always sets its `role` and `aria-live`. An idle popover stays in
+     the accessibility tree as a clipped 1px box, so a screen reader hears its first message;
+     it draws `said` while no toast shows. A test that means "a shown toast" reads
+     `.toast:popover-open`.
 
      jsdom (v30) applies the UA default `[popover]:not(:popover-open){display:
      none}` from CSS alone, but implements neither `showPopover`/`hidePopover`
@@ -35,9 +36,11 @@
     app: AppState;
     /** The copy `RecordModal` draws inside its dialog. */
     inDialog?: boolean;
+    /** Text the region says with no toast on screen. */
+    said?: string;
   }
 
-  const { app, inDialog = false }: Props = $props();
+  const { app, inDialog = false, said = '' }: Props = $props();
 
   const toast = $derived(app.dialogOpen === inDialog ? app.toast : null);
 
@@ -226,6 +229,8 @@
     {:else if toast.action}
       <button type="button" class="toast-act" onclick={runAction}>{toast.action.label}</button>
     {/if}
+  {:else}
+    {said}
   {/if}
 </div>
 
@@ -258,6 +263,22 @@
     z-index: 200;
     animation: toastIn 0.2s ease both;
     overflow-wrap: anywhere;
+  }
+
+  /* Idle, the box stays in the accessibility tree and draws nothing. No animation, so the
+     rise plays again at each show. */
+  .toast:not(:popover-open) {
+    display: block;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    box-shadow: none;
+    animation: none;
+    pointer-events: none;
   }
 
   /* The page's toast floats above the selection bar, the editor's bottom bar and the print

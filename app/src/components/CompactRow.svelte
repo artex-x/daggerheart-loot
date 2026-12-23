@@ -173,7 +173,7 @@
     height: 16px;
     padding: 0 3px;
     border-radius: 0 6px 0 0;
-    background: rgb(14 12 21 / 88%);
+    background: var(--over-art);
     color: var(--txt);
     font: 600 var(--t-label) / 16px var(--ui);
     font-variant-numeric: tabular-nums;
@@ -276,7 +276,7 @@
     width: 42px;
     height: 44px;
     padding: 0;
-    border: 1px solid var(--line2);
+    border: 1px solid var(--field-line);
     border-radius: 8px;
     background: var(--bg2);
     color: var(--txt);
@@ -295,8 +295,8 @@
   }
 
   .crow > :global(.cqf:focus) {
-    outline: none;
     border-color: var(--gold);
+    outline-offset: 0;
   }
 
   /* 16 px: a smaller field makes iOS zoom the page on focus (as `RollSelect.svelte`). */

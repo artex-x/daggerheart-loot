@@ -286,7 +286,7 @@
   }
 
   .tool:disabled {
-    opacity: 0.45;
+    opacity: var(--disabled-opacity);
     cursor: default;
   }
 
@@ -320,7 +320,7 @@
      rules are Markup.svelte's, under `mdtext`. */
   .pane {
     padding: 10px 14px;
-    border: 1px solid var(--line2);
+    border: 1px solid var(--field-line);
     border-radius: var(--r-sm);
     background: var(--bg2);
     color: var(--txt-soft);

@@ -40,15 +40,15 @@ RootWebArea "Vault of Ages - Генератор лута Daggerheart" [url=/roll
     heading "Бросок 1" [level=2]
     status ""
       StaticText "Благословенный Нож Шеф-Повара"
-    button "Открыть карточку"
+    button "Открыть карточку: Благословенный Нож Шеф-Повара"
     StaticText "1"
     ... StaticText x10 of 14 same-shape siblings elided
     link "Благословенный Нож Шеф-Повара" [description=Открыть страницу url=/i/voa1_t1a]
     StaticText " 0"
     StaticText "Еда, приготовленная этим ножом, всегда вкусна и готовится вдвое ..." [namelen=199 namehash=ce51a101]
-    button "В список" [expanded=false]
-    button "Поделиться"
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Благословенный Нож Шеф-Повара" [expanded=false]
+    button "Поделиться: Благословенный Нож Шеф-Повара"
+    button "Ещё: Благословенный Нож Шеф-Повара" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -57,6 +57,7 @@ RootWebArea "Vault of Ages - Генератор лута Daggerheart" [url=/roll
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 ?Об этой книге
@@ -69,10 +70,10 @@ daggerheart.com
 Благословенный Нож Шеф-Повара
 Бросить 1-30
 Бросок
-В список
+В список: Благословенный Нож Шеф-Повара
 Войти
 Вся база
-Ещё
+Ещё: Благословенный Нож Шеф-Повара
 ИИ-ассистенты
 К содержимому
 Конфиденциальность
@@ -81,8 +82,8 @@ daggerheart.com
 На единицу меньше
 Обычные правила
 Открывать при запуске
-Открыть карточку
-Поделиться
+Открыть карточку: Благословенный Нож Шеф-Повара
+Поделиться: Благословенный Нож Шеф-Повара
 Поиск
 Раздел книги
 Результат броска
@@ -128,15 +129,15 @@ RootWebArea "Vault of Ages - Daggerheart Loot Generator" [url=/en/roll/vault_of_
     heading "Roll 1" [level=2]
     status ""
       StaticText "Blessed Chef's Knife"
-    button "Open card"
+    button "Open card: Blessed Chef's Knife"
     StaticText "1"
     ... StaticText x10 of 14 same-shape siblings elided
     link "Blessed Chef's Knife" [description=Open page url=/i/en/voa1_t1a]
     StaticText " 0"
     StaticText "Food prepared by this knife is always delicious and prepared at ..." [namelen=178 namehash=fceb0968]
-    button "Add to list" [expanded=false]
-    button "Share"
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Blessed Chef's Knife" [expanded=false]
+    button "Share: Blessed Chef's Knife"
+    button "More: Blessed Chef's Knife" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -145,21 +146,22 @@ RootWebArea "Vault of Ages - Daggerheart Loot Generator" [url=/en/roll/vault_of_
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 ?About this book
 AI assistants
 API
-Add to list
+Add to list: Blessed Chef's Knife
 Alternate tables
 Blessed Chef's Knife
 EN
 Install as an app
 LootDaggerheart
-More
+More: Blessed Chef's Knife
 One higher
 One lower
-Open card
+Open card: Blessed Chef's Knife
 Open on start
 Privacy
 RU
@@ -168,7 +170,7 @@ Roll 1-30
 Roll result
 Search
 Section
-Share
+Share: Blessed Chef's Knife
 Sign in
 Skip to content
 Standard rules

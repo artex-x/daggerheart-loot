@@ -67,6 +67,7 @@
       type="button"
       class:on={o.value === value}
       aria-pressed={o.value === value}
+      aria-label={o.filled ? o.label + o.filled : undefined}
       onclick={() => {
         onchange(o.value === value && none !== undefined ? none : o.value);
       }}

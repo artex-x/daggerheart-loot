@@ -44,25 +44,25 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "Источник все 16 книг, без сеттингов" [expanded=false]
     heading "Бросок: 5 предметов" [level=2]
     status ""
-      StaticText "Драконий Клык, Улучшенный Мешочек с Песком, Одеяние Посланника, ..." [namelen=106 namehash=23930519]
+      StaticText "Драконий Клык, Улучшенный Мешочек с Песком, Одеяние Посланника, ..." [namelen=102 namehash=f01e6e35]
     link "Драконий Клык" [description=Открыть страницу url=/i/dve14]
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Драконий Клык" [expanded=false]
+    button "Ещё: Драконий Клык" [expanded=false haspopup=menu]
     link "Улучшенный Мешочек с Песком" [description=Открыть страницу url=/i/ph62]
     ... button x2 of 6 same-shape siblings elided
-    button "Ещё" [expanded=false haspopup=menu]
+    button "Ещё: Улучшенный Мешочек с Песком" [expanded=false haspopup=menu]
     link "Одеяние Посланника" [description=Открыть страницу url=/i/voa2_t2c]
-    button "Ещё" [expanded=false haspopup=menu]
-    link "Сапоги Первопроходца" [description=Открыть страницу url=/i/cm77]
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
-    button "Открыть карточку"
+    button "Ещё: Одеяние Посланника" [expanded=false haspopup=menu]
+    link "Седло Укротителя" [description=Открыть страницу url=/i/cm75]
+    button "В список: Седло Укротителя" [expanded=false]
+    button "Ещё: Седло Укротителя" [expanded=false haspopup=menu]
+    button "Открыть карточку: Оберег Мореплавателя"
     StaticText "WONDROUS ENVIRONMENTS"
     link "Оберег Мореплавателя" [description=Открыть страницу url=/i/w78]
     StaticText "Этот символ переносится на корпус лодки при прикосновении к её б..." [namelen=156 namehash=77bf97d6]
-    button "Перебросить"
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
+    button "Перебросить: Оберег Мореплавателя"
+    button "В список: Оберег Мореплавателя" [expanded=false]
+    button "Ещё: Оберег Мореплавателя" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -71,6 +71,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 1
@@ -88,7 +89,11 @@ daggerheart.com
 Броня: На единицу меньше
 Бросить
 Бросок
-В список
+В список: Драконий Клык
+В список: Оберег Мореплавателя
+В список: Одеяние Посланника
+В список: Седло Укротителя
+В список: Улучшенный Мешочек с Песком
 Войти
 Все
 Все в список
@@ -98,7 +103,11 @@ daggerheart.com
 Вторичное оружие: На единицу меньше
 Дополнения
 Драконий Клык
-Ещё
+Ещё: Драконий Клык
+Ещё: Оберег Мореплавателя
+Ещё: Одеяние Посланника
+Ещё: Седло Укротителя
+Ещё: Улучшенный Мешочек с Песком
 ИИ-ассистенты
 Источниквсе 16 книг, без сеттингов
 К содержимому
@@ -112,8 +121,16 @@ daggerheart.com
 Основное оружие: На единицу больше
 Основное оружие: На единицу меньше
 Открывать при запуске
-Открыть карточку
-Перебросить
+Открыть карточку: Драконий Клык
+Открыть карточку: Оберег Мореплавателя
+Открыть карточку: Одеяние Посланника
+Открыть карточку: Седло Укротителя
+Открыть карточку: Улучшенный Мешочек с Песком
+Перебросить: Драконий Клык
+Перебросить: Оберег Мореплавателя
+Перебросить: Одеяние Посланника
+Перебросить: Седло Укротителя
+Перебросить: Улучшенный Мешочек с Песком
 По типам
 Поиск
 Предметы
@@ -123,7 +140,7 @@ daggerheart.com
 Расходники
 Расходники: На единицу больше
 Расходники: На единицу меньше
-Сапоги Первопроходца
+Седло Укротителя
 Скопировать все
 Таблицы
 Улучшенный Мешочек с Песком
@@ -172,25 +189,25 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "Source all 16 books, no frames" [expanded=false]
     heading "Roll: 5 items" [level=2]
     status ""
-      StaticText "Draketooth, Improved Sand Pouch, Envoy's Attire, Pathfinder's Bo..." [namelen=84 namehash=83faa09c]
+      StaticText "Draketooth, Improved Sand Pouch, Envoy's Attire, Waytamer Saddle..." [namelen=81 namehash=57fd48a3]
     link "Draketooth" [description=Open page url=/i/en/dve14]
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Draketooth" [expanded=false]
+    button "More: Draketooth" [expanded=false haspopup=menu]
     link "Improved Sand Pouch" [description=Open page url=/i/en/ph62]
     ... button x2 of 6 same-shape siblings elided
-    button "More" [expanded=false haspopup=menu]
+    button "More: Improved Sand Pouch" [expanded=false haspopup=menu]
     link "Envoy's Attire" [description=Open page url=/i/en/voa2_t2c]
-    button "More" [expanded=false haspopup=menu]
-    link "Pathfinder's Boots" [description=Open page url=/i/en/cm77]
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
-    button "Open card"
+    button "More: Envoy's Attire" [expanded=false haspopup=menu]
+    link "Waytamer Saddle" [description=Open page url=/i/en/cm75]
+    button "Add to list: Waytamer Saddle" [expanded=false]
+    button "More: Waytamer Saddle" [expanded=false haspopup=menu]
+    button "Open card: Seaworthy Charm"
     StaticText "WONDROUS ENVIRONMENTS"
     link "Seaworthy Charm" [description=Open page url=/i/en/w78]
     StaticText "This symbol will transfer itself onto the body of a boat when pr..." [namelen=163 namehash=320db1d3]
-    button "Reroll"
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
+    button "Reroll: Seaworthy Charm"
+    button "Add to list: Seaworthy Charm" [expanded=false]
+    button "More: Seaworthy Charm" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -199,6 +216,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 1
@@ -207,7 +225,11 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
 4
 AI assistants
 API
-Add to list
+Add to list: Draketooth
+Add to list: Envoy's Attire
+Add to list: Improved Sand Pouch
+Add to list: Seaworthy Charm
+Add to list: Waytamer Saddle
 All
 All to a list
 Alternate tables
@@ -231,16 +253,27 @@ Items
 Items: One higher
 Items: One lower
 LootDaggerheart
-More
-Open card
+More: Draketooth
+More: Envoy's Attire
+More: Improved Sand Pouch
+More: Seaworthy Charm
+More: Waytamer Saddle
+Open card: Draketooth
+Open card: Envoy's Attire
+Open card: Improved Sand Pouch
+Open card: Seaworthy Charm
+Open card: Waytamer Saddle
 Open on start
-Pathfinder's Boots
 Primary weapon
 Primary weapon: One higher
 Primary weapon: One lower
 Privacy
 RU
-Reroll
+Reroll: Draketooth
+Reroll: Envoy's Attire
+Reroll: Improved Sand Pouch
+Reroll: Seaworthy Charm
+Reroll: Waytamer Saddle
 Roll
 Search
 Seaworthy Charm
@@ -254,5 +287,6 @@ Standard rules
 Supplements
 Tables
 Terms of use
+Waytamer Saddle
 Whole catalog
 daggerheart.com

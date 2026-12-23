@@ -30,8 +30,8 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     spinbutton "Кол-во: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=1 valuemax=99]
     button "2 Пронзительная Свирель ПРЕДМЕТ 7 мешков 5 горстей , Заметка" [expanded=true]
     spinbutton "Кол-во: Пронзительная Свирель" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
-    spinbutton "Позиция в списке" [value=2 valuetext=2 required=false valuemin=1 valuemax=7]
-    spinbutton "ЦЕНА" [value=750 valuetext=750 required=false valuemin=0 valuemax=99999]
+    spinbutton "Позиция в списке: Пронзительная Свирель" [value=2 valuetext=2 required=false valuemin=1 valuemax=7]
+    spinbutton "Цена: Пронзительная Свирель" [value=750 valuetext=750 required=false valuemin=0 valuemax=99999]
     ... button x5 of 9 same-shape siblings elided
     button "Ещё: Пронзительная Свирель" [expanded=false haspopup=menu]
     StaticText "ТОЛЬКО ДЛЯ МАСТЕРА"
@@ -52,6 +52,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 1 Первоклассный Спальный МешокПредмет Во время отдыха вы автомат... [namelen=87 namehash=d9eb177e]
@@ -85,12 +86,12 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Название списка
-Позиция в списке
+Позиция в списке: Пронзительная Свирель
 Поиск
 Таблицы
 Условия использования
 Установить как приложение
-Цена
+Цена: Пронзительная Свирель
 
 ## en :: tree
 RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-000000008001?as=gm4]
@@ -119,8 +120,8 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     spinbutton "Qty: Premium Bedroll" [valuetext= required=false valuemin=1 valuemax=99]
     button "2 Piper Whistle ITEM 7 bags 5 handfuls , Note" [expanded=true]
     spinbutton "Qty: Piper Whistle" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
-    spinbutton "Position in the list" [value=2 valuetext=2 required=false valuemin=1 valuemax=7]
-    spinbutton "PRICE" [value=750 valuetext=750 required=false valuemin=0 valuemax=99999]
+    spinbutton "Position in the list: Piper Whistle" [value=2 valuetext=2 required=false valuemin=1 valuemax=7]
+    spinbutton "Price: Piper Whistle" [value=750 valuetext=750 required=false valuemin=0 valuemax=99999]
     ... button x5 of 9 same-shape siblings elided
     button "More: Piper Whistle" [expanded=false haspopup=menu]
     StaticText "GM ONLY"
@@ -141,6 +142,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 1 Premium BedrollItem During downtime, you automatically clear a... [namelen=72 namehash=728ff125]
@@ -162,8 +164,8 @@ More
 More: Piper Whistle
 Note, filled
 Notes
-Position in the list
-Price
+Position in the list: Piper Whistle
+Price: Piper Whistle
 Privacy
 Qty: Alistair's Torch
 Qty: Arcane Cloak

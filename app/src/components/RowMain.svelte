@@ -48,6 +48,9 @@
     /** The stat parts draw as one cell each (`eqCells`); the table page's stat-column
      *  rule (docs/specs/FEATURES.md, "Tables and search") aligns them from 1440 px. */
     cols?: boolean | undefined;
+    /** The press is named by the name line alone, and described by the tags and stats: a
+     *  list row, where the whole text in the name buries the record. */
+    named?: boolean | undefined;
   }
 
   const {
@@ -63,8 +66,11 @@
     terms,
     numLabeled,
     full = false,
-    cols
+    cols,
+    named
   }: Props = $props();
+
+  const uid = $props.id();
 
   const t = $derived(dict(lang));
 
@@ -118,7 +124,10 @@
     >{/each}{#if nameLang}<span class="lt" lang={nameLang}>{nameLang.toUpperCase()}</span
     >{/if}{/snippet}
 
-{#snippet textColumn()}{#if it.eq && stats}<span class="rstats {eqClass(it.eq)}" class:cols
+{#snippet textColumn()}{#if it.eq && stats}<span
+      id={named ? `${uid}-s` : undefined}
+      class="rstats {eqClass(it.eq)}"
+      class:cols
       >{#if cols}{#each cells as c, i (i)}{#if c && i > firstCell}<span class="sep"
               >&nbsp;·&#32;</span
             >{/if}<span class="sc c{i + 1}" class:none={!c}>{c}</span
@@ -144,13 +153,13 @@
     <span class="rt"><span class="rh">{@render tagList()}</span>{@render textColumn()}</span>
   </div>
 {:else}
-  <!-- No aria-label: the live app left this button's name to its content, so
-       the row's accessible name is the whole row - name, stat line, description
-       and badges. Verbose, but faithful - matching it is what the structural
-       goldens (tests/app/inventory.js) check byte for byte. -->
+  <!-- A table or search row has no aria-label: its name is its content, the description
+       included. A list row is `named`. -->
   <button
     type="button"
     class="row-main"
+    aria-labelledby={named ? `${uid}-n` : undefined}
+    aria-describedby={named ? (it.eq && stats ? `${uid}-t ${uid}-s` : `${uid}-t`) : undefined}
     class:cols
     onclick={() => {
       onopen(it);
@@ -171,14 +180,15 @@
     >
     <span class="rt"
       ><span class="rh"
-        ><b
+        ><b id={named ? `${uid}-n` : undefined}
           >{#if num}<span class="rnum"
               >{numLabeled ? t.rowNo.replace('%n', String(num)) : num}</span
             >{/if}<span class="rname"><Marked text={nameOf(it, lang)} {terms} /></span
           >{#if gmOnly}<span class="gmstate vh">{', ' + t.noteHid}</span>{/if}{#if tail}<i
               class="rtail">{tail}</i
             >{/if}</b
-        >{@render tagList()}</span
+        >{#if named}<span class="rtags" id="{uid}-t">{@render tagList()}</span
+          >{:else}{@render tagList()}{/if}</span
       >{@render textColumn()}</span
     >
   </button>
@@ -230,6 +240,11 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 4px 8px;
+  }
+
+  /* A box for the description's id only: the tags stay items of the name line. */
+  .row-main .rt .rtags {
+    display: contents;
   }
 
   /* `.rname` keeps the name's runs one flex item: the gap is for the number and the tail. */

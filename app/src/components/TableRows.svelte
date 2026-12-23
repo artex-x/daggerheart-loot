@@ -1,24 +1,3 @@
-<script module lang="ts">
-  /* Rows past the first ones draw in later tasks, so a long table paints before all of
-     it is built: `/tables/eq_weapon` drew 458 rows in one 8-9 s task at a 4x CPU throttle
-     (measured 2026-11-04 on this host). Every `TableRows` that mounts in one task shares
-     the first budget, so a sectioned table paints its first rows, not each section's. */
-  const FIRST_ROWS = 60;
-  const STEP_ROWS = 60;
-  let budget = FIRST_ROWS;
-  let refill: ReturnType<typeof setTimeout> | undefined;
-
-  function firstShare(want: number): number {
-    refill ??= setTimeout(() => {
-      budget = FIRST_ROWS;
-      refill = undefined;
-    }, 0);
-    const got = Math.min(want, budget);
-    budget -= got;
-    return got;
-  }
-</script>
-
 <script lang="ts">
   /* One table's rows or tiles - off `renderList()`/`rowHTML()`/`tileHTML()` in app.js.
 
@@ -35,9 +14,10 @@
 
      `ticks` false (the catalog outside its selection mode) draws no tick column and no
      tile box. */
-  import { untrack, type Snippet } from 'svelte';
+  import type { Snippet } from 'svelte';
   import ArtWell from './ArtWell.svelte';
   import Badge from './Badge.svelte';
+  import DrawShare from './DrawShare.svelte';
   import Marked from './Marked.svelte';
   import { keepRowFocus } from './keepRowFocus.js';
   import RowMain from './RowMain.svelte';
@@ -98,6 +78,8 @@
     whole?: boolean;
     /** A list row draws its equipment stats as cells (`RowMain`'s `cols`); the page aligns them. */
     cols?: boolean | undefined;
+    /** A list row's button is named by the name and tags, not the text (`RowMain`'s `named`). */
+    named?: boolean | undefined;
   }
 
   const {
@@ -118,32 +100,11 @@
     terms,
     numLabeled,
     whole = false,
-    cols
+    cols,
+    named
   }: Props = $props();
 
   const t = $derived(dict(lang));
-
-  /* Only the first draw is spread out: rows that arrive later (a filter cleared, a
-     re-read) draw at once. */
-  let drawn = $state(untrack(() => (whole ? Infinity : firstShare(entries.length))));
-  let done = $state(false);
-  const shown = $derived(
-    whole || done || drawn >= entries.length ? entries : entries.slice(0, drawn)
-  );
-  const drawing = $derived(shown.length < entries.length);
-  $effect(() => {
-    if (!drawing) {
-      done = true;
-      return;
-    }
-    const upTo = shown.length + STEP_ROWS;
-    const next = setTimeout(() => {
-      drawn = upTo;
-    }, 0);
-    return () => {
-      clearTimeout(next);
-    };
-  });
 
   /** The rank shown on a tile with no roll number - equipment's own tier, or
    *  nothing at all. Off `tileTier()` in app.js. */
@@ -167,100 +128,105 @@
   }
 </script>
 
-<div
-  class={view === 'list' ? 'rows' : 'tgrid'}
-  data-primary={primary ? '' : undefined}
-  data-drawing={drawing ? '' : undefined}
-  use:keepRowFocus={{ row: '.row, .tilewrap', tick: '.selbox input' }}
->
-  {#each shown as entry (entry.it.id)}
-    {@const it = entry.it}
-    {@const rollNum = entry.n ?? it.roll}
-    {#if view === 'list'}
-      <div
-        class="row"
-        class:sel={ticks && selected(it.id)}
-        class:noticks={!ticks}
-        class:flash={flash === it.id}
-        class:gm-only={entry.gmOnly === true}
-        data-row={it.id}
-      >
-        {#if ticks}
-          <label class="selbox" data-on={selected(it.id) ? '1' : undefined}>
-            <input
-              type="checkbox"
-              checked={selected(it.id)}
-              aria-label={nameOf(it, lang)}
-              onchange={() => {
-                ontoggle(it.id);
-              }}
-            />
-          </label>
+<DrawShare items={entries} {whole}>
+  {#snippet children(shown: readonly TableEntry[], drawing: boolean)}
+    <div
+      class={view === 'list' ? 'rows' : 'tgrid'}
+      data-primary={primary ? '' : undefined}
+      data-drawing={drawing ? '' : undefined}
+      use:keepRowFocus={{ row: '.row, .tilewrap', tick: '.selbox input' }}
+    >
+      {#each shown as entry (entry.it.id)}
+        {@const it = entry.it}
+        {@const rollNum = entry.n ?? it.roll}
+        {#if view === 'list'}
+          <div
+            class="row"
+            class:sel={ticks && selected(it.id)}
+            class:noticks={!ticks}
+            class:flash={flash === it.id}
+            class:gm-only={entry.gmOnly === true}
+            data-row={it.id}
+          >
+            {#if ticks}
+              <label class="selbox" data-on={selected(it.id) ? '1' : undefined}>
+                <input
+                  type="checkbox"
+                  checked={selected(it.id)}
+                  aria-label={nameOf(it, lang)}
+                  onchange={() => {
+                    ontoggle(it.id);
+                  }}
+                />
+              </label>
+            {/if}
+            {#if row}{@render row(entry)}{:else}<RowMain
+                {it}
+                {lang}
+                {artBroken}
+                {onartfail}
+                {onopen}
+                num={rollNum}
+                tail={entry.tail}
+                gmOnly={entry.gmOnly}
+                {hide}
+                {terms}
+                {numLabeled}
+                {cols}
+                {named}
+              />{/if}
+            {#if inside}{@render inside(it)}{/if}
+          </div>
+        {:else}
+          {@const sub = tileSub(it)}
+          {@const n = rollNum ? String(rollNum) : hide?.tier ? '' : tileTier(it)}
+          {@const kind = cardBadges(it, lang, t)[0]}
+          <div
+            class="tilewrap"
+            class:ticks
+            class:sel={ticks && selected(it.id)}
+            class:flash={flash === it.id}
+            data-row={it.id}
+          >
+            {#if ticks}
+              <label class="selbox" data-on={selected(it.id) ? '1' : undefined}>
+                <input
+                  type="checkbox"
+                  checked={selected(it.id)}
+                  aria-label={nameOf(it, lang)}
+                  onchange={() => {
+                    ontoggle(it.id);
+                  }}
+                />
+              </label>
+            {/if}
+            <!-- No aria-label, matching the row above: its name is its content. -->
+            <!-- Whitespace below is content, covering the whole button - see
+                 docs/specs/COVERAGE.md, "Whitespace text nodes are content". -->
+            <!-- prettier-ignore -->
+            <button type="button" class="tile" onclick={() => { onopen(it); }}
+              ><div class="tile-img"
+                >{#if n}<span class="tile-n">{n}</span>{/if}{#if kind && !hide?.kind}<span class="tile-k"
+                    ><Badge cls={kind.cls}>{kind.text}</Badge></span
+                  >{/if}<ArtWell glyph={kindGlyph(it.kind, it.eq?.t)}
+                  >{#if it.img && !artBroken(it.id)}<img
+                    src={artSrc(it.img)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    onerror={() => { onartfail(it.id); }}
+                  />{/if}</ArtWell
+                ></div
+              ><div class="tile-b"
+                ><b><Marked text={nameOf(it, lang)} {terms} /></b>{#if sub}<span>{sub}</span>{/if}</div
+              ></button
+            >
+          </div>
         {/if}
-        {#if row}{@render row(entry)}{:else}<RowMain
-            {it}
-            {lang}
-            {artBroken}
-            {onartfail}
-            {onopen}
-            num={rollNum}
-            tail={entry.tail}
-            gmOnly={entry.gmOnly}
-            {hide}
-            {terms}
-            {numLabeled}
-            {cols}
-          />{/if}
-        {#if inside}{@render inside(it)}{/if}
-      </div>
-    {:else}
-      {@const sub = tileSub(it)}
-      {@const n = rollNum ? String(rollNum) : hide?.tier ? '' : tileTier(it)}
-      {@const kind = cardBadges(it, lang, t)[0]}
-      <div
-        class="tilewrap"
-        class:ticks
-        class:sel={ticks && selected(it.id)}
-        class:flash={flash === it.id}
-        data-row={it.id}
-      >
-        {#if ticks}
-          <label class="selbox" data-on={selected(it.id) ? '1' : undefined}>
-            <input
-              type="checkbox"
-              checked={selected(it.id)}
-              aria-label={nameOf(it, lang)}
-              onchange={() => {
-                ontoggle(it.id);
-              }}
-            />
-          </label>
-        {/if}
-        <!-- No aria-label, matching the row above: its name is its content. -->
-        <!-- Whitespace below is content, covering the whole button - see
-             docs/specs/COVERAGE.md, "Whitespace text nodes are content". -->
-        <!-- prettier-ignore -->
-        <button type="button" class="tile" onclick={() => { onopen(it); }}
-          ><div class="tile-img"
-            >{#if n}<span class="tile-n">{n}</span>{/if}{#if kind && !hide?.kind}<span class="tile-k"
-                ><Badge cls={kind.cls}>{kind.text}</Badge></span
-              >{/if}<ArtWell glyph={kindGlyph(it.kind, it.eq?.t)}
-              >{#if it.img && !artBroken(it.id)}<img
-                src={artSrc(it.img)}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                onerror={() => { onartfail(it.id); }}
-              />{/if}</ArtWell
-            ></div
-          ><div class="tile-b"
-            ><b><Marked text={nameOf(it, lang)} {terms} /></b>{#if sub}<span>{sub}</span>{/if}</div
-          ></button
-        >
-      </div>
-    {/if}
-  {/each}
-</div>
+      {/each}
+    </div>
+  {/snippet}
+</DrawShare>
 
 <style>
   /* off `.selbox` */
@@ -394,7 +360,7 @@
     height: max(30px, var(--thumb));
     border: 1px solid var(--line2);
     border-radius: 8px;
-    background: rgb(14 12 21 / 82%);
+    background: var(--over-art);
   }
 
   .tilewrap.sel .selbox {
@@ -442,7 +408,7 @@
     font: 650 var(--t-badge)/1 var(--ui);
     font-variant-numeric: tabular-nums;
     color: var(--txt);
-    background: rgb(10 8 16 / 80%);
+    background: var(--over-art);
     border-radius: 6px;
     padding: 3px 5px;
     border: 1px solid var(--line2);

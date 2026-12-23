@@ -61,7 +61,9 @@ across. «Вся база» has no first row: a visit starts with one random rec
   relation line, no set line and no tier ladder, and no «Core» badge; another book
   keeps its badge. A rolled line head is no exception: its other tiers open from
   «Открыть карточку» / "Open card" (owner, 2026-11-07). Under the plate sits a row of «В список», «Поделиться» and
-  «Ещё», which holds the copies; on «Вся база» the row is «Перебросить», «В список»
+  «Ещё», which holds the copies; each control's accessible name ends with the record's
+  («В список: <name>», so are «Открыть карточку», «Поделиться», «Перебросить» and «Ещё»);
+  on «Вся база» the row is «Перебросить», «В список»
   and «Ещё», which holds «Поделиться» first. A roll is page memory, so a sign-in from
   the row's «В список» returns to the record's own page, with the menu open there.
 - The five dice of Core rules are plain buttons, none gold and none lit: a die is
@@ -173,9 +175,11 @@ across. «Вся база» has no first row: a visit starts with one random rec
   Volume 1, `mt16`-`mt28` Volume 2), rolled at random; its table is one flat list with no
   volume sections and no volume filter, as Fitzgibbon's Antiques & Oddities, and its
   records carry no volume (owner, 2026-12-10); its 11 weapons and 4 armors keep their printed
-  tier and stats and stand in the equipment tables too; it ships no rarity, no item tier
-  and no rule cards: the conditions the items bring are defined in their text (owner,
-  2026-12-04 and 2026-12-09;
+  tier and stats and stand in the equipment tables too; it ships no rarity and no rule
+  cards: the conditions the items bring are defined in their text. Its 13 items carry the
+  tier the book prints, which the draw, the print card, the price guess and the API read; no
+  badge, row or filter shows it (owner, 2026-12-04, 2026-12-09 and 2026-12-16;
+  `docs/decisions/2026-12-23-mighty-treasures-loot-carries-the-printed-tier.md`,
   `docs/decisions/2026-12-09-mighty-treasures-is-source-mt-one-pool-of-28-by-volume.md`,
   `docs/decisions/2026-12-10-mighty-treasures-is-one-flat-list-with-no-volume-sections.md`).
   Grandam's Bags is one pool of 24 in the order of the book's d24 table, rolled at random;
@@ -232,8 +236,8 @@ are `app/src/lib/catalogRoll.ts`).
   with no starting inventory and no own item unless the reader turns them on. A record
   with a stat block counts by its type (`eq.t`), the rest as an item or a consumable.
   Every entry has the same weight; an upgrade line is one entry.
-- The tier of a record: the book tier where printed (`eq.tier`, or `tier` in Vault of
-  Ages), else the alternate tables' advice for its rarity (common and uncommon 1-2, rare
+- The tier of a record: the book tier where printed (`eq.tier`, or `tier` on Vault of
+  Ages and Mighty Treasures loot), else the alternate tables' advice for its rarity (common and uncommon 1-2, rare
   2-3, very rare and legendary 3-4): the alternate tables' rarity of a Core or Hope & Fear
   record, or the rarity the book prints for a Many Worlds Tavern or Fitzgibbon's item
   (`print_rarity`)
@@ -374,9 +378,11 @@ are `app/src/lib/catalogRoll.ts`).
   right-aligned, the right edges equal in every row of every tier section. A part the record
   lacks leaves its cell empty. The description takes the free width left of the columns, up
   to four lines. Below 1440 px, in the tile view, on `/search`, on the list page and on
-  `/s/` the sentence stays. A row's accessible name is the same at every width.
-- A long table paints before all of it is built: the first 60 rows of the page draw in
-  the first task and 60 more in each task after it; rows that arrive later (a filter
+  `/s/` the sentence stays. A row's accessible name is the same at every width. A table
+  or search row is named by its content, the text included; a list row (the owner's and
+  `/s/`, from 761 px) is named by its name line and described by its tags and stats.
+- A long table or list (the owner's page and `/s/`) paints before all of it is built: the
+  first 60 rows of the page draw in the first task and 60 more in each task after it; rows that arrive later (a filter
   cleared) and an anchored table draw at once. The counts, «Все» and the selection read
   the data, not the drawn rows (`docs/decisions/2026-11-04-a-long-table-draws-its-rows-over-several-tasks.md`).
 - The count line, «<chosen values> · Показано N из M» / "<chosen values> · N of
@@ -679,7 +685,8 @@ are `app/src/lib/catalogRoll.ts`).
   removes nothing. A menu closed during the read
   still removes and toasts.
 - Signed out (sign-in configured, no session) the reader holds no list: the menu
-  draws the heading and «Новый список» / "New list" alone, with no empty line and no
+  draws the heading and «Новый список» / "New list" alone, with «нужен вход» /
+  "sign-in required" under the name as its description, with no empty line and no
   separator, and the button opens the sign-in prompt in its place (two steps, kept).
 - The index's head is the page head with «Мои списки», no line under it and no help
   (Q8.1). From 761 px the pin and the primary «Новый список» (plus icon) share its row,
@@ -1223,8 +1230,9 @@ address kept, and no add-to-list control is drawn.
   into. The selection's «Скопировать текст», «Печать», the list roll, its numbers
   and the counts keep every entry.
 - **The shared page `#/s/<token>`** draws the list as the link's audience sees
-  it, read-only for everyone, the owner included: the name (one line with an
-  ellipsis up to 760 px, up to three lines from 761 px), then one lead line, the
+  it, read-only for everyone, the owner included: the name (up to three lines with an
+  ellipsis at every width), on a GM link the line «Ссылка мастера: видны заметки мастера» /
+  "GM link: GM notes are visible" for every reader, then one lead line, the
   count «N позиций», «Обновлено N назад» / "Updated N ago" (`I18N.md`) and a
   toggle for each note the link holds, «Заметка» / "Note" and on a GM link
   «Заметка мастера» / "GM's note", each opening its note in place under the
@@ -1362,8 +1370,12 @@ address kept, and no add-to-list control is drawn.
   JSON, delete), the price switch while a price is set, and the list notes (read-only
   boxes and «Изменить», or the open area), in a 330 px plate at the right of the rows,
   first in the DOM so Tab reaches the actions before the rows, and not sticky. Its rename
-  field wraps the whole name and grows with it; Enter ends the edit, and a pasted line
-  break becomes one space. A focus in the head at the 999/1000 px crossing goes to the
+  field wraps the whole name and grows with it; Enter adds no line break and the focus
+  stays in the field, and a pasted line break becomes one space. A position typed with
+  Enter keeps the focus in the moved row's position field, and «Вернуть» after a removal
+  (one row or the selection) puts it on the restored row (the first one; a row the search
+  or the filter hides leaves it on `#main`). The «Позиция», «Кол-во» and «Цена» fields
+  name their record. A focus in the head at the 999/1000 px crossing goes to the
   same control in the other head: the name field, else the list «Ещё». The rows column holds an
   open share panel, the roll panel, the requests panel, the search row or «Выбрать», the
   rows and «Добавить свой предмет». A full row draws its grip, tick, position, body, then
@@ -1434,8 +1446,8 @@ address kept, and no add-to-list control is drawn.
   finds nothing new redraws nothing. «изменён N назад» and «Обновлено N
   назад» move with the same 45 s clock while the page stays open.
 - **Purchase requests: the send**: on a `#/s/` page every reader but the
-  list's owner, signed in or not, has «Сообщить владельцу» / "Notify the
-  owner" last in the selection bar's actions; up to 760 px it is the second item of
+  list's owner, signed in or not, has «Отправить запрос владельцу» / "Send a request
+  to the owner" last in the selection bar's actions; up to 760 px it is the second item of
   «Ещё» (after «Скопировать текст»), so the bar is one action row, «В список»,
   «Печать» and «Ещё», 118 px at 360 px (DESIGN.md, "The Phone-First Rule"). The item
   closes the menu when pressed and keeps its states for the next opening. It
@@ -1541,14 +1553,17 @@ address kept, and no add-to-list control is drawn.
   selection bar's «В список» opens on a `#/s/` page (never a card's own menu), signed in and not the owner, `notifyGm`
   decides: «Спрашивать» replaces the bar's actions with «Сообщить владельцу
   списка, что вы взяли эти предметы?», «Сообщить», «Не сообщать» and
-  «Запомнить ответ», the ticks kept, and the question takes the focus; after an
+  «Запомнить ответ» (up to 760 px the text, the two buttons and the checkbox each take a
+  row), the ticks kept, and the question takes the focus; after an
   answer the focus returns to «В список». «Сообщить» sends every
   ticked entry with its taken count, one the reader's list already held
   included, and the toast becomes «Добавлено в «...». Владелец получил
   запрос.»; «Запомнить ответ» saves the answer as «Сообщать владельцу» or «Не
   сообщать». «Сообщать владельцу» sends with no question; «Не сообщать» sends
   nothing. An add of a selection already sent asks nothing and sends
-  nothing. Clearing the selection or leaving the page drops an unanswered
+  nothing. The line under the actions reads «Запрос (N позиций · M шт.) ждёт ответа
+  владельца до 30 дней; когда владелец его откроет - не больше часа. Если владелец его
+  примет, взятое спишут из этого списка.». Clearing the selection or leaving the page drops an unanswered
   question.
 - **Purchase requests: the owner**: an account list's page draws «Новое в
   списке (N)» / "New in this list (N)" at the top of the rows column (after an open
@@ -1557,7 +1572,12 @@ address kept, and no add-to-list control is drawn.
   opens it. It draws while a pending request that has not
   expired, a decision of this page load, or a notice of the list's change
   log exists; N counts the pending requests and every notice, read or not
-  (the change log below). Each request, newest first, names its link, its age and, once
+  (the change log below), and with none of them (a decided fold alone) the head is «Новое
+  в списке» / "New in this list" with no count. With a pending request the open panel
+  starts with «Когда запрос истечёт, он пропадёт, а список не изменится.» / "When a
+  request expires, it goes away and the list stays as it is." A request with a line above
+  the stock, or for an item the list no longer holds, draws «Принять доступное» in place
+  of «Принять», or only «Отклонить» when no line has stock. Each request, newest first, names its link, its age and, once
   it is read, the time to expiry («По ссылке для игроков · 10 минут назад ·
   истечёт через 50 минут»), its lines in the columns «Позиция», «Было», «Возьмут»,
   «Станет», «Цена» (the stock now, the count taken, the stock after, the line sum at the
@@ -1923,7 +1943,8 @@ address kept, and no add-to-list control is drawn.
   with `...`), the primary «Найти предмет» to `#/search` and «Открыть таблицы»
   to `#/tables`. It keeps the plain tab title, the same as any
   other route with nothing of its own to name. A record that is found, a
-  section, and an account list each title the tab with their own name ahead of
+  section, a ready `#/s/` link, a print set (`/p/`), a connection request (`/connect/`)
+  and an account list each title the tab with their own name ahead of
   the app's - `<name> - <docTitle>` (the live app wrote the name and then
   overwrote it with the plain title on the very same render, on both
   `#/i/<id>` and every other route that could have named itself). When
@@ -2420,11 +2441,11 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   import keep accepting both
   (`docs/decisions/2026-10-02-the-homebrew-editor-offers-no-tier-and-tiers.md`).
   «Пороги урона» is the caption of two boxes, each with its own label:
-  «Порог Ощутимого урона» / "Major threshold" and «Порог Тяжёлого урона» /
+  «Порог Ощутимого урона» / "Major threshold" and «Порог Тяжелого урона» /
   "Severe threshold" (the terms of `ru.daggerheart.su/rule/damage-threshold`,
-  checked 2026-10-02; the app writes ё, as in its «Тяжёлый урон»); a Severe
+  checked 2026-10-02; the app writes them without ё, as in its «Тяжелый урон»); a Severe
   threshold not above the Major one reads
-  «Порог Тяжёлого урона должен быть больше порога Ощутимого урона.». «Урон»
+  «Порог Тяжелого урона должен быть больше порога Ощутимого урона.». «Урон»
   is a die select «Кость урона» («Кость», d4-d20) and «Бонус к урону»
   (empty for none), each with its own label, in the main stats and in the
   second set. A field of the editor draws no «?» (owner, Q6.2, 2026-10-29).
@@ -2839,6 +2860,8 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   again by one account opens the same set. A set ends 90 days after it was
   last opened, and with its maker's account
   (`docs/decisions/2026-10-08-a-print-set-holds-references-and-lives-90.md`).
+  No control deletes a set (owner, 2026-12-16;
+  `docs/decisions/2026-12-23-a-print-set-has-no-delete.md`).
 - `#/p/<id>` reads the set once when it opens (no live re-read; a reload reads
   it again). Each state keeps the heading «Печать карточек»: while the session
   is not known, the heading alone; when the data did not load, «Данные не
@@ -2891,6 +2914,16 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   fills without it (`print-color-adjust: exact`; a nine-card color PDF with and
   without background graphics differed on 0% of its pixels, measured
   2026-11-06). `/p/` draws no `PageHead`, so it has no pin and no help.
+  One screen-only hint says which paper and scale to use, «Печатайте на A4,
+  масштаб 100 %, без полей.» / "Print on A4 at 100 % scale, with no
+  margins." (owner, 2026-12-16). From 761 px it is the last line of the bar,
+  under the button row; up to 760 px it is under the sub line. A page with no
+  card draws none.
+- Only the print sheet prints with no page margin. Any other page prints with
+  10 mm at the top and bottom and 7 mm at the sides, where the browser has
+  named pages and `:has`; else it prints as the sheet does.
+- A printed card draws no craft line («Улучшается до», «Получается из»): the
+  Figma layout has no place for it (owner, 2026-12-16).
 - On screen, up to 760 px, the page draws one card per row,
   `min(column, 420 px)` wide and centered, 12 px apart, with no blank places:
   each card keeps its paper layout and is drawn by a screen-only transform
@@ -2967,7 +3000,9 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   no blank band above the text. No mark then covers a tag or a line of the
   name: text still cut at its floor under a mark steps its font on down, to
   2.6cqw at the least, a named shortfall (below), because a mark over a tag
-  costs more on paper than smaller text.
+  costs more on paper than smaller text. Black-and-white text still cut at its
+  floor steps on to 2.6cqw in the same way, on either sheet (the standard
+  floor is 2.6cqw, so only the compact card changes).
 - The card is set in the UI face, Source Sans 3 (`var(--ui)`, owner,
   2026-10-29), on every machine. The fit runs once the sheet has drawn and
   again, on every card, once a face that was loading has arrived
@@ -2997,7 +3032,8 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   at 3.6cqw in Russian, under the 3.7cqw floor, with no spill and no mark over a tag or the
   name; on the standard sheets `mt20` prints at 3.7cqw (color) and 3.9cqw (black and white)
   and `mt1` at 3.6 / 3.8cqw in Russian (measured 2026-12-09, `tests/app/print.js`
-  `MT_LONG`).
+  `MT_LONG`). On the compact black-and-white sheet `voa4_a3` prints at 3.4cqw
+  in Russian, with no spill (measured 2026-12-23).
 - The whole catalog and the four `gm4` homebrew items, measured on the
   Windows host on 2026-11-06 in Source Sans 3 (RU / EN): in color the rules
   text has a median of 7.1 pt on the standard card and 5.7 pt on the compact
@@ -3008,9 +3044,11 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   standard, 23.4cqw compact; `voa4_t4i` and `voa4_a3` go under the floor, 23.4cqw
   and 22.4cqw); in black and white the median is 8.9 pt standard
   and 6.2 pt compact. Four Russian names take three lines and no English one.
-  No catalog card clips; the homebrew fixture `uuid(516)` (3000 characters)
-  does by design. The smallest text is a label at 4.5 pt, apart from the
-  English `DAMAGE` and the two Russian compact cards above.
+  No catalog card clips, measured again on 2026-12-23 over 1723 records, both
+  languages and four layouts, and `tests/app/print.js` sweeps them; the
+  homebrew fixture `uuid(516)` (3000 characters) clips by design. The smallest
+  text is a label at 4.5 pt, apart from the English `DAMAGE` and the compact
+  cards under the floor above (`DEBT.md`, D131).
 - Weights: 900 for the name and the tier number only; 700 for the die
   value, the modifier, the threshold numbers and the armor score; 600 for
   the strip values; 500 for labels, captions and tags; 400 italic for the
@@ -3047,7 +3085,9 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   base to at most 5cqw (8.9 pt), while it still fits its box: the
   space a color card gives its picture is blank paper there (issue 61). Text
   that does not fit at its base takes the shrink ladder unchanged. Color never
-  grows - the picture owns that space and the ladder gives it up last.
+  grows - the picture owns that space and the ladder gives it up last. Text
+  still cut at its floor shrinks on to 2.6cqw, so a long own item on the
+  compact sheet shrinks that far before it is cut.
   Measured on the Windows host on 2026-09-23: a two-line card was 54-67% blank
   and reaches the cap; the longest texts land at 3.6-4.3cqw. A one-line card
   stays more than half blank at any size under the name's 5.8cqw; a 4x4 sheet
@@ -3057,8 +3097,9 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
 - Two independent switches: color or black-and-white, standard or compact;
   every combination prints. The compact card is the same composition at 70% -
   every dimension is `cqw` - apart from its rules text, which starts at 4.6cqw
-  (5.7 pt) and stops at 3.7cqw (4.5 pt); the compact black-and-white card
-  reads at 6.2 pt where the grow rung reaches its cap. A size change fits every
+  (5.7 pt) and stops at 3.7cqw (4.5 pt), apart from the shortfall above; the
+  compact black-and-white card reads at 6.2 pt where the grow rung reaches its
+  cap. A size change fits every
   card again at its new size.
 - The compact subtitle says 44×63 mm and sixteen to a sheet; the print
   control's hint keeps "nine to an A4 sheet" - it names the default.
@@ -3460,8 +3501,9 @@ allow or refuse its access to the account.
   card, and the toast's bottom rises above the dock's top while the dock is in view);
   while an open menu or popover reaches into the bottom 80 px of the window, the toast's
   bottom rises to 8 px above the overlay's top (`--overlay-clear`). The element carries
-  `role` (`status`, `alert` for an error) and `aria-live` at all times; an idle toast is
-  `display: none` and leaves the accessibility tree; its action button is `--surface2` with a
+  `role` (`status`, `alert` for an error) and `aria-live` at all times; an idle toast
+  stays in the accessibility tree as a clipped 1px box that draws nothing. After a header
+  press the page's toast region says the page's name for a second. Its action button is `--surface2` with a
   `--line2` border. The error toast takes the Alarm Red fill (`--danger`) with
   dark ink (`--ink-on-gold`, about 5.6:1). No toast is gold.
 - The footer carries, on every page, the sources, the credit of the Russian
@@ -3585,7 +3627,11 @@ allow or refuse its access to the account.
   button`'s 999px is untouched) - a global rule (`tokens.css`) rather than
   the live app's closed list of 18 selectors at an 8px radius, with
   everything outside that list falling back to the browser's own outline.
-  Broader coverage was the owner's call.
+  Broader coverage was the owner's call. A text field, a select, a number box and
+  a quantity group show the same ring on focus, also from a mouse, and also under
+  forced colors. Every disabled control has one opacity.
+- Under 301 px (200% zoom on a 360 px phone) the header's jobs and its right
+  group wrap to more rows, and no control leaves the window.
 - The UI face is self-hosted: Source Sans 3 from
   `@fontsource-variable/source-sans-3` (variable, upright and italic, with
   Cyrillic), imported in `main.ts` and served from the build's own
@@ -3696,7 +3742,8 @@ Each rule keeps its number: a review cites it by number.
   (`docs/decisions/2026-09-30-a-list-page-makes-a-plain-homebrew-item-in-one-press.md`);
   and the homebrew import's «Куда» option «Новый источник «<name>»», which
   names the source the press makes from the file, so it carries the name and
-  no «+» (its custom option is the rule's «+ Новый источник...»).
+  no «+» (its custom option is the rule's «+ Новый источник...»). The item editor submits
+  a new item with «Сохранить», not «Создать».
 - **9. The primary action** is the first control under the lead, before any
   management panel. Departures: the Items tab of «Мои предметы» and `/lists`
   draw their primary in the head; from 761 px the import is the last control before
@@ -3745,7 +3792,7 @@ Each rule keeps its number: a review cites it by number.
   «Характеристика»); a placeholder is an example, never the label; no help
   lives only in a hover `title`.
   (b) A field with several inputs labels each input («Порог Ощутимого
-  урона» and «Порог Тяжёлого урона» under «Пороги урона»; «Кость урона» and
+  урона» and «Порог Тяжелого урона» under «Пороги урона»; «Кость урона» and
   «Бонус к урону» under «Урон»).
   (c) A «?» next to the label shows a hint of one to three sentences under
   the label; it explains what the site does with the field or a constraint
@@ -3869,7 +3916,9 @@ Each rule keeps its number: a review cites it by number.
   one before, the card's «Добавить предмет»; a name field or a card form that
   closes, sent or cancelled - the button that opened it
   (`docs/decisions/2026-10-21-focus-moves-to-the-control-that-takes-the.md`).
-  Departure: the requests panel's head «Новое в списке (N)» has
+  A list page: Enter in the name field or a typed position keeps the focus in that field,
+  and «Вернуть» after a removal moves it to the restored row. Departure: the requests
+  panel's head «Новое в списке (N)» has
   `tabindex="-1"`, a target for focus from script only («Скрыть» on the
   decided fold, the fallback after an answer or «Повторить», the
   new-request toast's «Открыть» / «Показать», "Lists"): it names the panel,

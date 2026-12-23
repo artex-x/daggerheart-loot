@@ -55,6 +55,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 10ИглошальHope & FearЕсли противник атакует вас Вплотную, он дол... [namelen=118 namehash=017e87d9]
@@ -261,6 +262,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/alt_item]
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 10Belt of UnityOnce per session, you can spend 5 Hope to lead a ... [namelen=108 namehash=fbefa782]

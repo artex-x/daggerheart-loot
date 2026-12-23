@@ -248,6 +248,28 @@ describe('heading and sub', () => {
   });
 });
 
+describe('the names and the audience line', () => {
+  it('names a row without its description, and describes it by the tags and stats', async () => {
+    const { container } = await openShared(NOTED_GM, 'Тайник');
+    const rows = [...container.querySelectorAll<HTMLElement>('button.row-main')];
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) {
+      const name = row.querySelector('b')!.textContent;
+      expect(row).toHaveAccessibleName(name.replace(/\s+/g, ' ').trim());
+      expect(row).toHaveAttribute('aria-describedby');
+    }
+    await expectNoA11yViolations(container);
+  });
+
+  it('says a GM link holds GM notes, and a players’ link says nothing', async () => {
+    await openShared(NOTED_GM, 'Тайник');
+    expect(screen.getByText(dict('ru').gmLinkLine)).toBeInTheDocument();
+    cleanup();
+    await openShared(PRICED_PLAYERS, 'Лавка');
+    expect(screen.queryByText(dict('ru').gmLinkLine)).toBeNull();
+  });
+});
+
 describe('the tags of a row', () => {
   it('draws no relation line and no Core tag: the dialog holds them', async () => {
     const CRAFTED: Loot = {
@@ -1315,9 +1337,9 @@ describe('a purchase request', () => {
   };
   const ticked = (): number => document.querySelectorAll('.sel[data-row]').length;
   const notify = (): HTMLElement | null =>
-    within(bar()).queryByRole('button', { name: 'Сообщить владельцу' });
+    within(bar()).queryByRole('button', { name: 'Отправить запрос владельцу' });
 
-  it('offers «Сообщить владельцу» signed out and signed in, and sends the ticks with their counts', async () => {
+  it('offers «Отправить запрос владельцу» signed out and signed in, and sends the ticks with their counts', async () => {
     const { cloud, container } = open('#/s/player-token-1');
     const send = vi.spyOn(cloud.requests, 'send');
     await tickFirst();
@@ -1350,7 +1372,7 @@ describe('a purchase request', () => {
     await screen.findByText('Запрос отправлен владельцу списка.');
     const line = (): HTMLElement | null => bar().querySelector('.sentline');
     expect(line()).toHaveTextContent(
-      'Запрос (1 позиция · 2 шт.) ждёт ответа владельца до 30 дней. Если владелец его примет, взятое спишут из этого списка.'
+      'Запрос (1 позиция · 2 шт.) ждёт ответа владельца до 30 дней; когда владелец его откроет - не больше часа. Если владелец его примет, взятое спишут из этого списка.'
     );
     expect(line()).not.toHaveAttribute('role');
     expect(cloud.decide(uuid(5000), 'declined')).toBe(true);
@@ -1364,7 +1386,7 @@ describe('a purchase request', () => {
     expect(line()).toBeNull();
   });
 
-  it('enables «Сообщить владельцу» again after a changed count', async () => {
+  it('enables «Отправить запрос владельцу» again after a changed count', async () => {
     const { cloud, container } = open('#/s/player-token-1');
     const send = vi.spyOn(cloud.requests, 'send');
     await tickFirst();
@@ -1379,7 +1401,7 @@ describe('a purchase request', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('folds «Скопировать текст» and «Сообщить владельцу» into «Ещё» up to 760 px', async () => {
+  it('folds «Скопировать текст» and «Отправить запрос владельцу» into «Ещё» up to 760 px', async () => {
     const viewport = fakeViewport('narrow');
     const { cloud, container } = open('#/s/player-token-1', fakeCloud(SEED), { viewport });
     const send = vi.spyOn(cloud.requests, 'send');
@@ -1392,7 +1414,7 @@ describe('a purchase request', () => {
     const items = within(screen.getByRole('menu')).getAllByRole('menuitem');
     expect(items.map((i) => i.textContent)).toEqual([
       'Скопировать текст',
-      'Сообщить владельцу'
+      'Отправить запрос владельцу'
     ]);
     expect(items.every((i) => !(i as HTMLButtonElement).disabled)).toBe(true);
     await expectNoA11yViolations(container);

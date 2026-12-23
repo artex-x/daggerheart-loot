@@ -29,6 +29,9 @@
   }
 
   const { app, index, it, col, rollLabel, onopen, reroll }: Props = $props();
+
+  /* Each control names its record: a page draws several results at once. */
+  const name = $derived(nameOf(it, app.lang));
 </script>
 
 <div class="dealt" data-draw={reroll?.id}>
@@ -45,12 +48,12 @@
     }}
     {onopen}
   />
-  <div class="resacts" role="group" aria-label={nameOf(it, app.lang)}>
+  <div class="resacts" role="group" aria-label={name}>
     {#if reroll}
       <Button
         size="sm"
         disabled={reroll.off !== null}
-        label={reroll.off ?? undefined}
+        label={reroll.off ?? `${app.t.reroll}: ${name}`}
         onclick={reroll.onclick}><Icon name="die" />{app.t.reroll}</Button
       >
     {/if}
@@ -62,12 +65,18 @@
       ids={[it.id]}
       size="sm"
       returnToRecord
+      label={`${app.t.toList}: ${name}`}
     />
     {#if !reroll}
-      <RecordActions {app} {index} {it} row="share" size="sm" />
+      <RecordActions {app} {index} {it} row="share" size="sm" named />
     {/if}
     <!-- A column in the id: two results must never share a name, whatever the data holds. -->
-    <MoreMenu {app} id="roll-more-{it.id}-{col ?? 0}" size="sm">
+    <MoreMenu
+      {app}
+      id="roll-more-{it.id}-{col ?? 0}"
+      size="sm"
+      label={app.t.moreOf.replace('%s', () => name)}
+    >
       {#snippet children(close: () => void)}
         <RecordActions {app} {index} {it} row="menu" onpicked={close} withShare={!!reroll} />
       {/snippet}

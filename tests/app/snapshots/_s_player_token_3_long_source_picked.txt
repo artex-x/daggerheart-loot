@@ -3,7 +3,7 @@
 # why: gm3's «Склад», 8 entries: the source at the 80-code-point name picked; its chip and its pill wrap inside the strip at 360 px; one row, gm4's «Фляга туманов»
 
 ## ru :: tree
-RootWebArea "Генератор лута Daggerheart" [url=/s/player-token-3/f_src-hb_longsourceaaaaaa?v=<v>]
+RootWebArea "Склад - Генератор лута Daggerheart" [url=/s/player-token-3/f_src-hb_longsourceaaaaaa?v=<v>]
   dialog "Фильтры" [modal=true]
     heading "Фильтры · 1" [level=2]
     button "Ссылка на фильтры"
@@ -25,6 +25,7 @@ RootWebArea "Генератор лута Daggerheart" [url=/s/player-token-3/f_s
     button "Уникальные" [pressed=false]
     button "Сбросить"
     button "Показать 1"
+    status ""
 
 ## ru :: controls
 1
@@ -70,11 +71,11 @@ daggerheart.com
 Установить как приложение
 Физическое
 Фильтры · 1
-Фляга тумановПредметМастерская старого оружейника из долины тума... [namelen=148 namehash=a71ef2d5]
+Фляга туманов
 Хоумбрю
 
 ## en :: tree
-RootWebArea "Daggerheart Loot Generator" [url=/en/s/player-token-3/f_src-hb_longsourceaaaaaa?v=<v>]
+RootWebArea "Склад - Daggerheart Loot Generator" [url=/en/s/player-token-3/f_src-hb_longsourceaaaaaa?v=<v>]
   dialog "Filters" [modal=true]
     heading "Filters · 1" [level=2]
     button "Filter link"
@@ -96,6 +97,7 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/s/player-token-3/f_src-hb_long
     button "Unique" [pressed=false]
     button "Reset"
     button "Show 1"
+    status ""
 
 ## en :: controls
 1
@@ -119,7 +121,7 @@ Items
 LootDaggerheart
 Magic
 Melee
-Mist FlaskItemWorkshop of the old armourer from the valley of mi... [namelen=160 namehash=7d9a0a66]
+Mist Flask
 One-Handed
 Physical
 Presence

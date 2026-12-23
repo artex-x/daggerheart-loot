@@ -12,7 +12,7 @@
   import { ACCOUNT_HASH } from '../lib/hash.js';
   import { headerAt, nextHeader } from '../lib/headerScroll.js';
   import { nameOf } from '../lib/i18n.js';
-  import { tick, untrack } from 'svelte';
+  import { onDestroy, tick, untrack } from 'svelte';
   import { SvelteMap } from 'svelte/reactivity';
   import type { Snippet } from 'svelte';
   import type { AppState } from '../state/app.svelte.js';
@@ -94,17 +94,13 @@
   );
 
   /**
-   * A record, a section or an owned list titles the tab
-   * with its own name ahead of the app's - `<name> - <docTitle>` - and every
-   * other route keeps the plain title. Built and reverted once because it
-   * moved goldens a batch was not allowed to re-record; landed with the
-   * re-record.
+   * The page's own name: it titles the tab ahead of the app's - `<name> - <docTitle>` - and
+   * is said after a header press. A route with no name keeps the plain title.
    *
    * An account list is read from the store, so a rename retitles the tab. A
    * build with no sign-in keeps the plain title on `#/lists`, its not-found page.
    */
-  $effect(() => {
-    document.documentElement.lang = app.lang;
+  const pageName = $derived.by((): string | undefined => {
     const route = app.route;
     const named =
       route.kind === 'record'
@@ -112,24 +108,39 @@
         : route.kind === 'item' && app.itemView?.status === 'ready'
           ? (app.itemView.record ?? undefined)
           : undefined;
-    const name = named
+    const view = route.kind === 'share' ? app.sharedView : undefined;
+    return named
       ? nameOf(named, app.lang)
       : route.kind === 'storedList' && app.cloudLists?.get(route.listId)
         ? app.cloudLists.get(route.listId)?.name
         : app.section && (app.section !== 'lists' || app.cloudLists)
           ? sectionLabel(app.section, app.t)
-          : !app.env.cloud
-            ? undefined
-            : route.kind === 'storedList' && app.user === null
-              ? app.t.menuLists
-              : route.kind === 'account'
-                ? app.t.account
-                : route.kind === 'homebrew' ||
-                    (route.kind === 'homebrewItem' && app.user === null)
-                  ? app.t.myItems
-                  : route.kind === 'homebrewItem'
-                    ? homebrewTitle(route.key)
-                    : undefined;
+          : route.kind === 'share' &&
+              view?.status === 'ready' &&
+              view.shared &&
+              view.token === route.token
+            ? view.shared.list.name || app.t.untitled
+            : route.kind === 'printSet' && app.env.cloud
+              ? app.t.printTitle
+              : route.kind === 'connect' && app.env.cloud
+                ? app.t.connectTitle
+                : !app.env.cloud
+                  ? undefined
+                  : route.kind === 'storedList' && app.user === null
+                    ? app.t.menuLists
+                    : route.kind === 'account'
+                      ? app.t.account
+                      : route.kind === 'homebrew' ||
+                          (route.kind === 'homebrewItem' && app.user === null)
+                        ? app.t.myItems
+                        : route.kind === 'homebrewItem'
+                          ? homebrewTitle(route.key)
+                          : undefined;
+  });
+
+  $effect(() => {
+    document.documentElement.lang = app.lang;
+    const name = pageName;
     /* The owner's unread purchase requests count before the page's name (docs/specs/FEATURES.md,
        "Purchase requests: the owner"). */
     const unread = app.ownerRequests?.unreadCount(app.now) ?? 0;
@@ -247,6 +258,14 @@
     return row?.querySelector<HTMLElement>('button.row-main, .tile') ?? null;
   }
 
+  /* A header press changes the page and keeps the focus on its link, so the toast's live
+     region says the page's name once. */
+  let navSaid = $state('');
+  let navSaidOff: ReturnType<typeof setTimeout> | undefined;
+  onDestroy(() => {
+    clearTimeout(navSaidOff);
+  });
+
   $effect(() => {
     const now = app.navigations;
     untrack(() => {
@@ -275,7 +294,15 @@
           }, 50);
         }
       };
+      clearTimeout(navSaidOff);
+      navSaid = '';
       void tick().then(() => {
+        if (app.navigations === now && topbar?.contains(document.activeElement)) {
+          navSaid = pageName ?? '';
+          navSaidOff = setTimeout(() => {
+            navSaid = '';
+          }, 1000);
+        }
         place(10);
       });
     });
@@ -481,7 +508,7 @@
   </details>
 </footer>
 
-<Toast {app} />
+<Toast {app} said={navSaid} />
 
 <style>
   /* off `.skip`/`.skip:focus` in style.css - a focused skip
@@ -511,7 +538,7 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgb(14 12 21 / 86%);
+    background: var(--sticky-bg);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
   }
@@ -611,6 +638,14 @@
     gap: 8px;
   }
 
+  /* 200% zoom on a 360 px phone is a 180 px window, as in `TabBar.svelte`. */
+  @media (max-width: 300px) {
+    .topbar-right {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+  }
+
   /* The account control: `Seg`'s track and its button type. */
   .acct {
     display: inline-flex;
@@ -669,7 +704,7 @@
   .acct.on,
   .acct[aria-expanded='true'] {
     border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgb(216 171 94 / 14%);
+    box-shadow: 0 0 0 3px rgb(var(--gold-rgb) / 14%);
   }
 
   @media (max-width: 600px) {
@@ -816,6 +851,13 @@
       padding: 0;
       margin: 0;
     }
+
+    /* A page other than the print sheet keeps a paper margin. The sheet depends on no named
+       page: an engine without one, or without `:has`, prints every page as the sheet. */
+    main:not(:has(:global(.psheet))) {
+      page: plain;
+      padding: 0 3mm;
+    }
   }
 
   /* The sheet owns its own margins (`.psheet`'s padding is the live layout's
@@ -824,5 +866,10 @@
   @page {
     size: A4 portrait;
     margin: 0;
+  }
+
+  /* 4 mm sides keep the page area over 761 px of A4. */
+  @page plain {
+    margin: 10mm 4mm;
   }
 </style>

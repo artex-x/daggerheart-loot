@@ -1525,6 +1525,14 @@ const STATES = [
     }
   },
   {
+    id: '#/i/ci1 ~ list menu',
+    route: '#/i/ci1',
+    why: 'signed out, «В список» open: the heading, «Новый список» and «нужен вход» under it',
+    enter: async (d) => {
+      await d.click('В список');
+    }
+  },
+  {
     id: '#/tables/eq_weapon ~ more menu',
     route: '#/tables/eq_weapon',
     width: 360,
@@ -2273,7 +2281,7 @@ const STATES = [
     as: 'gm2',
     why: "gm1's axe opened from its row: the dialog with «В список», «Поделиться», «Печать» and «Ещё», the relink line now inside «Ещё»",
     enter: async (d) => {
-      await d.click('Лезвие тлеет');
+      await d.click('Топор Тлеющих Углей');
     }
   },
   {
@@ -2282,7 +2290,7 @@ const STATES = [
     as: 'gm2',
     why: "«Сохранить себе» pressed in the axe's modal: the row moves to the copy's new key, so the modal closes and the list page draws the row of the copy, with the toast «Предмет «Топор Тлеющих Углей» сохранён в «Мои предметы», строки ваших списков ведут на копию» and its «Изменить» (app/src/state/app.test.ts reads the relinked row)",
     enter: async (d) => {
-      await d.click('Лезвие тлеет');
+      await d.click('Топор Тлеющих Углей');
       await d.more('Сохранить себе');
       for (let i = 0; i < 40 && !(await d.text()).includes('ведут на копию'); i++)
         await d.settle();
@@ -2476,14 +2484,12 @@ const STATES = [
     id: SHOP + ' ~ short as gm1',
     route: SHOP,
     as: 'gm1',
-    why: "«Принять» on the GM link's over-stock request: the alert «Не хватает: Зелье Быстрого Шага - просят 9, есть 5. Ничего не списано.», «Принять доступное» in place of «Принять»; nothing changed in the list; the toast «Новых запросов по списку «Лавка кузнеца»: 2» with «Показать» (the refusal is the panel's alert line, not a toast)",
+    why: "the GM link's over-stock request draws «Принять доступное» in place of «Принять», with no alert; the toast «Новых запросов по списку «Лавка кузнеца»: 2» with «Показать»",
     enter: async (d) => {
       await twoRequests(d);
       for (let i = 0; i < 40 && !(await d.text()).includes('Новое в списке (2)'); i++)
         await d.settle();
       await openRequests(d);
-      await d.click('Принять');
-      for (let i = 0; i < 40 && !(await d.count('.shortmsg')); i++) await d.settle();
     },
     /* a 7000ms toast; arrived at afresh per language - see this file's header */
     timed: true
@@ -3031,7 +3037,7 @@ const STATES = [
     id: '#/s/player-token-1 ~ long name',
     route: '#/s/player-token-1',
     width: 360,
-    why: 'a 120-character list name on one line with an ellipsis',
+    why: 'a 120-character list name on three lines with an ellipsis',
     enter: async (d) => {
       for (let i = 0; i < 40 && !(await d.count('.said[data-live="live"]')); i++)
         await d.settle();
@@ -3202,7 +3208,7 @@ const STATES = [
   {
     id: '#/s/player-token-1 ~ ticked',
     route: '#/s/player-token-1',
-    why: 'signed out, ci1 and cc1 ticked: the bar with «В список», «Печать», «Скопировать» and «Сообщить владельцу» last (its own line at 600 px or less)',
+    why: 'signed out, ci1 and cc1 ticked: the bar with «В список», «Печать», «Скопировать» and «Отправить запрос владельцу» last (its own line at 600 px or less)',
     enter: async (d) => {
       await d.tick('Первоклассный Спальный Мешок');
       await d.tick('Зелье Быстрого Шага');
@@ -3212,7 +3218,7 @@ const STATES = [
     id: '#/s/player-token-1 ~ ticked, compact',
     route: '#/s/player-token-1',
     width: 360,
-    why: 'signed out, ci1 and cc1 ticked up to 760 px: the bar is one action row, «В список», «Печать» and «Ещё», with «Скопировать текст» and «Сообщить владельцу» folded into «Ещё»',
+    why: 'signed out, ci1 and cc1 ticked up to 760 px: the bar is one action row, «В список», «Печать» and «Ещё», with «Скопировать текст» and «Отправить запрос владельцу» folded into «Ещё»',
     enter: async (d) => {
       await d.tick('Первоклассный Спальный Мешок');
       await d.tick('Зелье Быстрого Шага');
@@ -3222,7 +3228,7 @@ const STATES = [
     id: '#/s/player-token-1 ~ ticked, compact, more open',
     route: '#/s/player-token-1',
     width: 360,
-    why: 'the same bar with «Ещё» open upward: «Скопировать текст» and «Сообщить владельцу», both enabled',
+    why: 'the same bar with «Ещё» open upward: «Скопировать текст» and «Отправить запрос владельцу», both enabled',
     enter: async (d) => {
       await d.tick('Первоклассный Спальный Мешок');
       await d.tick('Зелье Быстрого Шага');
@@ -3300,11 +3306,11 @@ const STATES = [
   {
     id: '#/s/player-token-1 ~ sent',
     route: '#/s/player-token-1',
-    why: 'signed out, ci1 and cc1 ticked and «Сообщить владельцу» pressed: both ticks and both take lines kept, «Запрос отправлен» disabled last in the bar, the muted line under the actions «Запрос (2 позиции · 7 шт.) ждёт ответа владельца до 30 дней. Если владелец его примет, взятое спишут из этого списка.», the toast «Запрос отправлен владельцу списка.»',
+    why: 'signed out, ci1 and cc1 ticked and «Отправить запрос владельцу» pressed: both ticks and both take lines kept, «Запрос отправлен» disabled last in the bar, the muted line under the actions «Запрос (2 позиции · 7 шт.) ждёт ответа владельца до 30 дней; когда владелец его откроет - не больше часа. Если владелец его примет, взятое спишут из этого списка.», the toast «Запрос отправлен владельцу списка.»',
     enter: async (d) => {
       await d.tick('Первоклассный Спальный Мешок');
       await d.tick('Зелье Быстрого Шага');
-      await d.click('Сообщить владельцу');
+      await d.click('Отправить запрос владельцу');
       for (let i = 0; i < 40 && !(await d.count('.sentline')); i++) await d.settle();
     },
     /* a 4000ms toast; arrived at afresh per language - see this file's header */
@@ -3320,7 +3326,7 @@ const STATES = [
         await d.settle();
       await d.tick('Первоклассный Спальный Мешок');
       await d.tick('Зелье Быстрого Шага');
-      await d.click('Сообщить владельцу');
+      await d.click('Отправить запрос владельцу');
       for (let i = 0; i < 40 && !(await d.count('.sentline')); i++) await d.settle();
       await d.fake('decideNewest', 'player-token-1', 'declined');
       for (
@@ -3388,14 +3394,14 @@ const STATES = [
     id: '#/s/player-token-1 ~ sent and applied as gm2',
     route: '#/s/player-token-1',
     as: 'gm2',
-    why: 'ci1 and q23 sent by hand with «Сообщить владельцу» and applied in full by the owner: the toast «Владелец принял ваш запрос.» with «В список», the line «Владелец принял запрос.» under the actions',
+    why: 'ci1 and q23 sent by hand with «Отправить запрос владельцу» and applied in full by the owner: the toast «Владелец принял ваш запрос.» with «В список», the line «Владелец принял запрос.» under the actions',
     enter: async (d) => {
       /* The decision is heard on the share topic only once it is joined. */
       for (let i = 0; i < 40 && !(await d.count('.said[data-live="live"]')); i++)
         await d.settle();
       await d.tick('Первоклассный Спальный Мешок');
       await d.tick('Скипетр');
-      await d.click('Сообщить владельцу');
+      await d.click('Отправить запрос владельцу');
       for (let i = 0; i < 40 && !(await d.count('.sentline')); i++) await d.settle();
       await d.fake('decideNewest', 'player-token-1', 'applied');
       for (
@@ -3693,6 +3699,29 @@ const STATES = [
     enter: async (d) => {
       await sheet(d);
       await d.click('Ч/б');
+    }
+  },
+  {
+    id: VOA4_SET + ' ~ compact as gm2',
+    route: VOA4_SET,
+    as: 'gm2',
+    whole: true,
+    why: "Volume 4's worst cases at 44 mm",
+    enter: async (d) => {
+      await sheet(d);
+      await d.click('44×63');
+    }
+  },
+  {
+    id: VOA4_SET + ' ~ compact black and white as gm2',
+    route: VOA4_SET,
+    as: 'gm2',
+    whole: true,
+    why: 'the same, with no clip warning: the black-and-white shortfall',
+    enter: async (d) => {
+      await sheet(d);
+      await d.click('Ч/б');
+      await d.click('44×63');
     }
   },
   {
@@ -4567,7 +4596,7 @@ const STATES = [
     id: '#/homebrew/new ~ armour as gm1',
     route: '#/homebrew/new',
     as: 'gm1',
-    why: '«Снаряжение» and «Броня»: «Ранг» * 1-4, «Показатель брони» *, the caption «Пороги урона» * over two labeled boxes «Порог Ощутимого урона» and «Порог Тяжёлого урона»',
+    why: '«Снаряжение» and «Броня»: «Ранг» * 1-4, «Показатель брони» *, the caption «Пороги урона» * over two labeled boxes «Порог Ощутимого урона» and «Порог Тяжелого урона»',
     enter: async (d) => {
       await d.click('Снаряжение');
       await d.click('Броня');

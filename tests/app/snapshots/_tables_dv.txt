@@ -51,6 +51,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 100Фрикционные ОбмоткиОсновное оружиеУникальноеРанг 1 · Физическ... [namelen=248 namehash=18621ce9]
@@ -69,14 +70,14 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 112Инфернальные КастетыОсновное оружиеУникальноеРанг 1 · Физичес... [namelen=227 namehash=8000ed5c]
 113Кинетическое ЛезвиеОсновное оружиеУникальноеРанг 2 · Физическ... [namelen=321 namehash=a554b737]
 114Рукавицы УбийцыОсновное оружиеУникальноеРанг 2 · Физическое ·... [namelen=381 namehash=6fb16a1e]
-115Падение ПриродыОсновное оружиеУникальноеРанг 3 · Физическое ·... [namelen=406 namehash=d41c296d]
+115Падение ПриродыОсновное оружиеУникальноеРанг 3 · Физическое ·... [namelen=406 namehash=84757b36]
 116Неугомонное ВозмездиеОсновное оружиеУникальноеРанг 3 · Физиче... [namelen=440 namehash=192b7766]
 117Жезл Пылающих ЧереповОсновное оружиеУникальноеРанг 2 · Магиче... [namelen=353 namehash=6de19c15]
 118Розовый КлинокОсновное оружиеУникальноеРанг 2 · Физическое · ... [namelen=407 namehash=8e3a7872]
 119ПробникОсновное оружиеУникальноеРанг 2 · Физическое · Искусно... [namelen=344 namehash=3f75b1e7]
 11Книга ЛитарисПредметПока эта книга находится у вас, вашей кост... [namelen=118 namehash=7c1053bf]
 120Кинжал СангромантииВторичное оружиеУникальноеРанг 1 · Магичес... [namelen=258 namehash=c33cbf05]
-121Меч-РазрушительОсновное оружиеУникальноеРанг 3 · Физическое ·... [namelen=432 namehash=6696bc7a]
+121Меч-РазрушительОсновное оружиеУникальноеРанг 3 · Физическое ·... [namelen=432 namehash=2a32d726]
 122Щит ПредвиденияВторичное оружиеУникальноеРанг 2 · Физическое ... [namelen=239 namehash=fa17bce5]
 123Щит НебесВторичное оружиеУникальноеРанг 2 · Физическое · Сила... [namelen=311 namehash=1fed43ed]
 124Кирка Небесного ГномаОсновное оружиеУникальноеРанг 2 · Физиче... [namelen=253 namehash=e763e0fc]
@@ -119,7 +120,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 26Драконье ЯйцоРасходникСъев это яйцо, до конца сцены увеличьте ... [namelen=143 namehash=e35f46ca]
 27Ключ-ШпионПредметОдин раз до следующего продолжительного отдых... [namelen=221 namehash=fad69e06]
 28Безликая БрошьПредметПока вы носите эту брошь, можете потратит... [namelen=113 namehash=b928efe3]
-29Флейта ТранспозицииПредметЧтобы сыграть на этой флейте, соверш... [namelen=261 namehash=209cf065]
+29Флейта ТранспозицииПредметЧтобы сыграть на этой флейте, соверш... [namelen=261 namehash=f58006f5]
 2Браслет ПриключенцаПредметПока вы носите этот браслет, вы получ... [namelen=149 namehash=3def6401]
 30Укреплённое Янтарное КольцоПредметПока вы носите это кольцо, в... [namelen=176 namehash=69264cc2]
 31Масло Лягушачьего ЯдаРасходникЭтот флакон содержит концентриро... [namelen=366 namehash=3ac14854]
@@ -279,6 +280,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/dragons_vault]
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 100Friction WrapsPrimary weaponUniqueTier 1 · Physical · Agility... [namelen=232 namehash=02ea7cbb]

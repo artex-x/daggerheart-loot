@@ -4,7 +4,7 @@
 # as: gm2
 
 ## ru :: tree
-RootWebArea "Генератор лута Daggerheart" [url=/p/set-emberaxe?as=gm2]
+RootWebArea "Печать карточек - Генератор лута Daggerheart" [url=/p/set-emberaxe?as=gm2]
   link "К содержимому" [url=/p/set-emberaxe?as=gm2#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -27,10 +27,10 @@ RootWebArea "Генератор лута Daggerheart" [url=/p/set-emberaxe?as=gm
     status ""
     StaticText "2"
     StaticText "РАНГ"
-    ... StaticText x12 of 16 same-shape siblings elided
+    ... StaticText x13 of 17 same-shape siblings elided
     heading "ТОПОР ТЛЕЮЩИХ УГЛЕЙ" [level=2]
-    StaticText "Хоумбрю · Мастерская Ольхи · Холодное оружие"
     StaticText "Карточек: 1. Листов A4: 1. Размер карты 63×88 мм - как у обычной..." [namelen=75 namehash=81ed5454]
+    StaticText "Печатайте на A4, масштаб 100 %, без полей."
     button "Напечатать"
     button "Ещё" [expanded=false haspopup=menu]
   contentinfo ""
@@ -41,6 +41,7 @@ RootWebArea "Генератор лута Daggerheart" [url=/p/set-emberaxe?as=gm
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 44×63
@@ -66,7 +67,7 @@ daggerheart.com
 Ч/б
 
 ## en :: tree
-RootWebArea "Daggerheart Loot Generator" [url=/en/p/set-emberaxe?as=gm2]
+RootWebArea "Printing cards - Daggerheart Loot Generator" [url=/en/p/set-emberaxe?as=gm2]
   link "Skip to content" [url=/en/p/set-emberaxe?as=gm2#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -89,10 +90,10 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/p/set-emberaxe?as=gm2]
     status ""
     StaticText "2"
     StaticText "TIER"
-    ... StaticText x12 of 16 same-shape siblings elided
+    ... StaticText x13 of 17 same-shape siblings elided
     heading "EMBER AXE" [level=2]
-    StaticText "Homebrew · Alder Workshop · Blades"
     StaticText "Cards: 1. A4 sheets: 1. Card size 63×88 mm - the size of a playi..." [namelen=72 namehash=8d8c7d0b]
+    StaticText "Print on A4 at 100 % scale, with no margins."
     button "Print"
     button "More" [expanded=false haspopup=menu]
   contentinfo ""
@@ -103,6 +104,7 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/p/set-emberaxe?as=gm2]
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 44×63

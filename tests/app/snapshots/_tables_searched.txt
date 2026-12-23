@@ -46,6 +46,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 28Кольцо ТишиныПотратьте Надежду, чтобы активировать это кольцо.... [namelen=113 namehash=6d93761b]
@@ -125,6 +126,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 28Ring of SilenceSpend a Hope to activate this ring. Your footst... [namelen=100 namehash=357548a1]

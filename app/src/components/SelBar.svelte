@@ -103,7 +103,7 @@
   const asking = $derived(
     sender?.asking && token !== null && sender.asking.token === token ? sender.asking : null
   );
-  /* Up to 760 px a reader's «Скопировать текст» and «Сообщить владельцу» fold into «Ещё»: the
+  /* Up to 760 px a reader's «Скопировать текст» and «Отправить запрос владельцу» fold into «Ещё»: the
      bar is one action row, 118 px tall at 360 px, not four rows. */
   const folded = $derived(token !== null && !!sender && app.band === 'narrow');
   let remember = $state(false);
@@ -404,6 +404,12 @@
   }
 
   @media (max-width: 760px) {
+    /* The text and the checkbox each take a row, so the two buttons hold one. */
+    .notifyq p,
+    .notifyq label {
+      flex-basis: 100%;
+    }
+
     .notifyq :global(.btn) {
       flex: 1 1 0;
       justify-content: center;

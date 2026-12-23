@@ -257,7 +257,7 @@
     const fromDraw = source.kind === 'draw';
     app.closeAddSheet('added');
     app.say(text);
-    /* After an add from the bar, signed in and not the owner: «Сообщить владельцу?» or the
+    /* After an add from the bar, signed in and not the owner: «Отправить запрос владельцу» or the
        remembered answer. An offer never asks: its items were sent already. */
     if (fromBar && app.user && token !== null) {
       app.requestSender?.afterAdd(token, sent, text, sentCarry);
@@ -473,7 +473,7 @@
     padding: 0 11px;
     border-radius: 8px;
     background: var(--bg2);
-    border: 1px solid var(--line2);
+    border: 1px solid var(--field-line);
     color: var(--txt);
     font: inherit;
     font-size: var(--t-data);
@@ -481,8 +481,8 @@
   }
 
   .newname:focus {
-    outline: none;
     border-color: var(--gold);
+    outline-offset: 0;
   }
 
   @media (max-width: 600px) {

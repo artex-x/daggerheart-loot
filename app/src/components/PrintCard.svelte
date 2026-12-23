@@ -28,7 +28,8 @@
      and 5.7 pt at the base; the compact floor is 4.5 pt on its 43.2 mm content box. */
   const BASE = { std: 4.0, compact: 4.6 } as const;
   const FLOOR = { std: 2.6, compact: 3.7 } as const;
-  /* The last rung for text cut at its floor under a mark: the standard floor, on either sheet. */
+  /* The last rung for text cut at its floor under a mark, or in black and white: the standard
+     floor, on either sheet. */
   const SHORTFALL = FLOOR.std;
 
   interface Props {
@@ -150,8 +151,8 @@
    * 3.7cqw, 4.5 pt). Before the shrink ladder, a black-and-white card's rules text
    * grows in 0.1cqw steps while it fits, capped at `GROW_CAP`. A color card whose
    * picture gives way moves its text up to just under its lowest mark and fits it
-   * again from the base; text still cut at its floor under a mark shrinks on to
-   * `SHORTFALL`.
+   * again from the base; text still cut at its floor under a mark, or in black and
+   * white, shrinks on to `SHORTFALL`.
    *
    * The strip is fitted first, because the rules text measures the space it
    * leaves (FEATURES.md, "Print"). Each value first tries one line: it
@@ -350,6 +351,12 @@
           text.style.fontSize = pct.toFixed(1) + 'cqw';
         }
       }
+    }
+    /* Black and white has no picture to give way: text still cut at its floor shrinks on to
+       `SHORTFALL`, which on the standard sheet is the floor (FEATURES.md, "Print"). */
+    while (bw && tight() && pct > SHORTFALL + 0.05) {
+      pct -= 0.1;
+      text.style.fontSize = pct.toFixed(1) + 'cqw';
     }
     report();
   }

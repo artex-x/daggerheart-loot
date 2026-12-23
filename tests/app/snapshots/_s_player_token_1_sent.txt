@@ -1,9 +1,9 @@
 # #/s/player-token-1 ~ sent
 # route: #/s/player-token-1
-# why: signed out, ci1 and cc1 ticked and «Сообщить владельцу» pressed: both ticks and both take lines kept, «Запрос отправлен» disabled last in the bar, the muted line under the actions «Запрос (2 позиции · 7 шт.) ждёт ответа владельца до 30 дней. Если владелец его примет, взятое спишут из этого списка.», the toast «Запрос отправлен владельцу списка.»
+# why: signed out, ci1 and cc1 ticked and «Отправить запрос владельцу» pressed: both ticks and both take lines kept, «Запрос отправлен» disabled last in the bar, the muted line under the actions «Запрос (2 позиции · 7 шт.) ждёт ответа владельца до 30 дней; когда владелец его откроет - не больше часа. Если владелец его примет, взятое спишут из этого списка.», the toast «Запрос отправлен владельцу списка.»
 
 ## ru :: tree
-RootWebArea "Генератор лута Daggerheart" [url=/s/player-token-1?v=<v>]
+RootWebArea "Лавка кузнеца - Генератор лута Daggerheart" [url=/s/player-token-1?v=<v>]
   link "К содержимому" [url=/s/player-token-1?v=<v>#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -26,24 +26,34 @@ RootWebArea "Генератор лута Daggerheart" [url=/s/player-token-1?v=<
     searchbox "Поиск по названию или описанию..."
     button "Фильтры" [expanded=false]
     checkbox "Первоклассный Спальный Мешок" [checked=true]
-    button "№ 1 Первоклассный Спальный Мешок ×2 · 150 зол. ПРЕДМЕТ Во время ..." [namelen=104 namehash=adcc3bb3]
-    ... button x11 of 15 same-shape siblings elided
+    button "№ 1 Первоклассный Спальный Мешок ×2 · 150 зол." [description=ПРЕДМЕТ]
+    button "Мин, взять 1: Первоклассный Спальный Мешок"
+    button "На единицу меньше: Первоклассный Спальный Мешок"
     spinbutton "Взять: Первоклассный Спальный Мешок" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
     button "На единицу больше: Первоклассный Спальный Мешок" [disabled=true]
     button "Макс, взять все: Первоклассный Спальный Мешок" [disabled=true]
     checkbox "Палаш" [checked=false]
+    button "Палаш" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Физическое · Проворность · Вплотную · d8 физ · Одноручное]
     checkbox "Стеганый Доспех" [checked=false]
+    button "Стеганый Доспех" [description=БРОНЯ Ранг 1 · Пороги 5/11 · Броня 3]
     checkbox "Зелье Быстрого Шага" [checked=true]
+    button "№ 1 Зелье Быстрого Шага ×5 · 20 зол." [description=РАСХОДНИК]
+    button "Мин, взять 1: Зелье Быстрого Шага"
+    button "На единицу меньше: Зелье Быстрого Шага"
     spinbutton "Взять: Зелье Быстрого Шага" [value=5 valuetext=5 required=false valuemin=1 valuemax=5]
     button "На единицу больше: Зелье Быстрого Шага" [disabled=true]
     button "Макс, взять все: Зелье Быстрого Шага" [disabled=true]
     StaticText "из 5"
     StaticText "= 100 зол."
     ... checkbox x4 of 8 same-shape siblings elided
+    button "№ 3 Колода Сумерек" [description=ПРЕДМЕТ АРТЕФАКТ VAULT OF AGES]
+    button "Скипетр" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Магическое · Влияние · Далеко · d6 маг · Двуручное]
+    button "№ 51 Гарпун Левиафана 99999 зол." [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ WONDROUS ENVIRONMENTS Ранг 2 · Физическое · Искусность · Далеко · d8+3 физ · Двуручное]
+    button "Колдующий Кинжал" [description=ОСНОВНОЕ ОРУЖИЕ HOPE & FEAR Ранг 1 · Магическое · Инстинкт · Средне · d6 маг · Одноручное]
     checkbox "Брошюра по Истории Искусства" [checked=false]
-    button "№ 11 Брошюра по Истории Искусства ПРЕДМЕТ DREAD GM TOOLBOX Это п..." [namelen=629 namehash=fa509e33]
+    button "№ 11 Брошюра по Истории Искусства" [description=ПРЕДМЕТ DREAD GM TOOLBOX]
     checkbox "Топор Тлеющих Углей" [checked=false]
-    button "Топор Тлеющих Углей 800 зол. ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ МАСТЕРСК..." [namelen=198 namehash=61329d72]
+    button "Топор Тлеющих Углей 800 зол." [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ МАСТЕРСКАЯ ОЛЬХИ (HB) Ранг 2 · Магическое · Характеристика Заклинателя · Вплотную · d10+2 маг · Двуручное]
     status ""
   region "Выбранные записи"
     checkbox "Выбрать все" [focused=true checked=mixed]
@@ -56,7 +66,7 @@ RootWebArea "Генератор лута Daggerheart" [url=/s/player-token-1?v=<
     button "Скопировать текст"
     button "Запрос отправлен" [disabled=true]
     button "Снять выделение"
-    StaticText "Запрос (2 позиции · 7 шт.) ждёт ответа владельца до 30 дней. Есл..." [namelen=117 namehash=c78ca0f4]
+    StaticText "Запрос (2 позиции · 7 шт.) ждёт ответа владельца до 30 дней; ког..." [namelen=162 namehash=8b306e5b]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -87,7 +97,6 @@ daggerheart.com
 ИИ-ассистенты
 К содержимому
 Колдующий Кинжал
-Колдующий КинжалОсновное оружиеHope & FearРанг 1 · Магическое · ... [namelen=213 namehash=9cd182eb]
 Колода Сумерек
 Конфиденциальность
 ЛутDaggerheart
@@ -100,32 +109,29 @@ daggerheart.com
 На единицу меньше: Зелье Быстрого Шага
 На единицу меньше: Первоклассный Спальный Мешок
 Палаш
-ПалашОсновное оружиеРанг 1 · Физическое · Проворность · Вплотную... [namelen=114 namehash=e80c7800]
 Первоклассный Спальный Мешок
 Печать
 Поиск
 Поиск по названию или описанию...
 Скипетр
-СкипетрОсновное оружиеРанг 1 · Магическое · Влияние · Далеко · d... [namelen=186 namehash=9aee2e9c]
 Скопировать текст
 Снять выделение
 Сохранить себе
 Стеганый Доспех
-Стеганый ДоспехБроняРанг 1 · Пороги 5/11 · Броня 3Гибкое: +1 к У... [namelen=72 namehash=ad6956c1]
 Таблицы
 Топор Тлеющих Углей
-Топор Тлеющих Углей800 зол.Основное оружиеУникальноеМастерская О... [namelen=192 namehash=b0fae9a0]
+Топор Тлеющих Углей800 зол.
 Условия использования
 Установить как приложение
 Фильтры
-№ 11Брошюра по Истории ИскусстваПредметDread GM ToolboxЭто прекр... [namelen=625 namehash=2d80c566]
-№ 1Зелье Быстрого Шага×5 · 20 зол.РасходникВы получаете бонус +1... [namelen=97 namehash=e1581606]
-№ 1Первоклассный Спальный Мешок×2 · 150 зол.ПредметВо время отды... [namelen=100 namehash=3f0a7394]
-№ 3Колода СумерекПредметАртефактVault of AgesСтоимость Призыва: ... [namelen=850 namehash=8a050d11]
-№ 51Гарпун Левиафана99999 зол.Основное оружиеУникальноеWondrous ... [namelen=386 namehash=123c02fd]
+№ 11Брошюра по Истории Искусства
+№ 1Зелье Быстрого Шага×5 · 20 зол.
+№ 1Первоклассный Спальный Мешок×2 · 150 зол.
+№ 3Колода Сумерек
+№ 51Гарпун Левиафана99999 зол.
 
 ## en :: tree
-RootWebArea "Daggerheart Loot Generator" [url=/en/s/player-token-1?v=<v>]
+RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/player-token-1?v=<v>]
   link "Skip to content" [url=/en/s/player-token-1?v=<v>#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -148,24 +154,34 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/s/player-token-1?v=<v>]
     searchbox "Search by name or description..."
     button "Filters" [expanded=false]
     checkbox "Premium Bedroll" [checked=true]
-    button "No. 1 Premium Bedroll ×2 · 150 gp ITEM During downtime, you auto..." [namelen=89 namehash=f2fed1a2]
-    ... button x11 of 15 same-shape siblings elided
+    button "No. 1 Premium Bedroll ×2 · 150 gp" [description=ITEM]
+    button "Min, take 1: Premium Bedroll"
+    button "One lower: Premium Bedroll"
     spinbutton "Take: Premium Bedroll" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
     button "One higher: Premium Bedroll" [disabled=true]
     button "Max, take all: Premium Bedroll" [disabled=true]
     checkbox "Broadsword" [checked=false]
+    button "Broadsword" [description=PRIMARY WEAPON Tier 1 · Physical · Agility · Melee · d8 phy · One-Handed]
     checkbox "Gambeson Armor" [checked=false]
+    button "Gambeson Armor" [description=ARMOR Tier 1 · Thresholds 5/11 · Armor 3]
     checkbox "Stride Potion" [checked=true]
+    button "No. 1 Stride Potion ×5 · 20 gp" [description=CONSUMABLE]
+    button "Min, take 1: Stride Potion"
+    button "One lower: Stride Potion"
     spinbutton "Take: Stride Potion" [value=5 valuetext=5 required=false valuemin=1 valuemax=5]
     button "One higher: Stride Potion" [disabled=true]
     button "Max, take all: Stride Potion" [disabled=true]
     StaticText "of 5"
     StaticText "= 100 gp"
     ... checkbox x4 of 8 same-shape siblings elided
+    button "No. 3 Twilight Deck" [description=ITEM ARTIFACT VAULT OF AGES]
+    button "Scepter" [description=PRIMARY WEAPON Tier 1 · Magic · Presence · Far · d6 mag · Two-Handed]
+    button "No. 51 Leviathan Harpoon 99999 gp" [description=PRIMARY WEAPON UNIQUE WONDROUS ENVIRONMENTS Tier 2 · Physical · Finesse · Far · d8+3 phy · Two-Handed]
+    button "Casting Dagger" [description=PRIMARY WEAPON HOPE & FEAR Tier 1 · Magic · Instinct · Close · d6 mag · One-Handed]
     checkbox "Art History Booklet" [checked=false]
-    button "No. 11 Art History Booklet ITEM DREAD GM TOOLBOX This is a finel..." [namelen=553 namehash=365e44b1]
+    button "No. 11 Art History Booklet" [description=ITEM DREAD GM TOOLBOX]
     checkbox "Ember Axe" [checked=false]
-    button "Ember Axe 800 gp PRIMARY WEAPON UNIQUE ALDER WORKSHOP (HB) Tier ..." [namelen=171 namehash=8de947c8]
+    button "Ember Axe 800 gp" [description=PRIMARY WEAPON UNIQUE ALDER WORKSHOP (HB) Tier 2 · Magic · Spellcast · Melee · d10+2 mag · Two-Handed]
     status ""
   region "Selected records"
     checkbox "Select all" [focused=true checked=mixed]
@@ -178,7 +194,7 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/s/player-token-1?v=<v>]
     button "Copy text"
     button "Request sent" [disabled=true]
     button "Clear selection"
-    StaticText "The request (2 items · 7 pcs) waits up to 30 days for the owner'..." [namelen=133 namehash=d23cc301]
+    StaticText "The request (2 items · 7 pcs) waits up to 30 days for the owner'..." [namelen=180 namehash=5337b5d7]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -196,17 +212,14 @@ API
 Add to list
 Art History Booklet
 Broadsword
-BroadswordPrimary weaponTier 1 · Physical · Agility · Melee · d8... [namelen=109 namehash=926e89b9]
 Casting Dagger
-Casting DaggerPrimary weaponHope & FearTier 1 · Magic · Instinct... [namelen=176 namehash=08dad18c]
 Clear selection
 Copy text
 EN
 Ember Axe
-Ember Axe800 gpPrimary weaponUniqueAlder Workshop (HB)Tier 2 · M... [namelen=165 namehash=770926f6]
+Ember Axe800 gp
 Filters
 Gambeson Armor
-Gambeson ArmorArmorTier 1 · Thresholds 5/11 · Armor 3Flexible: +... [namelen=76 namehash=55bf2d62]
 Install as an app
 Leviathan Harpoon
 LootDaggerheart
@@ -214,11 +227,11 @@ Max, take all: Premium Bedroll
 Max, take all: Stride Potion
 Min, take 1: Premium Bedroll
 Min, take 1: Stride Potion
-No. 11Art History BookletItemDread GM ToolboxThis is a finely il... [namelen=549 namehash=bac00790]
-No. 1Premium Bedroll×2 · 150 gpItemDuring downtime, you automati... [namelen=85 namehash=6dedca5f]
-No. 1Stride Potion×5 · 20 gpConsumableYou gain a +1 bonus to you... [namelen=84 namehash=1f213b8f]
-No. 3Twilight DeckItemArtifactVault of AgesRecall Cost: 2This de... [namelen=875 namehash=f69fdaee]
-No. 51Leviathan Harpoon99999 gpPrimary weaponUniqueWondrous Envi... [namelen=368 namehash=67ec9120]
+No. 11Art History Booklet
+No. 1Premium Bedroll×2 · 150 gp
+No. 1Stride Potion×5 · 20 gp
+No. 3Twilight Deck
+No. 51Leviathan Harpoon99999 gp
 Note
 One higher: Premium Bedroll
 One higher: Stride Potion
@@ -232,7 +245,6 @@ Request sent
 Roll
 Save to my lists
 Scepter
-ScepterPrimary weaponTier 1 · Magic · Presence · Far · d6 mag · ... [namelen=156 namehash=5cf0702e]
 Search
 Search by name or description...
 Select all

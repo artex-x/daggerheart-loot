@@ -94,7 +94,7 @@
   }
 
   .morewrap :global(.recmenu [role='menuitem']:disabled) {
-    opacity: 0.5;
+    opacity: var(--disabled-opacity);
     cursor: default;
   }
 

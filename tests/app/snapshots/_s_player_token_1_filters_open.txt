@@ -3,7 +3,7 @@
 # why: the search box and «Фильтры» pressed: the panel with Тип (4), Источник (6), Ранг (1, 2), Класс, Характеристика (6), Дистанция (3), Хват and Улучшения и уникальные, each «любое»
 
 ## ru :: tree
-RootWebArea "Генератор лута Daggerheart" [url=/s/player-token-1?v=<v>]
+RootWebArea "Лавка кузнеца - Генератор лута Daggerheart" [url=/s/player-token-1?v=<v>]
   dialog "Фильтры" [modal=true]
     heading "Фильтры" [level=2]
     button "Закрыть" [focused=true]
@@ -24,6 +24,7 @@ RootWebArea "Генератор лута Daggerheart" [url=/s/player-token-1?v=<
     button "Уникальные" [pressed=false]
     button "Сбросить" [disabled=true]
     button "Показать 10"
+    status ""
 
 ## ru :: controls
 1
@@ -54,14 +55,14 @@ daggerheart.com
 Инстинкт
 Искусность
 К содержимому
-Колдующий КинжалОсновное оружиеHope & FearРанг 1 · Магическое · ... [namelen=213 namehash=9cd182eb]
+Колдующий Кинжал
 Конфиденциальность
 ЛутDaggerheart
 Магическое
 Мастерская Ольхи
 Одноручное
 Оружие
-ПалашОсновное оружиеРанг 1 · Физическое · Проворность · Вплотную... [namelen=114 namehash=e80c7800]
+Палаш
 Поиск
 Поиск по названию или описанию...
 Показать 10
@@ -70,25 +71,25 @@ daggerheart.com
 Расходники
 Сбросить
 Сила
-СкипетрОсновное оружиеРанг 1 · Магическое · Влияние · Далеко · d... [namelen=186 namehash=9aee2e9c]
+Скипетр
 Сохранить себе
 Средне
-Стеганый ДоспехБроняРанг 1 · Пороги 5/11 · Броня 3Гибкое: +1 к У... [namelen=72 namehash=ad6956c1]
+Стеганый Доспех
 Таблицы
-Топор Тлеющих Углей800 зол.Основное оружиеУникальноеМастерская О... [namelen=192 namehash=b0fae9a0]
+Топор Тлеющих Углей800 зол.
 Уникальные
 Условия использования
 Установить как приложение
 Физическое
 Фильтры
-№ 11Брошюра по Истории ИскусстваПредметDread GM ToolboxЭто прекр... [namelen=625 namehash=2d80c566]
-№ 1Зелье Быстрого Шага×5 · 20 зол.РасходникВы получаете бонус +1... [namelen=97 namehash=e1581606]
-№ 1Первоклассный Спальный Мешок×2 · 150 зол.ПредметВо время отды... [namelen=100 namehash=3f0a7394]
-№ 3Колода СумерекПредметАртефактVault of AgesСтоимость Призыва: ... [namelen=850 namehash=8a050d11]
-№ 51Гарпун Левиафана99999 зол.Основное оружиеУникальноеWondrous ... [namelen=386 namehash=123c02fd]
+№ 11Брошюра по Истории Искусства
+№ 1Зелье Быстрого Шага×5 · 20 зол.
+№ 1Первоклассный Спальный Мешок×2 · 150 зол.
+№ 3Колода Сумерек
+№ 51Гарпун Левиафана99999 зол.
 
 ## en :: tree
-RootWebArea "Daggerheart Loot Generator" [url=/en/s/player-token-1?v=<v>]
+RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/player-token-1?v=<v>]
   dialog "Filters" [modal=true]
     heading "Filters" [level=2]
     button "Close" [focused=true]
@@ -109,6 +110,7 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/s/player-token-1?v=<v>]
     button "Unique" [pressed=false]
     button "Reset" [disabled=true]
     button "Show 10"
+    status ""
 
 ## en :: controls
 1
@@ -119,18 +121,18 @@ Agility
 Alder Workshop
 All
 Armor
-BroadswordPrimary weaponTier 1 · Physical · Agility · Melee · d8... [namelen=109 namehash=926e89b9]
-Casting DaggerPrimary weaponHope & FearTier 1 · Magic · Instinct... [namelen=176 namehash=08dad18c]
+Broadsword
+Casting Dagger
 Close
 Consumables
 Core
 Dread GM Toolbox
 EN
-Ember Axe800 gpPrimary weaponUniqueAlder Workshop (HB)Tier 2 · M... [namelen=165 namehash=770926f6]
+Ember Axe800 gp
 Far
 Filters
 Finesse
-Gambeson ArmorArmorTier 1 · Thresholds 5/11 · Armor 3Flexible: +... [namelen=76 namehash=55bf2d62]
+Gambeson Armor
 Hope & Fear
 Install as an app
 Instinct
@@ -139,11 +141,11 @@ Knowledge
 LootDaggerheart
 Magic
 Melee
-No. 11Art History BookletItemDread GM ToolboxThis is a finely il... [namelen=549 namehash=bac00790]
-No. 1Premium Bedroll×2 · 150 gpItemDuring downtime, you automati... [namelen=85 namehash=6dedca5f]
-No. 1Stride Potion×5 · 20 gpConsumableYou gain a +1 bonus to you... [namelen=84 namehash=1f213b8f]
-No. 3Twilight DeckItemArtifactVault of AgesRecall Cost: 2This de... [namelen=875 namehash=f69fdaee]
-No. 51Leviathan Harpoon99999 gpPrimary weaponUniqueWondrous Envi... [namelen=368 namehash=67ec9120]
+No. 11Art History Booklet
+No. 1Premium Bedroll×2 · 150 gp
+No. 1Stride Potion×5 · 20 gp
+No. 3Twilight Deck
+No. 51Leviathan Harpoon99999 gp
 Note
 One-Handed
 Physical
@@ -153,7 +155,7 @@ RU
 Reset
 Roll
 Save to my lists
-ScepterPrimary weaponTier 1 · Magic · Presence · Far · d6 mag · ... [namelen=156 namehash=5cf0702e]
+Scepter
 Search
 Search by name or description...
 Select

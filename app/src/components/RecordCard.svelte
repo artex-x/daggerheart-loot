@@ -278,7 +278,7 @@
     <button
       type="button"
       class="card-media"
-      aria-label={t.openCard}
+      aria-label={`${t.openCard}: ${name}`}
       onclick={() => {
         onopen(it);
       }}>{@render picture()}</button

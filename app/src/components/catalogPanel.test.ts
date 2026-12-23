@@ -128,7 +128,7 @@ describe('a result card', () => {
     const before = document.querySelectorAll('[data-primary] .dealt');
     expect(before).toHaveLength(2);
     const second = within(before[1] as HTMLElement).getByRole('button', {
-      name: 'Перебросить'
+      name: /^Перебросить: /
     });
     await userEvent.click(second);
     await waitFor(() => {
@@ -151,7 +151,7 @@ describe('a result card', () => {
     render(App, { env: at() });
     await userEvent.click(
       within(document.querySelector('.resacts') as HTMLElement).getByRole('button', {
-        name: 'Ещё'
+        name: /^Ещё: /
       })
     );
     const items = within(screen.getByRole('menu'))

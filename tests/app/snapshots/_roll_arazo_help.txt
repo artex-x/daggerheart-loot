@@ -36,13 +36,13 @@ RootWebArea "Arazo's Artifacts - Генератор лута Daggerheart" [url=/
     heading "Бросок 1" [level=2]
     status ""
       StaticText "Нестареющее Око Зверя"
-    button "Открыть карточку"
+    button "Открыть карточку: Нестареющее Око Зверя"
     link "Нестареющее Око Зверя" [description=Открыть страницу url=/i/aa1]
     StaticText "потратить Надежду"
     StaticText ", чтобы цель отметила дополнительную Рану. Если вы это делаете, ..." [namelen=130 namehash=5ae96141]
-    button "В список" [expanded=false]
-    button "Поделиться"
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Нестареющее Око Зверя" [expanded=false]
+    button "Поделиться: Нестареющее Око Зверя"
+    button "Ещё: Нестареющее Око Зверя" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -51,6 +51,7 @@ RootWebArea "Arazo's Artifacts - Генератор лута Daggerheart" [url=/
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 ?Об этой книге
@@ -63,10 +64,10 @@ daggerheart.com
 Альтернативные таблицы
 Бросить 1-27
 Бросок
-В список
+В список: Нестареющее Око Зверя
 Войти
 Вся база
-Ещё
+Ещё: Нестареющее Око Зверя
 ИИ-ассистенты
 К содержимому
 Конфиденциальность
@@ -76,8 +77,8 @@ daggerheart.com
 Нестареющее Око Зверя
 Обычные правила
 Открывать при запуске
-Открыть карточку
-Поделиться
+Открыть карточку: Нестареющее Око Зверя
+Поделиться: Нестареющее Око Зверя
 Поиск
 Результат броска
 Таблицы
@@ -118,13 +119,13 @@ RootWebArea "Arazo's Artifacts - Daggerheart Loot Generator" [url=/en/roll/arazo
     heading "Roll 1" [level=2]
     status ""
       StaticText "The Ageless Eye of the Beast"
-    button "Open card"
+    button "Open card: The Ageless Eye of the Beast"
     link "The Ageless Eye of the Beast" [description=Open page url=/i/en/aa1]
     StaticText "spend a Hope"
     StaticText " to cause the target to mark an additional HP. If you do so, unt..." [namelen=135 namehash=f28e27a4]
-    button "Add to list" [expanded=false]
-    button "Share"
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: The Ageless Eye of the Beast" [expanded=false]
+    button "Share: The Ageless Eye of the Beast"
+    button "More: The Ageless Eye of the Beast" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -133,21 +134,22 @@ RootWebArea "Arazo's Artifacts - Daggerheart Loot Generator" [url=/en/roll/arazo
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 ?About this book
 AI assistants
 API
-Add to list
+Add to list: The Ageless Eye of the Beast
 Alternate tables
 Arazo's Artifacts
 EN
 Install as an app
 LootDaggerheart
-More
+More: The Ageless Eye of the Beast
 One higher
 One lower
-Open card
+Open card: The Ageless Eye of the Beast
 Open on start
 Privacy
 RU
@@ -155,7 +157,7 @@ Roll
 Roll 1-27
 Roll result
 Search
-Share
+Share: The Ageless Eye of the Beast
 Sign in
 Skip to content
 Standard rules

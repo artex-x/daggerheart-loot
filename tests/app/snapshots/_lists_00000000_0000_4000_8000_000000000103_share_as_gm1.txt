@@ -32,20 +32,22 @@ RootWebArea "Трофеи - Генератор лута Daggerheart" [url=/lists
     button "Скопировать"
     button "Удалить ссылку"
     link "/s/share-token-2" [url=/s/share-token-2]
-    ... button x3 of 7 same-shape siblings elided
+    button "Скопировать"
+    button "Удалить ссылку"
     status ""
-    spinbutton "Позиция в списке" [value=1 valuetext=1 required=false valuemin=1 valuemax=2]
-    button "Палаш ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Физическое · Проворность · Вплотн..." [namelen=117 namehash=bd6b3505]
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    button "Выбрать"
+    spinbutton "Позиция в списке: Палаш" [value=1 valuetext=1 required=false valuemin=1 valuemax=2]
+    button "Палаш" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Физическое · Проворность · Вплотную · d8 физ · Одноручное]
+    spinbutton "Кол-во: Палаш" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Цена: Палаш" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Заметка" [expanded=false]
     button "Ещё: Палаш" [expanded=false haspopup=menu]
-    spinbutton "Позиция в списке" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
-    button "Первоклассный Спальный Мешок ПРЕДМЕТ Во время отдыха вы автомати..." [namelen=86 namehash=8341b15c]
+    spinbutton "Позиция в списке: Первоклассный Спальный Мешок" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
+    button "Первоклассный Спальный Мешок" [description=ПРЕДМЕТ]
     StaticText "КОЛ-ВО"
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Кол-во: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=1 valuemax=99]
     StaticText "ЦЕНА"
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Цена: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Заметка" [expanded=false]
     button "Ещё: Первоклассный Спальный Мешок" [expanded=false haspopup=menu]
     button "Добавить свой предмет" [expanded=false]
@@ -59,6 +61,7 @@ RootWebArea "Трофеи - Генератор лута Daggerheart" [url=/lists
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 /s/share-token-1
@@ -79,21 +82,25 @@ daggerheart.com
 Заметки
 ИИ-ассистенты
 К содержимому
+Кол-во: Палаш
+Кол-во: Первоклассный Спальный Мешок
 Конфиденциальность
 ЛутDaggerheart
 Название списка
-ПалашОсновное оружиеРанг 1 · Физическое · Проворность · Вплотную... [namelen=114 namehash=e80c7800]
-Первоклассный Спальный МешокПредметВо время отдыха вы автоматиче... [namelen=84 namehash=f15473c8]
+Палаш
+Первоклассный Спальный Мешок
 Печать
 Поделиться
-Позиция в списке
+Позиция в списке: Палаш
+Позиция в списке: Первоклассный Спальный Мешок
 Поиск
 Скопировать
 Таблицы
 Удалить ссылку
 Условия использования
 Установить как приложение
-Цена
+Цена: Палаш
+Цена: Первоклассный Спальный Мешок
 
 ## en :: tree
 RootWebArea "Трофеи - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-000000000103?as=gm1]
@@ -124,20 +131,22 @@ RootWebArea "Трофеи - Daggerheart Loot Generator" [url=/en/lists/00000000-
     button "Copy"
     button "Delete link"
     link "/en/s/share-token-2" [url=/en/s/share-token-2]
-    ... button x3 of 7 same-shape siblings elided
+    button "Copy"
+    button "Delete link"
     status ""
-    spinbutton "Position in the list" [value=1 valuetext=1 required=false valuemin=1 valuemax=2]
-    button "Broadsword PRIMARY WEAPON Tier 1 · Physical · Agility · Melee · ..." [namelen=112 namehash=52e4c04f]
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    button "Select"
+    spinbutton "Position in the list: Broadsword" [value=1 valuetext=1 required=false valuemin=1 valuemax=2]
+    button "Broadsword" [description=PRIMARY WEAPON Tier 1 · Physical · Agility · Melee · d8 phy · One-Handed]
+    spinbutton "Qty: Broadsword" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Price: Broadsword" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Note" [expanded=false]
     button "More: Broadsword" [expanded=false haspopup=menu]
-    spinbutton "Position in the list" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
-    button "Premium Bedroll ITEM During downtime, you automatically clear a ..." [namelen=71 namehash=f1054083]
+    spinbutton "Position in the list: Premium Bedroll" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
+    button "Premium Bedroll" [description=ITEM]
     StaticText "QTY"
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Qty: Premium Bedroll" [valuetext= required=false valuemin=1 valuemax=99]
     StaticText "PRICE"
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Price: Premium Bedroll" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Note" [expanded=false]
     button "More: Premium Bedroll" [expanded=false haspopup=menu]
     button "Add your own item" [expanded=false]
@@ -151,6 +160,7 @@ RootWebArea "Трофеи - Daggerheart Loot Generator" [url=/en/lists/00000000-
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 /en/s/share-token-1
@@ -159,7 +169,7 @@ AI assistants
 API
 Account: gm1@example.test
 Add your own item
-BroadswordPrimary weaponTier 1 · Physical · Agility · Melee · d8... [namelen=109 namehash=926e89b9]
+Broadsword
 Copy
 Delete link
 EN
@@ -171,11 +181,15 @@ More: Broadsword
 More: Premium Bedroll
 Note
 Notes
-Position in the list
-Premium BedrollItemDuring downtime, you automatically clear a St... [namelen=69 namehash=b98fcd07]
-Price
+Position in the list: Broadsword
+Position in the list: Premium Bedroll
+Premium Bedroll
+Price: Broadsword
+Price: Premium Bedroll
 Print
 Privacy
+Qty: Broadsword
+Qty: Premium Bedroll
 RU
 Roll
 Roll on this list

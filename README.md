@@ -487,7 +487,7 @@ stop working entirely. Training scrapers are excluded separately in `robots.txt`
 | `craft` | optional: a list of the `id`s this upgrades into, for example `["cc8"]` |
 | `refs` | optional: keys into `window.LOOT.refs` |
 | `set` | optional: the key of the set the record belongs to; its bonus is `window.LOOT.sets[key]` |
-| `tier` | Vault of Ages only: `1`-`4`, `A` for artifacts, `C` for cursed |
+| `tier` | Vault of Ages and Mighty Treasures loot: `1`-`4`; Vault of Ages also `A` for artifacts, `C` for cursed |
 | `recall` | Vault of Ages only: Recall Cost |
 | `print_rarity` | Many Worlds Tavern and Fitzgibbon's loot only: the rarity the book prints for the item; only the whole-catalog tier rule reads it |
 | `realm` | Many Worlds Tavern only: the realm |

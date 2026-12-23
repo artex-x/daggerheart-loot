@@ -29,9 +29,9 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "1 Первоклассный Спальный Мешок ПРЕДМЕТ" [expanded=true]
     spinbutton "Кол-во: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=1 valuemax=99]
     StaticText "ПОЗИЦИЯ В СПИСКЕ"
-    spinbutton "Позиция в списке" [value=1 valuetext=1 required=false valuemin=1 valuemax=7]
+    spinbutton "Позиция в списке: Первоклассный Спальный Мешок" [value=1 valuetext=1 required=false valuemin=1 valuemax=7]
     StaticText "ЦЕНА"
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Цена: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Заметка" [expanded=false]
     button "Ещё: Первоклассный Спальный Мешок" [expanded=true haspopup=menu]
     menu "Ещё" [orientation=vertical]
@@ -55,6 +55,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 1 Первоклассный Спальный МешокПредмет
@@ -89,14 +90,14 @@ daggerheart.com
 ЛутDaggerheart
 Название списка
 Открыть карточку
-Позиция в списке
+Позиция в списке: Первоклассный Спальный Мешок
 Поиск
 Скрыть от игроков
 Таблицы
 Убрать из списка
 Условия использования
 Установить как приложение
-Цена
+Цена: Первоклассный Спальный Мешок
 
 ## en :: tree
 RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-000000008001?as=gm4]
@@ -124,9 +125,9 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "1 Premium Bedroll ITEM" [expanded=true]
     spinbutton "Qty: Premium Bedroll" [valuetext= required=false valuemin=1 valuemax=99]
     StaticText "POSITION IN THE LIST"
-    spinbutton "Position in the list" [value=1 valuetext=1 required=false valuemin=1 valuemax=7]
+    spinbutton "Position in the list: Premium Bedroll" [value=1 valuetext=1 required=false valuemin=1 valuemax=7]
     StaticText "PRICE"
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Price: Premium Bedroll" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Note" [expanded=false]
     button "More: Premium Bedroll" [expanded=true haspopup=menu]
     menu "More" [orientation=vertical]
@@ -150,6 +151,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 1 Premium BedrollItem
@@ -173,8 +175,8 @@ More: Premium Bedroll
 Note
 Notes
 Open card
-Position in the list
-Price
+Position in the list: Premium Bedroll
+Price: Premium Bedroll
 Privacy
 Qty: Alistair's Torch
 Qty: Arcane Cloak

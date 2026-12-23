@@ -40,15 +40,15 @@ RootWebArea "Many Worlds Tavern - Генератор лута Daggerheart" [url=
     heading "Бросок 1" [level=2]
     status ""
       StaticText "Одолженная Лапа"
-    button "Открыть карточку"
+    button "Открыть карточку: Одолженная Лапа"
     StaticText "1"
     ... StaticText x9 of 13 same-shape siblings elided
     link "Одолженная Лапа" [description=Открыть страницу url=/i/mw82]
     StaticText "Полезное:"
     StaticText " Когда вы участвуете в Командном Броске, бросайте d20 в качестве..." [namelen=79 namehash=5ea860d6]
-    button "В список" [expanded=false]
-    button "Поделиться"
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Одолженная Лапа" [expanded=false]
+    button "Поделиться: Одолженная Лапа"
+    button "Ещё: Одолженная Лапа" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -57,6 +57,7 @@ RootWebArea "Many Worlds Tavern - Генератор лута Daggerheart" [url=
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 ?Об этой книге
@@ -68,10 +69,10 @@ daggerheart.com
 Альтернативные таблицы
 Бросить 1-11
 Бросок
-В список
+В список: Одолженная Лапа
 Войти
 Вся база
-Ещё
+Ещё: Одолженная Лапа
 ИИ-ассистенты
 К содержимому
 Конфиденциальность
@@ -82,8 +83,8 @@ daggerheart.com
 Обычные правила
 Одолженная Лапа
 Открывать при запуске
-Открыть карточку
-Поделиться
+Открыть карточку: Одолженная Лапа
+Поделиться: Одолженная Лапа
 Поиск
 Результат броска
 Таблицы
@@ -128,15 +129,15 @@ RootWebArea "Many Worlds Tavern - Daggerheart Loot Generator" [url=/en/roll/many
     heading "Roll 1" [level=2]
     status ""
       StaticText "Lent Leg"
-    button "Open card"
+    button "Open card: Lent Leg"
     StaticText "1"
     ... StaticText x9 of 13 same-shape siblings elided
     link "Lent Leg" [description=Open page url=/i/en/mw82]
     StaticText "Helpful:"
     StaticText " When you're part of a Tag Team roll, roll a d20 as your Hope di..." [namelen=66 namehash=1ac3f27a]
-    button "Add to list" [expanded=false]
-    button "Share"
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Lent Leg" [expanded=false]
+    button "Share: Lent Leg"
+    button "More: Lent Leg" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -145,22 +146,23 @@ RootWebArea "Many Worlds Tavern - Daggerheart Loot Generator" [url=/en/roll/many
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 ?About this book
 AI assistants
 API
-Add to list
+Add to list: Lent Leg
 Alternate tables
 EN
 Install as an app
 Lent Leg
 LootDaggerheart
 Many Worlds Tavern
-More
+More: Lent Leg
 One higher
 One lower
-Open card
+Open card: Lent Leg
 Open on start
 Privacy
 RU
@@ -169,7 +171,7 @@ Roll
 Roll 1-11
 Roll result
 Search
-Share
+Share: Lent Leg
 Sign in
 Skip to content
 Standard rules

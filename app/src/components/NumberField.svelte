@@ -61,7 +61,11 @@
          showed 1. What the field shows has to be the number, not something
          that rounds to it. */
       const shownNum = text === '' ? null : Number(text);
-      if (committed(text, min, max) !== v || (shownNum !== null && shownNum !== v)) {
+      /* An empty roll field means `min` to `committed`, so a roll of `min` must still draw.
+         The reprice field's empty text and bare `-` are a number on its way. */
+      const stale =
+        shownNum === null ? !!empty && min > 0 && v >= min : text !== '-' && shownNum !== v;
+      if (committed(text, min, max) !== v || stale) {
         text = shownText(v);
       }
     });
@@ -144,7 +148,7 @@
     display: flex;
     align-items: center;
     background: var(--bg2);
-    border: 1px solid var(--line2);
+    border: 1px solid var(--field-line);
     border-radius: var(--r-sm);
     overflow: hidden;
     /* A lone stepper fills its column up to 480 px (DESIGN.md "Components", "The Stepper
@@ -179,17 +183,17 @@
 
   .numbox:focus-within {
     border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgb(216 171 94 / 14%);
+    outline: var(--focus-ring);
   }
 
   .numbox.hope:focus-within {
     border-color: var(--hope);
-    box-shadow: 0 0 0 3px rgb(233 185 73 / 14%);
+    outline-color: var(--hope);
   }
 
   .numbox.fear:focus-within {
     border-color: var(--fear);
-    box-shadow: 0 0 0 3px rgb(138 114 214 / 16%);
+    outline-color: var(--fear);
   }
 
   button {
@@ -208,8 +212,13 @@
     color: var(--gold);
   }
 
+  /* The box clips its overflow: an offset ring would be cut off. */
+  button:focus-visible {
+    outline-offset: -2px;
+  }
+
   button:disabled {
-    opacity: 0.4;
+    opacity: var(--disabled-opacity);
     cursor: default;
   }
 

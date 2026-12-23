@@ -464,11 +464,6 @@
         "purpose": "The A4 print sheet on screen. Removed under print media."
       },
       {
-        "name": "focus-glow",
-        "value": "0 0 0 3px rgb(216 171 94 / 14%)",
-        "purpose": "The gold glow on a focused input well. Takes the die's own colour on the duality fields of the alternate tables."
-      },
-      {
         "name": "pressed-inset",
         "value": "inset 0 2px 5px rgb(0 0 0 / 35%)",
         "purpose": "The one pushed-in state in the system: a primary button while pressed (:active or .on). An open Ещё menu is not drawn pressed."
@@ -583,7 +578,7 @@
       "refersTo": "input-search",
       "description": "A well cut into the plate: darker than the surface it sits in, gold on focus.",
       "html": "<input class='ds-search' type='search' placeholder='Поиск по 1723 записям'>",
-      "css": ".ds-search { width: 100%; height: 46px; padding: 0 14px; border-radius: var(--r-sm, 9px); background: var(--bg2, #14111d); border: 1px solid var(--line2, #3f3758); color: var(--txt, #ece8f6); font: 16px/1.6 var(--ui, 'Source Sans 3 Variable', system-ui, sans-serif); } .ds-search::placeholder { color: var(--muted2, #8a83a3); opacity: 0.7; } .ds-search:focus { outline: none; border-color: var(--gold, #d8ab5e); box-shadow: 0 0 0 3px rgb(216 171 94 / 14%); }"
+      "css": ".ds-search { width: 100%; height: 46px; padding: 0 14px; border-radius: var(--r-sm, 9px); background: var(--bg2, #14111d); border: 1px solid var(--field-line, #6e6690); color: var(--txt, #ece8f6); font: 16px/1.6 var(--ui, 'Source Sans 3 Variable', system-ui, sans-serif); } .ds-search::placeholder { color: var(--muted2, #8a83a3); opacity: 1; } .ds-search:focus { border-color: var(--gold, #d8ab5e); } .ds-search:focus-visible { outline: 2px solid var(--gold, #d8ab5e); outline-offset: 0; }"
     },
     {
       "name": "Number Field",
@@ -591,7 +586,7 @@
       "refersTo": "number-field",
       "description": "The roll input: a monospace value between two steppers. The whole row takes the focus treatment.",
       "html": "<div class='ds-num'><button aria-label='На единицу меньше'>−</button><input type='text' value='17' inputmode='numeric'><button aria-label='На единицу больше'>+</button></div>",
-      "css": ".ds-num { display: inline-flex; align-items: center; background: var(--bg2, #14111d); border: 1px solid var(--line2, #3f3758); border-radius: var(--r-sm, 9px); overflow: hidden; } .ds-num input { width: 74px; height: 46px; padding: 0; border: 0; background: transparent; color: var(--txt, #ece8f6); text-align: center; font: 650 19px/1 var(--mono, ui-monospace, Consolas, monospace); } .ds-num input:focus { outline: none; } .ds-num:focus-within { border-color: var(--gold, #d8ab5e); box-shadow: 0 0 0 3px rgb(216 171 94 / 14%); } .ds-num button { border: 0; background: transparent; color: var(--muted, #9b93b3); width: 40px; height: 46px; font-size: 19px; line-height: 1; cursor: pointer; transition: 0.14s; } .ds-num button:hover { background: var(--surface2, #221d31); color: var(--gold, #d8ab5e); }"
+      "css": ".ds-num { display: inline-flex; align-items: center; background: var(--bg2, #14111d); border: 1px solid var(--field-line, #6e6690); border-radius: var(--r-sm, 9px); overflow: hidden; } .ds-num input { width: 74px; height: 46px; padding: 0; border: 0; background: transparent; color: var(--txt, #ece8f6); text-align: center; font: 650 19px/1 var(--mono, ui-monospace, Consolas, monospace); } .ds-num input:focus { outline: none; } .ds-num:focus-within { border-color: var(--gold, #d8ab5e); outline: 2px solid var(--gold, #d8ab5e); } .ds-num button { border: 0; background: transparent; color: var(--muted, #9b93b3); width: 40px; height: 46px; font-size: 19px; line-height: 1; cursor: pointer; transition: 0.14s; } .ds-num button:hover { background: var(--surface2, #221d31); color: var(--gold, #d8ab5e); }"
     },
     {
       "name": "Record Badges",

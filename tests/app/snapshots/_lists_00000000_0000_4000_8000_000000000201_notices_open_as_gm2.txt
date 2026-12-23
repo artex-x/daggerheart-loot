@@ -40,17 +40,17 @@ RootWebArea "Список второго ГМа - Генератор лута Da
       button "Скрыть изменения"
     status ""
     button "Выбрать"
-    spinbutton "Позиция в списке" [value=1 valuetext=1 required=false valuemin=1 valuemax=2]
-    button "Скипетр ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Магическое · Влияние · Далеко ·..." [namelen=189 namehash=9e077fb5]
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Позиция в списке: Скипетр" [value=1 valuetext=1 required=false valuemin=1 valuemax=2]
+    button "Скипетр" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Магическое · Влияние · Далеко · d6 маг · Двуручное]
+    spinbutton "Кол-во: Скипетр" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Цена: Скипетр" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Ещё: Скипетр" [expanded=false haspopup=menu]
-    spinbutton "Позиция в списке" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
-    button "Топор Тлеющих Углей ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ МАСТЕРСКАЯ ОЛЬХИ ..." [namelen=189 namehash=ae240a3a]
+    spinbutton "Позиция в списке: Топор Тлеющих Углей" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
+    button "Топор Тлеющих Углей" [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ МАСТЕРСКАЯ ОЛЬХИ (HB) Ранг 2 · Магическое · Характеристика Заклинателя · Вплотную · d10+2 маг · Двуручное]
     StaticText "КОЛ-ВО"
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Кол-во: Топор Тлеющих Углей" [valuetext= required=false valuemin=1 valuemax=99]
     StaticText "ЦЕНА"
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Цена: Топор Тлеющих Углей" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Заметка" [expanded=false]
     button "Ещё: Топор Тлеющих Углей" [expanded=false haspopup=menu]
     button "Добавить свой предмет" [expanded=false]
@@ -64,6 +64,7 @@ RootWebArea "Список второго ГМа - Генератор лута Da
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 API
@@ -82,24 +83,28 @@ daggerheart.com
 Заметки
 ИИ-ассистенты
 К содержимому
+Кол-во: Скипетр
+Кол-во: Топор Тлеющих Углей
 Конфиденциальность
 ЛутDaggerheart
 Название списка
 Открыть
 Печать
 Поделиться
-Позиция в списке
+Позиция в списке: Скипетр
+Позиция в списке: Топор Тлеющих Углей
 Поиск
 Свернуть
-СкипетрОсновное оружиеРанг 1 · Магическое · Влияние · Далеко · d... [namelen=186 namehash=9aee2e9c]
+Скипетр
 Скрыть изменение «Спальный мешок долгой дороги через перевал, бо... [namelen=139 namehash=028772a7]
 Скрыть изменение «Топор Тлеющих Углей»
 Скрыть изменения
 Таблицы
-Топор Тлеющих УглейОсновное оружиеУникальноеМастерская Ольхи (HB... [namelen=184 namehash=e7c9f22c]
+Топор Тлеющих Углей
 Условия использования
 Установить как приложение
-Цена
+Цена: Скипетр
+Цена: Топор Тлеющих Углей
 
 ## en :: tree
 RootWebArea "Список второго ГМа - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-000000000201?as=gm2]
@@ -138,17 +143,17 @@ RootWebArea "Список второго ГМа - Daggerheart Loot Generator" [u
       button "Hide changes"
     status ""
     button "Select"
-    spinbutton "Position in the list" [value=1 valuetext=1 required=false valuemin=1 valuemax=2]
-    button "Scepter PRIMARY WEAPON Tier 1 · Magic · Presence · Far · d6 mag ..." [namelen=159 namehash=e0a6b95f]
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Position in the list: Scepter" [value=1 valuetext=1 required=false valuemin=1 valuemax=2]
+    button "Scepter" [description=PRIMARY WEAPON Tier 1 · Magic · Presence · Far · d6 mag · Two-Handed]
+    spinbutton "Qty: Scepter" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Price: Scepter" [valuetext= required=false valuemin=0 valuemax=99999]
     button "More: Scepter" [expanded=false haspopup=menu]
-    spinbutton "Position in the list" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
-    button "Ember Axe PRIMARY WEAPON UNIQUE ALDER WORKSHOP (HB) Tier 2 · Mag..." [namelen=164 namehash=412bbe09]
+    spinbutton "Position in the list: Ember Axe" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
+    button "Ember Axe" [description=PRIMARY WEAPON UNIQUE ALDER WORKSHOP (HB) Tier 2 · Magic · Spellcast · Melee · d10+2 mag · Two-Handed]
     StaticText "QTY"
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Qty: Ember Axe" [valuetext= required=false valuemin=1 valuemax=99]
     StaticText "PRICE"
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Price: Ember Axe" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Note" [expanded=false]
     button "More: Ember Axe" [expanded=false haspopup=menu]
     button "Add your own item" [expanded=false]
@@ -162,6 +167,7 @@ RootWebArea "Список второго ГМа - Daggerheart Loot Generator" [u
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 AI assistants
@@ -169,7 +175,7 @@ API
 Account: gm2@example.test
 Add your own item
 EN
-Ember AxePrimary weaponUniqueAlder Workshop (HB)Tier 2 · Magic ·... [namelen=159 namehash=ea056220]
+Ember Axe
 Hide changes
 Hide the change to "Bedroll of the long road over the pass, thro... [namelen=141 namehash=e3d544a4]
 Hide the change to "Ember Axe"
@@ -182,14 +188,18 @@ More: Scepter
 Note
 Notes
 Open
-Position in the list
-Price
+Position in the list: Ember Axe
+Position in the list: Scepter
+Price: Ember Axe
+Price: Scepter
 Print
 Privacy
+Qty: Ember Axe
+Qty: Scepter
 RU
 Roll
 Roll on this list
-ScepterPrimary weaponTier 1 · Magic · Presence · Far · d6 mag · ... [namelen=156 namehash=5cf0702e]
+Scepter
 Search
 Select
 Share

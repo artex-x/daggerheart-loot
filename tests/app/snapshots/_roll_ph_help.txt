@@ -38,13 +38,13 @@ RootWebArea "Pistolheart - Генератор лута Daggerheart" [url=/roll/p
     heading "Бросок 1" [level=2]
     status ""
       StaticText "Короткоствольный Револьвер"
-    button "Открыть карточку"
+    button "Открыть карточку: Короткоствольный Револьвер"
     link "Короткоствольный Револьвер" [description=Открыть страницу url=/i/ph1]
     StaticText "Счастливая пуля:"
     StaticText " При успешной атаке вы можете бросить дополнительную кость урона..." [namelen=110 namehash=d8c242cf]
-    button "В список" [expanded=false]
-    button "Поделиться"
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Короткоствольный Револьвер" [expanded=false]
+    button "Поделиться: Короткоствольный Револьвер"
+    button "Ещё: Короткоствольный Револьвер" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -53,6 +53,7 @@ RootWebArea "Pistolheart - Генератор лута Daggerheart" [url=/roll/p
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 ?Об этой книге
@@ -67,10 +68,10 @@ daggerheart.com
 Альтернативные таблицы
 Бросить 1-45
 Бросок
-В список
+В список: Короткоствольный Револьвер
 Войти
 Вся база
-Ещё
+Ещё: Короткоствольный Револьвер
 ИИ-ассистенты
 К содержимому
 Конфиденциальность
@@ -80,8 +81,8 @@ daggerheart.com
 На единицу меньше
 Обычные правила
 Открывать при запуске
-Открыть карточку
-Поделиться
+Открыть карточку: Короткоствольный Револьвер
+Поделиться: Короткоствольный Револьвер
 Поиск
 Результат броска
 Таблицы
@@ -124,13 +125,13 @@ RootWebArea "Pistolheart - Daggerheart Loot Generator" [url=/en/roll/pistolheart
     heading "Roll 1" [level=2]
     status ""
       StaticText "Snubnose Revolver"
-    button "Open card"
+    button "Open card: Snubnose Revolver"
     link "Snubnose Revolver" [description=Open page url=/i/en/ph1]
     StaticText "Lucky Bullet:"
     StaticText " On a successful attack, you can roll an additional damage die a..." [namelen=93 namehash=2c7743ec]
-    button "Add to list" [expanded=false]
-    button "Share"
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Snubnose Revolver" [expanded=false]
+    button "Share: Snubnose Revolver"
+    button "More: Snubnose Revolver" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -139,20 +140,21 @@ RootWebArea "Pistolheart - Daggerheart Loot Generator" [url=/en/roll/pistolheart
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 ?About this book
 AI assistants
 API
-Add to list
+Add to list: Snubnose Revolver
 Alternate tables
 EN
 Install as an app
 LootDaggerheart
-More
+More: Snubnose Revolver
 One higher
 One lower
-Open card
+Open card: Snubnose Revolver
 Open on start
 Pistolheart
 Pistolheart Volume 1
@@ -162,7 +164,7 @@ Roll
 Roll 1-45
 Roll result
 Search
-Share
+Share: Snubnose Revolver
 Sign in
 Skip to content
 Snubnose Revolver

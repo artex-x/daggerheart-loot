@@ -33,15 +33,15 @@ RootWebArea "Wondrous Environments - Генератор лута Daggerheart" [u
     heading "Бросок 3" [level=2]
     status ""
       StaticText "Эфироцвет"
-    button "Открыть карточку"
+    button "Открыть карточку: Эфироцвет"
     StaticText "3"
     StaticText "ПРЕДМЕТ"
     StaticText "WONDROUS ENVIRONMENTS"
     link "Эфироцвет" [description=Открыть страницу url=/i/w3]
     StaticText "Этот цветок чувствителен к магии и указывает в направлении сильн..." [namelen=171 namehash=72f58938]
-    button "В список" [expanded=false]
-    button "Поделиться"
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Эфироцвет" [expanded=false]
+    button "Поделиться: Эфироцвет"
+    button "Ещё: Эфироцвет" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -50,6 +50,7 @@ RootWebArea "Wondrous Environments - Генератор лута Daggerheart" [u
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 ?Об этой таблице
@@ -61,10 +62,10 @@ daggerheart.com
 Альтернативные таблицы
 Бросить 1-119
 Бросок
-В список
+В список: Эфироцвет
 Войти
 Вся база
-Ещё
+Ещё: Эфироцвет
 ИИ-ассистенты
 К содержимому
 Конфиденциальность
@@ -73,8 +74,8 @@ daggerheart.com
 На единицу меньше
 Обычные правила
 Открывать при запуске
-Открыть карточку
-Поделиться
+Открыть карточку: Эфироцвет
+Поделиться: Эфироцвет
 Поиск
 Результат броска
 Таблицы
@@ -113,15 +114,15 @@ RootWebArea "Wondrous Environments - Daggerheart Loot Generator" [url=/en/roll/w
     heading "Roll 3" [level=2]
     status ""
       StaticText "Aetherflower"
-    button "Open card"
+    button "Open card: Aetherflower"
     StaticText "3"
     StaticText "ITEM"
     StaticText "WONDROUS ENVIRONMENTS"
     link "Aetherflower" [description=Open page url=/i/en/w3]
     StaticText "This flower is sensitive to magic, and will point in the directi..." [namelen=186 namehash=f75955ca]
-    button "Add to list" [expanded=false]
-    button "Share"
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Aetherflower" [expanded=false]
+    button "Share: Aetherflower"
+    button "More: Aetherflower" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -130,21 +131,22 @@ RootWebArea "Wondrous Environments - Daggerheart Loot Generator" [url=/en/roll/w
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 ?About this table
 AI assistants
 API
-Add to list
+Add to list: Aetherflower
 Aetherflower
 Alternate tables
 EN
 Install as an app
 LootDaggerheart
-More
+More: Aetherflower
 One higher
 One lower
-Open card
+Open card: Aetherflower
 Open on start
 Privacy
 RU
@@ -152,7 +154,7 @@ Roll
 Roll 1-119
 Roll result
 Search
-Share
+Share: Aetherflower
 Sign in
 Skip to content
 Standard rules

@@ -3,7 +3,7 @@
 # why: signed out: the title, «Войдите, чтобы ответить на запрос приложения.» and the sign-in panel with both providers and the consent line
 
 ## ru :: tree
-RootWebArea "Генератор лута Daggerheart" [url=/connect/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+RootWebArea "Подключение приложения - Генератор лута Daggerheart" [url=/connect/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
   link "К содержимому" [url=/connect/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -35,6 +35,7 @@ RootWebArea "Генератор лута Daggerheart" [url=/connect/aaaaaaaaaaaa
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 API
@@ -57,7 +58,7 @@ daggerheart.com
 условия
 
 ## en :: tree
-RootWebArea "Daggerheart Loot Generator" [url=/en/connect/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+RootWebArea "Connect an app - Daggerheart Loot Generator" [url=/en/connect/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
   link "Skip to content" [url=/en/connect/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -89,6 +90,7 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/connect/aaaaaaaaaaaaaaaaaaaaaa
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 AI assistants

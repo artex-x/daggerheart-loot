@@ -24,6 +24,7 @@ RootWebArea "Vault of Ages - Генератор лута Daggerheart" [url=/roll
     link "Formidable Flasks" [url=/roll/formidable_flasks]
     link "Mighty Treasures" [url=/roll/mighty_treasures]
     link "Grandam's Bags" [url=/roll/grandams_bags]
+    status ""
 
 ## ru :: controls
 ?Об этой книге
@@ -48,10 +49,10 @@ daggerheart.com
 Благословенный Нож Шеф-Повара
 Бросить 1-30
 Бросок
-В список
+В список: Благословенный Нож Шеф-Повара
 Войти
 Вся база
-Ещё
+Ещё: Благословенный Нож Шеф-Повара
 Закрыть
 ИИ-ассистенты
 К содержимому
@@ -61,8 +62,8 @@ daggerheart.com
 На единицу меньше
 Обычные правила
 Открывать при запуске
-Открыть карточку
-Поделиться
+Открыть карточку: Благословенный Нож Шеф-Повара
+Поделиться: Благословенный Нож Шеф-Повара
 Поиск
 Предметы сообществ
 Раздел книги
@@ -93,12 +94,13 @@ RootWebArea "Vault of Ages - Daggerheart Loot Generator" [url=/en/roll/vault_of_
     link "Formidable Flasks" [url=/en/roll/formidable_flasks]
     link "Mighty Treasures" [url=/en/roll/mighty_treasures]
     link "Grandam's Bags" [url=/en/roll/grandams_bags]
+    status ""
 
 ## en :: controls
 ?About this book
 AI assistants
 API
-Add to list
+Add to list: Blessed Chef's Knife
 Alternate tables
 Arazo's Artifacts
 Blessed Chef's Knife
@@ -114,10 +116,10 @@ Install as an app
 LootDaggerheart
 Many Worlds Tavern
 Mighty Treasures
-More
+More: Blessed Chef's Knife
 One higher
 One lower
-Open card
+Open card: Blessed Chef's Knife
 Open on start
 Pistolheart
 Privacy
@@ -127,7 +129,7 @@ Roll 1-30
 Roll result
 Search
 Section
-Share
+Share: Blessed Chef's Knife
 Sign in
 Skip to content
 Standard rules

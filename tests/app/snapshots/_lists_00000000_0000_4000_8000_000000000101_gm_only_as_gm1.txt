@@ -32,42 +32,48 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     status ""
     searchbox "Поиск по названию или описанию..."
     button "Выбрать"
-    spinbutton "Позиция в списке" [value=1 valuetext=1 required=false valuemin=1 valuemax=10]
-    button "Первоклассный Спальный Мешок ПРЕДМЕТ Во время отдыха вы автомати..." [namelen=86 namehash=8341b15c]
-    spinbutton "КОЛ-ВО" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
-    spinbutton "ЦЕНА" [value=150 valuetext=150 required=false valuemin=0 valuemax=99999]
+    spinbutton "Позиция в списке: Первоклассный Спальный Мешок" [value=1 valuetext=1 required=false valuemin=1 valuemax=10]
+    button "Первоклассный Спальный Мешок" [description=ПРЕДМЕТ]
+    spinbutton "Кол-во: Первоклассный Спальный Мешок" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
+    spinbutton "Цена: Первоклассный Спальный Мешок" [value=150 valuetext=150 required=false valuemin=0 valuemax=99999]
     button "Ещё: Первоклассный Спальный Мешок" [expanded=false haspopup=menu]
-    spinbutton "Позиция в списке" [value=2 valuetext=2 required=false valuemin=1 valuemax=10]
-    ... button x7 of 11 same-shape siblings elided
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Позиция в списке: Палаш" [value=2 valuetext=2 required=false valuemin=1 valuemax=10]
+    button "Палаш" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Физическое · Проворность · Вплотную · d8 физ · Одноручное]
+    spinbutton "Кол-во: Палаш" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Цена: Палаш" [valuetext= required=false valuemin=0 valuemax=99999]
     ... button x6 of 10 same-shape siblings elided
-    spinbutton "Позиция в списке" [value=3 valuetext=3 required=false valuemin=1 valuemax=10]
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
-    spinbutton "Позиция в списке" [value=4 valuetext=4 required=false valuemin=1 valuemax=10]
-    spinbutton "КОЛ-ВО" [value=5 valuetext=5 required=false valuemin=1 valuemax=99]
-    spinbutton "ЦЕНА" [value=20 valuetext=20 required=false valuemin=0 valuemax=99999]
-    spinbutton "Позиция в списке" [value=5 valuetext=5 required=false valuemin=1 valuemax=10]
+    spinbutton "Позиция в списке: Стеганый Доспех" [value=3 valuetext=3 required=false valuemin=1 valuemax=10]
+    button "Стеганый Доспех" [description=БРОНЯ Ранг 1 · Пороги 5/11 · Броня 3]
+    spinbutton "Кол-во: Стеганый Доспех" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Цена: Стеганый Доспех" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Позиция в списке: Зелье Быстрого Шага" [value=4 valuetext=4 required=false valuemin=1 valuemax=10]
+    button "Зелье Быстрого Шага" [description=РАСХОДНИК]
+    spinbutton "Кол-во: Зелье Быстрого Шага" [value=5 valuetext=5 required=false valuemin=1 valuemax=99]
+    spinbutton "Цена: Зелье Быстрого Шага" [value=20 valuetext=20 required=false valuemin=0 valuemax=99999]
+    spinbutton "Позиция в списке: Колода Сумерек" [value=5 valuetext=5 required=false valuemin=1 valuemax=10]
+    button "Колода Сумерек" [description=ПРЕДМЕТ АРТЕФАКТ VAULT OF AGES]
     ... spinbutton x4 of 8 same-shape siblings elided
     ... spinbutton x2 of 6 same-shape siblings elided
-    spinbutton "Позиция в списке" [value=6 valuetext=6 required=false valuemin=1 valuemax=10]
-    spinbutton "Позиция в списке" [value=7 valuetext=7 required=false valuemin=1 valuemax=10]
-    spinbutton "ЦЕНА" [value=99999 valuetext=99999 required=false valuemin=0 valuemax=99999]
-    spinbutton "Позиция в списке" [value=8 valuetext=8 required=false valuemin=1 valuemax=10]
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Позиция в списке: Скипетр" [value=6 valuetext=6 required=false valuemin=1 valuemax=10]
+    button "Скипетр" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Магическое · Влияние · Далеко · d6 маг · Двуручное]
+    spinbutton "Позиция в списке: Гарпун Левиафана" [value=7 valuetext=7 required=false valuemin=1 valuemax=10]
+    button "Гарпун Левиафана" [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ WONDROUS ENVIRONMENTS Ранг 2 · Физическое · Искусность · Далеко · d8+3 физ · Двуручное]
+    spinbutton "Цена: Гарпун Левиафана" [value=99999 valuetext=99999 required=false valuemin=0 valuemax=99999]
+    spinbutton "Позиция в списке: Колдующий Кинжал" [value=8 valuetext=8 required=false valuemin=1 valuemax=10]
+    button "Колдующий Кинжал" [description=ОСНОВНОЕ ОРУЖИЕ HOPE & FEAR Ранг 1 · Магическое · Инстинкт · Средне · d6 маг · Одноручное]
+    spinbutton "Цена: Колдующий Кинжал" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Ещё: Колдующий Кинжал" [expanded=false haspopup=menu]
-    spinbutton "Позиция в списке" [value=9 valuetext=9 required=false valuemin=1 valuemax=10]
-    button "Брошюра по Истории Искусства , Только для мастера ПРЕДМЕТ DREAD ..." [namelen=645 namehash=b5eaf4a6]
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Позиция в списке: Брошюра по Истории Искусства" [value=9 valuetext=9 required=false valuemin=1 valuemax=10]
+    button "Брошюра по Истории Искусства , Только для мастера" [description=ПРЕДМЕТ DREAD GM TOOLBOX]
+    spinbutton "Кол-во: Брошюра по Истории Искусства" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Цена: Брошюра по Истории Искусства" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Ещё: Брошюра по Истории Искусства" [expanded=false focused=true haspopup=menu]
-    spinbutton "Позиция в списке" [value=10 valuetext=10 required=false valuemin=1 valuemax=10]
-    button "Топор Тлеющих Углей ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ МАСТЕРСКАЯ ОЛЬХИ ..." [namelen=189 namehash=ae240a3a]
+    spinbutton "Позиция в списке: Топор Тлеющих Углей" [value=10 valuetext=10 required=false valuemin=1 valuemax=10]
+    button "Топор Тлеющих Углей" [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ МАСТЕРСКАЯ ОЛЬХИ (HB) Ранг 2 · Магическое · Характеристика Заклинателя · Вплотную · d10+2 маг · Двуручное]
     StaticText "КОЛ-ВО"
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Кол-во: Топор Тлеющих Углей" [valuetext= required=false valuemin=1 valuemax=99]
     StaticText "ЦЕНА"
-    spinbutton "ЦЕНА" [value=800 valuetext=800 required=false valuemin=0 valuemax=99999]
+    spinbutton "Цена: Топор Тлеющих Углей" [value=800 valuetext=800 required=false valuemin=0 valuemax=99999]
     button "Заметка" [expanded=false]
     button "Ещё: Топор Тлеющих Углей" [expanded=false haspopup=menu]
     button "Добавить свой предмет" [expanded=false]
@@ -81,6 +87,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 API
@@ -90,9 +97,9 @@ daggerheart.com
 Аккаунт: gm1@example.test
 Бросить по списку
 Бросок
-Брошюра по Истории Искусства, Только для мастераПредметDread GM ... [namelen=641 namehash=10226c1e]
+Брошюра по Истории Искусства, Только для мастера
 Выбрать
-Гарпун ЛевиафанаОсновное оружиеУникальноеWondrous EnvironmentsРа... [namelen=372 namehash=9449b47c]
+Гарпун Левиафана
 Добавить свой предмет
 Ещё
 Ещё: Брошюра по Истории Искусства
@@ -107,32 +114,60 @@ daggerheart.com
 Ещё: Топор Тлеющих Углей
 Заметка
 Заметка, заполнена
-Зелье Быстрого ШагаРасходникВы получаете бонус +1 к следующему Б... [namelen=82 namehash=6ee20e58]
+Зелье Быстрого Шага
 ИИ-ассистенты
 Изменить
 К содержимому
 Как в книге
-Колдующий КинжалОсновное оружиеHope & FearРанг 1 · Магическое · ... [namelen=213 namehash=9cd182eb]
-Колода СумерекПредметАртефактVault of AgesСтоимость Призыва: 2Эт... [namelen=847 namehash=17978cc1]
+Кол-во: Брошюра по Истории Искусства
+Кол-во: Гарпун Левиафана
+Кол-во: Зелье Быстрого Шага
+Кол-во: Колдующий Кинжал
+Кол-во: Колода Сумерек
+Кол-во: Палаш
+Кол-во: Первоклассный Спальный Мешок
+Кол-во: Скипетр
+Кол-во: Стеганый Доспех
+Кол-во: Топор Тлеющих Углей
+Колдующий Кинжал
+Колода Сумерек
 Конфиденциальность
 ЛутDaggerheart
 Монетами
 Название списка
-ПалашОсновное оружиеРанг 1 · Физическое · Проворность · Вплотную... [namelen=114 namehash=e80c7800]
-Первоклассный Спальный МешокПредметВо время отдыха вы автоматиче... [namelen=84 namehash=f15473c8]
+Палаш
+Первоклассный Спальный Мешок
 Печать
 Поделиться
-Позиция в списке
+Позиция в списке: Брошюра по Истории Искусства
+Позиция в списке: Гарпун Левиафана
+Позиция в списке: Зелье Быстрого Шага
+Позиция в списке: Колдующий Кинжал
+Позиция в списке: Колода Сумерек
+Позиция в списке: Палаш
+Позиция в списке: Первоклассный Спальный Мешок
+Позиция в списке: Скипетр
+Позиция в списке: Стеганый Доспех
+Позиция в списке: Топор Тлеющих Углей
 Поиск
 Поиск по названию или описанию...
-СкипетрОсновное оружиеРанг 1 · Магическое · Влияние · Далеко · d... [namelen=186 namehash=9aee2e9c]
-Стеганый ДоспехБроняРанг 1 · Пороги 5/11 · Броня 3Гибкое: +1 к У... [namelen=72 namehash=ad6956c1]
+Скипетр
+Стеганый Доспех
 Таблицы
-Топор Тлеющих УглейОсновное оружиеУникальноеМастерская Ольхи (HB... [namelen=184 namehash=e7c9f22c]
+Топор Тлеющих Углей
 Условия использования
 Установить как приложение
 Фильтры
-Цена
+Цена: Брошюра по Истории Искусства
+Цена: Гарпун Левиафана
+Цена: Зелье Быстрого Шага
+Цена: Колдующий Кинжал
+Цена: Колода Сумерек
+Цена: Палаш
+Цена: Первоклассный Спальный Мешок
+Цена: Скипетр
+Цена: Стеганый Доспех
+Цена: Топор Тлеющих Углей
 
 ## en :: tree
 RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-000000000101?as=gm1]
@@ -163,42 +198,48 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
     status ""
     searchbox "Search by name or description..."
     button "Select"
-    spinbutton "Position in the list" [value=1 valuetext=1 required=false valuemin=1 valuemax=10]
-    button "Premium Bedroll ITEM During downtime, you automatically clear a ..." [namelen=71 namehash=f1054083]
-    spinbutton "QTY" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
-    spinbutton "PRICE" [value=150 valuetext=150 required=false valuemin=0 valuemax=99999]
+    spinbutton "Position in the list: Premium Bedroll" [value=1 valuetext=1 required=false valuemin=1 valuemax=10]
+    button "Premium Bedroll" [description=ITEM]
+    spinbutton "Qty: Premium Bedroll" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
+    spinbutton "Price: Premium Bedroll" [value=150 valuetext=150 required=false valuemin=0 valuemax=99999]
     button "More: Premium Bedroll" [expanded=false haspopup=menu]
-    spinbutton "Position in the list" [value=2 valuetext=2 required=false valuemin=1 valuemax=10]
-    ... button x7 of 11 same-shape siblings elided
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Position in the list: Broadsword" [value=2 valuetext=2 required=false valuemin=1 valuemax=10]
+    button "Broadsword" [description=PRIMARY WEAPON Tier 1 · Physical · Agility · Melee · d8 phy · One-Handed]
+    spinbutton "Qty: Broadsword" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Price: Broadsword" [valuetext= required=false valuemin=0 valuemax=99999]
     ... button x6 of 10 same-shape siblings elided
-    spinbutton "Position in the list" [value=3 valuetext=3 required=false valuemin=1 valuemax=10]
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
-    spinbutton "Position in the list" [value=4 valuetext=4 required=false valuemin=1 valuemax=10]
-    spinbutton "QTY" [value=5 valuetext=5 required=false valuemin=1 valuemax=99]
-    spinbutton "PRICE" [value=20 valuetext=20 required=false valuemin=0 valuemax=99999]
-    spinbutton "Position in the list" [value=5 valuetext=5 required=false valuemin=1 valuemax=10]
+    spinbutton "Position in the list: Gambeson Armor" [value=3 valuetext=3 required=false valuemin=1 valuemax=10]
+    button "Gambeson Armor" [description=ARMOR Tier 1 · Thresholds 5/11 · Armor 3]
+    spinbutton "Qty: Gambeson Armor" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Price: Gambeson Armor" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Position in the list: Stride Potion" [value=4 valuetext=4 required=false valuemin=1 valuemax=10]
+    button "Stride Potion" [description=CONSUMABLE]
+    spinbutton "Qty: Stride Potion" [value=5 valuetext=5 required=false valuemin=1 valuemax=99]
+    spinbutton "Price: Stride Potion" [value=20 valuetext=20 required=false valuemin=0 valuemax=99999]
+    spinbutton "Position in the list: Twilight Deck" [value=5 valuetext=5 required=false valuemin=1 valuemax=10]
+    button "Twilight Deck" [description=ITEM ARTIFACT VAULT OF AGES]
     ... spinbutton x4 of 8 same-shape siblings elided
     ... spinbutton x2 of 6 same-shape siblings elided
-    spinbutton "Position in the list" [value=6 valuetext=6 required=false valuemin=1 valuemax=10]
-    spinbutton "Position in the list" [value=7 valuetext=7 required=false valuemin=1 valuemax=10]
-    spinbutton "PRICE" [value=99999 valuetext=99999 required=false valuemin=0 valuemax=99999]
-    spinbutton "Position in the list" [value=8 valuetext=8 required=false valuemin=1 valuemax=10]
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Position in the list: Scepter" [value=6 valuetext=6 required=false valuemin=1 valuemax=10]
+    button "Scepter" [description=PRIMARY WEAPON Tier 1 · Magic · Presence · Far · d6 mag · Two-Handed]
+    spinbutton "Position in the list: Leviathan Harpoon" [value=7 valuetext=7 required=false valuemin=1 valuemax=10]
+    button "Leviathan Harpoon" [description=PRIMARY WEAPON UNIQUE WONDROUS ENVIRONMENTS Tier 2 · Physical · Finesse · Far · d8+3 phy · Two-Handed]
+    spinbutton "Price: Leviathan Harpoon" [value=99999 valuetext=99999 required=false valuemin=0 valuemax=99999]
+    spinbutton "Position in the list: Casting Dagger" [value=8 valuetext=8 required=false valuemin=1 valuemax=10]
+    button "Casting Dagger" [description=PRIMARY WEAPON HOPE & FEAR Tier 1 · Magic · Instinct · Close · d6 mag · One-Handed]
+    spinbutton "Price: Casting Dagger" [valuetext= required=false valuemin=0 valuemax=99999]
     button "More: Casting Dagger" [expanded=false haspopup=menu]
-    spinbutton "Position in the list" [value=9 valuetext=9 required=false valuemin=1 valuemax=10]
-    button "Art History Booklet , GM only ITEM DREAD GM TOOLBOX This is a fi..." [namelen=556 namehash=653e2519]
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Position in the list: Art History Booklet" [value=9 valuetext=9 required=false valuemin=1 valuemax=10]
+    button "Art History Booklet , GM only" [description=ITEM DREAD GM TOOLBOX]
+    spinbutton "Qty: Art History Booklet" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Price: Art History Booklet" [valuetext= required=false valuemin=0 valuemax=99999]
     button "More: Art History Booklet" [expanded=false focused=true haspopup=menu]
-    spinbutton "Position in the list" [value=10 valuetext=10 required=false valuemin=1 valuemax=10]
-    button "Ember Axe PRIMARY WEAPON UNIQUE ALDER WORKSHOP (HB) Tier 2 · Mag..." [namelen=164 namehash=412bbe09]
+    spinbutton "Position in the list: Ember Axe" [value=10 valuetext=10 required=false valuemin=1 valuemax=10]
+    button "Ember Axe" [description=PRIMARY WEAPON UNIQUE ALDER WORKSHOP (HB) Tier 2 · Magic · Spellcast · Melee · d10+2 mag · Two-Handed]
     StaticText "QTY"
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Qty: Ember Axe" [valuetext= required=false valuemin=1 valuemax=99]
     StaticText "PRICE"
-    spinbutton "PRICE" [value=800 valuetext=800 required=false valuemin=0 valuemax=99999]
+    spinbutton "Price: Ember Axe" [value=800 valuetext=800 required=false valuemin=0 valuemax=99999]
     button "Note" [expanded=false]
     button "More: Ember Axe" [expanded=false haspopup=menu]
     button "Add your own item" [expanded=false]
@@ -212,24 +253,25 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 AI assistants
 API
 Account: gm1@example.test
 Add your own item
-Art History Booklet, GM onlyItemDread GM ToolboxThis is a finely... [namelen=552 namehash=2cdc2fb4]
+Art History Booklet, GM only
 As in the book
-BroadswordPrimary weaponTier 1 · Physical · Agility · Melee · d8... [namelen=109 namehash=926e89b9]
-Casting DaggerPrimary weaponHope & FearTier 1 · Magic · Instinct... [namelen=176 namehash=08dad18c]
+Broadsword
+Casting Dagger
 EN
 Edit
-Ember AxePrimary weaponUniqueAlder Workshop (HB)Tier 2 · Magic ·... [namelen=159 namehash=ea056220]
+Ember Axe
 Filters
-Gambeson ArmorArmorTier 1 · Thresholds 5/11 · Armor 3Flexible: +... [namelen=76 namehash=55bf2d62]
+Gambeson Armor
 In coins
 Install as an app
-Leviathan HarpoonPrimary weaponUniqueWondrous EnvironmentsTier 2... [namelen=354 namehash=8183bf12]
+Leviathan Harpoon
 List name
 LootDaggerheart
 More
@@ -245,22 +287,50 @@ More: Stride Potion
 More: Twilight Deck
 Note
 Note, filled
-Position in the list
-Premium BedrollItemDuring downtime, you automatically clear a St... [namelen=69 namehash=b98fcd07]
-Price
+Position in the list: Art History Booklet
+Position in the list: Broadsword
+Position in the list: Casting Dagger
+Position in the list: Ember Axe
+Position in the list: Gambeson Armor
+Position in the list: Leviathan Harpoon
+Position in the list: Premium Bedroll
+Position in the list: Scepter
+Position in the list: Stride Potion
+Position in the list: Twilight Deck
+Premium Bedroll
+Price: Art History Booklet
+Price: Broadsword
+Price: Casting Dagger
+Price: Ember Axe
+Price: Gambeson Armor
+Price: Leviathan Harpoon
+Price: Premium Bedroll
+Price: Scepter
+Price: Stride Potion
+Price: Twilight Deck
 Print
 Privacy
+Qty: Art History Booklet
+Qty: Broadsword
+Qty: Casting Dagger
+Qty: Ember Axe
+Qty: Gambeson Armor
+Qty: Leviathan Harpoon
+Qty: Premium Bedroll
+Qty: Scepter
+Qty: Stride Potion
+Qty: Twilight Deck
 RU
 Roll
 Roll on this list
-ScepterPrimary weaponTier 1 · Magic · Presence · Far · d6 mag · ... [namelen=156 namehash=5cf0702e]
+Scepter
 Search
 Search by name or description...
 Select
 Share
 Skip to content
-Stride PotionConsumableYou gain a +1 bonus to your next Agility ... [namelen=69 namehash=5f888d9a]
+Stride Potion
 Tables
 Terms of use
-Twilight DeckItemArtifactVault of AgesRecall Cost: 2This deck en... [namelen=870 namehash=d2092ac1]
+Twilight Deck
 daggerheart.com

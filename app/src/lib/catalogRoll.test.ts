@@ -82,23 +82,23 @@ describe('the pools of the shipped catalog', () => {
       t.consumable
     ];
     expect(DRAW_TIERS.map((t) => row(at([t], [])))).toEqual([
-      [74, 22, 12, 404, 220],
-      [146, 39, 35, 465, 248],
-      [144, 33, 30, 428, 233],
-      [115, 27, 29, 369, 199],
+      [74, 22, 12, 391, 220],
+      [146, 39, 35, 458, 248],
+      [144, 33, 30, 420, 233],
+      [115, 27, 29, 358, 199],
       [1, 0, 0, 7, 1],
       [0, 0, 0, 5, 0]
     ]);
     expect(DRAW_TIERS.map((t) => row(at([t], [...FRAME_ORDER])))).toEqual([
-      [105, 34, 19, 404, 222],
-      [152, 44, 38, 465, 250],
-      [150, 38, 33, 428, 235],
-      [121, 32, 32, 369, 201],
+      [105, 34, 19, 391, 222],
+      [152, 44, 38, 458, 250],
+      [150, 38, 33, 420, 235],
+      [121, 32, 32, 358, 201],
       [1, 0, 0, 7, 1],
       [0, 0, 0, 5, 0]
     ]);
-    expect(at(['1'], []).total).toBe(732);
-    expect(at(['1'], [...FRAME_ORDER]).total).toBe(784);
+    expect(at(['1'], []).total).toBe(719);
+    expect(at(['1'], [...FRAME_ORDER]).total).toBe(771);
     expect(at(['C'], [])).toEqual({
       weapon: 0,
       secondary: 0,
@@ -115,9 +115,9 @@ describe('the pools of the shipped catalog', () => {
       weapon: 156,
       secondary: 44,
       armor: 37,
-      item: 483,
+      item: 476,
       consumable: 256,
-      total: 976
+      total: 969
     });
   });
 
@@ -358,7 +358,7 @@ describe('own items', () => {
       books: [],
       frames: []
     });
-    expect(sizes(pools).item).toBe(465 + 300);
+    expect(sizes(pools).item).toBe(458 + 300);
     expect(clampCount(50, pools.byType.item.length)).toBe(10);
   });
 });

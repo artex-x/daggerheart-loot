@@ -51,6 +51,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 100Семя Цветка ТроицыРасходникУпотребление этого семени дарует м... [namelen=148 namehash=41afb8d9]
@@ -111,7 +112,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 42Порошок ПечалекорняРасходникКогда вы вдыхаете этот порошок, вы... [namelen=350 namehash=907e8228]
 43Вихревая ШляпкаРасходникЗаваренные в чай в качестве Хода Отдых... [namelen=180 namehash=a7e83fcc]
 44Сахар ГенриРасходникНа время этой сцены вы можете отметить Стр... [namelen=128 namehash=2782b31f]
-45Порошок ГерояРасходникКогда вы вдыхаете этот порошок, вы может... [namelen=275 namehash=fcee82b1]
+45Порошок ГерояРасходникКогда вы вдыхаете этот порошок, вы может... [namelen=282 namehash=815b904f]
 46Полотенце ПутешественникаПредметПока вы знаете, где находится ... [namelen=281 namehash=7d0db8e4]
 47Ледяные РукавицыПредметКогда вы берёте снег в эти рукавицы, вы... [namelen=164 namehash=f7ff84e6]
 48Мел ЗаклинателяПредметВы можете начертить заклинание из вашей ... [namelen=253 namehash=c0134c24]
@@ -253,6 +254,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/wondrous_envir
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 100Trinity Flower SeedConsumableEating this seed grants the wisd... [namelen=145 namehash=6574db01]

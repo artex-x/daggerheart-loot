@@ -1771,7 +1771,7 @@ const RU_CREDIT = {
     ' translation for every other source.',
   ru:
     'Русский текст указан по источникам; лицензия на него не заявляется: daggerheart.su для Core' +
-    ' и для карточек правил, которые там есть, любительский перевод для Hope & Fear и фреймов' +
+    ' и для карточек правил, которые там есть, любительский перевод для Hope & Fear и сеттингов' +
     ' кампаний, таблица сообщества для снаряжения Hope & Fear, любительский перевод этого' +
     ' проекта для остальных источников.'
 };
@@ -1848,11 +1848,11 @@ const OUTSIDE = [
    the outside-record phrase (docs/rights/records.json names the records). */
 const COVERED = {
   en: 'the Core, Hope & Fear and campaign frame records whose text the SRD 2.0 holds',
-  ru: 'записи Core, Hope & Fear и фреймов кампаний, текст которых есть в SRD 2.0'
+  ru: 'записи Core, Hope & Fear и сеттингов кампаний, текст которых есть в SRD 2.0'
 };
 const OUTSIDE_RECORDS = {
   en: 'any Core, Hope & Fear or campaign frame record that the SRD 2.0 does not hold',
-  ru: 'любые записи Core, Hope & Fear и фреймов кампаний, которых нет в SRD 2.0'
+  ru: 'любые записи Core, Hope & Fear и сеттингов кампаний, которых нет в SRD 2.0'
 };
 const RIGHTS_HOLDERS = {
   en: 'their text belongs to its rights holders',
@@ -3168,8 +3168,8 @@ ok(
 
 console.log('Mighty Treasures');
 /* One flat pool of 28 in book order over two volumes, the id number the roll, no `vol`;
-   the 15 weapons and armor keep their printed tier and stats; no rarity, no item tier
-   (docs/decisions, 2026-12-09 and 2026-12-10). */
+   the 15 weapons and armor keep their printed tier and stats; the 13 items carry the
+   printed tier; no rarity (docs/decisions, 2026-12-09, 2026-12-10 and 2026-12-23). */
 const mt = L.items.mt;
 ok(mt.length === 28, 'items.mt is not 28, but ' + mt.length);
 ok(
@@ -3183,11 +3183,28 @@ ok(
 );
 ok(
   mt.every((x) =>
-    ['tier_printed', 'tier', 'rarity', 'print_rarity', 'refs', 'note', 'links'].every(
-      (k) => !(k in x)
-    )
+    ['tier_printed', 'rarity', 'print_rarity', 'refs', 'note', 'links'].every((k) => !(k in x))
   ),
-  'items.mt ships a working field, a rarity, an item tier or a rule card'
+  'items.mt ships a working field, a rarity or a rule card'
+);
+ok(
+  JSON.stringify(Object.fromEntries(mt.filter((x) => !x.eq).map((x) => [x.id, x.tier]))) ===
+    JSON.stringify({
+      mt10: 2,
+      mt11: 2,
+      mt12: 3,
+      mt13: 4,
+      mt14: 3,
+      mt15: 2,
+      mt22: 4,
+      mt23: 3,
+      mt24: 2,
+      mt25: 3,
+      mt26: 3,
+      mt27: 2,
+      mt28: 2
+    }) && mt.filter((x) => x.eq).every((x) => !('tier' in x)),
+  'items.mt: the printed tiers of the 13 items differ, or equipment carries a top-level tier'
 );
 ok(
   JSON.stringify(
@@ -3401,6 +3418,24 @@ DASHED.lastIndex = 0;
   ok(found.length === 0, 'a dashed border outside a drop place: ' + found.join(', '));
 }
 
+console.log('One focus ring');
+/* A field keeps the global ring of `tokens.css`, which forced colors draw. The two boxed
+   inputs drop it because their box draws it (DESIGN.md, "Inputs"). */
+const NO_RING = /outline\s*:\s*(none|0)\b/g;
+ok(
+  'outline: none;'.match(NO_RING)?.length === 1 &&
+    'outline:0;'.match(NO_RING)?.length === 1 &&
+    !'outline-offset: 0; outline: var(--focus-ring);'.match(NO_RING),
+  'the outline-removal pattern does not read its own examples'
+);
+{
+  const boxed = ['components/NumberField.svelte', 'components/PickQty.svelte'];
+  const found = APP_STYLES.filter(
+    ([rel, text]) => !boxed.includes(rel) && text.match(NO_RING)
+  ).map(([rel]) => rel);
+  ok(found.length === 0, 'a field removes its focus ring: ' + found.join(', '));
+}
+
 console.log('One measure');
 /* Text takes the measure of its class from `tokens.css`, never a `ch` literal; a menu
    item's second line is the one exception (DESIGN.md, "The Measure Rule"). */
@@ -3510,6 +3545,33 @@ const badRests = [...ALL, ...SETS, ...REFS].filter(
   (x) => REST_ZA.test(x.rud || '') || REST_CAPITAL.test(x.rud || '')
 );
 ok(badRests.length === 0, 'rest limit wording in rud: ' + badRests.map((x) => x.id).join());
+/* A rest name is lowercase in running text, the damage terms have no ё, and a
+   campaign frame is «сеттинг» (docs/specs/I18N.md, "Rules"). */
+const REST_NAME = /[а-яё,] (?:Продолжительн|Коротк)[а-яё]+ [Оо]тдых/;
+const DAMAGE_YO = /(?:[Тт]яжёл|[Лл]ёгк)[а-яё]* урон/;
+const FRAME_WORD = /[Фф]р[еэ]йм/;
+ok(REST_NAME.test('до следующего Продолжительного отдыха'), 'REST_NAME misses its form');
+ok(DAMAGE_YO.test('Порог Тяжёлого урона') && DAMAGE_YO.test('Лёгкий урон'), 'DAMAGE_YO misses');
+ok(FRAME_WORD.test('фреймы') && FRAME_WORD.test('Фрэйм'), 'FRAME_WORD misses its form');
+const capitalRestNames = [...ALL, ...SETS, ...REFS].filter((x) => REST_NAME.test(x.rud || ''));
+ok(
+  capitalRestNames.length === 0,
+  'capitalized rest name mid-sentence in rud: ' + capitalRestNames.map((x) => x.id).join()
+);
+const RU_STRINGS = [...ALL, ...SETS, ...REFS]
+  .map((x) => [x.id, x.rud || ''])
+  .concat(Object.entries(dict('ru')).filter(([, v]) => typeof v === 'string'));
+const yo = RU_STRINGS.filter(([, v]) => DAMAGE_YO.test(v));
+ok(yo.length === 0, 'damage term with ё: ' + yo.map(([id]) => id).join());
+const frames = RU_STRINGS.concat([['README.ru.md', flatFile('README.ru.md')]]).filter(([, v]) =>
+  FRAME_WORD.test(v)
+);
+ok(frames.length === 0, '«фрейм» in: ' + frames.map(([id]) => id).join());
+const w45 = ALL.find((x) => x.id === 'w45');
+ok(
+  !!w45 && w45.rud.indexOf('Броску Действия или Броску Реакции') >= 0,
+  'w45: the Russian text does not name both rolls'
+);
 const stubDir = path.join(ROOT, 'i');
 const badStubs = fs
   .readdirSync(stubDir)

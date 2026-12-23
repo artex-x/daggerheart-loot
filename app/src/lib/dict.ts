@@ -126,7 +126,7 @@ const ru = {
   /* The footer's text before `LICENSE_NOTICE`: the sources, the credit of the Russian text and
      the not-affiliated line. tests/derived.js pins the last two in each of their copies. */
   footBefore:
-    "Данные: Daggerheart Core Set, Hope & Fear, Wondrous Environments, Dread GM Toolbox, Vault of Ages, The Dragon's Vault, The Guide to Arazo's Artifacts, Many Worlds Tavern: Sporopolis, Wagerwood, Warrin' Warrens, Godsvale, Hornet Hold, The Drome, Pistolheart Volumes 1-3, The Last Round Table, Escape the Veiled Halls, Fitzgibbon's Antiques & Oddities Volumes 1-2, Formidable Flasks, Formidable Flasks and How to Brew Them, Mighty Treasures Volumes 1-2, Grandam's Bags of Magic, Mischief and Merriment, Community Magic Items, Alternate Loot & Consumable Tables. Русский текст указан по источникам; лицензия на него не заявляется: daggerheart.su для Core и для карточек правил, которые там есть, любительский перевод для Hope & Fear и фреймов кампаний, таблица сообщества для снаряжения Hope & Fear, любительский перевод этого проекта для остальных источников. Проект неофициальный: он не связан с Darrington Press и Critical Role и не одобрен ими.",
+    "Данные: Daggerheart Core Set, Hope & Fear, Wondrous Environments, Dread GM Toolbox, Vault of Ages, The Dragon's Vault, The Guide to Arazo's Artifacts, Many Worlds Tavern: Sporopolis, Wagerwood, Warrin' Warrens, Godsvale, Hornet Hold, The Drome, Pistolheart Volumes 1-3, The Last Round Table, Escape the Veiled Halls, Fitzgibbon's Antiques & Oddities Volumes 1-2, Formidable Flasks, Formidable Flasks and How to Brew Them, Mighty Treasures Volumes 1-2, Grandam's Bags of Magic, Mischief and Merriment, Community Magic Items, Alternate Loot & Consumable Tables. Русский текст указан по источникам; лицензия на него не заявляется: daggerheart.su для Core и для карточек правил, которые там есть, любительский перевод для Hope & Fear и сеттингов кампаний, таблица сообщества для снаряжения Hope & Fear, любительский перевод этого проекта для остальных источников. Проект неофициальный: он не связан с Darrington Press и Critical Role и не одобрен ими.",
   /* The folded notice's one visible line; the full text above sits under it. */
   footSummary: 'Daggerheart © Darrington Press - DPCGL - Источники и лицензия',
   /* The footer's nav row: the site's static pages (pages/<id>.html). */
@@ -268,9 +268,9 @@ const ru = {
   pcTrait: 'Черта',
   pcRange: 'Дистанция',
   pcArmor: 'Броня',
-  thLight: 'Лёгкий урон',
+  thLight: 'Легкий урон',
   thMajor: 'Ощутимый урон',
-  thSevere: 'Тяжёлый урон',
+  thSevere: 'Тяжелый урон',
 
   /* The supplements tab and table group: every book past Core and the alternate
      tables. */
@@ -371,6 +371,7 @@ const ru = {
      button both raise - `git show 23c00a6^:app.js`. */
   addToList: 'Добавить в список',
   toList: 'В список',
+  needsSignIn: 'нужен вход',
   listsHead: 'Списки',
   newList: 'Новый список',
   listNameLabel: 'Название списка',
@@ -385,6 +386,7 @@ const ru = {
   removedFrom: 'Убрано из «%s»',
   nameFirst: 'Сначала назовите список',
   untitled: 'Без названия',
+  gmLinkLine: 'Ссылка мастера: видны заметки мастера',
   saveFailed:
     'Не удалось сохранить: браузер не дал записать в локальное хранилище - оно заблокировано или переполнено',
   /* The shared page - `git show 23c00a6^:app.js`: a list from another player, and the
@@ -405,6 +407,7 @@ const ru = {
   printTitle: 'Печать карточек',
   printSub: 'Карточек: %n. Листов A4: %p. Размер карты 63×88 мм - как у обычной игральной.',
   printSubCompact: 'Карточек: %n. Листов A4: %p. Размер карты 44×63 мм - шестнадцать на лист.',
+  printScale: 'Печатайте на A4, масштаб 100 %, без полей.',
   printEmpty: 'Печатать нечего: в наборе не осталось карточек.',
   back: 'Назад',
   printTooMany:
@@ -446,7 +449,6 @@ const ru = {
   noteHead: 'Заметка',
   notePub: 'Для игроков',
   noteHid: 'Только для мастера',
-  gmOnlyOf: 'Только для мастера: %s',
   gmOnlyN: 'только для мастера: %n',
   gmOnlyHide: 'Скрыть от игроков (%n)',
   gmOnlyShow: 'Показать игрокам (%n)',
@@ -748,7 +750,7 @@ const ru = {
   hbAs: 'Показатель брони',
   hbTh: 'Пороги урона',
   hbThMajor: 'Порог Ощутимого урона',
-  hbThSevere: 'Порог Тяжёлого урона',
+  hbThSevere: 'Порог Тяжелого урона',
   hbFixN:
     'Не сохранено: исправьте %n поле.|Не сохранено: исправьте %n поля.|Не сохранено: исправьте %n полей.',
   hbErrName: 'Введите название.',
@@ -759,7 +761,7 @@ const ru = {
   hbErrDmg: 'Выберите кость d4-d20; бонус - число от 1 до 99.',
   hbErrAs: 'Целое число от 0 до 12.',
   hbErrTh: 'Два целых числа от 1 до 99.',
-  hbErrThOrder: 'Порог Тяжёлого урона должен быть больше порога Ощутимого урона.',
+  hbErrThOrder: 'Порог Тяжелого урона должен быть больше порога Ощутимого урона.',
   hbErrAlt: 'Заполните все четыре поля второго набора или нажмите «Очистить второй набор».',
   hbNotSaved: 'Не сохранено.',
   hbSaveNetwork:
@@ -1146,12 +1148,13 @@ const ru = {
   /* Purchase requests: the reader's send and flow b, the owner's panel and
      the index line (docs/specs/FEATURES.md, "Account and browser lists").
      `%w` is the count asked for, `%h` the stock. */
-  requestSend: 'Сообщить владельцу',
+  requestSend: 'Отправить запрос владельцу',
   requestSending: 'Отправляем...',
   requestSentDone: 'Запрос отправлен',
   requestSent: 'Запрос отправлен владельцу списка.',
   requestSentLine:
-    'Запрос (%s) ждёт ответа владельца до 30 дней. Если владелец его примет, взятое спишут из этого списка.',
+    'Запрос (%s) ждёт ответа владельца до 30 дней; когда владелец его откроет - не больше часа. Если владелец его примет, взятое спишут из этого списка.',
+  requestExpiryNote: 'Когда запрос истечёт, он пропадёт, а список не изменится.',
   requestAppliedToast: 'Владелец принял ваш запрос.',
   requestPartialToast: 'Владелец принял ваш запрос частично: взял не всё.',
   requestDeclinedToast: 'Владелец отклонил ваш запрос.',
@@ -1169,6 +1172,7 @@ const ru = {
   notifyYes: 'Сообщить',
   notifyRemember: 'Запомнить ответ',
   inboxHead: 'Новое в списке (%n)',
+  inboxHeadNone: 'Новое в списке',
   requestByPlayers: 'По ссылке для игроков',
   requestByGm: 'По ссылке для мастера',
   requestJustNow: 'только что',
@@ -1238,7 +1242,6 @@ const ru = {
   noticeHideName: 'Скрыть изменение «%s»',
   noticesHide: 'Скрыть изменения',
   noticesMoreN: 'и ещё %n изменение|и ещё %n изменения|и ещё %n изменений',
-  noticesN: '%n изменение|%n изменения|%n изменений',
   noticeArrived: 'Предмет в списке изменился',
   noticeHideFailed:
     'Не получилось скрыть изменения. Проверьте соединение и попробуйте ещё раз.',
@@ -1262,7 +1265,6 @@ const ru = {
   saveItemRefused:
     'Сервер не принял копию: данные в аккаунте изменились. Нажмите «Сохранить себе» ещё раз.',
   copyArtFailed: 'Картинку скопировать не получилось - копия сохранена без неё.',
-  requestsWaitN: '%n запрос ждёт ответа|%n запроса ждут ответа|%n запросов ждут ответа',
 
   /* A name in quotation marks, for a toast that names lists. */
   quoted: '«%s»',
@@ -1549,6 +1551,7 @@ const en: Dict = {
 
   addToList: 'Add to list',
   toList: 'Add to list',
+  needsSignIn: 'sign-in required',
   listsHead: 'Lists',
   newList: 'New list',
   listNameLabel: 'List name',
@@ -1563,6 +1566,7 @@ const en: Dict = {
   removedFrom: 'Removed from "%s"',
   nameFirst: 'Give the list a name first',
   untitled: 'Untitled',
+  gmLinkLine: 'GM link: GM notes are visible',
   saveFailed:
     'Could not save: the browser refused the write - local storage is blocked or full',
   saveShared: 'Save to my lists',
@@ -1581,6 +1585,7 @@ const en: Dict = {
   printTitle: 'Printing cards',
   printSub: 'Cards: %n. A4 sheets: %p. Card size 63×88 mm - the size of a playing card.',
   printSubCompact: 'Cards: %n. A4 sheets: %p. Card size 44×63 mm - sixteen to a sheet.',
+  printScale: 'Print on A4 at 100 % scale, with no margins.',
   printEmpty: 'Nothing to print: no card is left in the set.',
   back: 'Back',
   printTooMany:
@@ -1613,7 +1618,6 @@ const en: Dict = {
   noteHead: 'Note',
   notePub: 'For players',
   noteHid: 'GM only',
-  gmOnlyOf: 'GM only: %s',
   gmOnlyN: 'GM only: %n',
   gmOnlyHide: 'Hide from players (%n)',
   gmOnlyShow: 'Show to players (%n)',
@@ -2281,12 +2285,13 @@ const en: Dict = {
   itemUpdated: 'The item was updated',
   cloneFailed: 'Could not save the list to your lists. Check the connection and try again.',
 
-  requestSend: 'Notify the owner',
+  requestSend: 'Send a request to the owner',
   requestSending: 'Sending...',
   requestSentDone: 'Request sent',
   requestSent: "The request was sent to the list's owner.",
   requestSentLine:
-    "The request (%s) waits up to 30 days for the owner's answer. If the owner applies it, what you took comes off this list.",
+    "The request (%s) waits up to 30 days for the owner's answer; once the owner opens it, no more than an hour. If the owner applies it, what you took comes off this list.",
+  requestExpiryNote: 'When a request expires, it goes away and the list stays as it is.',
   requestAppliedToast: 'The owner applied your request.',
   requestPartialToast: 'The owner applied part of your request.',
   requestDeclinedToast: 'The owner declined your request.',
@@ -2304,6 +2309,7 @@ const en: Dict = {
   notifyYes: 'Notify',
   notifyRemember: 'Remember the answer',
   inboxHead: 'New in this list (%n)',
+  inboxHeadNone: 'New in this list',
   requestByPlayers: "Through the players' link",
   requestByGm: 'Through the GM link',
   requestJustNow: 'just now',
@@ -2369,7 +2375,6 @@ const en: Dict = {
   noticeHideName: 'Hide the change to "%s"',
   noticesHide: 'Hide changes',
   noticesMoreN: 'and %n more change|and %n more changes',
-  noticesN: '%n change|%n changes',
   noticeArrived: 'An item in the list changed',
   noticeHideFailed: 'Could not hide the changes. Check the connection and try again.',
   itemFrom: "Another player's item",
@@ -2389,7 +2394,6 @@ const en: Dict = {
   saveItemRefused:
     'The server did not accept the copy: the data in your account changed. Press "Save to My items" again.',
   copyArtFailed: 'Could not copy the picture - the copy was saved without it.',
-  requestsWaitN: '%n request waits for an answer|%n requests wait for an answer',
 
   quoted: '"%s"',
   printLinkRetired: 'Print links of this kind no longer open.',

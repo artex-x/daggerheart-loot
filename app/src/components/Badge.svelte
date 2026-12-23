@@ -85,7 +85,7 @@
   /* Neutral on purpose: --muted carries a violet tint that put this badge in
      the same family as the armor one. */
   .badge.src {
-    color: #9a9aa6;
+    color: var(--source);
   }
 
   /* The roll number in the UI face's tabular figures (DESIGN.md, "The Numerals Rule"). */

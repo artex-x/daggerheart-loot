@@ -236,6 +236,7 @@
         <NoticeBox>{t.printClipped.replace('%d', String(clippedCount))}</NoticeBox>
       </div>
     {/if}
+    {#if !narrow}<p class="printnote">{t.printScale}</p>{/if}
   </div>
   <!-- From 761 px to about 840 px the screen draws the sheets scaled to the column, and up
        to 760 px one card per row; print media draws the sheets at full size, and each card
@@ -298,6 +299,7 @@
   </div>
   <div class="pfoot">
     <p class="psub">{sub}</p>
+    {#if narrow}<p class="printnote">{t.printScale}</p>{/if}
   </div>
   {#if narrow}
     <div class="pdock" bind:this={dock}>
@@ -356,6 +358,7 @@
 
   .psheet-n {
     margin: 0 0 8px;
+    line-height: 20px;
     text-align: center;
     color: var(--muted);
     font-size: var(--t-data);
@@ -482,8 +485,10 @@
       display: none;
     }
 
+    /* n sheets of 297 mm with an 18 px margin each, and a 28 px label (a 20 px line, an 8 px
+       margin) before each sheet from the second. */
     .pfit.scaled {
-      height: calc(var(--pfit-n) * (297mm + 18px) * var(--pfit));
+      height: calc((var(--pfit-n) * (297mm + 18px) + (var(--pfit-n) - 1) * 28px) * var(--pfit));
     }
 
     .pfit.scaled > .pfit-in {

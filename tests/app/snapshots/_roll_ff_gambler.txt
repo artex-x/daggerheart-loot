@@ -40,7 +40,7 @@ RootWebArea "Formidable Flasks - Генератор лута Daggerheart" [url=/
     heading "Бросок 1" [level=2]
     status ""
       StaticText "Наливка Орла и Решки"
-    button "Открыть карточку"
+    button "Открыть карточку: Наливка Орла и Решки"
     StaticText "1"
     StaticText "РАСХОДНИК"
     StaticText "FORMIDABLE FLASKS"
@@ -48,9 +48,9 @@ RootWebArea "Formidable Flasks - Генератор лута Daggerheart" [url=/
     StaticText "Бросьте d6. При результате 4-6 получите 2 Надежды. При результат..." [namelen=112 namehash=cba07420]
     DisclosureTriangle "Правила варки FORMIDABLE FLASKS AND HOW TO BREW THEM · С. 4 · ПР..." [expanded=false namelen=69 namehash=dd8bf4e7]
     DisclosureTriangle "Варево, сваренное со Страхом, и побочные эффекты FORMIDABLE FLAS..." [expanded=false namelen=106 namehash=27a0ffe8]
-    button "В список" [expanded=false]
-    button "Поделиться"
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Наливка Орла и Решки" [expanded=false]
+    button "Поделиться: Наливка Орла и Решки"
+    button "Ещё: Наливка Орла и Решки" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -59,6 +59,7 @@ RootWebArea "Formidable Flasks - Генератор лута Daggerheart" [url=/
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 ?Об этой книге
@@ -70,10 +71,10 @@ daggerheart.com
 Альтернативные таблицы
 Бросить d6
 Бросок
-В список
+В список: Наливка Орла и Решки
 Войти
 Вся база
-Ещё
+Ещё: Наливка Орла и Решки
 ИИ-ассистенты
 К содержимому
 Конфиденциальность
@@ -83,8 +84,8 @@ daggerheart.com
 Наливка Орла и Решки
 Обычные правила
 Открывать при запуске
-Открыть карточку
-Поделиться
+Открыть карточку: Наливка Орла и Решки
+Поделиться: Наливка Орла и Решки
 Поиск
 Результат броска
 Семейство
@@ -130,7 +131,7 @@ RootWebArea "Formidable Flasks - Daggerheart Loot Generator" [url=/en/roll/formi
     heading "Roll 1" [level=2]
     status ""
       StaticText "Coinflip Cordial"
-    button "Open card"
+    button "Open card: Coinflip Cordial"
     StaticText "1"
     StaticText "CONSUMABLE"
     StaticText "FORMIDABLE FLASKS"
@@ -138,9 +139,9 @@ RootWebArea "Formidable Flasks - Daggerheart Loot Generator" [url=/en/roll/formi
     StaticText "Roll a d6. On a result of 4-6, gain 2 Hope. On a result of 1-3, ..." [namelen=100 namehash=3c287f89]
     DisclosureTriangle "Brewing a flask FORMIDABLE FLASKS AND HOW TO BREW THEM · P. 4 · ..." [expanded=false namelen=69 namehash=2803e404]
     DisclosureTriangle "Fearbrewed flasks and side effects FORMIDABLE FLASKS AND HOW TO ..." [expanded=false namelen=91 namehash=e489a60e]
-    button "Add to list" [expanded=false]
-    button "Share"
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Coinflip Cordial" [expanded=false]
+    button "Share: Coinflip Cordial"
+    button "More: Coinflip Cordial" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -149,12 +150,13 @@ RootWebArea "Formidable Flasks - Daggerheart Loot Generator" [url=/en/roll/formi
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 ?About this book
 AI assistants
 API
-Add to list
+Add to list: Coinflip Cordial
 Alternate tables
 Coinflip Cordial
 EN
@@ -162,10 +164,10 @@ Family
 Formidable Flasks
 Install as an app
 LootDaggerheart
-More
+More: Coinflip Cordial
 One higher
 One lower
-Open card
+Open card: Coinflip Cordial
 Open on start
 Privacy
 RU
@@ -173,7 +175,7 @@ Roll
 Roll d6
 Roll result
 Search
-Share
+Share: Coinflip Cordial
 Sign in
 Skip to content
 Standard rules

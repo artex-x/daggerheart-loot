@@ -124,7 +124,7 @@
     position: fixed;
     inset: auto 0 0;
     z-index: 45;
-    background: rgb(16 14 24 / 96%);
+    background: var(--sticky-bg);
     border-top: 1px solid var(--muted2);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);

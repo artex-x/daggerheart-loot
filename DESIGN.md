@@ -26,6 +26,7 @@ colors:
   patina-teal: "#5ec9c4"
   hope-amber: "#e9b949"
   fear-violet: "#8a72d6"
+  field-line: "#6e6690"
   alarm-red: "#e0685f"
   alarm-red-text: "#f0a49d"
   tag-ground: "rgb(10 8 16 / 50%)"
@@ -282,9 +283,9 @@ ordinary item.
 - **Hope Amber** (`#e9b949`) and **Fear Violet** (`#8a72d6`): the two duality
   dice. They color the badge, the die's mark before each die's label on the
   alternate tables (the page's d12 in lines, no letter; the word names the die)
-  and the focus glow of the die they belong to, on the alternate tables only.
+  and the focus ring of the die they belong to, on the alternate tables only.
   This is the one place where a color other than Seal Gold reaches a focus
-  treatment, because the glow says which die the person is changing.
+  treatment, because the ring says which die the person is changing.
 - **Alarm Red** (`#e0685f`): destructive actions and the error toast.
 - **Alarm Red Text** (`#f0a49d`, `--danger-text`): the same alarm as text on
   the dark ground - a destructive button's label, an error line, a failed save.
@@ -300,7 +301,9 @@ ordinary item.
 - **Vault Wall** (`#1a1626`) and **Vault Wall Lit** (`#221d31`): the plate ramp.
   Panels and cards fill top-down from Lit to Wall.
 - **Seam** (`#312a45`) and **Seam Lit** (`#3f3758`): the hairline borders. Seam
-  outlines a plate; Seam Lit outlines a control.
+  outlines a plate; Seam Lit outlines a button or a chip.
+- **Field Line** (`#6e6690`, `--field-line`): the border of a field, 3:1 or more
+  on every ground (WCAG 1.4.11).
 - **Chalk** (`#ece8f6`): primary text.
 - **Chalk Soft** (`#cfc8e0`, `--txt-soft`): prose a step under Chalk - a record's
   description, a help panel, the markup preview.
@@ -598,8 +601,10 @@ took the tables' place, 319.2px measured 2026-11-07); `/s/<token>` at 360x640 wi
 row starts at 309px (owner, 2026-11-03, 286px; the built page measured 301px on 2026-11-05
 and 308.2px on 2026-11-06, when «Сохранить себе» took the thumb size, and the exception took
 it while the owner was away); `/s/<token>` with a 120-character list
-name at 1180x720 starts at 312px, because from 761px the name takes three lines (measured
-2026-11-05); and an account list's page with its folded requests or notices strip (a 6px inset up to
+name, which takes three lines at every width, starts at 382px at 360x640 and at 312px at
+1180x720 (owner accepted the cost; measured 2026-12-23 and 2026-11-05); a GM link, which
+says «Ссылка мастера» under the name, starts at 356px at 360x640 and at 300px at 1180x720
+(measured 2026-12-23); and an account list's page with its folded requests or notices strip (a 6px inset up to
 760px) and its search row at 360x640 starts at 304px (the notices strip measured 260px on
 2026-11-06; measured 2026-11-05 while the owner was
 away, the owner's figure was 292px). From 761px to 999px the rule is checked at 768x1024
@@ -841,15 +846,19 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 
 ### Inputs
 
-- **Search:** full width, 46px tall, a Vault Ink Deep well, a Seam Lit border,
+- **Search:** full width, 46px tall, a Vault Ink Deep well, a Field Line border,
   9px radius.
 - **Number field:** a 46px row holding a monospace input at 19px weight 650
   between two 40px steppers; a lone field fills its column up to 480px (The Stepper
   Rule). Every text and number field is 16px up to 600px, so iOS does not zoom the page on
   focus (the list row's position, price and quantity, the note box, «Взять», the
   add-to-list menu's two fields).
-- **Focus:** border to Seal Gold plus a 3px gold glow at 14 per cent. On the
-  duality fields the glow takes that die's own color instead.
+- **Focus:** border to Seal Gold plus the global 2px ring (`--focus-ring`) at
+  offset 0, on the box for a number field or a quantity group. A position field
+  inside a row draws the ring inside itself. On the duality fields the border and
+  the ring take that die's own color. Forced colors draw the ring too.
+- **Placeholder:** Ash Violet Low at full opacity.
+- **Disabled:** one opacity, `--disabled-opacity` (0.5), for every control.
 
 ### Navigation
 
@@ -930,14 +939,14 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 
 - `SelectionBar`: one shape on every list page, pinned to the bottom of the
   screen on a page of any length (fixed; the footer keeps its height clear under the
-  page, 2026-11-06), a Vault Wall ground under a `--muted2` top border and a blur; no
-  gold. «Все» is a tri-state box with its label always visible, then the
+  page, 2026-11-06), the header's translucent ground (`--sticky-bg`) under a `--muted2`
+  top border and a blur; no gold. «Все» is a tri-state box with its label always visible, then the
   polite summary («Выбрано: N»), the page's actions and «Снять выделение»
   last. Below 761px the box, the summary and the clear are one row and the
   actions the next. Zero ticks: the actions off, the clear on. The owner's list
   page draws its own bar in the same place (`app.pageBar`); up to 760px its rare
   actions fold into «Ещё», which opens up by the overlay rule; the lists index draws its bar the same way.
-  The shared page folds «Скопировать текст» and «Сообщить владельцу» of a reader's link into
+  The shared page folds «Скопировать текст» and «Отправить запрос владельцу» of a reader's link into
   «Ещё» likewise, so its bar is «Все» and the count over «В список», «Печать» and «Ещё» on
   one row (118px at 360px).
   The add-to-list menu is a popover at every width, headed «Списки», a neutral row
@@ -1035,8 +1044,8 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   drops it. Pressed inside the record dialog, it closes the dialog first.
 - It is a `popover="manual"` element so it survives the inertness of a native
   `<dialog>`, and it is `display: none !important` under print. It carries `role` and
-  `aria-live` at all times; an idle toast is `display: none` and leaves the accessibility
-  tree. It rises above an open menu or popover that reaches the bottom 80px of
+  `aria-live` at all times; an idle toast stays in the accessibility tree as a clipped 1px
+  box with no border, shadow or motion, so a screen reader hears its first message. It rises above an open menu or popover that reaches the bottom 80px of
   the window (`--overlay-clear`).
 
 ### Signature component: the print card

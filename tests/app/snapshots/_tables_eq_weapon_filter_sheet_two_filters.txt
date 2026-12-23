@@ -26,6 +26,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Уникальные" [pressed=false]
     button "Сбросить"
     button "Показать 42"
+    status ""
 
 ## ru :: controls
 1
@@ -155,6 +156,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_ti
     button "Unique" [pressed=false]
     button "Reset"
     button "Show 42"
+    status ""
 
 ## en :: controls
 1

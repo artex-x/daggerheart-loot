@@ -33,15 +33,15 @@ RootWebArea "The Last Round Table - Генератор лута Daggerheart" [ur
     heading "Бросок 1" [level=2]
     status ""
       StaticText "Лодыжкогрыз"
-    button "Открыть карточку"
+    button "Открыть карточку: Лодыжкогрыз"
     StaticText "1"
     StaticText "ПРЕДМЕТ"
     StaticText "THE LAST ROUND TABLE"
     link "Лодыжкогрыз" [description=Открыть страницу url=/i/lr1]
     StaticText "Если вы сидите в Лодыжкогрызе во время короткого отдыха, вы очищ..." [namelen=78 namehash=445900db]
-    button "В список" [expanded=false]
-    button "Поделиться"
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Лодыжкогрыз" [expanded=false]
+    button "Поделиться: Лодыжкогрыз"
+    button "Ещё: Лодыжкогрыз" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -50,6 +50,7 @@ RootWebArea "The Last Round Table - Генератор лута Daggerheart" [ur
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 ?Об этой книге
@@ -61,10 +62,10 @@ daggerheart.com
 Альтернативные таблицы
 Бросить 1-26
 Бросок
-В список
+В список: Лодыжкогрыз
 Войти
 Вся база
-Ещё
+Ещё: Лодыжкогрыз
 ИИ-ассистенты
 К содержимому
 Конфиденциальность
@@ -74,8 +75,8 @@ daggerheart.com
 На единицу меньше
 Обычные правила
 Открывать при запуске
-Открыть карточку
-Поделиться
+Открыть карточку: Лодыжкогрыз
+Поделиться: Лодыжкогрыз
 Поиск
 Результат броска
 Таблицы
@@ -113,15 +114,15 @@ RootWebArea "The Last Round Table - Daggerheart Loot Generator" [url=/en/roll/la
     heading "Roll 1" [level=2]
     status ""
       StaticText "Anklebiter"
-    button "Open card"
+    button "Open card: Anklebiter"
     StaticText "1"
     StaticText "ITEM"
     StaticText "THE LAST ROUND TABLE"
     link "Anklebiter" [description=Open page url=/i/en/lr1]
     StaticText "Sitting in Anklebiter as part of a Short Rest clears 1 Stress."
-    button "Add to list" [expanded=false]
-    button "Share"
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Anklebiter" [expanded=false]
+    button "Share: Anklebiter"
+    button "More: Anklebiter" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -130,21 +131,22 @@ RootWebArea "The Last Round Table - Daggerheart Loot Generator" [url=/en/roll/la
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 ?About this book
 AI assistants
 API
-Add to list
+Add to list: Anklebiter
 Alternate tables
 Anklebiter
 EN
 Install as an app
 LootDaggerheart
-More
+More: Anklebiter
 One higher
 One lower
-Open card
+Open card: Anklebiter
 Open on start
 Privacy
 RU
@@ -152,7 +154,7 @@ Roll
 Roll 1-26
 Roll result
 Search
-Share
+Share: Anklebiter
 Sign in
 Skip to content
 Standard rules

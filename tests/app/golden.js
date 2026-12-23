@@ -370,10 +370,9 @@ if (require.main === module) {
     const start = Date.now();
     for (;;) {
       /* two `.toast` elements exist while the record dialog is open */
+      /* An idle toast stays in the tree, so its display says nothing. */
       const up = await page.evaluate(() =>
-        [...document.querySelectorAll('.toast')].some(
-          (t) => getComputedStyle(t).display !== 'none'
-        )
+        [...document.querySelectorAll('.toast')].some((t) => t.matches(':popover-open'))
       );
       if (up) return;
       if (Date.now() - start > 2000) {

@@ -40,15 +40,15 @@ RootWebArea "Предметы сообществ - Генератор лута D
     heading "Бросок 1" [level=2]
     status ""
       StaticText "Вечная Свеча"
-    button "Открыть карточку"
+    button "Открыть карточку: Вечная Свеча"
     StaticText "1"
     StaticText "ПРЕДМЕТ"
     StaticText "НАУЧНОЕ"
     link "Вечная Свеча" [description=Открыть страницу url=/i/cm11]
     StaticText "Когда эта свеча горит, она создаёт ауру в пределах Средней диста..." [namelen=206 namehash=e8ef12ea]
-    button "В список" [expanded=false]
-    button "Поделиться"
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Вечная Свеча" [expanded=false]
+    button "Поделиться: Вечная Свеча"
+    button "Ещё: Вечная Свеча" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -57,6 +57,7 @@ RootWebArea "Предметы сообществ - Генератор лута D
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 ?Об этих предметах
@@ -67,11 +68,11 @@ daggerheart.com
 Альтернативные таблицы
 Бросить d10
 Бросок
-В список
+В список: Вечная Свеча
 Вечная Свеча
 Войти
 Вся база
-Ещё
+Ещё: Вечная Свеча
 ИИ-ассистенты
 К содержимому
 Конфиденциальность
@@ -80,8 +81,8 @@ daggerheart.com
 На единицу меньше
 Обычные правила
 Открывать при запуске
-Открыть карточку
-Поделиться
+Открыть карточку: Вечная Свеча
+Поделиться: Вечная Свеча
 Поиск
 Предметы сообществ
 Результат броска
@@ -128,15 +129,15 @@ RootWebArea "Community items - Daggerheart Loot Generator" [url=/en/roll/communi
     heading "Roll 1" [level=2]
     status ""
       StaticText "Everlasting Candle"
-    button "Open card"
+    button "Open card: Everlasting Candle"
     StaticText "1"
     StaticText "ITEM"
     StaticText "LOREBORNE"
     link "Everlasting Candle" [description=Open page url=/i/en/cm11]
     StaticText "When lit, this candle creates an aura within Close range. Creatu..." [namelen=201 namehash=cc0855de]
-    button "Add to list" [expanded=false]
-    button "Share"
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Everlasting Candle" [expanded=false]
+    button "Share: Everlasting Candle"
+    button "More: Everlasting Candle" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -145,12 +146,13 @@ RootWebArea "Community items - Daggerheart Loot Generator" [url=/en/roll/communi
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 ?About these items
 AI assistants
 API
-Add to list
+Add to list: Everlasting Candle
 Alternate tables
 Community
 Community items
@@ -158,10 +160,10 @@ EN
 Everlasting Candle
 Install as an app
 LootDaggerheart
-More
+More: Everlasting Candle
 One higher
 One lower
-Open card
+Open card: Everlasting Candle
 Open on start
 Privacy
 RU
@@ -169,7 +171,7 @@ Roll
 Roll d10
 Roll result
 Search
-Share
+Share: Everlasting Candle
 Sign in
 Skip to content
 Standard rules

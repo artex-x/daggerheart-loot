@@ -306,7 +306,7 @@ describe('reads', () => {
   it('names the API version in the ETag of a projection, so a release revalidates', async () => {
     const res = await call('/api/v1/tables');
     const { data_version: dv } = await res.json();
-    assert.equal(res.headers.get('etag'), `"${dv}-1.6.1"`);
+    assert.equal(res.headers.get('etag'), `"${dv}-1.6.2"`);
     const bare = await call('/api/v1/tables', { headers: { 'If-None-Match': `"${dv}"` } });
     assert.equal(bare.status, 200);
     const held = await call('/api/v1/tables', {

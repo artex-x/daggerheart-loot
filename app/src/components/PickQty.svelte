@@ -155,7 +155,7 @@
     display: inline-flex;
     align-items: stretch;
     height: 30px;
-    border: 1px solid var(--line2);
+    border: 1px solid var(--field-line);
     border-radius: 8px;
     background: var(--bg2);
     overflow: hidden;
@@ -163,6 +163,7 @@
 
   .qgroup:focus-within {
     border-color: var(--gold);
+    outline: var(--focus-ring);
   }
 
   .qgroup input {
@@ -217,12 +218,12 @@
   }
 
   .qgroup button:disabled {
-    opacity: 0.4;
+    opacity: var(--disabled-opacity);
     cursor: default;
   }
 
   .qgroup button:focus-visible {
-    outline: 2px solid var(--gold);
+    outline: var(--focus-ring);
     outline-offset: -2px;
   }
 

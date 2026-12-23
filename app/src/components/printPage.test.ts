@@ -70,6 +70,9 @@ const LOOT: Loot = {
         ru: 'Вещь Сообщества'
       })
     ],
+    mt: [
+      row({ id: 'mt13', src: 'mt', tier: 4, en: 'Waking Draught', ru: 'Пробуждающий Настой' })
+    ],
     voa: [
       row({
         id: 'af1',
@@ -592,9 +595,9 @@ describe('the armor card', () => {
 
     const labs = card?.querySelectorAll('.pc-th-lab');
     expect(Array.from(labs ?? []).map((l) => l.textContent)).toEqual([
-      'Лёгкий урон',
+      'Легкий урон',
       'Ощутимый урон',
-      'Тяжёлый урон'
+      'Тяжелый урон'
     ]);
     const dots = Array.from(labs ?? []).map((l) => l.querySelector('img')?.getAttribute('src'));
     expect(dots).toEqual(['/card/dots1.svg', '/card/dots2.svg', '/card/dots3.svg']);
@@ -612,6 +615,15 @@ describe('the armor card', () => {
     expect(card?.querySelector('.pc-tier')?.textContent).toBe('2Ранг');
     expect(card?.querySelectorAll('.pc-tag')).toHaveLength(1);
     expect(card?.querySelector('.pc-tag')?.textContent).toBe('Броня');
+  });
+});
+
+describe('loot with a printed tier', () => {
+  it('draws the tier banner', async () => {
+    render(App, { env: await atSet('mt13') });
+    await opened();
+    const card = document.querySelector('.pcard[data-pid="mt13"]');
+    expect(card?.querySelector('.pc-tier')?.textContent).toBe('4Ранг');
   });
 });
 
@@ -1190,6 +1202,25 @@ describe('the fit is wired', () => {
     }
   });
 
+  it('shrinks black-and-white text cut at the compact floor down to the shortfall', async () => {
+    /* Tight down to 3.0cqw, as under a mark: black and white has no mark and no picture. */
+    const restore = fakeLayout((text) => {
+      const size = parseFloat(text.style.fontSize);
+      return !size || size >= 3 ? 140 : 50;
+    }, 0);
+    try {
+      render(App, { env: await atSet('q1') });
+      await opened();
+      await userEvent.click(screen.getByRole('button', { name: 'Ч/б' }));
+      await userEvent.click(screen.getByRole('button', { name: '44×63' }));
+      expect(document.querySelector('.pcard.compact.bw[data-pid="q1"] .pc-text')).toHaveStyle({
+        fontSize: '2.9cqw'
+      });
+    } finally {
+      restore();
+    }
+  });
+
   it('shrinks each strip value on its own, and the label beside a modifier', async () => {
     const restore = fakeLayout(
       () => 50,
@@ -1478,9 +1509,11 @@ describe('the clip warning', () => {
                 : null
         )
         .filter(Boolean);
-      expect(order).toEqual(['deleted', 'warning']);
-      /* No gray hint: the sheet prints its fills without the dialog's background option. */
-      expect(document.querySelectorAll('p.printnote:not(.warnnote)')).toHaveLength(0);
+      expect(order).toEqual(['deleted', 'warning', 'note']);
+      /* The one gray hint is the paper and the scale. */
+      const hints = document.querySelectorAll('p.printnote:not(.warnnote)');
+      expect(hints).toHaveLength(1);
+      expect(hints[0]).toHaveTextContent('Печатайте на A4, масштаб 100 %, без полей.');
       const sheets = document.querySelector('.pfit') as HTMLElement;
       const sub = document.querySelector('.pfoot .psub') as HTMLElement;
       expect(
@@ -1594,6 +1627,9 @@ describe('English', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Back' })).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Print color' })).toBeInTheDocument();
+    expect(document.querySelector('.printbar p.printnote')).toHaveTextContent(
+      'Print on A4 at 100 % scale, with no margins.'
+    );
     expect(document.querySelector('.pfoot .printnote')).toBeNull();
     expect(screen.getByRole('button', { name: 'Print' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Color' })).toBeInTheDocument();
@@ -1621,7 +1657,7 @@ describe('English', () => {
     ]);
     expect(armour?.querySelector('.pc-tag')?.textContent).toBe('Armor');
 
-    expect(document.title).toBe('Daggerheart Loot Generator');
+    expect(document.title).toBe('Printing cards - Daggerheart Loot Generator');
 
     await userEvent.click(screen.getByRole('button', { name: '44×63' }));
     expect(
@@ -1860,6 +1896,10 @@ describe('the sheet on a narrow screen', () => {
       const after =
         (sheetOf()?.compareDocumentPosition(pfoot) ?? 0) & Node.DOCUMENT_POSITION_FOLLOWING;
       expect(after).toBeTruthy();
+      expect(pfoot.querySelector('p.printnote')).toHaveTextContent(
+        'Печатайте на A4, масштаб 100 %, без полей.'
+      );
+      expect(document.querySelector('.printbar p.printnote')).toBeNull();
       const send = within(dock).getByRole('button', { name: 'Напечатать' });
       await waitFor(() => {
         expect(send).toBeEnabled();

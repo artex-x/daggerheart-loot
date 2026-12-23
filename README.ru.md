@@ -96,7 +96,7 @@ Core и Hope & Fear - это один и тот же бросок Nd12 по та
 Над каждой таблицей своя панель фильтров; где отбирать нечего, панели нет.
 Снаряжение фильтруется по рангу, разделу книги, источнику, характеристике,
 дистанции, хвату и линейке улучшений; Vault of Ages - по виду и рангу; прочее -
-по виду и фрейму; сообщества - по сообществу. По умолчанию не выбрано ничего, а
+по виду и сеттингу; сообщества - по сообществу. По умолчанию не выбрано ничего, а
 строка без выбора значит «любое», поэтому «только ранг 2» - это один клик.
 Внутри строки значения складываются по «или», строки сужают друг друга.
 
@@ -244,7 +244,7 @@ https://daggerheart-loot.pages.dev/i/ci15?v=<версия>
 | `mt` | Mighty Treasures | `mt20` |
 | `gb` | Grandam's Bags | `gb8` |
 | `cm` | Предметы сообществ | `cm81` |
-| `f` | Снаряжение фреймов | `f7` |
+| `f` | Снаряжение сеттингов | `f7` |
 | `q` | Снаряжение Core и Hope & Fear | `q26` |
 
 Сообщества идут по десять подряд в алфавитном порядке: Highborne `cm1`-`cm10`,
@@ -501,14 +501,14 @@ build:test`) - `npm run check` не собирает.
 | `craft` | необязательное: список `id` того, во что предмет улучшается, например `["cc8"]` |
 | `refs` | необязательное: ключи в `window.LOOT.refs` |
 | `set` | необязательное: ключ комплекта, в который входит запись; его общее свойство - `window.LOOT.sets[key]` |
-| `tier` | только Vault of Ages: `1`-`4`, `A` у артефактов, `C` у проклятых |
+| `tier` | добыча Vault of Ages и Mighty Treasures: `1`-`4`; у Vault of Ages ещё `A` - артефакты, `C` - проклятые |
 | `recall` | только Vault of Ages: Стоимость Призыва |
 | `print_rarity` | только добыча Many Worlds Tavern и Fitzgibbon's: редкость, напечатанная в книге; её читает только правило ранга во «Вся база» |
 | `realm` | только Many Worlds Tavern: мир |
 | `vol` | только Pistolheart: номер тома |
 | `family` | только Formidable Flasks: часть или семейство |
 | `starting` | `true` у стартового предмета; ни одна таблица его не бросает |
-| `frame` | фрейм кампании, к которому относится запись |
+| `frame` | сеттинг кампании, к которому относится запись |
 | `community` / `community_ru` | только предметы сообществ: сообщество по-английски и по-русски |
 
 Чтобы поправить перевод, меняются `ru` / `rud`. Чтобы убрать запись, удаляется
@@ -568,9 +568,9 @@ Wondrous Environments (12), два улучшения Фроствирда, дв
 туда.
 
 Снаряжение лежит не только в `eq`. Одиннадцать записей Wondrous Environments, все 68
-единиц оружия и брони The Dragon's Vault, все 68 единиц Arazo's Artifacts, все 35 единиц Many Worlds Tavern, все 68 единиц Pistolheart, три единицы оружия The Last Round Table, четыре единицы оружия Fitzgibbon's Antiques & Oddities, все 15 единиц оружия и брони Mighty Treasures, две единицы оружия Grandam's Bags, всё снаряжение фреймов, часть Vault
+единиц оружия и брони The Dragon's Vault, все 68 единиц Arazo's Artifacts, все 35 единиц Many Worlds Tavern, все 68 единиц Pistolheart, три единицы оружия The Last Round Table, четыре единицы оружия Fitzgibbon's Antiques & Oddities, все 15 единиц оружия и брони Mighty Treasures, две единицы оружия Grandam's Bags, всё снаряжение сеттингов, часть Vault
 of Ages и Dread GM Toolbox несут такой же блок `eq`,
-оставаясь в `items`; фреймы кампаний не образуют таблицу бросков. Три таблицы снаряжения собирают их
+оставаясь в `items`; сеттинги кампаний не образуют таблицу бросков. Три таблицы снаряжения собирают их
 все: основного оружия там 529, вторичного 148, брони 122. До двух книг их сужает
 фильтр по источнику (239 / 73 / 69).
 
@@ -608,7 +608,7 @@ of Ages и Dread GM Toolbox несут такой же блок `eq`,
 | Grandam's Bags | 24 | [Grandam's Bags of Magic, Mischief and Merriment](https://heartofdaggers.com/products/grandams-bags-of-magic-mischief-and-merriment/) | любительский перевод |
 | Предметы сообществ | 90 | [Community Magic Items](https://www.drivethrurpg.com/en/product/558159/community-magic-items-a-daggerheart-compatible-toolkit) | любительский перевод, названия сообществ по [daggerheart.su](https://ru.daggerheart.su/community) |
 | Стартовые предметы | 30 | Daggerheart SRD, Hope & Fear, Motherboard | Core - [daggerheart.su](https://ru.daggerheart.su/), остальное - любительский перевод |
-| Снаряжение фреймов | 94 | Beast Feast, Colossus, Dark Heart, Motherboard | любительский перевод |
+| Снаряжение сеттингов | 94 | Beast Feast, Colossus, Dark Heart, Motherboard | любительский перевод |
 | Оружие | 239 | Daggerheart SRD, Hope & Fear | Core - [daggerheart.su](https://ru.daggerheart.su/), H&F - таблица сообщества |
 | Вторичное оружие | 73 | Daggerheart SRD, Hope & Fear | там же |
 | Броня | 69 | Daggerheart SRD, Hope & Fear | там же |
@@ -647,7 +647,7 @@ d119 совпадает со степенями свободы, перекос �
 
 - Используются в соответствии с
   [Darrington Press Community Gaming License](https://darringtonpress.com/license/):
-  записи Core, Hope & Fear и фреймов кампаний, текст которых есть в SRD 2.0;
+  записи Core, Hope & Fear и сеттингов кампаний, текст которых есть в SRD 2.0;
   каждую из них называет `docs/rights/records.json`.
   25 августа 2026 года вышла версия 2.0: она признаёт Public Game Content
   [Daggerheart SRD 2.0](https://daggerheart.com/srd) и добавляет Hope & Fear в
@@ -659,13 +659,13 @@ d119 совпадает со степенями свободы, перекос �
   **Fitzgibbon's Antiques & Oddities**, **Formidable Flasks**, **Mighty Treasures**,
   **Grandam's Bags of Magic, Mischief and Merriment**,
   **Community Magic Items**, **Alternate Loot &
-  Consumable Tables** и любые записи Core, Hope & Fear и фреймов кампаний,
+  Consumable Tables** и любые записи Core, Hope & Fear и сеттингов кампаний,
   которых нет в SRD 2.0, под эту лицензию не подпадают: права на эти тексты
   принадлежат их правообладателям.
 
 Русский текст указан по источникам; лицензия на него не заявляется:
 [daggerheart.su](https://ru.daggerheart.su/) для Core и для карточек правил,
-которые там есть, любительский перевод для Hope & Fear и фреймов кампаний, таблица
+которые там есть, любительский перевод для Hope & Fear и сеттингов кампаний, таблица
 сообщества для снаряжения Hope & Fear, любительский перевод этого проекта для
 остальных источников.
 

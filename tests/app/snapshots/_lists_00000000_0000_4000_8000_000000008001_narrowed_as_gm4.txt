@@ -31,22 +31,22 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     searchbox "Поиск по названию или описанию..."
     button "Фильтры · 1" [expanded=false focused=true]
     button "Выбрать"
-    spinbutton "Позиция в списке" [value=9 valuetext=9 required=false valuemin=1 valuemax=14]
-    button "Зелье Быстрого Шага РАСХОДНИК Вы получаете бонус +1 к следующему..." [namelen=84 namehash=90c6aa48]
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Позиция в списке: Зелье Быстрого Шага" [value=9 valuetext=9 required=false valuemin=1 valuemax=14]
+    button "Зелье Быстрого Шага" [description=РАСХОДНИК]
+    spinbutton "Кол-во: Зелье Быстрого Шага" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Цена: Зелье Быстрого Шага" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Ещё: Зелье Быстрого Шага" [expanded=false haspopup=menu]
-    spinbutton "Позиция в списке" [value=10 valuetext=10 required=false valuemin=1 valuemax=14]
-    button "Зелье Усиления РАСХОДНИК Вы получаете бонус +1 к следующему Брос..." [namelen=72 namehash=5e104459]
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Позиция в списке: Зелье Усиления" [value=10 valuetext=10 required=false valuemin=1 valuemax=14]
+    button "Зелье Усиления" [description=РАСХОДНИК]
+    spinbutton "Кол-во: Зелье Усиления" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Цена: Зелье Усиления" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Ещё: Зелье Усиления" [expanded=false haspopup=menu]
-    spinbutton "Позиция в списке" [value=11 valuetext=11 required=false valuemin=1 valuemax=14]
-    button "Зелье Сосредоточенности РАСХОДНИК Вы получаете бонус +1 к следую..." [namelen=87 namehash=bbfa0a4f]
+    spinbutton "Позиция в списке: Зелье Сосредоточенности" [value=11 valuetext=11 required=false valuemin=1 valuemax=14]
+    button "Зелье Сосредоточенности" [description=РАСХОДНИК]
     StaticText "КОЛ-ВО"
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Кол-во: Зелье Сосредоточенности" [valuetext= required=false valuemin=1 valuemax=99]
     StaticText "ЦЕНА"
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Цена: Зелье Сосредоточенности" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Заметка" [expanded=false]
     button "Ещё: Зелье Сосредоточенности" [expanded=false haspopup=menu]
     button "Добавить свой предмет" [expanded=false]
@@ -60,6 +60,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 API
@@ -77,24 +78,31 @@ daggerheart.com
 Ещё: Зелье Усиления
 Заметка
 Заметки
-Зелье Быстрого ШагаРасходникВы получаете бонус +1 к следующему Б... [namelen=82 namehash=6ee20e58]
-Зелье СосредоточенностиРасходникВы получаете бонус +1 к следующе... [namelen=85 namehash=0c732b9e]
-Зелье УсиленияРасходникВы получаете бонус +1 к следующему Броску... [namelen=70 namehash=49062a42]
+Зелье Быстрого Шага
+Зелье Сосредоточенности
+Зелье Усиления
 ИИ-ассистенты
 К содержимому
+Кол-во: Зелье Быстрого Шага
+Кол-во: Зелье Сосредоточенности
+Кол-во: Зелье Усиления
 Конфиденциальность
 ЛутDaggerheart
 Название списка
 Печать
 Поделиться
-Позиция в списке
+Позиция в списке: Зелье Быстрого Шага
+Позиция в списке: Зелье Сосредоточенности
+Позиция в списке: Зелье Усиления
 Поиск
 Поиск по названию или описанию...
 Таблицы
 Условия использования
 Установить как приложение
 Фильтры · 1
-Цена
+Цена: Зелье Быстрого Шага
+Цена: Зелье Сосредоточенности
+Цена: Зелье Усиления
 
 ## en :: tree
 RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-000000008001?as=gm4]
@@ -124,22 +132,22 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     searchbox "Search by name or description..."
     button "Filters · 1" [expanded=false focused=true]
     button "Select"
-    spinbutton "Position in the list" [value=9 valuetext=9 required=false valuemin=1 valuemax=14]
-    button "Stride Potion CONSUMABLE You gain a +1 bonus to your next Agilit..." [namelen=71 namehash=623603c7]
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Position in the list: Stride Potion" [value=9 valuetext=9 required=false valuemin=1 valuemax=14]
+    button "Stride Potion" [description=CONSUMABLE]
+    spinbutton "Qty: Stride Potion" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Price: Stride Potion" [valuetext= required=false valuemin=0 valuemax=99999]
     button "More: Stride Potion" [expanded=false haspopup=menu]
-    spinbutton "Position in the list" [value=10 valuetext=10 required=false valuemin=1 valuemax=14]
-    button "Bolster Potion CONSUMABLE You gain a +1 bonus to your next Stren..." [namelen=73 namehash=9298cf0f]
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Position in the list: Bolster Potion" [value=10 valuetext=10 required=false valuemin=1 valuemax=14]
+    button "Bolster Potion" [description=CONSUMABLE]
+    spinbutton "Qty: Bolster Potion" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Price: Bolster Potion" [valuetext= required=false valuemin=0 valuemax=99999]
     button "More: Bolster Potion" [expanded=false haspopup=menu]
-    spinbutton "Position in the list" [value=11 valuetext=11 required=false valuemin=1 valuemax=14]
-    button "Control Potion CONSUMABLE You gain a +1 bonus to your next Fines..." [namelen=72 namehash=98a3150a]
+    spinbutton "Position in the list: Control Potion" [value=11 valuetext=11 required=false valuemin=1 valuemax=14]
+    button "Control Potion" [description=CONSUMABLE]
     StaticText "QTY"
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Qty: Control Potion" [valuetext= required=false valuemin=1 valuemax=99]
     StaticText "PRICE"
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Price: Control Potion" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Note" [expanded=false]
     button "More: Control Potion" [expanded=false haspopup=menu]
     button "Add your own item" [expanded=false]
@@ -153,14 +161,15 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 AI assistants
 API
 Account: gm4@example.test
 Add your own item
-Bolster PotionConsumableYou gain a +1 bonus to your next Strengt... [namelen=71 namehash=d5a3c692]
-Control PotionConsumableYou gain a +1 bonus to your next Finesse... [namelen=70 namehash=0f45c9bb]
+Bolster Potion
+Control Potion
 EN
 Filters · 1
 Install as an app
@@ -172,10 +181,17 @@ More: Control Potion
 More: Stride Potion
 Note
 Notes
-Position in the list
-Price
+Position in the list: Bolster Potion
+Position in the list: Control Potion
+Position in the list: Stride Potion
+Price: Bolster Potion
+Price: Control Potion
+Price: Stride Potion
 Print
 Privacy
+Qty: Bolster Potion
+Qty: Control Potion
+Qty: Stride Potion
 RU
 Roll
 Roll on this list
@@ -184,7 +200,7 @@ Search by name or description...
 Select
 Share
 Skip to content
-Stride PotionConsumableYou gain a +1 bonus to your next Agility ... [namelen=69 namehash=5f888d9a]
+Stride Potion
 Tables
 Terms of use
 daggerheart.com

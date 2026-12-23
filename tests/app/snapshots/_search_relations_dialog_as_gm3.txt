@@ -22,6 +22,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?
     button "Поделиться"
     button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     button "Ещё" [expanded=false haspopup=menu]
+    status ""
 
 ## ru :: controls
 API
@@ -92,6 +93,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm3]
     button "Share"
     button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     button "More" [expanded=false haspopup=menu]
+    status ""
 
 ## en :: controls
 AI assistants

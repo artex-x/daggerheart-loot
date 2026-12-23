@@ -318,11 +318,11 @@ describe('the sent line and the decision', () => {
     expect(lineOf(s)).toBeNull();
     await s.send('tok', TWO);
     expect(lineOf(s)).toBe(
-      'Запрос (2 позиции · 4 шт.) ждёт ответа владельца до 30 дней. Если владелец его примет, взятое спишут из этого списка.'
+      'Запрос (2 позиции · 4 шт.) ждёт ответа владельца до 30 дней; когда владелец его откроет - не больше часа. Если владелец его примет, взятое спишут из этого списка.'
     );
     expect(lineOf(s, [{ item: 'ci1', qty: 1 }])).toBeNull();
     expect(s.lineFor('tok', TWO)?.(dict('en'), 'en')).toBe(
-      "The request (2 items · 4 pcs) waits up to 30 days for the owner's answer. If the owner applies it, what you took comes off this list."
+      "The request (2 items · 4 pcs) waits up to 30 days for the owner's answer; once the owner opens it, no more than an hour. If the owner applies it, what you took comes off this list."
     );
     s.dismiss();
     expect(lineOf(s)).toBeNull();

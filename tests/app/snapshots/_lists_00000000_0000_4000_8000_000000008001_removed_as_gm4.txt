@@ -29,31 +29,32 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     ... button x6 of 10 same-shape siblings elided
     status ""
     button "Выбрать"
-    spinbutton "Позиция в списке" [value=1 valuetext=1 required=false valuemin=1 valuemax=6]
-    button "Пронзительная Свирель ПРЕДМЕТ Эта свирель ручной работы имеет ха..." [namelen=163 namehash=e0e9fc1d]
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Позиция в списке: Пронзительная Свирель" [value=1 valuetext=1 required=false valuemin=1 valuemax=6]
+    button "Пронзительная Свирель" [description=ПРЕДМЕТ]
+    spinbutton "Кол-во: Пронзительная Свирель" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Цена: Пронзительная Свирель" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Ещё: Пронзительная Свирель" [expanded=false haspopup=menu]
-    spinbutton "Позиция в списке" [value=2 valuetext=2 required=false valuemin=1 valuemax=6]
+    spinbutton "Позиция в списке: Заряжающий Колчан" [value=2 valuetext=2 required=false valuemin=1 valuemax=6]
+    button "Заряжающий Колчан" [description=ПРЕДМЕТ]
+    spinbutton "Кол-во: Заряжающий Колчан" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Цена: Заряжающий Колчан" [valuetext= required=false valuemin=0 valuemax=99999]
     ... button x3 of 7 same-shape siblings elided
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
-    ... button x3 of 7 same-shape siblings elided
-    spinbutton "Позиция в списке" [value=3 valuetext=3 required=false valuemin=1 valuemax=6]
+    spinbutton "Позиция в списке: Факел Алистера" [value=3 valuetext=3 required=false valuemin=1 valuemax=6]
+    ... button x2 of 6 same-shape siblings elided
     ... spinbutton x2 of 6 same-shape siblings elided
     ... spinbutton x2 of 6 same-shape siblings elided
-    spinbutton "Позиция в списке" [value=4 valuetext=4 required=false valuemin=1 valuemax=6]
-    spinbutton "Позиция в списке" [value=5 valuetext=5 required=false valuemin=1 valuemax=6]
-    button "Наручники ПРЕДМЕТ Эта пара наручников с замком поставляется с кл..." [namelen=69 namehash=d4e30426]
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Позиция в списке: Разговаривающие Сферы" [value=4 valuetext=4 required=false valuemin=1 valuemax=6]
+    spinbutton "Позиция в списке: Наручники" [value=5 valuetext=5 required=false valuemin=1 valuemax=6]
+    button "Наручники" [description=ПРЕДМЕТ]
+    spinbutton "Кол-во: Наручники" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Цена: Наручники" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Ещё: Наручники" [expanded=false haspopup=menu]
-    spinbutton "Позиция в списке" [value=6 valuetext=6 required=false valuemin=1 valuemax=6]
-    button "Мистический Плащ ПРЕДМЕТ Существо с Характеристикой Заклинателя,..." [namelen=145 namehash=55be100f]
+    spinbutton "Позиция в списке: Мистический Плащ" [value=6 valuetext=6 required=false valuemin=1 valuemax=6]
+    button "Мистический Плащ" [description=ПРЕДМЕТ]
     StaticText "КОЛ-ВО"
-    spinbutton "КОЛ-ВО" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Кол-во: Мистический Плащ" [valuetext= required=false valuemin=1 valuemax=99]
     StaticText "ЦЕНА"
-    spinbutton "ЦЕНА" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Цена: Мистический Плащ" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Заметка" [expanded=false]
     button "Ещё: Мистический Плащ" [expanded=false haspopup=menu]
     button "Добавить свой предмет" [expanded=false]
@@ -91,25 +92,41 @@ daggerheart.com
 Ещё: Факел Алистера
 Заметка
 Заметки
-Заряжающий КолчанПредметКогда вы успешно наносите удар стрелой и... [namelen=141 namehash=b56c369b]
+Заряжающий Колчан
 ИИ-ассистенты
 К содержимому
+Кол-во: Заряжающий Колчан
+Кол-во: Мистический Плащ
+Кол-во: Наручники
+Кол-во: Пронзительная Свирель
+Кол-во: Разговаривающие Сферы
+Кол-во: Факел Алистера
 Конфиденциальность
 ЛутDaggerheart
-Мистический ПлащПредметСущество с Характеристикой Заклинателя, н... [namelen=143 namehash=7854e7c3]
+Мистический Плащ
 Название списка
-НаручникиПредметЭта пара наручников с замком поставляется с ключ... [namelen=67 namehash=77df6619]
+Наручники
 Печать
 Поделиться
-Позиция в списке
+Позиция в списке: Заряжающий Колчан
+Позиция в списке: Мистический Плащ
+Позиция в списке: Наручники
+Позиция в списке: Пронзительная Свирель
+Позиция в списке: Разговаривающие Сферы
+Позиция в списке: Факел Алистера
 Поиск
-Пронзительная СвирельПредметЭта свирель ручной работы имеет хара... [namelen=161 namehash=e5bf576d]
-Разговаривающие СферыПредметЭта пара сфер позволяет существам, к... [namelen=125 namehash=7957c029]
+Пронзительная Свирель
+Разговаривающие Сферы
 Таблицы
 Условия использования
 Установить как приложение
-Факел АлистераПредметВы можете зажигать этот магический факел по... [namelen=189 namehash=afee43ad]
-Цена
+Факел Алистера
+Цена: Заряжающий Колчан
+Цена: Мистический Плащ
+Цена: Наручники
+Цена: Пронзительная Свирель
+Цена: Разговаривающие Сферы
+Цена: Факел Алистера
 
 ## en :: tree
 RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-000000008001?as=gm4]
@@ -137,31 +154,32 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     ... button x6 of 10 same-shape siblings elided
     status ""
     button "Select"
-    spinbutton "Position in the list" [value=1 valuetext=1 required=false valuemin=1 valuemax=6]
-    button "Piper Whistle ITEM This handcrafted whistle has a distinctive so..." [namelen=151 namehash=e50d3714]
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Position in the list: Piper Whistle" [value=1 valuetext=1 required=false valuemin=1 valuemax=6]
+    button "Piper Whistle" [description=ITEM]
+    spinbutton "Qty: Piper Whistle" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Price: Piper Whistle" [valuetext= required=false valuemin=0 valuemax=99999]
     button "More: Piper Whistle" [expanded=false haspopup=menu]
-    spinbutton "Position in the list" [value=2 valuetext=2 required=false valuemin=1 valuemax=6]
+    spinbutton "Position in the list: Charging Quiver" [value=2 valuetext=2 required=false valuemin=1 valuemax=6]
+    button "Charging Quiver" [description=ITEM]
+    spinbutton "Qty: Charging Quiver" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Price: Charging Quiver" [valuetext= required=false valuemin=0 valuemax=99999]
     ... button x3 of 7 same-shape siblings elided
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
-    ... button x3 of 7 same-shape siblings elided
-    spinbutton "Position in the list" [value=3 valuetext=3 required=false valuemin=1 valuemax=6]
+    spinbutton "Position in the list: Alistair's Torch" [value=3 valuetext=3 required=false valuemin=1 valuemax=6]
+    ... button x2 of 6 same-shape siblings elided
     ... spinbutton x2 of 6 same-shape siblings elided
     ... spinbutton x2 of 6 same-shape siblings elided
-    spinbutton "Position in the list" [value=4 valuetext=4 required=false valuemin=1 valuemax=6]
-    spinbutton "Position in the list" [value=5 valuetext=5 required=false valuemin=1 valuemax=6]
-    button "Manacles ITEM This pair of locking cuffs comes with a key."
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Position in the list: Speaking Orbs" [value=4 valuetext=4 required=false valuemin=1 valuemax=6]
+    spinbutton "Position in the list: Manacles" [value=5 valuetext=5 required=false valuemin=1 valuemax=6]
+    button "Manacles" [description=ITEM]
+    spinbutton "Qty: Manacles" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Price: Manacles" [valuetext= required=false valuemin=0 valuemax=99999]
     button "More: Manacles" [expanded=false haspopup=menu]
-    spinbutton "Position in the list" [value=6 valuetext=6 required=false valuemin=1 valuemax=6]
-    button "Arcane Cloak ITEM A creature with a Spellcast trait wearing this..." [namelen=119 namehash=9e18b7d9]
+    spinbutton "Position in the list: Arcane Cloak" [value=6 valuetext=6 required=false valuemin=1 valuemax=6]
+    button "Arcane Cloak" [description=ITEM]
     StaticText "QTY"
-    spinbutton "QTY" [valuetext= required=false valuemin=1 valuemax=99]
+    spinbutton "Qty: Arcane Cloak" [valuetext= required=false valuemin=1 valuemax=99]
     StaticText "PRICE"
-    spinbutton "PRICE" [valuetext= required=false valuemin=0 valuemax=99999]
+    spinbutton "Price: Arcane Cloak" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Note" [expanded=false]
     button "More: Arcane Cloak" [expanded=false haspopup=menu]
     button "Add your own item" [expanded=false]
@@ -184,14 +202,14 @@ AI assistants
 API
 Account: gm4@example.test
 Add your own item
-Alistair's TorchItemYou can light this magic torch at will. The ... [namelen=162 namehash=ca396948]
-Arcane CloakItemA creature with a Spellcast trait wearing this c... [namelen=117 namehash=f38d5937]
-Charging QuiverItemWhen you succeed on an attack with an arrow s... [namelen=145 namehash=07a311bd]
+Alistair's Torch
+Arcane Cloak
+Charging Quiver
 EN
 Install as an app
 List name
 LootDaggerheart
-ManaclesItemThis pair of locking cuffs comes with a key.
+Manacles
 More
 More: Alistair's Torch
 More: Arcane Cloak
@@ -201,11 +219,27 @@ More: Piper Whistle
 More: Speaking Orbs
 Note
 Notes
-Piper WhistleItemThis handcrafted whistle has a distinctive soun... [namelen=149 namehash=81a85b00]
-Position in the list
-Price
+Piper Whistle
+Position in the list: Alistair's Torch
+Position in the list: Arcane Cloak
+Position in the list: Charging Quiver
+Position in the list: Manacles
+Position in the list: Piper Whistle
+Position in the list: Speaking Orbs
+Price: Alistair's Torch
+Price: Arcane Cloak
+Price: Charging Quiver
+Price: Manacles
+Price: Piper Whistle
+Price: Speaking Orbs
 Print
 Privacy
+Qty: Alistair's Torch
+Qty: Arcane Cloak
+Qty: Charging Quiver
+Qty: Manacles
+Qty: Piper Whistle
+Qty: Speaking Orbs
 RU
 Roll
 Roll on this list
@@ -213,7 +247,7 @@ Search
 Select
 Share
 Skip to content
-Speaking OrbsItemThis pair of orbs allows any creatures holding ... [namelen=120 namehash=20695eaf]
+Speaking Orbs
 Tables
 Terms of use
 Undo

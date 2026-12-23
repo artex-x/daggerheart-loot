@@ -17,6 +17,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?
     button "Снаряжение" [pressed=false]
     button "Сбросить" [disabled=true]
     button "Показать 159"
+    status ""
 
 ## ru :: controls
 API
@@ -113,7 +114,7 @@ daggerheart.com
 № 114Рукавицы УбийцыОсновное оружиеУникальноеThe Dragon's VaultР... [namelen=401 namehash=f46bdfca]
 № 116Неугомонное ВозмездиеОсновное оружиеУникальноеThe Dragon's ... [namelen=460 namehash=c9b67a02]
 № 11Промасленное Длиннополое ПальтоПредметThe Last Round TableСп... [namelen=177 namehash=2bd0dd00]
-№ 121Меч-РазрушительОсновное оружиеУникальноеThe Dragon's VaultР... [namelen=452 namehash=a5041157]
+№ 121Меч-РазрушительОсновное оружиеУникальноеThe Dragon's VaultР... [namelen=452 namehash=cf2a999f]
 № 133Меч АнгеловОсновное оружиеУникальноеThe Dragon's VaultРанг ... [namelen=395 namehash=f517626b]
 № 134Меч НежитиОсновное оружиеУникальноеThe Dragon's VaultРанг 1... [namelen=222 namehash=843fd306]
 № 138Двуручный Меч ВайатыОсновное оружиеУникальноеThe Dragon's V... [namelen=313 namehash=efa4af5b]
@@ -123,7 +124,7 @@ daggerheart.com
 № 143Ночной ПокровБроняУникальноеThe Dragon's VaultРанг 2 · Поро... [namelen=303 namehash=5d5b23ec]
 № 14Перчатка СкорпионаПредметArazo's ArtifactsКогда вы держите в... [namelen=276 namehash=e2398e7a]
 № 14Сфера БезумияПредметVault of AgesСтоимость Призыва: 3Выберит... [namelen=797 namehash=fb568b2c]
-№ 14Шлем Белого КогтяПредметVault of AgesСтоимость Призыва: 1Это... [namelen=366 namehash=1e92d2cc]
+№ 14Шлем Белого КогтяПредметVault of AgesСтоимость Призыва: 1Это... [namelen=366 namehash=2865d595]
 № 15Камень ДоблестиПредметВы можете прикрепить этот камень к дос... [namelen=288 namehash=c681bd68]
 № 16Колчан ФейПредметDread GM ToolboxПри находке содержит 1d6 ст... [namelen=384 namehash=507a17a6]
 № 17Амулет ВацитосаПредметVault of AgesСтоимость Призыва: 1Один ... [namelen=209 namehash=26ee9a64]
@@ -139,11 +140,11 @@ daggerheart.com
 № 1Эфирная ВинтовкаОсновное оружиеУникальноеDread GM ToolboxРанг... [namelen=314 namehash=c2b7dabe]
 № 20Бутыль с ДухомРасходникHope & FearКогда вы отмечаете последн... [namelen=198 namehash=f3df2aae]
 № 20Масло Зелёной СлизиРасходникDread GM ToolboxПокрывает предме... [namelen=303 namehash=df4d63de]
-№ 20Монета ПалачаПредметVault of AgesСтоимость Призыва: 1Соверши... [namelen=375 namehash=208a8912]
+№ 20Монета ПалачаПредметVault of AgesСтоимость Призыва: 1Соверши... [namelen=375 namehash=9c7a9fcf]
 № 20Ртутный ФамильярРасходникVault of AgesВы можете разбить это,... [namelen=379 namehash=13248dba]
 № 21Краска Цвета ЯдаРасходникВоюющие НорыВы можете нанести её на... [namelen=219 namehash=fa7b1adb]
 № 21Перчатка Ползучего КороляПредметThe Dragon's VaultЧтобы испо... [namelen=569 namehash=f4969e4a]
-№ 23Голодный Кулачный КлинокВторичное оружиеУникальноеVault of A... [namelen=426 namehash=f9f9b5fd]
+№ 23Голодный Кулачный КлинокВторичное оружиеУникальноеVault of A... [namelen=426 namehash=05a9938f]
 № 23Карманные Часы Странника ВремениПредметVault of AgesСтоимост... [namelen=407 namehash=a9e81bb5]
 № 24Ром Кричащей СиреныРасходникThe Last Round TableЭгей - Реакц... [namelen=335 namehash=afa8ad92]
 № 25Кольчуга из Змиевой ЧешуиБроняArazo's ArtifactsРанг 1 · Поро... [namelen=232 namehash=cda03de6]
@@ -218,6 +219,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm1]
     button "Equipment" [pressed=false]
     button "Reset" [disabled=true]
     button "Show 159"
+    status ""
 
 ## en :: controls
 AI assistants

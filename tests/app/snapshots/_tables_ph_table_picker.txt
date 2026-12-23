@@ -27,6 +27,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "Formidable Flasks" [url=/tables/formidable_flasks]
     link "Mighty Treasures" [url=/tables/mighty_treasures]
     link "Grandam's Bags" [url=/tables/grandams_bags]
+    status ""
 
 ## ru :: controls
 1
@@ -198,6 +199,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/pistolheart]
     link "Formidable Flasks" [url=/en/tables/formidable_flasks]
     link "Mighty Treasures" [url=/en/tables/mighty_treasures]
     link "Grandam's Bags" [url=/en/tables/grandams_bags]
+    status ""
 
 ## en :: controls
 1

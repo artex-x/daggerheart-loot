@@ -138,7 +138,7 @@ describe('a roll of two dice', () => {
        replacing the roll behind it. */
     render(App, { env: at() });
     /* Four cards, four pictures: the first one is as good as any. */
-    const first = screen.getAllByRole('button', { name: 'Открыть карточку' })[0];
+    const first = screen.getAllByRole('button', { name: /^Открыть карточку: / })[0];
     if (first) await userEvent.click(first);
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     await press('Закрыть');
@@ -260,7 +260,7 @@ describe('handing the roll over', () => {
   it('reports a copied name from a card, which the panel announces', async () => {
     const clip = fakeClipboard();
     render(App, { env: at({ clipboard: clip }) });
-    const more = screen.getAllByRole('button', { name: 'Ещё' })[0];
+    const more = screen.getAllByRole('button', { name: /^Ещё: / })[0];
     if (more) await userEvent.click(more);
     await userEvent.click(screen.getByRole('menuitem', { name: 'Скопировать название' }));
     expect(clip.last.text).toBe('предмет 1');

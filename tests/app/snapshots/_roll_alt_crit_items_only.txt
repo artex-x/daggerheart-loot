@@ -44,15 +44,15 @@ RootWebArea "Альтернативные таблицы - Генератор л
       StaticText "Первоклассный Спальный Мешок, Металлические Шарики"
     link "Открыть таблицу" [url=/tables/alt_item/common]
     link "Первоклассный Спальный Мешок" [description=Открыть страницу url=/i/ci1]
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
-    button "Открыть карточку"
+    button "В список: Первоклассный Спальный Мешок" [expanded=false]
+    button "Ещё: Первоклассный Спальный Мешок" [expanded=false haspopup=menu]
+    button "Открыть карточку: Металлические Шарики"
     StaticText "HOPE & FEAR"
     link "Металлические Шарики" [description=Открыть страницу url=/i/hi3]
     StaticText "В этом мешочке лежат идеально гладкие металлические шарики."
-    button "В список" [expanded=false]
-    button "Поделиться"
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Металлические Шарики" [expanded=false]
+    button "Поделиться: Металлические Шарики"
+    button "Ещё: Металлические Шарики" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -61,6 +61,7 @@ RootWebArea "Альтернативные таблицы - Генератор л
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 ?Об этих таблицах
@@ -71,11 +72,13 @@ daggerheart.com
 Альтернативные таблицы
 Бросить кости
 Бросок
-В список
+В список: Металлические Шарики
+В список: Первоклассный Спальный Мешок
 Войти
 Вся база
 Дополнения
-Ещё
+Ещё: Металлические Шарики
+Ещё: Первоклассный Спальный Мешок
 ИИ-ассистенты
 К содержимому
 Конфиденциальность
@@ -92,11 +95,13 @@ daggerheart.com
 Обычная
 Обычные правила
 Открывать при запуске
-Открыть карточку
+Открыть карточку: Металлические Шарики
+Открыть карточку: Первоклассный Спальный Мешок
 Открыть таблицу
 Очень редкая
 Первоклассный Спальный Мешок
-Поделиться
+Поделиться: Металлические Шарики
+Поделиться: Первоклассный Спальный Мешок
 Поднять до Необычной
 Поиск
 Предметы
@@ -149,15 +154,15 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
       StaticText "Premium Bedroll, Ball Bearings"
     link "Open table" [url=/en/tables/alt_item/common]
     link "Premium Bedroll" [description=Open page url=/i/en/ci1]
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
-    button "Open card"
+    button "Add to list: Premium Bedroll" [expanded=false]
+    button "More: Premium Bedroll" [expanded=false haspopup=menu]
+    button "Open card: Ball Bearings"
     StaticText "HOPE & FEAR"
     link "Ball Bearings" [description=Open page url=/i/en/hi3]
     StaticText "This pouch contains perfectly smooth metal spheres."
-    button "Add to list" [expanded=false]
-    button "Share"
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Ball Bearings" [expanded=false]
+    button "Share: Ball Bearings"
+    button "More: Ball Bearings" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -166,12 +171,14 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 ?About these tables
 AI assistants
 API
-Add to list
+Add to list: Ball Bearings
+Add to list: Premium Bedroll
 Alternate tables
 Ball Bearings
 Bump to Uncommon
@@ -189,8 +196,10 @@ Install as an app
 Items
 Legendary
 LootDaggerheart
-More
-Open card
+More: Ball Bearings
+More: Premium Bedroll
+Open card: Ball Bearings
+Open card: Premium Bedroll
 Open on start
 Open table
 Premium Bedroll
@@ -200,7 +209,8 @@ Rare
 Roll
 Roll the dice
 Search
-Share
+Share: Ball Bearings
+Share: Premium Bedroll
 Sign in
 Skip to content
 Standard rules

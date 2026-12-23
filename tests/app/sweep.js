@@ -367,20 +367,9 @@ const FOCUS_WALK = [
  *  generous cap, whichever comes first: a stray listener that keeps moving
  *  focus forward must not hang the suite.
  *
- *  Three indicators, any one is enough - the app uses all three, not just
- *  the first two this check started with: most controls draw the browser's
- *  own outline; the text fields' `:focus` rule (style.css) replaces it with
- *  a border color change plus a gold `box-shadow` ring; `NumberField.svelte`
- *  (`.numbox input[type=text]:focus{outline:none;box-shadow:none}`, matching
- *  style.css byte-for-byte) suppresses both on the input itself and
- *  raises the ring on the wrapper via `.numbox:focus-within` instead
- *  (also style.css); and `ListPage.svelte`'s qty/gold fields
- *  (`.lrow-meta input:focus{outline:none;border-color:var(--gold)}`, matching
- *  style.css) show neither outline nor box-shadow at all, only a border
- *  color swap to the app's one accent token. An element-only outline/
- *  box-shadow read misses the second and third shapes and reports a real,
- *  visible ring as absent - measured directly against `dist/` on
- *  `#/roll/std`'s custom-modifier field and `#/lists/a`'s qty/gold fields.
+ *  Three indicators, any one is enough: an outline, a border color change and a box shadow.
+ *  Fields draw the global outline, a number box and a quantity group on their wrapper, so the
+ *  walk reads the ancestors too.
  *
  *  None of the three indicators is checked in isolation, because "has a
  *  box-shadow" and "has a gold border" are also true of plenty of elements

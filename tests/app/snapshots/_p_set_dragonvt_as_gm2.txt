@@ -4,7 +4,7 @@
 # as: gm2
 
 ## ru :: tree
-RootWebArea "Генератор лута Daggerheart" [url=/p/set-dragonvt?as=gm2]
+RootWebArea "Печать карточек - Генератор лута Daggerheart" [url=/p/set-dragonvt?as=gm2]
   link "К содержимому" [url=/p/set-dragonvt?as=gm2#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -27,9 +27,9 @@ RootWebArea "Генератор лута Daggerheart" [url=/p/set-dragonvt?as=gm
     button "44×63" [pressed=false]
     button "Ссылка на набор"
     status ""
+    StaticText "Печатайте на A4, масштаб 100 %, без полей."
     StaticText "3"
-    StaticText "РАНГ"
-    ... StaticText x147 of 151 same-shape siblings elided
+    ... StaticText x148 of 152 same-shape siblings elided
     heading "УГОЛЁК" [level=2]
     LineBreak " "
     heading "ИСКРА" [level=2]
@@ -50,6 +50,7 @@ RootWebArea "Генератор лута Daggerheart" [url=/p/set-dragonvt?as=gm
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 44×63
@@ -75,7 +76,7 @@ daggerheart.com
 Ч/б
 
 ## en :: tree
-RootWebArea "Daggerheart Loot Generator" [url=/en/p/set-dragonvt?as=gm2]
+RootWebArea "Printing cards - Daggerheart Loot Generator" [url=/en/p/set-dragonvt?as=gm2]
   link "Skip to content" [url=/en/p/set-dragonvt?as=gm2#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -98,9 +99,9 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/p/set-dragonvt?as=gm2]
     button "44×63" [pressed=false]
     button "Link to this set"
     status ""
+    StaticText "Print on A4 at 100 % scale, with no margins."
     StaticText "3"
-    StaticText "TIER"
-    ... StaticText x147 of 151 same-shape siblings elided
+    ... StaticText x148 of 152 same-shape siblings elided
     heading "EMBER" [level=2]
     LineBreak " "
     heading "SPARK" [level=2]
@@ -121,6 +122,7 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/p/set-dragonvt?as=gm2]
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 44×63

@@ -42,25 +42,25 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     status ""
       StaticText "Уголёк, Зеркало Фей, Хрустальная Чаша, Расстроитель, Шкура Йети,..." [namelen=80 namehash=ff797436]
     link "Уголёк" [description=Открыть страницу url=/i/dve19]
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Уголёк" [expanded=false]
+    button "Ещё: Уголёк" [expanded=false haspopup=menu]
     link "Зеркало Фей" [description=Открыть страницу url=/i/di15]
     ... button x3 of 7 same-shape siblings elided
-    button "Ещё" [expanded=false haspopup=menu]
+    button "Ещё: Зеркало Фей" [expanded=false haspopup=menu]
     link "Хрустальная Чаша" [description=Открыть страницу url=/i/dv24]
     ... button x2 of 6 same-shape siblings elided
     link "Расстроитель" [description=Открыть страницу url=/i/w30]
     link "Шкура Йети" [description=Открыть страницу url=/i/w118]
     DisclosureTriangle "Крупный зверь ЗВЕРИНАЯ ФОРМА · РАНГ 2" [expanded=false]
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
-    button "Открыть карточку"
+    button "В список: Шкура Йети" [expanded=false]
+    button "Ещё: Шкура Йети" [expanded=false haspopup=menu]
+    button "Открыть карточку: Фляга Прозрения"
     link "Фляга Прозрения" [description=Открыть страницу url=/i/ff5]
     StaticText "5: Мастер раскрывает вам секрет о текущей или следующей сцене"
     StaticText "6: Вы получаете преимущество на Броски Знания и Инстинкта до сле..." [namelen=78 namehash=527754b4]
-    button "Перебросить"
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
+    button "Перебросить: Фляга Прозрения"
+    button "В список: Фляга Прозрения" [expanded=false]
+    button "Ещё: Фляга Прозрения" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -69,6 +69,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 1
@@ -83,13 +84,23 @@ daggerheart.com
 Артефакты
 Бросить
 Бросок
-В список
+В список: Зеркало Фей
+В список: Расстроитель
+В список: Уголёк
+В список: Фляга Прозрения
+В список: Хрустальная Чаша
+В список: Шкура Йети
 Войти
 Все
 Все в список
 Вся база
 Дополнения
-Ещё
+Ещё: Зеркало Фей
+Ещё: Расстроитель
+Ещё: Уголёк
+Ещё: Фляга Прозрения
+Ещё: Хрустальная Чаша
+Ещё: Шкура Йети
 Зеркало Фей
 ИИ-ассистенты
 Источниквсе 16 книг, без сеттингов
@@ -99,8 +110,18 @@ daggerheart.com
 Любые
 Обычные правила
 Открывать при запуске
-Открыть карточку
-Перебросить
+Открыть карточку: Зеркало Фей
+Открыть карточку: Расстроитель
+Открыть карточку: Уголёк
+Открыть карточку: Фляга Прозрения
+Открыть карточку: Хрустальная Чаша
+Открыть карточку: Шкура Йети
+Перебросить: Зеркало Фей
+Перебросить: Расстроитель
+Перебросить: Уголёк
+Перебросить: Фляга Прозрения
+Перебросить: Хрустальная Чаша
+Перебросить: Шкура Йети
 По типам
 Поиск
 Проклятые предметы
@@ -157,25 +178,25 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     status ""
       StaticText "Ember, Fey Mirror, Crystal Chalice, Detuner, Yeti Coat, Flask of..." [namelen=70 namehash=f645305f]
     link "Ember" [description=Open page url=/i/en/dve19]
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Ember" [expanded=false]
+    button "More: Ember" [expanded=false haspopup=menu]
     link "Fey Mirror" [description=Open page url=/i/en/di15]
     ... button x3 of 7 same-shape siblings elided
-    button "More" [expanded=false haspopup=menu]
+    button "More: Fey Mirror" [expanded=false haspopup=menu]
     link "Crystal Chalice" [description=Open page url=/i/en/dv24]
     ... button x2 of 6 same-shape siblings elided
     link "Detuner" [description=Open page url=/i/en/w30]
     link "Yeti Coat" [description=Open page url=/i/en/w118]
     DisclosureTriangle "Powerful Beast BEASTFORM · TIER 2" [expanded=false]
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
-    button "Open card"
+    button "Add to list: Yeti Coat" [expanded=false]
+    button "More: Yeti Coat" [expanded=false haspopup=menu]
+    button "Open card: Flask of Sight"
     link "Flask of Sight" [description=Open page url=/i/en/ff5]
     StaticText "5: The Game Master reveals to you a secret about the current sce..." [namelen=78 namehash=c427fcf0]
     StaticText "6: You gain advantage on Knowledge and Instinct rolls until your..." [namelen=74 namehash=b8258620]
-    button "Reroll"
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
+    button "Reroll: Flask of Sight"
+    button "Add to list: Flask of Sight" [expanded=false]
+    button "More: Flask of Sight" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -184,6 +205,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 1
@@ -192,7 +214,12 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
 4
 AI assistants
 API
-Add to list
+Add to list: Crystal Chalice
+Add to list: Detuner
+Add to list: Ember
+Add to list: Fey Mirror
+Add to list: Flask of Sight
+Add to list: Yeti Coat
 All
 All to a list
 Alternate tables
@@ -212,12 +239,27 @@ How many items: One higher
 How many items: One lower
 Install as an app
 LootDaggerheart
-More
-Open card
+More: Crystal Chalice
+More: Detuner
+More: Ember
+More: Fey Mirror
+More: Flask of Sight
+More: Yeti Coat
+Open card: Crystal Chalice
+Open card: Detuner
+Open card: Ember
+Open card: Fey Mirror
+Open card: Flask of Sight
+Open card: Yeti Coat
 Open on start
 Privacy
 RU
-Reroll
+Reroll: Crystal Chalice
+Reroll: Detuner
+Reroll: Ember
+Reroll: Fey Mirror
+Reroll: Flask of Sight
+Reroll: Yeti Coat
 Roll
 Search
 Sign in

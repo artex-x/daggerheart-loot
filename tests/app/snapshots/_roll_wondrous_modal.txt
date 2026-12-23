@@ -17,6 +17,7 @@ RootWebArea "Wondrous Environments - Генератор лута Daggerheart" [u
     button "Поделиться"
     button "Печать" [description=Собрать карточки для печати: девять на лист A4 expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
+    status ""
 
 ## ru :: controls
 ?Об этой таблице
@@ -29,9 +30,11 @@ daggerheart.com
 Бросить 1-119
 Бросок
 В список
+В список: Смола Бездны
 Войти
 Вся база
 Ещё
+Ещё: Смола Бездны
 Закрыть
 ИИ-ассистенты
 К содержимому
@@ -41,10 +44,11 @@ daggerheart.com
 На единицу меньше
 Обычные правила
 Открывать при запуске
-Открыть карточку
+Открыть карточку: Смола Бездны
 Открыть страницу
 Печать
 Поделиться
+Поделиться: Смола Бездны
 Поиск
 Результат броска
 Смола Бездны
@@ -67,6 +71,7 @@ RootWebArea "Wondrous Environments - Daggerheart Loot Generator" [url=/en/roll/w
     button "Share"
     button "Print" [description=Lay these out for printing: nine to an A4 sheet expanded=false]
     button "More" [expanded=false haspopup=menu]
+    status ""
 
 ## en :: controls
 ?About this table
@@ -74,15 +79,17 @@ AI assistants
 API
 Abyssal Sap
 Add to list
+Add to list: Abyssal Sap
 Alternate tables
 Close
 EN
 Install as an app
 LootDaggerheart
 More
+More: Abyssal Sap
 One higher
 One lower
-Open card
+Open card: Abyssal Sap
 Open on start
 Open page
 Print
@@ -93,6 +100,7 @@ Roll 1-119
 Roll result
 Search
 Share
+Share: Abyssal Sap
 Sign in
 Skip to content
 Standard rules

@@ -46,26 +46,26 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
       StaticText "Первоклассный Спальный Мешок, Зелье Быстрого Шага, Шипы, Оберега..." [namelen=74 namehash=92c425c9]
     ... button x6 of 10 same-shape siblings elided
     link "Первоклассный Спальный Мешок" [description=Открыть страницу url=/i/ci1]
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=true haspopup=menu]
+    button "В список: Первоклассный Спальный Мешок" [expanded=false]
+    button "Ещё: Первоклассный Спальный Мешок" [expanded=true haspopup=menu]
     menu "Ещё" [orientation=vertical]
       menuitem "Скопировать текст" [focused=true]
       menuitem "Скопировать название"
       menuitem "Скопировать изображение"
       menuitem "Скопировать ссылку"
     link "Зелье Быстрого Шага" [description=Открыть страницу url=/i/cc1]
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Зелье Быстрого Шага" [expanded=false]
+    button "Ещё: Зелье Быстрого Шага" [expanded=false haspopup=menu]
     link "Шипы" [description=Открыть страницу url=/i/hi1]
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
-    button "Открыть карточку"
+    button "В список: Шипы" [expanded=false]
+    button "Ещё: Шипы" [expanded=false haspopup=menu]
+    button "Открыть карточку: Оберегающая Свеча"
     StaticText "HOPE & FEAR"
     link "Оберегающая Свеча" [description=Открыть страницу url=/i/hc1]
     StaticText "Зажгите эту свечу, и в пределах Средней дистанции разольётся оре..." [namelen=186 namehash=62be8214]
-    button "В список" [expanded=false]
-    button "Поделиться"
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Оберегающая Свеча" [expanded=false]
+    button "Поделиться: Оберегающая Свеча"
+    button "Ещё: Оберегающая Свеча" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -74,6 +74,7 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 1d12 Обычная
@@ -90,11 +91,17 @@ RU
 daggerheart.com
 Альтернативные таблицы
 Бросок
-В список
+В список: Зелье Быстрого Шага
+В список: Оберегающая Свеча
+В список: Первоклассный Спальный Мешок
+В список: Шипы
 Войти
 Вся база
 Дополнения
-Ещё
+Ещё: Зелье Быстрого Шага
+Ещё: Оберегающая Свеча
+Ещё: Первоклассный Спальный Мешок
+Ещё: Шипы
 Зелье Быстрого Шага
 ИИ-ассистенты
 К содержимому
@@ -105,9 +112,15 @@ daggerheart.com
 Оберегающая Свеча
 Обычные правила
 Открывается при запуске
-Открыть карточку
+Открыть карточку: Зелье Быстрого Шага
+Открыть карточку: Оберегающая Свеча
+Открыть карточку: Первоклассный Спальный Мешок
+Открыть карточку: Шипы
 Первоклассный Спальный Мешок
-Поделиться
+Поделиться: Зелье Быстрого Шага
+Поделиться: Оберегающая Свеча
+Поделиться: Первоклассный Спальный Мешок
+Поделиться: Шипы
 Поиск
 Предметы
 Расходники
@@ -166,26 +179,26 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
       StaticText "Premium Bedroll, Stride Potion, Caltrops, Warding Candle"
     ... button x6 of 10 same-shape siblings elided
     link "Premium Bedroll" [description=Open page url=/i/en/ci1]
-    button "Add to list" [expanded=false]
-    button "More" [expanded=true haspopup=menu]
+    button "Add to list: Premium Bedroll" [expanded=false]
+    button "More: Premium Bedroll" [expanded=true haspopup=menu]
     menu "More" [orientation=vertical]
       menuitem "Copy text" [focused=true]
       menuitem "Copy name"
       menuitem "Copy image"
       menuitem "Copy link"
     link "Stride Potion" [description=Open page url=/i/en/cc1]
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Stride Potion" [expanded=false]
+    button "More: Stride Potion" [expanded=false haspopup=menu]
     link "Caltrops" [description=Open page url=/i/en/hi1]
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
-    button "Open card"
+    button "Add to list: Caltrops" [expanded=false]
+    button "More: Caltrops" [expanded=false haspopup=menu]
+    button "Open card: Warding Candle"
     StaticText "HOPE & FEAR"
     link "Warding Candle" [description=Open page url=/i/en/hc1]
     StaticText "You can light this candle to fill an area within Close range wit..." [namelen=208 namehash=88ca1325]
-    button "Add to list" [expanded=false]
-    button "Share"
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Warding Candle" [expanded=false]
+    button "Share: Warding Candle"
+    button "More: Warding Candle" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -194,6 +207,7 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 1d12 Common
@@ -204,7 +218,10 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
 ?Where each rarity is
 AI assistants
 API
-Add to list
+Add to list: Caltrops
+Add to list: Premium Bedroll
+Add to list: Stride Potion
+Add to list: Warding Candle
 Alternate tables
 Caltrops
 Consumables
@@ -219,10 +236,16 @@ Hope & Fear
 Install as an app
 Items
 LootDaggerheart
-More
+More: Caltrops
+More: Premium Bedroll
+More: Stride Potion
+More: Warding Candle
 One higher
 One lower
-Open card
+Open card: Caltrops
+Open card: Premium Bedroll
+Open card: Stride Potion
+Open card: Warding Candle
 Opens on start
 Premium Bedroll
 Privacy
@@ -230,7 +253,10 @@ RU
 Roll
 Roll result
 Search
-Share
+Share: Caltrops
+Share: Premium Bedroll
+Share: Stride Potion
+Share: Warding Candle
 Sign in
 Skip to content
 Standard rules

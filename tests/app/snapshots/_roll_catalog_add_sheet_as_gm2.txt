@@ -15,6 +15,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     StaticText "Выберите список, чтобы увидеть, что изменится."
     button "Отмена"
     button "Добавить" [disabled=true]
+    status ""
 
 ## ru :: controls
 1
@@ -30,13 +31,15 @@ daggerheart.com
 Артефакты
 Бросить
 Бросок
-В список
+В список: Зеркало Фей
+В список: Фляга Прозрения
 Все
 Все в список
 Вся база
 Добавить
 Дополнения
-Ещё
+Ещё: Зеркало Фей
+Ещё: Фляга Прозрения
 Закрыть
 Зеркало Фей
 ИИ-ассистенты
@@ -48,9 +51,11 @@ daggerheart.com
 Новый список
 Обычные правила
 Открывать при запуске
-Открыть карточку
+Открыть карточку: Зеркало Фей
+Открыть карточку: Фляга Прозрения
 Отмена
-Перебросить
+Перебросить: Зеркало Фей
+Перебросить: Фляга Прозрения
 По типам
 Поиск
 Проклятые предметы
@@ -76,6 +81,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog?a
     StaticText "Choose a list to see what changes."
     button "Cancel"
     button "Add" [disabled=true]
+    status ""
 
 ## en :: controls
 1
@@ -86,7 +92,8 @@ AI assistants
 API
 Account: gm2@example.test
 Add
-Add to list
+Add to list: Fey Mirror
+Add to list: Flask of Sight
 All
 All to a list
 Alternate tables
@@ -105,13 +112,16 @@ How many items: One higher
 How many items: One lower
 Install as an app
 LootDaggerheart
-More
+More: Fey Mirror
+More: Flask of Sight
 New list
-Open card
+Open card: Fey Mirror
+Open card: Flask of Sight
 Open on start
 Privacy
 RU
-Reroll
+Reroll: Fey Mirror
+Reroll: Flask of Sight
 Roll
 Search
 Skip to content

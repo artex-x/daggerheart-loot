@@ -511,6 +511,90 @@ ok(
   'upgrade lines are not 105, but ' + Object.keys(lines).length
 );
 
+/* The corrections of docs/provenance/ and docs/rights/ registers that a data edit could
+   undo, one row per [id, path, check, value]. tests/derived.js pins f6, f37-f40, lr12,
+   voa3_t4a and mw87. Not pinned: voa4_t2a (site wording only), voa4_t3a (an absent
+   clause) and the "Kept as printed" rows. */
+console.log('errata');
+const ERRATA = [
+  ['q18', 'eq.dmg', 'is', 'd10+2'],
+  ['q12', 'eq.dmg', 'is', 'd8+3'],
+  ['q49', 'eq.dmg', 'is', 'd8+6'],
+  ['q116', 'eq.dmg', 'is', 'd8+9'],
+  ['q184', 'eq.dmg', 'is', 'd8+12'],
+  ['q2', 'eq.dmg', 'is', 'd10+3'],
+  ['q39', 'eq.dmg', 'is', 'd10+6'],
+  ['q106', 'eq.dmg', 'is', 'd10+9'],
+  ['q174', 'eq.dmg', 'is', 'd10+12'],
+  ['voa1_t4c', 'eq.dmg', 'is', 'd10+15'],
+  ['voa4_t3h', 'eq.dmg', 'is', 'd6+8'],
+  ['q12', 'ende', 'lacks', 'Cumbersome'],
+  ['q49', 'ende', 'lacks', 'Cumbersome'],
+  ['q116', 'ende', 'lacks', 'Cumbersome'],
+  ['q184', 'ende', 'lacks', 'Cumbersome'],
+  ['dve9', 'ende', 'lacks', 'before before'],
+  ['voa3_t2d', 'ende', 'lacks', 'Once per day'],
+  ['voa3_t4i', 'ende', 'lacks', 'Once per day'],
+  ['voa4_t3d', 'ende', 'lacks', "Saint's Ensemble:"],
+  ['voa4_t3e', 'ende', 'lacks', "Saint's Ensemble:"],
+  ['voa4_t3f', 'ende', 'lacks', "Saint's Ensemble:"],
+  ['cc56', 'ende', 'has', '1d10 HP or 1d10 Stress'],
+  ['q280', 'ende', 'has', 'available Armor Slots'],
+  ['dve7', 'ende', 'has', 'lose those conditions'],
+  ['di3', 'ende', 'has', 'you roll on a damage die'],
+  ['di5', 'ende', 'has', 'you roll on a damage die'],
+  ['voa1_t3f', 'ende', 'has', 'killing blow'],
+  ['voa1_t4h', 'ende', 'has', 'Protective'],
+  ['voa2_t4f', 'ende', 'has', 'Cut the Veil'],
+  ['voa3_t2d', 'ende', 'has', 'long rest'],
+  ['voa3_t4i', 'ende', 'has', 'long rest'],
+  ['voa4_t1b', 'ende', 'has', 'The creature remains'],
+  ['voa4_t2c', 'ende', 'has', 'to Armor Score;'],
+  ['voa4_t2e', 'ende', 'has', 'Horrified:'],
+  ['voa4_t2e', 'ende', 'has', 'until the scene ends'],
+  ['voa4_t3d', 'ende', 'has', 'to Armor Score; when'],
+  ['voa4_t3i', 'ende', 'has', 'to Evasion; on a successful attack'],
+  ['voa4_t4c', 'ende', 'has', 'you clear a Hit Point'],
+  ['voa4_t4d', 'ende', 'has', 'Spellcast Rolls'],
+  ['voa4_t4i', 'ende', 'has', '\u22121 to Finesse'],
+  ['voa4_t1d', 'ende', 'has', 'Downtime move'],
+  ['voa4_a1', 'ende', 'has', 'or your adversary marks their last Hit Point'],
+  ['voa4_a2', 'ende', 'has', 'well-being; you gain'],
+  ['voa4_a3', 'ende', 'has', 'Stress remaining'],
+  ['voa4_a3', 'ende', 'has', 'instead, and gain advantage'],
+  ['voa4_t1b', 'rud', 'has', 'падает наземь'],
+  ['voa4_t2c', 'rud', 'has', '; \u22121 к Уклонению'],
+  ['voa4_t2e', 'rud', 'has', 'Устрашён'],
+  ['voa4_t4d', 'rud', 'has', 'Броскам Заклинаний'],
+  ['q301', 'eq.bu', 'is', 1],
+  ['voa1_t1a', 'eq.t', 'is', 'weapon'],
+  ['voa1_t3f', 'eq.dt', 'is', 'mag'],
+  ['voa1_t4h', 'eq.tr', 'is', 'strength'],
+  ['voa2_t3c', 'eq.dt', 'is', 'mag'],
+  ['voa2_t3c', 'en', 'is', 'Mossblossom Staff'],
+  ['voa3_t2b', 'eq.as', 'is', 3],
+  ['voa3_t3d', 'eq.rg', 'is', 'veryclose'],
+  ['voa4_t3f', 'recall', 'is', 2],
+  ['voa4_t4g', 'eq.tr', 'is', 'finesse'],
+  ['voa4_a3', 'eq.tier', 'is', 'A']
+];
+ERRATA.forEach(([id, path, check, value]) => {
+  const got = path.split('.').reduce((o, k) => (o ? o[k] : undefined), byId[id]);
+  const pass =
+    check === 'is'
+      ? got === value
+      : typeof got === 'string' && got.indexOf(value) >= 0 === (check === 'has');
+  ok(pass, id + ': ' + path + ' ' + check + ' ' + value + ' fails, got ' + got);
+});
+ok(
+  REFS['powerful-beast'].ende.indexOf('Strength +3, Evasion +1') >= 0,
+  'refs.powerful-beast: the English text lacks "Strength +3, Evasion +1"'
+);
+ok(
+  L.sets['saints-ensemble'].ende.indexOf('gain +2 Evasion') >= 0,
+  'sets.saints-ensemble: the English text lacks "gain +2 Evasion"'
+);
+
 console.log('sets');
 const sets = {};
 ALL.forEach((x) => {
@@ -572,6 +656,18 @@ fs.readdirSync(path.join(ROOT, 'og')).forEach((f) => {
 console.log('thumbnails');
 const THUMB = path.join(ROOT, 'img', 'thumb');
 const pics = fs.readdirSync(path.join(ROOT, 'img')).filter((f) => f.endsWith('.webp'));
+/* The size of a lossy WebP from its header, or null for another kind of file. */
+const webpSize = (buf) =>
+  buf.length >= 30 &&
+  buf.toString('latin1', 0, 4) === 'RIFF' &&
+  buf.toString('latin1', 8, 12) === 'WEBP' &&
+  buf.toString('latin1', 12, 16) === 'VP8 '
+    ? [buf.readUInt16LE(26) & 0x3fff, buf.readUInt16LE(28) & 0x3fff]
+    : null;
+pics.forEach((f) => {
+  const size = webpSize(fs.readFileSync(path.join(ROOT, 'img', f)));
+  ok(!!size && size[0] === 640 && size[1] === 640, 'img/' + f + ' is not a lossy 640x640 WebP');
+});
 ok(fs.existsSync(THUMB), 'img/thumb/ is missing - run node tools/artwork/run.mjs thumbs');
 if (fs.existsSync(THUMB)) {
   const thumbs = fs.readdirSync(THUMB);
@@ -592,16 +688,10 @@ if (fs.existsSync(THUMB)) {
     .filter((f) => f.endsWith('.webp'))
     .forEach((f) => {
       ok(picSet.has(f), 'thumbnail img/thumb/' + f + ' belongs to no picture');
-      const buf = fs.readFileSync(path.join(THUMB, f));
-      const lossy =
-        buf.length >= 30 &&
-        buf.toString('latin1', 0, 4) === 'RIFF' &&
-        buf.toString('latin1', 8, 12) === 'WEBP' &&
-        buf.toString('latin1', 12, 16) === 'VP8 ';
-      ok(lossy, 'img/thumb/' + f + ' is not a lossy WebP');
-      if (!lossy) return;
-      const w = buf.readUInt16LE(26) & 0x3fff;
-      const h = buf.readUInt16LE(28) & 0x3fff;
+      const size = webpSize(fs.readFileSync(path.join(THUMB, f)));
+      ok(!!size, 'img/thumb/' + f + ' is not a lossy WebP');
+      if (!size) return;
+      const [w, h] = size;
       ok(w === 160 && h === 160, 'img/thumb/' + f + ' is ' + w + 'x' + h + ', not 160x160');
     });
 }

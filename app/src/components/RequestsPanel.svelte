@@ -142,6 +142,8 @@
     await done;
   }
 
+  const count = $derived(pending.length + notices.length);
+
   const itemName = (item: string): string => {
     const it = app.index?.byId.get(item) ?? linkedOf(list)[item];
     return it ? nameOf(it, app.lang) : item;
@@ -193,7 +195,7 @@
   <section class="reqpanel" class:folded aria-labelledby="reqpanel-h" bind:this={panel}>
     <div class="reqhead">
       <h2 id="reqpanel-h" tabindex="-1" bind:this={head}>
-        {t.inboxHead.replace('%n', String(pending.length + notices.length))}
+        {count ? t.inboxHead.replace('%n', String(count)) : t.inboxHeadNone}
       </h2>
       <Button
         size="sm"
@@ -207,8 +209,14 @@
     </div>
     {#if !folded}
       <div id="reqpanel-body">
+        {#if pending.length}
+          <p class="expiry">{t.requestExpiryNote}</p>
+        {/if}
         {#each shown as r, i (r.id)}
           {@const short = owner.short[r.id]}
+          <!-- Short when the server said so, or a line asks more than the stock now: the
+               plain accept could only be refused. -->
+          {@const lacking = !!short || r.lines.some((l) => (stockOf(l.item) ?? -1) < l.qty)}
           {@const total = requestTotal(r.lines)}
           {@const all = linesOpen.has(r.id)}
           {@const rest = r.lines.length - LINES_SHOWN}
@@ -279,7 +287,7 @@
             {/if}
             <Actions>
               <!-- One gold action in the panel: the first request's (DESIGN.md, "The Seal Rule"). -->
-              {#if !short}
+              {#if !lacking}
                 <Button
                   size="sm"
                   variant={i === 0 ? 'primary' : 'plain'}
@@ -441,6 +449,12 @@
     background: linear-gradient(180deg, var(--surface2), var(--surface));
     box-shadow: var(--shadow);
     padding: 12px 14px;
+  }
+
+  .expiry {
+    margin: 0 0 8px;
+    font-size: var(--t-data);
+    color: var(--muted2);
   }
 
   /* The head stays drawn while the panel is folded: the arrival toast focuses its `h2`. */

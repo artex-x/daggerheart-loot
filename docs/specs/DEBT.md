@@ -12,20 +12,21 @@ the task that owes them".
 
 ## Visual leftovers (task `57-debt`, owner first)
 
-### D131 - two compact color print cards print their rules text under the floor
+### D131 - four catalog cards print their rules text under the compact floor
 
-- **Where**: `app/src/components/PrintCard.svelte` (`SHORTFALL`), on the RU compact color
-  sheet.
-- **What**: `voa4_t4i` prints its rules text at 3.4cqw (4.2 pt) and `voa4_a3` at 3.3cqw
-  (4.1 pt; the longer rest-limit wording, owner, 2026-12-22), under the compact floor of
-  3.7cqw, so their burden and tier marks clear the tags and the name
-  (`FEATURES.md`, "Print").
+- **Where**: `app/src/components/PrintCard.svelte` (`SHORTFALL`), on the compact sheet.
+- **What**: under the compact floor of 3.7cqw (4.5 pt), these cards print at (cqw):
+  RU color `voa4_t4i` 3.4, `voa4_a3` 3.3 (the longer rest-limit wording, owner,
+  2026-12-22), `mt1` 3.6 and `mt20` 3.5; RU black and white `voa4_a3` 3.4; EN color
+  `mt20` 3.5. A color card shrinks so its burden and tier marks clear the tags and the
+  name; the black-and-white card shrinks so its text prints whole (`FEATURES.md`,
+  "Print").
 - **Why deferred**: at the floor the text overruns the card, and a smaller mark or a cut text
   changes the Figma layout. A shorter Russian text (6-7 % fewer characters, tried on
   2026-11-12) did not lift either card above 3.4cqw (the fit steps by 0.1cqw, so 3.5cqw does
   not fit either), so the owner had the previous wording restored.
-- **How to verify the fix**: `tests/app/print.js` on the RU compact color
-  sheet reads no `.pc-text` under 3.7cqw and no mark over a tag or the name.
+- **How to verify the fix**: `UNDER_FLOOR` in `tests/app/print.js` is empty and the
+  catalog sweep passes.
 
 ## Account and API leftovers (task `57-debt`, owner first)
 

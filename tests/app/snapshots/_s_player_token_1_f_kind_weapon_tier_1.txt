@@ -3,7 +3,7 @@
 # why: a filter link as it opens: the panel open with «Оружие» and «1» pressed, two pills, «Сбросить всё», the copy-link button, «3 из 10», three rows
 
 ## ru :: tree
-RootWebArea "Генератор лута Daggerheart" [url=/s/player-token-1/f_kind-weapon.tier-1?v=<v>]
+RootWebArea "Лавка кузнеца - Генератор лута Daggerheart" [url=/s/player-token-1/f_kind-weapon.tier-1?v=<v>]
   dialog "Фильтры" [modal=true]
     heading "Фильтры · 2" [level=2]
     button "Ссылка на фильтры"
@@ -25,6 +25,7 @@ RootWebArea "Генератор лута Daggerheart" [url=/s/player-token-1/f_k
     button "Уникальные" [pressed=false]
     button "Сбросить"
     button "Показать 3"
+    status ""
 
 ## ru :: controls
 1
@@ -55,14 +56,14 @@ daggerheart.com
 Инстинкт
 Искусность
 К содержимому
-Колдующий КинжалОсновное оружиеHope & FearРанг 1 · Магическое · ... [namelen=213 namehash=9cd182eb]
+Колдующий Кинжал
 Конфиденциальность
 ЛутDaggerheart
 Магическое
 Мастерская Ольхи
 Одноручное
 Оружие
-ПалашОсновное оружиеРанг 1 · Физическое · Проворность · Вплотную... [namelen=114 namehash=e80c7800]
+Палаш
 Поиск
 Поиск по названию или описанию...
 Показать 3
@@ -71,7 +72,7 @@ daggerheart.com
 Расходники
 Сбросить
 Сила
-СкипетрОсновное оружиеРанг 1 · Магическое · Влияние · Далеко · d... [namelen=186 namehash=9aee2e9c]
+Скипетр
 Сохранить себе
 Средне
 Ссылка на фильтры
@@ -83,7 +84,7 @@ daggerheart.com
 Фильтры · 2
 
 ## en :: tree
-RootWebArea "Daggerheart Loot Generator" [url=/en/s/player-token-1/f_kind-weapon.tier-1?v=<v>]
+RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/player-token-1/f_kind-weapon.tier-1?v=<v>]
   dialog "Filters" [modal=true]
     heading "Filters · 2" [level=2]
     button "Filter link"
@@ -105,6 +106,7 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/s/player-token-1/f_kind-weapon
     button "Unique" [pressed=false]
     button "Reset"
     button "Show 3"
+    status ""
 
 ## en :: controls
 1
@@ -115,8 +117,8 @@ Agility
 Alder Workshop
 All
 Armor
-BroadswordPrimary weaponTier 1 · Physical · Agility · Melee · d8... [namelen=109 namehash=926e89b9]
-Casting DaggerPrimary weaponHope & FearTier 1 · Magic · Instinct... [namelen=176 namehash=08dad18c]
+Broadsword
+Casting Dagger
 Close
 Consumables
 Core
@@ -143,7 +145,7 @@ RU
 Reset
 Roll
 Save to my lists
-ScepterPrimary weaponTier 1 · Magic · Presence · Far · d6 mag · ... [namelen=156 namehash=5cf0702e]
+Scepter
 Search
 Search by name or description...
 Select

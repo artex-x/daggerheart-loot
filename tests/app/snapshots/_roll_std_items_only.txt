@@ -46,15 +46,15 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
       StaticText "Первоклассный Спальный Мешок, Шипы"
     ... button x2 of 6 same-shape siblings elided
     link "Первоклассный Спальный Мешок" [description=Открыть страницу url=/i/ci1]
-    button "В список" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
-    button "Открыть карточку"
+    button "В список: Первоклассный Спальный Мешок" [expanded=false]
+    button "Ещё: Первоклассный Спальный Мешок" [expanded=false haspopup=menu]
+    button "Открыть карточку: Шипы"
     StaticText "HOPE & FEAR"
     link "Шипы" [description=Открыть страницу url=/i/hi1]
     StaticText "Вы можете рассыпать эти шипы в пределах Близкой дистанции вокруг..." [namelen=145 namehash=6bd36ff3]
-    button "В список" [expanded=false]
-    button "Поделиться"
-    button "Ещё" [expanded=false haspopup=menu]
+    button "В список: Шипы" [expanded=false]
+    button "Поделиться: Шипы"
+    button "Ещё: Шипы" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -63,6 +63,7 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 1d12 Обычная
@@ -79,11 +80,13 @@ RU
 daggerheart.com
 Альтернативные таблицы
 Бросок
-В список
+В список: Первоклассный Спальный Мешок
+В список: Шипы
 Войти
 Вся база
 Дополнения
-Ещё
+Ещё: Первоклассный Спальный Мешок
+Ещё: Шипы
 ИИ-ассистенты
 К содержимому
 Конфиденциальность
@@ -92,9 +95,11 @@ daggerheart.com
 На единицу меньше
 Обычные правила
 Открывается при запуске
-Открыть карточку
+Открыть карточку: Первоклассный Спальный Мешок
+Открыть карточку: Шипы
 Первоклассный Спальный Мешок
-Поделиться
+Поделиться: Первоклассный Спальный Мешок
+Поделиться: Шипы
 Поиск
 Предметы
 Расходники
@@ -149,15 +154,15 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
       StaticText "Premium Bedroll, Caltrops"
     ... button x2 of 6 same-shape siblings elided
     link "Premium Bedroll" [description=Open page url=/i/en/ci1]
-    button "Add to list" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
-    button "Open card"
+    button "Add to list: Premium Bedroll" [expanded=false]
+    button "More: Premium Bedroll" [expanded=false haspopup=menu]
+    button "Open card: Caltrops"
     StaticText "HOPE & FEAR"
     link "Caltrops" [description=Open page url=/i/en/hi1]
     StaticText "You can spread these caltrops in a Very Close area around you. A..." [namelen=121 namehash=eb3c4a75]
-    button "Add to list" [expanded=false]
-    button "Share"
-    button "More" [expanded=false haspopup=menu]
+    button "Add to list: Caltrops" [expanded=false]
+    button "Share: Caltrops"
+    button "More: Caltrops" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -166,6 +171,7 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 1d12 Common
@@ -176,7 +182,8 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
 ?Where each rarity is
 AI assistants
 API
-Add to list
+Add to list: Caltrops
+Add to list: Premium Bedroll
 Alternate tables
 Caltrops
 Consumables
@@ -187,10 +194,12 @@ Hope & Fear
 Install as an app
 Items
 LootDaggerheart
-More
+More: Caltrops
+More: Premium Bedroll
 One higher
 One lower
-Open card
+Open card: Caltrops
+Open card: Premium Bedroll
 Opens on start
 Premium Bedroll
 Privacy
@@ -198,7 +207,8 @@ RU
 Roll
 Roll result
 Search
-Share
+Share: Caltrops
+Share: Premium Bedroll
 Sign in
 Skip to content
 Standard rules

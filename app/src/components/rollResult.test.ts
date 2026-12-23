@@ -51,7 +51,7 @@ const at = (it: Record_ = record({ img: 'img/w1.webp' }), over: Partial<Env> = {
 const group = (): HTMLElement => screen.getByRole('group', { name: 'Отвадитель Жуков' });
 
 const openMore = async (): Promise<void> => {
-  await userEvent.click(within(group()).getByRole('button', { name: 'Ещё' }));
+  await userEvent.click(within(group()).getByRole('button', { name: /^Ещё: / }));
 };
 
 const items = (): string[] => screen.getAllByRole('menuitem').map((i) => i.textContent.trim());
@@ -67,6 +67,21 @@ describe('the row of a result', () => {
         .getAllByRole('button')
         .map((b) => b.textContent.trim())
     ).toEqual(['В список', 'Поделиться', 'Ещё']);
+  });
+
+  it('names the record in every control of the row, the visible word first', async () => {
+    const { container } = render(App, { env: at() });
+    await waitFor(() => {
+      expect(within(group()).getAllByRole('button')).toHaveLength(3);
+    });
+    for (const word of ['В список', 'Поделиться', 'Ещё']) {
+      expect(
+        within(group()).getByRole('button', { name: `${word}: Отвадитель Жуков` })
+      ).toHaveTextContent(word);
+    }
+    expect(container.querySelector('.card.face .card-media')).toHaveAccessibleName(
+      'Открыть карточку: Отвадитель Жуков'
+    );
   });
 
   it('sits outside the plate, so a clipped card cannot cut a menu', () => {
@@ -104,7 +119,7 @@ describe('the row of a result', () => {
     await openMore();
     await userEvent.click(screen.getByRole('menuitem', { name: 'Скопировать название' }));
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
-    expect(within(group()).getByRole('button', { name: 'Ещё' })).toHaveFocus();
+    expect(within(group()).getByRole('button', { name: /^Ещё: / })).toHaveFocus();
     expect(clipboard.last.text).toBe('Отвадитель Жуков');
   });
 
@@ -118,7 +133,9 @@ describe('the row of a result', () => {
 
   it('opens the add-to-list menu', async () => {
     const { container } = render(App, { env: at() });
-    const add = await within(group()).findByRole('button', { name: 'В список' });
+    const add = await within(group()).findByRole('button', {
+      name: 'В список: Отвадитель Жуков'
+    });
     await userEvent.click(add);
     expect(add).toHaveAttribute('aria-expanded', 'true');
     expect(container.querySelector('.resacts .dropmenu')).not.toBeNull();
@@ -126,7 +143,7 @@ describe('the row of a result', () => {
 
   it('leaves the dialog over the result its own menu, though both hold the same record', async () => {
     const { container } = render(App, { env: at() });
-    await within(group()).findByRole('button', { name: 'В список' });
+    await within(group()).findByRole('button', { name: 'В список: Отвадитель Жуков' });
     await userEvent.click(container.querySelector('.card.face .card-media') as HTMLElement);
     const dialog = await screen.findByRole('dialog');
     const add = within(dialog).getByRole('button', { name: 'В список' });
@@ -149,7 +166,9 @@ describe('the row of a result', () => {
       it: app.recordFor('w1') as Record_,
       onopen: vi.fn()
     });
-    await userEvent.click(within(group()).getByRole('button', { name: 'В список' }));
+    await userEvent.click(
+      within(group()).getByRole('button', { name: 'В список: Отвадитель Жуков' })
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Новый список' }));
     await userEvent.click(screen.getByRole('button', { name: 'Войти' }));
     expect(app.signInFor).toEqual({
@@ -168,7 +187,9 @@ describe('the row of a result', () => {
       it: app.recordFor('w1') as Record_,
       onopen: vi.fn()
     });
-    await userEvent.click(await within(group()).findByRole('button', { name: 'В список' }));
+    await userEvent.click(
+      await within(group()).findByRole('button', { name: 'В список: Отвадитель Жуков' })
+    );
     expect(app.menuFor).not.toBe('');
     unmount();
     expect(app.menuFor).toBe('');

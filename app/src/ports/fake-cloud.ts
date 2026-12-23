@@ -113,6 +113,10 @@ export interface FakeCloudOptions {
    *  and the generated items with no source take them round robin - the test build's
    *  `?sources=<n>`, a long source row. */
   fillSources?: number;
+  /** Fills the signed-in user's first list with catalog equipment (`q1`, `q2`, ...) it does
+   *  not hold, up to this many entries, and raises the entry limit to it: the test build's
+   *  `?entries=<n>`, a long list. */
+  fillEntries?: number;
   /** The signed-in user's stored preferences take this language, so a language run of
    *  the browser suites draws that language (the test build's `?lang=`). A user with no
    *  stored preferences keeps none. */
@@ -242,6 +246,29 @@ function seedLists(lists: readonly SeedList[], boot: number): Held[] {
       ...(e.gmOnly ? { gm_only: true } : {})
     }))
   }));
+}
+
+/* The catalog holds this many `q<n>` records; `fillList` stops there. */
+const CATALOG_EQ = 381;
+
+function fillList(list: Held, count: number): void {
+  const has = new Set(list.entries.map((e) => e.item_key));
+  let position = Math.max(-1, ...list.entries.map((e) => e.position));
+  for (let n = 1; n <= CATALOG_EQ && list.entries.length < count; n++) {
+    const key = `q${String(n)}`;
+    if (has.has(key)) continue;
+    list.entries.push({
+      id: uuid(20000 + n),
+      item_key: key,
+      source: 'official',
+      hb_item: null,
+      position: ++position,
+      quantity: 1,
+      price_coins: null,
+      player_note: '',
+      gm_note: ''
+    });
+  }
 }
 
 /** An account's homebrew as the fake holds it. */
@@ -540,6 +567,8 @@ export function fakeCloud(seed: Seed, as?: string, options: FakeCloudOptions = {
   if (options.fillItems !== undefined && filled) {
     fillHomebrew(filled, options.fillItems, boot, options.fillSections, options.fillSources);
   }
+  const long = as === undefined ? undefined : lists.get(as)?.[0];
+  if (options.fillEntries !== undefined && long) fillList(long, options.fillEntries);
   /* A seeded homebrew entry with no item id links its owner's item of the key. */
   for (const [k, all] of lists) {
     for (const h of all) {
@@ -569,7 +598,7 @@ export function fakeCloud(seed: Seed, as?: string, options: FakeCloudOptions = {
   let made = 5000;
   let lastStamp = 0;
   const maxLists = options.limits?.lists ?? 50;
-  const maxEntries = options.limits?.entries ?? 100;
+  const maxEntries = Math.max(options.limits?.entries ?? 100, options.fillEntries ?? 0);
   const maxBooks = options.limits?.books ?? 20;
   const maxItems = options.fillItems ?? options.limits?.items ?? 100;
   const maxCards = options.limits?.cards ?? 100;
@@ -2411,7 +2440,8 @@ export function fakeCloud(seed: Seed, as?: string, options: FakeCloudOptions = {
 
 /** Builds the port from `?as=<user>` (signed out without it), `?items=<n>` (1-1000,
  *  `fillItems`), `?sections=<n>` (1-30, `fillSections`, with `items` only),
- *  `?sources=<n>` (1-20, `fillSources`, with `items` only),
+ *  `?sources=<n>` (1-20, `fillSources`, with `items` only), `?entries=<n>` (1-1000,
+ *  `fillEntries`),
  *  `?lang=<ru|en>` (`lang`), `?apps=off` (`apps`) and `?hold=<name>:<mode>,...` (`hold`:
  *  `lines`, `items`, `rows`, `item`, `own`, `print`, `apps` or `connect`, `stall` or
  *  `fail`) and exposes it
@@ -2423,6 +2453,7 @@ export function installFakeCloud(search: string = window.location.search): FakeC
   const items = Number(query.get('items'));
   const sections = Number(query.get('sections'));
   const sources = Number(query.get('sources'));
+  const entries = Number(query.get('entries'));
   const lang = query.get('lang');
   const hold: NonNullable<FakeCloudOptions['hold']> = {};
   for (const pair of (query.get('hold') ?? '').split(',')) {
@@ -2449,6 +2480,9 @@ export function installFakeCloud(search: string = window.location.search): FakeC
       : {}),
     ...(filling && Number.isInteger(sources) && sources >= 1 && sources <= 20
       ? { fillSources: sources }
+      : {}),
+    ...(Number.isInteger(entries) && entries >= 1 && entries <= 1000
+      ? { fillEntries: entries }
       : {}),
     ...(lang === 'ru' || lang === 'en' ? { lang } : {}),
     ...(Object.keys(hold).length ? { hold } : {}),

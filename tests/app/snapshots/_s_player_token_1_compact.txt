@@ -3,7 +3,7 @@
 # why: the players' link up to 760 px: the lead line, folded rows with «×2» and no quantity at 1, the search row
 
 ## ru :: tree
-RootWebArea "Генератор лута Daggerheart" [url=/s/player-token-1?v=<v>]
+RootWebArea "Лавка кузнеца - Генератор лута Daggerheart" [url=/s/player-token-1?v=<v>]
   link "К содержимому" [url=/s/player-token-1?v=<v>#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -42,6 +42,7 @@ RootWebArea "Генератор лута Daggerheart" [url=/s/player-token-1?v=<
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 1 Первоклассный Спальный МешокПредмет150 зол. Во время отдыха вы... [namelen=95 namehash=1797b39c]
@@ -75,7 +76,7 @@ daggerheart.com
 Фильтры
 
 ## en :: tree
-RootWebArea "Daggerheart Loot Generator" [url=/en/s/player-token-1?v=<v>]
+RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/player-token-1?v=<v>]
   link "Skip to content" [url=/en/s/player-token-1?v=<v>#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -114,6 +115,7 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/s/player-token-1?v=<v>]
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 1 Premium BedrollItem150 gp During downtime, you automatically c... [namelen=78 namehash=832b1966]

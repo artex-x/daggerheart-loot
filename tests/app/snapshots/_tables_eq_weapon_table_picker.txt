@@ -16,6 +16,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "Оружие" [url=/tables/eq_weapon]
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
+    status ""
 
 ## ru :: controls
 100Фрикционные ОбмоткиУникальноеThe Dragon's VaultФизическое · П... [namelen=242 namehash=8df6a66a]
@@ -34,7 +35,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 112Инфернальные КастетыУникальноеThe Dragon's VaultФизическое · ... [namelen=221 namehash=fa8832f6]
 113Кинетическое ЛезвиеУникальноеThe Dragon's VaultФизическое · П... [namelen=315 namehash=9f4a1b22]
 114Рукавицы УбийцыУникальноеThe Dragon's VaultФизическое · Сила ... [namelen=375 namehash=e4040642]
-115Падение ПриродыУникальноеThe Dragon's VaultФизическое · Инсти... [namelen=400 namehash=affed6e2]
+115Падение ПриродыУникальноеThe Dragon's VaultФизическое · Инсти... [namelen=400 namehash=8b89fcb6]
 116Неугомонное ВозмездиеУникальноеThe Dragon's VaultФизическое ·... [namelen=434 namehash=b0e23280]
 117Жезл Пылающих ЧереповУникальноеThe Dragon's VaultМагическое ·... [namelen=347 namehash=f6868c39]
 118Розовый КлинокУникальноеThe Dragon's VaultФизическое · Влияни... [namelen=401 namehash=770c0c95]
@@ -42,7 +43,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 11Воля ГлашатаяУникальноеVault of AgesМагическое · Знание · Дале... [namelen=547 namehash=7fce2ab2]
 11Праща ФениксаArazo's ArtifactsФизическое · Искусность · Далеко... [namelen=219 namehash=b58d4f21]
 11Топорик на ВерёвкеPistolheartФизическое · Инстинкт · Средне · ... [namelen=223 namehash=c8192470]
-121Меч-РазрушительУникальноеThe Dragon's VaultФизическое · Прово... [namelen=426 namehash=8c8446a5]
+121Меч-РазрушительУникальноеThe Dragon's VaultФизическое · Прово... [namelen=426 namehash=c693fc74]
 124Кирка Небесного ГномаУникальноеThe Dragon's VaultФизическое ·... [namelen=247 namehash=87bff144]
 125Клинок СомнусаУникальноеThe Dragon's VaultФизическое · Сила ·... [namelen=319 namehash=37a2c98b]
 126Боевой Посох Душевного ОгняУникальноеThe Dragon's VaultМагиче... [namelen=446 namehash=4a5006cb]
@@ -85,7 +86,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 1Расплавленный КлинокУникальноеMighty TreasuresМагическое · Сила... [namelen=789 namehash=bbc27b8d]
 1ЧаккаУникальноеДромФизическое · Проворность · Далеко · d6+3 физ... [namelen=186 namehash=a0207234]
 1Эфирная ВинтовкаУникальноеDread GM ToolboxМагическое · Инстинкт... [namelen=288 namehash=461a844d]
-20Железный КонстебльУникальноеVault of AgesФизическое · Сила · В... [namelen=284 namehash=7778f743]
+20Железный КонстебльУникальноеVault of AgesФизическое · Сила · В... [namelen=284 namehash=b50d8ccf]
 20Скипетр Древнего ВладыкиУникальноеMighty TreasuresМагическое ·... [namelen=624 namehash=0ee0a107]
 21Драконий КортикУникальноеFitzgibbon's Antiques & OdditiesФизич... [namelen=253 namehash=f13ff8ee]
 21Посох Еловой ПаутиныУникальноеGrandam's BagsФизическое · Знани... [namelen=321 namehash=e398a72a]
@@ -594,6 +595,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     link "Weapons" [url=/en/tables/eq_weapon]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
+    status ""
 
 ## en :: controls
 100Friction WrapsUniqueThe Dragon's VaultPhysical · Agility · Me... [namelen=227 namehash=a6d52767]

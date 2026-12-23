@@ -14,6 +14,7 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
     StaticText "ХОУМБРЮ"
     heading "Новый предмет" [level=2]
     StaticText "Ссылка появится после сохранения"
+    status ""
 
 ## ru :: controls
 1
@@ -71,6 +72,7 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
     StaticText "ХОУМБРЮ"
     heading "Новый предмет" [level=2]
     StaticText "Save the item to get its link"
+    status ""
 
 ## en :: controls
 1

@@ -31,6 +31,8 @@
     onnew?: (() => void) | undefined;
     /** Takes the place of the «Новый список» row while a new list is being made. */
     creating?: Snippet | undefined;
+    /** A line under «Новый список», as its description: what the press needs first. */
+    newNote?: string | undefined;
     /** Whether the rows draw: false where the reader holds no list. */
     showRows?: boolean;
     /** `aria-labelledby` of the radio group in `choose` mode. */
@@ -49,6 +51,7 @@
     onpick,
     onnew,
     creating,
+    newNote,
     showRows = true,
     labelledby
   }: Props = $props();
@@ -115,7 +118,17 @@
   {@render creating()}
 {:else if onnew}
   {#if showRows}<span class="lsep" aria-hidden="true"></span>{/if}
-  <button type="button" class="lnew" onclick={onnew}><Icon name="plus" />{t.newList}</button>
+  <button
+    type="button"
+    class="lnew"
+    aria-labelledby={newNote ? `ln-${idBase}-n` : undefined}
+    aria-describedby={newNote ? `ln-${idBase}-c` : undefined}
+    onclick={onnew}
+    ><Icon name="plus" />{#if newNote}<span class="lnt"
+        ><span id="ln-{idBase}-n">{t.newList}</span><small id="ln-{idBase}-c">{newNote}</small
+        ></span
+      >{:else}{t.newList}{/if}</button
+  >
 {/if}
 
 <style>
@@ -146,7 +159,7 @@
   }
 
   .lrow[aria-disabled='true'] {
-    opacity: 0.5;
+    opacity: var(--disabled-opacity);
     cursor: default;
   }
 
@@ -174,6 +187,17 @@
     white-space: nowrap;
   }
 
+  .lnt {
+    display: flex;
+    flex-direction: column;
+    padding-block: 4px;
+  }
+
+  .lnt small {
+    color: var(--muted2);
+    font-size: var(--t-label);
+  }
+
   .lsep {
     height: 1px;
     margin: 2px 0;
@@ -194,7 +218,7 @@
     margin-bottom: 8px;
     box-sizing: border-box;
     background: var(--bg2);
-    border: 1px solid var(--line2);
+    border: 1px solid var(--field-line);
     border-radius: 8px;
     color: var(--txt);
     font: inherit;
@@ -202,9 +226,8 @@
   }
 
   input.pickq:focus {
-    outline: none;
     border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgb(216 171 94 / 14%);
+    outline-offset: 0;
   }
 
   /* The padding and the equal negative margin keep a row's 2px + 2px focus

@@ -25,7 +25,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "Заметки" [expanded=true]
     button "Выбрать"
     button "Ещё" [expanded=false haspopup=menu]
-    button "Для игроков , заполнена" [pressed=true]
+    button "Для игроков, заполнена" [pressed=true]
     button "Только для мастера" [pressed=false]
     toolbar "Оформление: Для игроков" [orientation=horizontal]
       button "Жирный" [keyshortcuts=Control+B Meta+B]
@@ -41,9 +41,9 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     spinbutton "Кол-во: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=1 valuemax=99]
     button "2 Пронзительная Свирель ПРЕДМЕТ 7 мешков 5 горстей , Заметка , Т..." [expanded=true namelen=81 namehash=5622e234]
     spinbutton "Кол-во: Пронзительная Свирель" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
-    spinbutton "Позиция в списке" [value=2 valuetext=2 required=false valuemin=1 valuemax=7]
-    spinbutton "ЦЕНА" [value=750 valuetext=750 required=false valuemin=0 valuemax=99999]
-    button "Заметка , заполнена" [expanded=false]
+    spinbutton "Позиция в списке: Пронзительная Свирель" [value=2 valuetext=2 required=false valuemin=1 valuemax=7]
+    spinbutton "Цена: Пронзительная Свирель" [value=750 valuetext=750 required=false valuemin=0 valuemax=99999]
+    button "Заметка, заполнена" [expanded=false]
     button "Ещё: Пронзительная Свирель" [expanded=false haspopup=menu]
     StaticText "ТОЛЬКО ДЛЯ МАСТЕРА"
     StaticText "Проклят"
@@ -64,6 +64,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
       link "ИИ-ассистенты" [url=/pages/ai.html]
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
 
 ## ru :: controls
 1 Первоклассный Спальный МешокПредмет Во время отдыха вы автомат... [namelen=87 namehash=d9eb177e]
@@ -103,7 +104,7 @@ daggerheart.com
 Название списка
 Нумерованный список
 Очистить
-Позиция в списке
+Позиция в списке: Пронзительная Свирель
 Поиск
 Просмотр
 Список
@@ -111,7 +112,7 @@ daggerheart.com
 Только для мастера
 Условия использования
 Установить как приложение
-Цена
+Цена: Пронзительная Свирель
 
 ## en :: tree
 RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-000000008001?as=gm4]
@@ -135,7 +136,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "Notes" [expanded=true]
     button "Select"
     button "More" [expanded=false haspopup=menu]
-    button "For players , filled" [pressed=true]
+    button "For players, filled" [pressed=true]
     button "GM only" [pressed=false]
     toolbar "Formatting: For players" [orientation=horizontal]
       button "Bold" [keyshortcuts=Control+B Meta+B]
@@ -151,9 +152,9 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     spinbutton "Qty: Premium Bedroll" [valuetext= required=false valuemin=1 valuemax=99]
     button "2 Piper Whistle ITEM 7 bags 5 handfuls , Note , GM only" [expanded=true]
     spinbutton "Qty: Piper Whistle" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
-    spinbutton "Position in the list" [value=2 valuetext=2 required=false valuemin=1 valuemax=7]
-    spinbutton "PRICE" [value=750 valuetext=750 required=false valuemin=0 valuemax=99999]
-    button "Note , filled" [expanded=false]
+    spinbutton "Position in the list: Piper Whistle" [value=2 valuetext=2 required=false valuemin=1 valuemax=7]
+    spinbutton "Price: Piper Whistle" [value=750 valuetext=750 required=false valuemin=0 valuemax=99999]
+    button "Note, filled" [expanded=false]
     button "More: Piper Whistle" [expanded=false haspopup=menu]
     StaticText "GM ONLY"
     StaticText "Проклят"
@@ -174,6 +175,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
       link "AI assistants" [url=/pages/en/ai.html]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
 
 ## en :: controls
 1 Premium BedrollItem During downtime, you automatically clear a... [namelen=72 namehash=728ff125]
@@ -203,9 +205,9 @@ More: Piper Whistle
 Note, filled
 Notes
 Numbered list
-Position in the list
+Position in the list: Piper Whistle
 Preview
-Price
+Price: Piper Whistle
 Privacy
 Qty: Alistair's Torch
 Qty: Arcane Cloak

@@ -85,6 +85,14 @@ const MAX = Object.values(LOOT.items)
   .slice(0, 180)
   .map((x) => x.id)
   .join('-');
+/* The catalog cards whose rules text prints under the compact floor of 3.7cqw, by
+   language and layout, each at its size in cqw (FEATURES.md, "Print"; DEBT.md D131).
+   The standard sheet has none. */
+const UNDER_FLOOR = {
+  ru: { color: { voa4_t4i: 3.4, voa4_a3: 3.3, mt1: 3.6, mt20: 3.5 }, bw: { voa4_a3: 3.4 } },
+  en: { color: { mt20: 3.5 }, bw: {} }
+};
+const CATALOG = [...Object.values(LOOT.items).flat(), ...LOOT.eq].map((x) => x.id);
 
 /* The nineteen states that draw a sheet at all - `tests/parity/specs.js`'s
  * `PRINT_CARD_STATES`, minus its empty state, which draws no sheet for
@@ -1619,6 +1627,62 @@ const { ok } = rep;
       }
   }
   await longSets(d, page, '', bw, compact);
+  /* Every catalog card on the four layouts: none clips, and none prints under its sheet's
+     floor unless `UNDER_FLOOR` names it. A set holds at most 180 cards. */
+  async function catalogSweep(d2, page2, lang, bwFn, colorFn, compactFn) {
+    for (let at = 0; at < CATALOG.length; at += 180) {
+      const slice = CATALOG.slice(at, at + 180);
+      await openPrint(
+        d2,
+        slice.map((k) => ({ k }))
+      );
+      await d2.settle();
+      for (const [press, isBw, isCompact] of [
+        [null, false, false],
+        [bwFn, true, false],
+        [compactFn, true, true],
+        [colorFn, false, true]
+      ]) {
+        if (press) {
+          await press();
+          await d2.settle();
+        }
+        const layout = (isBw ? 'bw' : 'color') + (isCompact ? ' compact' : '');
+        const read = await page2.evaluate(
+          (floor, named) => {
+            const cards = [...document.querySelectorAll('.pcard:not(.blank)')];
+            const bad = [];
+            const tall = (e) => !!e && e.scrollHeight > e.clientHeight + 1;
+            const wide = (e) => !!e && e.scrollWidth > e.clientWidth + 1;
+            for (const c of cards) {
+              const id = c.dataset.pid;
+              const text = c.querySelector('.pc-text');
+              if (
+                tall(text) ||
+                wide(text) ||
+                wide(c.querySelector('.pc-name')) ||
+                wide(c.querySelector('.pc-bottom')) ||
+                tall(c.querySelector('.pc-content'))
+              )
+                bad.push(id + ' clips');
+              if (!text) continue;
+              const size = (parseFloat(getComputedStyle(text).fontSize) / c.clientWidth) * 100;
+              if (size < (named[id] ?? floor) - 0.05)
+                bad.push(id + ' ' + size.toFixed(2) + 'cqw');
+            }
+            return { n: cards.length, bad };
+          },
+          isCompact ? 3.7 : 2.6,
+          isCompact ? UNDER_FLOOR[lang][isBw ? 'bw' : 'color'] : {}
+        );
+        const where = 'catalog ' + lang + ' ' + String(at) + ' ' + layout;
+        ok(read.n === slice.length, where + ': cards are not ' + slice.length + ': ' + read.n);
+        ok(!read.bad.length, where + ': ' + read.bad.join(', '));
+      }
+    }
+  }
+  console.log('the whole catalog');
+  await catalogSweep(d, page, 'ru', bw, colour, compact);
   await openPrint(d, 'voa2_a3-voa2_a1-voa2_c4-voa2_c3-voa2_t4e-voa2_t4d-voa2_c1-voa2_a6-di11');
 
   /* The list marker is a black en dash, not the default disc (FEATURES.md, "Print"). */
@@ -1966,12 +2030,17 @@ const { ok } = rep;
       );
       ok(m.dock && m.footAfter, tag + 'the dock or the footer is out of place');
     }
-    for (const [w, h] of [[768, 900]]) {
+    for (const [w, h] of [
+      [761, 900],
+      [768, 900],
+      [800, 900]
+    ]) {
       await d.viewport(w, h);
-      for (const s of PHONE_STATES) {
+      for (const s of [...PHONE_STATES, { route: MAX, label: 'MAX', sheets: 20 }]) {
         await openAs(d, s.route, false, s.compact, bw, compact);
+        await d.settle();
         const tag = s.label + ' @ ' + w + ': ';
-        const m = await page.evaluate((mm) => {
+        const m = await page.evaluate(() => {
           const main = document.querySelector('main');
           const cs = getComputedStyle(main);
           const fit = document.querySelector('.pfit');
@@ -1988,21 +2057,18 @@ const { ok } = rep;
             sheetH: sheet.height,
             transform: inner ? getComputedStyle(inner).transform : null,
             k,
-            fitH: fit ? fit.getBoundingClientRect().height : 0,
             n: document.querySelectorAll('.psheet').length,
             /* The sub line follows the sheets, then the footer. */
+            tail:
+              document.querySelector('.pfoot').getBoundingClientRect().top -
+              [...document.querySelectorAll('.psheet')].pop().getBoundingClientRect().bottom,
             gap:
               footer && fit
                 ? footer.getBoundingClientRect().top -
                   document.querySelector('.pfoot').getBoundingClientRect().bottom
-                : null,
-            subAfter:
-              !!fit &&
-              document.querySelector('.pfoot').getBoundingClientRect().top >=
-                fit.getBoundingClientRect().bottom - 0.5,
-            unit: (297 * mm + 18) * k
+                : null
           };
-        }, MM);
+        });
         /* The sweep's measure: the stable scrollbar gutter reads below 0. */
         ok(m.scroll <= 0, tag + 'the page scrolls sideways by ' + m.scroll + ' px');
         ok(m.scaled, tag + 'the sheet is not scaled');
@@ -2019,17 +2085,14 @@ const { ok } = rep;
           tag + 'the transform is not the scale ' + m.k + ': ' + m.transform
         );
         ok(m.n === s.sheets, tag + 'sheets are not ' + s.sheets + ': ' + m.n);
+        /* The wrapper ends one scaled 18 px sheet margin under the last sheet. */
         ok(
-          Math.abs(m.fitH - m.n * m.unit) < 1,
-          tag +
-            'the wrapper is ' +
-            m.fitH.toFixed(1) +
-            ' px tall, not ' +
-            (m.n * m.unit).toFixed(1)
+          m.tail >= 0 && m.tail <= 18 * m.k + 1,
+          tag + 'the sub line is ' + m.tail.toFixed(1) + ' px under the last sheet'
         );
         ok(
-          m.subAfter && m.gap !== null && m.gap >= 0 && m.gap < 80,
-          tag + 'the sub line and the footer do not follow the sheets: ' + m.gap
+          m.gap !== null && m.gap >= 0 && m.gap < 80,
+          tag + 'the footer does not follow the sub line: ' + m.gap
         );
       }
     }
@@ -2077,7 +2140,7 @@ const { ok } = rep;
             langTag +
             ': ';
           const bad = await page2.evaluate(
-            (ru, compactSheet) => {
+            (ru, compactSheet, named) => {
               const out = [];
               const MM = 96 / 25.4;
               const pt = (e) => parseFloat(getComputedStyle(e).fontSize) * 0.75;
@@ -2150,12 +2213,10 @@ const { ok } = rep;
                 for (const e of c.querySelectorAll('.pc-tier i')) {
                   if (pt(e) < 4.49) out.push(id + 'tier word ' + pt(e).toFixed(2) + 'pt');
                 }
-                /* The named rules-text shortfall: two RU compact color cards cut at their
-                   floor under a burden mark print smaller, each at its own size. */
-                const under =
-                  ru && compactSheet && !c.classList.contains('bw')
-                    ? { voa4_t4i: 3.4, voa4_a3: 3.3 }[c.dataset.pid]
-                    : undefined;
+                /* The named rules-text shortfall (`UNDER_FLOOR`). */
+                const under = compactSheet
+                  ? named[c.classList.contains('bw') ? 'bw' : 'color'][c.dataset.pid]
+                  : undefined;
                 for (const e of c.querySelectorAll('.pc-text')) {
                   const size = parseFloat(getComputedStyle(e).fontSize) / cqw;
                   if (size < (under ?? (compactSheet ? 3.7 : 2.6)) - 0.05)
@@ -2401,7 +2462,8 @@ const { ok } = rep;
               return out;
             },
             langTag === '',
-            isCompact
+            isCompact,
+            UNDER_FLOOR[langTag === '' ? 'ru' : 'en']
           );
           ok(!bad.length, tag + bad.slice(0, 8).join('; '));
         }
@@ -2588,6 +2650,7 @@ const { ok } = rep;
   await cardFit(dEn, bwEn, colourEn, compactEn, ' en');
   await smallFields(dEn, pageEn, ' en', bwEn, compactEn);
   await longSets(dEn, pageEn, ' en', bwEn, compactEn);
+  await catalogSweep(dEn, pageEn, 'en', bwEn, colourEn, compactEn);
 
   /* ---------- the card's own name, capped at three lines ----------
      "Look first, then shrink": `.pc-name` stays out of `fit()`'s shrink
@@ -2661,6 +2724,11 @@ const { ok } = rep;
     await openAs(d, s.route, s.bw, s.compact, bw, compact);
     await d.media('print');
     try {
+      /* The sheet's own page: a named one would take the other pages' margins. */
+      if (s.route !== 'nosuchid') {
+        const named = await d.computed('main', ['page']);
+        ok(named.page === 'auto', s.label + ': the sheet prints on the page ' + named.page);
+      }
       const chrome = {
         header: await d.computed('header', ['display']),
         nav: await d.computed('nav', ['display']),
@@ -2778,6 +2846,30 @@ const { ok } = rep;
     } finally {
       await d.media(undefined);
     }
+  }
+  /* Any other page prints with a paper margin, from the named page. */
+  await d.open('#/i/q1', { as: 'gm2' });
+  await d.media('print');
+  try {
+    const named = await d.computed('main', ['page']);
+    ok(named.page === 'plain', '#/i/q1 prints on the page ' + named.page);
+    const rules = await page.evaluate(() => {
+      const found = [];
+      const walk = (list) => {
+        for (const r of list) {
+          if (r instanceof CSSPageRule) found.push(r.cssText);
+          else if (r.cssRules) walk(r.cssRules);
+        }
+      };
+      for (const sheet of document.styleSheets) walk(sheet.cssRules);
+      return found;
+    });
+    ok(
+      rules.includes('@page plain { margin: 10mm 4mm; }'),
+      'no margin rule for the plain page: ' + JSON.stringify(rules)
+    );
+  } finally {
+    await d.media(undefined);
   }
 
   /* The printed sheet does not depend on the window: under print media the
