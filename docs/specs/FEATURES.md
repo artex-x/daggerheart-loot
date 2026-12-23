@@ -864,7 +864,15 @@ are `app/src/lib/catalogRoll.ts`).
   the sheet «Цены выбранных» / "Prices of the selected" with the percentage
   row, the guess rows and, in its foot, «Убрать цену (N)» and «Проставить эти
   цены»; its close returns the focus to «Цены», and it closes with the last
-  tick. "Скопировать текст" copies
+  tick. The suggested price is the middle of a band: the SRD 2.0's Average Costs
+  range of the tier (p. 91) for equipment of tier 1-4, a guess from community sheets by rarity for
+  loot, and the sheet's note says so. A guess row shows the name, the band and the price,
+  and the band follows the list's money mode: "100-200 зол." / "100-200 gp" in coins,
+  "1-2 мешка" / "1-2 bags" as book units. A book-unit range has one unit, written once:
+  the largest that divides both ends, or the handful with both ends rounded when none
+  does (15-25 reads "2-3 handfuls"). The price keeps its own reading, so the two can
+  differ in unit ("8-12 handfuls" beside "1 bag"). Up to 600 px the band stands on its
+  own line under the name. "Скопировать текст" copies
   the ticked entries in list order with each taken count and unit price after
   the name, and ends with the total line. "Удалить (N)" removes by the taken
   count: an entry taken whole leaves the list, an entry taken in part keeps

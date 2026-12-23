@@ -597,8 +597,9 @@ files answer `Access-Control-Allow-Origin: *` from Pages, which
 
 **Frozen at v1.** The paths, the parameter names, the field names, the values of
 each answer's `format` and the CORS rule. A new optional parameter, a new field, a
-new resource and a wider value list change in place; anything else is `/api/v2/`
-beside v1. A client ignores unknown fields. A client that meets an error `code` it
+new resource and a wider value list change in place. The numbers of a `price_guess`
+(below) are data, not frozen: a change to its bands takes a patch number. Anything else
+is `/api/v2/` beside v1. A client ignores unknown fields. A client that meets an error `code` it
 does not know acts on the HTTP status; a `code` keeps its status and meaning for
 good. Every answer names its `format` and `version`. The version (`info.version`,
 `api_version`) is not the path's `v1`: an addition raises the minor number and a fix the
@@ -701,7 +702,11 @@ has its own path, and search rows carry a built summary").
 **Price guess and stat lines.** Every record (catalog and homebrew) carries `price_guess`
 `{ gold, min, max }` after `rarity`: the band of `app/src/lib/money.ts` `guessBand` and its
 middle `guessPrice`, the guess the app writes on a list entry, or `null` when the record
-gives no band; a catalog record's is built at build time. A row of an equipment table
+gives no band; a catalog record's is built at build time. An equipment band of tier 1-4
+is the SRD 2.0's Average Costs range of the tier (p. 91), one for weapons, secondaries and armor. A
+loot band is a guess from community spreadsheets, by rarity (decision "The price guess
+follows the SRD for equipment and community sheets for loot"). The values are data: they
+can change with a patch number. A row of an equipment table
 (`eq_weapon`, `eq_secondary`, `eq_armor`) carries `statline` after `rung`, equal to its
 record's `stats.statline`. The worker writes it from the row's kind, tier and facets and
 the build's stat parts `d` (`tools/api-data.mjs` `statPartsOf`), and drops `f` and `d`

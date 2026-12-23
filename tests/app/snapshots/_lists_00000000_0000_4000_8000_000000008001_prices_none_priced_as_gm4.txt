@@ -8,9 +8,9 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
   dialog "Цены выбранных" [modal=true]
     heading "Цены выбранных" [level=2]
     button "Закрыть" [focused=true]
-    StaticText "В книге цен нет: Core (с. 105) оставляет их мастеру. Порядок вел..." [namelen=222 namehash=c1eb9171]
+    StaticText "Снаряжение - по таблице средних цен SRD 2.0 (с. 91), по рангу. Д..." [namelen=243 namehash=0afce3fa]
     StaticText "Первоклассный Спальный Мешок"
-    StaticText "Обычная · 80-120 зол."
+    StaticText "Обычная · 8-12 горстей"
     StaticText "1 мешок"
     button "Проставить эти цены"
 
@@ -74,9 +74,9 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
   dialog "Prices of the selected" [modal=true]
     heading "Prices of the selected" [level=2]
     button "Close" [focused=true]
-    StaticText "The book has no prices: Core (p. 105) leaves them to the GM. The..." [namelen=241 namehash=f45be63d]
+    StaticText "Equipment follows the Average Costs table of the SRD 2.0 (p. 91)..." [namelen=293 namehash=983322b5]
     StaticText "Premium Bedroll"
-    StaticText "Common · 80-120 gp"
+    StaticText "Common · 8-12 handfuls"
     StaticText "1 bag"
     button "Set these prices"
 

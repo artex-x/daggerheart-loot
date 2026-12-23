@@ -520,7 +520,7 @@ const ru = {
   batchDeleted: 'Убрано из списка',
   guessApply: 'Проставить эти цены',
   guessWhy:
-    'В книге цен нет: Core (с. 105) оставляет их мастеру. Порядок величин взят из общей таблицы сообщества - у снаряжения по рангу, у добычи по редкости. Это не канон, а точка отсчёта; выбранным строкам цены будут перезаписаны.',
+    'Снаряжение - по таблице средних цен SRD 2.0 (с. 91), по рангу. Для предметов и расходников цен в SRD нет: это догадка по таблицам сообщества, по редкости. Всё это точка отсчёта, цену назначает мастер. У выбранных строк цены будут перезаписаны.',
   guessNoTier: 'нечем оценить',
   guessNoRarity: 'редкость не указана',
   guessDone: 'Цены проставлены',
@@ -1680,7 +1680,7 @@ const en: Dict = {
   batchDeleted: 'Removed from the list',
   guessApply: 'Set these prices',
   guessWhy:
-    'The book has no prices: Core (p. 105) leaves them to the GM. These magnitudes come from the community spreadsheet - by tier for equipment, by rarity for loot. Not canon, a starting point; the selected rows will have their prices overwritten.',
+    'Equipment follows the Average Costs table of the SRD 2.0 (p. 91), by tier. The SRD has no prices for items and consumables: those are a guess from community spreadsheets, by rarity. All of it is a starting point, and the GM sets the price. The selected rows will have their prices overwritten.',
   guessNoTier: 'nothing to go on',
   guessNoRarity: 'no rarity given',
   guessDone: 'Prices set',

@@ -1042,58 +1042,49 @@ putting flavor they need right now in a GM note.
 
 ## Money
 
-The Core Set says outright (p. 105) that **there are no prices in the book** for
-weapons, armor and loot - the GM sets them based on how much gold they hand
-out. Gold is counted in handfuls, bags and chests: **10 handfuls = 1 bag, 10
+The SRD 2.0 (p. 91, "Average Costs") gives **a price range for weapons and armor**,
+one per tier: 1-5 handfuls, 1-2 bags, 5-10 bags and 1-2 chests for tiers 1 to 4. It
+tells the GM to adjust them to the setting. **It has no prices for loot** (items and
+consumables): the GM sets them. Gold is counted in handfuls, bags and chests: **10 handfuls = 1 bag, 10
 bags = 1 chest**. Under the optional rule this project uses, **1 handful = 10
 coins**, so 1 bag = 100 coins and 1 chest = 1000 coins.
 
 The price field (`price_coins` in a file) is **coins**, as a whole number.
 
-The magnitudes below are summarized from the community spreadsheet
-[Daggerheart - Loot Tables](https://docs.google.com/spreadsheets/d/1rGbS6PCuJegUo7Wo-UzTDplcc3evTJm88UGu2H3jPgk/),
-where the column is priced in bags. **This is not canon** - it is a starting
-point:
+The bands below ("The app's price guess") are the SRD ranges for equipment. For
+loot they are a guess, which started from the community spreadsheet
+[Daggerheart - Loot Tables](https://docs.google.com/spreadsheets/d/1rGbS6PCuJegUo7Wo-UzTDplcc3evTJm88UGu2H3jPgk/).
+**The loot bands are not canon** - they are a starting point.
 
-| | Tier 1 | Tier 2 | Tier 3 | Tier 4 |
-|---|---|---|---|---|
-| Weapons (primary and secondary) | 20-30 coins | 100-150 | 500-700 | 1000-1500 |
-| Armor | 20-40 | 150-200 | 600-800 | 1500-2000 |
-
-Consumables scale by potency rather than tier: about 20 coins for a minor
-potion, 40 for a standard one, 60 for a major one, 80 for a rare one. Loot -
-the magical oddities that have no tier - runs about 100 coins for a simple
-trinket, 500 for something notable, 1000 for a relic or anything granting a
-permanent bonus to a trait.
-
-Within a tier, the more distinctive item costs more: armor prices track Armor
-Score, and a named weapon costs more than the plain one of the same tier.
+Inside a band, price the more distinctive item higher: armor by its Armor Score,
+a named weapon above the plain one of the same tier. This is advice, not an SRD rule.
 
 If the GM has given you prices, use theirs. If not, offer these, say they are a
-starting point, and say where they come from. Do not present them as a rule
-from the book.
+starting point, and say where they come from. Do not present the loot prices as a
+rule from the book.
 
 ### The app's price guess
 
 The app suggests a price for a list entry: the middle of a band, in gold pieces
 (the coins of `price_coins`; `app/src/lib/money.ts`, and a test holds this table
-equal to it). It is a guess, not a price list.
+equal to it). For equipment the band is the official range and its middle is the
+app's choice. For loot it is a guess, not a price list.
 
 | Record | Band (gold) |
 |---|---|
-| weapon or secondary, tier 1 | 20-30 |
-| weapon or secondary, tier 2 | 100-150 |
-| weapon or secondary, tier 3 | 500-700 |
-| weapon or secondary, tier 4 | 1000-1500 |
-| armor, tier 1 | 20-40 |
-| armor, tier 2 | 150-200 |
-| armor, tier 3 | 600-800 |
-| armor, tier 4 | 1500-2000 |
+| weapon or secondary, tier 1 | 10-50 |
+| weapon or secondary, tier 2 | 100-200 |
+| weapon or secondary, tier 3 | 500-1000 |
+| weapon or secondary, tier 4 | 1000-2000 |
+| armor, tier 1 | 10-50 |
+| armor, tier 2 | 100-200 |
+| armor, tier 3 | 500-1000 |
+| armor, tier 4 | 1000-2000 |
 | item, common | 80-120 |
-| item, uncommon | 150-250 |
+| item, uncommon | 100-200 |
 | item, rare | 400-600 |
 | item, very_rare | 800-1200 |
-| item, legendary | 1500-2500 |
+| item, legendary | 1000-2000 |
 | consumable, common | 15-25 |
 | consumable, uncommon | 30-50 |
 | consumable, rare | 50-70 |

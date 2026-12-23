@@ -595,11 +595,11 @@ describe('the actions under a ticked selection', () => {
     await tickRow(0);
     const btn = screen.getByRole('button', { name: 'Цены' });
     expect(btn).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByText(/^В книге цен нет/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Снаряжение - по таблице средних цен/)).not.toBeInTheDocument();
 
     await userEvent.click(btn);
     expect(btn).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByText(/^В книге цен нет/)).toBeInTheDocument();
+    expect(screen.getByText(/^Снаряжение - по таблице средних цен/)).toBeInTheDocument();
   });
 
   it('shows the reprice row and the clear-price button only once a ticked row is priced', async () => {
@@ -630,16 +630,24 @@ describe('the actions under a ticked selection', () => {
 
   it('applies the guessed price, toasts, folds the panel, and undoes it', async () => {
     const { cloud, page } = await openA();
-    await tickRow(0); // ci1: no eq, no rarity, no tier - the uncommon band, 150-250
+    await tickRow(0); // ci1: no eq, no rarity, no tier - the uncommon band, 100-200
     await userEvent.click(screen.getByRole('button', { name: 'Цены' }));
     await userEvent.click(screen.getByRole('button', { name: 'Проставить эти цены' }));
 
     expect(screen.getByText('Цены проставлены (1)')).toBeInTheDocument();
-    expect(screen.queryByText(/^В книге цен нет/)).not.toBeInTheDocument(); // the panel folded
-    expect((await readList(cloud, page, A_ID))?.meta?.['ci1']?.gold).toBe(200);
+    expect(screen.queryByText(/^Снаряжение - по таблице средних цен/)).not.toBeInTheDocument(); // the panel folded
+    expect((await readList(cloud, page, A_ID))?.meta?.['ci1']?.gold).toBe(150);
 
     await userEvent.click(screen.getByRole('button', { name: 'Вернуть' }));
     expect((await readList(cloud, page, A_ID))?.meta?.['ci1']?.gold).toBeUndefined();
+  });
+
+  it('draws the guess band in coins on a list in coins', async () => {
+    const { container } = await openA();
+    await userEvent.click(screen.getByRole('button', { name: 'Монетами' }));
+    await tickRow(0); // ci1, the uncommon band
+    await userEvent.click(screen.getByRole('button', { name: 'Цены' }));
+    expect(container.querySelector('.guess-band')).toHaveTextContent('100-200 зол.');
   });
 
   it('reprices a ticked, priced row at -20% and undoes it', async () => {

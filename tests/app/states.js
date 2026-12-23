@@ -8320,7 +8320,12 @@ async function listHeadAndBars() {
       await d.click('Цены');
       const sheet = await page.evaluate(() => {
         const f = document.querySelector('dialog.sheet .sheet-foot')?.getBoundingClientRect();
+        const row = document.querySelector('dialog.sheet .guess-row');
+        const name = row?.firstElementChild?.getBoundingClientRect();
+        const band = row?.querySelector('.guess-band')?.getBoundingClientRect();
         return {
+          /* Up to 600 px the band takes its own line under the name. */
+          stacked: !!name && !!band && band.top >= name.bottom,
           rows: document.querySelectorAll('dialog.sheet .guess-row').length,
           foot: f ? { top: f.top, bottom: f.bottom } : null,
           vh: innerHeight
@@ -8333,6 +8338,7 @@ async function listHeadAndBars() {
           sheet.foot.bottom <= sheet.vh,
         at + 'the price sheet of 14 rows at 360x480 - ' + JSON.stringify(sheet)
       );
+      ok(sheet.stacked, at + 'the band is not under the name at 360x480');
       /* From 761 px a sheet is centered with four round corners (DESIGN.md, "Sheet"). */
       await d.viewport(1180, 720);
       await d.settle();

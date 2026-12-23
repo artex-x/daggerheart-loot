@@ -14,6 +14,7 @@ deleted.
 
 ## Index
 
+- 2026-12-23 - [The price guess follows the SRD for equipment and community sheets for loot](decisions/2026-12-23-the-price-guess-follows-the-srd-for-equipment.md)
 - 2026-12-22 - [A new item's id is random and an import id belongs to one file](decisions/2026-12-22-a-new-items-id-is-random-and-an-import-id-belongs-to-one-file.md)
 - 2026-12-22 - [The API version rises with each addition and stands in the ETag](decisions/2026-12-22-the-api-version-rises-with-each-addition-and-stands-in-the-etag.md)
 - 2026-12-22 - [The app document carries a CSP meta and every page refuses a frame](decisions/2026-12-22-the-app-document-carries-a-csp-meta-and-refuses-frames.md)

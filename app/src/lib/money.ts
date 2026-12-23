@@ -120,34 +120,27 @@ export type Rarity = 'common' | 'uncommon' | 'rare' | 'very_rare' | 'legendary';
 
 export type Band = readonly [number, number];
 
+/* SRD 2.0 p. 91, Average Costs: weapons and armor share one range per tier. */
+const SRD_EQ: readonly Band[] = [
+  [10, 50],
+  [100, 200],
+  [500, 1000],
+  [1000, 2000]
+];
+
 const GUESS_EQ: Record<string, readonly Band[]> = {
-  weapon: [
-    [20, 30],
-    [100, 150],
-    [500, 700],
-    [1000, 1500]
-  ],
-  secondary: [
-    [20, 30],
-    [100, 150],
-    [500, 700],
-    [1000, 1500]
-  ],
-  armor: [
-    [20, 40],
-    [150, 200],
-    [600, 800],
-    [1500, 2000]
-  ]
+  weapon: SRD_EQ,
+  secondary: SRD_EQ,
+  armor: SRD_EQ
 };
 
 const GUESS_RAR: Record<'item' | 'consumable', Record<Rarity, Band>> = {
   item: {
     common: [80, 120],
-    uncommon: [150, 250],
+    uncommon: [100, 200],
     rare: [400, 600],
     very_rare: [800, 1200],
-    legendary: [1500, 2500]
+    legendary: [1000, 2000]
   },
   consumable: {
     common: [15, 25],
@@ -227,6 +220,21 @@ function voaTierName(tier: VoaTier, t: Dict): string {
 }
 
 /**
+ * Returns a band in the list's money mode. In the bag mode the range has one unit,
+ * written once: the largest that divides both ends, else the handful with
+ * rounding (docs/specs/FEATURES.md, "Lists").
+ */
+function bandText([min, max]: Band, mode: MoneyMode, lang: Lang, t: Dict): string {
+  if (mode !== 'bag') return `${String(min)}-${String(max)} ${t.goldUnit}`;
+  /* As in `priceText`: the coin divides every number and is never read here. */
+  const steps = MONEY_STEP.filter((s) => s.n >= 10);
+  const step = steps.find((s) => min % s.n === 0 && max % s.n === 0) ?? steps[steps.length - 1];
+  if (!step) return '';
+  const lo = Math.round(min / step.n);
+  return `${String(lo)}-${plural(Math.round(max / step.n), step[lang], lang)}`;
+}
+
+/**
  * The band's own label - which fact it was read off: a rank for equipment, a
  * rarity for loot the alternate tables know, a Vault of Ages tier where
  * there is one, or a plain admission that none of those apply. The live
@@ -235,7 +243,9 @@ function voaTierName(tier: VoaTier, t: Dict): string {
 export function guessWhy(
   it: Record_,
   rarityOf: (id: string) => Rarity | undefined,
-  t: Dict
+  t: Dict,
+  mode: MoneyMode,
+  lang: Lang
 ): string {
   const band = guessBand(it, rarityOf);
   if (!band) return t.guessNoTier;
@@ -247,5 +257,5 @@ export function guessWhy(
       : it.tier != null
         ? voaTierName(it.tier, t)
         : t.guessNoRarity;
-  return `${src} · ${String(band[0])}-${String(band[1])} ${t.goldUnit}`;
+  return `${src} · ${bandText(band, mode, lang, t)}`;
 }

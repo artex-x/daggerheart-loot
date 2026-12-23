@@ -1552,7 +1552,9 @@
                       {@const v = guessPrice(it, idx.rarityOf)}
                       <div class="guess-row">
                         <span>{nameOf(it, app.lang)}</span>
-                        <span class="guess-band">{guessWhy(it, idx.rarityOf, t)}</span>
+                        <span class="guess-band"
+                          >{guessWhy(it, idx.rarityOf, t, mode, app.lang)}</span
+                        >
                         <b>{v ? priceText(v, mode, app.lang) : '-'}</b>
                       </div>
                     {/if}
@@ -2915,6 +2917,18 @@
 
     .narea :global(textarea) {
       font-size: 16px;
+    }
+
+    /* The band goes under the name; the small row gap ties it to its own row, not the next. */
+    .guess-row {
+      flex-wrap: wrap;
+      gap: 2px 9px;
+    }
+
+    .guess-band {
+      order: 1;
+      flex-basis: 100%;
+      white-space: normal;
     }
   }
 </style>

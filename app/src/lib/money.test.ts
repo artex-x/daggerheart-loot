@@ -103,25 +103,20 @@ describe('suggested prices', () => {
     eq: { t: 'weapon', tier }
   });
 
-  it('read equipment off its tier', () => {
-    expect(guessBand(weapon(1), none)).toEqual([20, 30]);
-    expect(guessBand(weapon(4), none)).toEqual([1000, 1500]);
-    expect(guessPrice(weapon(1), none)).toBe(25);
-  });
-
-  it('give armor its own scale', () => {
-    const armour: Record_ = {
-      id: 'q2',
-      src: 'core',
-      kind: 'equip',
-      en: '',
-      ende: '',
-      ru: '',
-      rud: '',
-      eq: { t: 'armor', tier: 4 }
-    };
-    expect(guessBand(armour, none)).toEqual([1500, 2000]);
-  });
+  it.each(['weapon', 'secondary', 'armor'] as const)(
+    'pricesEveryEquipmentKindByTheSrdRange: %s',
+    (t) => {
+      const at = (tier: 1 | 2 | 3 | 4): Record_ => ({ ...weapon(tier), eq: { t, tier } });
+      const tiers = [1, 2, 3, 4] as const;
+      expect(tiers.map((n) => guessBand(at(n), none))).toEqual([
+        [10, 50],
+        [100, 200],
+        [500, 1000],
+        [1000, 2000]
+      ]);
+      expect(tiers.map((n) => guessPrice(at(n), none))).toEqual([30, 150, 750, 1500]);
+    }
+  );
 
   const loot = (kind: 'item' | 'consumable', id = 'ci1'): Record_ => ({
     id,
@@ -143,12 +138,14 @@ describe('suggested prices', () => {
     /* Wondrous, Dread and community records are not in the alternate tables, so
        no rarity was ever written down for them. Inventing one from the name
        would be worse than saying "ordinary". */
-    expect(guessBand(loot('item'), none)).toEqual([150, 250]);
+    expect(guessBand(loot('item'), none)).toEqual([100, 200]);
+    expect(guessPrice(loot('item'), none)).toBe(150);
   });
 
   it('read Vault of Ages off its tier instead', () => {
     const voa: Record_ = { ...loot('item', 'voa2_a1'), tier: 'A' };
-    expect(guessBand(voa, none)).toEqual([1500, 2500]);
+    expect(guessBand(voa, none)).toEqual([1000, 2000]);
+    expect(guessPrice(voa, none)).toBe(1500);
   });
 });
 
@@ -167,7 +164,7 @@ describe('the band label', () => {
       rud: '',
       eq: { t: 'weapon', tier: 2 }
     };
-    expect(guessWhy(weapon, none, ru)).toBe('Ранг 2 · 100-150 зол.');
+    expect(guessWhy(weapon, none, ru, 'coin', 'ru')).toBe('Ранг 2 · 100-200 зол.');
   });
 
   it('prices an artifact weapon as the artifact section, not as a rank', () => {
@@ -182,8 +179,8 @@ describe('the band label', () => {
       tier: 'A',
       eq: { t: 'weapon', tier: 'A' }
     };
-    expect(guessBand(weapon, none)).toEqual([1500, 2500]);
-    expect(guessWhy(weapon, none, ru)).toBe('Артефакты · 1500-2500 зол.');
+    expect(guessBand(weapon, none)).toEqual([1000, 2000]);
+    expect(guessWhy(weapon, none, ru, 'coin', 'ru')).toBe('Артефакты · 1000-2000 зол.');
   });
 
   it('names the rarity, for loot the alternate tables know', () => {
@@ -197,7 +194,7 @@ describe('the band label', () => {
       rud: ''
     };
     const rare = (): Rarity => 'rare';
-    expect(guessWhy(loot, rare, ru)).toBe('Редкая · 400-600 зол.');
+    expect(guessWhy(loot, rare, ru, 'coin', 'ru')).toBe('Редкая · 400-600 зол.');
   });
 
   it('names the Vault of Ages tier, where there is no rarity to read', () => {
@@ -211,7 +208,7 @@ describe('the band label', () => {
       rud: '',
       tier: 'A'
     };
-    expect(guessWhy(voa, none, ru)).toBe('Артефакты · 1500-2500 зол.');
+    expect(guessWhy(voa, none, ru, 'coin', 'ru')).toBe('Артефакты · 1000-2000 зол.');
   });
 
   it('names the other Vault of Ages sections and its numbered tiers', () => {
@@ -225,7 +222,9 @@ describe('the band label', () => {
       rud: '',
       tier: 'C'
     };
-    expect(guessWhy(cursed, none, ru)).toBe('Проклятые предметы · 1500-2500 зол.');
+    expect(guessWhy(cursed, none, ru, 'coin', 'ru')).toBe(
+      'Проклятые предметы · 1000-2000 зол.'
+    );
 
     const tier2: Record_ = {
       id: 'voa1_i1',
@@ -237,7 +236,7 @@ describe('the band label', () => {
       rud: '',
       tier: 2
     };
-    expect(guessWhy(tier2, none, ru)).toBe('Ранг 2 · 150-250 зол.');
+    expect(guessWhy(tier2, none, ru, 'coin', 'ru')).toBe('Ранг 2 · 100-200 зол.');
   });
 
   it('admits there is nothing to go on, for equipment outside every band', () => {
@@ -252,7 +251,8 @@ describe('the band label', () => {
       rud: '',
       eq: { t: 'shield', tier: 2 }
     } as unknown as Record_;
-    expect(guessWhy(unknown, none, ru)).toBe(ru.guessNoTier);
+    expect(guessWhy(unknown, none, ru, 'bag', 'ru')).toBe(ru.guessNoTier);
+    expect(guessBand(unknown, none)).toBeNull();
   });
 
   it('reads the same way in English', () => {
@@ -266,7 +266,47 @@ describe('the band label', () => {
       ru: '',
       rud: ''
     };
-    expect(guessWhy(loot, () => 'rare', en)).toBe('Rare · 400-600 gp');
+    expect(guessWhy(loot, () => 'rare', en, 'coin', 'en')).toBe('Rare · 400-600 gp');
+  });
+
+  const eq = (tier: 1 | 2 | 3 | 4): [Record_, Rarity?] => [
+    {
+      id: 'q1',
+      src: 'core',
+      kind: 'equip',
+      en: '',
+      ende: '',
+      ru: '',
+      rud: '',
+      eq: { t: 'armor', tier }
+    }
+  ];
+  const loot = (kind: 'item' | 'consumable', rarity: Rarity): [Record_, Rarity?] => [
+    { id: 'ci1', src: 'core', kind, en: '', ende: '', ru: '', rud: '' },
+    rarity
+  ];
+
+  /* Every band of the scale: a band added later needs a row here. */
+  it.each<[[Record_, Rarity?], string, string, string]>([
+    [eq(1), '1-5 handfuls', '1-5 горстей', '3 handfuls'],
+    [eq(2), '1-2 bags', '1-2 мешка', '1 bag 5 handfuls'],
+    [eq(3), '5-10 bags', '5-10 мешков', '7 bags 5 handfuls'],
+    [eq(4), '1-2 chests', '1-2 сундука', '1 chest 5 bags'],
+    [loot('item', 'common'), '8-12 handfuls', '8-12 горстей', '1 bag'],
+    [loot('item', 'uncommon'), '1-2 bags', '1-2 мешка', '1 bag 5 handfuls'],
+    [loot('item', 'rare'), '4-6 bags', '4-6 мешков', '5 bags'],
+    [loot('item', 'very_rare'), '8-12 bags', '8-12 мешков', '1 chest'],
+    [loot('item', 'legendary'), '1-2 chests', '1-2 сундука', '1 chest 5 bags'],
+    [loot('consumable', 'common'), '2-3 handfuls', '2-3 горсти', '2 handfuls'],
+    [loot('consumable', 'uncommon'), '3-5 handfuls', '3-5 горстей', '4 handfuls'],
+    [loot('consumable', 'rare'), '5-7 handfuls', '5-7 горстей', '6 handfuls'],
+    [loot('consumable', 'very_rare'), '7-9 handfuls', '7-9 горстей', '8 handfuls'],
+    [loot('consumable', 'legendary'), '10-15 handfuls', '10-15 горстей', '1 bag 3 handfuls']
+  ])('writes one unit per range in the bag mode: %#', ([rec, rarity], inEn, inRu, price) => {
+    const rarityOf = (): Rarity | undefined => rarity;
+    expect(guessWhy(rec, rarityOf, dict('en'), 'bag', 'en').split(' · ')[1]).toBe(inEn);
+    expect(guessWhy(rec, rarityOf, ru, 'bag', 'ru').split(' · ')[1]).toBe(inRu);
+    expect(priceText(guessPrice(rec, rarityOf), 'bag', 'en')).toBe(price);
   });
 });
 

@@ -142,9 +142,9 @@ describe('apiRecord of a catalog record', () => {
   });
 
   it("carries the app's price guess of its band", () => {
-    expect(rec('q23').price_guess).toEqual({ gold: 25, min: 20, max: 30 });
-    expect(rec('q313').price_guess).toEqual({ gold: 30, min: 20, max: 40 });
-    expect(rec('voa2_a1').price_guess).toEqual({ gold: 2000, min: 1500, max: 2500 });
+    expect(rec('q23').price_guess).toEqual({ gold: 30, min: 10, max: 50 });
+    expect(rec('q313').price_guess).toEqual({ gold: 30, min: 10, max: 50 });
+    expect(rec('voa2_a1').price_guess).toEqual({ gold: 1500, min: 1000, max: 2000 });
   });
 
   it('gives a record with no band a null price guess', () => {
