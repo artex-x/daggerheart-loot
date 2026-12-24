@@ -3543,6 +3543,16 @@ ok(
   ok(found.length === 0, 'a field removes its focus ring: ' + found.join(', '));
 }
 
+console.log('Blur reaches the build');
+/* Beside a hand-written prefix the CSS minifier keeps only the prefix, and Chrome then
+   draws no blur. It adds the prefix itself. */
+{
+  const found = APP_STYLES.filter(([, text]) => /-webkit-backdrop-filter\s*:/.test(text)).map(
+    ([rel]) => rel
+  );
+  ok(found.length === 0, 'a hand-written -webkit-backdrop-filter: ' + found.join(', '));
+}
+
 console.log('One measure');
 /* Text takes the measure of its class from `tokens.css`, never a `ch` literal; a menu
    item's second line is the one exception (DESIGN.md, "The Measure Rule"). */

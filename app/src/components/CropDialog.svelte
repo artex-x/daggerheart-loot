@@ -168,6 +168,9 @@
     const width = el.getBoundingClientRect().width;
     if (!width) return;
     e.preventDefault();
+    /* The prevented press does not focus, and the arrow keys need the focus here.
+       A scroll of the dialog here moves the stage before the release reads its box. */
+    el.focus({ preventScroll: true });
     /* jsdom has no pointer capture. */
     if ('setPointerCapture' in el) el.setPointerCapture(e.pointerId);
     /* Source pixels per screen pixel. */

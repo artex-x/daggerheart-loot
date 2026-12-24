@@ -60,9 +60,9 @@ enabled = false
 # Supports glob patterns relative to supabase directory: "./seeds/*.sql"
 sql_paths = ["./seed.sql"]
 
-# Uncomment to reject non-secure connections to the database.
-# [db.ssl_enforcement]
-# enabled = true
+# Rejects a database connection without TLS on a hosted project.
+[db.ssl_enforcement]
+enabled = true
 
 [realtime]
 enabled = true

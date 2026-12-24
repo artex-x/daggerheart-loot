@@ -1,6 +1,6 @@
 # 2026-12-24 - A production restore deletes again the accounts deleted since the backup
 
-- Task: `global-review` (owner, 2026-12-16: always, with no prompt; the option and the refusal are the planner's recommendation, built with no answer from the owner, 2026-12-24).
+- Task: `global-review` (owner, 2026-12-16: always, with no prompt; the option and the refusal are the planner's recommendation; the owner chose to keep `--bring-back-accounts`, 2026-12-24).
 - Context: a restore brought back every account of the backup, so an account that its owner had deleted was live again. No table records a deletion.
 - Decision: "deleted" is an account of the backup that production does not hold at the load, read inside the load's transaction. The same transaction deletes it after the load, with its cascades, so it is never live. The report gives the count before the typed ref, names no cause, and gives the number deleted again after.
 - Decision: `--bring-back-accounts` keeps them, for accounts that an accident removed. A production that holds none of the backup's accounts is a refusal that names the option.

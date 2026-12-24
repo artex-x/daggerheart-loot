@@ -2039,10 +2039,13 @@ The old callback stays until the revert window of the Cloudflare Pages move
 ends.
 
 `[auth.mfa.totp]` is off in the file (owner, 2026-12-16): the app has no MFA
-screen, so a factor would lock nothing. After the change is on `main`, the
-owner runs `npm run config:diff -- --project prod`, then `npm run config:push
--- --project prod`, and the same two with `--project test`. Expected: the first
-diff shows the two TOTP lines only, and a second diff is empty.
+screen, so a factor would lock nothing. `[db.ssl_enforcement]` is on
+(switched in the dashboard on both projects 2026-12-16, declared 2026-12-24),
+so a diff shows no drift for it.
+
+The legacy JWT keys are disabled on both projects (test 2026-12-16,
+production 2026-12-24). The switch is a dashboard setting that the file does
+not hold; the dashboard offers "Re-enable".
 
 CLI facts (2.117.0, measured 2026-09-24):
 
@@ -2583,6 +2586,10 @@ over the same stale lock at once can both proceed (a small window), and
 `tests/db/run.mjs` cannot release on a signal while `spawnSync` blocks;
 the dead-pid check and the 45-minute staleness recover the lock.
 
+Right after a Rancher start the local stack can be slow: `supabase start`
+fails on an unhealthy realtime container, or `db reset` passes its 5 min
+limit. About 25 minutes later a reset took 35 to 39 s (2026-12-24).
+
 **The hosted E2E and the deploy.** CI's `e2e` job runs `npm run e2e` (layer
 4, `docs/specs/COVERAGE.md`, "Test layers") against the test project, and
 `deploy` needs it. `migrate-test` applies the schema before every `e2e`
@@ -3089,8 +3096,8 @@ writes production counts into a committed file, a handoff or a commit
 message: the repository is public. It records the date, the artifact name,
 the duration and "N tables matched".
 
-Drill 2026-12-16: `backup-2026-12-15` (run 49669817022), PASS, 16 tables
-matched, the `auth` tables with the OAuth ones included.
+Drill 2026-12-24: `backup-2026-12-24` (run 51564528435), PASS, 15 public
+tables matched.
 
 #### Restore production (owner)
 
@@ -3854,6 +3861,10 @@ capture would reach the next; the account screens sign in as `gm5` (the list) an
 the `/en/` path, as the `lang` query does not set a language. The decision:
 `docs/decisions/2026-11-12-readme-screens-use-a-showcase-seed-user.md`.
 
+A narrow view in the owner's Chrome (Claude in Chrome): the window did not
+resize below 1920 px on this host (2026-12-24). Two same-origin frames of 360
+and 1180 px on the local test build worked; the live site refuses frames.
+
 ## Artwork tooling
 
 `tools/artwork/` (task `art-tooling`) converts and installs catalog item
@@ -4051,14 +4062,13 @@ Owner setup, facts of 2026-10-14:
   repeat that command for a new account. Every deployment listed on
   2026-10-28 is a CI deploy of `main` (owner); none holds the test
   project's secrets.
-- The token is "daggerheart-loot pages deploy": account scope Cloudflare
-  Pages Edit, Workers Scripts Edit, Workers Tail Read, Account Settings
-  Read; user scope User Details Read, Memberships Read; no IP filter, no TTL.
-  The repository-level secrets `CLOUDFLARE_API_TOKEN` and
-  `CLOUDFLARE_ACCOUNT_ID` on `artex-x/daggerheart-loot` (not an environment)
-  hold it; the main checkout's `.env` holds local copies under the same
-  names, which `wrangler` reads. The owner keeps "Workers Scripts Edit"
-  (2026-10-28); task `ai-mcp` decides whether the token still needs it.
+- CI deploys with the account token "daggerheart-loot pages deploy
+  (account)": Cloudflare Pages Edit on the whole account; it expires on
+  2027-12-16 and `deploy` then fails until a new token is set. The user
+  token that it replaced is revoked, and the repository-level copies of the
+  two secrets are deleted (read 2026-12-24). `wrangler` reads the same two
+  names from the main checkout's `.env`; a copy of the revoked token there
+  does not work, so a hand deploy needs a current one.
 - The account has no Worker `share` on `workers.dev` (owner, 2026-10-28).
 
 The owner finished the steps after the move to this host (task
@@ -4150,6 +4160,9 @@ it with `--mirror`. The site's host is live and checked before the old host
 forwards to it. `timeout-minutes` is 20: the first upload is about 81 MB.
 `tools/collect-site.sh` does the collect, the guard and the old host's
 assembly (`collect`, `guard`, `old-host`); three steps of `site` call it.
+
+On GitHub the ruleset `main-protect` refuses a deletion and a non-fast-forward
+push of `main`, with no bypass (set 2026-12-16).
 
 - `deploy-replay` runs every `deploy` step before `Deploy the site's host`
   on every CI run outside `main`, up to the Worker bundle, with no secret, no

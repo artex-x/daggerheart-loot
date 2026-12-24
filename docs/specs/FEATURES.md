@@ -3133,7 +3133,10 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   and 4.6cqw (2026-10-29); the compact floor 3.7cqw (2026-11-06); the tier word
   on the 4.5 pt floor (2026-11-06); the clearance under the marks of a card
   whose picture gave way (2026-11-06); the bottom line without «Daggerheart»
-  (2026-10-29).
+  (2026-10-29); in black and white, the darker ribbon, the white tier banner
+  with a dark outline and the black kind tags, where node `3773-90792` draws
+  them in light grays (2026-12-24); on loot cards, no line ornament and no
+  «СВОЙСТВА» heading above the rules text (2026-12-24).
 - An own homebrew item's picture prints on the color card from its 640 px
   file, as a catalog picture does; the black-and-white card draws no
   picture.

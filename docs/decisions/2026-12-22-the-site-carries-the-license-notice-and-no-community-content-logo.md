@@ -7,3 +7,4 @@
 - Counter-evidence: the FAQ of `darringtonpress.com/license/` asks for the "community content logo" with uploaded campaign videos and with sold adventures. The license text decides, and the site is neither.
 - Decision, third-party text: the supplements' text stays under the takedown promise; the owner asks no publisher, because the site is a private tool.
 - Rejected: the logo as a precaution (a mark the license does not ask for suggests a commercial product); the third-party text removed (the owner keeps it); a "Your rights" section on the privacy page (the page already says what is kept and how to delete it).
+- Not decided, for the owner (read 2026-12-22, not legal advice): clause 1.9 lists the permitted formats and names no website or app; 1.9.3 keeps campaign frames out of written formats without permission; 2.5 forbids "Daggerheart" in the title of a work and asks for "Compatible" beside it.

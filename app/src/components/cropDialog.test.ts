@@ -142,6 +142,24 @@ describe('moving the square', () => {
     expect(parseFloat(picture().style.left)).toBeCloseTo(before + (10 / 352) * 100, 2);
   });
 
+  it('takes the focus on a press, so the arrow keys move the square', async () => {
+    open(fakePicture(1200, 800));
+    await ready();
+    await waitFor(() => {
+      expect(stage()).toHaveFocus();
+    });
+    vi.spyOn(stage(), 'getBoundingClientRect').mockReturnValue({
+      width: 352,
+      height: 352
+    } as DOMRect);
+    screen.getByRole('button', { name: t.cropMore }).focus();
+    const focus = vi.spyOn(stage(), 'focus');
+    await fireEvent.pointerDown(stage(), { pointerId: 1, clientX: 100, clientY: 100 });
+    expect(stage()).toHaveFocus();
+    /* A focus that scrolls the dialog moves the stage under a tap. */
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+  });
+
   it('centers the frame on a tap, and a drag does not', async () => {
     open(fakePicture(1200, 800));
     await ready();

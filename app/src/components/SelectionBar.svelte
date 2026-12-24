@@ -127,7 +127,6 @@
     background: var(--sticky-bg);
     border-top: 1px solid var(--muted2);
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
   }
 
   .selbar {

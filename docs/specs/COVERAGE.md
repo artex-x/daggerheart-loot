@@ -2241,6 +2241,29 @@ Not blocking, recorded so they are not mistaken for coverage:
   remain invisible, so each new interaction surface needs a
   `tests/app/inventory.js` entry and a re-seeded golden in the same change
   (`CLAUDE.md`, "Task and session protocol").
+
+### Known gaps (2026-12-24)
+
+Unexplained failures, each passed on a later run unless the line says otherwise:
+
+- e2e: F17 "the data zip did not download"; the contract case "live: no owner
+  message named the list, its revision and this port's tab".
+- CI `db`, run 51555759195: `tests/db/apply-pending.test.mjs` failed first
+  (15 s), each later suite failed, then the job gave no output until its 20 min
+  limit canceled it. Earlier `db` jobs took 8 to 10 min. Cause not known.
+- CI `app/print`, run 51572064924, first attempt: `Waiting failed: 30000ms
+  exceeded`, with no case name or awaited condition in the log.
+
+Not covered:
+
+- No component test draws a filter row of 22 or 300 values, or opens two long
+  rows apart (`filterBar.test.ts` had both until `10011729`).
+  `lib/folds.test.ts` holds the 12 and 13 boundary.
+- No test reads the page count of a page that is not a sheet, so a margin rule
+  that changes Ctrl+P of a roll page by a sheet passes `app/print`.
+- `DrawShare.svelte` keeps its 60-row draw budget in the module: with fake
+  timers, a later render in one test file can start with 0 rows. Production is
+  not affected.
 - A native `<dialog>` cannot be opened in jsdom - there is no `showModal` - so
   `app/vitest-setup.ts` shims presence and open/closed. The focus trap, Escape,
   the return of focus and the page behind going inert are the browser's;

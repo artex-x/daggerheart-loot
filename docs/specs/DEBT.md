@@ -120,5 +120,131 @@ the task that owes them".
   picture type, so a browser does not run the file.
 - **Why deferred**: a nit of the security review; the fix is a check in the database or every
   upload through the Worker, which costs a request of the daily limit for each picture.
+  Production sends such a file with no `X-Content-Type-Options` and no
+  `Content-Security-Policy` (GET, 2026-12-24; a HEAD answers other cache headers).
 - **How to verify the fix**: a `tests/db/` or Worker test uploads a body that is no picture as
   `image/webp` and reads a refusal.
+
+## Global review leftovers (task `57-debt`, owner first)
+
+### D150 - the import button counts what the press skips
+
+- **Where**: `app/src/components/HomebrewImport.svelte` (the «Импортировать (N)» label and the
+  "already there" name lines).
+- **What**: with «Пропустить», the button counts the held objects too (7 where 5 are skipped),
+  and the "already there" line shows the names of the file, not the names the account holds.
+- **Why deferred**: it works as `FEATURES.md` says; postponed, so that the last release
+  of the review holds only its risk and two small fixes (2026-12-24).
+- **How to verify the fix**: a component test imports a file of held keys with new names and
+  reads the count that the press writes and the held names.
+
+### D151 - a roll result under 240 px of content breaks the name into letters
+
+- **Where**: `app/src/components/RecordCard.svelte`, a roll result, at 200 % zoom of a 360 px
+  phone.
+- **What**: the picture stays beside the text, so the name breaks to one or two letters a line.
+- **Why deferred**: it is under the 320 px floor of WCAG 1.4.10.
+- **How to verify the fix**: `tests/app/` reads `/en/roll/std` at 180 px and the picture stands
+  above the text.
+
+### D152 - an unknown share link says that the owner removed it
+
+- **Where**: `app/src/lib/dict.ts` (`shareGoneSub`), the `/s/<token>` page.
+- **What**: a mistyped address reads «Владелец удалил эту ссылку или список.», which is false.
+- **Why deferred**: a nit of the second test pass; a new text in both languages.
+- **How to verify the fix**: the page of an unknown token also names a wrong address, as
+  `/p/<id>` does, in both languages.
+
+### D153 - a failed «Выйти» signs the device out and says that it failed
+
+- **Where**: `app/src/ports/supabase.ts` (`signOut` returns `failed` for each error).
+- **What**: auth-js clears this device on a failed `local` sign-out, and the toast «Не
+  получилось. Проверьте соединение и попробуйте ещё раз.» then contradicts the page.
+- **Why deferred**: older than the dependency update that showed it; no data is lost.
+- **How to verify the fix**: a port test fails a `local` sign-out and reads no failure toast on
+  a signed-out page.
+
+### D154 - a failed background load of the signed-in pages is not retried
+
+- **Where**: `app/src/components/pages.ts` (`loadPages` stops at the first failure).
+- **What**: `FEATURES.md` says both chunks load once signed in; after one failure nothing loads
+  the rest until the user changes, so the print page can need a connection when it opens.
+- **Why deferred**: a page still loads when it opens.
+- **How to verify the fix**: a test fails the first load, raises the `online` signal and reads
+  the print page loaded.
+
+### D155 - one lost background stylesheet fails a later chunk
+
+- **Where**: `app/src/ports/page.ts` (`lostStyles`) and the chunk load of `app.svelte.ts`.
+- **What**: a chunk load waits for every failed app stylesheet, not only its own, so a print
+  stylesheet lost in the background can fail a download and count toward the stale line.
+- **Why deferred**: it needs two failures in one page load.
+- **How to verify the fix**: a test loses the print stylesheet and then downloads with no
+  failure.
+
+### D157 - very narrow windows scroll sideways a little
+
+- **Where**: a page at 301 px with a classic scrollbar (the header wraps from 300 px of window
+  width, the scrollbar included); `#/search` content at 180 px.
+- **What**: the page scrolls about 15 px sideways.
+- **Why deferred**: under the 320 px floor, and not a regression.
+- **How to verify the fix**: `tests/app/` reads no sideways scroll at both widths.
+
+### D158 - a short line in a folded request shows no reason
+
+- **Where**: `app/src/components/RequestsPanel.svelte` (`LINES_SHOWN`).
+- **What**: a request of more than five lines can be short only in a folded line, so
+  «Принять доступное» draws with no visible reason.
+- **Why deferred**: the fold opens with one press.
+- **How to verify the fix**: a component test seeds a short sixth line and reads the reason on
+  the fold row or at the button.
+
+### D160 - «Сохранить как новый» drops the picture of a held draft
+
+- **Where**: `app/src/lib/pending.ts` (`HeldDraft` has no picture name) and
+  `HomebrewEditor.svelte`.
+- **What**: the draft that a session end held for an item deleted elsewhere loads with no saved
+  picture, so the new item has none.
+- **Why deferred**: it needs a session end and a delete on another device together.
+- **How to verify the fix**: a component test carries such a draft and reads the picture name
+  in the create.
+
+### D161 - the session-ended toast stays after a sign-in in another tab
+
+- **Where**: `app/src/state/app.svelte.ts` (`sessionEnded`).
+- **What**: the error toast still asks to sign in although the reader is signed in again.
+- **Why deferred**: a close press removes it.
+- **How to verify the fix**: a state test signs the same user in and reads no toast.
+
+### D162 - two actions have the name «Обновить страницу»
+
+- **Where**: `app/src/App.svelte` (the error boundary) and the stale-code line.
+- **What**: the boundary's button draws the page again and does not reload; the stale line's
+  button of the same name reloads.
+- **Why deferred**: `COVERAGE.md` pins the redraw; a new label or a real reload is a product
+  choice.
+- **How to verify the fix**: a component test reads two names, or a reload from the boundary.
+
+### D163 - the terms do not name the backup that outlives a delete
+
+- **Where**: `pages/src/terms.html` and `pages/src/en/terms.html`, "Your content".
+- **What**: the terms allow the site to store content «пока вы их не удалите»; a backup holds it
+  up to 30 more days. The privacy page says so.
+- **Why deferred**: the privacy page is correct and the terms link to it.
+- **How to verify the fix**: both terms pages name the 30 days or send the reader to them.
+
+### D164 - the backup row of the usage report can warn on a normal day
+
+- **Where**: `tools/supabase/usage-lib.mjs` (`BACKUP_WARN_HOURS = 36`).
+- **What**: scheduled runs drift by hours, so a healthy backup can pass 36 h before the report
+  reads it.
+- **Why deferred**: a warning leaves the run green; `fail` waits for 72 h.
+- **How to verify the fix**: a unit test of the row at the longest normal gap reads `ok`.
+
+### D165 - the fake's own items use the rest-limit wording that the catalog forbids
+
+- **Where**: `app/src/ports/fake-cloud-seed.ts` («Раз за отдых»); a README screen shows one.
+- **What**: `I18N.md` requires «раз до следующего отдыха»; `tests/derived.js` checks the
+  catalog text only.
+- **Why deferred**: fixture text; a change moves goldens and the README screens.
+- **How to verify the fix**: the seed holds no «раз за ... отдых».
