@@ -698,6 +698,16 @@ describe('both languages', () => {
     ]);
   });
 
+  it('drawsTheTierChipOfLootInThePreview', async () => {
+    const { container } = await editor(CAP);
+    const chips = (): (string | null)[] =>
+      [...container.querySelectorAll('.preview .eqstats span')].map((s) => s.textContent);
+    /* The preview draws the language of the text switch. */
+    expect(chips()).toEqual(['Tier 2']);
+    await press(t.hbTextLang, 'RU - пусто');
+    expect(chips()).toEqual(['Ранг 2']);
+  });
+
   it('marksAnEmptyLanguageOnTheSwitch', async () => {
     await editor(CAP);
     /* An English-only item opens in English in the Russian interface. */

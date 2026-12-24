@@ -298,7 +298,7 @@ describe('the validators over docs/fixtures/homebrew/', () => {
     assert.deepEqual(wrong, []);
   });
 
-  it('keeps the R7 maximal snapshot under 32768 bytes', async () => {
+  it('keeps the maximal snapshot under 32768 bytes', async () => {
     const max = SNAPSHOTS.valid.find((c) => c.key === 'hb_maximalitemaaaaa');
     const [{ n }] = await sql`select octet_length(${sql.json(max.snapshot)}::jsonb::text) as n`;
     assert.ok(n > 25000 && n < 32768, String(n));

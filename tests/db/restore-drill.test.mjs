@@ -168,7 +168,8 @@ describe('restoreDump', () => {
   it('loads a dump after the truncate and matches every table', async () => {
     const dataText = await roundTrip('data.sql');
     const result = await restoreDump({ dbUrl, container: CONTAINER, schemaText, dataText });
-    assert.deepEqual(result.load, { ok: true });
+    // A dump prints nothing, so only a count block reaches `out`.
+    assert.deepEqual(result.load, { ok: true, out: '' });
     assert.equal(await jobActive(), true);
     const dump = dumpRowCounts(dataText);
     for (const name of TABLES) {

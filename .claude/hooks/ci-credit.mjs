@@ -45,6 +45,7 @@ export const REQUIRED_JOBS = Object.freeze([
   'e2e',
   'audit',
   'secrets',
+  'site',
   'deploy-replay'
 ]);
 

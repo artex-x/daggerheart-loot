@@ -254,7 +254,7 @@ function keepaliveFetch(base: string, tab: string): Fetch {
 
 type AuthStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
-/* The account's four clients, built as supabase-js 2.117.1's `SupabaseClient` builds them:
+/* The account's four clients, built as supabase-js 2.120.1's `SupabaseClient` builds them:
    the same addresses from one base, the same auth storage key - a changed key signs every
    reader out (docs/specs/STATE.md) - and the session's token read on every request, never
    held in a header (docs/decisions/2026-09-24-the-account-client-loads-after-first-paint-a.md). */

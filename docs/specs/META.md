@@ -445,9 +445,8 @@ this file's real location. One file serves both hosts, and the old host's
 root only forwards, so the links name the site's host itself. It exists only
 as a serving fallback, so the relative links of the static pages
 (section 9) are not its rule. `tools/check-site.lib.mjs`'s `checks()` proves the
-fallback on every deploy and on every CI run outside `main`
-(`deploy-replay`), against the local `_site/` build before publishing, and
-on every deploy against the live URL after
+fallback on every CI run (`site`), against the local `_site/` build before
+publishing, and on every deploy against the live URL after
 (`tools/check-site.mjs --dir _site` / `tools/check-site.mjs <url>`), and
 `mirrorChecks()` does the same for the old host (`--mirror`).
 
@@ -609,7 +608,8 @@ Since the task `cloudflare-pages` (2026-10-28) the site's host is
 `https://daggerheart-loot.pages.dev/`. GitHub Pages stays on as the old host
 `https://artex-x.github.io/daggerheart-loot/`, and each deploy publishes a
 mirror there: the site's files without `assets/`, `data.js`,
-`pages/install.html` and `pages/en/install.html`, with two files replaced.
+`pages/install.html` and `pages/en/install.html`, with two files replaced. The mirror has no
+end date (owner, 2026-12-16): old bookmarks keep forwarding.
 
 - `index.html` is `old-host/index.html`: `noindex`, the site card of
   `app/index.html`, and one script that forwards to the site's host with the

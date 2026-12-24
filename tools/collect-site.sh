@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# The collect, the guard and the old host's assembly of ci.yml's deploy and
-# deploy-replay jobs: one copy, so a branch run proves the exact shell that
-# deploy runs on main. Run it from the repository root after npm run build.
+# The collect, the guard and the old host's assembly of ci.yml's site job,
+# which runs on every push: a branch run proves the exact shell that builds
+# what deploy publishes. Run it from the repository root after npm run build.
 #
 #   bash tools/collect-site.sh collect|guard|old-host
 #
-# docs/specs/META.md section 9; docs/decisions/, 2026-10-29, "A run outside
-# main replays the deploy's steps before its first secret".
+# docs/specs/META.md section 9; docs/decisions/, 2026-12-24, "The deploy job
+# publishes a site that another job built".
 set -e
 
 collect() {
@@ -135,8 +135,8 @@ guard() {
   # (.claude/README.md, "Preview host").
   file_count=$(find _site -type f | wc -l)
   echo "published files: $file_count"
-  # Fails below Cloudflare's cap, so deploy-replay stops a branch first and
-  # deploy stops on main before the upload.
+  # Fails below Cloudflare's cap, so the site job stops a branch first, and
+  # stops main before a migration or an upload.
   file_limit=${SITE_FILE_LIMIT:-18000}
   if [ "$file_count" -gt "$file_limit" ]; then
     echo "::error::_site holds $file_count files, above $file_limit; Cloudflare Pages takes 20,000 per deployment"

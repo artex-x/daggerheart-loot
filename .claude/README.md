@@ -653,7 +653,7 @@ authenticated `gh`:
    and `head_sha` the full sha asked for;
 2. the latest attempt's jobs: each job of `REQUIRED_JOBS` (`changes`,
    `check`, `browser (1)` to `browser (5)`, `db`, `e2e`, `audit`,
-   `secrets`, `deploy-replay`; `tests/derived.js` keeps it equal to
+   `secrets`, `site`, `deploy-replay`; `tests/derived.js` keeps it equal to
    `ci.yml`) concluded `success`, with two exceptions (owner, 2026-10-21; the test host stalls
    under frequent E2E runs):
    - one re-run of `e2e`: the run is at attempt 2 (`run_attempt`), its
@@ -2038,6 +2038,12 @@ provider keys from the main checkout's `.env` through `--env-file`), and
 The old callback stays until the revert window of the Cloudflare Pages move
 ends.
 
+`[auth.mfa.totp]` is off in the file (owner, 2026-12-16): the app has no MFA
+screen, so a factor would lock nothing. After the change is on `main`, the
+owner runs `npm run config:diff -- --project prod`, then `npm run config:push
+-- --project prod`, and the same two with `--project test`. Expected: the first
+diff shows the two TOTP lines only, and a second diff is empty.
+
 CLI facts (2.117.0, measured 2026-09-24):
 
 - The CLI reads its workdir from `--workdir`, else from `SUPABASE_WORKDIR`
@@ -2600,14 +2606,18 @@ string lives in an Environment limited to `main`"), read only by the jobs
 that declare it - `ci.yml`'s `migrate-prod`, `backup.yml`'s `dump` and
 `usage.yml`'s `report`. `SUPABASE_USAGE_TOKEN_PROD` is a secret of the same
 Environment, read only by `usage.yml`'s `report` ("Usage monitoring").
-`tests/derived.js` pins both secrets over every workflow file. The three
-jobs that read the `production` Environment install with `npm ci
---ignore-scripts` and pin each action by its full commit sha, the major tag
-as a comment (`# v5`); `tests/derived.js` holds both rules for every job
-that declares `environment: production`. Move the pins in the commit that
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are secrets of the
+Environment `github-pages`, read only by `ci.yml`'s `deploy`.
+`tests/derived.js` pins the four secrets over every workflow file. The three
+jobs that read the `production` Environment and `deploy` install with `npm ci
+--ignore-scripts`, run no `npx` and pin each action by its full commit sha,
+the major tag as a comment (`# v5`); `tests/derived.js` holds these rules for
+every job that declares one of the two Environments, and `deploy-replay`
+carries the pins of `deploy` text for text. Move the pins in the commit that
 moves the other jobs' major tags: `gh api repos/<owner>/<repo>/commits/<tag>
---jq .sha`. A workflow
-edited on another branch cannot read them. To create the Environment, or to rotate the string, the owner
+--jq .sha`. The Pages actions (`configure-pages`, `upload-pages-artifact`,
+`deploy-pages`) and `download-artifact` stand in `deploy` only. A workflow
+edited on another branch cannot read the secrets. To create the Environment, or to rotate the string, the owner
 follows the four steps below, in order.
 
 1. GitHub, Settings, Environments: create (or open) `production`;
@@ -2846,7 +2856,8 @@ The restore keeps the pictures only through its order: `TRUNCATE` of the
 `public` tables fires no row trigger, the `auth` rows are deleted after the
 items are gone, and the load runs with `session_replication_role =
 replica`, so the owner check refuses no restored picture and no file
-delete is queued (`tests/db/restore-prod.test.mjs` guards it). A restore
+delete is queued, but for the pictures of an account deleted again
+(`tests/db/restore-prod.test.mjs` guards it). A restore
 by `DELETE`, or a load without `replica`, would queue the deletion of every
 production picture or stop at the first restored one.
 
@@ -2877,6 +2888,9 @@ production held at the restore. An artifact made before `backup.yml` took
 `--exclude` holds the tables until it expires (30 days) and restores as
 before; its rows line shows 0 now for the session tables, because the safety
 backup leaves them out.
+A connected app's access is a session of its reader, so it ends too: the
+reader connects the app again. The rows of `auth.oauth_clients` and
+`auth.oauth_consents` come back (read from the schema, not measured).
 
 **Remove a reported picture.** In the SQL editor, `update
 public.homebrew_items set art = null where art = '<the p/ name>'`.
@@ -2962,7 +2976,15 @@ agent included: `npm run restore:drill` ("Run the agent drill" below).
    the file `data.sql`; then, when the dump holds `refresh_tokens`, `SELECT
    pg_catalog.setval('"auth"."refresh_tokens_id_seq"',
    GREATEST(COALESCE((SELECT max("id") FROM "auth"."refresh_tokens"), 1),
-   (SELECT last_value FROM pg_temp.restore_seq_before)), true);`. A user
+   (SELECT last_value FROM pg_temp.restore_seq_before)), true);`. Start the
+   transaction with `LOCK TABLE "auth"."users" IN SHARE ROW EXCLUSIVE MODE;`.
+   Before the delete, list the ids of the dump that `auth.users` lacks: the
+   accounts deleted since the backup. After the file, in the same
+   transaction, run `RESET session_replication_role;`, `SET LOCAL
+   statement_timeout = 0;` and `DELETE FROM
+   "auth"."users" WHERE "id" IN (<those ids>);`. Leave this second delete out
+   when the accounts were lost, not deleted: it deletes the accounts that
+   the restore must bring back. A user
    created after the backup keeps the `auth` rows and loses the `public`
    rows. A new project gets its schema from the migrations (CI
    `migrate-prod`), never from `schema.sql`.
@@ -3105,12 +3127,18 @@ Steps:
    terminal. Expected: the prompt `Paste the production session pooler
    connection string (not shown):`.
 2. Paste the string and press Enter. Expected: `source:`, `target:
-   migrations match`, `safety backup: <path>` and the table `rows
-   (production now -> backup):`, then the prompt `Type the production ref
-   to write production:`.
-3. Read the rows. Type `zzmrftmzefcqehhyztjq` and press Enter to write
+   migrations match`, `safety backup: <path>`, the table `rows
+   (production now -> backup):` and the line `accounts:`, then the prompt
+   `Type the production ref to write production:`. A stop with `production
+   holds none of the backup's N accounts` means a loss or a new project: add
+   `--bring-back-accounts` to the command.
+3. Read the rows and the `accounts:` line. `N of M are not in production` is
+   the number of accounts that the restore deletes again after the load. When
+   their owners deleted them, continue. When an accident removed them, answer
+   the ref with anything else and run the command again with
+   `--bring-back-accounts`. Type `zzmrftmzefcqehhyztjq` and press Enter to write
    production; anything else aborts. Expected: `load: ok (1 transaction)`,
-   `verify: N tables match; sequences not lowered: ...`, the `undo:` line
+   `accounts deleted again: N` (absent with the option), `verify: N tables match; sequences not lowered: ...`, the `undo:` line
    and `restore:prod: PASS`.
 4. Check the limit keys in the production SQL editor. A backup older than
    a migration that seeds `limit_defaults` lacks that migration's keys
@@ -3148,20 +3176,31 @@ takes a safety backup: `pg_dump` of production in memory, encrypted to
 is that recipient's pair), written to `.restore-safety/<stamp>/` at the
 main checkout's root (git-ignored). No plaintext file is written. Both
 restore commands delete safety backups older than 30 days at start. After
-the ref, one transaction keeps each sequence from moving down, empties
-every `public` table, deletes the `auth` rows the dump holds by primary
-key, children first, and loads the dump; then the command compares every
-`public` table and each dumped key set with the dump. A user created after
+the ref, one transaction locks `auth.users`, keeps each sequence from moving
+down, empties every `public` table, deletes the `auth` rows the dump holds by
+primary key, children first, loads the dump and deletes again the accounts
+that production no longer held (`restoreScript` in `tools/supabase/lib.mjs`;
+`docs/decisions/`, 2026-12-24, "A production restore deletes again the
+accounts deleted since the backup"). The transaction counts every table after
+the load and again after that delete; the command compares the first counts
+with the dump and the second ones with production after the commit, and a
+missing count line is a FAIL. A reader who deletes the account during the
+load waits for the lock, and the restored row goes after the commit. A user created after
 the backup keeps the `auth` rows and loses the `public` rows.
 
 The undo, after a PASS that was wrong: `npm run restore:drill -- --safety
 <stamp>`, then `npm run restore:prod -- --safety <stamp>`. The safety
 backup restores through the same path as a nightly one. The undo is exact
 for `public` and for the `auth` rows the safety backup holds, but it only
-adds and replaces `auth` rows: a user that the restore brought back (in
-the backup, deleted from production before the restore) keeps the `auth`
-row after the undo, with no `public` rows. Delete such a user by hand if
-it must stay deleted.
+adds and replaces `auth` rows: only a restore with `--bring-back-accounts`
+leaves a brought-back user, who keeps the `auth` row after the undo, with no
+`public` rows. Delete such a user by hand if it must stay deleted.
+
+The way back when a restore deleted accounts that were lost, not deleted: run
+the same backup again with `--bring-back-accounts`, before it expires (30
+days). Do not use the undo line for this: the safety backup lacks those
+accounts. The second delete queued their picture files too, so the pictures
+come back only from Sunday's `art.tar.age` ("Backups and restore").
 
 The rehearsal: run the steps and answer the ref with anything else.
 Production is read, a safety backup is written, nothing in production
@@ -3179,6 +3218,8 @@ a quiet time; the window is the time to read the rows and type the ref.
 | `FAIL: the key on this machine is not the pair of ... BACKUP_AGE_RECIPIENT` | the safety backup would not open with the nightly key | the owner fixes the key or the variable |
 | `FAIL: the connection string is not the production project` | the string names another project or has a query string | paste the production session pooler string |
 | `FAIL: the safety backup failed: pg_dump failed: ... server version mismatch` | production's major version is newer than the local image's | upgrade the `supabase` devDependency and `[db] major_version` |
+| `FAIL: production holds none of the backup's <n> accounts` | all of them were lost, or the project is new | nothing was written; add `--bring-back-accounts` |
+| `load: FAIL SQLSTATE 23505 ...` | an account of the backup was deleted and its owner signed in again under a new id | production is unchanged; the new account loses its `public` rows in any restore: delete it by hand, then run the restore again; that run deletes the old account again too, so the reader has no account and signs in again |
 | `load: FAIL SQLSTATE 42501 ...` | the hosted `postgres` user may not run a statement of the load | production is unchanged; record the statement, see Risk R2 in the decision (no other role exists on the hosted project) |
 | `load: FAIL SQLSTATE 42703 ...` | a column the backup names is missing in production | production is unchanged; apply the migrations or check hosted Auth |
 | `load: FAIL psql exited with status <n>; no SQLSTATE was reported` | psql stopped without an SQL error (killed, network) | production state is unknown: compare the counts with a drill of the backup, and run the undo line if they differ |
@@ -3597,8 +3638,9 @@ persistence roadmap):
   failed on `. nvm.sh` (exit 3 beside an uninstalled `.nvmrc` version); fixed
   with `--no-use`. The Bash tool does not source nvm, so the script links
   `node`, `npm` and `npx` into `~/.local/bin`, the first PATH entry.
-- `npm ci` downloads Chrome for Testing to `~/.cache/puppeteer` despite npm
-  11's `allowScripts` warning for puppeteer. Playwright's Chromium is also at
+- `npm ci` downloads Chrome for Testing to `~/.cache/puppeteer`: `package.json`
+  allows puppeteer's install script by name (`allowScripts`), because npm warns
+  about a script it does not list and a later npm blocks it. Playwright's Chromium is also at
   `/opt/pw-browsers/chromium`; nothing uses it.
 - `rtk` is not in the image; without it the reader rules of `bash-guard.mjs`
   deny `grep -n` shapes with no rewrite to fall back on. The script installs
@@ -3766,6 +3808,29 @@ git, `docs/decisions/2026-10-28-data-json-and-catalog-csv-leave-git-the-build.md
 keeps the deletion: `git rm --cached --ignore-unmatch data.json
 catalog.csv`, then `node tools/build.js` - push it, and restart at (a);
 (d) push `main`, which runs `deploy`, and watch it; (e) delete the branch.
+
+## Dependencies
+
+Once a month one batch updates the packages (`docs/decisions/`, 2026-12-24,
+"Dependencies move in a monthly batch, at least 7 days old"). Its input is
+`npm outdated` and the repository's Dependabot page.
+
+1. Read the alerts: `gh api repos/{owner}/{repo}/dependabot/alerts`. A high or
+   critical alert does not wait for the month.
+2. Install only versions at least 7 days old: `npm install --before=<today
+   minus 7 days> <package>@<range>`, and `npm update --before=... <names>` for
+   a transitive package. Never run `npm audit fix` or `npm update` with no
+   name: they ignore the age or move everything.
+3. Give each major its own line in the plan and its own gate.
+4. Compare auth-js's storage key and PKCE keys with `docs/specs/STATE.md`: a
+   changed key signs every reader out. Compare the font's `.woff2` files: a
+   changed glyph moves the print fit.
+5. Expected: `npm audit` prints 0 vulnerabilities in the root, `preview/` and
+   `tools/artwork/`.
+
+The first batch (January 2027) takes the `supabase` CLI 3 with a new restore
+drill, vitest 5, TypeScript 7, jsdom 31, puppeteer 26, `postgres` 4,
+`age-encryption` 0.4, jest-dom 8 and wrangler.
 
 ## Screenshots
 
@@ -4049,7 +4114,12 @@ deploy stays for an emergency and for a measurement; CI deploys every push.
 
 ### The CI deploy
 
-`ci.yml`'s `deploy` job (after `migrate-prod`) builds the app with
+Three jobs of `ci.yml` (`docs/decisions/`, 2026-12-24, "The deploy job
+publishes a site that another job built"): `site` builds, `deploy-replay`
+proves the publish path on a branch, and `deploy` publishes on `main`.
+
+`site` runs on every run with no secret. It installs with `--ignore-scripts`,
+builds the app with
 `VITE_PREVIEW_BASE` set to the origin, collects `_site/` (the record and
 English-root app documents from `dist/i/` and `dist/en/`), runs the guard and
 `node tools/check-site.mjs --dir _site`, assembles the old host's mirror
@@ -4059,25 +4129,36 @@ redirect pages `i/` and `en/` in place of the app documents, counted against
 `catalog.csv`) and checks it with
 `node tools/check-site.mjs --mirror --dir _old`. The guard refuses a published
 `_redirects` and a file or folder named `roll`, `search`, `lists`, `account`,
-`homebrew`, `print` or `l`, which would shadow a rewrite. Then it runs `npm ci` in
-`preview/`, copies `_site/.` into `preview/public/`, runs `npx wrangler
-pages deploy public --project-name daggerheart-loot --branch main` with the
-secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and checks the
+`homebrew`, `print` or `l`, which would shadow a rewrite. Then it packs both
+folders as `site.tar` in the artifact `site` (about 170 MB; 30 days on `main`,
+1 day elsewhere; one name for every attempt, so a re-run of `deploy` alone
+finds it).
+
+`deploy` (after `site` and `migrate-prod`) treats the artifact as untrusted
+input: it unpacks it under `$RUNNER_TEMP`, never in the checkout, and stops on
+a symbolic link or a host control file (`_worker.js`, `_routes.json`,
+`_headers`, `_redirects`). It runs `npm ci --ignore-scripts` in the root (the
+Worker imports `@orama/stemmers` through `app/src/lib`) and in `preview/`,
+restores no npm cache and runs no build and no `npx`. It copies `_site/.` into
+`preview/public/`, bundles the Worker once with `pages functions build` (no
+token), runs `node node_modules/wrangler/bin/wrangler.js pages deploy public
+--project-name daggerheart-loot --branch main` with the secrets
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and checks the
 site's host with `node tools/check-site.mjs https://daggerheart-loot.pages.dev/`
 and `--preview`. Only then does it upload `_old/` to GitHub Pages and check
 it with `--mirror`. The site's host is live and checked before the old host
 forwards to it. `timeout-minutes` is 20: the first upload is about 81 MB.
 `tools/collect-site.sh` does the collect, the guard and the old host's
-assembly (`collect`, `guard`, `old-host`); the job's three steps call it.
+assembly (`collect`, `guard`, `old-host`); three steps of `site` call it.
 
 - `deploy-replay` runs every `deploy` step before `Deploy the site's host`
-  on every CI run outside `main`, with no secret, no environment and no
-  write permission, and the credit requires it. `tests/derived.js` keeps
+  on every CI run outside `main`, up to the Worker bundle, with no secret, no
+  environment and no write permission, and the credit requires it. `tests/derived.js` keeps
   its steps equal to `deploy`'s.
 - The published file count, 2026-12-16: 7785 files (run 49816828091);
   `i/` and `i/en/` grow by one document each per record. The guard fails
   above 18,000 files, below Cloudflare's 20,000 per deployment, so
-  `deploy-replay` stops a branch first. At about 5 files per record (`i/`,
+  `site` stops a branch first. At about 5 files per record (`i/`,
   `i/en/`, `img/`, `img/thumb/`, `og/`) the guard leaves room for about 2,000
   more records, so it fires before 3x the catalog. `SITE_FILE_LIMIT=<n>` in the
   step's environment overrides the limit (`tools/collect-site.test.mjs`
@@ -4111,7 +4192,7 @@ assembly (`collect`, `guard`, `old-host`); the job's three steps call it.
   `i/en/hb_<key>` must answer the app document with no redirect, and
   `en/i/w1` one 301 to `/i/en/w1`. The deploy's `check-site` run on `main`
   is the first production proof of the rewrites: a branch run replays the
-  steps up to the `preview/` install, and the URL checks run on `main` only.
+  steps up to the Worker bundle, and the URL checks run on `main` only.
 - After the landing of `path-urls` (owner step): paste three address-bar
   addresses into Telegram Desktop - a record (`/i/<id>?v=<v>`), a homebrew
   item (`/h/<uuid>?v=<v>`) and a share link (`/s/<token>?v=<v>`). Expected:
@@ -4119,7 +4200,8 @@ assembly (`collect`, `guard`, `old-host`); the job's three steps call it.
   cache: change `?v` by the rule of `docs/specs/META.md` section 8.
 - A Cloudflare failure stops the job before GitHub Pages, so the old host
   keeps its last content; rerun the job (wrangler uploads only missing
-  files).
+  files). A rerun publishes that run's own `site` artifact, for 30 days; past
+  that, revert and push.
 - A lasting failure (a revoked token, a suspended account, a deleted
   project) is the revert of the move ("Quotas, recovery and failure").
 - A direct upload is believed not to count toward the 500 builds a month,
@@ -4425,8 +4507,8 @@ assembly (`collect`, `guard`, `old-host`); the job's three steps call it.
   copied after that landing (`/roll/std`) then answers `404.html`, while a
   card path and a record path keep opening. The first commit reverts the
   landing commit,
-  sets `if: false` on the Cloudflare steps of the restored `deploy` (three:
-  the `npm ci` in `preview/`, the deploy and its check) and deletes the
+  sets `if: false` on the Cloudflare steps of the restored `deploy` (each step
+  that runs in `preview/`, and each check of the site's host) and deletes the
   restored Telegram refresher workflow again (after the owner removed the
   Telegram secrets, it would fail after each green `check`). Its `deploy` publishes the full app to GitHub Pages while the new
   host keeps the moved site, so no host sends a reader to the other in a

@@ -389,7 +389,7 @@
       <!-- The first read: no heading, which is the list's name. -->
       <LoadState {t} failed={false} text={t.sharedFailed} onretry={() => void view.retry()} />
     {:else}
-      {#if view?.mine}
+      {#if view.mine}
         <p class="ownline">
           {t.ownList}
           {#if hiddenN > 0}{`${t.ownGmOnly.replace('%n', String(hiddenN))} `}{/if}<a
@@ -422,7 +422,7 @@
       <div class="shhead">
         <PageTitle title={shared.name || t.untitled} {sub} />
       </div>
-      {#if view?.shared?.audience === 'gm'}
+      {#if view.shared?.audience === 'gm'}
         <p class="gmline">{t.gmLinkLine}</p>
       {/if}
       {#if (pubOpen && shared.note) || (gmOpen && shared.hnote)}

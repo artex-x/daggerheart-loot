@@ -1022,7 +1022,7 @@ describe('the owner topic', () => {
     });
   });
 
-  it("gets { list, by } for a decision, by from the tab header or null for a malformed one, and R3's list row for an apply", async () => {
+  it("gets { list, by } for a decision, by from the tab header or null for a malformed one, and the list's own revision row for an apply", async () => {
     await withWorld(async ({ a, list, tokens, topic }) => {
       const t = `owner:${a}`;
       const ids = [uuid(), uuid()];
@@ -1049,7 +1049,7 @@ describe('the owner topic', () => {
       assert.equal(listRows.length, 1);
       assert.equal(listRows[0].payload.list, list);
       assert.equal(listRows[0].payload.by, 'tab-1');
-      // The request's own share topic hears each decision; the other share only R3's revision.
+      // The request's own share topic hears each decision; the other share only the list's revision.
       assert.equal(await shareRequestRows(), shares + 2);
       assert.deepEqual(
         (await requestRows(`share:${topic.gm}`)).map((r) => r.payload),
@@ -1058,7 +1058,7 @@ describe('the owner topic', () => {
           { request: ids[1], status: 'declined', partial: false }
         ]
       );
-      // The apply lowered an entry: R3's own revision message, not a request.
+      // The apply lowered an entry: the list's own revision message, not a request.
       assert.deepEqual(
         (await rowsOf(`share:${topic.player}`)).slice(shareRows).map((r) => r.event),
         ['revision']

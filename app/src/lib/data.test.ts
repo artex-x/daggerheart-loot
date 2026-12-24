@@ -643,7 +643,7 @@ describe('records with fields missing', () => {
   it('survives a dataset with no references at all', () => {
     const { refs, ...noRefs } = LOOT;
     void refs;
-    expect(buildIndex(noRefs as Loot).refs).toEqual({});
+    expect(buildIndex(noRefs).refs).toEqual({});
   });
 });
 

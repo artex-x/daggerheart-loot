@@ -5,7 +5,9 @@
   runs it, in an interactive terminal; hook rule 2n denies it for agents.
   It asks for the connection string with echo off, takes an encrypted
   safety backup, shows production's rows against the backup's, wants the
-  typed production ref, then loads in one transaction and verifies.
+  typed production ref, then loads in one transaction and verifies. The
+  same transaction deletes again each account of the backup that production
+  no longer holds; `--bring-back-accounts` keeps them, for lost accounts.
   Procedure: .claude/README.md, "Restore production (owner)". Decision:
   docs/decisions/2026-09-26-production-restore-is-an-owner-run-command-gated.md.
 */
@@ -30,22 +32,22 @@ import {
   PROJECTS,
   authDeleteOrder,
   checkReceipt,
+  countMismatches,
   dbUrlProject,
   decryptAge,
   dumpColumnValues,
   dumpPublicTables,
   dumpRowCounts,
-  keyDeleteStatements,
   keyLiteral,
   localProjectId,
   migrationVersion,
+  parseCounts,
   parseRestoreArgs,
   pendingMigrations,
   pgEnvFromUrl,
   prodReport,
-  safetyStamp,
-  sequenceGuard,
-  truncateStatement
+  restoreScript,
+  safetyStamp
 } from './lib.mjs';
 import {
   KEY_FILE,
@@ -70,6 +72,8 @@ import {
 } from './restore.mjs';
 
 const MIGRATIONS_DIR = path.join(ROOT, 'supabase', 'migrations');
+const USERS = 'auth.users';
+const BRING_BACK = '--bring-back-accounts';
 
 /* The drill argument that proves the same source. */
 function drillCommand(sourceId) {
@@ -79,7 +83,7 @@ function drillCommand(sourceId) {
 
 /* Reads the target and returns what the load needs, or `{ refusal }`. No
  * statement here writes. */
-async function readTarget(sql, { source, migrationsDir, dumpCounts, authTables }) {
+async function readTarget(sql, { source, migrationsDir, dumpCounts, authTables, bringBack }) {
   const history = await appliedVersions(sql);
   const local = readdirSync(migrationsDir).filter((n) => n.endsWith('.sql'));
   const localVersions = new Set(local.map(migrationVersion));
@@ -103,18 +107,28 @@ async function readTarget(sql, { source, migrationsDir, dumpCounts, authTables }
   const keyColumns = await tableKeys(sql, authTables);
   const edges = await foreignKeys(sql, authTables);
   const sequences = await ownedSequences(sql, [...dumpCounts.keys()]);
+  let order;
+  const keys = new Map();
   try {
-    const order = authDeleteOrder(authTables, edges);
-    const keys = new Map();
+    order = authDeleteOrder(authTables, edges);
     for (const table of authTables) {
       const column = keyColumns.get(table);
       if (!column) throw new Error(`${table} has no single-column primary key`);
       keys.set(table, dumpColumnValues(source.dataText, table, column).map(keyLiteral));
     }
-    return { tables, keyColumns, order, keys, sequences };
   } catch (err) {
     return { refusal: err.message };
   }
+  const accounts = keys.get(USERS) ?? [];
+  const present = await countKeys(sql, USERS, keyColumns.get(USERS), accounts);
+  // The second delete would empty a production that lost every account.
+  if (accounts.length && !present && !bringBack) {
+    const all = `${accounts.length} account${accounts.length === 1 ? '' : 's'}`;
+    return {
+      refusal: `production holds none of the backup's ${all}; to bring them back, add ${BRING_BACK}`
+    };
+  }
+  return { tables, keyColumns, order, keys, sequences, present };
 }
 
 /* Writes the encrypted safety backup to `<safetyRoot>/<stamp>/`. A half
@@ -153,10 +167,13 @@ async function writeSafety(dumped, { safetyRoot, stamp, recipient }) {
  * (`{ id, name, schemaText, dataText, dataHash }`), `receipts`,
  * `newestMigration`, `migrationsDir`, `host`, `now`, `recipient`,
  * `safetyRoot`, `expectRef`, `confirm` (async, returns the typed text),
- * `say` (prints a line). No statement writes the target before the typed
- * ref matches; the safety backup is complete before the ref is asked. */
+ * `say` (prints a line), `bringBack` (true keeps the accounts that the
+ * target no longer holds; else the load deletes them again). No statement
+ * writes the target before the typed ref matches; the safety backup is
+ * complete before the ref is asked. */
 export async function restoreToTarget(opts) {
   const { container, pgEnv, dbUrl, source, safetyRoot, expectRef, confirm, say } = opts;
+  const bringBack = opts.bringBack === true;
   const state = { failure: null, source: { name: source.name }, printed: 0 };
   const flush = () => {
     const { lines } = prodReport(state);
@@ -188,7 +205,8 @@ export async function restoreToTarget(opts) {
         source,
         migrationsDir: opts.migrationsDir,
         dumpCounts,
-        authTables
+        authTables,
+        bringBack
       });
     } finally {
       await sql.end();
@@ -222,6 +240,8 @@ export async function restoreToTarget(opts) {
       now: nowCounts.get(table) ?? 0,
       backup: dumpCounts.get(table) ?? 0
     }));
+    const total = target.keys.get(USERS)?.length ?? 0;
+    if (total) state.accounts = { gone: total - target.present, total, bringBack };
     flush();
 
     // (f) The typed ref.
@@ -238,41 +258,39 @@ export async function restoreToTarget(opts) {
     return await withLifecyclePaused(
       dbUrl,
       async () => {
-        // (g) One transaction: guard, truncate, delete by key, the dump, guard.
-        const guard = sequenceGuard(target.sequences);
+        // (g) One transaction, so an account deleted since the backup is
+        // never live: restoreScript holds the order.
+        const { prefix, suffix } = restoreScript(target, { bringBack });
         state.load = loadDump({
           container,
           pgEnv,
-          prefix:
-            guard.before +
-            truncateStatement(target.tables) +
-            keyDeleteStatements(target.order, target.keys, target.keyColumns),
+          prefix,
           dataText: source.dataText,
-          suffix: guard.after
+          suffix
         });
         if (!state.load.ok) return state;
+        const counts = parseCounts(state.load.out);
+        const loadedUsers = counts.get('loaded')?.get(USERS);
+        const keptUsers = counts.get('kept')?.get(USERS);
+        if (!bringBack && loadedUsers !== undefined && keptUsers !== undefined) {
+          state.again = loadedUsers - keptUsers;
+        }
 
-        // (h) Verify.
+        // (h) Verify: the loaded rows against the dump, the rows of now
+        // against those that the second delete left.
         sql = connect(dbUrl);
         try {
           const publicNames = target.tables.map((t) => `public.${t}`);
-          const loaded = await rowCounts(sql, publicNames);
-          const mismatches = [];
-          for (const name of publicNames) {
-            const want = dumpCounts.get(name) ?? 0;
-            if (loaded.get(name) !== want)
-              mismatches.push({ name, got: loaded.get(name), want });
-          }
+          const now = await rowCounts(sql, publicNames);
           for (const table of authTables) {
-            const want = dumpCounts.get(table);
-            const got = await countKeys(
-              sql,
-              table,
-              target.keyColumns.get(table),
-              target.keys.get(table)
-            );
-            if (got !== want) mismatches.push({ name: table, got, want });
+            const column = target.keyColumns.get(table);
+            now.set(table, await countKeys(sql, table, column, target.keys.get(table)));
           }
+          const mismatches = countMismatches([...publicNames, ...authTables], {
+            counts,
+            dumpCounts,
+            now
+          });
           const sequences = (await sequenceState(sql, target.sequences)).map((s) => ({
             seq: s.seq,
             ok: s.max === null || BigInt(s.lastValue) >= BigInt(s.max)
@@ -350,8 +368,11 @@ async function main() {
   const identity = takeIdentity(process.env);
   const state = { failure: null };
   let source;
+  // Taken out here, so that the drill refuses it as an unknown argument.
+  const args = process.argv.slice(2).filter((a) => a !== BRING_BACK);
+  const bringBack = args.length < process.argv.length - 2;
   try {
-    ({ source } = parseRestoreArgs(process.argv.slice(2)));
+    ({ source } = parseRestoreArgs(args));
   } catch (err) {
     state.failure = err.message;
     return state;
@@ -389,7 +410,7 @@ async function main() {
   try {
     const read = readSource(source, env);
     if (!read) {
-      state.failure = `no unexpired backup artifact matches ${process.argv.slice(2).join(' ')}.`;
+      state.failure = `no unexpired backup artifact matches ${args.join(' ')}.`;
       return state;
     }
     const texts = {};
@@ -441,6 +462,7 @@ async function main() {
       recipient,
       safetyRoot,
       expectRef: PROJECTS.prod,
+      bringBack,
       confirm: () => ask('Type the production ref to write production: '),
       say: (line) => console.log(line)
     });

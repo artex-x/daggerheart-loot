@@ -57,7 +57,7 @@
   }
 
   .pick:has(select:focus-visible) {
-    outline: 2px solid var(--gold);
+    outline: var(--focus-ring);
     outline-offset: 2px;
   }
 

@@ -1,7 +1,7 @@
 # 2026-10-29 - A run outside main replays the deploy's steps before its first secret
 
-- Task: `deploy-replay-ci` (owner approved the job, 2026-10-28; planner,
-  2026-10-29).
+- Amended by "The deploy job publishes a site that another job built" (2026-12-24): the build and the checks of the collected files are in `site`.
+- Task: `deploy-replay-ci` (owner approved the job, 2026-10-28; planner, 2026-10-29).
 - Decision: `ci.yml`'s job `deploy-replay` runs on every run outside `main`
   and holds `deploy`'s steps before the first step that reads a secret, with
   no secret, environment or permissions block. Both jobs call one copy of

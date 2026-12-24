@@ -804,7 +804,8 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   and the tier ladder draw on the full record card only (`full`: the record page,
   `/h/`, the dialog, the editor preview); `face`, rows and tiles draw
   none. A homebrew name draws the plain bordered badge «Хоумбрю» after it on the same
-  line; a catalog name draws none.
+  line; a catalog name draws none. The full card also draws the tier chip of loot with
+  a numeric tier; `face` does not.
 - **Grid tile:** two columns up to 600px; the art, the name and a second line
   (the stat line, else the other-language name). A table of more than one
   kind labels the tile with its kind badge where the colored dot used to be;
@@ -1061,12 +1062,13 @@ where Figma node `714-42387` leaves blank paper. The
 tier plate and the burden mark sit at fixed `cqw` offsets; the burden mark draws
 the node's hands with fingers. The card is set in Source Sans 3: the rules text
 starts at 4.0cqw (7.1 pt) on the standard card and 4.6cqw (5.7 pt) on the compact
-card, and stops at 2.6cqw and 3.7cqw (4.5 pt on the compact card). A list item
-prints an en dash. The bottom line holds the source alone, right-aligned in the
-whole width. When the picture gives way to a long text, the text moves up to just
-under the marks drawn over the art, and no mark covers a tag or the name: text
-still cut at its floor there goes under the floor, a named shortfall (two RU
-compact cards at 3.4cqw and 3.3cqw; `FEATURES.md`, "Print"). Text is fitted by
+card, and stops at 2.6cqw and, on the compact color card, 3.7cqw (4.5 pt); four
+catalog cards go under that floor (`DEBT.md` D131). Compact black-and-white text
+shrinks to 2.6cqw before it is cut. A list item prints an en dash. The bottom
+line holds the source alone, right-aligned in the whole width. When the picture
+gives way to a long text, the text moves up to just under the marks drawn over the
+art, and no mark covers a tag or the name: text still cut at its floor there goes
+under the floor, a named shortfall (`FEATURES.md`, "Print"). Text is fitted by
 measuring the rendered box, which is why reduced motion sets transition duration
 to `0s` rather than removing transitions: a zero duration still applies the end
 state on the same frame, and the fitting routine reads layout back immediately.

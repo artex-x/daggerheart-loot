@@ -1,6 +1,6 @@
 # 2026-12-22 - The app document carries a CSP meta and every page refuses a frame
 
-- Task: `global-review` (planner, 2026-12-17; security finding sec-2, performance finding perf-2).
+- Task: `global-review` (planner, 2026-12-17; the app document had no CSP and no frame protection, and every file of the site was revalidated on each visit).
 - Amends "The persistence programme leaves out templates, wishlists and open counts" (2026-11-19): the deferred CSP meta policy is built.
 - Context: the session token is in `localStorage`, no document but the consent page refused a frame, and nothing limited where a script could load from or send to.
 - Decision: the build writes one CSP meta into the app document (`csp` in `vite.config.mts`; `docs/specs/META.md` section 4), and the record, English and Worker documents copy it. `frame-ancestors 'none'` and `X-Frame-Options: DENY` are headers on every static file and on the Worker's app document.

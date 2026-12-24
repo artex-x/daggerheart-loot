@@ -331,7 +331,7 @@ describe('parseDamage', () => {
       null,
       undefined
     ]) {
-      expect(parseDamage(v as string)).toBeNull();
+      expect(parseDamage(v)).toBeNull();
     }
   });
 

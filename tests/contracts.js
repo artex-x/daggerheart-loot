@@ -763,14 +763,14 @@ const FIX = path.join(__dirname, '..', 'docs', 'fixtures');
     path.join(__dirname, '..', '.github', 'workflows', 'ci.yml'),
     'utf8'
   );
-  const deployJob = /\n {2}deploy:\r?\n([\s\S]*?)(?=\n {2}[a-z][\w-]*:\r?\n|$)/.exec(ciText);
+  const siteJob = /\n {2}site:\r?\n([\s\S]*?)(?=\n {2}[a-z][\w-]*:\r?\n|$)/.exec(ciText);
   ok(
-    !!deployJob &&
+    !!siteJob &&
       new RegExp(
         '^ +VITE_PREVIEW_BASE: ' + PREVIEW_ORIGIN.replace(/\./g, '\\.') + '\\r?$',
         'm'
-      ).test(deployJob[1]),
-    "ci.yml's deploy job does not build with VITE_PREVIEW_BASE: " + PREVIEW_ORIGIN
+      ).test(siteJob[1]),
+    "ci.yml's site job does not build with VITE_PREVIEW_BASE: " + PREVIEW_ORIGIN
   );
 
   const dataIds = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data.json'), 'utf8'));

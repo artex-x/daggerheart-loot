@@ -4679,6 +4679,7 @@ function greenRun(sha) {
       'e2e',
       'audit',
       'secrets',
+      'site',
       'deploy-replay',
       'deploy'
     ].map((name) => ({
@@ -4699,8 +4700,8 @@ async function testCiCredit() {
     verifyRun(...Object.values(greenRun(sha)), sha).length === 0
   );
   check(
-    '#333 REQUIRED_JOBS has twelve jobs',
-    REQUIRED_JOBS.length === 12,
+    '#333 REQUIRED_JOBS has thirteen jobs',
+    REQUIRED_JOBS.length === 13,
     JSON.stringify(REQUIRED_JOBS)
   );
   const broken = [
@@ -4724,6 +4725,11 @@ async function testCiCredit() {
       'a skipped deploy-replay',
       (g) => (jobOf(g, 'deploy-replay').conclusion = 'skipped'),
       'deploy-replay concluded skipped'
+    ],
+    [
+      'a missing site job',
+      (g) => (g.jobs = g.jobs.filter((j) => j.name !== 'site')),
+      'site is not in the run'
     ],
     [
       'a missing job',

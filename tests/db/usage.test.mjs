@@ -1,7 +1,8 @@
 /*
   The nightly usage report's database half (tools/supabase/usage.mjs):
   collect() on seeded rows relative to a baseline (the host volume can hold
-  committed Auth rows), the Storage branch this stack has, the near-limit
+  committed Auth rows), the Storage branch this stack has, the new accounts
+  of 24 hours, the picture bytes per account, the near-limit
   counts with the part above 100 % (print sets: live sets only), the
   one-row-a-day upsert and the 400-day delete, the 28-day history before
   today, the realtime.messages rows of the last 24 hours, the clean-up watch
@@ -152,6 +153,42 @@ describe('collect()', () => {
     }
     assert.equal(out.next.storage_bytes, out.base.storage_bytes + 1234);
     assert.equal(out.next.storage_objects, out.base.storage_objects + 1);
+  });
+
+  it('counts the accounts of the last 24 hours as new, and no older one', async () => {
+    const out = await rolledBack(async (tx) => {
+      const base = await collect(tx, new Date());
+      await tx`insert into auth.users (id, email, created_at) values
+        (${A}, 'usage-a@example.test', now()),
+        (${B}, 'usage-b@example.test', now() - interval '25 hours')`;
+      return { base, next: await collect(tx, new Date()) };
+    });
+    assert.equal(out.next.new_accounts_24h, out.base.new_accounts_24h + 1);
+  });
+
+  it('sums the picture bytes per account, of the picture bucket only', async () => {
+    const out = await rolledBack(async (tx) => {
+      const base = await collect(tx, new Date());
+      await tx`insert into auth.users (id, email) values
+        (${A}, 'usage-a@example.test'), (${B}, 'usage-b@example.test')`;
+      await tx`insert into storage.buckets (id, name) values ('usage-test', 'usage-test')`;
+      const put = (
+        bucket,
+        name,
+        owner,
+        size
+      ) => tx`insert into storage.objects (bucket_id, name, owner_id, metadata)
+        values (${bucket}, ${name}, ${owner}, ${tx.json({ size })}::jsonb)`;
+      await put('homebrew-art', `p/${'a'.repeat(32)}.webp`, A, 30_000_000);
+      await put('homebrew-art', `p/${'b'.repeat(32)}.webp`, A, 30_000_000);
+      await put('usage-test', 'usage-test.bin', B, 60_000_000);
+      return { base, next: await collect(tx, new Date()) };
+    });
+    assert.equal(out.next.storage_owners_over_cap, out.base.storage_owners_over_cap + 1);
+    assert.equal(
+      out.next.storage_top_owner_bytes,
+      Math.max(out.base.storage_top_owner_bytes, 60_000_000)
+    );
   });
 
   it('counts the owners and lists near a limit, above 100 % too, and never a null limit', async () => {

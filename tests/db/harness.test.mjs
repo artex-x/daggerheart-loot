@@ -1,9 +1,10 @@
 /*
-  The layer 3 harness proves itself, and pins four invariants every schema
+  The layer 3 harness proves itself, and pins five invariants every schema
   batch inherits: no `public` table grants anything to anon, every `public`
   table has row level security enabled, no `public` function is executable
-  by anon but the listed exceptions, and every `public` view is
-  `security_invoker`.
+  by anon but the listed exceptions, every security definer function of
+  `public` fixes its search_path and grants PUBLIC nothing, and every
+  `public` view is `security_invoker`.
 */
 import { after, before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -184,6 +185,18 @@ function anonFunctions(db) {
     order by p.oid::regprocedure::text collate "C"`;
 }
 
+// A definer function runs as its owner, past row level security: a caller's
+// search_path must not choose what it reads, and each grant is by name.
+function openDefiners(db) {
+  return db`
+    select p.oid::regprocedure::text as fn
+    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.prosecdef
+      and (not coalesce(p.proconfig @> array['search_path=public, pg_temp'], false)
+        or has_function_privilege('public', p.oid, 'EXECUTE'))
+    order by p.oid::regprocedure::text collate "C"`;
+}
+
 describe('public function invariants', () => {
   it('lets anon execute only the listed public functions', async () => {
     const rows = await anonFunctions(sql);
@@ -211,6 +224,40 @@ describe('public function invariants', () => {
       rows.map((r) => r.fn),
       [...EXPECTED_ANON_FUNCTIONS, 'harness_fn_probe()'].sort()
     );
+  });
+
+  it('fixes the search_path of every definer function and grants PUBLIC none', async () => {
+    const rows = await openDefiners(sql);
+    assert.deepEqual(
+      rows.map((r) => r.fn),
+      []
+    );
+  });
+
+  it('sees a definer function without a search_path or open to PUBLIC, and not one with both', async () => {
+    const rollback = new Error('rollback');
+    const seen = [];
+    const look = async (tx) => seen.push((await openDefiners(tx)).map((r) => r.fn));
+    await assert.rejects(
+      sql.begin(async (tx) => {
+        await tx.unsafe(`
+          create function public.harness_definer_probe() returns int
+            language sql security definer as 'select 1';
+          grant execute on function public.harness_definer_probe() to public;`);
+        await look(tx);
+        await tx.unsafe(
+          'alter function public.harness_definer_probe() set search_path = public, pg_temp'
+        );
+        await look(tx);
+        await tx.unsafe(
+          'revoke execute on function public.harness_definer_probe() from public'
+        );
+        await look(tx);
+        throw rollback;
+      }),
+      (err) => err === rollback
+    );
+    assert.deepEqual(seen, [['harness_definer_probe()'], ['harness_definer_probe()'], []]);
   });
 });
 

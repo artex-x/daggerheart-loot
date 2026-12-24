@@ -354,9 +354,11 @@ function execEnv(pgEnv) {
 }
 
 /** Pipes `prefix`, the dump and `suffix` into `psql` inside `container`,
- * in one transaction, against the database that `pgEnv` names. Keeps only
- * the SQLSTATE and the dump line of psql's error output: the rest may
- * quote a row. */
+ * in one transaction, against the database that `pgEnv` names. A load that
+ * passed returns `{ ok: true, out }`: `out` is what the statements between
+ * `\o` and `\o /dev/null` printed, unaligned, and nothing else prints.
+ * Keeps only the SQLSTATE and the dump line of psql's error output: the
+ * rest may quote a row. */
 export function loadDump({ container, pgEnv, prefix = '', dataText, suffix = '' }) {
   const body = dataText.endsWith('\n') ? dataText : `${dataText}\n`;
   const r = spawnSync(
@@ -365,6 +367,8 @@ export function loadDump({ container, pgEnv, prefix = '', dataText, suffix = '' 
       ...execArgs(container, 'psql'),
       '-X',
       '-q',
+      '-A',
+      '-t',
       '--single-transaction',
       '-v',
       'ON_ERROR_STOP=1',
@@ -379,12 +383,12 @@ export function loadDump({ container, pgEnv, prefix = '', dataText, suffix = '' 
     {
       env: execEnv(pgEnv),
       input: prefix + body + suffix,
-      stdio: ['pipe', 'ignore', 'pipe'],
+      stdio: ['pipe', 'pipe', 'pipe'],
       encoding: 'utf8',
       maxBuffer: 64 << 20
     }
   );
-  if (!r.error && r.status === 0) return { ok: true };
+  if (!r.error && r.status === 0) return { ok: true, out: r.stdout };
   const m = /psql:<stdin>:(\d+):\s*ERROR:\s+([0-9A-Z]{5})\b/.exec(r.stderr ?? '');
   if (!m) return { ok: false, status: r.error ? 'error' : r.status };
   const prefixLines = prefix.split('\n').length - 1;

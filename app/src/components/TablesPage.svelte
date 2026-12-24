@@ -1145,7 +1145,7 @@
   @media (prefers-reduced-motion: reduce) {
     .tsection.flash {
       animation: none;
-      outline: 2px solid var(--gold);
+      outline: var(--focus-ring);
     }
   }
 

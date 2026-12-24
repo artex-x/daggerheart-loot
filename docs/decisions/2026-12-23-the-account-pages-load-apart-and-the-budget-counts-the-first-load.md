@@ -1,6 +1,6 @@
 # 2026-12-23 - The account pages load apart and the budget counts the first load
 
-- Task: `global-review` (owner, 2026-12-16, D-bundle: option A, split after the stale-tab work, and the 350 kB ceiling accepted in advance).
+- Task: `global-review` (owner, 2026-12-16: split the signed-in pages after the stale-tab work, and the 350 kB ceiling accepted in advance).
 - Context: a first visit loaded one script with the seven pages that only a signed-in reader uses, and the budget counted the sum of every chunk, so a split raised its number.
 - Decision: `LazyPage` loads those pages on demand. The account, connect, homebrew, editor, list and lists pages are one chunk (`components/accountPages.ts`); the print page is another. Once a user is known the app loads both in the background, silently and without the stale count.
 - Decision: `npm run budget` gates three gzip sizes: the first load (what `dist/index.html` names), the total without `data.js`, and `data.js`. Limits: 202, 305 and 300 kB unconfigured; 208, 367 and 300 kB configured. The standing rule raises one; ceilings: 250 first load, 350 and 370 total, 350 `data.js`.

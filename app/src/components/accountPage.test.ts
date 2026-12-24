@@ -232,11 +232,11 @@ describe('signed in as gm1', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('toasts a refused sign-out and stays signed in', async () => {
+  it('toasts a refused sign-out everywhere and stays signed in', async () => {
     const cloud = as('gm1');
     cloud.auth.signOut = () => Promise.resolve({ ok: false, error: 'failed' });
     open(cloud);
-    await press('Выйти');
+    await press('Выйти на всех устройствах');
     expect(
       await screen.findByText('Не получилось. Проверьте соединение и попробуйте ещё раз.')
     ).toBeInTheDocument();

@@ -3209,7 +3209,9 @@ right, so the tab order and the reading order agree
   read and while its zip is built, with «Не получилось загрузить списки
   аккаунта.» and «Повторить» when the read failed; «Выход» - «Выйти» and «Выйти на
   всех устройствах» with no note («Выйти на всех устройствах» also ends the
-  session on the reader's other devices at their next token refresh);
+  session on the reader's other devices at their next token refresh). «Выйти» clears this
+  device before its request. A failed «Выйти на всех устройствах» shows the error toast and
+  keeps the session on this device, so the reader can press again;
   «Удаление аккаунта» - the hint «Аккаунт и ваши данные удаляются сразу,
   подключённые приложения теряют доступ. Зашифрованная резервная копия хранит ваши
   данные ещё до 30 дней; копии ваших предметов, которые сохранили другие, останутся

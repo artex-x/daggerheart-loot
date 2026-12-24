@@ -12,7 +12,9 @@
   the connection string. The nightly dump's flags and the safety backup
   leave out the Auth session tables (DUMP_EXCLUDES): a restore of such a
   backup signs the restored reader out and keeps a later reader's
-  sessions. .claude/README.md, "Restore production (owner)".
+  sessions. An account that production no longer holds is deleted again in
+  the load's transaction, unless the owner brings it back, and a delete
+  during the load is not lost. .claude/README.md, "Restore production (owner)".
 */
 import { spawnSync } from 'node:child_process';
 import { after, before, describe, it } from 'node:test';
@@ -20,6 +22,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { generateX25519Identity, identityToRecipient } from 'age-encryption';
 import { connect, rowCounts } from '../../tools/supabase/db.mjs';
@@ -31,6 +34,7 @@ import {
   pgEnvFromUrl,
   prodReport,
   receiptFor,
+  restoreScript,
   supabaseCli
 } from '../../tools/supabase/lib.mjs';
 import {
@@ -43,6 +47,7 @@ import {
   sha256
 } from '../../tools/supabase/restore.mjs';
 import { restoreToTarget } from '../../tools/supabase/restore-prod.mjs';
+import { commitAs } from './roles.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -68,6 +73,8 @@ const TABLES = [
   'public.user_prefs'
 ];
 const FIXTURE_VALUES = ['@example.invalid', 'drill-secret-value', 'token-', 'list of'];
+const A_ID = 'a0000000-0000-4000-8000-00000000000a';
+const D_ID = 'd0000000-0000-4000-8000-00000000000d';
 const C_ID = 'c0000000-0000-4000-8000-00000000000c';
 
 const dbUrl = process.env.DHLOOT_DB_URL;
@@ -102,7 +109,10 @@ function receiptOf(src, overrides = {}) {
   });
 }
 
-async function restore(src, { receipts, typed = REF, safetyRoot = tempDir() }) {
+async function restore(
+  src,
+  { receipts, typed = REF, safetyRoot = tempDir(), bringBack = false }
+) {
   const said = [];
   const state = await restoreToTarget({
     container: CONTAINER,
@@ -117,6 +127,7 @@ async function restore(src, { receipts, typed = REF, safetyRoot = tempDir() }) {
     recipient,
     safetyRoot,
     expectRef: REF,
+    bringBack,
     confirm: async () => typed,
     say: (line) => said.push(line)
   });
@@ -250,6 +261,35 @@ describe('restoreToTarget', () => {
   const backup = source('run 1', read(FIXTURES, 'data.sql'));
   let firstSafety;
 
+  /* The backup with a second account D, which production does not hold: a list and an
+     item with a picture. A's first list links D's item and holds one record. */
+  const insertD = `INSERT INTO "auth"."users" ("instance_id", "id", "aud", "role", "email", "created_at", "updated_at") VALUES
+	('00000000-0000-0000-0000-000000000000', '${D_ID}', 'authenticated', 'authenticated', 'backup-d@example.invalid', '2026-09-20 10:00:00+00', '2026-09-20 10:00:00+00');
+
+INSERT INTO "public"."lists" ("id", "owner_id", "name") VALUES
+	('d1000000-0000-4000-8000-000000000001', '${D_ID}', 'Backup list of D');
+
+INSERT INTO "public"."homebrew_items" ("id", "owner_id", "key", "book_id", "content", "art") VALUES
+	('d2000000-0000-4000-8000-000000000001', '${D_ID}', 'hb_restoreofdaaaaaa', NULL, '{"kind": "item", "ru": "Скатка"}', 'p/${'d'.repeat(32)}.webp');
+
+INSERT INTO "public"."list_entries" ("id", "list_id", "item_key", "source", "hb_item", "position") VALUES
+	('a2000000-0000-4000-8000-000000000001', 'a1000000-0000-4000-8000-000000000001', 'w1', 'official', NULL, 0),
+	('a2000000-0000-4000-8000-000000000002', 'a1000000-0000-4000-8000-000000000001', 'hb_restoreofdaaaaaa', 'homebrew', 'd2000000-0000-4000-8000-000000000001', 1);
+
+`;
+  const withD = source(
+    'run 7',
+    backup.dataText.replace('SELECT pg_catalog.setval', `${insertD}SELECT pg_catalog.setval`)
+  );
+  const rowsOfD = () =>
+    withSql(async (sql) => {
+      const [row] = await sql`select
+        (select count(*)::int from auth.users where id = ${D_ID}) as users,
+        (select count(*)::int from public.lists where owner_id = ${D_ID}) as lists,
+        (select count(*)::int from public.homebrew_items where owner_id = ${D_ID}) as items`;
+      return { ...row };
+    });
+
   it('restores the backup after a safety backup, keeps C and never lowers the sequence', async () => {
     const { state, report, said } = await restore(backup, { receipts: [receiptOf(backup)] });
     assert.equal(report.verdict, 'PASS', report.lines.join('\n'));
@@ -356,7 +396,14 @@ describe('restoreToTarget', () => {
   });
 
   it('rolls a failing load back, keeps the safety backup and reports no value', async () => {
-    const bad = source('run 2', read(DRILL_FIXTURES, 'data-bad-column.sql'));
+    // The drill's fixture under A's id: a backup with no account of the target is refused.
+    const bad = source(
+      'run 2',
+      read(DRILL_FIXTURES, 'data-bad-column.sql').replaceAll(
+        'd0000000-0000-4000-8000-000000000001',
+        A_ID
+      )
+    );
     const { state, report } = await restore(bad, { receipts: [receiptOf(bad)] });
     assert.equal(report.verdict, 'FAIL');
     assert.equal(state.load.sqlstate, '42703');
@@ -437,6 +484,148 @@ SELECT pg_catalog.setval`
           where name in ('dhloot_api_url', 'dhloot_storage_key')`
       );
     }
+  });
+
+  describe('an account deleted since the backup', () => {
+    let lostSafety;
+
+    it('loads it, deletes it again in the same transaction and verifies what stays', async () => {
+      assert.equal(resetLocal(), true, 'supabase db reset --local failed');
+      await seed();
+      const { state, report, said } = await restore(withD, { receipts: [receiptOf(withD)] });
+      assert.equal(report.verdict, 'PASS', report.lines.join('\n'));
+      assert.ok(
+        said.includes(
+          'accounts: 1 of 2 are not in production; the restore deletes them again. If they were lost, stop and add --bring-back-accounts'
+        ),
+        said.join('\n')
+      );
+      assert.ok(report.lines.includes('accounts deleted again: 1'), report.lines.join('\n'));
+      noFixtureValue(report.lines);
+      lostSafety = state.safety.dir;
+
+      const now = await snapshot();
+      assert.deepEqual(now.emails, ['backup-a@example.invalid', 'now-c@example.invalid']);
+      assert.deepEqual(await rowsOfD(), { users: 0, lists: 0, items: 0 });
+      assert.equal(now.counts['public.lists'], 2);
+      // A's entry of D's item goes with the item; A's own entry stays.
+      const entries = await withSql(
+        (sql) => sql`select item_key from public.list_entries order by item_key`
+      );
+      assert.deepEqual(
+        entries.map((r) => r.item_key),
+        ['w1']
+      );
+    });
+
+    it('stays deleted after the undo', async () => {
+      const texts = await decryptDir(lostSafety);
+      const undo = source(`safety ${path.basename(lostSafety)}`, texts.data, texts.schema);
+      const { report } = await restore(undo, { receipts: [receiptOf(undo)] });
+      assert.equal(report.verdict, 'PASS', report.lines.join('\n'));
+      assert.ok(report.lines.includes('accounts: none was deleted since the backup'));
+      assert.deepEqual((await snapshot()).emails, [
+        'now-a@example.invalid',
+        'now-c@example.invalid'
+      ]);
+      assert.deepEqual(await rowsOfD(), { users: 0, lists: 0, items: 0 });
+    });
+
+    it('is a refusal before the safety backup when production holds no account of the backup', async () => {
+      assert.equal(resetLocal(), true, 'supabase db reset --local failed');
+      await seed();
+      const onlyD = source('run 8', backup.dataText.replaceAll(A_ID, D_ID));
+      const safetyRoot = path.join(tempDir(), 'safety');
+      const { state, report } = await restore(onlyD, {
+        receipts: [receiptOf(onlyD)],
+        safetyRoot
+      });
+      assert.equal(report.verdict, 'FAIL');
+      assert.equal(
+        state.failure,
+        "production holds none of the backup's 1 account; to bring them back, add --bring-back-accounts; nothing was written"
+      );
+      assert.equal(state.safety, undefined);
+      assert.equal(existsSync(safetyRoot), false);
+      assert.deepEqual(await snapshot(), seeded);
+    });
+
+    it('stops the load when its owner signed in again under a new id', async () => {
+      const again = source(
+        'run 9',
+        withD.dataText.replace('backup-d@example.invalid', 'now-c@example.invalid')
+      );
+      const { state, report } = await restore(again, { receipts: [receiptOf(again)] });
+      assert.equal(report.verdict, 'FAIL');
+      assert.equal(state.load.sqlstate, '23505');
+      assert.ok(
+        report.lines.some((l) => l.includes('signed in again under a new id')),
+        report.lines.join('\n')
+      );
+      assert.deepEqual(await snapshot(), seeded);
+      noFixtureValue(report.lines);
+    });
+
+    it('comes back with --bring-back-accounts', async () => {
+      const { report, said } = await restore(withD, {
+        receipts: [receiptOf(withD)],
+        bringBack: true
+      });
+      assert.equal(report.verdict, 'PASS', report.lines.join('\n'));
+      assert.ok(
+        said.includes(
+          'accounts: 1 of 2 are not in production; they come back (--bring-back-accounts)'
+        ),
+        said.join('\n')
+      );
+      assert.ok(!report.lines.some((l) => l.startsWith('accounts deleted again')));
+      assert.deepEqual(await rowsOfD(), { users: 1, lists: 1, items: 1 });
+    });
+
+    /* The load deletes A's row and inserts it again under the same id. A delete
+       that waited on the old row would delete 0 rows after the commit and report
+       success; one that waits on the table takes its snapshot after the commit. */
+    it('is gone when delete_account() runs while a load holds the lock', async () => {
+      const [lock] = restoreScript({
+        tables: [],
+        order: [],
+        keys: new Map(),
+        keyColumns: new Map(),
+        sequences: []
+      }).prefix.split('\n');
+      const load = connect(dbUrl);
+      const reader = connect(dbUrl);
+      try {
+        let deleted;
+        await load.begin(async (tx) => {
+          await tx.unsafe(lock);
+          await tx`delete from auth.users where id = ${A_ID}`;
+          deleted = commitAs(
+            reader,
+            { role: 'authenticated', sub: A_ID },
+            (r) => r`select public.delete_account()`
+          );
+          // A rejection is read by the await after the commit.
+          deleted.catch(() => {});
+          let waits = 0;
+          for (let i = 0; i < 100 && !waits; i++) {
+            await sleep(100);
+            [{ n: waits }] =
+              await tx`select count(*)::int as n from pg_locks where not granted`;
+          }
+          assert.ok(waits > 0, 'the account delete did not wait for the load');
+          await tx`insert into auth.users (instance_id, id, aud, role, email)
+            values ('00000000-0000-0000-0000-000000000000', ${A_ID}, 'authenticated',
+              'authenticated', 'backup-a@example.invalid')`;
+        });
+        await deleted;
+        const rows = await load`select id from auth.users where id = ${A_ID}`;
+        assert.equal(rows.length, 0, 'the account is alive after its delete reported success');
+      } finally {
+        await reader.end();
+        await load.end();
+      }
+    });
   });
 
   it('restores a backup without the session tables: signs A out, keeps C signed in', async () => {

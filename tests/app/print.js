@@ -3318,7 +3318,7 @@ const { ok } = rep;
           ),
         CLIP_CARD
       );
-    const parity = async (label, as, editor, set) => {
+    const parity = async (label, as, editor, set, cut) => {
       await d.open(editor, { as });
       await d.click('На печати');
       for (const [isBw, isCompact] of [
@@ -3376,6 +3376,12 @@ const { ok } = rep;
             ': the preview fits otherwise than the sheet - ' +
             JSON.stringify({ shown, printed, shownCut, printedCut })
         );
+        if (cut !== undefined) {
+          ok(
+            printedCut === cut,
+            name + ': the sheet says cut ' + printedCut + ', expected ' + cut
+          );
+        }
         if (set === 'set-longsrc1' && !isBw) {
           ok(
             !!shown && shown.well === 'rgb(235, 231, 240)',
@@ -3394,7 +3400,13 @@ const { ok } = rep;
       '#/homebrew/hb_longsrcaaaaaaaaa',
       'set-longsrc1'
     );
-    await parity('the clipped draft', 'gm4', '#/homebrew/hb_longtextaaaaaaaa', 'set-clipped1');
+    await parity(
+      'the clipped draft',
+      'gm4',
+      '#/homebrew/hb_longtextaaaaaaaa',
+      'set-clipped1',
+      true
+    );
 
     /* (b) A 3000-character description: cut off, and the warning after the pause. */
     const editorCut = async (name, desc, layout) => {

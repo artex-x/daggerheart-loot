@@ -46,6 +46,11 @@ import {
   quoteQualified,
   keyDeleteStatements,
   sequenceGuard,
+  goneAccounts,
+  countBlock,
+  parseCounts,
+  countMismatches,
+  restoreScript,
   cliShapedDataDump,
   receiptFor,
   addReceipt,
@@ -1058,6 +1063,116 @@ describe('quoteQualified and sequenceGuard', () => {
   });
 });
 
+describe('the accounts deleted since the backup', () => {
+  const A = "'a0000000-0000-4000-8000-00000000000a'";
+  const D = "'d0000000-0000-4000-8000-00000000000d'";
+  const target = {
+    tables: ['lists'],
+    order: ['auth.identities', 'auth.users'],
+    keys: new Map([
+      ['auth.identities', ["'1d000000-0000-4000-8000-000000000001'"]],
+      ['auth.users', [A, D]]
+    ]),
+    keyColumns: new Map([
+      ['auth.identities', 'id'],
+      ['auth.users', 'id']
+    ]),
+    sequences: []
+  };
+
+  it('lists the missing accounts before the load and deletes them after it with triggers on', () => {
+    const { before, after } = goneAccounts([A, D]);
+    assert.equal(
+      before,
+      `CREATE TEMP TABLE restore_gone ON COMMIT DROP AS SELECT k.id FROM (VALUES (${A}::uuid), (${D}::uuid)) AS k(id) WHERE NOT EXISTS (SELECT 1 FROM "auth"."users" u WHERE u."id" = k.id);\n`
+    );
+    assert.equal(
+      after,
+      'RESET session_replication_role;\nSET LOCAL statement_timeout = 0;\nDELETE FROM "auth"."users" WHERE "id" IN (SELECT id FROM pg_temp.restore_gone);\n'
+    );
+    assert.deepEqual(goneAccounts([]), { before: '', after: '' });
+    assert.throws(() => goneAccounts(["'x'); DROP TABLE t; --'"]), /not a uuid/);
+  });
+
+  it('prints one count line per table, all rows or the rows of the dumped keys', () => {
+    assert.equal(
+      countBlock('kept', ['public.lists', 'auth.users'], target.keys, target.keyColumns),
+      '\\o\n' +
+        'SELECT \'kept|public.lists|\' || count(*) FROM "public"."lists";\n' +
+        `SELECT 'kept|auth.users|' || count(*) FROM "auth"."users" WHERE "id" IN (${A}, ${D});\n` +
+        '\\o /dev/null\n'
+    );
+  });
+
+  it('puts the lock first, the missing accounts before the delete by key, and the counts around the second delete', () => {
+    const { prefix, suffix } = restoreScript(target);
+    const inOrder = (text, parts) => {
+      let at = -1;
+      for (const part of parts) {
+        const next = text.indexOf(part, at + 1);
+        assert.ok(next > at, `${part} is missing or out of order in:\n${text}`);
+        at = next;
+      }
+    };
+    const lock = 'LOCK TABLE "auth"."users" IN SHARE ROW EXCLUSIVE MODE;\n';
+    assert.ok(prefix.startsWith(lock));
+    inOrder(prefix, [
+      'LOCK TABLE',
+      'TRUNCATE TABLE',
+      'CREATE TEMP TABLE restore_gone',
+      'DELETE FROM "auth"."identities"',
+      'DELETE FROM "auth"."users"'
+    ]);
+    inOrder(suffix, ["'loaded|", 'DELETE FROM "auth"."users"', "'kept|"]);
+
+    const back = restoreScript(target, { bringBack: true });
+    assert.ok(back.prefix.startsWith(lock));
+    assert.ok(!`${back.prefix}${back.suffix}`.includes('restore_gone'));
+    inOrder(back.suffix, ["'loaded|", "'kept|"]);
+  });
+
+  const TABLES = ['public.lists', 'auth.users'];
+  const dumpCounts = new Map([
+    ['public.lists', 3],
+    ['auth.users', 2]
+  ]);
+  const OUT =
+    'loaded|public.lists|3\nloaded|auth.users|2\nkept|public.lists|2\nkept|auth.users|1\n';
+  const now = new Map([
+    ['public.lists', 2],
+    ['auth.users', 1]
+  ]);
+  const verify = (out, over = {}) =>
+    countMismatches(TABLES, { counts: parseCounts(out), dumpCounts, now, ...over });
+
+  it('verifies the loaded rows against the dump and the present rows against the kept ones', () => {
+    assert.deepEqual(verify(OUT), []);
+    assert.deepEqual(verify(OUT.replace('loaded|public.lists|3', 'loaded|public.lists|4')), [
+      { name: 'public.lists', got: 4, want: 3 }
+    ]);
+    assert.deepEqual(verify(OUT, { now: new Map([...now, ['auth.users', 2]]) }), [
+      { name: 'auth.users', got: 2, want: 1 }
+    ]);
+  });
+
+  it('counts a table without a count line as a mismatch: an empty output and a cut one', () => {
+    for (const out of ['', undefined]) {
+      assert.deepEqual(verify(out), [
+        { name: 'public.lists', got: 'no loaded count', want: 3 },
+        { name: 'auth.users', got: 'no loaded count', want: 2 }
+      ]);
+    }
+    // Cut inside the last line: the digits that are left are not a count.
+    assert.deepEqual(verify(OUT.slice(0, -1)), [
+      { name: 'auth.users', got: 'no kept count', want: 2 }
+    ]);
+    assert.deepEqual(verify(OUT.slice(0, OUT.indexOf('kept'))), [
+      { name: 'public.lists', got: 'no kept count', want: 3 },
+      { name: 'auth.users', got: 'no kept count', want: 2 }
+    ]);
+  });
+});
+
 describe('cliShapedDataDump', () => {
   it('adds the replication role and RESET ALL and comments out the restrict lines', () => {
     const text = cliShapedDataDump(
@@ -1320,6 +1435,40 @@ describe('prodReport', () => {
       lines.includes("  auth.refresh_tokens_id_seq is below its column's highest value")
     );
     assert.match(lines.at(-1), /^undo: npm run restore:drill -- --safety 20260927T101500Z/);
+  });
+
+  it('counts the accounts that production lacks before the ref and those deleted again after', () => {
+    const lines = (accounts, again) => {
+      const all = prodReport({ ...base(), accounts, again }).lines;
+      const at = all.findIndex((l) => l.startsWith('accounts:'));
+      assert.equal(all[at - 1], '  public.lists 12 -> 9');
+      assert.equal(all[at + 1], 'confirm: typed ref ok');
+      return [all[at], all[all.indexOf('load: ok (1 transaction)') + 1]];
+    };
+    assert.deepEqual(lines({ gone: 0, total: 18, bringBack: false }, 0), [
+      'accounts: none was deleted since the backup',
+      'accounts deleted again: 0'
+    ]);
+    assert.deepEqual(lines({ gone: 17, total: 18, bringBack: false }, 17), [
+      'accounts: 17 of 18 are not in production; the restore deletes them again. If they were lost, stop and add --bring-back-accounts',
+      'accounts deleted again: 17'
+    ]);
+    assert.deepEqual(lines({ gone: 17, total: 18, bringBack: true }, undefined), [
+      'accounts: 17 of 18 are not in production; they come back (--bring-back-accounts)',
+      'verify: 3 tables match; sequences not lowered: auth.refresh_tokens_id_seq'
+    ]);
+  });
+
+  it('explains a 23505 of a reader who deleted the account and signed in again', () => {
+    const { lines } = prodReport({
+      ...base(),
+      load: { ok: false, sqlstate: '23505', line: 3, status: 3 },
+      verify: undefined
+    });
+    assert.match(
+      lines.find((l) => l.startsWith('load:')) ?? '',
+      /its owner signed in again under a new id; see \.claude\/README\.md/
+    );
   });
 
   it('grows its lines as the state grows, so a prefix can be printed early', () => {

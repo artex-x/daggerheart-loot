@@ -23,7 +23,7 @@ the task that owes them".
   "Print").
 - **Why deferred**: at the floor the text overruns the card, and a smaller mark or a cut text
   changes the Figma layout. A shorter Russian text (6-7 % fewer characters, tried on
-  2026-11-12) did not lift either card above 3.4cqw (the fit steps by 0.1cqw, so 3.5cqw does
+  2026-11-12) did not lift `voa4_t4i` or `voa4_a3` above 3.4cqw (the fit steps by 0.1cqw, so 3.5cqw does
   not fit either), so the owner had the previous wording restored.
 - **How to verify the fix**: `UNDER_FLOOR` in `tests/app/print.js` is empty and the
   catalog sweep passes.

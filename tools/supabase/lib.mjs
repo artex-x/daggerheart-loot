@@ -1101,6 +1101,100 @@ export function sequenceGuard(sequences) {
   return { before, after };
 }
 
+/** Returns `{ before, after }`, the statements around a load that delete
+ * again the accounts that the target no longer holds: `keys` are the
+ * dumped `auth.users` key literals. `before` lists the missing ones, so it
+ * goes ahead of the delete by key; `after` deletes them with triggers on,
+ * so the cascades run. No key gives two empty parts. */
+export function goneAccounts(keys) {
+  if (!keys.length) return { before: '', after: '' };
+  const values = keys.map((k) => `(${keyLiteral(k)}::uuid)`).join(', ');
+  return {
+    before: `CREATE TEMP TABLE restore_gone ON COMMIT DROP AS SELECT k.id FROM (VALUES ${values}) AS k(id) WHERE NOT EXISTS (SELECT 1 FROM "auth"."users" u WHERE u."id" = k.id);\n`,
+    after:
+      'RESET session_replication_role;\nSET LOCAL statement_timeout = 0;\nDELETE FROM "auth"."users" WHERE "id" IN (SELECT id FROM pg_temp.restore_gone);\n'
+  };
+}
+
+/** Returns the psql lines that print `<label>|<table>|<rows>` for each of
+ * `tables` (`schema.table`) to stdout, with the output off again after: all
+ * rows of a table without keys in `keysByTable`, else the rows whose key
+ * is one of them. */
+export function countBlock(label, tables, keysByTable, keyColumnByTable) {
+  const selects = tables.map((table) => {
+    const head = `${label}|${table}|`.replace(/'/g, "''");
+    const keys = keysByTable.get(table);
+    const where = keys
+      ? ` WHERE "${String(keyColumnByTable.get(table)).replace(/"/g, '""')}" IN (${keys.map(keyLiteral).join(', ')})`
+      : '';
+    return `SELECT '${head}' || count(*) FROM ${quoteQualified(table)}${where};\n`;
+  });
+  return `\\o\n${selects.join('')}\\o /dev/null\n`;
+}
+
+/** Returns a Map of each label to a Map of `schema.table` to its rows, from
+ * the output of the count blocks. A last line without its newline is cut
+ * output and is left out. */
+export function parseCounts(out) {
+  const counts = new Map();
+  const lines = String(out ?? '').split('\n');
+  lines.pop();
+  for (const line of lines) {
+    const m = /^(\w+)\|(.+)\|(\d+)\r?$/.exec(line);
+    if (!m) continue;
+    if (!counts.has(m[1])) counts.set(m[1], new Map());
+    counts.get(m[1]).set(m[2], Number(m[3]));
+  }
+  return counts;
+}
+
+/** Returns `[{ name, got, want }]`, at most one per table of `tables`: a
+ * `loaded` count that is not the dump's, or a count of now that is not the
+ * `kept` one. `counts` is parseCounts' result; a missing count line is a
+ * mismatch, so cut output never passes. */
+export function countMismatches(tables, { counts, dumpCounts, now }) {
+  const out = [];
+  for (const name of tables) {
+    const loaded = counts.get('loaded')?.get(name);
+    const kept = counts.get('kept')?.get(name);
+    const want = dumpCounts.get(name) ?? 0;
+    if (loaded !== want) out.push({ name, got: loaded ?? 'no loaded count', want });
+    else if (kept === undefined) out.push({ name, got: 'no kept count', want });
+    else if (now.get(name) !== kept) out.push({ name, got: now.get(name), want: kept });
+  }
+  return out;
+}
+
+/** Returns `{ prefix, suffix }`, the statements around the dump in the one
+ * transaction of a production load. `target`: `tables` (bare `public`
+ * names), `order` (the dumped `auth` tables, child first), `keys`,
+ * `keyColumns` and `sequences`; `bringBack` keeps the accounts that the
+ * target no longer holds.
+ *
+ * The lock goes first: an account delete that started before it finishes
+ * first and is seen as gone, and a later one waits, then deletes the
+ * restored row after the commit. Without it, a delete that waits on the old
+ * row deletes 0 rows after the commit and reports success. */
+export function restoreScript(target, { bringBack = false } = {}) {
+  const { tables, order, keys, keyColumns, sequences } = target;
+  const guard = sequenceGuard(sequences);
+  const gone = goneAccounts(bringBack ? [] : (keys.get('auth.users') ?? []));
+  const counted = [...tables.map((t) => `public.${t}`), ...order];
+  return {
+    prefix:
+      'LOCK TABLE "auth"."users" IN SHARE ROW EXCLUSIVE MODE;\n' +
+      guard.before +
+      truncateStatement(tables) +
+      gone.before +
+      keyDeleteStatements(order, keys, keyColumns),
+    suffix:
+      guard.after +
+      countBlock('loaded', counted, keys, keyColumns) +
+      gone.after +
+      countBlock('kept', counted, keys, keyColumns)
+  };
+}
+
 /** The relations every backup leaves out of its data dump: the Auth session
  * and sign-in flow tables and the token sequence, so that a backup holds no
  * sign-in to resume, and a restore signs each restored reader out once
@@ -1201,7 +1295,10 @@ export function pgEnvFromUrl(url) {
 const PROD_SQLSTATE_HINTS = new Map([
   ['42703', 'a column the backup names is missing in the target'],
   ['42P01', 'a table the backup names is missing in the target'],
-  ['23505', 'a row of the backup collides with a row that the delete by key did not remove'],
+  [
+    '23505',
+    'a row of the backup collides with a row that the delete by key did not remove: an account of the backup was deleted and its owner signed in again under a new id; see .claude/README.md, "Restore production (owner)"'
+  ],
   [
     '42501',
     'the database user may not run a statement of the load, for example SET session_replication_role'
@@ -1212,8 +1309,10 @@ const PROD_SQLSTATE_HINTS = new Map([
  * production restore; `verdict` is `PASS`, `FAIL` or `ABORTED`. `state`:
  * `failure` (a refusal or an error), `source` (`{ name }`), `receipt` (`{
  * at }`), `target` (`{ publicTables }`), `safety` (`{ dir }`), `rows` (`[{
- * table, now, backup }]`), `confirmed` (true or false), `load` (as
- * drillReport's), `verify` (`{ tables, mismatches: [{ name, got, want }],
+ * table, now, backup }]`), `accounts` (`{ gone, total, bringBack }`, the
+ * backup's accounts that production does not hold), `confirmed` (true or
+ * false), `load` (as drillReport's), `again` (the number of accounts
+ * deleted again after the load), `verify` (`{ tables, mismatches: [{ name, got, want }],
  * sequences: [{ seq, ok }] }`), `resume` (`{ jobid, message }`, the clean-up
  * job's failed resume, which changes no verdict); each may be absent. The
  * lines only grow as the state grows, so a caller may print a prefix before
@@ -1241,6 +1340,21 @@ export function prodReport(state) {
     lines.push('rows (production now -> backup):');
     for (const r of rows) lines.push(`  ${r.table} ${r.now} -> ${r.backup}`);
   }
+  // A lost account and a deleted one look the same: the line says what the
+  // command sees and names no cause.
+  if (state.accounts) {
+    const { gone, total, bringBack } = state.accounts;
+    if (!gone) lines.push('accounts: none was deleted since the backup');
+    else {
+      lines.push(
+        `accounts: ${gone} of ${total} are not in production; ${
+          bringBack
+            ? 'they come back (--bring-back-accounts)'
+            : 'the restore deletes them again. If they were lost, stop and add --bring-back-accounts'
+        }`
+      );
+    }
+  }
   if (confirmed === true) lines.push('confirm: typed ref ok');
   else if (confirmed === false) {
     lines.push('confirm: the typed text is not the production ref; nothing was written');
@@ -1257,6 +1371,7 @@ export function prodReport(state) {
         : '  production state is unknown: psql stopped without an SQL error; compare the counts with a drill of the backup, and run the undo line if they differ'
     );
   }
+  if (state.again !== undefined) lines.push(`accounts deleted again: ${state.again}`);
   if (verify) {
     const lowered = verify.sequences.filter((s) => !s.ok);
     if (!verify.mismatches.length && !lowered.length) {

@@ -269,52 +269,67 @@ jobs:
       # Pinned to a commit rather than the `v2` tag: this action runs with
       # secrets-adjacent trust (it reads full history looking for leaked
       # credentials) and a mutable tag can be repointed. `actions/*` stay on
-      # their major tags in the jobs without a production secret;
-      # `migrate-prod` pins them (docs/decisions/, 2026-10-22, "A job with a
-      # production secret runs no install script and pins its actions").
+      # their major tags in the jobs without a secret of an environment;
+      # `migrate-prod` and `deploy` (and its replay) pin them
+      # (docs/decisions/, 2026-10-22, "A job with a production secret runs no
+      # install script and pins its actions").
       - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
 
-  # `deploy`'s steps before its first secret, on every run outside `main`, so
-  # a defect of the collected site fails the task branch first. It publishes
-  # nothing and reads no secret; tests/derived.js keeps its steps equal to
-  # `deploy`'s, which runs them on `main` (docs/decisions/, 2026-10-29, "A run
-  # outside main replays the deploy's steps before its first secret").
-  deploy-replay:
-    if: ${{ github.ref != 'refs/heads/main' }}
+  # The one job that builds the published site. It runs the code of the build
+  # dependencies, so it holds no secret, no environment and no write
+  # permission; `deploy` publishes its artifact and trusts none of it.
+  site:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: npm
 
-      - run: npm ci
+      - run: npm ci --ignore-scripts
 
+      # The one configured build: sign-in is on only where both values are
+      # set. Actions variables, not secrets - the publishable key ships in
+      # every page; row level security is what guards the data.
       - name: Build
         run: npm run build
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          # The preview host's origin: the copied item, list, print and table
+          # links go through it (docs/specs/CONTRACTS.md section 5).
           VITE_PREVIEW_BASE: https://daggerheart-loot.pages.dev
 
+      # `check:built` measures the unconfigured build; this is the bundle that
+      # ships, with the account client's chunk in it.
       - name: Bundle size budget (the shipped, configured build)
         run: npm run budget
 
       - name: The shipped bundle carries no fake cloud
         run: node tools/no-fake-in-prod.mjs --configured
 
+      # tools/collect-site.sh holds the published list, the guard and the old
+      # host's assembly.
       - name: Collect what the site is made of
         run: bash tools/collect-site.sh collect
 
       - name: Nothing private slipped in, and nothing public left out
         run: bash tools/collect-site.sh guard
 
+      # The same content assertions tools/check-site.mjs makes against the
+      # live URL after the deploy, run here first against the local copy -
+      # one array of checks (tools/check-site.lib.mjs) driving both a
+      # filesystem reader here and a fetch reader in `deploy`, rather than
+      # this step's own hand-written greps drifting from that file's checks
+      # the way they used to.
       - name: The published content is what tools/check-site.mjs expects
         run: node tools/check-site.mjs --dir _site
 
@@ -323,11 +338,70 @@ jobs:
       - name: The old host's content is what tools/check-site.mjs expects
         run: node tools/check-site.mjs --mirror --dir _old
 
+      - name: Pack the site
+        run: tar -cf site.tar _site _old
+
+      # One name for every attempt, so a re-run of `deploy` alone finds it.
+      # 30 days on main: GitHub allows a re-run for that long, and the fast
+      # rollback needs it.
+      - uses: actions/upload-artifact@v5
+        with:
+          name: site
+          path: site.tar
+          overwrite: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: ${{ github.ref == 'refs/heads/main' && 30 || 1 }}
+
+  # `deploy`'s steps before its first secret, on every run outside `main`, so
+  # a defect of the publish path fails the task branch first. It publishes
+  # nothing and reads no secret; tests/derived.js keeps its steps equal to
+  # `deploy`'s, which runs them on `main` (docs/decisions/, 2026-10-29, "A run
+  # outside main replays the deploy's steps before its first secret").
+  deploy-replay:
+    needs: [site]
+    if: ${{ github.ref != 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
+
+      - name: Unpack the site
+        run: tar -xf "$RUNNER_TEMP/site/site.tar" -C "$RUNNER_TEMP/site" _site _old
+
+      - name: Install what the Worker imports
+        run: npm ci --ignore-scripts
+
       - name: Install the site host's deploy tool
         working-directory: preview
-        run: npm ci
+        run: npm ci --ignore-scripts
 
-  # Production's migrations, before `deploy` builds anything. A job of its
+      - name: Put the site beside the Worker
+        working-directory: preview
+        run: |
+          links=$(find "$RUNNER_TEMP/site/_site" "$RUNNER_TEMP/site/_old" -type l)
+          if [ -n "$links" ]; then echo "::error::the site artifact holds a symbolic link"; exit 1; fi
+          for f in _worker.js _routes.json _headers _redirects; do
+            if [ -e "$RUNNER_TEMP/site/_site/$f" ]; then echo "::error::the site artifact holds $f"; exit 1; fi
+          done
+          cp -r "$RUNNER_TEMP/site/_site/." public/
+
+      - name: The Worker bundles
+        working-directory: preview
+        run: node node_modules/wrangler/bin/wrangler.js pages functions build --build-output-directory public --outdir "$RUNNER_TEMP/worker"
+
+  # Production's migrations, before `deploy` publishes anything. A job of its
   # own because `SUPABASE_DB_URL_PROD` lives in the Environment `production`
   # (deployment branch `main` only, no reviewers), and `deploy` already holds
   # `github-pages` - a job has one environment (docs/DECISIONS.md,
@@ -343,7 +417,7 @@ jobs:
   # whose body is the reversal file (`supabase/reversals/<name>`); restoring
   # data is `.claude/README.md`, "Backups and restore".
   migrate-prod:
-    needs: [changes, check, audit, secrets, browser, db, e2e]
+    needs: [changes, check, audit, secrets, browser, db, e2e, site]
     if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.skip_e2e) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -374,7 +448,7 @@ jobs:
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL_PROD }}
 
-      # Before `deploy`'s build, so a failed push stops the publish before it
+      # Before `deploy`, so a failed push stops the publish before it
       # starts.
       - name: 'migrate-prod: apply pending migrations to production'
         run: node node_modules/supabase/dist/supabase.js db push --db-url "$SUPABASE_DB_URL" --yes
@@ -384,12 +458,12 @@ jobs:
   # ---------------------------------------------------------------------------
   # Publishing, gated on check, audit, secrets, browser (the sharded suite
   # that carries the structural goldens, among everything else run-all.js
-  # knows about), db, e2e and migrate-prod.
+  # knows about), db, e2e, site and migrate-prod.
   #
   # What is published is the BUILT REWRITE: dist/index.html, dist/assets/ and
   # dist/data.js and the record app documents dist/i/ and dist/en/, assembled
-  # here with the generated data and the artwork that live in the repository. The site's host is the Cloudflare
-  # Pages project daggerheart-loot (https://daggerheart-loot.pages.dev/), which
+  # by `site` with the generated data and the artwork that live in the
+  # repository. The site's host is the Cloudflare Pages project daggerheart-loot (https://daggerheart-loot.pages.dev/), which
   # also runs the link-card worker; GitHub Pages, the old host, gets a mirror of
   # the same files whose root forwards there (docs/specs/META.md section 9,
   # "The old host"). The site's host goes live and is checked first, so a
@@ -408,10 +482,12 @@ jobs:
   #
   # The fast path, about 2 min: re-run only the `deploy` job of the newest
   # green `main` run before the bad one (`gh run rerun <run id> --job <deploy
-  # job id>`); its `needs` stay green. Use it only when that run is the newest
-  # green run before the bad deploy, and push the revert commit after it: the
-  # next push publishes its own tree, and an older run's re-run puts an older
-  # tree live.
+  # job id>`); its `needs` stay green, and it publishes that run's own `site`
+  # artifact, which GitHub keeps 30 days (past that, use the revert). A run
+  # from before the `site` job builds again. Use it only when that run is the
+  # newest green run before the bad deploy, and push the revert commit after
+  # it: the next push publishes its own tree, and an older run's re-run puts
+  # an older tree live.
   #
   # A revert of the move to Cloudflare Pages itself (a defect of the new host,
   # or a Cloudflare outage) is two commits, and never a `gh run rerun` of a
@@ -419,8 +495,9 @@ jobs:
   # deployment made before it: the old worker sends every path to the old
   # host, and the old host's root forwards back. The first commit reverts the
   # landing commit, sets `if: false` on the Cloudflare steps of the restored
-  # `deploy` (three: the `npm ci` in `preview/`, the deploy and its check) and
-  # deletes the restored Telegram refresher workflow again; its run publishes
+  # `deploy` (each step that runs in `preview/`, and each check of the site's
+  # host) and deletes the restored Telegram refresher workflow again; its run
+  # publishes
   # the full app to GitHub Pages. After that run is green and GitHub Pages'
   # `max-age=600` has passed, a second commit removes `if: false`. After the
   # second commit a record link handed out from the new host opens the old
@@ -442,14 +519,14 @@ jobs:
   #
   # reads their content at the last commit before the deletion; restoring them
   # as the live site means reversing back through the cut-over as a deliberate
-  # batch (re-adding the files, re-pointing this workflow's collect step,
+  # batch (re-adding the files, re-pointing the collect step of `site`,
   # reviving the suites that tested them), not a single revert.
   #
   # GitHub Pages is set to "GitHub Actions" (build_type: workflow), so this
   # job is what publishes the mirror - nothing else does. Keep GitHub Pages on.
   # ---------------------------------------------------------------------------
   deploy:
-    needs: [changes, check, audit, secrets, browser, db, e2e, migrate-prod]
+    needs: [changes, check, audit, secrets, browser, db, e2e, site, migrate-prod]
     # A skipped `e2e` passes and a failed one blocks. A push to main deploys;
     # so does the owner's dispatch on main with `skip_e2e`, the escape hatch
     # for a test project that is down (.claude/README.md, "Supabase
@@ -471,74 +548,58 @@ jobs:
       name: github-pages
       url: https://daggerheart-loot.pages.dev/
     steps:
-      - uses: actions/checkout@v5
+      # `deploy-replay` runs the steps up to `Deploy the site's host` on every
+      # run outside `main`; tests/derived.js keeps the two equal.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
 
-      # The published bytes are built here rather than handed over from the
-      # check job, so this job reads on its own. The build is deterministic
-      # from the commit, and deploy already needs the jobs that proved it -
-      # so reverting the offending commit (see the revert note above) is
-      # still the whole recovery procedure, not a multi-file patch.
-      - uses: actions/setup-node@v5
+      # No npm cache: this job restores nothing that another job wrote.
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
-          cache: npm
 
-      - run: npm ci
+      # Untrusted input: `site` ran the build dependencies' code. It stays
+      # under the runner's temp directory, so it replaces no file of the
+      # checkout that this job runs or installs from.
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
 
-      # The one configured build: sign-in is on only where both values are
-      # set. Actions variables, not secrets - the publishable key ships in
-      # every page; row level security is what guards the data.
-      - name: Build
-        run: npm run build
-        env:
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
-          # The preview host's origin: the copied item, list, print and table
-          # links go through it (docs/specs/CONTRACTS.md section 5).
-          VITE_PREVIEW_BASE: https://daggerheart-loot.pages.dev
+      - name: Unpack the site
+        run: tar -xf "$RUNNER_TEMP/site/site.tar" -C "$RUNNER_TEMP/site" _site _old
 
-      # `check:built` measures the unconfigured build; this is the bundle that
-      # ships, with the account client's chunk in it.
-      - name: Bundle size budget (the shipped, configured build)
-        run: npm run budget
+      # The Worker imports app/src/lib, which imports @orama/stemmers.
+      - name: Install what the Worker imports
+        run: npm ci --ignore-scripts
 
-      - name: The shipped bundle carries no fake cloud
-        run: node tools/no-fake-in-prod.mjs --configured
+      - name: Install the site host's deploy tool
+        working-directory: preview
+        run: npm ci --ignore-scripts
 
-      # tools/collect-site.sh holds the published list, the guard and the old
-      # host's assembly; `deploy-replay` runs these steps on every run outside
-      # `main`.
-      - name: Collect what the site is made of
-        run: bash tools/collect-site.sh collect
+      # A link could publish a file of the runner, and a host control file
+      # would replace the Worker or its routes.
+      - name: Put the site beside the Worker
+        working-directory: preview
+        run: |
+          links=$(find "$RUNNER_TEMP/site/_site" "$RUNNER_TEMP/site/_old" -type l)
+          if [ -n "$links" ]; then echo "::error::the site artifact holds a symbolic link"; exit 1; fi
+          for f in _worker.js _routes.json _headers _redirects; do
+            if [ -e "$RUNNER_TEMP/site/_site/$f" ]; then echo "::error::the site artifact holds $f"; exit 1; fi
+          done
+          cp -r "$RUNNER_TEMP/site/_site/." public/
 
-      - name: Nothing private slipped in, and nothing public left out
-        run: bash tools/collect-site.sh guard
-
-      # The same content assertions tools/check-site.mjs makes against the
-      # live URL after the deploy, run here first against the local copy -
-      # one array of checks (tools/check-site.lib.mjs) driving both a
-      # filesystem reader here and a fetch reader below, rather than this
-      # step's own hand-written greps drifting from that file's checks the
-      # way they used to.
-      - name: The published content is what tools/check-site.mjs expects
-        run: node tools/check-site.mjs --dir _site
-
-      - name: Assemble the old host
-        run: bash tools/collect-site.sh old-host
-      - name: The old host's content is what tools/check-site.mjs expects
-        run: node tools/check-site.mjs --mirror --dir _old
+      - name: The Worker bundles
+        working-directory: preview
+        run: node node_modules/wrangler/bin/wrangler.js pages functions build --build-output-directory public --outdir "$RUNNER_TEMP/worker"
 
       # The site's host goes live first, after migrate-prod has added the card
       # reads; a Cloudflare failure stops the job before the old host forwards
       # (.claude/README.md, "Preview host", "The CI deploy").
-      - name: Install the site host's deploy tool
-        working-directory: preview
-        run: npm ci
       - name: Deploy the site's host
         working-directory: preview
-        run: |
-          cp -r ../_site/. public/
-          npx wrangler pages deploy public --project-name daggerheart-loot --branch main
+        run: node node_modules/wrangler/bin/wrangler.js pages deploy public --project-name daggerheart-loot --branch main
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -547,15 +608,15 @@ jobs:
       - name: The link cards answer correctly
         run: node tools/check-site.mjs --preview https://daggerheart-loot.pages.dev/
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       # One artifact name per attempt, so a re-run of a failed deploy finds one
       # artifact (run 49816828091 refused its re-run: "Multiple artifacts named "github-pages"").
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           name: github-pages-${{ github.run_attempt }}
-          path: _old
+          path: ${{ runner.temp }}/site/_old
       - id: pages
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
 

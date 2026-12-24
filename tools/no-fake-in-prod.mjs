@@ -6,9 +6,9 @@
  * checks nothing. `dist/` must not hold the seed's mail domain either: the
  * seed can reach a bundle without the module that carries the marker. Run
  * by `npm run check:built` and CI's `check` job, after both builds. CI's
- * `deploy` and `deploy-replay` run it with `--configured`: the marker and the
- * seed domain in `dist/` only, because the configured build carries the
- * account chunk by design and those jobs build no `dist-test/`.
+ * `site` runs it with `--configured`: the marker and the seed domain in
+ * `dist/` only, because the configured build carries the account chunk by
+ * design and that job builds no `dist-test/`.
  * docs/specs/COVERAGE.md, "Test layers". */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';

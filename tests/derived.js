@@ -2034,6 +2034,7 @@ if (deployNeeds) {
   ok(names.includes('browser'), 'deploy.needs: browser is missing');
   ok(names.includes('db'), 'deploy.needs: db is missing');
   ok(names.includes('e2e'), 'deploy.needs: e2e is missing');
+  ok(names.includes('site'), 'deploy.needs: site is missing');
   ok(names.includes('migrate-prod'), 'deploy.needs: migrate-prod is missing');
 
   /* deploy's `!cancelled()` lets a skipped need through, so only the job
@@ -2061,7 +2062,7 @@ if (deployNeeds) {
 }
 
 /* Migrations reach the hosted projects from CI: `migrate-test` before the
-   E2E, `migrate-prod` before the deploy build, and a `skip_e2e` dispatch
+   E2E, `migrate-prod` before the deploy, and a `skip_e2e` dispatch
    refuses a migration production has not received. The steps of a job, in
    order, split at the `- ` of each step. */
 function stepsOf(job) {
@@ -2100,7 +2101,7 @@ ok(
 
 /* The production string lives in the Environment `production`, limited to
    `main` (docs/DECISIONS.md, 2026-09-25): only a job that declares it may
-   read the secret, and `deploy` builds only after `migrate-prod`. */
+   read the secret, and `deploy` publishes only after `migrate-prod`. */
 const migrateProdJob = jobOf('migrate-prod');
 ok(migrateProdJob, 'migrate-prod: the job is missing from ci.yml');
 const migrateProdNeeds =
@@ -2131,15 +2132,116 @@ ok(
   'migrate-prod: pending-check, then migrate-prod (order)'
 );
 ok(
-  stepIndex(stepsOf(deploy), function (step) {
-    return /^ {8}run:\s*npm run build\s*$/m.test(step);
-  }) >= 0,
-  'deploy: no npm run build step'
-);
-ok(
   workflow.indexOf('applied-check.mjs') < 0,
   'ci.yml: applied-check.mjs is gone; the database is the applied record'
 );
+
+/** A job body or a step without its comment lines and blank lines. */
+function normal(text) {
+  return text
+    .split(/\r?\n/)
+    .filter(function (line) {
+      return !/^\s*#/.test(line) && line.trim() !== '';
+    })
+    .map(function (line) {
+      return line.trimEnd();
+    })
+    .join('\n');
+}
+
+/* `site` builds what `deploy` publishes, and `deploy` holds the Cloudflare
+   token, so no code of a build dependency runs beside it (docs/decisions/,
+   2026-12-24, "The deploy job publishes a site that another job built"). */
+{
+  const siteJob = jobOf('site');
+  ok(siteJob, 'site: the job is missing from ci.yml');
+  const site = siteJob ? normal(siteJob[1]) : '';
+  const publish = deploy ? normal(deploy[1]) : '';
+  const build = /^ {8}run:\s*npm run build\b/m;
+  ok(build.test(site), 'site: no npm run build step');
+  ok(
+    !/\b(npm run|vite)\b|collect-site\.sh/.test(publish),
+    'deploy: the job builds; only site builds the published bytes'
+  );
+  ok(
+    /node tools\/check-site\.mjs --dir _site$/m.test(site) &&
+      /node tools\/check-site\.mjs --mirror --dir _old$/m.test(site),
+    'site: the job must run both check-site --dir commands'
+  );
+  ok(!/\bsecrets\b/.test(site), 'site: the job must read no secret');
+  ['environment', 'permissions', 'if', 'continue-on-error'].forEach(function (key) {
+    ok(
+      !new RegExp('^ {4}' + key + ':', 'm').test(site),
+      'site: the job must declare no ' + key
+    );
+  });
+  ok(!/^ +continue-on-error:/m.test(site), 'site: no step may continue on error');
+  ok(
+    /^ {6}- run:\s*npm ci --ignore-scripts$/m.test(site) &&
+      !/npm ci(?! --ignore-scripts)/.test(site),
+    'site: the install must run no script'
+  );
+
+  const siteUpload = stepsOf(siteJob).filter((step) =>
+    /^uses:\s*actions\/upload-artifact@/.test(step)
+  );
+  ok(
+    siteUpload.length === 1 &&
+      /^ {10}name:\s*site\s*$/m.test(siteUpload[0]) &&
+      /^ {10}overwrite:\s*true\s*$/m.test(siteUpload[0]),
+    'site: it must upload one artifact named site with overwrite: true, so a re-run of deploy finds it'
+  );
+  const download = stepsOf(deploy).filter((step) =>
+    /^uses:\s*actions\/download-artifact@/.test(step)
+  );
+  ok(
+    download.length === 1 &&
+      /^ {10}name:\s*site\s*$/m.test(download[0]) &&
+      /^ {10}path:\s*\$\{\{ runner\.temp \}\}\/site\s*$/m.test(download[0]),
+    'deploy: it must download the artifact site into ${{ runner.temp }}/site, outside the checkout'
+  );
+  const tars = publish
+    .split('\n')
+    .filter((line) => /\btar\b/.test(line.replace(/site\.tar/g, '')));
+  ok(
+    tars.length > 0 && tars.every((line) => /\s-C "\$RUNNER_TEMP\/[^"]*"/.test(line)),
+    'deploy: every tar must unpack under $RUNNER_TEMP; the artifact is untrusted input'
+  );
+  const put = stepsOf(deploy).find(
+    (step) => step.indexOf('public/') >= 0 && /\bcp\b/.test(step)
+  );
+  const putAt = put ? put.indexOf('cp -r') : -1;
+  ok(
+    putAt >= 0 &&
+      put
+        .slice(0, putAt)
+        .indexOf('"$RUNNER_TEMP/site/_site" "$RUNNER_TEMP/site/_old" -type l') >= 0 &&
+      put.slice(0, putAt).indexOf('_worker.js _routes.json _headers _redirects') >= 0,
+    'deploy: a symbolic link or a host control file in the artifact must stop the job before the copy'
+  );
+
+  const pagesName = 'github-pages-${{ github.run_attempt }}';
+  const pagesUpload = stepsOf(deploy).find(
+    (step) => step.indexOf('upload-pages-artifact@') >= 0
+  );
+  const pagesDeploy = stepsOf(deploy).find((step) => step.indexOf('deploy-pages@') >= 0);
+  ok(
+    pagesUpload &&
+      pagesDeploy &&
+      pagesUpload.indexOf('name: ' + pagesName) >= 0 &&
+      pagesDeploy.indexOf('artifact_name: ' + pagesName) >= 0,
+    'deploy: the Pages upload and deploy must name one artifact per attempt, ' + pagesName
+  );
+  ['site', 'deploy', 'deploy-replay'].forEach(function (name) {
+    const checkouts = stepsOf(jobOf(name)).filter((step) =>
+      /^uses:\s*actions\/checkout@/.test(step)
+    );
+    ok(
+      checkouts.length === 1 && /^ {10}persist-credentials:\s*false\s*$/m.test(checkouts[0]),
+      name + ': the checkout must set persist-credentials: false'
+    );
+  });
+}
 
 /* `deploy-replay` is `deploy` before its first secret, on every run outside
    `main` (docs/decisions/, 2026-10-29, "A run outside main replays the
@@ -2147,17 +2249,6 @@ ok(
 {
   const replay = jobOf('deploy-replay');
   ok(replay, 'deploy-replay: the job is missing from ci.yml');
-  const normal = function (step) {
-    return step
-      .split(/\r?\n/)
-      .filter(function (line) {
-        return !/^\s*#/.test(line) && line.trim() !== '';
-      })
-      .map(function (line) {
-        return line.trimEnd();
-      })
-      .join('\n');
-  };
   const deploySteps = stepsOf(deploy).map(normal);
   const cut = deploySteps.findIndex(function (step) {
     return /\bsecrets\b/.test(step);
@@ -2194,11 +2285,7 @@ ok(
     replay && /^ {4}if:\s*\$\{\{ github\.ref != 'refs\/heads\/main' \}\}\s*$/m.test(replay[1]),
     "deploy-replay: its job-level if: must be exactly ${{ github.ref != 'refs/heads/main' }}"
   );
-  ok(
-    body.indexOf('node tools/check-site.mjs --dir _site') >= 0 &&
-      body.indexOf('node tools/check-site.mjs --mirror --dir _old') >= 0,
-    'deploy-replay: the job must run both check-site --dir commands'
-  );
+  ok(/^ {4}needs:\s*\[site\]$/m.test(body), 'deploy-replay: the job must need site only');
 }
 
 /** The jobs of a workflow text, one `{ name, body }` per job under `jobs:`. */
@@ -2214,25 +2301,41 @@ function jobsOf(code) {
   return out;
 }
 
-/** True when a job body declares the `production` Environment, in the short
- * form (quoted or not) or the long form, with `name:` on any line of the
- * block; either form gets the Environment's secrets. */
-function isProductionJob(body) {
-  if (/^ {4}environment:\s*(['"]?)production\1\s*$/m.test(body)) return true;
+/** True when a job body declares the Environment `name`, in the short form
+ * (quoted or not) or the long form, with `name:` on any line of the block;
+ * either form gets the Environment's secrets. */
+function declaresEnvironment(body, name) {
+  const short = new RegExp('^ {4}environment:\\s*([\'"]?)' + name + '\\1\\s*$', 'm');
+  if (short.test(body)) return true;
   const block = /^ {4}environment:\s*\r?\n((?: {6}.*(?:\r?\n|$))*)/m.exec(body);
-  return !!block && /^ {6}name:\s*(['"]?)production\1\s*$/m.test(block[1]);
+  return (
+    !!block && new RegExp('^ {6}name:\\s*([\'"]?)' + name + '\\1\\s*$', 'm').test(block[1])
+  );
+}
+
+/* The two Environments that hold a secret, and the secrets of each. */
+const ENVIRONMENT_SECRETS = {
+  production: ['SUPABASE_DB_URL_PROD', 'SUPABASE_USAGE_TOKEN_PROD'],
+  'github-pages': ['CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_ACCOUNT_ID']
+};
+
+/** True when a job body declares an Environment that holds a secret. */
+function holdsSecretEnvironment(body) {
+  return Object.keys(ENVIRONMENT_SECRETS).some((name) => declaresEnvironment(body, name));
 }
 
 /** The names of the jobs in `text` that read the secret named `secret`
- * without declaring `environment: production`. */
-function prodSecretOutsideEnvironment(text, secret) {
+ * without declaring the Environment `environment`. */
+function secretOutsideEnvironment(text, secret, environment) {
   // A comment may name the secret; only a YAML line can read it.
   const code = text.replace(/^\s*#.*$/gm, '');
   const jobsAt = code.search(/^jobs:\s*$/m);
   if (jobsAt < 0) return code.indexOf(secret) >= 0 ? ['(no jobs)'] : [];
   if (code.slice(0, jobsAt).indexOf(secret) >= 0) return ['(workflow level)'];
   return jobsOf(code)
-    .filter((job) => job.body.indexOf(secret) >= 0 && !isProductionJob(job.body))
+    .filter(
+      (job) => job.body.indexOf(secret) >= 0 && !declaresEnvironment(job.body, environment)
+    )
     .map((job) => job.name);
 }
 
@@ -2337,7 +2440,7 @@ function usesOf(body) {
    `# v<major>` comment moves with it. */
 const ciTags = new Map();
 jobsOf(workflow)
-  .filter((job) => !isProductionJob(job.body))
+  .filter((job) => !holdsSecretEnvironment(job.body))
   .forEach(function (job) {
     usesOf(job.body)
       .filter((u) => /^v\d+$/.test(u.ref))
@@ -2355,11 +2458,12 @@ ok(
   "ci.yml db: the install must run no script, the Linux proof of the production jobs' install"
 );
 
-/* Both production secrets, in every workflow file: only a job that
-   declares environment: production reads them. A production job runs no
-   install script and pins each action by its full commit sha
-   (docs/decisions/, 2026-10-22, "A job with a production secret runs no
-   install script and pins its actions"). */
+/* The secrets of both Environments, in every workflow file: only a job that
+   declares the Environment reads them. Such a job runs no install script and
+   pins each action by its full commit sha (docs/decisions/, 2026-10-22, "A
+   job with a production secret runs no install script and pins its
+   actions"; 2026-12-24, "The deploy job publishes a site that another job
+   built"). */
 const workflowsDir = path.join(ROOT, '.github', 'workflows');
 fs.readdirSync(workflowsDir)
   .filter((name) => /\.ya?ml$/.test(name))
@@ -2367,7 +2471,7 @@ fs.readdirSync(workflowsDir)
   .forEach(function (name) {
     const text = fs.readFileSync(path.join(workflowsDir, name), 'utf8');
     jobsOf(text)
-      .filter((job) => isProductionJob(job.body))
+      .filter((job) => holdsSecretEnvironment(job.body))
       .forEach(function (job) {
         const where = name + ' ' + job.name + ': ';
         usesOf(job.body).forEach(function (u) {
@@ -2375,7 +2479,7 @@ fs.readdirSync(workflowsDir)
             /^[0-9a-f]{40}$/.test(u.ref),
             where +
               u.uses +
-              ' is not pinned by a full commit sha; the job holds a production secret'
+              " is not pinned by a full commit sha; the job holds an Environment's secret"
           );
           const tags = ciTags.get(u.action);
           const want = tags ? [...tags].sort().join(', ') : 'a # v<major> comment';
@@ -2397,27 +2501,31 @@ fs.readdirSync(workflowsDir)
           .filter((line) => /\bnpm\b.*\b(ci|install|i)\b|\bnpx\b/.test(line))
           .forEach(function (line) {
             if (/\bnpx\b/.test(line)) {
-              ok(false, where + "npx runs a package's scripts beside a production secret");
+              ok(false, where + "npx runs a package's scripts beside an Environment's secret");
               return;
             }
             ok(
               /--ignore-scripts\b/.test(line),
               where +
-                'npm installs run install scripts beside a production secret; add --ignore-scripts'
+                "npm installs run install scripts beside an Environment's secret; add --ignore-scripts"
             );
           });
       });
-    ['SUPABASE_DB_URL_PROD', 'SUPABASE_USAGE_TOKEN_PROD'].forEach(function (secret) {
-      const bad = prodSecretOutsideEnvironment(text, secret);
-      ok(
-        bad.length === 0,
-        name +
-          ': ' +
-          secret +
-          ' is read outside a job that declares environment: production (' +
-          bad.join(', ') +
-          ')'
-      );
+    Object.entries(ENVIRONMENT_SECRETS).forEach(function ([environment, secrets]) {
+      secrets.forEach(function (secret) {
+        const bad = secretOutsideEnvironment(text, secret, environment);
+        ok(
+          bad.length === 0,
+          name +
+            ': ' +
+            secret +
+            ' is read outside a job that declares environment: ' +
+            environment +
+            ' (' +
+            bad.join(', ') +
+            ')'
+        );
+      });
     });
   });
 

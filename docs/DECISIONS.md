@@ -14,6 +14,10 @@ deleted.
 
 ## Index
 
+- 2026-12-24 - [A production restore deletes again the accounts deleted since the backup](decisions/2026-12-24-a-production-restore-deletes-again-the-accounts-deleted-since.md)
+- 2026-12-24 - [Dependencies move in a monthly batch, at least 7 days old](decisions/2026-12-24-dependencies-move-in-a-monthly-batch-at-least-7.md)
+- 2026-12-24 - [The deploy job publishes a site that another job built](decisions/2026-12-24-the-deploy-job-publishes-a-site-that-another-job.md)
+- 2026-12-24 - [The old host's mirror has no end date](decisions/2026-12-24-the-old-hosts-mirror-has-no-end-date.md)
 - 2026-12-23 - [A print set has no delete: it ends 90 days after its last open](decisions/2026-12-23-a-print-set-has-no-delete.md)
 - 2026-12-23 - [data.js stays one line](decisions/2026-12-23-data-js-stays-one-line.md)
 - 2026-12-23 - [Mighty Treasures loot carries the tier its book prints](decisions/2026-12-23-mighty-treasures-loot-carries-the-printed-tier.md) - superseded in part
@@ -121,7 +125,7 @@ deleted.
 - 2026-10-22 - [A bulk delete of own items goes in chunks of 50](decisions/2026-10-22-a-bulk-delete-of-own-items-goes-in-chunks-of-50.md)
 - 2026-10-22 - [A bulk delete of own items is one invoker call](decisions/2026-10-22-a-bulk-delete-of-own-items-is-one-invoker-call.md) - superseded in part
 - 2026-10-22 - [A deleted item's id may be taken again by another account](decisions/2026-10-22-a-deleted-items-id-may-be-taken-again.md)
-- 2026-10-22 - [A job with a production secret runs no install script and pins its actions](decisions/2026-10-22-a-job-with-a-production-secret-runs-no-install-script.md)
+- 2026-10-22 - [A job with a production secret runs no install script and pins its actions](decisions/2026-10-22-a-job-with-a-production-secret-runs-no-install-script.md) - superseded in part
 - 2026-10-22 - [A picker's list opens above its field when the visible window has more room](decisions/2026-10-22-a-pickers-list-opens-above-its-field-when-the.md)
 - 2026-10-22 - [A push is judged per file like a script write, and only as one plain command](decisions/2026-10-22-a-push-is-judged-per-file-like-a.md)
 - 2026-10-22 - [A Save to my items copy leaves out its original's set](decisions/2026-10-22-a-save-to-my-items-copy-leaves-out-its.md)

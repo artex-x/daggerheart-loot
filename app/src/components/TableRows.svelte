@@ -255,7 +255,7 @@
      not know how a control was reached. This rule keeps the ring inside and
      keyboard-only. */
   .selbox:has(:focus-visible) {
-    outline: 2px solid var(--gold);
+    outline: var(--focus-ring);
     outline-offset: -3px;
     border-radius: 8px;
   }
@@ -275,7 +275,7 @@
 
   .row.flash,
   .tilewrap.flash {
-    outline: 2px solid var(--gold);
+    outline: var(--focus-ring);
     outline-offset: 2px;
     border-radius: var(--r-sm);
   }

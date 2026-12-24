@@ -1,6 +1,6 @@
 # 2026-12-17 - A second failed chunk load says a new version is out
 
-- Task: `global-review` (planner, 2026-12-17; findings fe-1, fe-4, perf-4, perf-8 and the `sw.js` hand-off; perf-4 by the owner question Q-B4-1, option A taken with no answer).
+- Task: `global-review` (planner, 2026-12-17; a tab left open across a deploy lost its code chunks, one failed load of the account client held for the whole visit, the client loaded for readers with no session, a hidden tab polled, and the `sw.js` hand-off; the owner did not answer the question on the client load, so the recommended option was taken).
 - Amends "The account client loads after first paint; a provider redirect settles before mount" (2026-09-24): a reader with no stored session and no provider return does not load the client until a call needs it or another tab writes the key.
 - Context: a tab left open across a deploy asks for chunk files the deploy removed; each place said «Повторить», which could not succeed, and a failed account client stayed failed for the page's life.
 - Decision: `AppState.chunk` is the one loader of a lazy chunk. A failure counts only while the page port reports a connection; the second counted failure in a page load sets `AppState.stale`, and the place says «Вышла новая версия - обновите страницу.» with «Обновить страницу»: in its own line on the crop field and the import panel, as an action toast for the downloads, the zip and the account client. The press asks the editor's leave question, then reloads (`docs/specs/FEATURES.md`, "Chrome").

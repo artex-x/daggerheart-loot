@@ -516,7 +516,7 @@
                 {app}
                 list={l}
                 href={app.href(storedListHash(l.id))}
-                items={knownItems(l, index?.byId)}
+                items={knownItems(l, index.byId)}
                 edited={agoText(l.updated, app.now, app.lang, t)}
                 inbox={waiting(l.id)}
                 picked={sel.has(l.id)}

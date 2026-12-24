@@ -1,6 +1,6 @@
 # 2026-12-16 - A session end holds the unsent edits for the same user
 
-- Task: `global-review` (planner default, accepted by the plan review, 2026-12-16; the close prompt while «Не сохранено» is the owner's D-uxa2 A).
+- Task: `global-review` (planner default, accepted by the plan review, 2026-12-16; the close prompt while «Не сохранено» is the owner's choice).
 - Decision: a session end that this tab did not start (not `AppState.signOut()` nor `deleteAccount()`) holds the buffered writes (`CloudLists.unsent()`) and a dirty editor's draft for that user in `AppState.held`, says «Сессия закончилась - войдите, чтобы сохранить изменения.», and keeps an account list's page. The same user's sign-in sends the writes after the account's first read (`CloudLists.resend`); another user's drops them (`docs/specs/FEATURES.md`, "Account and browser lists", "Homebrew").
 - Decision: in this tab the held edits cross the provider redirect in the existing return record `dhloot.auth.return` as `held`, read back by `readHeld` (`docs/specs/STATE.md`).
 - Rejected: memory only (sign-in is a provider redirect, so the plate's «Войти» leaves the page and its promise would be false in this tab); `localStorage` (a held edit would outlive the tab and reach a later session or another reader).
