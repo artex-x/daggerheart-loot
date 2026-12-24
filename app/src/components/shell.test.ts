@@ -8,6 +8,7 @@ import userEvent from '@testing-library/user-event';
 import { createRawSnippet, tick } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
+import '../test/pages.js';
 import Shell from './Shell.svelte';
 import Toast from './Toast.svelte';
 import { expectNoA11yViolations } from '../test/a11y.js';

@@ -66,7 +66,7 @@ export interface StoragePort {
   remove(key: string): void;
   /**
    * Another tab wrote to a key, or - `null` - this tab has reason to believe
-   * it might have missed one (R2). `AppState` listens: signed out it follows
+   * it might have missed one. `AppState` listens: signed out it follows
    * another tab's settings keys, and the `null` signal re-reads the account and
    * the open share link (`STATE.md`, "Two tabs"). `null` covers
    * `localStorage.clear()`, which fires a `storage` event with no key at all,
@@ -316,6 +316,9 @@ export interface PagePort {
   reload(): void;
   /** Whether the browser reports a connection. */
   online(): boolean;
+  /** Loads again each stylesheet of a lazy chunk that did not load, null for none. Vite asks
+   *  for a chunk's stylesheet once a page load, so a retry alone draws the page unstyled. */
+  lostStyles(): Promise<unknown> | null;
 }
 
 /**

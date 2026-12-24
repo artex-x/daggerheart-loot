@@ -8,6 +8,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
+import '../test/pages.js';
 import type { Loot } from '../lib/data.js';
 import { fakeData, fakeEnv, memoryRouter } from '../ports/index.js';
 import { fakeCloud } from '../ports/fake-cloud.js';

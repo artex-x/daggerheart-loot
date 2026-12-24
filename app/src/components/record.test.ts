@@ -13,6 +13,7 @@ import userEvent from '@testing-library/user-event';
 import { createRawSnippet, tick } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
+import '../test/pages.js';
 import RecordCard from './RecordCard.svelte';
 import RecordModal from './RecordModal.svelte';
 import { fakeCloud } from '../ports/fake-cloud.js';
@@ -30,6 +31,7 @@ import {
   noData
 } from '../ports/index.js';
 import type { CloudPort, Env } from '../ports/index.js';
+import type { Lang } from '../lib/types.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
 import { readList } from '../test/accountList.js';
 import { listOf, seedWith } from '../test/seed.js';
@@ -2279,7 +2281,7 @@ describe('the relation lines and the Core tag by card variant', () => {
     SEED.homebrew.gm3.items.map((i) => recordOf(i.key, i.content, null)),
     []
   );
-  const card = (id: string, variant: 'full' | 'face', dossier = false) => {
+  const card = (id: string, variant: 'full' | 'face', dossier = false, lang: Lang = 'ru') => {
     const it = index.byId.get(id);
     if (!it) throw new Error(`The index lacks ${id}. Seed or name a record it holds`);
     return render(RecordCard, {
@@ -2288,13 +2290,15 @@ describe('the relation lines and the Core tag by card variant', () => {
         dossier,
         it,
         index,
-        lang: 'ru',
+        lang,
         artBroken: false,
         onartfail: () => {},
         onopen: () => {}
       }
     }).container;
   };
+  const chips = (c: HTMLElement): string[] =>
+    [...c.querySelectorAll('.eqstats span')].map((s) => s.textContent);
   const srcTags = (c: HTMLElement): string[] =>
     [...c.querySelectorAll('.card-meta .badge.src')].map((b) => b.textContent.trim());
 
@@ -2332,6 +2336,34 @@ describe('the relation lines and the Core tag by card variant', () => {
       expect(set.querySelector('.set-bonus')).not.toBeNull();
     }
   );
+
+  it.each([
+    ['mt13', 'Ранг 4', 'Tier 4'],
+    ['voa1_t1b', 'Ранг 1', 'Tier 1']
+  ])('draws the numeric tier of %s as a chip on the full card only', async (id, ru, en) => {
+    const c = card(id, 'full');
+    expect(chips(c)).toEqual([ru]);
+    await expectNoA11yViolations(c);
+    cleanup();
+    expect(chips(card(id, 'full', false, 'en'))).toEqual([en]);
+    cleanup();
+    expect(card(id, 'face').querySelector('.eqstats')).toBeNull();
+  });
+
+  it.each(['voa2_a1', 'ci1'])('draws no chip on the full card of %s', (id) => {
+    expect(card(id, 'full').querySelector('.eqstats')).toBeNull();
+  });
+
+  it('draws the chip after the path line on the record page', async () => {
+    const { container } = render(App, {
+      env: fakeEnv({ router: memoryRouter('#/i/mt13'), data: fakeData(readLoot()) })
+    });
+    const row = container.querySelector('.eqstats') as HTMLElement;
+    expect(chips(container)).toEqual(['Ранг 4']);
+    const sub = container.querySelector('.card-sub') as HTMLElement;
+    expect(sub.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    await expectNoA11yViolations(container);
+  });
 
   it("keeps a homebrew badge on its name's line with a no-break space before it", () => {
     const badge = card('ci1', 'full').querySelector('.craft .badge.hb');

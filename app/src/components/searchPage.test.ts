@@ -11,14 +11,21 @@ import userEvent from '@testing-library/user-event';
 import { tick } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
+import '../test/pages.js';
 import { fakeEnv, fakeData, fakeViewport, memoryRouter, noData } from '../ports/index.js';
 import type { Env } from '../ports/index.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
 import { readLoot } from '../test/loot.js';
 import { buildIndex, type Loot } from '../lib/data.js';
 import { dict } from '../lib/dict.js';
-import { hayFor, parseQuery, rankHits, statLineFor } from '../lib/search.js';
+import type * as Search from '../lib/search.js';
+import { hayFor, parseQuery, rankHits, statLineFor, warmHay } from '../lib/search.js';
 import type { Record_ } from '../lib/types.js';
+
+vi.mock('../lib/search.js', async (importOriginal) => {
+  const actual = await importOriginal<typeof Search>();
+  return { ...actual, warmHay: vi.fn(actual.warmHay) };
+});
 
 afterEach(cleanup);
 
@@ -526,5 +533,39 @@ describe('axe', () => {
   it('has no violations at 360 px on arrival', async () => {
     const { container } = render(App, { env: at({ viewport: fakeViewport('narrow') }) });
     await expectNoA11yViolations(container);
+  });
+});
+
+describe('the search cache', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('folds the whole catalog in steps before the first key', () => {
+    vi.useFakeTimers();
+    vi.mocked(warmHay).mockClear();
+    render(App, {
+      env: fakeEnv({ router: memoryRouter('#/search'), data: fakeData(readLoot()) })
+    });
+    expect(warmHay).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(2000);
+    const calls = vi.mocked(warmHay).mock.calls;
+    const list = calls[0]![0];
+    expect(calls).toHaveLength(Math.ceil(list.length / 100));
+    expect(vi.mocked(warmHay).mock.results.at(-1)?.value).toBe(list.length);
+  });
+
+  it('stops the warm-up when the page leaves', () => {
+    vi.useFakeTimers();
+    vi.mocked(warmHay).mockClear();
+    const { unmount } = render(App, {
+      env: fakeEnv({ router: memoryRouter('#/search'), data: fakeData(readLoot()) })
+    });
+    vi.advanceTimersByTime(200);
+    const ran = vi.mocked(warmHay).mock.calls.length;
+    expect(ran).toBeGreaterThan(0);
+    unmount();
+    vi.advanceTimersByTime(2000);
+    expect(warmHay).toHaveBeenCalledTimes(ran);
   });
 });

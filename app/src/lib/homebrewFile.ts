@@ -226,15 +226,6 @@ export interface HomebrewImported {
   items_updated: number;
   items_skipped: number;
 }
-export const IMPORTED_KEYS = [
-  'books_created',
-  'cards_created',
-  'cards_updated',
-  'cards_skipped',
-  'items_created',
-  'items_updated',
-  'items_skipped'
-] as const;
 
 /* ---------- the parse ---------- */
 

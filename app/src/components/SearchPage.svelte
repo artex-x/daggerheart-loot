@@ -26,7 +26,7 @@
   import type { FacetRow } from '../lib/facets.js';
   import type { FilterState } from '../lib/filters.js';
   import { kindGlyph } from '../lib/label.js';
-  import { hayFor, parseQuery, rankHits, statLineFor } from '../lib/search.js';
+  import { hayFor, parseQuery, rankHits, statLineFor, warmHay } from '../lib/search.js';
   import { plural } from '../lib/plural.js';
   import { KINDS } from '../lib/types.js';
   import type { Dict } from '../lib/dict.js';
@@ -42,6 +42,9 @@
 
   /* The results a page draws at most; the count line says the rest. */
   const CAP = 300;
+  /* The warm-up of the search cache: its wait after the draw, and the records of one task. */
+  const WARM_AFTER_MS = 200;
+  const WARM_STEP = 100;
 
   const KIND_LABEL: Record<Kind, keyof Dict> = {
     item: 'fItems',
@@ -67,6 +70,22 @@
   const terms = $derived(parseQuery(q));
   const statLine = $derived(statLineFor(app.lang, t));
   const hay = $derived(hayFor(statLine));
+  /* The first key pays for folding the whole catalog, so the page folds it in short tasks
+     once it is drawn. */
+  $effect(() => {
+    const list = browse?.searchable;
+    const into = hay;
+    if (!list) return;
+    let at = 0;
+    const warm = (): void => {
+      at = warmHay(list, into, at, WARM_STEP);
+      if (at < list.length) timer = setTimeout(warm, 0);
+    };
+    let timer = setTimeout(warm, WARM_AFTER_MS);
+    return () => {
+      clearTimeout(timer);
+    };
+  });
   /* Ranked once over every kind, then filtered: the rank is per record, so the order is
      the order of ranking the filtered pool, and the count line can name the whole. */
   const all = $derived(

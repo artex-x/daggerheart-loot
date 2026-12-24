@@ -4,6 +4,7 @@ import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
+import '../test/pages.js';
 import { fakeCloud, type FakeCloudOptions } from '../ports/fake-cloud.js';
 import { LONG_APP_NAME, SEED } from '../ports/fake-cloud-seed.js';
 import { fakeEnv, memoryRouter, memoryStorage } from '../ports/index.js';

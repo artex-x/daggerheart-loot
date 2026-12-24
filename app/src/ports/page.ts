@@ -10,11 +10,28 @@ type PageWindow = Pick<Window, 'addEventListener' | 'removeEventListener'> & {
   top?: unknown;
   self?: unknown;
   document: Pick<Document, 'visibilityState' | 'addEventListener' | 'removeEventListener'>;
-  location: Pick<Location, 'reload'>;
+  location: Pick<Location, 'reload' | 'origin'>;
   navigator: Pick<Navigator, 'onLine'>;
 };
 
 export function browserPage(win: PageWindow = window): PagePort {
+  /* The app's own stylesheets that failed. Only the `error` event tells one from a link that
+     is in flight, disabled, or a browser extension's. */
+  const failed = new Set<HTMLLinkElement>();
+  win.document.addEventListener(
+    'error',
+    (e) => {
+      const link = e.target;
+      if (
+        link instanceof HTMLLinkElement &&
+        link.rel === 'stylesheet' &&
+        link.href.startsWith(win.location.origin + '/assets/')
+      ) {
+        failed.add(link);
+      }
+    },
+    true
+  );
   return {
     onHidden(fn) {
       const onVisibility = (): void => {
@@ -68,6 +85,29 @@ export function browserPage(win: PageWindow = window): PagePort {
     },
     online() {
       return win.navigator.onLine;
+    },
+    lostStyles() {
+      const lost = [...failed].filter((link) => link.isConnected);
+      if (!lost.length) return null;
+      return Promise.all(
+        lost.map(
+          (link) =>
+            new Promise<void>((resolve, reject) => {
+              const again = link.cloneNode() as HTMLLinkElement;
+              again.onload = () => {
+                /* Two calls at once make two copies: the first to load stays. */
+                (failed.delete(link) ? link : again).remove();
+                resolve();
+              };
+              again.onerror = () => {
+                failed.delete(again);
+                again.remove();
+                reject(new Error('The stylesheet did not load: ' + link.href));
+              };
+              link.after(again);
+            })
+        )
+      );
     }
   };
 }
@@ -100,6 +140,7 @@ export function fakePage({ framed = false }: { framed?: boolean } = {}): PagePor
       };
     },
     online: () => connected,
+    lostStyles: () => null,
     fireOffline() {
       connected = false;
     },

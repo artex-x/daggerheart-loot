@@ -177,8 +177,10 @@ across. «Вся база» has no first row: a visit starts with one random rec
   records carry no volume (owner, 2026-12-10); its 11 weapons and 4 armors keep their printed
   tier and stats and stand in the equipment tables too; it ships no rarity and no rule
   cards: the conditions the items bring are defined in their text. Its 13 items carry the
-  tier the book prints, which the draw, the print card, the price guess and the API read; no
-  badge, row or filter shows it (owner, 2026-12-04, 2026-12-09 and 2026-12-16;
+  tier the book prints, which the draw, the print card, the price guess and the API read; the
+  record's page and dialog show it as a chip; no row or filter does (owner, 2026-12-04,
+  2026-12-09, 2026-12-16 and 2026-12-23;
+  `docs/decisions/2026-12-23-the-item-page-shows-a-loot-records-numeric-tier.md`,
   `docs/decisions/2026-12-23-mighty-treasures-loot-carries-the-printed-tier.md`,
   `docs/decisions/2026-12-09-mighty-treasures-is-source-mt-one-pool-of-28-by-volume.md`,
   `docs/decisions/2026-12-10-mighty-treasures-is-one-flat-list-with-no-volume-sections.md`).
@@ -1775,7 +1777,10 @@ address kept, and no add-to-list control is drawn.
   once, the page's `h1` under the badge row, with the path line under it; in the
   dialog it is an `h2` with no path line and no «показать в таблице». The path line
   gives the source and the number, so the page's badge row draws neither; the dialog
-  draws both as badges. The action
+  draws both as badges. Loot with a numeric tier (Vault of Ages, Mighty Treasures, an
+  own item) shows it as one chip, «Ранг 3» / "Tier 3", in the row where equipment shows
+  its stats: on the page, in the dialog and in the editor's preview. A roll result, a row
+  and a tile do not (owner, 2026-12-23). The action
   row is the same at every width, in this order: «В список» / "Add to list" (the
   one gold primary, on a line of its own up to 760 px), «Поделиться», «Печать»,
   «Изменить» (the author only) and «Ещё». «Ещё» is a menu of «Скопировать текст»,
@@ -3384,16 +3389,24 @@ allow or refuse its access to the account.
   focused it is a gold plate pinned over the page's top-left corner, matching
   the live app rather than a gray chip that pushed the header down while
   focused.
-- **A tab older than the deploy.** A lazy chunk (the crop dialog, the homebrew import, the
-  zip of an import, the two downloads, the account client) that fails to load while the
-  browser reports a connection counts; a failure while offline does not, so the connection
+- **Pages out of the first load.** The account, connect, lists, list, homebrew and editor
+  pages and the print page load apart from the first visit. While one loads, its fixed
+  heading stands over «Загружаем...»; a list's address draws no heading until its name is
+  known. A failure says «Не получилось загрузить страницу.» / "Could not load the page."
+  with «Повторить», under «Список не загрузился» at a list's address. Once a reader is
+  signed in, both chunks load in the background, so the next page draws at once, also with
+  no connection; a failure there says nothing and does not count (below). A signed-out
+  reader loads a page only when it opens.
+- **A tab older than the deploy.** A lazy chunk (an account page, the crop dialog, the
+  homebrew import, the zip of an import, the two downloads, the account client) that fails
+  to load while the browser reports a connection counts; a failure while offline does not, so the connection
   line stays true. The first counted failure keeps the place's own line with «Повторить»
   (one failure can be a dropped connection). The second one in a page load says the code is
-  stale, most likely because a deploy removed the file: the crop field and the import panel
-  draw «Вышла новая версия - обновите страницу.» / "A new version is out - reload the page."
-  with «Обновить страницу» / "Reload the page" in the same place; the downloads, the zip and
+  stale, most likely because a deploy removed the file: the page, the crop field and the
+  import panel draw «Вышла новая версия - обновите страницу.» / "A new version is out -
+  reload the page." with «Обновить страницу» / "Reload the page" in the same place; the downloads, the zip and
   the account client say it as an action toast. The press asks the editor's leave question
-  as any navigation does, then reloads; the browser's own unsaved-changes prompts still ask
+  as any navigation does, and for a held draft its editor has not taken, then reloads; the browser's own unsaved-changes prompts still ask
   (`docs/decisions/2026-12-17-a-second-failed-chunk-load-says-a-new-version-is-out.md`).
   An account client that did not load signs nobody in and is read again on the next 45 s
   tick while the tab is in sight, when the tab is shown again and when the connection
@@ -3722,7 +3735,9 @@ Each rule keeps its number: a review cites it by number.
   the requests panel's slot on an account list's page, and an account list's
   address while the account or the list's entries are read (no heading: the
   list's name is the heading, as on `#/s/`). A failed `#/p/` read is the
-  primary kind: the error page «Набор не загрузился».
+  primary kind: the error page «Набор не загрузился». A lazy chunk (a page, the crop
+  dialog, the homebrew import) says its own line, then the new-version line ("Chrome",
+  "A tab older than the deploy"): small under a fixed heading, primary at a list's address.
 - **7. Headings**: a page with a fixed heading draws it in every state,
   loading and failed included. Departure: an error page (`ErrorPage`, "Chrome")
   draws its cause as the `h1` («Страницы по этому адресу нет», «Набор не

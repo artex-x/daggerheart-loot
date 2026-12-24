@@ -1485,7 +1485,6 @@ const COUNT_BEARING_FILES = [
   'app/src/lib/dict.ts',
   'app/src/lib/i18n.ts',
   'app/src/lib/search.ts',
-  'tools/bundle-budget.mjs',
   'DESIGN.md',
   'PRODUCT.md',
   'old-host/index.html',

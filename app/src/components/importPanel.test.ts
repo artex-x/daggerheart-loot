@@ -10,6 +10,7 @@ import { cleanup, render, screen, waitFor, within } from '@testing-library/svelt
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
+import '../test/pages.js';
 import { FILE_MAX_BYTES, ZIP_MAX_BYTES } from '../lib/bundle.js';
 import { derivedKey } from '../lib/homebrew.js';
 import { zipStored } from '../lib/zip.js';

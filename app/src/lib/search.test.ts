@@ -15,6 +15,7 @@ import {
   rankHits,
   search,
   statLineFor,
+  warmHay,
   wordHit
 } from './search.js';
 import type { Record_ } from './types.js';
@@ -94,7 +95,7 @@ describe('a substring, not a guess', () => {
        "лук" should not turn up "клык". Both sides folded through foldQuery
        (not a bare toLowerCase) and checked per field (not concatenated) -
        concatenating fields is exactly the field-boundary false-match shape
-       this batch's own hayFor design was built to avoid (see Hay's comment
+       hayFor was built to avoid (see Hay's comment
        in search.ts). */
     const bow = find('Лук');
     const needle = foldQuery('лук');
@@ -309,6 +310,22 @@ describe('the folded haystack cache', () => {
     const hay = hayFor(() => '');
     const it = thing('Имя');
     expect(hay(it)).toBe(hay(it));
+  });
+
+  it('warms the cache in steps and returns the next index, the end at the end', () => {
+    const list = ['Раз', 'Два', 'Три'].map(thing);
+    const folded: Record_[] = [];
+    const inner = hayFor(() => '');
+    const hay = (it: Record_) => {
+      folded.push(it);
+      return inner(it);
+    };
+    expect(warmHay(list, hay, 0, 2)).toBe(2);
+    expect(folded).toEqual(list.slice(0, 2));
+    expect(warmHay(list, hay, 2, 2)).toBe(3);
+    expect(folded).toEqual(list);
+    expect(warmHay(list, hay, 3, 2)).toBe(3);
+    expect(folded).toHaveLength(3);
   });
 
   it('searches a description as it reads, without its markup', () => {

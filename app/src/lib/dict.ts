@@ -250,6 +250,7 @@ const ru = {
   /* A second chunk that failed to load while online: most likely a deploy
      removed it (docs/specs/FEATURES.md, "Chrome"). */
   newVersion: 'Вышла новая версия - обновите страницу.',
+  pageChunkFailed: 'Не получилось загрузить страницу.',
 
   /* The stat line needs three words the vocabulary maps do not carry */
   tier: 'Ранг',
@@ -1461,6 +1462,7 @@ const en: Dict = {
   pageError: 'Something went wrong on this page.',
   reloadPage: 'Reload the page',
   newVersion: 'A new version is out - reload the page.',
+  pageChunkFailed: 'Could not load the page.',
 
   tier: 'Tier',
   eqTh: 'Thresholds',

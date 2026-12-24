@@ -1,5 +1,6 @@
 # 2026-11-05 - The unconfigured bundle ceiling rises to 300 kB
 
+- Amended by "The account pages load apart and the budget counts the first load" (2026-12-23): the total's ceiling is 350 kB, and the first load and `data.js` have limits.
 - Task: `57` (the owner, 2026-11-04, chat: "we can increase budget up to 300").
 - Decision: the unconfigured ceiling of `tools/bundle-budget.mjs` is 300 kB and the
   configured one stays 350 kB. The budgets themselves still rise only by the standing

@@ -8,13 +8,8 @@
      `onopen` the `openRecord` this snippet parameter gives it, instead of
      writing its own local `open`.
 
-     The close-on-navigation effect is not new behavior invented here - it
-     is `SearchPage`/`TablesPage`'s own effect, generalised to every caller
-     because the host owns `open` for all of them now. The other six pages
-     had no such effect before this batch; verified by the golden shards
-     that none of the states they cover exercises "open a record, then
-     navigate without closing it" in a way that would have shown the
-     difference.
+     A real navigation closes the record on every page, because the host owns
+     `open` for all of them.
 
      The effect below watches `app.navigations`, not
      `app.hash` - a rejected alternative worth keeping, since this is now

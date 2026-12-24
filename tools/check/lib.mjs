@@ -131,6 +131,10 @@ export const STAGES = [
     command: 'node --test --test-reporter=dot tools/check-site.test.mjs'
   },
   {
+    name: 'test:bundle-budget',
+    command: 'node --test --test-reporter=dot tools/bundle-budget.test.mjs'
+  },
+  {
     name: 'test:collect-site',
     command: 'node --test --test-reporter=dot tools/collect-site.test.mjs'
   },
@@ -180,7 +184,8 @@ const BUDGET_FILES = [
   'vite.config.mts',
   'package.json',
   'package-lock.json',
-  'tools/bundle-budget.mjs'
+  'tools/bundle-budget.mjs',
+  'tools/bundle-budget.lib.mjs'
 ];
 
 /**

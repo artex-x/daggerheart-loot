@@ -141,6 +141,15 @@ export function eqParts(
 }
 
 /**
+ * Returns the chips of a full record card: the stat block, or the numeric tier of loot.
+ * `'A'` and `'C'` are badges.
+ */
+export function cardStats(it: Record_, lang: Lang, labels: StatLabels): string[] {
+  if (it.eq) return eqParts(it, lang, labels, { noType: true });
+  return typeof it.tier === 'number' ? [`${labels.tier} ${String(it.tier)}`] : [];
+}
+
+/**
  * Returns the stat parts of a table row's columns in fixed slots: a weapon's class,
  * trait, range, damage and burden, an armor's thresholds and score. A part the record
  * lacks is an empty string, so its column keeps its place (docs/specs/FEATURES.md,

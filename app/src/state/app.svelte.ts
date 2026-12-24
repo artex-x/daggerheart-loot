@@ -407,11 +407,20 @@ export class AppState {
   set held(v: HeldEdits | null) {
     this.#held = v;
     this.#heldNow = v;
+    /* A draft that waits for its editor has no other copy: a closing tab asks, as the open
+       editor does. Signed out it does not ask, since the sign-in itself leaves the page. */
+    if (!v?.draft) {
+      this.#stopHeldGuard?.();
+      this.#stopHeldGuard = null;
+    } else {
+      this.#stopHeldGuard ??= this.env.page.guardUnload(() => !!this.user);
+    }
   }
   #held = $state.raw<HeldEdits | null>(null);
   /* `held` outside the reactive graph: an effect's teardown reads a state's value from
      before the change that destroys it, so `carryDraft`'s release reads this one. */
   #heldNow: HeldEdits | null = null;
+  #stopHeldGuard: (() => void) | null = null;
   /** The last user signed in on this tab, kept through a sign-out: the editor remounts for
    *  another user only. */
   lastUserId = $state<string | null>(null);
@@ -1610,6 +1619,8 @@ export class AppState {
    *  so the stale toast never says the same cause twice. */
   async chunk<T>(load: () => Promise<T>, inline = false): Promise<T | null> {
     try {
+      const styles = this.env.page.lostStyles();
+      if (styles) await styles;
       return await load();
     } catch {
       this.#chunkFailed(inline);
@@ -1640,10 +1651,13 @@ export class AppState {
     });
   }
 
-  /** Reloads the page after the editor's leave question, as any navigation asks it. */
+  /** Reloads the page after the editor's leave question. A held draft asks it too: a
+   *  navigation keeps that draft, a reload drops it. */
   reload(): void {
-    if (!this.#mayLeave()) return;
-    this.env.page.reload();
+    const may = this.held?.draft
+      ? this.env.dialog.confirm(this.t.leaveUnsaved)
+      : this.#mayLeave();
+    if (may) this.env.page.reload();
   }
 
   #mayLeave(): boolean {
@@ -2097,6 +2111,8 @@ export class AppState {
     this.#stopOnline = null;
     this.#stopSettings?.();
     this.#stopSettings = null;
+    this.#stopHeldGuard?.();
+    this.#stopHeldGuard = null;
     this.cloudLists?.unwatch();
     this.ownerRequests?.clear();
     this.homebrew?.clear();
@@ -2643,6 +2659,13 @@ export class AppState {
     return true;
   }
 
+  /** Toggles the pin and says what happened: the pin button and the catalog's «Ещё» item. */
+  pinHome(hash?: string): void {
+    const wasHome = this.home === canonicalHash(hash ?? this.hash);
+    if (!this.toggleHome(hash)) this.say((t) => t.saveFailed, { error: true });
+    else this.say(wasHome ? (t) => t.homeReset : (t) => t.homeSet);
+  }
+
   /**
    * Pins the given address, or unpins it if it is already pinned; pins the
    * address on screen where none is given.
@@ -2654,13 +2677,6 @@ export class AppState {
    * can). `PageHead` passes it through from there, and from `HomebrewPage`, whose
    * tabs share the pin `#/homebrew`; every other caller pins `this.hash`.
    */
-  /** Toggles the pin and says what happened: the pin button and the catalog's «Ещё» item. */
-  pinHome(hash?: string): void {
-    const wasHome = this.home === canonicalHash(hash ?? this.hash);
-    if (!this.toggleHome(hash)) this.say((t) => t.saveFailed, { error: true });
-    else this.say(wasHome ? (t) => t.homeReset : (t) => t.homeSet);
-  }
-
   toggleHome(hash?: string): boolean {
     const current = canonicalHash(hash ?? this.hash);
     const next = this.#home === current ? '' : current;

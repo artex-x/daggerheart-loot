@@ -12,6 +12,7 @@ import { cleanup, render, screen, waitFor, within } from '@testing-library/svelt
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
+import '../test/pages.js';
 import PickRow from './PickRow.svelte';
 import type { Loot } from '../lib/data.js';
 import { dict } from '../lib/dict.js';

@@ -1848,6 +1848,11 @@ const STATES = [
     route: '#/i/voa4_a2',
     why: 'a consumable artifact'
   },
+  {
+    id: '#/i/mt13',
+    route: '#/i/mt13',
+    why: 'loot with a numeric tier: the chip «Ранг 4» in the stat row'
+  },
 
   /* Many Worlds Tavern: a weapon with no printed trait, and the one new rulebook card. */
   {
@@ -1901,6 +1906,15 @@ const STATES = [
     why: "the head with the pin, «Импорт из файла» and «Новый список»; «3 списка из 50» and «Выбрать»; gm1's three cards with «N позиций · изменён N назад» and a «Ещё: <name>» each; no group heading",
     enter: async (d) => {
       await d.settled();
+    }
+  },
+  {
+    id: '#/lists ~ page not loaded',
+    route: '#/roll/std',
+    why: "signed out, the account pages' chunk did not load: the heading «Мои списки» over «Не получилось загрузить страницу.» and «Повторить»",
+    enter: async (d) => {
+      await d.failChunk('accountPages');
+      await d.go('#/lists');
     }
   },
   {

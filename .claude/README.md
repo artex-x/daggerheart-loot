@@ -2494,10 +2494,6 @@ role setting, the named fallback is a guard call at the top of each function
 - Taken 2026-11-18, not pending: the production cold readings of the batch read, the
   table part, `match=word`, the file checks and the summary ("Quotas, recovery and
   failure"). Still not measured there: the MCP `check_file` CPU.
-- CI's configured bundle total (the `e2e` job's budget line) on the first push
-  with the real `VITE_SUPABASE_*` values: the 338 kB limit rests on a build with
-  placeholder values, so a total of 337.0 kB or less sets the limit to 337 in
-  `tools/bundle-budget.mjs`.
 - At the closeout deploy: live check 1 of the owner note
   `C:\Users\Ignat\.dhloot\notes\57\ai-mcp-live-checks.md` expects the
   `openapi.json` `ETag` `"1.3.0-<hash>"`.
@@ -2661,89 +2657,37 @@ PostgREST's parse; the 8 s statement timeout of `authenticated` bounds only
 the database's part. `docs/DECISIONS.md`, 2026-09-30, "The list_entries
 touch and limit triggers run once per statement".
 
-**The configured bundle budget.** `tools/bundle-budget.mjs` has two limits:
-297 kB for the unconfigured build and 356 kB for the configured one, which
-carries the account client chunk. A batch whose total passes a budget raises
-it to the measured total rounded up to the next whole kB (a printed 250.3
-gives 251; the tool compares the unrounded total, so a printed whole number
-such as 251.0 can pass 251: add 1 kB), never past 370 kB configured and 300 kB
-unconfigured (owner, 2026-11-04: "we can increase budget up to 300", and
-2026-12-09: the owner raised the configured ceiling by a decision file; the owner confirmed the 370 step on 2026-12-10). `npm run check:built` builds `dist/`
-unconfigured and so measures only the 297 kB limit. The 356 kB limit runs in
-CI's `e2e` job, after `npm run e2e` leaves the configured build in `dist/`,
-and in `deploy`. The lists release passed `check:built` locally and failed
-this step in CI (run 36228323330). A batch that adds code to the app or to
-`ports/supabase.ts` also runs this line from the repository root; it reads
-the test project's two public values from `.env.test.local`, and `buildEnv`
-drops every `E2E_*` name, the secret key included, before the build:
+**The configured bundle budget.** `npm run budget` (`tools/bundle-budget.mjs`)
+gates three gzip sizes of `dist/`:
+
+| Size | Unconfigured limit | Configured limit | Ceiling |
+|---|---|---|---|
+| first load: the `.js` and `.css` that `dist/index.html` names | 202 kB | 208 kB | 250 kB |
+| total: every `.js` and `.css` but `data.js` | 305 kB | 367 kB | 350 kB, configured 370 kB |
+| `data.js` | 300 kB | 300 kB | 350 kB |
+
+The configured build carries the account client chunk. A batch that passes a
+limit raises it in the same commit to the measured size rounded up to the next
+whole kB (the tool compares the unrounded size, so a printed 251.0 can pass
+251: add 1 kB); past a ceiling it stops and asks the owner. Decision:
+"The account pages load apart and the budget counts the first load"
+(2026-12-23). `npm run check:built` builds `dist/` unconfigured and so
+measures only those limits. The configured limits run in CI's `e2e` job, after
+`npm run e2e` leaves the configured build in `dist/`, and in `deploy`. The
+lists release passed `check:built` locally and failed this step in CI (run
+36228323330). A batch that adds code to the app or to `ports/supabase.ts` also
+runs this line from the repository root; it reads the test project's two public
+values from `.env.test.local`, and `buildEnv` drops every `E2E_*` name, the
+secret key included, before the build. Without that file, build with two
+random placeholder values of the same length, and add 1 kB when the size is
+within 0.1 kB of a limit.
 
 ```text
 node --env-file=.env.test.local --input-type=module -e "import { buildEnv } from './tests/e2e/lib.mjs'; import { spawnSync } from 'node:child_process'; process.exit(spawnSync('npm run build && npm run budget', { shell: true, stdio: 'inherit', env: buildEnv(process.env) }).status ?? 1);"
 ```
 
-Expected: `within the 356 kB budget (with the account client chunk)`; on 2026-12-23 (`global-review` B7: the record names, the list focus moves and the chunked list rows) both limits rose, to 297 (296.1 kB measured) and 356 (355.3 kB measured with placeholder values); on 2026-12-22 (`global-review` B6: the footer credit, the not-affiliated line and the delete hint) the unconfigured limit rose to 296 (295.0 kB measured; the configured 354.2 kB stays under 355); earlier that day (the editor's link state and actions) both limits rose, to 295 (294.7 kB measured) and 355 (354.0 kB measured by CI run 51054114239; 353.9 kB with placeholder values); on 2026-12-21 (`grandams-bags`: the Grandam's Bags help and dictionary) the configured limit rose to 354 (353.0 kB measured with placeholder values; the unconfigured 293.7 kB stays under 294); on 2026-12-17 (`global-review` B4: the stale-tab line and the gated account client) both limits rose, to 294 (293.3 kB measured) and 353 (352.5 kB measured with the test project's real values); on 2026-12-09 (`mighty-treasures`: the Mighty Treasures help and dictionary) the configured ceiling rose to 370 and its limit to 351 (350.1 kB measured with the test project's real values; the unconfigured 292.0 kB stays under 292); earlier that day (the «Вся база» roll mode) the limits rose to 292 (291.4 kB measured) and 350 (349.5 kB measured with placeholder values); on 2026-12-02 the unconfigured limit rose to 287 (286.4 kB measured); on 2026-11-25 (the add sheet, task 73) both limits rose, to 286 (285.3 kB measured) and 345 (the configured one estimated: 339 plus the 5.3 kB the unconfigured build grew); on 2026-11-19 (the note group's CSS) the unconfigured limit rose to 281 (280.1 kB measured; the configured limit stays 339); on 2026-11-17 (`ai-mcp` B5d: the account page's link to the AI page) the unconfigured limit rose to 280 (279.0 kB measured; the configured limit stays 338); on 2026-11-13 (`ai-mcp` B5a: the consent page, the connected apps and `AppRepository`) both limits rose, to 279 (278.9 kB measured) and 338 (336.9 kB measured with placeholder `VITE_SUPABASE_*` values, as no `.env.test.local` was in that worktree; 1 kB more for CI's real values); on 2026-11-11 both limits rose, to 276 (275.0 kB measured) and 333 (about 332.0 kB estimated; no .env.test.local here, CI's e2e measures it); earlier that day both rose to 275 (274.4 kB measured) and 332 (about 331.4 kB estimated), and before them the
-configured limit rose to 331 (330.7 to 330.8 kB measured by CI's e2e); on 2026-11-07 both
-limits rose: 272.3 kB unconfigured, measured, and about 329.4 kB
-configured, estimated (no `.env.test.local` in that worktree; CI's `e2e` job measures it); 327.3 kB
-locally on 2026-11-06 after task 57 batch P (the print page's dock and crumb, the fonts
-port; it passed 327, so the limit rose to 328), 269.8 kB unconfigured; 326.7 kB
-locally on 2026-11-06 after task 57 batch N's fix pass (the mode row's focus return, the
-add menu's side), 269.2 kB unconfigured (it passed 269, so that limit rose to 270); 326.3 kB
-locally on 2026-11-06 after task 57 batch N (one head order on every page; it passed 326,
-so the limit rose to 327), 268.8 kB unconfigured; 325.7 kB
-locally on 2026-11-05 after task 57 batch 8 (the lists page, its cards and the
-add-to-list menu), 268.3 kB unconfigured; 325.5 kB
-locally on 2026-11-05 after task 57 batch 9a (the list pages on a phone), 268.1 kB unconfigured; 321.4 kB
-locally on 2026-11-04 after task 57's blind review of wave 2 (a long table's chunked first
-draw, the record picture's three forms, the prompts' «Отмена»), 264.1 kB unconfigured; 320.7 kB
-locally on 2026-11-04 at task 57 batch 7 (search, account and the error pages), 263.3 kB
-unconfigured; 318.92 kB the same day (the editor's focus fallback and the bar at 320 px), and
-CI's 0.1 kB more passes 319, so the limit is 320; 261.6 kB unconfigured; 318.8 kB the same day
-(the homebrew head, the bar's actions, the editor),
-261.5 kB unconfigured, from 258.0 before it; 311.1 kB
-the same day (the header that hides on a scroll), 253.6 kB unconfigured, from 252.8 before it; 310.6 kB
-on 2026-10-22 at `persist-review` (the homebrew pages' folds, focus and long
-names, five new strings and four changed in two languages), 252.6 kB
-unconfigured, from 308.5 and 250.7 before it; 308.5 kB the same day (the print
-sheet's screen scale and two print headings), 250.7 kB unconfigured; 306.0 kB on 2026-10-21
-at `debt-cleanup` (the folded print vectors, the Items tab's
-filter, the status regions, the page help, the six-tab header), 248.0 kB
-unconfigured; 296.8 kB on 2026-10-16 at `debt-cleanup` (the account client from
-four packages, 4.0 kB under 300.8 kB before it), 239.1 kB unconfigured; 299.4 kB
-on 2026-10-15 at `authoring-print-preview` (the editor's print view, the clip
-report, five strings in two languages), 238.2 kB unconfigured, which leaves 50.6
-kB under the 350 kB ceiling; 297.5 kB on 2026-10-15 at `rich-descriptions` (the
-formatted text box, its toolbar and the two-language forms), 236.3 kB
-unconfigured, which leaves 52.5 kB under the 350 kB ceiling; 290.9 kB on
-2026-10-14 at `print-snapshots` (every print a stored set: the pure module, the
-print page states, the three prompts, eight strings in two languages), 229.8 kB
-unconfigured, which leaves 59.1 kB under the 350 kB ceiling (owner, 2026-10-14)
-for `debt-cleanup` and R10; 288.8 kB on 2026-10-14 at R8 (own pictures: the
-field, the lazy crop dialog of 2.3 kB plus 0.6 kB CSS, the media port), 228.0 kB
-unconfigured. 282.0 kB on 2026-10-14 with R8's storage calls, 221.4 kB
-unconfigured; 264.2 kB on 2026-10-02 at R7d's closeout, rebased on the search's
-Snowball stemmers and ranking, with the homebrew import, the bulk move, the
-downloads and the export byte warning, 204.4 kB unconfigured (260.9 kB on
-2026-10-02 at R7d before the rebase, 10.3 kB of it the lazy import and file
-chunks: `HomebrewImport` 5.6 kB, its CSS 0.5 kB, `homebrewFile` 4.2 kB, 201.1 kB
-unconfigured; 246.0 kB on 2026-10-02 with the search's stemmers, 186.6 kB
-unconfigured; 242.8 kB on 2026-10-02 with the revision-keyed reads and the
-frozen-copy byte limit, 183.4 kB unconfigured; 242.2 kB on 2026-10-02 with the
-homebrew editor's field help, 183.1 kB unconfigured; 236.6 kB on 2026-10-01 with
-the homebrew relations, 177.6 kB unconfigured; 224.8 kB on 2026-10-01 with
-homebrew in the catalog pages, 165.9 kB unconfigured; 220.8 kB on 2026-09-30
-with the homebrew pages, 203.0 kB before them, after the import and export and
-the requests polish; 184.5 kB on 2026-09-27 with the Realtime client, 178.2 kB
-on 2026-09-26). `dist/` stays configured until `npm run build` or `check:built`
-rebuilds it. A batch raises a passed budget in the same commit by the rule
-above, and past a ceiling it stops and asks the owner. Decisions: "The
-configured bundle budget is 210 kB; the unconfigured stays 150 kB", amended by
-"The bundle budget steps up per batch to 250 kB configured and 190
-unconfigured", amended by "The bundle ceilings rise to 300 kB configured and
-250 unconfigured", amended by "The configured bundle ceiling rises to 350 kB",
-amended by "The unconfigured bundle ceiling rises to 270 kB", amended by "The
-unconfigured bundle ceiling rises to 300 kB", amended by "The configured bundle
-ceiling rises to 370 kB".
+Expected: `within the budget (with the account client chunk)`. `dist/` stays
+configured until `npm run build` or `check:built` rebuilds it.
 
 Branch migrations on the test project: `migrate-test` runs on every
 branch's `e2e`, so a migration that a branch pushed is in the test project

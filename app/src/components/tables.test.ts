@@ -10,6 +10,7 @@ import userEvent from '@testing-library/user-event';
 import { flushSync, tick } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
+import '../test/pages.js';
 import RowMain from './RowMain.svelte';
 import SelBar from './SelBar.svelte';
 import TablesPage from './TablesPage.svelte';

@@ -1734,7 +1734,12 @@ describe('the page going out of sight', () => {
 
   it('says whether another page frames this one, a cross-origin parent included', () => {
     /* framed() reads only `top` and `self`. */
-    const at = (w: object) => browserPage(w as unknown as Parameters<typeof browserPage>[0]);
+    const at = (w: object) =>
+      browserPage(
+        Object.assign(w, { document: pageWin().doc }) as unknown as Parameters<
+          typeof browserPage
+        >[0]
+      );
     const self = {};
     expect(at({ top: self, self }).framed()).toBe(false);
     expect(at({ top: {}, self }).framed()).toBe(true);
@@ -1755,6 +1760,7 @@ describe('the page going out of sight', () => {
     const reload = vi.fn();
     const navigator = { onLine: true };
     const page = browserPage({
+      document: pageWin().doc,
       location: { reload },
       navigator
     } as unknown as Parameters<typeof browserPage>[0]);
@@ -1763,6 +1769,65 @@ describe('the page going out of sight', () => {
     expect(page.online()).toBe(true);
     navigator.onLine = false;
     expect(page.online()).toBe(false);
+  });
+
+  /* jsdom loads no stylesheet, so the tests fire the events. */
+  const styleLink = (href: string): HTMLLinkElement => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    document.head.append(link);
+    return link;
+  };
+  const styleLinks = () => [...document.head.querySelectorAll('link[rel="stylesheet"]')];
+
+  it('loads a failed stylesheet again, and rejects when it fails again', async () => {
+    const page = browserPage();
+    expect(page.lostStyles()).toBeNull();
+    expect(fakePage().lostStyles()).toBeNull();
+    const lost = styleLink('/assets/ListsPage-1.css');
+    lost.dispatchEvent(new Event('error'));
+    const failed = page.lostStyles();
+    styleLinks()[1]!.dispatchEvent(new Event('error'));
+    await expect(failed).rejects.toThrow('ListsPage-1.css');
+    expect(styleLinks()).toEqual([lost]);
+    const again = page.lostStyles();
+    const spare = styleLinks()[1]!;
+    spare.dispatchEvent(new Event('load'));
+    await again;
+    expect(styleLinks()).toEqual([spare]);
+    expect(page.lostStyles()).toBeNull();
+    spare.remove();
+  });
+
+  it('keeps one copy when two calls load a failed stylesheet at once', async () => {
+    const page = browserPage();
+    styleLink('/assets/ListsPage-1.css').dispatchEvent(new Event('error'));
+    const both = [page.lostStyles(), page.lostStyles()];
+    const copies = styleLinks().slice(1);
+    expect(copies).toHaveLength(2);
+    for (const copy of copies) copy.dispatchEvent(new Event('load'));
+    for (const one of both) await one;
+    expect(styleLinks()).toEqual([copies[0]]);
+    copies[0]!.remove();
+  });
+
+  it('reloads no stylesheet that is foreign, disabled, in flight or gone', () => {
+    const page = browserPage();
+    const foreign = styleLink('https://extension.invalid/assets/page.css');
+    foreign.dispatchEvent(new Event('error'));
+    const own = styleLink('/extension/page.css');
+    own.dispatchEvent(new Event('error'));
+    const disabled = styleLink('/assets/ListsPage-1.css');
+    disabled.setAttribute('disabled', '');
+    const flying = styleLink('/assets/PrintPage-1.css');
+    const gone = styleLink('/assets/ListPage-1.css');
+    gone.dispatchEvent(new Event('error'));
+    gone.remove();
+    expect(page.lostStyles()).toBeNull();
+    const links = [foreign, own, disabled, flying];
+    expect(styleLinks()).toEqual(links);
+    for (const link of links) link.remove();
   });
 
   it('has a fake that counts reloads and drops and returns the connection', () => {

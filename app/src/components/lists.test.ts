@@ -10,6 +10,7 @@ import userEvent from '@testing-library/user-event';
 import { flushSync } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
+import '../test/pages.js';
 import { fakeData, fakeEnv, fakePage, memoryRouter, memoryStorage } from '../ports/index.js';
 import type { CloudPort, Env } from '../ports/index.js';
 import { fakeCloud } from '../ports/fake-cloud.js';

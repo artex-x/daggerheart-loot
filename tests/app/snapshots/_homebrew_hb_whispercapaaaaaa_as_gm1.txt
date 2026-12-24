@@ -65,7 +65,7 @@ RootWebArea "Whispering Cap - Генератор лута Daggerheart" [url=/hom
     button "На экране" [pressed=true]
     button "На печати" [pressed=false]
     StaticText "ITEM"
-    StaticText "HOMEBREW"
+    ... StaticText x2 of 6 same-shape siblings elided
     heading "Whispering Cap" [level=2]
     StaticText "Once per rest, hear one sentence spoken within Far range."
     StaticText "Сохранено"
@@ -190,7 +190,7 @@ RootWebArea "Whispering Cap - Daggerheart Loot Generator" [url=/en/homebrew/hb_w
     button "On screen" [pressed=true]
     button "In print" [pressed=false]
     StaticText "ITEM"
-    StaticText "HOMEBREW"
+    ... StaticText x2 of 6 same-shape siblings elided
     heading "Whispering Cap" [level=2]
     StaticText "Once per rest, hear one sentence spoken within Far range."
     StaticText "Saved"

@@ -10,6 +10,7 @@
      chunk on its first open and stays open across a tab press. */
   import { onDestroy, tick, untrack } from 'svelte';
   import Button from './Button.svelte';
+  import ChunkState from './ChunkState.svelte';
   import Empty from './Empty.svelte';
   import FilterPanel from './FilterPanel.svelte';
   import HomebrewCards from './HomebrewCards.svelte';
@@ -386,15 +387,11 @@
               onclose={() => void closeImport()}
             />
           {:else}
-            <LoadState
-              {t}
+            <ChunkState
+              {app}
               failed={importFailed}
-              text={app.stale ? t.newVersion : t.hbImportChunkFailed}
-              label={app.stale ? t.reloadPage : undefined}
-              onretry={() => {
-                if (app.stale) app.reload();
-                else void loadImport();
-              }}
+              text={t.hbImportChunkFailed}
+              onretry={() => void loadImport()}
             />
           {/if}
         </Panel>

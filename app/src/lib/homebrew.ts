@@ -1043,11 +1043,6 @@ export function cardMembers(items: readonly ItemRow[], kind: CardKind, key: stri
   );
 }
 
-/** Returns how many of `items` name the card (`cardMembers`). */
-export function cardUses(items: readonly ItemRow[], kind: CardKind, key: string): number {
-  return cardMembers(items, kind, key).length;
-}
-
 /** Returns the catalog record ids the card holds in `items`. */
 export function cardItemIds(c: CardRow): string[] {
   return c.content.items ?? [];

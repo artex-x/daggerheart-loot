@@ -82,7 +82,7 @@
      Shell.svelte (`.topbar`; none in the record modal, so the top is 0): on a phone the
      on-screen keyboard takes the bottom of the window (FEATURES.md, "Relations"), and a
      panned visual viewport (`offsetTop`) hides the top of it.
-     Measured from the downward side, as AddToList does. */
+     Measured from the downward side. */
   function place(): void {
     if (!input || !dropEl) return;
     const vv = window.visualViewport;

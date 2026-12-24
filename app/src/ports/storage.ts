@@ -46,14 +46,14 @@ export function browserStorage(win: Window = window): StoragePort {
     },
     onExternalChange(fn) {
       /* Fires only for other tabs: this tab already knows what it wrote. A `null`
-         key - `localStorage.clear()` - is passed on as `null` (R2): the
+         key - `localStorage.clear()` - is passed on as `null`: the
          listener re-reads every key it follows. */
       const handler = (e: StorageEvent): void => {
         fn(e.key);
       };
       win.addEventListener('storage', handler);
 
-      /* R2: a backgrounded tab receives no `storage` event at all in most
+      /* A backgrounded tab receives no `storage` event at all in most
          browsers - the event is a same-origin, other-document notification,
          and a hidden tab is not guaranteed to be running enough of its own
          event loop to receive it promptly, if at all, depending on the
@@ -82,7 +82,7 @@ export function browserStorage(win: Window = window): StoragePort {
   };
 }
 
-/** `memoryStorage`'s own test hook (R2): a test cannot raise a real
+/** `memoryStorage`'s own test hook: a test cannot raise a real
  *  `storage` event, `visibilitychange` or `pageshow`, and every caller of
  *  `onExternalChange` is meant to treat the three identically anyway - so
  *  this fires whatever is currently registered, standing in for all three. */

@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { createRawSnippet } from 'svelte';
 import { afterEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import App from '../App.svelte';
+import '../test/pages.js';
 import AccountMenu from './AccountMenu.svelte';
 import Menu from './Menu.svelte';
 import { fakeCloud } from '../ports/fake-cloud.js';

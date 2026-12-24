@@ -7,9 +7,9 @@
   import { tick } from 'svelte';
   import ArtWell from './ArtWell.svelte';
   import Button from './Button.svelte';
+  import ChunkState from './ChunkState.svelte';
   import FormField from './FormField.svelte';
   import ItemPicker from './ItemPicker.svelte';
-  import LoadState from './LoadState.svelte';
   import type CropDialog from './CropDialog.svelte';
   import { ART_SOURCE_MAX, shownArt, type ArtValue, type CropRefusal } from '../lib/art.js';
   import { artSrc } from '../lib/desc.js';
@@ -245,19 +245,15 @@
           />
         </div>
       {/if}
-      {#if pending && chunkFailed}
-        <LoadState
-          {t}
-          failed
-          text={app.stale ? t.newVersion : t.hbArtChunkFailed}
-          label={app.stale ? t.reloadPage : undefined}
+      {#if pending && !cropView}
+        <ChunkState
+          {app}
+          failed={chunkFailed}
+          text={t.hbArtChunkFailed}
           onretry={() => {
-            if (app.stale) app.reload();
-            else if (pending) void openCrop(pending);
+            if (pending) void openCrop(pending);
           }}
         />
-      {:else if pending && !cropView}
-        <LoadState {t} failed={false} text="" onretry={() => {}} />
       {/if}
       {#if refusal}
         <p class="err" role="alert">{refusal}</p>

@@ -16,6 +16,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
+import '../test/pages.js';
 import { fakeCloud } from '../ports/fake-cloud.js';
 import { SEED, uuid } from '../ports/fake-cloud-seed.js';
 import { fakeData, fakeEnv, memoryRouter } from '../ports/index.js';
@@ -546,6 +547,10 @@ const COVERED: Record<string, string> = {
   'AccountMenu.svelte': 'the account menu open, in the state above, and accountMenu.test.ts',
   'AccountPage.svelte':
     'accountPage.test.ts in every state, the delete confirmation open and «Ваши данные» above',
+  'LazyPage.svelte':
+    'lazyPage.test.ts: a page loading, failed and stale, and a list loading and failed',
+  'ChunkState.svelte':
+    'lazyPage.test.ts, homebrewImportChunk.test.ts and artField.test.ts: a failed and a stale chunk',
   'ConnectPage.svelte':
     'connectPage.test.ts in every state: the card, approving, a failed answer, loading, failed, expired, framed, signed out',
   'ProviderLogo.svelte':

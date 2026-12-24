@@ -409,7 +409,7 @@ const RULE = 'docs/artwork.md, "The card follows the site\'s card"';
 
 // The pinned hash of RecordCard.svelte's card head (docs/artwork.md, "The card
 // follows the site's card").
-const CARD_HEAD_SHA256 = '69faf3e41587724408bfc017b095f6b5c96f7c1cefad2baea1214ea9ceba3afb';
+const CARD_HEAD_SHA256 = '997a3e53c15d1c36b7852b46f02c19fd2ef1e2ebf17aa6be4978de62ae1de5b3';
 
 const CARD_FILES = ['RecordCard', 'Badge', 'Seg', 'Markup'].map(
   (n) => `app/src/components/${n}.svelte`

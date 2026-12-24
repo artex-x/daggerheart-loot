@@ -178,7 +178,8 @@ export interface Record_ {
   eq?: Equip;
   /** The type of an editor draft that has no tier yet; only `previewOf` sets it. */
   eqType?: EquipKind;
-  /** Vault of Ages section, or `'A'` beside an artifact's `eq.tier` - not equipment tier, which lives on
+  /** The tier of Vault of Ages and Mighty Treasures loot (or a Vault of Ages section letter), or `'A'`
+   * beside an artifact's `eq.tier` - not equipment tier, which lives on
    * `eq.tier` and is required there. The two overlap on 1-4 by coincidence
    * of range, not by meaning: never read this field where `eq.tier` is
    * meant, and never derive either from stats (`CLAUDE.md`). */

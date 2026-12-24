@@ -22,6 +22,7 @@ import type { Rarity } from './money.js';
 import { communities, communityGroup, sectionGroup } from './sections.js';
 import { VOLUME_ORDER, volumeName } from './sectionProps.js';
 import {
+  cardStats,
   descOf,
   eqLine,
   eqCells,
@@ -142,6 +143,29 @@ describe('the pieces of the line', () => {
   it('produce nothing at all for a record with no stat block', () => {
     expect(eqParts(index.byId.get('ci1') as Record_, 'ru', LABELS.ru)).toEqual([]);
     expect(eqLine(index.byId.get('ci1') as Record_, 'ru', LABELS.ru)).toBe('');
+  });
+});
+
+describe('the chips of a full card', () => {
+  const loot = (tier?: Record_['tier']) =>
+    ({ ...(index.byId.get('ci1') as Record_), tier }) as Record_;
+
+  it('are the stat block of equipment, without the type', () => {
+    const blade = index.byId.get('q26') as Record_;
+    expect(cardStats(blade, 'ru', LABELS.ru)).toEqual(
+      eqParts(blade, 'ru', LABELS.ru, { noType: true })
+    );
+  });
+
+  it('are the numeric tier of loot, in both languages', () => {
+    expect(cardStats(loot(3), 'ru', LABELS.ru)).toEqual(['Ранг 3']);
+    expect(cardStats(loot(3), 'en', LABELS.en)).toEqual(['Tier 3']);
+  });
+
+  it('are none for loot with a lettered tier or no tier', () => {
+    for (const tier of ['A', 'C', undefined] as const) {
+      expect(cardStats(loot(tier), 'ru', LABELS.ru)).toEqual([]);
+    }
   });
 });
 

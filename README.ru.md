@@ -323,7 +323,7 @@ npm run dev           # сервер разработки с горячей пе
 npm run check         # полный локальный гейт (10-18 мин на холодную)
 npm run check:fast    # гейт перед коммитом в ветке задачи
 npm run check:built   # сборка, build:test, smoke, budget и проверка no-fake-in-prod
-npm run budget        # бюджет размера кода (gzip), без data.js
+npm run budget        # бюджет размера (gzip): первая загрузка, весь код и data.js
 npm run smoke         # собранная страница открывается по HTTP, service worker берёт управление
 npm run screens       # пересъёмка скриншотов README из собранного приложения
 npm run restore:drill # загрузить бэкап прода в локальный стек и сверить строки

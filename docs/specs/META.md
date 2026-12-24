@@ -373,12 +373,12 @@ deleted live app, carried deliberately: the skip-link text itself, the pair
 of controls now marked `type="button"`, and the selection bar being absent
 from the DOM when empty rather than present with a `hidden` attribute.
 
-First load, measured live 2026-09-17 on the IIFE build, enforced by nothing
-(`bundle-budget.mjs` excludes `data.js`): `index.html` 2,120 B gzip +
-`assets/app.js` 92,033 B + `data.js` 148,860 B = 243,013 B gzip, ~973 kB to
-parse; `data.js` re-eval 32.1 ms in Node (a mid-range phone 4-6x that);
-`buildIndex`'s `byId` pass 1.27 ms. The number to quote at any proposal to
-grow `data.js`. Since the task `cloudflare-pages` the published `data.js`
+First load, measured 2026-12-23 on the configured build and enforced by `npm run
+budget`: 207.0 kB gzip of script and style that `index.html` names, and
+`data.js` 280.1 kB, 487.1 kB in all. The number to quote at any proposal to
+grow `data.js`. The pages that only a signed-in reader uses are not in it
+(`docs/decisions/2026-12-23-the-account-pages-load-apart-and-the-budget-counts-the-first-load.md`).
+Since the task `cloudflare-pages` the published `data.js`
 also carries `window.LOOT_V`, the record links' card versions: about 26 KB
 raw and 12 KB gzip at 1459 records (`tests/derived.js` prints it), about
 45 KB gzip at three times the catalog.
@@ -549,7 +549,7 @@ pictures and hashed build files. It holds no offline shell (2026-09-24,
 |---|---|
 | `img/thumb/` | Cache first in `dhloot-thumb-v1`, capped at 1500 entries, above the whole thumbnail set; the same revalidation on every hit as `img/`; a miss without a connection is answered with the cached `img/<x>.webp` from `dhloot-img-v1` when there is one, else it rejects and the app's `onerror` marks the picture broken and draws the kind glyph |
 | `img/` except `img/thumb/` | Cache first in `dhloot-img-v1`, capped at 300 entries (the oldest goes first); a hit is answered from the cache at once and revalidated in the background: an ok answer with the cached `ETag` writes nothing, a different or absent `ETag` replaces the entry, a failed fetch keeps it; a miss is answered as soon as the network answers, and stored and trimmed in the background |
-| `assets/` (the hashed build files) | Cache first in `dhloot-assets-v1`, never revalidated: a hashed name never changes its bytes. Capped at 60 entries by insertion order, so the files of old deploys, which nothing asks for again, leave as new ones arrive |
+| `assets/` (the hashed build files) | Cache first in `dhloot-assets-v1`, never revalidated: a hashed name never changes its bytes. Capped at 140 entries by insertion order, so the files of old deploys, which nothing asks for again, leave as new ones arrive |
 | Everything else: every navigation (the document, `en/`, `pages/`, `i/`), `data.js`, `sw.js`, the manifest, `icons/`, `card/`, `og/`, the other root files, another origin (Supabase, now and later), a URL whose query holds `auth-callback`, a path outside the scope, any method but `GET` | Not answered: the worker calls no `respondWith`, and the browser's own network answers |
 
 - There is no offline shell, no document cache and no navigation preload.
@@ -594,12 +594,11 @@ pictures and hashed build files. It holds no offline shell (2026-09-24,
   holds more files than the cap. The full-picture cache still keeps 300 by
   insertion order, so a tile view of a table longer than 300 evicts its own
   first tiles; they refetch.
-- The asset cap of 60 holds several deploys of what one visit takes: the
-  module, the stylesheet, a few lazy chunks and up to four files of the
-  self-hosted UI face (the Latin and Cyrillic subsets, upright and italic).
-  A build that splits into more files than the cap
-  evicts its own oldest file, which is then fetched again; raise the cap
-  with the split.
+- The asset cap of 140 holds four deploys of the whole configured build: 32
+  files, the self-hosted UI face included (measured 2026-12-23), times four,
+  rounded up to a multiple of 20. A signed-in reader takes the pages' chunks
+  too. A build that splits into more files than the cap evicts its own oldest
+  file, which is then fetched again; raise the cap with the split.
 - The URL `sw.js` is stable: a registered worker keeps polling its own URL,
   so a rename or a deletion leaves every installed copy on the old worker.
   To retire it, ship a worker that unregisters itself at the same URL.

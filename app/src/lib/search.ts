@@ -236,6 +236,19 @@ export function hayFor(statLine: StatLine): Hay {
   };
 }
 
+/** Folds `count` records of `list` from the index `from` into the cache of `hay`, and
+ *  returns the next index. */
+export function warmHay(
+  list: readonly Record_[],
+  hay: Hay,
+  from: number,
+  count: number
+): number {
+  const end = Math.min(list.length, from + count);
+  for (const it of list.slice(from, end)) hay(it);
+  return end;
+}
+
 /** Whether a word of the field starts with the term's stem prefix and reduces to the same stem. */
 function stemHit(field: string, t: Term): boolean {
   if (!t.stem || !t.stemPrefix || !t.stemWords || !field.includes(t.stemPrefix)) return false;

@@ -7,6 +7,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
+import '../test/pages.js';
 import HomebrewEditor from './HomebrewEditor.svelte';
 import { dict } from '../lib/dict.js';
 import { canonJson, type HomebrewContent } from '../lib/homebrew.js';

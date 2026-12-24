@@ -1,10 +1,6 @@
-/* App.svelte's error boundary (S2/R7) - resilience.md's smallest patch for a
- * route kind (or any other component throw) that used to leave a blank
- * middle under a working tab bar, with no explanation. Neither route kind is
- * reachable through the address bar today - `#fallback` keeps `app.hash`
- * readable before `App.svelte` ever reads `app.route` - so this is tested by
- * forcing a real component throw rather than by finding a live route that
- * trips it.
+/* App.svelte's error boundary: a component that throws leaves a named error, not a
+ * blank middle under the tab bar. No live route throws, so the test forces a real
+ * component throw.
  *
  * `groupsFor` is mocked file-locally (`vi.mock` is hoisted and scoped to
  * this file alone) rather than in `shell.test.ts`, which renders several
@@ -13,6 +9,7 @@ import { cleanup, render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from './App.svelte';
+import './test/pages.js';
 import type * as Filters from './lib/filters.js';
 import { fakeEnv, memoryRouter } from './ports/index.js';
 

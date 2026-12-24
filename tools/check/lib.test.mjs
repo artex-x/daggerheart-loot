@@ -376,6 +376,7 @@ describe('the stage table', () => {
         'test:supabase',
         'test:audit-gate',
         'test:check-site',
+        'test:bundle-budget',
         'test:collect-site',
         'test:golden',
         'test:sw',
@@ -529,7 +530,8 @@ describe('fastPlan', () => {
       'vite.config.mts',
       'package.json',
       'package-lock.json',
-      'tools/bundle-budget.mjs'
+      'tools/bundle-budget.mjs',
+      'tools/bundle-budget.lib.mjs'
     ]) {
       assert.deepEqual(fastPlan([p]), { related: [], sources: [], budget: true }, p);
     }

@@ -6,6 +6,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
+import '../test/pages.js';
 import { fakeCloud } from '../ports/fake-cloud.js';
 import { SEED, uuid, type SeedList } from '../ports/fake-cloud-seed.js';
 import {

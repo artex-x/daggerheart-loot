@@ -5916,6 +5916,36 @@ describe('a session end keeps the unsent list edits for the same user', () => {
     app.stop();
   });
 
+  it('asks before a reload or a closing tab drops a returned draft its editor has not taken', async () => {
+    const draft: HeldDraft = {
+      key: null,
+      revision: null,
+      draft: { ...draftOf(null), ru: 'Меч' }
+    };
+    const cloud = fakeCloud(SEED, 'gm1', {
+      returned: returned({ user: GM1, ops: [], draft })
+    });
+    const dialog = fakeDialog(false);
+    const { app, page } = started(cloud, '#/homebrew/new', { dialog });
+    await flush();
+    await flush();
+    expect(app.held?.draft).toBe(draft);
+    expect(page.unloadAsks()).toBe(true);
+    app.reload();
+    expect(dialog.asked).toEqual([dict('ru').leaveUnsaved]);
+    expect(page.reloads()).toBe(0);
+    /* A navigation keeps the draft, so it asks nothing. */
+    app.go('#/homebrew');
+    expect(app.hash).toBe('#/homebrew');
+    expect(dialog.asked).toHaveLength(1);
+    expect(app.takeHeldDraft(null)).toBe(draft);
+    expect(page.unloadAsks()).toBe(false);
+    app.reload();
+    expect(dialog.asked).toHaveLength(1);
+    expect(page.reloads()).toBe(1);
+    app.stop();
+  });
+
   it('gives the port the held edits on a sign-in no prompt started', async () => {
     const cloud = fakeCloud(SEED, 'gm1');
     const { app } = await renamedOffline(cloud, '#/account');
@@ -5933,7 +5963,7 @@ describe('a session end keeps the unsent list edits for the same user', () => {
   it('opens the account page with no leave check and carries the editor draft with the ops', async () => {
     const dialog = fakeDialog(false);
     const cloud = fakeCloud(SEED, 'gm1');
-    const { app } = started(cloud, '#/homebrew/new', { dialog });
+    const { app, page } = started(cloud, '#/homebrew/new', { dialog });
     await flush();
     await flush();
     const draft: HeldDraft = {
@@ -5950,6 +5980,8 @@ describe('a session end keeps the unsent list edits for the same user', () => {
     expect(dialog.asked).toEqual([]);
     expect(app.held).toEqual({ user: GM1, ops: [], draft });
     expect(app.signInFor).toEqual({ hash: '#/homebrew/new', held: app.held });
+    /* The provider's page takes the draft along, so leaving for it asks nothing. */
+    expect(page.unloadAsks()).toBe(false);
     /* Every other navigation still asks. */
     app.go('#/roll/std');
     expect(dialog.asked).toHaveLength(1);
@@ -6004,6 +6036,19 @@ describe('a chunk that fails to load', () => {
     expect(app.toast).toMatchObject({ msg: t.newVersion, mode: 'act' });
     expect(app.toast?.action?.label).toBe(t.reloadPage);
     expect(await app.chunk(() => Promise.resolve(7))).toBe(7);
+    app.stop();
+  });
+
+  it('loads a lost stylesheet before the chunk, and counts its failure', async () => {
+    const page = fakePage();
+    let styles: Promise<unknown> | null = Promise.resolve();
+    const app = new AppState(at('#/', { page: { ...page, lostStyles: () => styles } }));
+    app.start();
+    const load = vi.fn(() => Promise.resolve(7));
+    expect(await app.chunk(load)).toBe(7);
+    styles = Promise.reject(new Error('no stylesheet'));
+    expect(await app.chunk(load)).toBeNull();
+    expect(load).toHaveBeenCalledOnce();
     app.stop();
   });
 

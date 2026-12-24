@@ -4,6 +4,7 @@ import { cleanup, render, screen, waitFor, within } from '@testing-library/svelt
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
+import '../test/pages.js';
 import { SECTION_LABEL, dict } from '../lib/dict.js';
 import { sectionHash } from '../lib/hash.js';
 import { SUPPLEMENTS } from '../lib/nav.js';

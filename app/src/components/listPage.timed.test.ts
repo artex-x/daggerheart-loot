@@ -5,6 +5,7 @@ import { cleanup, render, screen, waitFor, within } from '@testing-library/svelt
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import App from '../App.svelte';
+import '../test/pages.js';
 import type { Loot } from '../lib/data.js';
 import { fakeData, fakeEnv, memoryRouter } from '../ports/index.js';
 import { filled, SHOP, sub, withStandins } from '../test/accountList.js';

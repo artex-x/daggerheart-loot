@@ -1,22 +1,15 @@
 <script lang="ts">
-  /* The application. Routes are matched here and nowhere else; every branch
-     below will become its own component as the phases go on. */
+  /* The application. Routes are matched here and nowhere else. */
   import { tick, untrack } from 'svelte';
-  import AccountPage from './components/AccountPage.svelte';
   import AltPanel from './components/AltPanel.svelte';
   import Button from './components/Button.svelte';
   import CatalogPanel from './components/CatalogPanel.svelte';
-  import ConnectPage from './components/ConnectPage.svelte';
   import ErrorPage from './components/ErrorPage.svelte';
-  import HomebrewEditor from './components/HomebrewEditor.svelte';
-  import HomebrewPage from './components/HomebrewPage.svelte';
   import ItemPage from './components/ItemPage.svelte';
-  import ListPage from './components/ListPage.svelte';
-  import ListsPage from './components/ListsPage.svelte';
+  import LazyPage from './components/LazyPage.svelte';
   import NoData from './components/NoData.svelte';
   import NoPage from './components/NoPage.svelte';
   import PickerRollPanel from './components/PickerRollPanel.svelte';
-  import PrintPage from './components/PrintPage.svelte';
   import RecordPage from './components/RecordPage.svelte';
   import RollPanel from './components/RollPanel.svelte';
   import SearchPage from './components/SearchPage.svelte';
@@ -24,6 +17,7 @@
   import Shell from './components/Shell.svelte';
   import StdPanel from './components/StdPanel.svelte';
   import TablesPage from './components/TablesPage.svelte';
+  import { loadPages, PAGES } from './components/pages.js';
   import { sectionHash } from './lib/hash.js';
   import { PICKER_ROLL, ROLL_TABLE, rowsOf } from './lib/rollTables.js';
   import { AppState } from './state/app.svelte.js';
@@ -41,6 +35,11 @@
 
   $effect(() => app.start());
 
+  /* A signed-in reader opens the account pages, so they load behind the first one. */
+  $effect(() => {
+    if (app.user) void loadPages();
+  });
+
   /* The press takes «Обновить страницу» out of the DOM, so the focus goes to `#main`
      (rule 20). */
   function resetPage(reset: () => void): void {
@@ -50,13 +49,8 @@
 </script>
 
 <Shell {app}>
-  <!-- S2/R7: the smallest boundary - a page that throws mid-render draws a
-       named error and a way to try again, rather than leaving the tab bar
-       standing over a blank middle with no explanation. The general
-       error-handling framework (window.onerror, unhandledrejection
-       reporting) is a separate ticket - resilience.md, "Noted, out of
-       scope" - this is only the local patch for the one gap this batch
-       found reachable. -->
+  <!-- A page that throws mid-render draws a named error and a way to try again, not a
+       blank middle under the tab bar. -->
   <svelte:boundary>
     {#if app.route.kind === 'section'}
       {@const cfg = ROLL_TABLE[app.route.section]}
@@ -90,7 +84,9 @@
           />
         {/key}
       {:else if app.route.section === 'lists' && app.cloudLists}
-        <ListsPage {app} />
+        <LazyPage {app} load={PAGES.lists} title={app.t.menuLists}>
+          {#snippet children(Page)}<Page {app} />{/snippet}
+        </LazyPage>
       {:else if app.route.section === 'lists'}
         <!-- A build with no sign-in has no lists (docs/specs/ROUTES.md). -->
         <NoPage {app} />
@@ -108,10 +104,15 @@
       <!-- With no sign-in configured `#/tables/homebrew` is not found, address kept. -->
       <TablesPage {app} />
     {:else if app.route.kind === 'storedList' && app.cloudLists}
-      <!-- A new id remounts the page: its search, ticks, roll and panels are its own. -->
-      {#key app.route.listId}
-        <ListPage {app} />
-      {/key}
+      {@const id = app.route.listId}
+      <LazyPage {app} load={PAGES.list} failedTitle={app.t.sharedFailed}>
+        {#snippet children(Page)}
+          <!-- A new id remounts the page: its search, ticks, roll and panels are its own. -->
+          {#key id}
+            <Page {app} />
+          {/key}
+        {/snippet}
+      </LazyPage>
     {:else if app.route.kind === 'share'}
       {#if app.index}
         <SharedListPage {app} index={app.index} token={app.route.token} />
@@ -119,10 +120,15 @@
         <NoData>{app.t.noData}</NoData>
       {/if}
     {:else if app.route.kind === 'printSet' && app.env.cloud}
-      <!-- A new id remounts the page, so an answer for the old id has no page to land on. -->
-      {#key app.route.id}
-        <PrintPage {app} id={app.route.id} />
-      {/key}
+      {@const id = app.route.id}
+      <LazyPage {app} load={PAGES.print} title={app.t.printTitle}>
+        {#snippet children(Page)}
+          <!-- A new id remounts the page, so an answer for the old id has no page to land on. -->
+          {#key id}
+            <Page {app} {id} />
+          {/key}
+        {/snippet}
+      </LazyPage>
     {:else if app.route.kind === 'printRetired'}
       <!-- Every `#/print/...` address since 2026-10-08: nothing is read from it
            (docs/specs/ROUTES.md). -->
@@ -135,21 +141,39 @@
         {/snippet}
       </ErrorPage>
     {:else if app.route.kind === 'account' && app.env.cloud}
-      <AccountPage {app} />
+      <LazyPage {app} load={PAGES.account} title={app.t.account}>
+        {#snippet children(Page)}<Page {app} />{/snippet}
+      </LazyPage>
     {:else if app.route.kind === 'connect' && app.env.cloud}
-      <!-- A new id remounts the page, so an answer for the old id has no page to land on. -->
-      {#key app.route.id}
-        <ConnectPage {app} cloud={app.env.cloud} id={app.route.id} />
-      {/key}
+      {@const id = app.route.id}
+      {@const cloud = app.env.cloud}
+      <LazyPage {app} load={PAGES.connect} title={app.t.connectTitle}>
+        {#snippet children(Page)}
+          <!-- A new id remounts the page, so an answer for the old id has no page to land on. -->
+          {#key id}
+            <Page {app} {cloud} {id} />
+          {/key}
+        {/snippet}
+      </LazyPage>
     {:else if app.route.kind === 'homebrew' && app.homebrew}
-      <HomebrewPage {app} store={app.homebrew} tab={app.route.tab} openKey={app.route.key} />
+      {@const store = app.homebrew}
+      {@const { tab, key } = app.route}
+      <LazyPage {app} load={PAGES.homebrew} title={app.t.myItems}>
+        {#snippet children(Page)}<Page {app} {store} {tab} openKey={key} />{/snippet}
+      </LazyPage>
     {:else if app.route.kind === 'homebrewItem' && app.homebrew}
-      <!-- A real navigation remounts the editor; `replace()` after a save keeps it
-           mounted, and the focus where it was. Another user's sign-in remounts it, so
-           a draft never reaches the next account; a sign-out and the same user keep it. -->
-      {#key `${String(app.navigations)}|${app.lastUserId ?? ''}`}
-        <HomebrewEditor {app} store={app.homebrew} key={app.route.key} />
-      {/key}
+      {@const store = app.homebrew}
+      {@const key = app.route.key}
+      <LazyPage {app} load={PAGES.homebrewItem} title={app.t.myItems}>
+        {#snippet children(Page)}
+          <!-- A real navigation remounts the editor; `replace()` after a save keeps it
+               mounted, and the focus where it was. Another user's sign-in remounts it, so
+               a draft never reaches the next account; a sign-out and the same user keep it. -->
+          {#key `${String(app.navigations)}|${app.lastUserId ?? ''}`}
+            <Page {app} {store} {key} />
+          {/key}
+        {/snippet}
+      </LazyPage>
     {:else}
       <!-- An old list link, and a route that needs sign-in in a build without it
            (docs/specs/ROUTES.md). The address is kept. -->

@@ -44,7 +44,7 @@
     upgradesTo
   } from '../lib/data.js';
   import { isHomebrewKey, isHomebrewRecord, oneLangOf, textLangOf } from '../lib/homebrew.js';
-  import { eqParts, nameOf } from '../lib/i18n.js';
+  import { cardStats, eqParts, nameOf } from '../lib/i18n.js';
   import { parseMarkup } from '../lib/markup.js';
   import type { AltCol, Index } from '../lib/data.js';
   import type { Lang, Record_ } from '../lib/types.js';
@@ -127,16 +127,19 @@
   const hrefLang = $derived(linkLang ?? lang);
   const t = $derived(dict(lang));
   const name = $derived(nameOf(it, lang));
+  /* The relation lines, the set and the ladder are the full card's (DESIGN.md, "Cards"). */
+  const whole = $derived(variant === 'full');
   /* Chips rather than a sentence, as the live app draws them, and without the
      type word: the badge row above already says what kind of thing this is. */
-  const stats = $derived(
-    eqParts(
-      it,
-      lang,
-      { tier: t.tier, thresholds: t.eqTh, armorScore: t.eqScore, artifact: t.voaArtifact1 },
-      { noType: true }
-    )
-  );
+  const stats = $derived.by(() => {
+    const labels = {
+      tier: t.tier,
+      thresholds: t.eqTh,
+      armorScore: t.eqScore,
+      artifact: t.voaArtifact1
+    };
+    return whole ? cardStats(it, lang, labels) : eqParts(it, lang, labels, { noType: true });
+  });
   const blocks = $derived(descBlocks(it, lang));
   /* A homebrew text written in one language only, shown on a screen of the other. */
   const textLang = $derived.by(() => {
@@ -151,9 +154,6 @@
     const l = isHomebrewKey(key) ? oneLangOf(c.rud, c.ende) : null;
     return l && l !== lang ? l : undefined;
   };
-
-  /* The relation lines, the set and the ladder are the full card's (DESIGN.md, "Cards"). */
-  const whole = $derived(variant === 'full');
 
   const into = $derived(relOrder(upgradesTo(index, it), lang));
   const from = $derived(relOrder(madeFrom(index, it), lang));

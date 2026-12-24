@@ -312,7 +312,7 @@ npm run dev           # dev server with hot reload
 npm run check         # the full local gate (10-18 min cold)
 npm run check:fast    # the gate before a task-branch commit
 npm run check:built   # build, build:test, smoke, budget and the no-fake-in-prod scan
-npm run budget        # gzip size budget of the code, data.js excluded
+npm run budget        # gzip size budget: first load, total and data.js
 npm run smoke         # the built page opens over HTTP and the service worker takes control
 npm run screens       # recapture the README screenshots from the built app
 npm run restore:drill # load a production backup into the local stack and compare the rows

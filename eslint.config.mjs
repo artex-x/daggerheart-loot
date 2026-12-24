@@ -70,11 +70,11 @@ export default ts.config(
       }
     }
     /* `@typescript-eslint/no-confusing-void-expression`'s
-       `ignoreVoidReturningFunctions` option does not clear the three
+       `ignoreVoidReturningFunctions` option does not clear the
        eslint-disable comments in ListPage.svelte/PrintCard.svelte that
        suppress it for `{@render}` tags, and turning it on exposes many other
        pre-existing violations through PrintCard's file-wide disable - not
-       worth it for zero gain, so the three disables stay as they are. */
+       worth it for zero gain, so the disables stay as they are. */
   },
   {
     /* ---------- the layer boundary ----------

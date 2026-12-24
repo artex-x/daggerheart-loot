@@ -154,12 +154,12 @@ function renderCard(record, cardLang) {
     el('h2', { class: 'card-name' }, el('span', { text: i18n.nameOf(record, cardLang) }))
   );
 
-  const stats = i18n.eqParts(
-    record,
-    cardLang,
-    { tier: t.tier, thresholds: t.eqTh, armorScore: t.eqScore, artifact: t.voaArtifact1 },
-    { noType: true }
-  );
+  const stats = i18n.cardStats(record, cardLang, {
+    tier: t.tier,
+    thresholds: t.eqTh,
+    armorScore: t.eqScore,
+    artifact: t.voaArtifact1
+  });
   if (stats.length) {
     const box = el('div', { class: 'eqstats' });
     for (const chip of stats) box.append(el('span', { text: chip }));

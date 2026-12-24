@@ -16,7 +16,9 @@ deleted.
 
 - 2026-12-23 - [A print set has no delete: it ends 90 days after its last open](decisions/2026-12-23-a-print-set-has-no-delete.md)
 - 2026-12-23 - [data.js stays one line](decisions/2026-12-23-data-js-stays-one-line.md)
-- 2026-12-23 - [Mighty Treasures loot carries the tier its book prints](decisions/2026-12-23-mighty-treasures-loot-carries-the-printed-tier.md)
+- 2026-12-23 - [Mighty Treasures loot carries the tier its book prints](decisions/2026-12-23-mighty-treasures-loot-carries-the-printed-tier.md) - superseded in part
+- 2026-12-23 - [The account pages load apart and the budget counts the first load](decisions/2026-12-23-the-account-pages-load-apart-and-the-budget-counts-the-first-load.md)
+- 2026-12-23 - [The item page shows a loot record's numeric tier](decisions/2026-12-23-the-item-page-shows-a-loot-records-numeric-tier.md)
 - 2026-12-23 - [The price guess follows the SRD for equipment and community sheets for loot](decisions/2026-12-23-the-price-guess-follows-the-srd-for-equipment.md)
 - 2026-12-22 - [A new item's id is random and an import id belongs to one file](decisions/2026-12-22-a-new-items-id-is-random-and-an-import-id-belongs-to-one-file.md)
 - 2026-12-22 - [The API version rises with each addition and stands in the ETag](decisions/2026-12-22-the-api-version-rises-with-each-addition-and-stands-in-the-etag.md)

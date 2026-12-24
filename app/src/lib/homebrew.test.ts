@@ -11,7 +11,6 @@ import {
   canonJson,
   cardProblems,
   cardMembers,
-  cardUses,
   contentOfRecord,
   contentProblems,
   counterFrom,
@@ -891,7 +890,7 @@ const used = (key: string, content: ItemRow['content']): ItemRow => ({
   updated_at: '2026-10-01T10:00:00Z'
 });
 
-describe('itemUses and cardUses', () => {
+describe('itemUses and cardMembers', () => {
   const RING = 'hb_engravedringaaaa';
   const items = [
     used(RING, {
@@ -915,13 +914,6 @@ describe('itemUses and cardUses', () => {
     expect(itemUses(items, RING)).toBe(3);
     expect(itemUses(items, 'ci1')).toBe(1);
     expect(itemUses(items, 'hb_zzzzzzzzzzzzzzzz')).toBe(0);
-  });
-
-  it('counts the items that name a set card or a rule card', () => {
-    expect(cardUses(items, 'set', 'hb_setaaaaaaaaaaaaa')).toBe(2);
-    expect(cardUses(items, 'ref', 'slow')).toBe(2);
-    expect(cardUses(items, 'ref', 'hb_cardaaaaaaaaaaaa')).toBe(1);
-    expect(cardUses(items, 'set', 'slow')).toBe(0);
   });
 
   it('lists the members of a set card and of a rule card in order', () => {

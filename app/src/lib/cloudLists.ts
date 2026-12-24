@@ -256,20 +256,6 @@ export function snapshotRecords(row: SharedRow | null | undefined): HomebrewReco
   );
 }
 
-/** `get_homebrew_item`'s answer for an item that exists: its id, whether the reader is
- *  its author, the revision a re-read compares, the record and the author's related items
- *  (no texts, no cards) and `updated_at`, the latest edit that `#/h/` draws. */
-export interface ItemAnswer {
-  hid: string;
-  mine: boolean;
-  revision: string;
-  item: unknown;
-  related: unknown;
-  updated_at?: string;
-  /** The item's picture, beside the record; absent for none. */
-  img?: unknown;
-}
-
 /** One item as `#/h/` draws it: the record with its `hid`, and each related item as a
  *  record with its `hid`, empty descriptions and the relation fields it carries. */
 export interface ItemRead {

@@ -151,7 +151,7 @@ const GUESS_RAR: Record<'item' | 'consumable', Record<Rarity, Band>> = {
   }
 };
 
-/** Vault of Ages carries a tier where other sets carry a rarity. */
+/** Vault of Ages and Mighty Treasures loot carry a tier where other sets carry a rarity. */
 const TIER_RAR: Record<string, Rarity> = {
   '1': 'common',
   '2': 'uncommon',
@@ -210,7 +210,7 @@ const RAR_KEY: Record<Rarity, keyof Dict> = {
   legendary: 'legendary'
 };
 
-/** Vault of Ages tiers 1-4 read "Tier N"; 'A' and 'C' are the artifact and
+/** Tiers 1-4 of Vault of Ages and Mighty Treasures loot read "Tier N"; 'A' and 'C' are the artifact and
  *  cursed-object sections, which are not tiers at all (app.js's `voaTierName`,
  *  920-924). */
 function voaTierName(tier: VoaTier, t: Dict): string {
@@ -236,8 +236,8 @@ function bandText([min, max]: Band, mode: MoneyMode, lang: Lang, t: Dict): strin
 
 /**
  * The band's own label - which fact it was read off: a rank for equipment, a
- * rarity for loot the alternate tables know, a Vault of Ages tier where
- * there is one, or a plain admission that none of those apply. The live
+ * rarity for loot the alternate tables know, a tier of Vault of Ages and Mighty Treasures
+ * loot where there is one, or a plain admission that none of those apply. The live
  * `guessWhy` (`git show 23c00a6^:app.js`).
  */
 export function guessWhy(

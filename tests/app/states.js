@@ -13463,6 +13463,97 @@ async function headerAtZoom() {
   }
 }
 
+/** 143. The account and print pages load apart (docs/specs/FEATURES.md, "A tab older than the
+ *  deploy"): no first visit asks for them, a retry after a dropped connection draws the page
+ *  with its stylesheet, a stylesheet link of a browser extension stops nothing, and a signed-in
+ *  reader has them before the connection drops. */
+async function accountPagesLoadApart() {
+  const at = '143 (the account pages load apart): ';
+  const asked = (page) =>
+    page.evaluate(() =>
+      performance
+        .getEntriesByType('resource')
+        .map((r) => /\/assets\/(accountPages|PrintPage)-[^/]*\.js$/.exec(r.name)?.[1])
+        .filter(Boolean)
+    );
+  {
+    const { ctx, page, d } = await fresh({ width: 360, height: 640 });
+    try {
+      await d.open('#/roll/std');
+      await d.settle();
+      const first = await asked(page);
+      ok(first.length === 0, at + 'signed out, a first visit loads ' + first.join(', '));
+      /* The app's policy refuses it, so it never loads and no request leaves the page. */
+      await page.evaluate(
+        () =>
+          new Promise((done) => {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'https://extension.invalid/page.css';
+            link.onerror = done;
+            document.head.append(link);
+          })
+      );
+      let down = true;
+      await page.setBypassServiceWorker(true);
+      await page.setRequestInterception(true);
+      page.on('request', (r) => {
+        if (down && /\/assets\/accountPages-/.test(r.url())) void r.abort('failed');
+        else void r.continue();
+      });
+      await d.go('#/account');
+      ok(
+        await waitIn(page, bodyHas, 'Не получилось загрузить страницу.'),
+        at + 'no failure line while the chunk is down'
+      );
+      down = false;
+      await d.click('Повторить');
+      ok(
+        await waitIn(page, bodyHas, 'Войти через Google'),
+        at + 'the retry does not draw the sign-in panel'
+      );
+      const styled = await page.evaluate(() =>
+        [...document.querySelectorAll('link[rel="stylesheet"][href*="/accountPages-"]')].some(
+          (link) => {
+            try {
+              return link.sheet.cssRules.length > 0;
+            } catch {
+              return false;
+            }
+          }
+        )
+      );
+      ok(styled, at + 'the page of the retry has no stylesheet');
+    } finally {
+      await ctx.close();
+    }
+  }
+  const { ctx, page, d } = await fresh({ width: 360, height: 640 });
+  try {
+    await d.open('#/roll/std', { as: 'gm1' });
+    ok(
+      await waitIn(page, () =>
+        ['accountPages', 'PrintPage'].every((name) =>
+          performance
+            .getEntriesByType('resource')
+            .some((r) => r.name.includes('/assets/' + name + '-') && r.name.endsWith('.js'))
+        )
+      ),
+      at + 'signed in, the pages do not load behind the first one'
+    );
+    await d.settle();
+    await page.setOfflineMode(true);
+    await d.go('#/homebrew');
+    const m = await page.evaluate(() => ({
+      head: document.querySelector('h1')?.textContent.trim(),
+      failed: document.body.innerText.includes('Не получилось загрузить страницу.')
+    }));
+    ok(m.head === 'Мои предметы' && !m.failed, at + 'offline - ' + JSON.stringify(m));
+  } finally {
+    await ctx.close();
+  }
+}
+
 const CASES = [
   ['1 (new list from the card)', newListFromCard],
   ['2 (selection bar)', newListFromBar],
@@ -13598,7 +13689,8 @@ const CASES = [
   ['139 (the shared head and the idle region)', sharedHeadAndIdleRegion],
   ['140 (a field draws the focus ring)', fieldRing],
   ['141 (the add sheet with motion on)', addSheetWithMotion],
-  ['142 (the header at 200% zoom)', headerAtZoom]
+  ['142 (the header at 200% zoom)', headerAtZoom],
+  ['143 (the account pages load apart)', accountPagesLoadApart]
 ];
 
 /* `--only=<text>` keeps the cases whose label holds the text, as `golden.js` narrows its states. */

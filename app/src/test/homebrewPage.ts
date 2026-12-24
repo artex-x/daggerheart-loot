@@ -3,6 +3,7 @@
    its tab row. */
 import { render, screen, waitFor, type RenderResult } from '@testing-library/svelte';
 import App from '../App.svelte';
+import './pages.js';
 import { dict } from '../lib/dict.js';
 import { fakeCloud, type FakeCloudOptions } from '../ports/fake-cloud.js';
 import { SEED } from '../ports/fake-cloud-seed.js';
