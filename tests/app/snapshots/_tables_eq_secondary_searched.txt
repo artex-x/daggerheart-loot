@@ -314,7 +314,6 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_secondary]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
     status ""
-      StaticText "Показано 148 из 148"
     searchbox "Search by name or description..." [value=вторичное focused=true]
     button "List" [pressed=true]
     button "Grid" [pressed=false]

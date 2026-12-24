@@ -202,20 +202,33 @@ const { ok } = rep;
         stored: localStorage.getItem('dhloot.lang.v1'),
         added: history.length - window.__entries
       }));
-    for (const [old, want, why] of [
-      ['#/i/ci1', '/i/ci1', 'a record'],
+    /* The last value: a filter link opens the list's filter sheet, and an open sheet holds
+       one entry for Back (docs/specs/FEATURES.md, "Chrome"). */
+    for (const [old, want, why, sheet] of [
+      ['#/i/ci1', '/i/ci1', 'a record', 0],
       [
         '#/s/player-token-1/f_kind-weapon.tier-1',
         '/s/player-token-1/f_kind-weapon.tier-1',
-        'a share link with a filter'
+        'a share link with a filter',
+        1
       ],
-      ['/roll/std#/i/ci1', '/i/ci1', 'a fragment over a path']
+      ['/roll/std#/i/ci1', '/i/ci1', 'a fragment over a path', 0]
     ]) {
       await d.open(old);
       await d.addressSettled();
       const seen = await bar();
       ok(seen.bar.split('?')[0] === want, why + ': ' + old + ' became ' + seen.bar);
-      ok(seen.added === 0, why + ': the conversion added ' + seen.added + ' history entries');
+      ok(
+        seen.added === sheet,
+        why + ': the conversion added ' + seen.added + ' history entries'
+      );
+      if (!sheet) continue;
+      await page.evaluate(() => history.back());
+      await d.settle();
+      const open = await page.evaluate(() => !!document.querySelector('dialog[open]'));
+      ok(!open, why + ': Back left the filter sheet open');
+      const after = (await bar()).bar;
+      ok(after.split('?')[0] === want, why + ': Back moved the address to ' + after);
     }
     /* An old English link with nothing stored: English, stored, the English path. */
     await d.open('en/#/tables/eq_weapon');

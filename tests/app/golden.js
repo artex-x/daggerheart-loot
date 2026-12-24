@@ -79,6 +79,9 @@ const KEEP_KEYS = [
 
 const collapse = (s) => (s || '').replace(/\s+/g, ' ');
 
+/** The texts of the announced result count, in both languages. */
+const COUNT_SAID = /^(Показано \d+ из \d+|\d+ of \d+ shown|Ничего не найдено$|Nothing found$)/;
+
 /** Cuts the test server's `http://127.0.0.1:<port>` off a url, so a golden
  *  survives a new port: an app address or a site page becomes its path from
  *  `/`, and its card version `?v=<value>` prints as `?v=<v>`, so a golden does
@@ -119,6 +122,11 @@ function clean(node) {
     collapse(rawChildren[0].name) === name
   ) {
     rawChildren = [];
+  }
+  /* A count is said 800 ms after the last change (ResultSaid.svelte), so a capture
+     holds it or not by the speed of the host. The component tests own the words. */
+  if (node.role === 'status') {
+    rawChildren = rawChildren.filter((c) => !COUNT_SAID.test(c.name || ''));
   }
   return { role: node.role, name, attrs, children: rawChildren.map(clean) };
 }

@@ -2150,6 +2150,17 @@ describe('the link state and the actions', () => {
     expect(dialog.asked).toEqual([t.leaveUnsaved]);
   });
 
+  it('empties the own item texts on the first save, so none hides the new item', async () => {
+    const { app } = await editor(null);
+    app.keepAsked('homebrew/items', 'топор');
+    app.keepAsked('tables/homebrew', 'топор');
+    app.keepAsked('search', 'топор');
+    await userEvent.type(screen.getByLabelText(/Название/), 'Рог');
+    await save();
+    await toastSays('Предмет «Рог» создан');
+    expect([...app.asked.keys()]).toEqual(['search']);
+  });
+
   it('keeps a picture choice made during a save for the next save', async () => {
     const { cloud } = await editor(AXE);
     const release = held(cloud, 'updateItem');

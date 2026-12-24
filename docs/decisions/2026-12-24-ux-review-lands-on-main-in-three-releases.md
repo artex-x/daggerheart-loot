@@ -1,6 +1,6 @@
 # 2026-12-24 - ux-review lands on main in three releases
 
-- Task: `ux-review` (owner, 2026-12-24, question Q20: approved).
+- Task: `ux-review` (owner, 2026-12-24: approved).
 - Decision: each of the three batches is one release: its review approves, CI is green, and the
   orchestrator squashes it onto `main`; `claude/ux-review` then merges `origin/main` and carries on.
 - Rejected: one squash at closeout (the fixes wait weeks for the reader); eight batches (the fixed

@@ -244,7 +244,6 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
     button "Open on start" [pressed=false]
     StaticText "Search all 1723 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=e407ab6b]
     status ""
-      StaticText "Показано 158 из 158"
     searchbox "Search by name or description..." [value=меч focused=true]
     button "Select"
     button "All" [pressed=true]

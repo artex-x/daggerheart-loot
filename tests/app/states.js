@@ -415,7 +415,7 @@ async function focusSurvivesKeystroke() {
     (ph) =>
       document.activeElement instanceof HTMLInputElement &&
       document.activeElement.placeholder === ph,
-    'Поиск'
+    'Найти в таблице'
   );
   ok(stillFocused, '12 (focus survives input): focus left the search box after the redraw');
   await ctx.close();
@@ -2675,7 +2675,8 @@ async function liveSharePage() {
       () =>
         document.querySelector('h1')?.textContent === 'Лавка у моста' &&
         document.body.innerText.includes('Обновлено только что') &&
-        document.querySelector('.said')?.textContent === 'Список обновлён'
+        /* The search row holds a region of its own, earlier in the page. */
+        [...document.querySelectorAll('.said')].some((s) => s.textContent === 'Список обновлён')
     ),
     at + 'the edit, «Обновлено только что» or «Список обновлён» did not show within 1 s'
   );
@@ -9658,8 +9659,9 @@ function plateProbe() {
   let above = null;
   for (const e of document.querySelectorAll('main *')) {
     if (e === plate || e.contains(plate) || plate.contains(e) || !vis(e)) continue;
-    /* An open sheet lies over the page, not above the plate. */
-    if (e.closest('dialog')) continue;
+    /* An open sheet lies over the page, not above the plate; a hidden status draws
+       nothing. */
+    if (e.closest('dialog, .vh')) continue;
     const r = e.getBoundingClientRect();
     if (r.bottom > pr.top + 0.5 || r.right <= pr.left || r.left >= pr.right) continue;
     if (!above || r.bottom > above.bottom) above = { bottom: r.bottom, el: e.className };
@@ -12814,6 +12816,7 @@ async function oneSignInPlate() {
     let above = null;
     for (const e of document.querySelectorAll('main *')) {
       if (e === plate || e.contains(plate) || plate.contains(e) || !vis(e)) continue;
+      if (e.closest('.vh')) continue;
       const r = e.getBoundingClientRect();
       if (r.bottom > pr.top + 0.5 || r.right <= pr.left || r.left >= pr.right) continue;
       if (!above || r.bottom > above.bottom) above = { bottom: r.bottom, el: e.className };
@@ -13983,20 +13986,24 @@ async function sharedNumbers() {
     await waitIn(page, () => !!document.querySelector('[data-row] .rnum'));
     const numbers = () =>
       page.evaluate(() =>
-        [...document.querySelectorAll('[data-row] .rnum')].map((e) => e.textContent.trim())
+        [...document.querySelectorAll('[data-row]')].map((row) => [
+          row.getAttribute('data-row'),
+          row.querySelector('.rnum')?.textContent.trim()
+        ])
       );
     const all = await numbers();
     ok(
-      all.length > 0 && all.every((n, i) => n === String(i + 1)),
-      at + 'the rows read ' + all.join(', ')
+      all.length > 0 && all.every(([, n], i) => n === String(i + 1)),
+      at + 'the rows read ' + JSON.stringify(all)
     );
     await page.focus('input[type="search"]');
     await page.keyboard.type('зелье');
     await d.settle();
     const few = await numbers();
+    const whole = new Map(all);
     ok(
-      few.length > 0 && few.length < all.length && few.every((n) => all.includes(n)),
-      at + 'filtered, the rows read ' + few.join(', ')
+      few.length > 0 && few.length < all.length && few.every(([id, n]) => whole.get(id) === n),
+      at + 'filtered, the rows read ' + JSON.stringify(few)
     );
     /* A row whose number in the list is not its number in the book. */
     const other = await page.evaluate(() => {
@@ -14012,11 +14019,10 @@ async function sharedNumbers() {
     if (other) {
       await page.click('[data-row="' + other.id + '"] button.row-main');
       await waitIn(page, () => !!document.querySelector('dialog[open]'));
-      const card = await page.evaluate(() => document.querySelector('dialog[open]').innerText);
-      ok(
-        new RegExp('(^|\\D)' + other.roll + '(\\D|$)').test(card),
-        at + 'the card lost the book number ' + other.roll
+      const badge = await page.evaluate(() =>
+        document.querySelector('dialog[open] .badge.num')?.textContent.trim()
       );
+      ok(badge === String(other.roll), at + 'the card reads ' + badge + ', not ' + other.roll);
     }
   } finally {
     await ctx.close();

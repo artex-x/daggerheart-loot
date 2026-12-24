@@ -1,11 +1,11 @@
 # #/lists ~ not saved as gm2
 # route: #/lists
-# why: a create with no network: the new card first, and the count line ends «· Не сохранено» in the danger color and «Повторить»
+# why: a create with no network, then back on the index: the new card first, and the count line ends «· Не сохранено» in the danger color and «Повторить»
 # as: gm2
 
 ## ru :: tree
-RootWebArea "Тайник - Генератор лута Daggerheart" [url=/lists/00000000-0000-4000-8000-000000005000?as=gm2]
-  link "К содержимому" [url=/lists/00000000-0000-4000-8000-000000005000?as=gm2#main]
+RootWebArea "Мои списки - Генератор лута Daggerheart" [url=/lists?as=gm2]
+  link "К содержимому" [url=/lists?as=gm2#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -18,23 +18,27 @@ RootWebArea "Тайник - Генератор лута Daggerheart" [url=/lists
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
   main "" [focused=true]
-    StaticText "Тайник"
-    textbox "Название списка" [value=Тайник multiline=true readonly=false required=false]
-    StaticText "0 позиций из 100 · "
-    StaticText "Не сохранено"
-    button "Повторить"
-    button "Поделиться" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
-    button "Заметки" [expanded=false]
-    status ""
-    StaticText "Список пуст"
-    link "Открыть таблицы" [url=/tables]
-    link "Поиск" [url=/search]
-    link "Бросок" [url=/roll/std]
-    button "Добавить свой предмет" [expanded=false]
-    status ""
+    heading "Мои списки" [level=1]
+    button "Открывать при запуске" [pressed=false]
+    button "Новый список" [expanded=false]
     status ""
       StaticText "Не сохранено"
+    StaticText "2 списка из 50"
+    StaticText " · "
+    StaticText "Не сохранено"
+    button "Повторить"
+    button "Импорт из файла" [expanded=false]
+    button "Выбрать"
+    link "Тайник, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000005000]
+      StaticText "Тайник"
+      StaticText "0 позиций · изменён только что"
+      StaticText "Список пуст"
+    button "Ещё: Тайник" [expanded=false haspopup=menu]
+    link "Список второго ГМа, 2 позиции, изменён позавчера, Новое в списке..." [url=/lists/00000000-0000-4000-8000-000000000201 namelen=68 namehash=8240dd25]
+      StaticText "Список второго ГМа"
+      StaticText "2 позиции · изменён позавчера"
+      StaticText "Новое в списке (2)"
+    button "Ещё: Список второго ГМа" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -53,25 +57,27 @@ RU
 daggerheart.com
 Аккаунт: gm2@example.test
 Бросок
-Добавить свой предмет
-Ещё
-Заметки
+Выбрать
+Ещё: Список второго ГМа
+Ещё: Тайник
 ИИ-ассистенты
+Импорт из файла
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Название списка
-Открыть таблицы
+Новый список
+Открывать при запуске
 Повторить
-Поделиться
 Поиск
+Список второго ГМа, 2 позиции, изменён позавчера, Новое в списке... [namelen=68 namehash=8240dd25]
 Таблицы
+Тайник, 0 позиций, изменён только что
 Условия использования
 Установить как приложение
 
 ## en :: tree
-RootWebArea "Тайник - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-000000005000?as=gm2]
-  link "Skip to content" [url=/en/lists/00000000-0000-4000-8000-000000005000?as=gm2#main]
+RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists?as=gm2]
+  link "Skip to content" [url=/en/lists?as=gm2#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -84,23 +90,27 @@ RootWebArea "Тайник - Daggerheart Loot Generator" [url=/en/lists/00000000-
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
   main "" [focused=true]
-    StaticText "Тайник"
-    textbox "List name" [value=Тайник multiline=true readonly=false required=false]
-    StaticText "0 items of 100 · "
-    StaticText "Not saved"
-    button "Retry"
-    button "Share" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
-    button "Notes" [expanded=false]
-    status ""
-    StaticText "The list is empty"
-    link "Open the tables" [url=/en/tables]
-    link "Search" [url=/en/search]
-    link "Roll" [url=/en/roll/std]
-    button "Add your own item" [expanded=false]
-    status ""
+    heading "My lists" [level=1]
+    button "Open on start" [pressed=false]
+    button "New list" [expanded=false]
     status ""
       StaticText "Not saved"
+    StaticText "2 lists of 50"
+    StaticText " · "
+    StaticText "Not saved"
+    button "Retry"
+    button "Import from file" [expanded=false]
+    button "Select"
+    link "Тайник, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000005000]
+      StaticText "Тайник"
+      StaticText "0 items · edited just now"
+      StaticText "The list is empty"
+    button "More: Тайник" [expanded=false haspopup=menu]
+    link "Список второго ГМа, 2 items, edited 2 days ago, New in this list..." [url=/en/lists/00000000-0000-4000-8000-000000000201 namelen=68 namehash=84b70fc4]
+      StaticText "Список второго ГМа"
+      StaticText "2 items · edited 2 days ago"
+      StaticText "New in this list (2)"
+    button "More: Список второго ГМа" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -116,21 +126,23 @@ RootWebArea "Тайник - Daggerheart Loot Generator" [url=/en/lists/00000000-
 AI assistants
 API
 Account: gm2@example.test
-Add your own item
 EN
+Import from file
 Install as an app
-List name
 LootDaggerheart
-More
-Notes
-Open the tables
+More: Список второго ГМа
+More: Тайник
+New list
+Open on start
 Privacy
 RU
 Retry
 Roll
 Search
-Share
+Select
 Skip to content
 Tables
 Terms of use
 daggerheart.com
+Список второго ГМа, 2 items, edited 2 days ago, New in this list... [namelen=68 namehash=84b70fc4]
+Тайник, 0 items, edited just now

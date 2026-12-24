@@ -33,7 +33,6 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "Мастерская Ольхи" [url=/tables/homebrew/f_kind-item.src-hb_alderworkshopaaa]
     link "Хоумбрю" [url=/tables/homebrew/f_kind-item.src-hb]
     status ""
-      StaticText "Ничего не найдено"
     searchbox "Поиск по названию или описанию..."
     button "Список" [pressed=false]
     button "Сетка" [pressed=true]
@@ -122,7 +121,6 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew/f_src
     link "Alder Workshop" [url=/en/tables/homebrew/f_kind-item.src-hb_alderworkshopaaa]
     link "Homebrew" [url=/en/tables/homebrew/f_kind-item.src-hb]
     status ""
-      StaticText "Ничего не найдено"
     searchbox "Search by name or description..."
     button "List" [pressed=false]
     button "Grid" [pressed=true]

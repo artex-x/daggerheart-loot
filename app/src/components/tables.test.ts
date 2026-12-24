@@ -369,6 +369,30 @@ describe('search', () => {
     expect(name?.textContent).toBe('Кольцо Тишины');
   });
 
+  it('does not say the count of a kept text on a return to its table', async () => {
+    const router = memoryRouter('#/tables/core_item');
+    render(App, { env: at({ router }) });
+    const said = (): string =>
+      screen
+        .getAllByRole('status')
+        .map((e) => e.textContent)
+        .join('');
+    await userEvent.type(screen.getByPlaceholderText('Найти в таблице'), 'тишины');
+    await waitFor(
+      () => {
+        expect(said()).toContain('Показано 1 из');
+      },
+      { timeout: 2000 }
+    );
+    router.navigate('#/tables/core_consumable');
+    flushSync();
+    router.navigate('#/tables/core_item');
+    flushSync();
+    expect(screen.getByPlaceholderText('Найти в таблице')).toHaveValue('тишины');
+    await new Promise((r) => setTimeout(r, 1000));
+    expect(said()).not.toContain('Показано');
+  });
+
   it('shows the empty state with no reset button of its own', async () => {
     render(App, { env: at() });
     await userEvent.type(screen.getByPlaceholderText('Найти в таблице'), 'нет такого');

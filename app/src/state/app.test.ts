@@ -6338,4 +6338,30 @@ describe('the text and the roll kept for the tab', () => {
     expect(app.asked.has('tables/eq_weapon')).toBe(false);
     app.stop();
   });
+
+  it('keeps the text across a source chip of the own items table', () => {
+    const app = new AppState(at('#/roll/std'));
+    app.start();
+    app.go('#/tables/homebrew');
+    app.keepAsked('tables/homebrew', 'топор');
+    app.go('#/tables/homebrew/f_src-hb');
+    expect(app.asked.get('tables/homebrew'), 'a chip is a filter change').toBe('топор');
+    app.go('#/roll/std');
+    app.go('#/tables/homebrew/f_src-hb');
+    expect(app.asked.has('tables/homebrew'), 'a link from another page drops it').toBe(false);
+    app.stop();
+  });
+
+  it('keeps the text on a Back to an address that names a row', () => {
+    const router = memoryRouter('#/roll/std');
+    const app = new AppState(fakeEnv({ router }));
+    app.start();
+    app.go('#/tables/core_item/ci1');
+    app.keepAsked('tables/core_item', 'топор');
+    app.go('#/roll/std');
+    router.back();
+    expect(app.route).toMatchObject({ kind: 'tables', table: 'core_item' });
+    expect(app.asked.get('tables/core_item')).toBe('топор');
+    app.stop();
+  });
 });

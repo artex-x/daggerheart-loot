@@ -2208,6 +2208,19 @@ describe('the compact row up to 760 px', () => {
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
   });
 
+  it("draws the players' note as one line while the row is folded, outside its name", async () => {
+    const { container } = await openNarrow('#/s/gm-token-1');
+    const line = container.querySelector('.cnline') as HTMLElement;
+    expect(line).toHaveTextContent(/^Для игроков: \S/);
+    expect(line).toHaveAttribute('aria-hidden', 'true');
+    const press = line.closest('button.cbody') as HTMLElement;
+    await userEvent.click(press);
+    expect(press.querySelector('.cnline')).toBeNull();
+    await userEvent.click(press);
+    expect(press.querySelector('.cnline')).not.toBeNull();
+    await expectNoA11yViolations(container);
+  });
+
   it('draws each fact once in an unfolded row: no line, no head kind, the source only with a price', async () => {
     const { container } = await openNarrow('#/s/gm-token-1');
     const open = async (name: string): Promise<{ head: HTMLElement; full: HTMLElement }> => {

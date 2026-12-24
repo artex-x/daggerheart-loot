@@ -1962,7 +1962,7 @@ const STATES = [
     id: '#/lists ~ created as gm2',
     route: '#/lists',
     as: 'gm2',
-    why: 'the new account list first, «0 позиций · изменён только что», the field closed, the focus on «Новый список», the toast',
+    why: '«Создать» on the index opens the new list: «0 позиций из 100», the plate «Список пуст» and the toast',
     enter: async (d) => {
       await waitCards(d);
       await createList(d, 'Тайник');
@@ -1974,7 +1974,7 @@ const STATES = [
     id: '#/lists ~ not saved as gm2',
     route: '#/lists',
     as: 'gm2',
-    why: 'a create with no network: the new card first, and the count line ends «· Не сохранено» in the danger color and «Повторить»',
+    why: 'a create with no network, then back on the index: the new card first, and the count line ends «· Не сохранено» in the danger color and «Повторить»',
     enter: async (d) => {
       for (let i = 0; i < 40 && !(await d.text()).includes('1 список из 50'); i++)
         await d.settle();
@@ -1983,6 +1983,8 @@ const STATES = [
       /* A hidden tab sends the buffer at once, and it fails; the index draws no
          `[data-saving]` for `writesSettled()` to wait on. */
       await d.hidden();
+      /* The create opened the new list; the index is the page under test. */
+      await d.go('#/lists');
       for (let i = 0; i < 40 && !(await d.text()).includes('Не сохранено'); i++)
         await d.settle();
     },

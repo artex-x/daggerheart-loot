@@ -34,7 +34,6 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
     status ""
-      StaticText "Показано 1 из 530"
     searchbox "Поиск по названию или описанию..."
     button "Список" [pressed=false]
     button "Сетка" [pressed=true]
@@ -178,7 +177,6 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_sr
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
     status ""
-      StaticText "Показано 1 из 530"
     searchbox "Search by name or description..."
     button "List" [pressed=false]
     button "Grid" [pressed=true]

@@ -797,6 +797,8 @@ export async function runFlows({ env, admin, member, browser, base }) {
       await until('F13: the second list did not reach the account', async () => {
         return (await mine()).length === 2;
       });
+      /* A create opens the new list. */
+      await d.go('#/lists');
       await d.tick('Выбрать: Лавка кузнеца');
       await d.tick('Выбрать: F13');
       await d.press('Удалить (2)');

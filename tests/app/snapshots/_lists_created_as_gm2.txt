@@ -1,6 +1,6 @@
 # #/lists ~ created as gm2
 # route: #/lists
-# why: the new account list first, «0 позиций · изменён только что», the field closed, the focus on «Новый список», the toast
+# why: «Создать» on the index opens the new list: «0 позиций из 100», the plate «Список пуст» and the toast
 # as: gm2
 
 ## ru :: tree

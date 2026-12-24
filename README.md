@@ -133,7 +133,7 @@ Prices display two ways:
 
 | Mode | Reads |
 |---|---|
-| As in the book (default) | handfuls, bags and chests: 10 handfuls = 1 bag, 10 bags = 1 chest |
+| Handfuls and bags (default) | handfuls, bags and chests: 10 handfuls = 1 bag, 10 bags = 1 chest |
 | In coins | the optional rule where 1 handful = 10 coins |
 
 A price is always typed in coins; the mode only changes how it reads - at most

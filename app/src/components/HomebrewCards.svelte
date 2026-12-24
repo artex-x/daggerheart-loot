@@ -474,13 +474,15 @@
       />
     </div>
   {/if}
-  <ResultSaid
-    text={!filtering || !findQ.trim()
-      ? ''
-      : shown.length
-        ? t.shownOf.replace('%n', String(shown.length)).replace('%m', String(cards.length))
-        : t.nothing}
-  />
+  {#key askedKey}
+    <ResultSaid
+      text={!filtering || !findQ.trim()
+        ? ''
+        : shown.length
+          ? t.shownOf.replace('%n', String(shown.length)).replace('%m', String(cards.length))
+          : t.nothing}
+    />
+  {/key}
   {#if !cards.length}
     <Empty title={kind === 'set' ? t.hbNoSets : t.hbNoRefs} glyph="kindItem"
       >{kind === 'set' ? t.hbNoSetsSub : t.hbNoRefsSub}</Empty

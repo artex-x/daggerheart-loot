@@ -1,0 +1,18 @@
+# Review register - ux-review
+
+Reports: `reviews/<batch>.md`.
+
+| Id | Severity | Scope | Status |
+|---|---|---|---|
+| B1-b1 source chip press empties the search box on `/tables/homebrew` | blocker | local | open |
+| B1-b2 specs keep old behavior and words (acceptance 20) | blocker | local | open |
+| B1-r1 two goldens capture the wrong page | risk | local | open |
+| B1-r2 Back to an anchored table drops typed text | risk | local | open |
+| B1-r3 `npm run screens` not run; README words are old | risk | local | open |
+| B1-r4 result count announced on arrival | risk | local | open |
+| B1-r5 closing a dialog restores the scroll of its open | risk | local | open |
+| B1-r6 weak or missing tests (acceptance 11, 19, case 149) | risk | local | open |
+| B1-r7 configured bundle total has 3.8 kB left for B2 and B3 | risk | deferred-scope | open (B2 refresh) |
+| B1-n1..n5 local nits of the report | nit | local | open |
+| B1-n6 "search everywhere" keeps the kind pick | nit | deferred-scope | deferred |
+| B1-n7 lists index announces from a hidden box | nit | deferred-scope | deferred |

@@ -862,7 +862,6 @@ export class AppState {
       this.#forgetPending();
       this.#forgetRequestsFocus();
       this.arrival = 'history';
-      this.#showNamed(false);
       this.navigations++;
       this.menuFor = '';
       this.closeAddSheet('left');
@@ -1982,16 +1981,23 @@ export class AppState {
     else this.asked.delete(key);
   }
 
-  /* A row the address names must show, so an arrival at it drops the table's kept text. */
-  #showNamed(byLink: boolean): void {
-    const r = this.route;
-    if (r.kind !== 'tables' || !r.table) return;
-    if (r.anchor || (byLink && Object.keys(r.filter).length > 0)) {
-      this.asked.delete(`tables/${r.table}`);
-    }
+  /** Empties the texts that could hide an own item made just now. */
+  newItemMade(): void {
+    this.asked.delete('homebrew/items');
+    this.asked.delete('tables/homebrew');
   }
 
-  /* One user's text and items never reach the next user of the tab. */
+  /* What a link names must show, so a followed link with a row or a filter drops the table's
+     kept text. Back and Forward do not: the reader returns to what they typed. A source chip
+     moves between two `#/tables/homebrew` addresses and is a filter change, not an arrival. */
+  #showNamed(from: Route): void {
+    const r = this.route;
+    if (r.kind !== 'tables' || !r.table) return;
+    if (!r.anchor && (Object.keys(r.filter).length === 0 || keepsTicks(from, r))) return;
+    this.asked.delete(`tables/${r.table}`);
+  }
+
+  /* One user's own lists and items never reach the next user of the tab. */
   #forgetAsked(): void {
     for (const key of [...this.asked.keys()]) {
       if (key === 'lists' || key === 'tables/homebrew' || /^(list|homebrew)\//.test(key)) {
@@ -2627,7 +2633,7 @@ export class AppState {
     this.#forgetPending();
     this.#forgetRequestsFocus();
     this.arrival = 'go';
-    this.#showNamed(true);
+    this.#showNamed(from);
     this.navigations++;
     this.menuFor = '';
     this.closeAddSheet('left');

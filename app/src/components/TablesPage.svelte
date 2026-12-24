@@ -788,7 +788,10 @@
   />
 {/if}
 
-<ResultSaid text={said} />
+<!-- Keyed: another table's kept count arrives with its page and is not said. -->
+{#key askedKey}
+  <ResultSaid text={said} />
+{/key}
 
 <RecordHost {app} {index}>
   {#snippet children(openRecord)}
