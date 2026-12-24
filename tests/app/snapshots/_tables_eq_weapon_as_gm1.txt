@@ -6,6 +6,7 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/eq_weapon?as=gm1]
   link "К содержимому" [url=/tables/eq_weapon?as=gm1#main]
+  link "К результатам" [url=/tables/eq_weapon?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -32,6 +33,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "Оружие" [url=/tables/eq_weapon]
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
+    status ""
     searchbox "Поиск по названию или описанию..."
     button "Список" [pressed=false]
     button "Сетка" [pressed=true]
@@ -322,6 +324,7 @@ daggerheart.com
 Изогнутый КинжалФизическое · Искусность · Вплотную · d8+9 физ · ... [namelen=74 namehash=4238f74e]
 Инстинкт
 Искусность
+К результатам
 К содержимому
 КастетФизическое · Сила · Вплотную · d8+1 физ · Одноручное
 Кастеты с лезвиямиФизическое · Сила · Вплотную · d10+6 физ · Дву... [namelen=70 namehash=7bbc0cce]
@@ -674,6 +677,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=gm1]
   link "Skip to content" [url=/en/tables/eq_weapon?as=gm1#main]
+  link "Skip to results" [url=/en/tables/eq_weapon?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -700,6 +704,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
     link "Weapons" [url=/en/tables/eq_weapon]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
+    status ""
     searchbox "Search by name or description..."
     button "List" [pressed=false]
     button "Grid" [pressed=true]
@@ -1292,6 +1297,7 @@ SicklePhysical · Presence · Melee · d8 phy · One-Handed
 Singing SwordPhysical · Presence · Very Close · d8+5 phy · One-H... [namelen=69 namehash=67701df7]
 Siphoning GauntletsMagic · Presence · Melee · d10+9 mag · Two-Ha... [namelen=68 namehash=c5606a53]
 Skip to content
+Skip to results
 Sledge AxePhysical · Strength · Melee · d12+13 phy · Two-Handed
 SledgehammerPhysical · Strength · Melee · d10+3 phy · Two-Handed
 SlingshotPhysical · Finesse · Far · d6+3 phy · Two-Handed

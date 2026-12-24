@@ -31,6 +31,7 @@ daggerheart.com
 Бросок
 Взять: Пронзительная Свирель
 Выбрать все
+Горстями и мешками
 Добавить свой предмет
 Ещё
 Ещё: Заряжающий Колчан
@@ -48,7 +49,6 @@ daggerheart.com
 Изменить
 Изменить на, %
 К содержимому
-Как в книге
 Кол-во: Заряжающий Колчан
 Кол-во: Мистический Плащ
 Кол-во: Наручники
@@ -126,7 +126,6 @@ Account: gm4@example.test
 Add your own item
 Alistair's Torch
 Arcane Cloak
-As in the book
 Change by, %
 Charging Quiver
 Clear price (1)
@@ -137,6 +136,7 @@ Delete (1)
 Discount
 EN
 Edit
+Handfuls and bags
 Hide from players (1)
 In coins
 Install as an app

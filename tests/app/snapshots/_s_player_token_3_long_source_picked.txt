@@ -23,6 +23,7 @@ RootWebArea "Склад - Генератор лута Daggerheart" [url=/s/playe
     button "Все" [pressed=true]
     button "Есть улучшение" [pressed=false]
     button "Уникальные" [pressed=false]
+    status ""
     button "Сбросить"
     button "Показать 1"
     status ""
@@ -30,6 +31,7 @@ RootWebArea "Склад - Генератор лута Daggerheart" [url=/s/playe
 ## ru :: controls
 1
 2
+8Фляга туманов
 API
 Core
 EN
@@ -63,7 +65,7 @@ daggerheart.com
 Проворность
 Расходники
 Сбросить
-Сохранить себе
+Сохранить в мои списки
 Ссылка на фильтры
 Таблицы
 Уникальные
@@ -71,7 +73,6 @@ daggerheart.com
 Установить как приложение
 Физическое
 Фильтры · 1
-Фляга туманов
 Хоумбрю
 
 ## en :: tree
@@ -95,6 +96,7 @@ RootWebArea "Склад - Daggerheart Loot Generator" [url=/en/s/player-token-3/
     button "All" [pressed=true]
     button "Upgradable" [pressed=false]
     button "Unique" [pressed=false]
+    status ""
     button "Reset"
     button "Show 1"
     status ""
@@ -102,6 +104,7 @@ RootWebArea "Склад - Daggerheart Loot Generator" [url=/en/s/player-token-3/
 ## en :: controls
 1
 2
+8Mist Flask
 AI assistants
 API
 Agility
@@ -121,7 +124,6 @@ Items
 LootDaggerheart
 Magic
 Melee
-Mist Flask
 One-Handed
 Physical
 Presence

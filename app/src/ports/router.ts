@@ -88,6 +88,20 @@ export function pathRouter(win: RouterWin = window): RouterPort {
      `hashchange` a browser fires after the `popstate` of the same step read the same
      route, and neither is a navigation. */
   let seen = read().hash;
+  const here = (): string => win.location.pathname + win.location.search + win.location.hash;
+  /* The address as last written: a Back that closes a dialog returns to the entry under it,
+     which still names the address of the moment the dialog opened. */
+  const current = (): { hash: string; lang: Lang; v: string | null } => {
+    const { hash, lang } = read();
+    return { hash, lang: lang ?? 'ru', v: vOf(win.location.search) };
+  };
+  let bar = current();
+  /* The open dialogs; `held` - the top history entry is theirs; `ours` - our own `back()`
+     is on its way; `under` - the address of the entry under it. */
+  const layers: (() => void)[] = [];
+  let held = false;
+  let ours = false;
+  let under = '';
   const announce = (hash: string): void => {
     seen = hash;
     for (const fn of listeners) fn(hash);
@@ -99,6 +113,7 @@ export function pathRouter(win: RouterWin = window): RouterPort {
     v: string | null
   ): void => {
     seen = hash;
+    bar = { hash, lang, v };
     /* WebKit throws past 100 history calls in a 30 s window - a filter's rewrites can
        reach it. The bar then keeps its last value and the route still changes in
        memory: a path has no reload-free fallback. */
@@ -108,8 +123,34 @@ export function pathRouter(win: RouterWin = window): RouterPort {
       /* the bar keeps its last value */
     }
   };
+  const settle = (): void => {
+    if (ours) return;
+    if (layers.length > 0 && !held) {
+      under = here();
+      bar = current();
+      /* Only a push that happened holds the entry: a `back()` over a refused one would
+         leave the page. */
+      try {
+        if (win.history.pushState) {
+          win.history.pushState(null, '', under);
+          held = true;
+        }
+      } catch {
+        /* Back then leaves the page */
+      }
+    } else if (layers.length === 0 && held) {
+      if (win.history.back) {
+        ours = true;
+        win.history.back();
+      } else held = false;
+    }
+  };
+  const restore = (): void => {
+    write('replaceState', bar.hash, bar.lang, bar.v);
+  };
   const onEvent = (): void => {
     const { hash } = read();
+    bar = current();
     if (hash !== seen) {
       announce(hash);
     } else if (win.location.hash.startsWith('#/')) {
@@ -117,6 +158,22 @@ export function pathRouter(win: RouterWin = window): RouterPort {
          announce would count a navigation and close menus for a route that did not change. */
       const lang = addressOf(win.location.pathname, '').lang ?? 'ru';
       write('replaceState', hash, lang, vOf(win.location.search));
+    }
+  };
+  const onPop = (): void => {
+    if (ours) {
+      ours = false;
+      held = false;
+      restore();
+      settle();
+    } else if (held && here() === under) {
+      held = false;
+      restore();
+      layers.pop()?.();
+      setTimeout(settle, 0);
+    } else {
+      held = false;
+      onEvent();
     }
   };
   return {
@@ -128,7 +185,10 @@ export function pathRouter(win: RouterWin = window): RouterPort {
       if (!win.location.hash.startsWith('#/') && win.location.pathname === pathOf(hash, lang)) {
         return;
       }
-      write('pushState', hash, lang, v ?? null);
+      /* The dialog's entry becomes the new page, so Back returns to the one under it. */
+      const over = held && !ours;
+      write(over ? 'replaceState' : 'pushState', hash, lang, v ?? null);
+      if (over) held = false;
       /* pushState fires no event, so the listeners hear the step here, at once, as
          memoryRouter's do - `AppState.go`'s `#expectHash` guard relies on it. */
       announce(hash);
@@ -145,13 +205,13 @@ export function pathRouter(win: RouterWin = window): RouterPort {
     onChange(fn) {
       listeners.add(fn);
       if (listeners.size === 1) {
-        win.addEventListener('popstate', onEvent);
+        win.addEventListener('popstate', onPop);
         win.addEventListener('hashchange', onEvent);
       }
       return () => {
         listeners.delete(fn);
         if (listeners.size === 0) {
-          win.removeEventListener('popstate', onEvent);
+          win.removeEventListener('popstate', onPop);
           win.removeEventListener('hashchange', onEvent);
         }
       };
@@ -191,6 +251,17 @@ export function pathRouter(win: RouterWin = window): RouterPort {
     canGoBack: () => win.history.length > 1,
     back() {
       win.history.back?.();
+    },
+
+    layer(close) {
+      layers.push(close);
+      settle();
+      return () => {
+        const at = layers.indexOf(close);
+        if (at >= 0) layers.splice(at, 1);
+        /* Later, so a dialog that opens another one in the same task keeps the entry. */
+        setTimeout(settle, 0);
+      };
     }
   };
 }
@@ -223,6 +294,7 @@ export function memoryRouter(start = '#/roll/std', lang: Lang | null = null): Me
   const meta: Omit<Entry, 'hash'>[] = [{ lang, v: null }];
   const listeners = new Set<(hash: string) => void>();
   const links = new Set<(hash: string) => void>();
+  const layers: (() => void)[] = [];
   const top = (): Omit<Entry, 'hash'> => meta[meta.length - 1] ?? { lang, v: null };
   const announce = (): void => {
     for (const fn of listeners) fn(stack[stack.length - 1] ?? '');
@@ -276,7 +348,19 @@ export function memoryRouter(start = '#/roll/std', lang: Lang | null = null): Me
     base: () => BASE,
 
     canGoBack: () => stack.length > 1,
+    layer(close) {
+      layers.push(close);
+      return () => {
+        const at = layers.indexOf(close);
+        if (at >= 0) layers.splice(at, 1);
+      };
+    },
     back() {
+      const close = layers.pop();
+      if (close) {
+        close();
+        return;
+      }
       if (stack.length > 1) {
         stack.pop();
         meta.pop();

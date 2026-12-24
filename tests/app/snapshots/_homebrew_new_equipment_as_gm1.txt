@@ -33,8 +33,8 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
           button "Основное оружие" [pressed=true]
           button "Вторичное оружие" [pressed=false]
           button "Броня" [pressed=false]
-        button "RU - пусто" [pressed=true]
-        button "EN - пусто" [pressed=false]
+        button "RU (не заполнен)" [pressed=true]
+        button "EN (не заполнен)" [pressed=false]
         StaticText "Название"
         textbox "Название" [multiline=false readonly=false required=true]
         StaticText "Описание"
@@ -123,9 +123,9 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
 4
 API
 EN
-EN - пусто
+EN (не заполнен)
 RU
-RU - пусто
+RU (не заполнен)
 daggerheart.com
 Аккаунт: gm1@example.test
 Близко
@@ -217,8 +217,8 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
           button "Primary weapon" [pressed=true]
           button "Secondary weapon" [pressed=false]
           button "Armor" [pressed=false]
-        button "RU - empty" [pressed=true]
-        button "EN - empty" [pressed=false]
+        button "RU (empty)" [pressed=true]
+        button "EN (empty)" [pressed=false]
         StaticText "Name"
         textbox "Name" [multiline=false readonly=false required=true]
         StaticText "Description"
@@ -320,7 +320,7 @@ Close
 Consumable
 Died4d6d8d10d12d20
 EN
-EN - empty
+EN (empty)
 Equipment
 Far
 Finesse
@@ -349,7 +349,7 @@ Presence
 Primary weapon
 Privacy
 RU
-RU - empty
+RU (empty)
 Roll
 Rule cards
 Save

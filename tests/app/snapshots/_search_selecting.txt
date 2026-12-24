@@ -5,6 +5,7 @@
 ## ru :: tree
 RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
   link "К содержимому" [url=/search#main]
+  link "К результатам" [url=/search#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -20,6 +21,8 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
     StaticText "Поиск сразу по 1723 позициям - добыча, расходники и снаряжение."
+    status ""
+      StaticText "Показано 158 из 158"
     searchbox "Поиск по названию или описанию..." [value=меч]
     button "Все" [pressed=true]
     button "Предметы" [pressed=false]
@@ -96,6 +99,7 @@ daggerheart.com
 Зелье Судного Дня
 ИИ-ассистенты
 Инфузия Мудрости
+К результатам
 К содержимому
 Камень Доблести
 Карманные Часы Странника Времени
@@ -400,6 +404,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
   link "Skip to content" [url=/en/search#main]
+  link "Skip to results" [url=/en/search#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -415,6 +420,8 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
     StaticText "Search all 1723 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=e407ab6b]
+    status ""
+      StaticText "Показано 158 из 158"
     searchbox "Search by name or description..." [value=меч]
     button "All" [pressed=true]
     button "Items" [pressed=false]
@@ -766,6 +773,7 @@ Silver Bells
 Singing Sword
 Singing SwordPrimary weaponUniqueHope & FearTier 3 · Physical · ... [namelen=202 namehash=cf053f4f]
 Skip to content
+Skip to results
 Sphere of Insanity
 Sprite Bottle
 Swan Song Brooch

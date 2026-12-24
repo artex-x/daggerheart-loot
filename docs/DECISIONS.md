@@ -15,9 +15,12 @@ deleted.
 ## Index
 
 - 2026-12-24 - [A production restore deletes again the accounts deleted since the backup](decisions/2026-12-24-a-production-restore-deletes-again-the-accounts-deleted-since.md)
+- 2026-12-24 - [A search and a roll stay in tab memory until a reload](decisions/2026-12-24-a-search-and-a-roll-stay-in-tab-memory-until-a-reload.md)
+- 2026-12-24 - [Back closes the top dialog through one history entry](decisions/2026-12-24-back-closes-the-top-dialog-through-one-history-entry.md)
 - 2026-12-24 - [Dependencies move in a monthly batch, at least 7 days old](decisions/2026-12-24-dependencies-move-in-a-monthly-batch-at-least-7.md)
 - 2026-12-24 - [The deploy job publishes a site that another job built](decisions/2026-12-24-the-deploy-job-publishes-a-site-that-another-job.md)
 - 2026-12-24 - [The old host's mirror has no end date](decisions/2026-12-24-the-old-hosts-mirror-has-no-end-date.md)
+- 2026-12-24 - [ux-review lands on main in three releases](decisions/2026-12-24-ux-review-lands-on-main-in-three-releases.md)
 - 2026-12-23 - [A print set has no delete: it ends 90 days after its last open](decisions/2026-12-23-a-print-set-has-no-delete.md)
 - 2026-12-23 - [data.js stays one line](decisions/2026-12-23-data-js-stays-one-line.md)
 - 2026-12-23 - [Mighty Treasures loot carries the tier its book prints](decisions/2026-12-23-mighty-treasures-loot-carries-the-printed-tier.md) - superseded in part
@@ -229,7 +232,7 @@ deleted.
 - 2026-09-30 - [The homebrew editor keeps its save button, with a guard and a revision check](decisions/2026-09-30-the-homebrew-editor-keeps-its-save-button-with-a-guard.md) - superseded in part
 - 2026-09-30 - [The list_entries touch and limit triggers run once per statement](decisions/2026-09-30-the-list-entries-triggers-run-once-per-statement.md)
 - 2026-09-30 - [The take count sits between Min and Max in one control; no stepper](decisions/2026-09-30-the-take-count-sits-between-min-and-max-in-one-control.md) - superseded in part
-- 2026-09-29 - [A roll mode starts at its first row on each visit; no number crosses tabs](decisions/2026-09-29-a-roll-mode-starts-at-its-first-row-on-each-visit.md)
+- 2026-09-29 - [A roll mode starts at its first row on each visit; no number crosses tabs](decisions/2026-09-29-a-roll-mode-starts-at-its-first-row-on-each-visit.md) - superseded
 - 2026-09-29 - [A sent purchase request keeps the ticks; the send waits until they change](decisions/2026-09-29-a-sent-purchase-request-keeps-the-ticks.md)
 - 2026-09-29 - [Decided requests list their items and hide until the next page load](decisions/2026-09-29-decided-requests-list-their-items-and-hide-until-reload.md)
 - 2026-09-28 - [Account lists are selected on the index and deleted together, with no undo](decisions/2026-09-28-account-lists-are-selected-on-the-index-and-deleted-together.md)

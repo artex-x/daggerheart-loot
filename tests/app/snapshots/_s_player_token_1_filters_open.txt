@@ -22,13 +22,24 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     button "Все" [pressed=true]
     button "Есть улучшение" [pressed=false]
     button "Уникальные" [pressed=false]
+    status ""
     button "Сбросить" [disabled=true]
     button "Показать 10"
     status ""
 
 ## ru :: controls
 1
+10Топор Тлеющих Углей800 зол.
+1Первоклассный Спальный Мешок×2 · 150 зол.
 2
+2Палаш
+3Стеганый Доспех
+4Зелье Быстрого Шага×5 · 20 зол.
+5Колода Сумерек
+6Скипетр
+7Гарпун Левиафана99999 зол.
+8Колдующий Кинжал
+9Брошюра по Истории Искусства
 API
 Core
 Dread GM Toolbox
@@ -55,14 +66,12 @@ daggerheart.com
 Инстинкт
 Искусность
 К содержимому
-Колдующий Кинжал
 Конфиденциальность
 ЛутDaggerheart
 Магическое
 Мастерская Ольхи
 Одноручное
 Оружие
-Палаш
 Поиск
 Поиск по названию или описанию...
 Показать 10
@@ -71,22 +80,14 @@ daggerheart.com
 Расходники
 Сбросить
 Сила
-Скипетр
-Сохранить себе
+Сохранить в мои списки
 Средне
-Стеганый Доспех
 Таблицы
-Топор Тлеющих Углей800 зол.
 Уникальные
 Условия использования
 Установить как приложение
 Физическое
 Фильтры
-№ 11Брошюра по Истории Искусства
-№ 1Зелье Быстрого Шага×5 · 20 зол.
-№ 1Первоклассный Спальный Мешок×2 · 150 зол.
-№ 3Колода Сумерек
-№ 51Гарпун Левиафана99999 зол.
 
 ## en :: tree
 RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/player-token-1?v=<v>]
@@ -108,31 +109,38 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     button "All" [pressed=true]
     button "Upgradable" [pressed=false]
     button "Unique" [pressed=false]
+    status ""
     button "Reset" [disabled=true]
     button "Show 10"
     status ""
 
 ## en :: controls
 1
+10Ember Axe800 gp
+1Premium Bedroll×2 · 150 gp
 2
+2Broadsword
+3Gambeson Armor
+4Stride Potion×5 · 20 gp
+5Twilight Deck
+6Scepter
+7Leviathan Harpoon99999 gp
+8Casting Dagger
+9Art History Booklet
 AI assistants
 API
 Agility
 Alder Workshop
 All
 Armor
-Broadsword
-Casting Dagger
 Close
 Consumables
 Core
 Dread GM Toolbox
 EN
-Ember Axe800 gp
 Far
 Filters
 Finesse
-Gambeson Armor
 Hope & Fear
 Install as an app
 Instinct
@@ -141,11 +149,6 @@ Knowledge
 LootDaggerheart
 Magic
 Melee
-No. 11Art History Booklet
-No. 1Premium Bedroll×2 · 150 gp
-No. 1Stride Potion×5 · 20 gp
-No. 3Twilight Deck
-No. 51Leviathan Harpoon99999 gp
 Note
 One-Handed
 Physical
@@ -155,7 +158,6 @@ RU
 Reset
 Roll
 Save to my lists
-Scepter
 Search
 Search by name or description...
 Select

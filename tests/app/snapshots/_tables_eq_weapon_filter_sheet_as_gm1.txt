@@ -25,6 +25,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Все" [pressed=true]
     button "Есть улучшение" [pressed=false]
     button "Уникальные" [pressed=false]
+    status ""
     button "Сбросить" [disabled=true]
     button "Показать 530"
     status ""
@@ -273,6 +274,7 @@ daggerheart.com
 Изогнутый КинжалФизическое · Искусность · Вплотную · d8+9 физ · ... [namelen=74 namehash=4238f74e]
 Инстинкт
 Искусность
+К результатам
 К содержимому
 КастетФизическое · Сила · Вплотную · d8+1 физ · Одноручное
 Кастеты с лезвиямиФизическое · Сила · Вплотную · d10+6 физ · Дву... [namelen=70 namehash=7bbc0cce]
@@ -642,6 +644,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
     button "All" [pressed=true]
     button "Upgradable" [pressed=false]
     button "Unique" [pressed=false]
+    status ""
     button "Reset" [disabled=true]
     button "Show 530"
     status ""
@@ -1190,6 +1193,7 @@ SicklePhysical · Presence · Melee · d8 phy · One-Handed
 Singing SwordPhysical · Presence · Very Close · d8+5 phy · One-H... [namelen=69 namehash=67701df7]
 Siphoning GauntletsMagic · Presence · Melee · d10+9 mag · Two-Ha... [namelen=68 namehash=c5606a53]
 Skip to content
+Skip to results
 Sledge AxePhysical · Strength · Melee · d12+13 phy · Two-Handed
 SledgehammerPhysical · Strength · Melee · d10+3 phy · Two-Handed
 SlingshotPhysical · Finesse · Far · d6+3 phy · Two-Handed

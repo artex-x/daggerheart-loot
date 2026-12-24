@@ -119,7 +119,7 @@
     flex: none;
   }
 
-  /* Under the shared page's «Сохранить себе»: the pressed button's panel. */
+  /* Under the shared page's «Сохранить в мои списки»: the pressed button's panel. */
   .signin.boxed {
     border: 1px solid var(--line2);
     border-radius: var(--r-sm);

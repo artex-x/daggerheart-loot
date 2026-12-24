@@ -86,8 +86,10 @@
     if (!dialog) return;
     dialog.showModal();
     app.dialogOpen = true;
+    const release = app.env.router.layer(() => dialog?.close());
     return () => {
       app.dialogOpen = false;
+      release();
     };
   });
 

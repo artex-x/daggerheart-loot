@@ -131,7 +131,8 @@
   /* The filter. The facets read only `items`, what this reader's page draws, so a
      players' link never offers a GM-only entry's value. A picked value no row offers
      is not in force: no pill, no narrowing (docs/specs/ROUTES.md, "Filter grammar"). */
-  let q = $state('');
+  const askedKey = $derived(`share/${token}`);
+  const q = $derived(app.asked.get(askedKey) ?? '');
   let filterOpen = $state(false);
   let seenSeg = $state('');
   let seenList = $state<string | null>(null);
@@ -168,7 +169,6 @@
     untrack(() => {
       if (seenList !== list) {
         seenList = list;
-        q = '';
         seenSeg = '';
         filterOpen = false;
         finding = false;
@@ -216,7 +216,7 @@
      the empty state; the focus goes to «Фильтры», else the search box, else `#main`. */
   let filterToggle = $state<HTMLButtonElement | undefined>(undefined);
   async function resetFromEmpty(): Promise<void> {
-    q = '';
+    app.keepAsked(askedKey, '');
     resetFacets();
     await tick();
     (
@@ -259,7 +259,9 @@
   const entries = $derived(
     shownItems.map((it) => {
       const tail = tailOf(it.id);
-      const entry = tail === undefined ? { it } : { it, tail };
+      /* `n`: the entry's place in the reader's list, the number on the desktop row too. */
+      const n = posOf.get(it.id) ?? 0;
+      const entry = tail === undefined ? { it, n } : { it, n, tail };
       return metaOf(it.id).gmOnly === true ? { ...entry, gmOnly: true as const } : entry;
     })
   );
@@ -341,7 +343,7 @@
     app.setSelectable([]);
   });
 
-  /* Signed out, «Сохранить себе» opens the sign-in prompt under it; the
+  /* Signed out, «Сохранить в мои списки» opens the sign-in prompt under it; the
      sign-in comes back here and saves into the account by itself. */
   let prompting = $state(false);
 
@@ -477,8 +479,9 @@
           picked={inForce}
           shown={entries.length}
           query={q}
+          said={!narrowed ? '' : entries.length ? countText : t.nothing}
           onquery={(v: string) => {
-            q = v;
+            app.keepAsked(askedKey, v);
           }}
           open={filterOpen}
           onopen={() => {
@@ -519,6 +522,7 @@
           }}
           price={(m.gold ?? 0) > 0 ? priceText(m.gold ?? 0, mode, app.lang) : undefined}
           note={!!(m.note || m.hnote)}
+          noteLine={m.note || undefined}
           gmOnly={entry.gmOnly === true}
           qtyText={(m.qty ?? 0) > 1 ? '×' + String(m.qty) : undefined}
         >
@@ -552,7 +556,6 @@
       {:else}
         <TableRows
           primary
-          numLabeled
           named
           {entries}
           view="list"
@@ -680,6 +683,14 @@
     border-radius: var(--r-sm);
     background: rgb(var(--gold-rgb) / 6%);
     font-size: var(--t-small);
+  }
+
+  /* A browser print keeps the rows and their notes, not the controls. */
+  @media print {
+    .shhead ~ :global(.card-acts),
+    .shhead ~ :global(.signin) {
+      display: none;
+    }
   }
 
   /* The take line inside a ticked row, in the column right of the select box

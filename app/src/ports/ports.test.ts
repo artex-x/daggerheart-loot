@@ -2,7 +2,7 @@
    browser says no, and every one of them is a thing that actually happens to
    somebody: a private window, a page outside a secure context, an older browser, a
    share sheet dismissed on purpose. */
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { browserClipboard, fakeClipboard } from './clipboard.js';
 import { browserClock, fixedClock, queryClock, TEST_NOW } from './clock.js';
 import { browserDialog, fakeDialog } from './dialog.js';
@@ -1284,6 +1284,138 @@ describe('the address bar', () => {
 
   it('names the app root as the base, whatever the page', () => {
     expect(pathRouter(fakeWin('/en/i/ci1?v=k3#x').win).base()).toBe('https://e.test/');
+  });
+
+  describe('a dialog layer', () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    /* `fakeWin`'s `back` only records the call: the test fires the `popstate` itself. */
+    function open(at = '/tables', missing: { back?: true } = {}) {
+      const f = fakeWin(at, missing);
+      const r = pathRouter(f.win);
+      const seen: string[] = [];
+      r.onChange((h) => seen.push(h));
+      const pop = (url: string): void => {
+        f.go(url);
+        f.fire('popstate');
+      };
+      return { ...f, r, seen, pop };
+    }
+
+    it('holds one entry for all open dialogs', () => {
+      const { r, calls } = open();
+      r.layer(vi.fn());
+      r.layer(vi.fn());
+      expect(calls).toEqual(['push /tables']);
+    });
+
+    it('closes the last dialog on Back, keeps an entry for the rest and tells nobody', () => {
+      const { r, calls, seen, pop } = open();
+      const first = vi.fn();
+      const second = vi.fn();
+      r.layer(first);
+      r.layer(second);
+      pop('/tables');
+      expect(second).toHaveBeenCalledOnce();
+      expect(first).not.toHaveBeenCalled();
+      vi.runAllTimers();
+      expect(calls).toEqual(['push /tables', 'replace /tables', 'push /tables']);
+      expect(seen).toEqual([]);
+    });
+
+    it('takes its own entry back when a dialog closes by itself', () => {
+      const { r, calls, seen, pop } = open();
+      r.layer(vi.fn())();
+      vi.runAllTimers();
+      expect(calls).toEqual(['push /tables', 'back']);
+      pop('/tables');
+      expect(calls).toEqual(['push /tables', 'back', 'replace /tables']);
+      expect(seen).toEqual([]);
+      /* The entry is gone, so the next dialog pushes again. */
+      r.layer(vi.fn());
+      expect(calls[3]).toBe('push /tables');
+    });
+
+    it('waits for its own back before it pushes for a new dialog', () => {
+      const { r, calls, pop } = open();
+      r.layer(vi.fn())();
+      vi.runAllTimers();
+      r.layer(vi.fn());
+      expect(calls).toEqual(['push /tables', 'back']);
+      pop('/tables');
+      expect(calls.slice(2)).toEqual(['replace /tables', 'push /tables']);
+    });
+
+    it('keeps the entry when one dialog closes and another opens in one task', () => {
+      const { r, calls } = open();
+      const release = r.layer(vi.fn());
+      release();
+      r.layer(vi.fn());
+      vi.runAllTimers();
+      expect(calls).toEqual(['push /tables']);
+    });
+
+    it('keeps a filter written while the dialog was open', () => {
+      const { r, calls, pop } = open();
+      r.layer(vi.fn());
+      r.replace('#/tables/eq_weapon/f_tier-1', 'ru');
+      pop('/tables');
+      expect(calls.at(-1)).toBe('replace /tables/eq_weapon/f_tier-1');
+    });
+
+    it('turns the dialog entry into the next page on a navigation', () => {
+      const { r, calls } = open();
+      const release = r.layer(vi.fn());
+      r.navigate('#/lists', 'ru');
+      release();
+      vi.runAllTimers();
+      expect(calls).toEqual(['push /tables', 'replace /lists']);
+    });
+
+    it('takes a Back to another address as a navigation', () => {
+      const { r, seen, pop } = open();
+      const close = vi.fn();
+      r.layer(close);
+      pop('/search');
+      expect(close).not.toHaveBeenCalled();
+      expect(seen).toEqual(['#/search']);
+    });
+
+    it('takes no entry back where the history cannot', () => {
+      const { r, calls } = open('/tables', { back: true });
+      r.layer(vi.fn())();
+      vi.runAllTimers();
+      r.layer(vi.fn());
+      expect(calls).toEqual(['push /tables', 'push /tables']);
+    });
+
+    it('makes no back over a refused push', () => {
+      const { r, calls, history } = open();
+      history.pushState = () => {
+        throw new DOMException('rate limited', 'SecurityError');
+      };
+      r.layer(vi.fn())();
+      vi.runAllTimers();
+      expect(calls).toEqual([]);
+    });
+
+    it('closes the last dialog first in the memory router and pops no entry', () => {
+      const r = memoryRouter('#/tables');
+      r.navigate('#/search');
+      const first = vi.fn();
+      const second = vi.fn();
+      r.layer(first);
+      r.layer(second)();
+      r.back();
+      expect(first).toHaveBeenCalledOnce();
+      expect(second).not.toHaveBeenCalled();
+      expect(r.stack).toEqual(['#/tables', '#/search']);
+    });
   });
 });
 

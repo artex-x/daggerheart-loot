@@ -34,7 +34,8 @@
   const t = $derived(app.t);
   const index = $derived(app.index);
 
-  let n = $state(1);
+  /* Kept for the tab (docs/specs/STATE.md). */
+  const n = $derived(app.rolls.std);
 
   const pool = $derived(index ? poolFor(index, n, app.source, app.kinds) : []);
 
@@ -80,11 +81,11 @@
   }
 
   function setN(v: number): void {
-    n = v;
+    app.rolls.std = v;
   }
 
   function roll(dice: number): void {
-    n = coreRoll(dice, app.env.random);
+    app.rolls.std = coreRoll(dice, app.env.random);
   }
 
   /** Refuses to turn the last one off, and says why rather than doing nothing. */

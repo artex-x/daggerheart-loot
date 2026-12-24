@@ -1569,9 +1569,9 @@ describe('the card form on a tab', () => {
     await userEvent.click(within(panel).getByRole('button', { name: t.hbNewCard }));
     const form = screen.getByRole('group', { name: t.hbNewCard });
     const switcher = within(form).getByRole('group', { name: t.hbTextLang });
-    await userEvent.click(within(switcher).getByRole('button', { name: 'EN - пусто' }));
+    await userEvent.click(within(switcher).getByRole('button', { name: 'EN (не заполнен)' }));
     await fill(/^Название карты/, 'Alder Brand');
-    await userEvent.click(within(switcher).getByRole('button', { name: 'RU - пусто' }));
+    await userEvent.click(within(switcher).getByRole('button', { name: 'RU (не заполнен)' }));
     await fill(/^Текст карты/, 'Цель горит.');
     await userEvent.click(within(form).getByRole('button', { name: t.hbCreateCard }));
     expect(await screen.findByText('Карта правил «Alder Brand» уже есть.')).toBeInTheDocument();
@@ -1848,13 +1848,12 @@ describe('the Items tab search', () => {
     expect(screen.queryByRole('searchbox')).toBeNull();
   });
 
-  it('starts the query empty after a tab press and back', async () => {
+  it('keeps the query across a tab press', async () => {
     page('gm1', { fake: { fillItems: 8 } });
     await userEvent.type(await screen.findByRole('searchbox'), 'кольцо');
     await sources();
     await items();
-    expect(screen.getByRole('searchbox')).toHaveValue('');
-    expect(screen.getAllByRole('heading', { level: 2 }).length).toBeGreaterThan(1);
+    expect(screen.getByRole('searchbox')).toHaveValue('кольцо');
   });
 });
 

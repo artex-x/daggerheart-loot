@@ -1,9 +1,9 @@
 <script lang="ts">
   /* «Вся база»: N random records from the whole catalog (docs/specs/FEATURES.md, "Rolling",
      "Whole catalog"). The first screen holds the count and «Бросить»; «Настроить» holds the
-     count by type, the tier, the source, the frames and the reader's own items. Everything
-     is page memory: a visit starts with one random record. The pools and the draw are
-     `catalogRoll.ts`'s. */
+     count by type, the tier, the source, the frames and the reader's own items. The choice
+     and the draw are kept for the tab (`app.rolls.catalog`): the first visit starts with
+     one random record. The pools and the draw are `catalogRoll.ts`'s. */
   import { tick, untrack } from 'svelte';
   import Button from './Button.svelte';
   import Chip from './Chip.svelte';
@@ -36,7 +36,7 @@
   } from '../lib/catalogRoll.js';
   import type { Dict } from '../lib/dict.js';
   import { CHIP_FOLD_AT, CHIP_FOLD_SHOWN, foldRows } from '../lib/folds.js';
-  import { FRAME_ORDER, frameName, type FrameId } from '../lib/frames.js';
+  import { FRAME_ORDER, frameName } from '../lib/frames.js';
   import { EQ_TYPE, nameOf } from '../lib/i18n.js';
   import { srcName } from '../lib/label.js';
   import { plural } from '../lib/plural.js';
@@ -53,26 +53,26 @@
   const t = $derived(app.t);
   const index = $derived(app.index);
 
-  /* Page memory (docs/specs/STATE.md): nothing here is stored. */
-  let mode = $state<'any' | 'type'>('any');
-  let n = $state(1);
-  let counts = $state<Record<DrawType, number>>({
-    weapon: 1,
-    secondary: 1,
-    armor: 1,
-    item: 1,
-    consumable: 1
+  /* Tab memory (docs/specs/STATE.md): nothing here is stored. */
+  const { fresh, c } = untrack(() => {
+    const first = app.rolls.catalog === null;
+    app.rolls.catalog ??= {
+      mode: 'any',
+      n: 1,
+      counts: { weapon: 1, secondary: 1, armor: 1, item: 1, consumable: 1 },
+      tiers: [],
+      books: [],
+      frames: [],
+      own: false,
+      results: []
+    };
+    return { fresh: first, c: app.rolls.catalog };
   });
-  let tiers = $state<DrawTier[]>([]);
-  let books = $state<string[]>([]);
-  let frames = $state<FrameId[]>([]);
-  let own = $state(false);
   let srcOpen = $state(false);
   let booksOpen = $state(false);
-  let results = $state<string[]>([]);
   let rerolledName = $state<string | null>(null);
   let asking = $state(false);
-  let drawn = false;
+  let drawn = !fresh;
 
   const catalog = $derived(index ? catalogEntries(index) : []);
   const store = $derived(app.homebrew);
@@ -81,10 +81,10 @@
   );
   const ownRows = $derived(ownShown ? ownEntries(index?.rows.get('homebrew') ?? []) : []);
   const pools = $derived(
-    catalogPools(own && ownShown ? [...catalog, ...ownRows] : catalog, {
-      tiers,
-      books,
-      frames
+    catalogPools(c.own && ownShown ? [...catalog, ...ownRows] : catalog, {
+      tiers: c.tiers,
+      books: c.books,
+      frames: c.frames
     })
   );
   const size = $derived(
@@ -94,15 +94,15 @@
     >
   );
   const total = $derived(DRAW_TYPES.reduce((s, k) => s + size[k], 0));
-  const shownN = $derived(clampCount(n, total, 1));
+  const shownN = $derived(clampCount(c.n, total, 1));
   const shownCounts = $derived(
-    Object.fromEntries(DRAW_TYPES.map((k) => [k, clampCount(counts[k], size[k])])) as Record<
+    Object.fromEntries(DRAW_TYPES.map((k) => [k, clampCount(c.counts[k], size[k])])) as Record<
       DrawType,
       number
     >
   );
   const drawTotal = $derived(
-    mode === 'any' ? shownN : DRAW_TYPES.reduce((s, k) => s + shownCounts[k], 0)
+    c.mode === 'any' ? shownN : DRAW_TYPES.reduce((s, k) => s + shownCounts[k], 0)
   );
 
   /* A pool that a tier or source change empties sets its counter to 0. */
@@ -110,14 +110,14 @@
     const nextN = shownN;
     const next = shownCounts;
     untrack(() => {
-      if (n !== nextN && total > 0) n = nextN;
-      for (const k of DRAW_TYPES) if (counts[k] !== next[k]) counts[k] = next[k];
+      if (c.n !== nextN && total > 0) c.n = nextN;
+      for (const k of DRAW_TYPES) if (c.counts[k] !== next[k]) c.counts[k] = next[k];
     });
   });
 
   const shown = $derived(
     index
-      ? results.flatMap((id) => {
+      ? c.results.flatMap((id) => {
           const it = index.byId.get(id);
           return it ? [it] : [];
         })
@@ -129,15 +129,15 @@
 
   /* The types whose pool holds nothing past the records on screen. */
   const spent = $derived.by(() => {
-    const taken = new Set(results.map((id) => pools.keyOf.get(id) ?? id));
+    const taken = new Set(c.results.map((id) => pools.keyOf.get(id) ?? id));
     return new Set(DRAW_TYPES.filter((k) => pools.byType[k].every((u) => taken.has(u.key))));
   });
 
   function roll(): void {
     rerolledName = null;
     asking = false;
-    results =
-      mode === 'any'
+    c.results =
+      c.mode === 'any'
         ? drawAny(pools, shownN, app.env.random)
         : drawByType(pools, shownCounts, app.env.random);
   }
@@ -148,7 +148,7 @@
     if (!index || drawn) return;
     drawn = true;
     untrack(() => {
-      results = drawAny(pools, 1, app.env.random);
+      c.results = drawAny(pools, 1, app.env.random);
     });
   });
 
@@ -156,15 +156,15 @@
     const back = app.drawReturn;
     if (!back || !index) return;
     untrack(() => {
-      results = back.filter((id) => index.byId.has(id));
+      c.results = back.filter((id) => index.byId.has(id));
       app.drawReturn = null;
     });
   });
 
   async function reroll(i: number, it: Record_): Promise<void> {
-    const next = rerollOne(pools, typeOf(it), results, app.env.random);
+    const next = rerollOne(pools, typeOf(it), c.results, app.env.random);
     if (next === null) return;
-    results = results.map((id) => (id === it.id ? next : id));
+    c.results = c.results.map((id) => (id === it.id ? next : id));
     const fresh = index?.byId.get(next);
     rerolledName = fresh ? nameOf(fresh, app.lang) : null;
     /* Rule 20: the pressed card is replaced; the focus goes to the new card's «Перебросить»,
@@ -217,14 +217,14 @@
   const tierWord = (v: DrawTier): string =>
     v === 'A' ? t.voaArtifact : v === 'C' ? t.voaCursed : v;
   const tierLit = $derived.by(() => {
-    if (!tiers.length) return '';
-    const only = tiers.length === 1 ? tiers[0] : undefined;
+    if (!c.tiers.length) return '';
+    const only = c.tiers.length === 1 ? c.tiers[0] : undefined;
     if (only === 'A' || only === 'C') return tierWord(only);
-    const words = DRAW_TIERS.filter((v) => tiers.includes(v)).map(tierWord);
-    return (tiers.length === 1 ? t.drawTier : t.drawTiers).replace('%s', words.join(', '));
+    const words = DRAW_TIERS.filter((v) => c.tiers.includes(v)).map(tierWord);
+    return (c.tiers.length === 1 ? t.drawTier : t.drawTiers).replace('%s', words.join(', '));
   });
   const bookNames = $derived(
-    DRAW_BOOKS.filter((b) => books.includes(b)).map((b) => srcName(b, app.lang))
+    DRAW_BOOKS.filter((b) => c.books.includes(b)).map((b) => srcName(b, app.lang))
   );
   /* Two or more book names would truncate the summary line at 360 px: a count stands for them. */
   const bookLabel = $derived(
@@ -233,28 +233,28 @@
       : (bookNames[0] ?? '')
   );
   const frameNames = $derived(
-    FRAME_ORDER.filter((f) => frames.includes(f)).map((f) => frameName(f, app.lang))
+    FRAME_ORDER.filter((f) => c.frames.includes(f)).map((f) => frameName(f, app.lang))
   );
   const lit = $derived.by(() => {
     const rows = [
-      mode === 'type' ? t.drawByType : '',
+      c.mode === 'type' ? t.drawByType : '',
       tierLit,
       bookLabel,
       frameNames.join(', '),
-      own && ownShown ? t.ownSwitch : ''
+      c.own && ownShown ? t.ownSwitch : ''
     ].filter(Boolean);
     if (rows.length > 1) return t.setUpN.replace('%d', String(rows.length));
     return rows[0] ?? '';
   });
 
   const bookFold = $derived(
-    foldRows(DRAW_BOOKS, booksOpen, CHIP_FOLD_AT, CHIP_FOLD_SHOWN, (b) => books.includes(b))
+    foldRows(DRAW_BOOKS, booksOpen, CHIP_FOLD_AT, CHIP_FOLD_SHOWN, (b) => c.books.includes(b))
   );
   const allBooks = $derived(plural(DRAW_BOOKS.length, t.drawBooksN, app.lang));
   const srcSummary = $derived.by(() => {
-    if (!books.length && !frames.length) return t.drawSrcAll.replace('%s', () => allBooks);
-    const left = books.length ? bookLabel : allBooks;
-    if (!frames.length) return left;
+    if (!c.books.length && !c.frames.length) return t.drawSrcAll.replace('%s', () => allBooks);
+    const left = c.books.length ? bookLabel : allBooks;
+    if (!c.frames.length) return left;
     /* Two or more frame names would truncate the summary line at 360 px: a count stands for them. */
     const right =
       frameNames.length > 1
@@ -267,8 +267,8 @@
   const ownMatch = $derived(
     ownRows.filter(
       (e) =>
-        (!tiers.length || e.tiers.some((v) => tiers.includes(v))) &&
-        (mode === 'any' || shownCounts[e.type] > 0 || counts[e.type] > 0)
+        (!c.tiers.length || e.tiers.some((v) => c.tiers.includes(v))) &&
+        (c.mode === 'any' || shownCounts[e.type] > 0 || c.counts[e.type] > 0)
     ).length
   );
 
@@ -318,7 +318,7 @@
 >
   {#snippet controls()}
     <div class="ctl">
-      {#if mode === 'any'}
+      {#if c.mode === 'any'}
         <div class="cnt">
           <NumberField
             value={shownN}
@@ -328,7 +328,7 @@
             stepDownLabel="{t.drawCount}: {t.stepDown}"
             stepUpLabel="{t.drawCount}: {t.stepUp}"
             onchange={(v: number) => {
-              n = v;
+              c.n = v;
             }}
           />
         </div>
@@ -348,12 +348,12 @@
           { value: 'any', label: t.drawAny },
           { value: 'type', label: t.drawByType }
         ]}
-        value={mode}
+        value={c.mode}
         onchange={(v: 'any' | 'type') => {
-          mode = v;
+          c.mode = v;
         }}
       />
-      {#if mode === 'any'}
+      {#if c.mode === 'any'}
         <p class="cap">{caption(total)}</p>
       {:else}
         <div class="types" onfocusin={keepInView}>
@@ -369,7 +369,7 @@
                 stepDownLabel="{name}: {t.stepDown}"
                 stepUpLabel="{name}: {t.stepUp}"
                 onchange={(v: number) => {
-                  counts[k] = v;
+                  c.counts[k] = v;
                 }}
               />
             </div>
@@ -384,17 +384,17 @@
         <Chip
           label={t.allShort}
           neutral
-          on={!tiers.length}
+          on={!c.tiers.length}
           onclick={() => {
-            tiers = [];
+            c.tiers = [];
           }}
         />
         {#each DRAW_TIERS as v (v)}
           <Chip
             label={tierWord(v)}
-            on={tiers.includes(v)}
+            on={c.tiers.includes(v)}
             onclick={() => {
-              tiers = toggle(tiers, v);
+              c.tiers = toggle(c.tiers, v);
             }}
           />
         {/each}
@@ -420,17 +420,17 @@
               <Chip
                 label={t.allShort}
                 neutral
-                on={!books.length}
+                on={!c.books.length}
                 onclick={() => {
-                  books = [];
+                  c.books = [];
                 }}
               />
               {#each bookFold.rows as b (b)}
                 <Chip
                   label={srcName(b, app.lang)}
-                  on={books.includes(b)}
+                  on={c.books.includes(b)}
                   onclick={() => {
-                    books = toggle(books, b);
+                    c.books = toggle(c.books, b);
                   }}
                 />
               {/each}
@@ -452,9 +452,9 @@
               {#each FRAME_ORDER as f (f)}
                 <Chip
                   label={frameName(f, app.lang)}
-                  on={frames.includes(f)}
+                  on={c.frames.includes(f)}
                   onclick={() => {
-                    frames = toggle(frames, f);
+                    c.frames = toggle(c.frames, f);
                   }}
                 />
               {/each}
@@ -472,9 +472,9 @@
       <div class="own">
         <Switch
           label={`${t.ownSwitch} (${String(ownMatch)})`}
-          on={own}
+          on={c.own}
           onchange={(v: boolean) => {
-            own = v;
+            c.own = v;
           }}
         />
       </div>

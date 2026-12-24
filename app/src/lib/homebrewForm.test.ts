@@ -649,10 +649,10 @@ describe('both languages', () => {
     const d = draft({ ru: 'Рог', ende: ' ' });
     expect(langOptions('item', d, t)).toEqual([
       { value: 'ru', label: 'RU' },
-      { value: 'en', label: 'EN - пусто' }
+      { value: 'en', label: 'EN (не заполнен)' }
     ]);
     expect(langOptions('ref', cardDraft({ ensub: 'Sub' }), dict('en'))).toEqual([
-      { value: 'ru', label: 'RU - empty' },
+      { value: 'ru', label: 'RU (empty)' },
       { value: 'en', label: 'EN' }
     ]);
   });

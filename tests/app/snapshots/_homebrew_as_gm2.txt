@@ -35,6 +35,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     button "Открывать при запуске" [pressed=false]
     link "Новый предмет" [url=/homebrew/new]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
+    status ""
     button "Импорт из файла" [expanded=false]
     StaticText "Своих предметов пока нет"
     StaticText "Свой предмет ищется вместе с книгами, виден в «Таблицах» и попад..." [namelen=77 namehash=6006c615]
@@ -103,6 +104,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm2]
     button "Open on start" [pressed=false]
     link "New item" [url=/en/homebrew/new]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
+    status ""
     button "Import from file" [expanded=false]
     StaticText "No items of your own yet"
     StaticText "Your own item is found with the books, shows in Tables and goes ..." [namelen=75 namehash=e6f4f4a6]

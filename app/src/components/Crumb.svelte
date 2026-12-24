@@ -52,6 +52,10 @@
   }
 
   .ttl {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
     min-width: 0;
     margin: 0;
     overflow: hidden;
@@ -59,18 +63,16 @@
     font-weight: var(--h-page-weight);
     letter-spacing: var(--h-page-spacing);
     line-height: 1.25;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
   }
 
-  @media (min-width: 761px) {
-    .ttl {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 3;
-      line-clamp: 3;
-      overflow-wrap: anywhere;
-      white-space: normal;
+  /* Up to 760 px a name that does not fit beside the way back takes its own line, so it has
+     the whole width. A short one stays beside it: a second line would push the editor's and the
+     print page's first card out of the first screen at 360x640. */
+  @media (max-width: 760px) {
+    .crumb {
+      flex-wrap: wrap;
+      row-gap: 0;
     }
   }
 </style>

@@ -27,7 +27,7 @@
 
   const { app, section, label, parts, rowsOf }: Props = $props();
 
-  let chosen = $state('');
+  const chosen = $derived(app.rolls.one[section]?.part ?? '');
   /* The first part until somebody picks another, which is what the live app
      opens on. Held as an id rather than an index so it survives the list being
      rebuilt when the language changes. */
@@ -35,14 +35,15 @@
   const rows = $derived(current ? rowsOf(current) : []);
 </script>
 
-<RollPanel {app} {section} {rows} pickerValue={current}>
+<RollPanel {app} {section} {rows}>
   {#snippet picker()}
     <RollSelect
       {label}
       value={current}
       options={parts}
       onchange={(id: string) => {
-        chosen = id;
+        /* The parts differ in length, so a new one starts at its first row. */
+        app.rolls.one[section] = { n: 1, part: id };
       }}
     />
   {/snippet}

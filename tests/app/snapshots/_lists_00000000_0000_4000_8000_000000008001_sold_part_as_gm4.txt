@@ -26,7 +26,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     button "Бросить по списку" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
-    button "Как в книге" [pressed=true]
+    button "Горстями и мешками" [pressed=true]
     button "Монетами" [pressed=false]
     ... button x7 of 11 same-shape siblings elided
     status ""
@@ -99,6 +99,7 @@ daggerheart.com
 Бросок
 Вернуть
 Выбрать все
+Горстями и мешками
 Добавить свой предмет
 Ещё
 Ещё: Заряжающий Колчан
@@ -114,7 +115,6 @@ daggerheart.com
 ИИ-ассистенты
 Изменить
 К содержимому
-Как в книге
 Кол-во: Заряжающий Колчан
 Кол-во: Мистический Плащ
 Кол-во: Наручники
@@ -181,7 +181,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     button "Roll on this list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
-    button "As in the book" [pressed=true]
+    button "Handfuls and bags" [pressed=true]
     button "In coins" [pressed=false]
     ... button x7 of 11 same-shape siblings elided
     status ""
@@ -251,13 +251,13 @@ Account: gm4@example.test
 Add your own item
 Alistair's Torch
 Arcane Cloak
-As in the book
 Charging Quiver
 Clear selection
 Copy text
 Delete (0)
 EN
 Edit
+Handfuls and bags
 In coins
 Install as an app
 List name

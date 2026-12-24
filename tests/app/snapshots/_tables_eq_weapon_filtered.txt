@@ -5,6 +5,7 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/eq_weapon/f_tier-1.burden-2]
   link "К содержимому" [url=/tables/eq_weapon/f_tier-1.burden-2#main]
+  link "К результатам" [url=/tables/eq_weapon/f_tier-1.burden-2#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -30,6 +31,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "Оружие" [url=/tables/eq_weapon]
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
+    status ""
     searchbox "Поиск по названию или описанию..."
     button "Список" [pressed=true]
     button "Сетка" [pressed=false]
@@ -143,6 +145,7 @@ daggerheart.com
 ИИ-ассистенты
 Инстинкт
 Искусность
+К результатам
 К содержимому
 КатанаHope & FearФизическое · Проворность · Вплотную · d10+3 физ... [namelen=198 namehash=4c3dacc4]
 Кинжал на ВеревкеHope & FearФизическое · Инстинкт · Средне · d6+... [namelen=81 namehash=0a85aaac]
@@ -195,6 +198,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_tier-1.burden-2]
   link "Skip to content" [url=/en/tables/eq_weapon/f_tier-1.burden-2#main]
+  link "Skip to results" [url=/en/tables/eq_weapon/f_tier-1.burden-2#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -220,6 +224,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_ti
     link "Weapons" [url=/en/tables/eq_weapon]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
+    status ""
     searchbox "Search by name or description..."
     button "List" [pressed=true]
     button "Grid" [pressed=false]
@@ -359,6 +364,7 @@ ShortbowPhysical · Agility · Far · d6+3 phy · Two-Handed
 ShotgunColossus of the DrylandsPhysical · Strength · Very Close ... [namelen=175 namehash=22dab244]
 Sign in
 Skip to content
+Skip to results
 SledgehammerUniqueBeast FeastPhysical · Strength · Melee · d10+3... [namelen=189 namehash=3d807e9d]
 SlingshotUniqueBeast FeastPhysical · Finesse · Far · d6+3 phy · ... [namelen=74 namehash=b55fd3bc]
 Sparkling StaffUniqueBeast FeastMagic · Knowledge · Very Far · d... [namelen=176 namehash=f390691c]

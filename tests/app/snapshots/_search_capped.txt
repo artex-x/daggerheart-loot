@@ -5,6 +5,7 @@
 ## ru :: tree
 RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
   link "К содержимому" [url=/search#main]
+  link "К результатам" [url=/search#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -20,6 +21,8 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
     StaticText "Поиск сразу по 1723 позициям - добыча, расходники и снаряжение."
+    status ""
+      StaticText "Показано 300 из 1723"
     searchbox "Поиск по названию или описанию..." [value=а focused=true]
     button "Выбрать"
     button "Все" [pressed=true]
@@ -56,6 +59,7 @@ daggerheart.com
 Все
 Выбрать
 ИИ-ассистенты
+К результатам
 К содержимому
 Конфиденциальность
 Легендарная Алебарда УрзоОсновное оружиеArazo's ArtifactsРанг 4 ... [namelen=217 namehash=5ff6f9bb]
@@ -367,6 +371,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
   link "Skip to content" [url=/en/search#main]
+  link "Skip to results" [url=/en/search#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -382,6 +387,8 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
     StaticText "Search all 1723 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=e407ab6b]
+    status ""
+      StaticText "Показано 300 из 1723"
     searchbox "Search by name or description..." [value=а focused=true]
     button "Select"
     button "All" [pressed=true]
@@ -720,6 +727,7 @@ Search by name or description...
 Select
 Sign in
 Skip to content
+Skip to results
 Staff of AugmaPrimary weaponUniqueHope & FearTier 3 · Magic · In... [namelen=229 namehash=76a2f742]
 Steelforged HalberdPrimary weaponUniqueTier 2 · Physical · Stren... [namelen=165 namehash=0a613636]
 Tables

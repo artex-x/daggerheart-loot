@@ -637,6 +637,15 @@
     color: #191320;
   }
 
+  @media (forced-colors: active) {
+    .steps .step.on {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+  }
+
   .card-name {
     margin: 0;
     font-size: var(--t-title);
@@ -889,6 +898,18 @@
     border-top-color: transparent;
     border-bottom-color: var(--muted2);
     transform: translateY(-2px);
+  }
+
+  @media (forced-colors: active) {
+    .refs summary::after {
+      forced-color-adjust: none;
+      border-top-color: ButtonText;
+    }
+
+    .refs details[open] summary::after {
+      border-top-color: transparent;
+      border-bottom-color: ButtonText;
+    }
   }
 
   .refs summary :global(svg) {

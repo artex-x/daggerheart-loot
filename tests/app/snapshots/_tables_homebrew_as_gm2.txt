@@ -6,6 +6,7 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/homebrew?as=gm2]
   link "К содержимому" [url=/tables/homebrew?as=gm2#main]
+  link "К результатам" [url=/tables/homebrew?as=gm2#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -29,6 +30,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Хоумбрю" [url=/tables/homebrew]
     button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    status ""
     StaticText "Своих предметов пока нет"
     link "Новый предмет" [url=/homebrew/new]
   contentinfo ""
@@ -54,6 +56,7 @@ daggerheart.com
 Бросок
 Дополнения
 ИИ-ассистенты
+К результатам
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
@@ -70,6 +73,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew?as=gm2]
   link "Skip to content" [url=/en/tables/homebrew?as=gm2#main]
+  link "Skip to results" [url=/en/tables/homebrew?as=gm2#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -93,6 +97,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew?as=gm
       link "Homebrew" [url=/en/tables/homebrew]
     button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    status ""
     StaticText "No items of your own yet"
     link "New item" [url=/en/homebrew/new]
   contentinfo ""
@@ -126,6 +131,7 @@ RU
 Roll
 Search
 Skip to content
+Skip to results
 Supplements
 Tables
 Terms of use

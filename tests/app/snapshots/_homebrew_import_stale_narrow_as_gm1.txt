@@ -24,6 +24,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       button "Мои предметы: Предметы" [haspopup=dialog]
     link "Новый предмет" [url=/homebrew/new]
     button "Ещё" [expanded=false focused=true haspopup=menu]
+    status ""
     alert ""
       StaticText "Вышла новая версия - обновите страницу."
     button "Обновить страницу"
@@ -89,6 +90,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
       button "My items: Items" [haspopup=dialog]
     link "New item" [url=/en/homebrew/new]
     button "More" [expanded=false focused=true haspopup=menu]
+    status ""
     alert ""
       StaticText "A new version is out - reload the page."
     button "Reload the page"

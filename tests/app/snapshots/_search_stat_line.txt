@@ -5,6 +5,7 @@
 ## ru :: tree
 RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
   link "К содержимому" [url=/search#main]
+  link "К результатам" [url=/search#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -20,6 +21,8 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
     StaticText "Поиск сразу по 1723 позициям - добыча, расходники и снаряжение."
+    status ""
+      StaticText "Показано 284 из 284"
     searchbox "Поиск по названию или описанию..." [value="двуручное" focused=true]
     button "Выбрать"
     button "Все" [pressed=true]
@@ -75,6 +78,7 @@ daggerheart.com
 Зачарованный БумерангОсновное оружиеУникальноеПир зверейРанг 1 ·... [namelen=118 namehash=f77d01c5]
 Зачарованный Воздушный ЗмейОсновное оружиеУникальноеПир зверейРа... [namelen=227 namehash=a1589083]
 ИИ-ассистенты
+К результатам
 К содержимому
 Кастеты с лезвиямиОсновное оружиеУникальноеРанг 2 · Физическое ·... [namelen=209 namehash=5ef5d969]
 КатанаОсновное оружиеHope & FearРанг 1 · Физическое · Проворност... [namelen=222 namehash=996635cf]
@@ -350,6 +354,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
   link "Skip to content" [url=/en/search#main]
+  link "Skip to results" [url=/en/search#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -365,6 +370,8 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
     StaticText "Search all 1723 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=e407ab6b]
+    status ""
+      StaticText "Показано 284 из 284"
     searchbox "Search by name or description..." [value="двуручное" focused=true]
     button "All" [pressed=true]
     button "Items" [pressed=false]
@@ -402,6 +409,7 @@ Search
 Search by name or description...
 Sign in
 Skip to content
+Skip to results
 Tables
 Terms of use
 daggerheart.com

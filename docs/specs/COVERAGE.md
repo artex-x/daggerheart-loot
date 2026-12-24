@@ -275,7 +275,7 @@ value of those variables; CI's `e2e` job uploads nothing. In order:
   own page on the player link says «Это ваш список.», the member deletes the
   player link and makes a new one and deletes the GM link, signed out the
   two old links draw «Список больше не доступен» and the new one the list,
-  and a throwaway's «Сохранить себе» opens a copy whose rows hold no GM
+  and a throwaway's «Сохранить в мои списки» opens a copy whose rows hold no GM
   note, F10 the member makes «E2E закрытие», types a player note and a new
   name on its page and closes the page less than 500 ms later, inside the
   write buffer's 2 s window, and both edits reach the account (the
@@ -1452,6 +1452,13 @@ The field focus ring is held by `derived.js` (no component outside the two boxed
 inputs removes an outline) and by `tests/app/states.js` 140 (the ring at rest and
 on focus, forced colors off and on). Case 141 takes the add sheet and its toast
 with motion on; case 142 holds the header at 180 px.
+
+Cases 144-149 hold the ux-review defects in a real browser: 144 Back closes a record
+dialog, a filter sheet and the add sheet and never leaves the page; 145 a count is said once,
+also inside the sheet; 146 forced colors keep the current tab, the lit pill and the carets;
+147 a print of /s/ and the footer under a loading line; 148 the search text and the roll
+stay until a reload; 149 the rows of /s/ read 1 to N. The router branches are
+ports.test.ts, the announced count is resultSaid.test.ts.
 
 Case 143 holds the split of the built app: a signed-out visit asks for neither
 page chunk, a retry after a dropped connection draws the page with its

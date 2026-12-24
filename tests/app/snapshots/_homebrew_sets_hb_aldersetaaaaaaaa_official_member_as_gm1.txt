@@ -34,9 +34,11 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
         StaticText "1"
     button "Открывать при запуске" [pressed=false]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
+    status ""
     button "Новый комплект"
     StaticText "1 комплект · 2 карты из 100"
     button "Импорт из файла" [expanded=false]
+    status ""
     button "Комплект Ольхи" [expanded=true]
     ... StaticText x2 of 6 same-shape siblings elided
     button "Изменить"
@@ -119,9 +121,11 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets/hb_al
         StaticText "1"
     button "Open on start" [pressed=false]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
+    status ""
     button "New set"
     StaticText "1 set · 2 cards of 100"
     button "Import from file" [expanded=false]
+    status ""
     button "Alder Set" [expanded=true]
     ... StaticText x2 of 6 same-shape siblings elided
     button "Edit"

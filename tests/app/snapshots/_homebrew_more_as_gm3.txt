@@ -27,6 +27,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     menu "Ещё" [orientation=vertical]
       menuitem "Импорт из файла" [focused=true]
       menuitem "Открывать при запуске"
+    status ""
     searchbox "Найти предмет"
     button "Фильтры" [expanded=false]
     button "Выбрать"
@@ -132,6 +133,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
     menu "More" [orientation=vertical]
       menuitem "Import from file" [focused=true]
       menuitem "Open on start"
+    status ""
     searchbox "Find an item"
     button "Filters" [expanded=false]
     button "Select"

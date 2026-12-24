@@ -6,6 +6,7 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/homebrew/f_src-hb?as=gm1]
   link "К содержимому" [url=/tables/homebrew/f_src-hb?as=gm1#main]
+  link "К результатам" [url=/tables/homebrew/f_src-hb?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -31,6 +32,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Об этих данных" [expanded=false]
     link "Мастерская Ольхи" [url=/tables/homebrew/f_src-hb_alderworkshopaaa]
     link "Хоумбрю" [url=/tables/homebrew/f_src-hb]
+    status ""
     searchbox "Поиск по названию или описанию..."
     button "Список" [pressed=false]
     button "Сетка" [pressed=true]
@@ -70,6 +72,7 @@ daggerheart.com
 Выбрать
 Дополнения
 ИИ-ассистенты
+К результатам
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
@@ -94,6 +97,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew/f_src-hb?as=gm1]
   link "Skip to content" [url=/en/tables/homebrew/f_src-hb?as=gm1#main]
+  link "Skip to results" [url=/en/tables/homebrew/f_src-hb?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -119,6 +123,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew/f_src
     button "About this data" [expanded=false]
     link "Alder Workshop" [url=/en/tables/homebrew/f_src-hb_alderworkshopaaa]
     link "Homebrew" [url=/en/tables/homebrew/f_src-hb]
+    status ""
     searchbox "Search by name or description..."
     button "List" [pressed=false]
     button "Grid" [pressed=true]
@@ -174,6 +179,7 @@ Search
 Search by name or description...
 Select
 Skip to content
+Skip to results
 Supplements
 Tables
 Terms of use

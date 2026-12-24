@@ -75,9 +75,12 @@
     focusOr(mores[at], mores[at - 1], newButton);
   }
 
-  /* The name filter and the fold run over the account lists. The query is page memory and
-     starts empty on a return; the drawn count is `app.listsShown`, kept for the session. */
-  let findQ = $state('');
+  /* The name filter and the fold run over the account lists. The query is kept for the tab;
+     a kept one draws its result folded, as an edit does. */
+  const findQ = $derived(app.asked.get('lists') ?? '');
+  untrack(() => {
+    if (app.asked.has('lists')) app.listsShown = LIST_PAGE;
+  });
   const filtering = $derived(account.length >= LIST_SEARCH_AT);
   const foundAccount = $derived(filtering ? matchLists(account, findQ) : account);
   const drawnAccount = $derived(foundAccount.slice(0, app.listsShown));
@@ -210,7 +213,7 @@
 
   /* Any edit to the query starts the new result folded. */
   function setQuery(v: string): void {
-    findQ = v;
+    app.keepAsked('lists', v);
     app.listsShown = LIST_PAGE;
   }
 
@@ -256,8 +259,21 @@
     /* A refused write has already said why: a "created" on top of it would bury the one
        message that matters. */
     const name = l.name;
-    if (cloud.saved) app.say((t) => t.listCreated.replace('%s', name));
-    void closeNew();
+    if (!cloud.saved) {
+      void closeNew();
+      return;
+    }
+    app.say((t) => t.listCreated.replace('%s', name));
+    newOpen = false;
+    draft = '';
+    void openCreated(l.id);
+  }
+
+  /* The pressed control leaves with the page (rule 20). */
+  async function openCreated(id: string): Promise<void> {
+    app.go(storedListHash(id));
+    await tick();
+    if (document.activeElement === document.body) document.getElementById('main')?.focus();
   }
 
   function onNameKey(e: KeyboardEvent): void {
@@ -449,6 +465,13 @@
             {app}
             query={findQ}
             onquery={setQuery}
+            said={!findQ.trim()
+              ? ''
+              : foundAccount.length
+                ? t.shownOf
+                    .replace('%n', String(foundAccount.length))
+                    .replace('%m', String(account.length))
+                : t.nothing}
             placeholder={t.findList}
             label={t.findList}
             selectable={!!drawnAccount.length && !selecting}

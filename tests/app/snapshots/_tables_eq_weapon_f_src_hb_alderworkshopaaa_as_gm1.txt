@@ -6,6 +6,7 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/eq_weapon/f_src-hb_alderworkshopaaa?as=gm1]
   link "К содержимому" [url=/tables/eq_weapon/f_src-hb_alderworkshopaaa?as=gm1#main]
+  link "К результатам" [url=/tables/eq_weapon/f_src-hb_alderworkshopaaa?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -32,6 +33,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "Оружие" [url=/tables/eq_weapon]
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
+    status ""
+      StaticText "Показано 1 из 530"
     searchbox "Поиск по названию или описанию..."
     button "Список" [pressed=false]
     button "Сетка" [pressed=true]
@@ -112,6 +115,7 @@ daggerheart.com
 ИИ-ассистенты
 Инстинкт
 Искусность
+К результатам
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
@@ -146,6 +150,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_src-hb_alderworkshopaaa?as=gm1]
   link "Skip to content" [url=/en/tables/eq_weapon/f_src-hb_alderworkshopaaa?as=gm1#main]
+  link "Skip to results" [url=/en/tables/eq_weapon/f_src-hb_alderworkshopaaa?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -172,6 +177,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_sr
     link "Weapons" [url=/en/tables/eq_weapon]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
+    status ""
+      StaticText "Показано 1 из 530"
     searchbox "Search by name or description..."
     button "List" [pressed=false]
     button "Grid" [pressed=true]
@@ -266,6 +273,7 @@ Search by name or description...
 Secondary
 Select
 Skip to content
+Skip to results
 Strength
 Supplements
 Tables

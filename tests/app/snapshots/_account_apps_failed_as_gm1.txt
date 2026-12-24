@@ -39,10 +39,10 @@ RootWebArea "Аккаунт - Генератор лута Daggerheart" [url=/acc
     button "Ч/б" [pressed=true]
     button "63×88" [pressed=false]
     button "44×63" [pressed=true]
-    combobox "Когда беру из чужого списка" [value=Спрашивать expanded=false haspopup=menu]
+    combobox "Сообщать владельцу, что я беру" [value=Спрашивать expanded=false haspopup=menu]
       option "Спрашивать" [selected=true]
-      option "Сообщать владельцу" [selected=false]
-      option "Не сообщать" [selected=false]
+      option "Всегда" [selected=false]
+      option "Никогда" [selected=false]
     heading "СПОСОБЫ ВХОДА" [level=2]
     button "Отключить Google"
     button "Отключить Discord"
@@ -91,7 +91,7 @@ daggerheart.com
 Сетка
 Скачать мои данные (ZIP)
 Список
-СпрашиватьСообщать владельцуНе сообщать
+СпрашиватьВсегдаНикогда
 Таблицы
 Удалить аккаунт...
 Условия использования
@@ -135,10 +135,10 @@ RootWebArea "Account - Daggerheart Loot Generator" [url=/en/account?as=gm1&hold=
     button "B&W" [pressed=true]
     button "63×88" [pressed=false]
     button "44×63" [pressed=true]
-    combobox "When I take from someone else's list" [value=Ask expanded=false haspopup=menu]
+    combobox "Tell list owners what I take" [value=Ask expanded=false haspopup=menu]
       option "Ask" [selected=true]
-      option "Notify the owner" [selected=false]
-      option "Don't notify" [selected=false]
+      option "Always" [selected=false]
+      option "Never" [selected=false]
     heading "SIGN-IN METHODS" [level=2]
     button "Disconnect Google"
     button "Disconnect Discord"
@@ -170,7 +170,7 @@ RootWebArea "Account - Daggerheart Loot Generator" [url=/en/account?as=gm1&hold=
 AI assistants
 API
 Account: gm1@example.test
-AskNotify the ownerDon't notify
+AskAlwaysNever
 B&W
 Color
 Delete account...

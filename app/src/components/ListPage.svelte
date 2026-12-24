@@ -168,9 +168,10 @@
     });
   });
 
-  /* The search and the filter: page memory, per list, never in the address
-     (docs/specs/STATE.md, "Filters"). */
-  let q = $state('');
+  /* The search text is kept for the tab, per list; the filter is page memory. Neither is
+     in the address (docs/specs/STATE.md, "Filters"). */
+  const askedKey = $derived(route.kind === 'storedList' ? `list/${route.listId}` : 'list/');
+  const q = $derived(app.asked.get(askedKey) ?? '');
   let facets = $state<FilterState>({});
   let filterOpen = $state(false);
   /* Latched per list, as on `#/s/`: the control that has the focus never leaves. */
@@ -222,7 +223,7 @@
   /* Rule 20: «Сбросить всё» leaves with the empty state; the focus goes to «Фильтры», else
      the search box, else `#main`. */
   async function resetFromEmpty(): Promise<void> {
-    q = '';
+    app.keepAsked(askedKey, '');
     facets = {};
     await tick();
     (
@@ -359,7 +360,7 @@
   async function showInList(id: string): Promise<void> {
     if (!own?.ids.includes(id)) return;
     if (!rowAt(id)) {
-      q = '';
+      app.keepAsked(askedKey, '');
       facets = {};
       await tick();
     }
@@ -1169,20 +1170,14 @@
         {@render gone()}
       {:else if cloudAddress && cloud?.status === 'error'}
         <PageTitle title={t.sharedFailed} />
-        <LoadState
-          {t}
-          failed
-          page
-          text={t.cloudLoadFailed}
-          onretry={() => void app.retryLists()}
-        />
+        <LoadState {t} failed page text={t.checkRetry} onretry={() => void app.retryLists()} />
       {:else if held && detail === 'error'}
         <PageTitle title={t.sharedFailed} />
         <LoadState
           {t}
           failed
           page
-          text={t.cloudLoadFailed}
+          text={t.checkRetry}
           onretry={() => void cloud?.detail([held.id])}
         />
       {:else if held}
@@ -1190,7 +1185,7 @@
         <LoadState
           {t}
           failed={false}
-          text={t.cloudLoadFailed}
+          text={t.checkRetry}
           onretry={() => void cloud?.detail([held.id])}
         />
       {:else if cloudAddress && app.user === undefined}
@@ -1202,7 +1197,7 @@
         <LoadState
           {t}
           failed={false}
-          text={t.cloudLoadFailed}
+          text={t.checkRetry}
           onretry={() => void app.retryLists()}
         />
       {:else}
@@ -1498,8 +1493,15 @@
               picked={inForce}
               shown={shownRows.length}
               query={q}
+              said={!narrowed
+                ? ''
+                : shownRows.length
+                  ? t.shownOf
+                      .replace('%n', String(shownRows.length))
+                      .replace('%m', String(rows.length))
+                  : t.nothing}
               onquery={(v: string) => {
-                q = v;
+                app.keepAsked(askedKey, v);
               }}
               open={filterOpen}
               onopen={() => {
@@ -1587,7 +1589,19 @@
                 <Empty title={t.nothing}>
                   <Button size="sm" onclick={() => void resetFromEmpty()}>{t.resetAll}</Button>
                 </Empty>
-              {:else if rows.length}
+              {:else if !rows.length}
+                <div class="emptylist" data-primary>
+                  <Empty title={t.listEmpty} glyph="kindItem">
+                    <Button variant="primary" href={app.href(sectionHash('tables'))} sameTab
+                      >{t.openTables}</Button
+                    >
+                    <div class="eacts">
+                      <Button href={app.href(sectionHash('search'))} sameTab>{t.search}</Button>
+                      <Button href={app.href(app.rollHash)} sameTab>{t.jobRoll}</Button>
+                    </div>
+                  </Empty>
+                </div>
+              {:else}
                 <div
                   class="rows lrows"
                   data-primary
@@ -1909,7 +1923,7 @@
                     });
                   }}
                   oncreated={() => {
-                    q = '';
+                    app.keepAsked(askedKey, '');
                     facets = {};
                   }}
                 />
@@ -2037,6 +2051,13 @@
     border-radius: 8px;
   }
 
+  .eacts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
   /* off `.caret` in `Button.svelte`, whose rule is scoped there */
   .caret {
     width: 0;
@@ -2053,6 +2074,19 @@
     border-top-color: transparent;
     border-bottom-color: currentcolor;
     transform: translateY(-2px);
+  }
+
+  /* The triangle is a border, so forced colors would paint its hidden sides too. */
+  @media (forced-colors: active) {
+    .caret {
+      forced-color-adjust: none;
+      border-top-color: ButtonText;
+    }
+
+    .caret.up {
+      border-top-color: transparent;
+      border-bottom-color: ButtonText;
+    }
   }
 
   /* `.card-acts` moved to `Actions.svelte` - `margin-bottom:16px` is

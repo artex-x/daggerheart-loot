@@ -158,6 +158,9 @@ export interface RouterPort {
   /** How many entries back there are, so a print page knows whether to offer one. */
   canGoBack(): boolean;
   back(): void;
+  /** Registers an open dialog: Back calls `close`. The answer removes it. All open
+   *  dialogs share one history entry (docs/specs/FEATURES.md, "Chrome"). */
+  layer(close: () => void): () => void;
 }
 
 /* ---------- confirming ---------- */

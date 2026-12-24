@@ -29,8 +29,8 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
           button "Предмет" [pressed=true]
           button "Расходник" [pressed=false]
           button "Снаряжение" [pressed=false]
-        button "RU - пусто" [pressed=true]
-        button "EN - пусто" [pressed=false]
+        button "RU (не заполнен)" [pressed=true]
+        button "EN (не заполнен)" [pressed=false]
         StaticText "Название"
         textbox "Название" [multiline=false readonly=false required=true]
         StaticText "Описание"
@@ -72,8 +72,8 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
         option "Комплект Ольхи (HB)" [selected=false]
         option "+ Новый комплект..." [selected=false]
       combobox "Карты правил" [expanded=false required=false autocomplete=list haspopup=listbox]
-      button "RU - пусто" [pressed=true]
-      button "EN - пусто" [pressed=false]
+      button "RU (не заполнен)" [pressed=true]
+      button "EN (не заполнен)" [pressed=false]
       textbox "Название карты" [focused=true multiline=false readonly=false required=true]
       textbox "Подзаголовок" [description=Например: Мудрость · Уровень 1 · Заклинание. multiline=false readonly=false required=false]
       toolbar "Оформление: Текст карты" [orientation=horizontal]
@@ -113,9 +113,9 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
 4
 API
 EN
-EN - пусто
+EN (не заполнен)
 RU
-RU - пусто
+RU (не заполнен)
 daggerheart.com
 Аккаунт: gm1@example.test
 Без ранга
@@ -177,8 +177,8 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
           button "Item" [pressed=true]
           button "Consumable" [pressed=false]
           button "Equipment" [pressed=false]
-        button "RU - empty" [pressed=true]
-        button "EN - empty" [pressed=false]
+        button "RU (empty)" [pressed=true]
+        button "EN (empty)" [pressed=false]
         StaticText "Name"
         textbox "Name" [multiline=false readonly=false required=true]
         StaticText "Description"
@@ -220,8 +220,8 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
         option "Alder Set (HB)" [selected=false]
         option "+ New set..." [selected=false]
       combobox "Rule cards" [expanded=false required=false autocomplete=list haspopup=listbox]
-      button "RU - empty" [pressed=true]
-      button "EN - empty" [pressed=false]
+      button "RU (empty)" [pressed=true]
+      button "EN (empty)" [pressed=false]
       textbox "Card name" [focused=true multiline=false readonly=false required=true]
       textbox "Subtitle" [description=For example: Sage · Level 1 · Spell. multiline=false readonly=false required=false]
       toolbar "Formatting: Card text" [orientation=horizontal]
@@ -270,7 +270,7 @@ Choose from items
 Consumable
 Create card
 EN
-EN - empty
+EN (empty)
 Equipment
 HomebrewAlder Workshop+ New source...
 In print
@@ -287,7 +287,7 @@ On screen
 Preview
 Privacy
 RU
-RU - empty
+RU (empty)
 Roll
 Rule cards
 Save

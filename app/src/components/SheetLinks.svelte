@@ -72,6 +72,16 @@
     color: var(--gold);
   }
 
+  @media (forced-colors: active) {
+    .tab {
+      border-bottom: 2px solid Canvas;
+    }
+
+    .tab[aria-current='page'] {
+      border-bottom-color: Highlight;
+    }
+  }
+
   .tab .n {
     font-size: var(--t-data);
     font-weight: 500;

@@ -22,7 +22,8 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     StaticText " · Обновлено 3 дня назад"
     ... StaticText x7 of 11 same-shape siblings elided
     button "Заметка" [expanded=false]
-    button "Сохранить себе"
+    button "Сохранить в мои списки"
+    status ""
     searchbox "Поиск по названию или описанию..."
     button "Фильтры" [expanded=false]
     checkbox "Первоклассный Спальный Мешок" [checked=true]
@@ -71,7 +72,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
 ## ru :: controls
 1 Первоклассный Спальный МешокПредмет150 зол. Во время отдыха вы... [namelen=95 namehash=1797b39c]
 10 Топор Тлеющих УглейОсновное оружие800 зол. d10+2 маг · Вплотн... [namelen=107 namehash=b34edfe2]
-2 ПалашОсновное оружие, Заметка d8 физ · Вплотную · Одноручное ·... [namelen=76 namehash=6015c674]
+2 ПалашОсновное оружие, Заметка d8 физ · Вплотную · Одноручное ·... [namelen=110 namehash=2d53734c]
 3 Стеганый ДоспехБроня Пороги 5/11 · Броня 3
 4 Зелье Быстрого ШагаРасходник20 зол. Вы получаете бонус +1 к сл... [namelen=92 namehash=f4caab53]
 5 Колода СумерекПредметVault of Ages Стоимость Призыва: 2
@@ -115,7 +116,7 @@ daggerheart.com
 Поиск по названию или описанию...
 Скипетр
 Снять выделение
-Сохранить себе
+Сохранить в мои списки
 Стеганый Доспех
 Таблицы
 Топор Тлеющих Углей
@@ -144,6 +145,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     ... StaticText x7 of 11 same-shape siblings elided
     button "Note" [expanded=false]
     button "Save to my lists"
+    status ""
     searchbox "Search by name or description..."
     button "Filters" [expanded=false]
     checkbox "Premium Bedroll" [checked=true]
@@ -192,7 +194,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
 ## en :: controls
 1 Premium BedrollItem150 gp During downtime, you automatically c... [namelen=78 namehash=832b1966]
 10 Ember AxePrimary weapon800 gp d10+2 mag · Melee · Two-Handed ... [namelen=75 namehash=ae3fe1a6]
-2 BroadswordPrimary weapon, Note d8 phy · Melee · One-Handed · A... [namelen=70 namehash=209148c6]
+2 BroadswordPrimary weapon, Note d8 phy · Melee · One-Handed · A... [namelen=104 namehash=547fca29]
 3 Gambeson ArmorArmor Thresholds 5/11 · Armor 3
 4 Stride PotionConsumable20 gp You gain a +1 bonus to your next ... [namelen=77 namehash=f6bdd8c9]
 5 Twilight DeckItemVault of Ages Recall Cost: 2

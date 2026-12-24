@@ -227,7 +227,7 @@ describe('heading and sub', () => {
     );
     await expectNoA11yViolations(container);
 
-    expect(screen.getByRole('button', { name: 'Сохранить себе' })).not.toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Сохранить в мои списки' })).not.toHaveAttribute(
       'aria-expanded'
     );
     expect(screen.queryByRole('button', { name: 'В список' })).not.toBeInTheDocument();
@@ -305,7 +305,7 @@ describe('with a row ticked', () => {
     const bar = container.querySelector('.selbarwrap') as HTMLElement;
     expect(bar).toContainElement(addButtons[0] ?? null);
 
-    const save = screen.getByRole('button', { name: 'Сохранить себе' });
+    const save = screen.getByRole('button', { name: 'Сохранить в мои списки' });
     expect(bar).not.toContainElement(save);
   });
 });
@@ -330,7 +330,7 @@ describe('every entry gone from the data', () => {
     const gone = listOf(904, 'Пропавшее', [{ key: 'zzz1' }, { key: 'zzz2' }]);
     const { container } = await openShared(ONE, 'Пропавшее', {}, fakeCloud(oneShared(gone)));
     expect(container.querySelector('.page-sub')).toHaveTextContent(/^0 позиций · Обновлено/);
-    expect(screen.getByRole('button', { name: 'Сохранить себе' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Сохранить в мои списки' })).toBeInTheDocument();
     expect(container.querySelectorAll('[data-row]')).toHaveLength(0);
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
     expect(screen.getAllByText(plural(2, dict('ru').droppedItems, 'ru'))).toHaveLength(1);
@@ -881,7 +881,7 @@ describe('a share link', () => {
 
   it("draws a homebrew entry's picture on its row, signed out", async () => {
     open('#/s/player-token-1');
-    const name = await screen.findByRole('button', { name: /^Топор Тлеющих Углей/ });
+    const name = await screen.findByRole('button', { name: /^\d*\s*Топор Тлеющих Углей/ });
     const row = name.closest('.lrow') ?? name.closest('li') ?? name.parentElement;
     expect(row?.querySelector('img')?.getAttribute('src')).toBe('/img/thumb/ci1.webp');
   });
@@ -933,7 +933,7 @@ describe('a share link', () => {
     const edit = await screen.findByRole('link', { name: ru.ownListEdit });
     expect(edit).toHaveAttribute('href', '/lists/' + uuid(101));
     expect(screen.getByText(ru.ownList, { exact: false })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Сохранить себе' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Сохранить в мои списки' })).toBeInTheDocument();
   });
 
   describe('a GM-only entry', () => {
@@ -1021,7 +1021,7 @@ describe('a share link', () => {
     await openNotes();
     await screen.findByText('Кузнец торгуется, если назвать имя его брата.');
     await screen.findByRole('button', { name: 'Аккаунт: gm2@example.test' });
-    expect(screen.getByRole('button', { name: 'Сохранить себе' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Сохранить в мои списки' })).toBeInTheDocument();
     expect(screen.queryByText(ru.ownList, { exact: false })).not.toBeInTheDocument();
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
     expect(document.querySelector('textarea')).toBeNull();
@@ -1068,18 +1068,20 @@ describe('a share link', () => {
     const { router } = open('#/s/player-token-1', fakeCloud(SEED, 'gm2'));
     await screen.findByRole('button', { name: 'Аккаунт: gm2@example.test' });
     await screen.findByRole('heading', { level: 1, name: 'Лавка кузнеца' });
-    await userEvent.click(screen.getByRole('button', { name: 'Сохранить себе' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Сохранить в мои списки' }));
     await waitFor(() => {
       expect(router.hash()).toBe('#/lists/' + uuid(5000));
     });
-    expect(await screen.findByText('Список «Лавка кузнеца» создан')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Копия списка «Лавка кузнеца» сохранена в «Мои списки»')
+    ).toBeInTheDocument();
   });
 
   it('opens the prompt signed out, and makes the copy by itself after the sign-in', async () => {
     const { router } = open('#/s/player-token-1');
     await screen.findByRole('link', { name: 'Войти' });
     await screen.findByRole('heading', { level: 1, name: 'Лавка кузнеца' });
-    const save = screen.getByRole('button', { name: 'Сохранить себе' });
+    const save = screen.getByRole('button', { name: 'Сохранить в мои списки' });
     await userEvent.click(save);
     expect(save).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByText('Войдите, и список сохранится в ваш аккаунт.')).toBeInTheDocument();
@@ -1176,7 +1178,7 @@ describe('a share link', () => {
       await waitFor(() => {
         expect(region()).toHaveAttribute('data-live', 'live');
       });
-      await userEvent.click(screen.getByRole('button', { name: /Топор Тлеющих Углей/ }));
+      await userEvent.click(screen.getByRole('button', { name: /^\d*\s*Топор Тлеющих Углей/ }));
       expect(screen.getByRole('dialog')).toBeInTheDocument();
       expect(
         (await cloud.as('gm1').lists.apply([{ op: 'remove_entries', ids: [uuid(1110)] }])).ok
@@ -1274,11 +1276,13 @@ describe('saving with sign-in configured', () => {
     const page = fakePage();
     const { router } = await openShared(COINS_PLAYERS, 'Монеты', { page }, cloud);
     await screen.findByRole('button', { name: 'Аккаунт: gm2@example.test' });
-    await userEvent.click(screen.getByRole('button', { name: 'Сохранить себе' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Сохранить в мои списки' }));
     await waitFor(() => {
       expect(router.hash()).toBe('#/lists/' + uuid(5000));
     });
-    expect(await screen.findByText('Список «Монеты» создан')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Копия списка «Монеты» сохранена в «Мои списки»')
+    ).toBeInTheDocument();
     page.fireHidden();
     await waitFor(async () => {
       const read = await cloud.lists.list();
@@ -1291,7 +1295,7 @@ describe('saving with sign-in configured', () => {
   it('opens the prompt under the pressed button signed out, and a second press folds it', async () => {
     const { container, router } = await openShared(COINS_PLAYERS, 'Монеты');
     await screen.findByRole('link', { name: 'Войти' });
-    const save = screen.getByRole('button', { name: 'Сохранить себе' });
+    const save = screen.getByRole('button', { name: 'Сохранить в мои списки' });
     expect(save).not.toHaveAttribute('aria-expanded');
     await userEvent.click(save);
     expect(screen.getByText('Войдите, и список сохранится в ваш аккаунт.')).toBeInTheDocument();
@@ -1319,7 +1323,7 @@ describe('saving with sign-in configured', () => {
     const cloud = fakeCloud(SHARED);
     cloud.auth.session = () => new Promise(() => undefined);
     const { router } = await openShared(COINS_PLAYERS, 'Монеты', {}, cloud);
-    await userEvent.click(screen.getByRole('button', { name: 'Сохранить себе' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Сохранить в мои списки' }));
     expect(router.hash()).toBe(COINS_PLAYERS);
     expect(screen.queryByText(/Войдите/)).not.toBeInTheDocument();
   });
@@ -1373,7 +1377,7 @@ describe('a purchase request', () => {
     await screen.findByText('Запрос отправлен владельцу списка.');
     const line = (): HTMLElement | null => bar().querySelector('.sentline');
     expect(line()).toHaveTextContent(
-      'Запрос (1 позиция · 2 шт.) ждёт ответа владельца до 30 дней; когда владелец его откроет - не больше часа. Если владелец его примет, взятое спишут из этого списка.'
+      'Отправлено: 1 позиция · 2 шт. Владелец подтвердит, и предметы уйдут из списка.'
     );
     expect(line()).not.toHaveAttribute('role');
     expect(cloud.decide(uuid(5000), 'declined')).toBe(true);
@@ -1434,12 +1438,12 @@ describe('a purchase request', () => {
     expect(within(bar()).getByRole('button', { name: 'Запрос отправлен' })).toBeDisabled();
   });
 
-  it('writes a row number as «№ N» from 761 px, as /search does', async () => {
+  it('numbers the rows 1 to N from 761 px, not with the roll number of the book', async () => {
     open('#/s/player-token-1');
     await screen.findByRole('heading', { level: 1, name: 'Лавка кузнеца' });
     const nums = [...document.querySelectorAll('.row-main .rnum')].map((n) => n.textContent);
     expect(nums.length).toBeGreaterThan(0);
-    expect(nums.every((n) => /^№ \d+$/.test(n))).toBe(true);
+    expect(nums).toEqual(nums.map((_, i) => String(i + 1)));
   });
 
   it('disables both items of «Ещё» until an entry is ticked', async () => {
@@ -1673,7 +1677,7 @@ describe('homebrew entries on a share link', () => {
   it("draws the owner's own item from the projection, signed out", async () => {
     const { container } = open('#/s/player-token-1', fakeCloud(SEED));
     expect(
-      await screen.findByRole('button', { name: /Топор Тлеющих Углей/ })
+      await screen.findByRole('button', { name: /^\d*\s*Топор Тлеющих Углей/ })
     ).toBeInTheDocument();
     await expectNoA11yViolations(container);
   });
@@ -1682,13 +1686,13 @@ describe('homebrew entries on a share link', () => {
     const cloud = fakeCloud(SEED, 'gm2');
     const { router, page } = open('#/s/player-token-1', cloud);
     await screen.findByRole('button', { name: 'Аккаунт: gm2@example.test' });
-    await screen.findByRole('button', { name: /Топор Тлеющих Углей/ });
-    await userEvent.click(screen.getByRole('button', { name: 'Сохранить себе' }));
+    await screen.findByRole('button', { name: /^\d*\s*Топор Тлеющих Углей/ });
+    await userEvent.click(screen.getByRole('button', { name: 'Сохранить в мои списки' }));
     await waitFor(() => {
       expect(router.hash()).toBe('#/lists/' + uuid(5000));
     });
     expect(
-      await screen.findByRole('button', { name: /^Топор Тлеющих Углей/ })
+      await screen.findByRole('button', { name: /^\d*\s*Топор Тлеющих Углей/ })
     ).toBeInTheDocument();
     page.fireHidden();
     const axe = await saved(cloud, uuid(5000));
@@ -1704,8 +1708,8 @@ describe('homebrew entries on a share link', () => {
     await cloud.auth.signIn('google');
     const { router } = open('#/s/' + made.token, cloud);
     await screen.findByRole('button', { name: 'Аккаунт: gm1@example.test' });
-    await screen.findByRole('button', { name: /Топор Тлеющих Углей/ });
-    await userEvent.click(screen.getByRole('button', { name: 'Сохранить себе' }));
+    await screen.findByRole('button', { name: /^\d*\s*Топор Тлеющих Углей/ });
+    await userEvent.click(screen.getByRole('button', { name: 'Сохранить в мои списки' }));
     await waitFor(() => {
       expect(router.hash()).toMatch(/^#\/lists\//);
     });
@@ -1799,7 +1803,7 @@ describe('the filter', () => {
       await screen.findByRole('heading', { level: 1, name: 'Склад' });
       expect(screen.getByRole('searchbox', { name: ru.searchPh })).toHaveAttribute(
         'placeholder',
-        ru.searchShort
+        ru.findInList
       );
       expect(screen.getByRole('button', { name: ru.filters })).toHaveAttribute(
         'aria-expanded',
@@ -1846,7 +1850,7 @@ describe('the filter', () => {
       expect(screen.getByRole('searchbox')).toBeInTheDocument();
     });
 
-    it('starts unfiltered, folded and without the box on another list', async () => {
+    it('keeps the text of each list, and starts another list unfiltered and without the box', async () => {
       const { container, router } = open('#/s/player-token-96', sized());
       await screen.findByRole('heading', { level: 1, name: 'Склад' });
       await press('Оружие');
@@ -1858,11 +1862,12 @@ describe('the filter', () => {
       expect(rowsOf(container)).toEqual(['ci1', 'q1', 'cc1']);
       router.navigate('#/s/player-token-96');
       await screen.findByRole('heading', { level: 1, name: 'Склад' });
-      expect(screen.getByRole('searchbox')).toHaveValue('');
+      expect(screen.getByRole('searchbox')).toHaveValue('посох');
       expect(screen.getByRole('button', { name: ru.filters })).toHaveAttribute(
         'aria-expanded',
         'false'
       );
+      await userEvent.clear(screen.getByRole('searchbox'));
       expect(rowsOf(container)).toHaveLength(8);
     });
   });
@@ -2101,7 +2106,7 @@ describe('the filter', () => {
       expect(screen.getByText(en.nothing)).toBeInTheDocument();
       expect(screen.getByRole('searchbox', { name: en.searchPh })).toHaveAttribute(
         'placeholder',
-        en.searchShort
+        en.findInList
       );
       expect(chip('Armor')).toHaveAttribute('aria-pressed', 'true');
       expect(sheet().textContent).toContain(en.eqTrait);
@@ -2120,7 +2125,7 @@ describe('the filter', () => {
     );
     const { container } = open('#/s/player-token-1', cloud);
     await screen.findByRole('link', { name: ru.ownListEdit });
-    await userEvent.click(await screen.findByRole('button', { name: /^Палаш/ }));
+    await userEvent.click(await screen.findByRole('button', { name: /^\d*\s*Палаш/ }));
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByRole('link', { name: 'Комплект Ольхи' })).toHaveAttribute(
       'href',
@@ -2130,7 +2135,7 @@ describe('the filter', () => {
     cleanup();
     open('#/s/player-token-1');
     await shopReady();
-    await userEvent.click(await screen.findByRole('button', { name: /^Палаш/ }));
+    await userEvent.click(await screen.findByRole('button', { name: /^\d*\s*Палаш/ }));
     expect(within(screen.getByRole('dialog')).queryByText(/Комплект Ольхи/)).toBeNull();
   });
 });

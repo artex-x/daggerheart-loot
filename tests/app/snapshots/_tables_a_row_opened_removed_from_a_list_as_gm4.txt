@@ -103,6 +103,7 @@ daggerheart.com
 Ещё
 Закрыть
 ИИ-ассистенты
+К результатам
 К содержимому
 Клад дракона
 Конфиденциальность
@@ -239,6 +240,7 @@ Search by name or description...
 Select
 Share
 Skip to content
+Skip to results
 Supplements
 Tables
 Terms of use

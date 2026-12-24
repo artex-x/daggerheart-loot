@@ -6,9 +6,10 @@ in `CONTRACTS.md`.
 
 ## Rolling
 
-Seventeen modes. Each keeps its own input in memory only. A mode starts at its
-first row on every visit: a switch between two modes carries no number
-across. «Вся база» has no first row: a visit starts with one random record.
+Seventeen modes. Each keeps its own input and result in tab memory until a reload, and no
+number goes from one mode to another (a part of a book has its own number: a new part starts
+at its first row). A first visit shows row 1. «Вся база» has no first row: its first visit
+starts with one random record, and a return shows the same draw and choices.
 
 | Mode | Input | Produces | State |
 |---|---|---|---|
@@ -64,8 +65,8 @@ across. «Вся база» has no first row: a visit starts with one random rec
   «Ещё», which holds the copies; each control's accessible name ends with the record's
   («В список: <name>», so are «Открыть карточку», «Поделиться», «Перебросить» and «Ещё»);
   on «Вся база» the row is «Перебросить», «В список»
-  and «Ещё», which holds «Поделиться» first. A roll is page memory, so a sign-in from
-  the row's «В список» returns to the record's own page, with the menu open there.
+  and «Ещё», which holds «Поделиться» first. A sign-in loads the page again and drops the
+  roll, so a sign-in from the row's «В список» returns to the record's own page, with the menu open there.
 - The five dice of Core rules are plain buttons, none gold and none lit: a die is
   an action, not a choice. Each names the rarities it covers: up to 760 px two
   rows, three over two, with the count over the rarities; from 761 px a list under
@@ -369,7 +370,7 @@ are `app/src/lib/catalogRoll.ts`).
   2026-11-07), a named exception of the First-Screen Rule held to 294 px (DESIGN.md). The tab row keeps the
   height of the tallest group's tabs on every table, a table with no tabs included
   (`docs/decisions/2026-11-04-the-table-head-is-set-by-the-band-not-the-table.md`). The search row follows: the search first (placeholder
-  «Поиск» / "Search", named by the long `searchPh`, at least 140 px at 360),
+  «Найти в таблице» / "Find in this table", named by the long `searchPh`, at least 140 px at 360),
   «Фильтры» below 1000 px (plain at no pick, «Фильтры · N» lit while a value
   is picked: a gold label on a 45% gold border), from 761 px the view switch,
   the «Свои предметы» switch and «Ссылка на таблицу», then «Выбрать» last.
@@ -428,7 +429,9 @@ are `app/src/lib/catalogRoll.ts`).
 - The empty state is a plate with the kind glyph, «Ничего не найдено» /
   "Nothing found", one cause sentence that names the query, the chosen values
   or both («Нет совпадений с «%q» среди фильтров: %v.»), and the primary
-  «Сбросить фильтры» / "Reset the filters" while a filter is chosen.
+  «Сбросить фильтры» / "Reset the filters" while a filter is chosen, and while the box holds
+  text «Искать «%q» везде» / "Search everywhere for "%q"" (primary when it stands alone),
+  which opens `#/search` with the same text.
 - Search covers all 1723 records: names, descriptions and stat lines, both
   languages at once; `#/search` shows the first 300 matches - the cap is that
   page's alone, a table's own box is not capped. A signed-in author's own items
@@ -709,7 +712,8 @@ are `app/src/lib/catalogRoll.ts`).
   the input; Enter and «Создать» create, «Отмена» and Escape discard, and after
   either the focus returns to the primary. An empty name toasts «Сначала назовите
   список» and keeps the field. A create closes the error toast it answers, closes the
-  field, clears the name filter and toasts «Список «%s» создан». At the limit the primary stays enabled: a press
+  field, clears the name filter, toasts «Список «%s» создан» and opens the new list; a
+  refused write stays on the index with its message. At the limit the primary stays enabled: a press
   toasts the limit and the field stays closed (round 3, unit B).
 - The count line heads the collection: «3 списка из 50» (red at the limit), then
   «Не сохранено» and «Повторить» while a write fails, then from 761 px «Импорт из файла»,
@@ -717,8 +721,8 @@ are `app/src/lib/catalogRoll.ts`).
   (`LIST_SEARCH_AT`) the row under the head is the search «Найти список» with
   «Выбрать» last; the count sits under it up to 760 px and in the row, after the
   box, from 761 px. The search matches the list name, folded as search folds,
-  keeps the newest-edit order, lives in memory only and starts empty on every
-  visit; a create clears it; no match draws «Ничего не найдено». The index draws
+  keeps the newest-edit order and lives in tab memory until a reload (a kept text draws its
+  result folded); a create clears it; no match draws «Ничего не найдено». The index draws
   the first 24 cards (`LIST_PAGE`) of what the search leaves, then «Показать ещё
   (N)» / "Show more (N)", N still hidden; each press draws 24 more and moves focus
   to the first card it revealed, and the button goes when none remain. Any edit to
@@ -995,7 +999,7 @@ configured has no lists: `#/lists` and `#/lists/<id>` draw the not-found page, t
 address kept, and no add-to-list control is drawn.
 
 - **Where a list is made**: signed in, every list made on the index, in the
-  add-to-list menu or by "Сохранить себе" on a shared page is an account list.
+  add-to-list menu or by "Сохранить в мои списки" on a shared page is an account list.
   Signed out, each of those places draws the sign-in prompt instead: one line
   and one «Войти», never a provider button. On the index the collection's plate holds
   the prompt («Войдите, чтобы создавать списки: ...»); in the menu the
@@ -1005,7 +1009,7 @@ address kept, and no add-to-list control is drawn.
   it. While the session is still unknown none of them is drawn, so a
   signed-in reader never sees a prompt flash. Every prompt that answers a press
   behaves the same way: the menu's slot, the selection bar's «Печать», and the
-  boxed prompt under a pressed control (the shared page's «Сохранить себе», the
+  boxed prompt under a pressed control (the shared page's «Сохранить в мои списки», the
   record's «Печать» and «Сохранить себе») give «Войти» the focus and offer
   «Отмена», which closes the prompt and returns the focus to the control that had
   it. A page-level prompt (`#/lists`, `#/lists/<id>`, «Мои предметы» with its
@@ -1064,7 +1068,7 @@ address kept, and no add-to-list control is drawn.
   once); making and deleting a list go through the same buffer. The buffer
   is sent at once when the tab is hidden or closed, on sign-out (which
   waits for it 5 s at most), before «Поделиться» reads the links, before
-  «Сохранить себе» on a shared page makes its copy. «Сохраняем...»
+  «Сохранить в мои списки» on a shared page makes its copy. «Сохраняем...»
   shows from the first buffered edit until the send lands. A write with no
   network, or with a lapsed session, stays in the buffer and is sent again
   every 15 s, when the tab is shown again, when the browser reports the
@@ -1165,9 +1169,9 @@ address kept, and no add-to-list control is drawn.
   draws the entry limit text under the buttons, so no item is made that the
   list would refuse; with no limit known the press writes as before. A press
   sent again after a lost answer makes no second item. Escape and «Отмена»
-  close the panel, drop the typed text and focus the row. An empty account list draws the row under its sub
-  («0 позиций из 100»), with no instruction sentence (DESIGN.md, "The Clarity Rule";
-  2026-11-06).
+  close the panel, drop the typed text and focus the row. An empty account list draws, under its
+  sub («0 позиций из 100»), the plate «Список пуст» with the gold «Открыть таблицы», «Поиск» and
+  «Бросок», then the row; no instruction sentence (DESIGN.md, "The Clarity Rule").
 - **Share links**: «Поделиться» reads pressed and expanded and opens a panel
   under the actions with two rows, «Ссылка для игроков» and «Ссылка для
   мастера», both ready on open: the panel reads the list's links (stopped
@@ -1239,7 +1243,9 @@ address kept, and no add-to-list control is drawn.
   toggle for each note the link holds, «Заметка» / "Note" and on a GM link
   «Заметка мастера» / "GM's note", each opening its note in place under the
   head (closed on arrival); each is the owner's page's meta-line toggle, underlined
-  with a chevron that turns while open (`MetaToggle`; owner, 2026-11-06); then «Сохранить себе» and «Выбрать», and the rows,
+  with a chevron that turns while open (`MetaToggle`; owner, 2026-11-06); then «Сохранить в мои списки» and «Выбрать», and the rows,
+  numbered 1 to N at every width (the book's roll number stays in the open card); up to 760 px
+  a folded row with a players' note adds one line «Для игроков: ...», cut with an ellipsis,
   with the selection mode and bar: taking some rows, or all of them after «Все», into a
   new or an existing list is the bar's add-to-list control, which carries the
   taken count as the quantity (none for a count of 1), the price and a row's
@@ -1262,9 +1268,10 @@ address kept, and no add-to-list control is drawn.
   the list holds GM-only entries, the line adds «Только для мастера: N - по
   этой ссылке их не видно.» / "GM only: N - this link does not show them."
   between the two, once that list's entries are read (the page reads them; after a
-  failed read the line draws without the count). «Сохранить себе» saves a
+  failed read the line draws without the count). «Сохранить в мои списки» saves a
   copy into the account with only the notes the link shows (a player link's
-  copy has no GM note) and opens it; signed out it opens the sign-in prompt
+  copy has no GM note), toasts «Копия списка «%s» сохранена в «Мои списки»» and opens it;
+  signed out it opens the sign-in prompt
   under it, and after the sign-in the copy is made by itself; a refusal
   toasts the limit text or «Не получилось сохранить список себе. Проверьте
   соединение и попробуйте ещё раз.». A stopped, deleted, unknown or empty token, and every token in a
@@ -1285,12 +1292,12 @@ address kept, and no add-to-list control is drawn.
   / "GM only": the server leaves the entry out with its linked item's id, and
   numbers the rest from 0, so the count, the rows and the selection know only
   the rest; a GM's link holds every entry with its mark and draws a GM-only
-  entry in the GM-only row look. «Сохранить себе» from
+  entry in the GM-only row look. «Сохранить в мои списки» from
   a GM's link keeps the mark on each copied entry; a players' link's copy has
   no such entry.
   From 8 drawn entries (`LIST_SEARCH_AT`), or once a query or a filter value
   is set, the search row (`ListFind`, shared with the owner's page) sits over
-  the rows: the search box («Поиск», named «Поиск по названию или описанию...»,
+  the rows: the search box («Найти в списке», named «Поиск по названию или описанию...»,
   matched as a table's box, never over the list notes), «Фильтры · N» and
   «Выбрать» last; the filter is the sheet at every width ("Tables and
   search"). Once drawn the row stays until another list opens: dropping the
@@ -2199,10 +2206,10 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   button is the first control under the head.
 - **The Items tab** (`#/homebrew`, `#/homebrew/f_<filter>` with a filter): the
   primary «Новый предмет» (to `#/homebrew/new`) is in the head. The tool row:
-  from the eighth own item, or when a filter value is in force, the search box
+  from the eighth own item, or while a search text or a filter value is set, the search box
   with the placeholder «Поиск» and the name «Найти предмет» / "Find an item"
-  (either language of the name holds the query as search folds it; page
-  memory, empty each time the tab opens) and, up to 999 px, «Фильтры · N», lit
+  (either language of the name holds the query as search folds it; tab
+  memory, kept until a reload) and, up to 999 px, «Фильтры · N», lit
   while a value is in force; from 761 px the limit counter «3 предмета из 100» /
   "3 items of 100" (every item, not the matches; the limit from the database,
   an override's own number; «3 предмета» when the limit read failed; red at the
@@ -2277,7 +2284,7 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   count share a row. From the eighth named
   source the search box «Найти источник» / "Find a source" sits under that
   row (either language of the name holds the query as search folds
-  it; page memory, empty each time the tab opens): it draws the named sources
+  it; tab memory until a reload): it draws the named sources
   it matches and «Хоумбрю» when its name matches, an open name field always;
   no match draws «Ничего не найдено» with the count kept. The default source holds every item
   with no named source; its row shows the count and «Скачать JSON». A named
@@ -2416,8 +2423,8 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   reads «Новый предмет» on it. While the items load the page draws the heading
   «Мои предметы» and «Загружаем...». The heading row is a breadcrumb: the link
   «Мои предметы» (the way back at every width, under the guard), then the item's
-  name, or «Новый предмет», as the `h1`, cut to one line up to 760 px and to
-  three lines from 761 px with the whole name in `title`; the line under it is
+  name, or «Новый предмет», as the `h1`, wrapped to three lines at most with the whole name
+  in `title` (up to 760 px a name that does not fit beside the way back takes its own line); the line under it is
   the item's path, with the tier of chosen equipment. Optional fields carry the
   word «необязательно» / "optional" after the caption; required ones carry no
   mark, and the controls keep `required` and `aria-required`. The fields stand
@@ -2924,6 +2931,8 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   margins." (owner, 2026-12-16). From 761 px it is the last line of the bar,
   under the button row; up to 760 px it is under the sub line. A page with no
   card draws none.
+- A browser print of `#/s/` keeps the heading, the rows and their notes and leaves out the
+  actions, the search row, «Выбрать» and the sign-in prompt.
 - Only the print sheet prints with no page margin. Any other page prints with
   10 mm at the top and bottom and 7 mm at the sides, where the browser has
   named pages and `:has`; else it prints as the sheet does.
@@ -3284,9 +3293,8 @@ right, so the tab order and the reading order agree
   table view" («Список» / «Сетка»); two rows with the group names of the print page's
   switches, «Цвет печати» / "Print color" («Цвет» / «Ч/б», "Color" / "B&W") and «Размер
   карты» / "Card size" («63×88» / «44×63»), each a small segmented control (owner,
-  2026-11-06); «Когда беру из чужого списка» / "When I take from someone else's
-  list", a select at every width («Спрашивать» / «Сообщать владельцу» / «Не
-  сообщать», "Ask" / "Notify the owner" / "Don't notify"), no hint: the remembered answer of
+  2026-11-06); «Сообщать владельцу, что я беру» / "Tell list owners what I take",
+  a select at every width («Спрашивать» / «Всегда» / «Никогда», "Ask" / "Always" / "Never"), no hint: the remembered answer of
   flow b ("Account and browser lists", "Purchase requests: flow b"), kept in
   the account only and «Спрашивать» by default. The page's account actions
   do not disable these controls.
@@ -3384,7 +3392,8 @@ allow or refuse its access to the account.
   two die counters fill their blocks (DESIGN.md "Components", "The Stepper Rule"). In each
   box the value sits at the center, «-» at the left edge and «+» at the right edge
   (owner, 2026-11-05).
-- Language switch, the three jobs, skip link, starting-section pin (eighteen sections
+- Language switch, the three jobs, skip link, the second skip link «К результатам» / "Skip to
+  results" on `/tables/*` and `/search` (it focuses the first control of the first row), starting-section pin (eighteen sections
   pin as their own hash; `#/tables` pins as whichever table is on screen;
   «Мои предметы» pins `#/homebrew` from any tab once its items are read; never a
   record or a list).
@@ -3427,6 +3436,18 @@ allow or refuse its access to the account.
   for the session; the row of an open record dialog counts), else on `#main`. A record dialog
   opening, a filter pick and a language switch are not navigations and keep the page where it
   is.
+- **Back** closes the top dialog or sheet (a record dialog, a filter, picker or preview sheet,
+  the crop dialog) and does not leave the page; menus and popovers close on Escape only. A
+  navigation from a dialog replaces its entry, so Back returns to the page under it. After a
+  reload with a dialog open one Back press does nothing
+  (`docs/decisions/2026-12-24-back-closes-the-top-dialog-through-one-history-entry.md`).
+- **Result counts.** While a search or a filter narrows a page, a visually hidden status says
+  «Показано N из M» or «Ничего не найдено» 800 ms after the last change, also inside the open
+  filter sheet; the value the page arrives with is not said.
+- **Search text.** A search box keeps its text in tab memory until a reload, per page; the empty
+  text, «Сбросить всё», «Очистить поиск» and a new list or item empty it. An arrival at a table
+  address with a row or section anchor, and a link to a table address with a filter, drop that
+  table's text. A session end, or another user, drops the texts of lists and own items.
 - **Escape.** It undoes the last layer a person opened: it closes an open menu, popover,
   sheet or dialog and does nothing else on that press. With no layer open, in a selection it
   clears the ticks («Выбрано: 0», the focus kept); at 0 ticks the next Escape leaves the

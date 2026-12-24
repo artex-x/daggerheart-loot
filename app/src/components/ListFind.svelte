@@ -7,6 +7,7 @@
   import type { Snippet } from 'svelte';
   import Button from './Button.svelte';
   import FilterPanel from './FilterPanel.svelte';
+  import ResultSaid from './ResultSaid.svelte';
   import SearchBox from './SearchBox.svelte';
   import SelMode from './SelMode.svelte';
   import type { FacetRow } from '../lib/facets.js';
@@ -41,6 +42,8 @@
     onselect: () => void;
     /** After the search box, in the same row (the lists index's count from 761 px). */
     beside?: Snippet | undefined;
+    /** The count to announce; `''` while nothing narrows the page. */
+    said?: string;
     /** «Фильтры», for the caller's focus. */
     toggle?: HTMLButtonElement | undefined;
   }
@@ -64,6 +67,7 @@
     selectable,
     onselect,
     beside,
+    said = '',
     toggle = $bindable()
   }: Props = $props();
 
@@ -71,11 +75,12 @@
   const n = $derived(rows.length ? chosenLabels(rows, picked).length : 0);
 </script>
 
+<ResultSaid text={said} />
 <div class="lfind">
   <div class="grow">
     <SearchBox
       value={query}
-      placeholder={placeholder ?? t.searchShort}
+      placeholder={placeholder ?? t.findInList}
       label={label ?? t.searchPh}
       oninput={onquery}
     />
@@ -109,6 +114,7 @@
     {onclear}
     {onreset}
     {oncopylink}
+    {said}
   />
 {/if}
 
@@ -156,6 +162,12 @@
   @media (max-width: 600px) {
     .lfind {
       margin-bottom: 4px;
+    }
+  }
+
+  @media print {
+    .lfind {
+      display: none;
     }
   }
 </style>

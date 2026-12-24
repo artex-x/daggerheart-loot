@@ -35,6 +35,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     button "Открывать при запуске" [pressed=false]
     link "Новый предмет" [url=/homebrew/new]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
+    status ""
     searchbox "Найти предмет"
     StaticText "12 предметов из 12"
     StaticText "Показано 7 из 12"
@@ -144,6 +145,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/f_src-hb_a
     button "Open on start" [pressed=false]
     link "New item" [url=/en/homebrew/new]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
+    status ""
     searchbox "Find an item"
     StaticText "12 items of 12"
     StaticText "7 of 12 shown"

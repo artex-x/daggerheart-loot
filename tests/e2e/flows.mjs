@@ -516,10 +516,10 @@ export async function runFlows({ env, admin, member, browser, base }) {
             ?.getAttribute('aria-label')
             ?.startsWith('Аккаунт: ') ?? false
       );
-      await d.press('Сохранить себе');
+      await d.press('Сохранить в мои списки');
       await waitFor(
         page,
-        'e2e F8: «Сохранить себе» did not open the copy',
+        'e2e F8: «Сохранить в мои списки» did not open the copy',
         () =>
           location.pathname.startsWith('/lists/') &&
           document.querySelector('.titleinput')?.value === 'E2E ссылки'

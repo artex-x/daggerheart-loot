@@ -5,6 +5,7 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/homebrew]
   link "К содержимому" [url=/tables/homebrew#main]
+  link "К результатам" [url=/tables/homebrew#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -27,6 +28,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Прочее" [url=/tables/other_starting]
     button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    status ""
     StaticText "Войдите, чтобы видеть свои предметы в таблицах."
     button "Войти"
   contentinfo ""
@@ -52,6 +54,7 @@ daggerheart.com
 Войти
 Дополнения
 ИИ-ассистенты
+К результатам
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
@@ -66,6 +69,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew]
   link "Skip to content" [url=/en/tables/homebrew#main]
+  link "Skip to results" [url=/en/tables/homebrew#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -88,6 +92,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew]
       link "Other" [url=/en/tables/other_starting]
     button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    status ""
     StaticText "Sign in to see your own items in the tables."
     button "Sign in"
   contentinfo ""
@@ -119,6 +124,7 @@ Roll
 Search
 Sign in
 Skip to content
+Skip to results
 Supplements
 Tables
 Terms of use

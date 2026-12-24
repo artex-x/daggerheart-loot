@@ -12,7 +12,6 @@
      The rows are a prop rather than a table name, because the picker callers do
      not have a table name to give - their rows are a slice. A caller passes the
      whole table: the panel drops the rungs of an upgrade line itself (`rollPool`). */
-  import { untrack } from 'svelte';
   import Button from './Button.svelte';
   import Die from './Die.svelte';
   import Field from './Field.svelte';
@@ -33,31 +32,17 @@
     rows: readonly Record_[];
     /** The choice beside the roll button, where the section has one. */
     picker?: Snippet;
-    /**
-     * What the picker chose. Changing it puts the roll back to one, because
-     * the sections are different lengths and a number kept from the last one
-     * would point somewhere nobody asked for.
-     */
-    pickerValue?: unknown;
   }
 
-  const { app, section, rows, picker, pickerValue }: Props = $props();
+  const { app, section, rows, picker }: Props = $props();
 
   const t = $derived(app.t);
   const index = $derived(app.index);
   const pool = $derived(rollPool(rows));
   const max = $derived(pool.length);
 
-  let n = $state(1);
-
-  /* Reading the prop is what subscribes this to it; the reset itself must not
-     depend on `n`, or choosing the same section twice would fight the field. */
-  $effect(() => {
-    void pickerValue;
-    untrack(() => {
-      n = 1;
-    });
-  });
+  /* Kept per section for the tab (docs/specs/STATE.md): no number goes to another one. */
+  const n = $derived(app.rolls.one[section]?.n ?? 1);
 
   /* The record for whatever number is in the field, from the first paint. The
      live app opens on row one rather than on an empty panel, and a page that
@@ -73,12 +58,12 @@
 
   const rollLabel = $derived(rollLabelFor(max, t));
 
-  function roll(): void {
-    n = pick(max, app.env.random);
+  function setN(v: number): void {
+    app.rolls.one[section] = { n: v, part: app.rolls.one[section]?.part ?? '' };
   }
 
-  function setN(v: number): void {
-    n = v;
+  function roll(): void {
+    setN(pick(max, app.env.random));
   }
 </script>
 

@@ -1,9 +1,9 @@
 /* The state the whole app shares, and nothing else.
  *
  * docs/specs/STATE.md draws the line: how a page looks is remembered, what was
- * asked on it is not. So the language and the starting section live here and go
- * to storage; a roll's or a search's own query does not - it belongs to the
- * component that owns it, and starts over on reload on purpose. The kind
+ * asked on it is not stored. So the language and the starting section live here and go
+ * to storage; a search text and a roll live here too, so they outlast a page, but in
+ * memory only: they start over on reload on purpose. The kind
  * filter is the one piece of asked-for state the live app shares across
  * pages - Core rules, the alternate tables and search all narrow by the same
  * `S.kind` - so it lives here instead, memory-only and untouched by
@@ -77,6 +77,9 @@ import {
 import { fewNames, nameOf } from '../lib/i18n.js';
 import { plural } from '../lib/plural.js';
 import { LIST_PAGE } from '../lib/lists.js';
+import type { DrawTier, DrawType } from '../lib/catalogRoll.js';
+import type { FrameId } from '../lib/frames.js';
+import type { Rarity } from '../lib/money.js';
 import { isRoll } from '../lib/nav.js';
 import type { Subset } from '../lib/homebrewFile.js';
 import type { HeldDraft, HeldEdits, PendingAction, SignInAfter } from '../lib/pending.js';
@@ -253,8 +256,41 @@ function homeOf(v: string | null): string {
   return (v && pinOf(v)) || DEFAULT_HOME;
 }
 
+/** «Вся база»: what the reader chose and drew. */
+export interface CatalogRoll {
+  mode: 'any' | 'type';
+  n: number;
+  counts: Record<DrawType, number>;
+  tiers: DrawTier[];
+  books: string[];
+  frames: FrameId[];
+  own: boolean;
+  results: string[];
+}
+
+/** The input and result of each roll mode (docs/specs/STATE.md, "The rule"). */
+export interface Rolls {
+  std: number;
+  alt: { rarity: Rarity; hope: number; fear: number };
+  /** One list of records per section: the picked number, and the part a picker chose. */
+  one: Partial<Record<string, { n: number; part: string }>>;
+  /** Null before the first visit. */
+  catalog: CatalogRoll | null;
+}
+
 export class AppState {
   readonly env: Env;
+
+  /** The search text of each page for this tab, by page key; no entry is an empty box. */
+  readonly asked = new SvelteMap<string, string>();
+
+  /* The alternate pair is not a crit, so the box for one is something a person arrives at. */
+  rolls = $state<Rolls>({
+    std: 1,
+    alt: { rarity: 'common', hope: 1, fear: 2 },
+    one: {},
+    catalog: null
+  });
 
   /**
    * The catalog, or null if `data.js` did not load.
@@ -826,6 +862,7 @@ export class AppState {
       this.#forgetPending();
       this.#forgetRequestsFocus();
       this.arrival = 'history';
+      this.#showNamed(false);
       this.navigations++;
       this.menuFor = '';
       this.closeAddSheet('left');
@@ -963,6 +1000,7 @@ export class AppState {
       this.#notifyGm = 'ask';
       if (was !== null) {
         this.#forgetPending();
+        this.#forgetAsked();
         this.#listsSignedOut(!this.#ending, was);
       }
       return;
@@ -970,6 +1008,7 @@ export class AppState {
     this.lastUserId = s.userId;
     if (this.held && this.held.user !== s.userId) this.held = null;
     if (s.userId === this.#prefsFor) return;
+    if (was !== null) this.#forgetAsked();
     this.#prefsFor = s.userId;
     this.#prefsUnsaved = false;
     /* One user's answer never seeds another's row. */
@@ -1937,6 +1976,35 @@ export class AppState {
     if (r.kind === 'share') void this.saveShareCopy(r.token);
   }
 
+  /** Keeps a page's search text for the tab; an empty one drops the entry. */
+  keepAsked(key: string, text: string): void {
+    if (text) this.asked.set(key, text);
+    else this.asked.delete(key);
+  }
+
+  /* A row the address names must show, so an arrival at it drops the table's kept text. */
+  #showNamed(byLink: boolean): void {
+    const r = this.route;
+    if (r.kind !== 'tables' || !r.table) return;
+    if (r.anchor || (byLink && Object.keys(r.filter).length > 0)) {
+      this.asked.delete(`tables/${r.table}`);
+    }
+  }
+
+  /* One user's text and items never reach the next user of the tab. */
+  #forgetAsked(): void {
+    for (const key of [...this.asked.keys()]) {
+      if (key === 'lists' || key === 'tables/homebrew' || /^(list|homebrew)\//.test(key)) {
+        this.asked.delete(key);
+      }
+    }
+    const c = this.rolls.catalog;
+    if (c) {
+      c.own = false;
+      c.results = c.results.filter((id) => !isHomebrewKey(id));
+    }
+  }
+
   /** Says the list limit and answers true when the account is at it: an optimistic create
    *  would be refused about 2 s later and dropped. */
   listsFull(): boolean {
@@ -1976,7 +2044,7 @@ export class AppState {
       this.cloning = false;
     }
     const name = lists.get(id)?.name ?? this.sharedView?.shared?.list.name ?? '';
-    this.say((t) => t.listCreated.replace('%s', name || t.untitled));
+    this.say((t) => t.copySaved.replace('%s', name || t.untitled));
     const here = this.route;
     if (here.kind === 'share' && here.token === token) this.go(storedListHash(id));
   }
@@ -2559,6 +2627,7 @@ export class AppState {
     this.#forgetPending();
     this.#forgetRequestsFocus();
     this.arrival = 'go';
+    this.#showNamed(true);
     this.navigations++;
     this.menuFor = '';
     this.closeAddSheet('left');

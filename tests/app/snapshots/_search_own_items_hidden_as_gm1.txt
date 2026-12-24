@@ -6,6 +6,7 @@
 ## ru :: tree
 RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?as=gm1]
   link "К содержимому" [url=/search?as=gm1#main]
+  link "К результатам" [url=/search?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -21,6 +22,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
     StaticText "Поиск сразу по 1723 позициям - добыча, расходники и снаряжение. ..." [namelen=83 namehash=b688fc95]
+    status ""
     searchbox "Поиск по названию или описанию..." [value=топор]
     button "Все" [pressed=true]
     button "Предметы" [pressed=false]
@@ -70,6 +72,7 @@ daggerheart.com
 Выбрать все
 Дровяной Топор
 ИИ-ассистенты
+К результатам
 К содержимому
 Конфиденциальность
 Легендарный Дровяной Топор
@@ -136,6 +139,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm1]
   link "Skip to content" [url=/en/search?as=gm1#main]
+  link "Skip to results" [url=/en/search?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -151,6 +155,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm1]
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
     StaticText "Search all 1723 entries at once - loot, consumables and equipmen..." [namelen=91 namehash=21e22eca]
+    status ""
     searchbox "Search by name or description..." [value=топор]
     button "All" [pressed=true]
     button "Items" [pressed=false]
@@ -258,6 +263,7 @@ Search
 Search by name or description...
 Select all
 Skip to content
+Skip to results
 Tables
 Terms of use
 Wood Axe

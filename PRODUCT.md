@@ -144,3 +144,10 @@ number field already provides.
 
 The automated gate stays: component tests end with `expectNoA11yViolations`, and
 pressed and open states are covered with axe.
+
+Usability rules on top of WCAG, each with its check:
+
+- Back closes the top dialog or sheet and stays on the page (`tests/app/states.js`, case 144).
+- A return to a page keeps its search text and its roll until a reload (case 148).
+- A changed result count is announced to a screen reader (case 145).
+- Forced colors keep the current tab and the lit pill visible (case 146).

@@ -307,6 +307,17 @@
     border-bottom-color: var(--gold);
   }
 
+  @media (forced-colors: active) {
+    .tab {
+      border-bottom-color: Canvas;
+    }
+
+    .tab[aria-current='page'],
+    .tab.picktab {
+      border-bottom-color: Highlight;
+    }
+  }
+
   .tab.picktab {
     gap: 2px;
     border-top: 0;

@@ -82,6 +82,17 @@
     border-bottom-color: var(--gold);
   }
 
+  /* The underline is the only mark of the current job, so forced colors name it. */
+  @media (forced-colors: active) {
+    a {
+      border-bottom-color: Canvas;
+    }
+
+    a.on {
+      border-bottom-color: Highlight;
+    }
+  }
+
   /* This component's share of the `@media print` block of `git show 23c00a6^:style.css`, which
      names `.tabs` alongside `.topbar`. The header is already `display: none` under print;
      a nav that ever moves out of it would otherwise print across the first sheet. */

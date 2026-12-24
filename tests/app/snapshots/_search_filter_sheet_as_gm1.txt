@@ -15,6 +15,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?
     button "Предметы" [pressed=false]
     button "Расходники" [pressed=false]
     button "Снаряжение" [pressed=false]
+    status ""
     button "Сбросить" [disabled=true]
     button "Показать 159"
     status ""
@@ -38,6 +39,7 @@ daggerheart.com
 Ещё
 Закрыть
 ИИ-ассистенты
+К результатам
 К содержимому
 Колдующий МечОсновное оружиеУникальноеРанг 2 · Магическое · Сила... [namelen=203 namehash=456e359f]
 Конфиденциальность
@@ -217,6 +219,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm1]
     button "Items" [pressed=false]
     button "Consumables" [pressed=false]
     button "Equipment" [pressed=false]
+    status ""
     button "Reset" [disabled=true]
     button "Show 159"
     status ""
@@ -401,6 +404,7 @@ ShortswordSecondary weaponTier 1 · Physical · Agility · Melee · ... [namelen
 Show 159
 Singing SwordPrimary weaponUniqueHope & FearTier 3 · Physical · ... [namelen=202 namehash=cf053f4f]
 Skip to content
+Skip to results
 Tables
 Terms of use
 WhipswordPrimary weaponHope & FearTier 1 · Physical · Finesse · ... [namelen=178 namehash=30e471c3]

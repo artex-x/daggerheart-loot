@@ -22,6 +22,7 @@ RootWebArea "Мои списки - Генератор лута Daggerheart" [url
     button "Открывать при запуске" [pressed=false]
     button "Новый список" [expanded=false]
     status ""
+    status ""
     searchbox "Найти список" [value=zzz focused=true]
     StaticText "30 списков из 50"
     button "Импорт из файла" [expanded=false]
@@ -74,6 +75,7 @@ RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists?as=gm4]
     heading "My lists" [level=1]
     button "Open on start" [pressed=false]
     button "New list" [expanded=false]
+    status ""
     status ""
     searchbox "Find a list" [value=zzz focused=true]
     StaticText "30 lists of 50"

@@ -18,6 +18,16 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     status ""
 
 ## ru :: controls
+10Топор Тлеющих Углей800 зол.
+1Первоклассный Спальный Мешок×2 · 150 зол.
+2Палаш
+3Стеганый Доспех
+4Зелье Быстрого Шага×5 · 20 зол.
+5Колода Сумерек
+6Скипетр
+7Гарпун Левиафана99999 зол.
+8Колдующий Кинжал
+9Брошюра по Истории Искусства
 API
 EN
 RU
@@ -54,20 +64,14 @@ daggerheart.com
 Скипетр
 Скопировать текст
 Снять выделение
-Сохранить себе
+Сохранить в мои списки
 Список второго ГМа
 Стеганый Доспех
 Таблицы
 Топор Тлеющих Углей
-Топор Тлеющих Углей800 зол.
 Условия использования
 Установить как приложение
 Фильтры
-№ 11Брошюра по Истории Искусства
-№ 1Зелье Быстрого Шага×5 · 20 зол.
-№ 1Первоклассный Спальный Мешок×2 · 150 зол.
-№ 3Колода Сумерек
-№ 51Гарпун Левиафана99999 зол.
 
 ## en :: tree
 RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/player-token-1?as=gm2&v=<v>]
@@ -84,6 +88,16 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     status ""
 
 ## en :: controls
+10Ember Axe800 gp
+1Premium Bedroll×2 · 150 gp
+2Broadsword
+3Gambeson Armor
+4Stride Potion×5 · 20 gp
+5Twilight Deck
+6Scepter
+7Leviathan Harpoon99999 gp
+8Casting Dagger
+9Art History Booklet
 AI assistants
 API
 Account: gm2@example.test
@@ -98,7 +112,6 @@ Close
 Copy text
 EN
 Ember Axe
-Ember Axe800 gp
 Filters
 Gambeson Armor
 Install as an app
@@ -107,11 +120,6 @@ LootDaggerheart
 Max, take all: Premium Bedroll
 Min, take 1: Premium Bedroll
 New list
-No. 11Art History Booklet
-No. 1Premium Bedroll×2 · 150 gp
-No. 1Stride Potion×5 · 20 gp
-No. 3Twilight Deck
-No. 51Leviathan Harpoon99999 gp
 Note
 One higher: Premium Bedroll
 One lower: Premium Bedroll

@@ -31,7 +31,7 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
           button "Расходник" [pressed=false]
           button "Снаряжение" [pressed=false]
         button "RU" [pressed=true]
-        button "EN - пусто" [pressed=false]
+        button "EN (не заполнен)" [pressed=false]
         StaticText "Название"
         textbox "Название" [value=Свиток долгой ночи multiline=false readonly=false required=true]
         StaticText "Описание"
@@ -92,7 +92,7 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
 63×88
 API
 EN
-EN - пусто
+EN (не заполнен)
 RU
 daggerheart.com
 Аккаунт: gm1@example.test
@@ -157,7 +157,7 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
           button "Consumable" [pressed=false]
           button "Equipment" [pressed=false]
         button "RU" [pressed=true]
-        button "EN - empty" [pressed=false]
+        button "EN (empty)" [pressed=false]
         StaticText "Name"
         textbox "Name" [value=Свиток долгой ночи multiline=false readonly=false required=true]
         StaticText "Description"
@@ -227,7 +227,7 @@ Choose from items
 Color
 Consumable
 EN
-EN - empty
+EN (empty)
 Equipment
 HomebrewAlder Workshop+ New source...
 In print

@@ -42,10 +42,9 @@
   const t = $derived(app.t);
   const index = $derived(app.index);
 
-  /* The pair the live app opens on: not a crit, so the box below is something
-     a person arrives at rather than something they start inside. */
-  let rarity = $state<Rarity>('common');
-  let roll = $state({ hope: 1, fear: 2 });
+  /* Kept for the tab (docs/specs/STATE.md). */
+  const rarity = $derived(app.rolls.alt.rarity);
+  const roll = $derived(app.rolls.alt);
 
   const picks = $derived(index ? altPicks(index, rarity, roll, app.kinds) : []);
   const said = $derived(picks.map((p) => p.it));
@@ -126,7 +125,7 @@
           value={rarity}
           options={rarityOptions}
           onchange={(id: string) => {
-            rarity = id as Rarity;
+            app.rolls.alt.rarity = id as Rarity;
           }}
         />
       {:else}
@@ -138,7 +137,7 @@
                 on={r === rarity}
                 neutral
                 onclick={() => {
-                  rarity = r;
+                  app.rolls.alt.rarity = r;
                 }}
               />
             {/each}
@@ -148,7 +147,7 @@
       <Button
         variant="primary"
         onclick={() => {
-          roll = rollDuality(app.env.random);
+          Object.assign(app.rolls.alt, rollDuality(app.env.random));
         }}
       >
         <Die faces={12} />{t.rollDuality}
@@ -174,7 +173,7 @@
             stepUpLabel={hopeNames.up}
             tone="hope"
             onchange={(n: number) => {
-              roll = { ...roll, hope: n };
+              app.rolls.alt.hope = n;
             }}
           />
         </div>
@@ -191,7 +190,7 @@
             stepUpLabel={fearNames.up}
             tone="fear"
             onchange={(n: number) => {
-              roll = { ...roll, fear: n };
+              app.rolls.alt.fear = n;
             }}
           />
         </div>
@@ -240,7 +239,7 @@
                 <Button
                   size="sm"
                   onclick={() => {
-                    rarity = up.to;
+                    app.rolls.alt.rarity = up.to;
                   }}
                 >
                   {t[up.label]}

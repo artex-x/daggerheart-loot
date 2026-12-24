@@ -1,0 +1,61 @@
+# ux-review
+
+Owner request (2026-12-24, chat): UI/UX and visual review of the whole app.
+Find gaps and useful design improvements. Five independent studies by separate
+agents. Cover every supported resolution and every user flow, authenticated
+flows included. Use the impeccable skill, other guidelines and best practice.
+State whether the project's usability standards must be raised.
+
+## Decisions already settled
+- Report only. No production code changes.
+- Owner, 2026-12-24: radical changes of layout, style, color and the like are
+  acceptable when they benefit the user. Studies can propose a redesign; say
+  what it replaces and why it is better. This does not change the product laws
+  in `CLAUDE.md`.
+- Owner, 2026-12-24: studies can also challenge recorded decisions
+  (`docs/decisions/`), `DESIGN.md`, the specs, `docs/specs/DEBT.md` entries
+  and the product laws in `CLAUDE.md`. Name each challenged rule, give its
+  recorded reason and say why it must change. A proposal only: nothing changes
+  without the owner's yes.
+- Owner, 2026-12-24: "lets plan everything and create mocks before after if
+  change is visual not behavioral". Plan all findings of `report.md`, all three
+  waves. Each visual change gets a before/after mock; a behavior-only change
+  gets none. Where a change needs an owner decision, plan the report's
+  recommended option and mark it as not yet approved.
+- Mocks: `issues/ux-review/mocks/`, keyed by the finding number of `report.md`.
+- Owner, 2026-12-24: "Yes to all, start". All of Q1-Q20 in `plan.md`, "Owner
+  questions", are approved as recommended. B1 starts; the orchestrator
+  continues through the plan, one batch at a time. NEEDS_HUMAN_CONFIRMATION
+  is cleared.
+  - Homes of the reusable rules: visual direction, type, color, touch size and
+    short windows (Q7-Q9, Q12): `DESIGN.md` and `docs/decisions/`. Navigation
+    (Q10): `docs/decisions/` and `docs/specs/ROUTES.md`, `FEATURES.md`. The new
+    usability rules (Q19): `PRODUCT.md`, "Accessibility & Inclusion", each with
+    its test. Writes: B1 the kept search and roll (Q1), Back, the releases (Q20)
+    and four Q19 rows; B2 Q7-Q13 and two Q19 rows; B3 Q14-Q18 and three Q19 rows.
+- Owner, 2026-12-24: "can we minimize amout of batches? 8 sounds like too much".
+  The plan has three batches, one for each release of Q20.
+- Owner, 2026-12-24: "sounds good" to a second, smaller review after B3 and
+  before the B3 release lands on `main`. Two agents: (1) re-capture all sizes
+  and confirm that each of the 23 findings is closed; (2) walk the flows,
+  signed out and signed in, for new defects. The owner can test on a real phone
+  after the B2 release is live.
+- The mocks directory is untracked scratch: never `git add` it.
+- Task id `ux-review` (chosen by the orchestrator).
+
+## Inputs
+- Standards: `PRODUCT.md`, `DESIGN.md`, `docs/specs/`, `docs/specs/DEBT.md`
+  (kept defects: do not report as new).
+- Widths: 320 360 390 600 760 761 768 1000 1180 1440 1920, and 640x360.
+- Test build `dist-test/` with the fake backend, served at
+  `http://127.0.0.1:50600`; `?as=gm1..gm5` signs in
+  (`app/src/ports/fake-cloud-seed.ts`).
+- Screenshots and metrics (session scratchpad):
+  `C:/Users/Ignat/AppData/Local/Temp/claude/s/620465676432/scratchpad/shots`
+  and `.../scratchpad/metrics.json`.
+- Not covered by the fake backend: real provider sign-in, real server errors,
+  real devices.
+
+## Output
+- Each study: `issues/ux-review/studies/<lens>.md`.
+- Synthesis: `issues/ux-review/report.md`.

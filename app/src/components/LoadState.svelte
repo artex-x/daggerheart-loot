@@ -52,7 +52,7 @@
     <Button size="sm" onclick={press} bind:el={retry}>{label ?? t.retry}</Button>
   {/if}
 {:else}
-  <p class="note" role="status">{t.cloudLoading}</p>
+  <p class="note" role="status" data-loading>{t.cloudLoading}</p>
 {/if}
 
 <style>

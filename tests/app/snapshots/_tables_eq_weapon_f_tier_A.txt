@@ -5,6 +5,7 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/eq_weapon/f_tier-A]
   link "К содержимому" [url=/tables/eq_weapon/f_tier-A#main]
+  link "К результатам" [url=/tables/eq_weapon/f_tier-A#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -30,6 +31,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "Оружие" [url=/tables/eq_weapon]
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
+    status ""
     searchbox "Поиск по названию или описанию..."
     button "Список" [pressed=true]
     button "Сетка" [pressed=false]
@@ -109,6 +111,7 @@ daggerheart.com
 ИИ-ассистенты
 Инстинкт
 Искусность
+К результатам
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
@@ -140,6 +143,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_tier-A]
   link "Skip to content" [url=/en/tables/eq_weapon/f_tier-A#main]
+  link "Skip to results" [url=/en/tables/eq_weapon/f_tier-A#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -165,6 +169,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_ti
     link "Weapons" [url=/en/tables/eq_weapon]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
+    status ""
     searchbox "Search by name or description..."
     button "List" [pressed=true]
     button "Grid" [pressed=false]
@@ -255,6 +260,7 @@ Secondary
 Select
 Sign in
 Skip to content
+Skip to results
 Strength
 Supplements
 Tables

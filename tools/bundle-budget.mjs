@@ -34,7 +34,7 @@ const code = [...sizes].filter(([name]) => name !== DATA);
 const withAccount = code.some(([name]) => /^assets\/supabase-[^/]*\.js$/.test(name));
 const LIMITS = withAccount
   ? { first: 208, total: 367, data: 300 }
-  : { first: 202, total: 305, data: 300 };
+  : { first: 203, total: 306, data: 300 };
 const WHICH = withAccount ? 'with the account client chunk' : 'no account client chunk';
 
 const kb = (bytes) => (bytes / 1024).toFixed(1).padStart(7) + ' kB';

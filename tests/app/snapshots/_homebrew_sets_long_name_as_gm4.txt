@@ -34,9 +34,11 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
         StaticText "0"
     button "Открывать при запуске" [pressed=false]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
+    status ""
     button "Новый комплект" [focused=true]
     StaticText "1 комплект · 1 карта из 100"
     button "Импорт из файла" [expanded=false]
+    status ""
     button "ЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖ..." [expanded=false namelen=80 namehash=e8b304a6]
     StaticText "0 предметов"
     StaticText " · Мастерская старого оружейника из долины туманов за перевалом ..." [namelen=83 namehash=5e5f1c3c]
@@ -111,9 +113,11 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets?as=gm
         StaticText "0"
     button "Open on start" [pressed=false]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
+    status ""
     button "New set" [focused=true]
     StaticText "1 set · 1 card of 100"
     button "Import from file" [expanded=false]
+    status ""
     button "ЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖ..." [expanded=false namelen=80 namehash=e8b304a6]
     StaticText "0 items"
     StaticText " · Workshop of the old armourer from the valley of mists past th..." [namelen=83 namehash=877b8252]

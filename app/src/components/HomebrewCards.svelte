@@ -21,6 +21,7 @@
   import Icon from './Icon.svelte';
   import ItemPicker from './ItemPicker.svelte';
   import Markup from './Markup.svelte';
+  import ResultSaid from './ResultSaid.svelte';
   import SearchBox from './SearchBox.svelte';
   import { limitText } from '../lib/cloudLists.js';
   import { refsOf } from '../lib/data.js';
@@ -74,7 +75,15 @@
   const pendingCards = new SvelteSet<string>();
   /* The cards whose member fold is open: page memory. */
   const membersOpen = new SvelteSet<string>();
-  let findQ = $state('');
+  const askedKey = $derived(`homebrew/${kind}`);
+  const findQ = $derived(app.asked.get(askedKey) ?? '');
+  /* A card the address names must show, so its arrival drops the kept text. */
+  $effect(() => {
+    if (!openKey) return;
+    untrack(() => {
+      app.keepAsked(askedKey, '');
+    });
+  });
   let root = $state<HTMLDivElement | undefined>(undefined);
   let newButton = $state<HTMLButtonElement | undefined>(undefined);
   const statLine = $derived(statLineFor(lang, t));
@@ -460,11 +469,18 @@
         value={findQ}
         placeholder={kind === 'set' ? t.hbFindSets : t.hbFindRules}
         oninput={(v: string) => {
-          findQ = v;
+          app.keepAsked(askedKey, v);
         }}
       />
     </div>
   {/if}
+  <ResultSaid
+    text={!filtering || !findQ.trim()
+      ? ''
+      : shown.length
+        ? t.shownOf.replace('%n', String(shown.length)).replace('%m', String(cards.length))
+        : t.nothing}
+  />
   {#if !cards.length}
     <Empty title={kind === 'set' ? t.hbNoSets : t.hbNoRefs} glyph="kindItem"
       >{kind === 'set' ? t.hbNoSetsSub : t.hbNoRefsSub}</Empty
