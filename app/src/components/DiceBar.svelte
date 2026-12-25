@@ -62,7 +62,7 @@
   .dicebar {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
   }
 
   .die {
@@ -130,8 +130,8 @@
       flex-direction: column;
       justify-content: center;
       gap: 0;
-      min-height: 50px;
-      padding: 4px 2px;
+      min-height: 44px;
+      padding: 0 2px;
       text-align: center;
     }
 
@@ -143,8 +143,11 @@
       display: none;
     }
 
+    /* The tight line keeps the first roll result of `/roll/std` in its place with the
+       8 px gaps (DESIGN.md, "The First-Screen Rule"). */
     small {
       font-size: var(--t-label);
+      line-height: 1.2;
     }
   }
 </style>

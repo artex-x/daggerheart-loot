@@ -108,7 +108,7 @@
     position: relative;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
   }
 
   .resacts :global(.seldrop) {

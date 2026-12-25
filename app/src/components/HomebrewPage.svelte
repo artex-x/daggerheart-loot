@@ -690,7 +690,7 @@
   /* Up to 760 px the search row is one line: the search, «Фильтры», «Выбрать». */
   @media (max-width: 760px) {
     .tools {
-      gap: 5px;
+      gap: 8px;
     }
 
     .tools :global(input[type='search']),

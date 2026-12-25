@@ -15,8 +15,8 @@
     position: relative;
     display: flex;
     align-items: center;
-    gap: 4px;
-    margin-bottom: 6px;
+    gap: 8px;
+    margin-bottom: 8px;
   }
 
   /* The row sits 8 px under the header on every page that draws it, 18 px above the tables'
@@ -43,7 +43,7 @@
      (DESIGN.md, "The First-Screen Rule"). */
   @media (max-width: 600px) {
     .pickrow {
-      margin-bottom: 4px;
+      margin-bottom: 8px;
     }
   }
 </style>

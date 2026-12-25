@@ -633,7 +633,7 @@
   .steps {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     margin: 10px 0 0;
     flex-wrap: wrap;
   }
@@ -916,7 +916,7 @@
     margin-top: 12px;
     padding-top: 12px;
     display: flex;
-    gap: 6px;
+    gap: 8px;
     flex-wrap: wrap;
     align-items: center;
   }
@@ -1215,7 +1215,7 @@
       bottom: 0;
       z-index: 3;
       flex: 0 0 calc(100% + 32px);
-      gap: 6px;
+      gap: 8px;
       margin: 0 -16px;
       padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
       background: var(--surface);

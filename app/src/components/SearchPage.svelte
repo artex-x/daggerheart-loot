@@ -473,7 +473,7 @@
   @media (max-width: 760px) {
     .searchrow {
       margin: 0 0 8px;
-      gap: 5px;
+      gap: 8px;
     }
 
     .searchrow :global(input[type='search']),
@@ -487,7 +487,7 @@
      box. */
   @media (max-width: 380px) {
     .searchrow {
-      gap: 4px;
+      gap: 8px;
     }
 
     .searchrow :global(.btn.sm),

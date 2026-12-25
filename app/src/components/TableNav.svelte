@@ -269,7 +269,7 @@
   .groups {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
+    gap: 8px;
   }
 
   /* The second level: underlined tabs, the current one in gold. */

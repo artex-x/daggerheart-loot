@@ -756,14 +756,14 @@
   }
 
   .members {
-    gap: 6px;
+    gap: 8px;
   }
 
   .members li {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px 12px;
+    gap: 8px 12px;
   }
 
   .members a {

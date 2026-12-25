@@ -2843,7 +2843,7 @@
     grid-column: 2;
     grid-row: 1;
     display: flex;
-    gap: 6px;
+    gap: 8px;
     align-items: center;
   }
 

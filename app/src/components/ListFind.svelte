@@ -145,7 +145,7 @@
 
   @media (max-width: 760px) {
     .lfind {
-      gap: 5px;
+      gap: 8px;
       margin-bottom: 8px;
     }
 

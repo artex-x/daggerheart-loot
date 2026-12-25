@@ -620,8 +620,9 @@ are items of «Ещё» on the catalog, the roller, `/homebrew`, `/search` and
 **The First-Screen Rule.** At 360x640 and at 1180x720, in Russian and in
 English, at scroll 0, the primary content of a route starts no lower than 40%
 of the viewport height (256px at 640, 288px at 720); the header counts as a
-control above it. Named exceptions: `/roll/std` at 360x640 starts at 282px, for
-the rarities on the dice (owner, 2026-10-29); `/s/<token>` at 360x640 with its search
+control above it. Named exceptions: `/roll/std` at 360x640 starts at 287px at most, for
+the rarities on the dice (owner, 2026-10-29) and the 8px gaps around them (measured
+2026-12-25); `/s/<token>` at 360x640 with its search
 row starts at 269px (owner, 2026-11-03); `/s/<token>` with a 120-character list
 name, which takes three lines at every width, starts at 342px at 360x640 and at 312px at
 1180x720 (owner accepted the cost); a GM link, which
@@ -662,6 +663,12 @@ do, because a 24px box there comes closer than 2px to a badge on the line above 
 Owner, 2026-12-24; sources: Android adaptive app quality, Tier 2 (Touch_Targets), and
 Apple's Human Interface Guidelines, Accessibility. `tests/app/sweep.js` and
 `tests/app/states.js` cases 109 and 151 hit-test it.
+
+**The 8px Gap Rule.** Two controls that each draw a box (a fill, a border or a field)
+stand at least 8px apart on touch, across rows and along a row. The parts of one control
+keep their own spacing: a segmented control, a chip group inside `.seg`, a menu, a list
+box, the job bar, a stepper. The rows of one list and a text control (a bare button or a
+link) are not counted. `tests/app/states.js` case 153 measures it (owner, 2026-12-25).
 
 ## Elevation & Depth
 
