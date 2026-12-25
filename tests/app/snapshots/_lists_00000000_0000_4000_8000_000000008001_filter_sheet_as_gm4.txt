@@ -23,6 +23,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     StaticText "УЛУЧШЕНИЯ И УНИКАЛЬНЫЕ"
     button "Все" [pressed=true]
     button "Есть улучшение" [pressed=false]
+    status ""
     button "Сбросить" [disabled=true]
     button "Показать 14"
     status ""
@@ -113,6 +114,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     StaticText "UPGRADES AND UNIQUES"
     button "All" [pressed=true]
     button "Upgradable" [pressed=false]
+    status ""
     button "Reset" [disabled=true]
     button "Show 14"
     status ""

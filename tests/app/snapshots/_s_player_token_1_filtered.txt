@@ -22,17 +22,18 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     StaticText " · Обновлено 3 дня назад"
     StaticText " · "
     button "Заметка" [expanded=false]
-    button "Сохранить себе"
+    button "Сохранить в мои списки"
+    status ""
     searchbox "Поиск по названию или описанию..."
     button "Фильтры · 2" [expanded=false focused=true]
     checkbox "Палаш" [checked=false]
-    button "Палаш" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Физическое · Проворность · Вплотную · d8 физ · Одноручное]
+    button "2 Палаш" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Физическое · Проворность · Вплотную · d8 физ · Одноручное]
     StaticText "ДЛЯ ИГРОКОВ"
     StaticText "Последний в наличии."
     checkbox "Скипетр" [checked=false]
-    button "Скипетр" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Магическое · Влияние · Далеко · d6 маг · Двуручное]
+    button "6 Скипетр" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Магическое · Влияние · Далеко · d6 маг · Двуручное]
     checkbox "Колдующий Кинжал" [checked=false]
-    button "Колдующий Кинжал" [description=ОСНОВНОЕ ОРУЖИЕ HOPE & FEAR Ранг 1 · Магическое · Инстинкт · Средне · d6 маг · Одноручное]
+    button "8 Колдующий Кинжал" [description=ОСНОВНОЕ ОРУЖИЕ HOPE & FEAR Ранг 1 · Магическое · Инстинкт · Средне · d6 маг · Одноручное]
     status ""
   region "Выбранные записи"
     checkbox "Выбрать все" [checked=false]
@@ -56,6 +57,9 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
   status ""
 
 ## ru :: controls
+2Палаш
+6Скипетр
+8Колдующий Кинжал
 API
 EN
 RU
@@ -78,7 +82,7 @@ daggerheart.com
 Скипетр
 Скопировать текст
 Снять выделение
-Сохранить себе
+Сохранить в мои списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -105,16 +109,17 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     StaticText " · "
     button "Note" [expanded=false]
     button "Save to my lists"
+    status ""
     searchbox "Search by name or description..."
     button "Filters · 2" [expanded=false focused=true]
     checkbox "Broadsword" [checked=false]
-    button "Broadsword" [description=PRIMARY WEAPON Tier 1 · Physical · Agility · Melee · d8 phy · One-Handed]
+    button "2 Broadsword" [description=PRIMARY WEAPON Tier 1 · Physical · Agility · Melee · d8 phy · One-Handed]
     StaticText "FOR PLAYERS"
     StaticText "Последний в наличии."
     checkbox "Scepter" [checked=false]
-    button "Scepter" [description=PRIMARY WEAPON Tier 1 · Magic · Presence · Far · d6 mag · Two-Handed]
+    button "6 Scepter" [description=PRIMARY WEAPON Tier 1 · Magic · Presence · Far · d6 mag · Two-Handed]
     checkbox "Casting Dagger" [checked=false]
-    button "Casting Dagger" [description=PRIMARY WEAPON HOPE & FEAR Tier 1 · Magic · Instinct · Close · d6 mag · One-Handed]
+    button "8 Casting Dagger" [description=PRIMARY WEAPON HOPE & FEAR Tier 1 · Magic · Instinct · Close · d6 mag · One-Handed]
     status ""
   region "Selected records"
     checkbox "Select all" [checked=false]
@@ -138,6 +143,9 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
   status ""
 
 ## en :: controls
+2Broadsword
+6Scepter
+8Casting Dagger
 AI assistants
 API
 Add to list

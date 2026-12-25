@@ -40,8 +40,8 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
           button "Основное оружие" [pressed=true]
           button "Вторичное оружие" [pressed=false]
           button "Броня" [pressed=false]
-        button "RU - пусто" [pressed=true]
-        button "EN - пусто" [pressed=false]
+        button "RU (не заполнен)" [pressed=true]
+        button "EN (не заполнен)" [pressed=false]
         StaticText "Название"
         textbox "Название" [description=Введите название. multiline=false readonly=false required=true invalid=true]
         StaticText "Введите название."
@@ -134,9 +134,9 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
 4
 API
 EN
-EN - пусто
+EN (не заполнен)
 RU
-RU - пусто
+RU (не заполнен)
 daggerheart.com
 Аккаунт: gm1@example.test
 Близко
@@ -231,7 +231,7 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
         button "Tier - choose a tier from 1 to 4."
         ... button x4 of 8 same-shape siblings elided
         button "Damage type - choose a damage type."
-        button "Burden - choose a grip."
+        button "Burden - choose a burden."
       status ""
       region "Item"
         heading "Item" [level=2]
@@ -243,8 +243,8 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
           button "Primary weapon" [pressed=true]
           button "Secondary weapon" [pressed=false]
           button "Armor" [pressed=false]
-        button "RU - empty" [pressed=true]
-        button "EN - empty" [pressed=false]
+        button "RU (empty)" [pressed=true]
+        button "EN (empty)" [pressed=false]
         StaticText "Name"
         textbox "Name" [description=Enter a name. multiline=false readonly=false required=true invalid=true]
         StaticText "Enter a name."
@@ -298,11 +298,11 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
           button "Magic" [pressed=false]
           button "Both" [pressed=false]
         StaticText "Choose a damage type."
-        group "Burden" [description=Choose a grip.]
+        group "Burden" [description=Choose a burden.]
           button "One-Handed" [pressed=false]
           button "Two-Handed" [pressed=false]
           button "One/Two-Handed" [pressed=false]
-        StaticText "Choose a grip."
+        StaticText "Choose a burden."
         button "Second stat set" [expanded=false]
       region "Where it goes"
         heading "Where it goes" [level=2]
@@ -344,7 +344,7 @@ Armor
 Bold
 Both
 Bulleted list
-Burden - choose a grip.
+Burden - choose a burden.
 Choose a file
 Choose from items
 Class - choose a class: physical or magic.
@@ -354,7 +354,7 @@ Damage - choose a die (d4-d20); a bonus is 1-99.
 Damage type - choose a damage type.
 Died4d6d8d10d12d20
 EN
-EN - empty
+EN (empty)
 Equipment
 Far
 Finesse
@@ -384,7 +384,7 @@ Presence
 Primary weapon
 Privacy
 RU
-RU - empty
+RU (empty)
 Range - choose a range.
 Roll
 Rule cards

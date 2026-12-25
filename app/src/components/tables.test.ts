@@ -339,7 +339,7 @@ describe('a second table', () => {
 describe('search', () => {
   it('narrows the table to what matches', async () => {
     render(App, { env: at() });
-    await userEvent.type(screen.getByPlaceholderText('Поиск'), 'тишины');
+    await userEvent.type(screen.getByPlaceholderText('Найти в таблице'), 'тишины');
     expect(rows()).toHaveLength(1);
     /* The match is marked in the name, with more than color (WCAG 1.4.1). */
     const mark = document.querySelector('[data-row="ci1"] mark');
@@ -355,7 +355,7 @@ describe('search', () => {
   it('a grid tile marks the queried words of its name', async () => {
     render(App, { env: at() });
     await userEvent.click(screen.getByRole('button', { name: 'Сетка' }));
-    await userEvent.type(screen.getByPlaceholderText('Поиск'), 'тишины');
+    await userEvent.type(screen.getByPlaceholderText('Найти в таблице'), 'тишины');
     const name = document.querySelector('[data-row="ci1"] .tile-b b');
     expect(name?.querySelector('mark')).toHaveTextContent('Тишины');
     expect(name).toHaveTextContent('Кольцо Тишины');
@@ -369,9 +369,33 @@ describe('search', () => {
     expect(name?.textContent).toBe('Кольцо Тишины');
   });
 
+  it('does not say the count of a kept text on a return to its table', async () => {
+    const router = memoryRouter('#/tables/core_item');
+    render(App, { env: at({ router }) });
+    const said = (): string =>
+      screen
+        .getAllByRole('status')
+        .map((e) => e.textContent)
+        .join('');
+    await userEvent.type(screen.getByPlaceholderText('Найти в таблице'), 'тишины');
+    await waitFor(
+      () => {
+        expect(said()).toContain('Показано 1 из');
+      },
+      { timeout: 2000 }
+    );
+    router.navigate('#/tables/core_consumable');
+    flushSync();
+    router.navigate('#/tables/core_item');
+    flushSync();
+    expect(screen.getByPlaceholderText('Найти в таблице')).toHaveValue('тишины');
+    await new Promise((r) => setTimeout(r, 1000));
+    expect(said()).not.toContain('Показано');
+  });
+
   it('shows the empty state with no reset button of its own', async () => {
     render(App, { env: at() });
-    await userEvent.type(screen.getByPlaceholderText('Поиск'), 'нет такого');
+    await userEvent.type(screen.getByPlaceholderText('Найти в таблице'), 'нет такого');
     expect(screen.getByText('Ничего не найдено')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Сбросить всё' })).not.toBeInTheDocument();
   });
@@ -878,7 +902,7 @@ describe('the filter', () => {
 
   it('a search alone shows the count too, without values', async () => {
     const { container } = render(App, { env: wond() });
-    await userEvent.type(screen.getByPlaceholderText('Поиск'), 'плащ');
+    await userEvent.type(screen.getByPlaceholderText('Найти в таблице'), 'плащ');
     expect(container.querySelector('.count')).toHaveTextContent('Показано 1 из 2');
   });
 
@@ -900,7 +924,7 @@ describe('the filter', () => {
   it('grows a primary reset in the empty state, and the cause names the query and the value', async () => {
     const { container } = render(App, { env: wond() });
     await userEvent.click(screen.getByRole('button', { name: 'Предметы' }));
-    await userEvent.type(screen.getByPlaceholderText('Поиск'), 'нет такого');
+    await userEvent.type(screen.getByPlaceholderText('Найти в таблице'), 'нет такого');
     const empty = screen.getByText('Ничего не найдено').closest('.empty') as HTMLElement;
     expect(empty).toHaveTextContent('Нет совпадений с «нет такого» среди фильтров: Предметы.');
     expect(empty.querySelector('.glyph svg')).not.toBeNull();
@@ -909,20 +933,26 @@ describe('the filter', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('shows the plate with no reset when only a search narrows', async () => {
-    render(App, { env: wond() });
-    await userEvent.type(screen.getByPlaceholderText('Поиск'), 'нет такого');
+  it('shows the plate with no reset when only a search narrows, and searches everywhere', async () => {
+    const router = memoryRouter('#/tables/wondrous');
+    render(App, { env: { ...wond(), router } });
+    await userEvent.type(screen.getByPlaceholderText('Найти в таблице'), 'нет такого');
     const empty = screen.getByText('Ничего не найдено').closest('.empty') as HTMLElement;
     expect(empty).toHaveTextContent(
       'Нет совпадений с «нет такого» в названиях и описаниях этой таблицы.'
     );
-    expect(within(empty).queryByRole('button')).toBeNull();
+    expect(within(empty).queryByRole('button', { name: 'Сбросить фильтры' })).toBeNull();
+    await userEvent.click(
+      within(empty).getByRole('button', { name: 'Искать «нет такого» везде' })
+    );
+    expect(router.hash()).toBe('#/search');
+    expect(screen.getByRole('searchbox')).toHaveValue('нет такого');
   });
 
   it('keeps a query with replacement patterns as text in the cause', async () => {
     render(App, { env: wond() });
     await userEvent.click(screen.getByRole('button', { name: 'Предметы' }));
-    await userEvent.type(screen.getByPlaceholderText('Поиск'), '%v $&');
+    await userEvent.type(screen.getByPlaceholderText('Найти в таблице'), '%v $&');
     expect(screen.getByText('Ничего не найдено').closest('.empty')).toHaveTextContent(
       'Нет совпадений с «%v $&» среди фильтров: Предметы.'
     );
@@ -942,7 +972,7 @@ describe('the filter', () => {
 
   it('draws no «Выбрать» while no row is drawn, and draws it again with the rows', async () => {
     render(App, { env: wond() });
-    const box = screen.getByPlaceholderText('Поиск');
+    const box = screen.getByPlaceholderText('Найти в таблице');
     await userEvent.type(box, 'нет такого');
     expect(screen.queryByRole('button', { name: 'Выбрать' })).toBeNull();
     await userEvent.clear(box);
@@ -1331,7 +1361,7 @@ describe('the equipment tables', () => {
     render(App, {
       env: fakeEnv({ router: memoryRouter('#/tables/eq_weapon'), data: fakeData(LOOT) })
     });
-    await userEvent.type(screen.getByPlaceholderText('Поиск'), 'основное');
+    await userEvent.type(screen.getByPlaceholderText('Найти в таблице'), 'основное');
     expect(screen.getByText('Меч Рассвета')).toBeInTheDocument();
     expect(screen.getByText('Посох Бури')).toBeInTheDocument();
     expect(screen.getByText('Копьё Ранга')).toBeInTheDocument();
@@ -1758,7 +1788,7 @@ describe('the row and section anchor', () => {
     await waitFor(() => {
       expect(scroll).toHaveBeenCalledTimes(1);
     });
-    await userEvent.type(screen.getByPlaceholderText('Поиск'), 'а');
+    await userEvent.type(screen.getByPlaceholderText('Найти в таблице'), 'а');
     expect(scroll).toHaveBeenCalledTimes(1);
   });
 
@@ -1973,7 +2003,7 @@ describe('the own items table at scale', () => {
       /* The first source tab holds the most of the 300. */
       expect(container.querySelectorAll('[data-row]').length).toBeGreaterThan(100);
     });
-    await userEvent.type(screen.getByPlaceholderText('Поиск'), '001');
+    await userEvent.type(screen.getByPlaceholderText('Найти в таблице'), '001');
     const left = container.querySelectorAll('[data-row]').length;
     expect(left).toBeLessThan(100);
     await userEvent.click(screen.getByRole('button', { name: 'Выбрать' }));

@@ -24,6 +24,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Все" [pressed=true]
     button "Есть улучшение" [pressed=false]
     button "Уникальные" [pressed=false]
+    status ""
     button "Сбросить"
     button "Показать 42"
     status ""
@@ -87,6 +88,7 @@ daggerheart.com
 ИИ-ассистенты
 Инстинкт
 Искусность
+К результатам
 К содержимому
 КастетHope & FearФизическое · Сила · Вплотную · d8+1 физ · Однор... [namelen=69 namehash=5ec52643]
 КатанаHope & FearФизическое · Проворность · Вплотную · d10+3 физ... [namelen=198 namehash=4c3dacc4]
@@ -154,6 +156,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_ti
     button "All" [pressed=true]
     button "Upgradable" [pressed=false]
     button "Unique" [pressed=false]
+    status ""
     button "Reset"
     button "Show 42"
     status ""
@@ -241,6 +244,7 @@ Show 42
 SickleUniqueBeast FeastPhysical · Presence · Melee · d8 phy · On... [namelen=166 namehash=741a3f4a]
 Sign in
 Skip to content
+Skip to results
 SledgehammerUniqueBeast FeastPhysical · Strength · Melee · d10+3... [namelen=189 namehash=3d807e9d]
 Strength
 Table: Weapons

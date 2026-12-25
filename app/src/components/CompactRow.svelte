@@ -11,6 +11,7 @@
   import { artSrc } from '../lib/desc.js';
   import { dict } from '../lib/dict.js';
   import { nameOf } from '../lib/i18n.js';
+  import { markupText } from '../lib/markup.js';
   import { cardBadges, isCoreBook, kindGlyph, rowLine, srcLabel } from '../lib/label.js';
   import type { Lang, Record_ } from '../lib/types.js';
 
@@ -29,6 +30,8 @@
     /** The entry's price as text; the meta line names the source without one. */
     price?: string | undefined;
     note?: boolean;
+    /** The players' note, drawn as one line while the row is folded. */
+    noteLine?: string | undefined;
     gmOnly?: boolean;
     /** The quantity as text where no field is drawn («×2»). */
     qtyText?: string | undefined;
@@ -49,6 +52,7 @@
     ontoggle,
     price,
     note = false,
+    noteLine,
     gmOnly = false,
     qtyText,
     field,
@@ -59,6 +63,7 @@
   const kind = $derived(it ? cardBadges(it, lang, t)[0] : undefined);
   const src = $derived(it && !price && !isCoreBook(it) ? srcLabel(it, lang) : '');
   const line = $derived(it ? rowLine(it, lang, t) : '');
+  const noted = $derived(noteLine && !open ? markupText(noteLine) : '');
 </script>
 
 <div class="crow" class:open class:ro={!field}>
@@ -89,7 +94,7 @@
             >{/if}{#if price}<span class="cpr">{price}</span>{:else if src}<span class="csrc"
               >{src}</span
             >{/if}{/if}{#if note}<span class="cmark"
-            ><Icon name="note" /><span class="vh">{', ' + t.note}</span></span
+            >{#if !noted}<Icon name="note" />{/if}<span class="vh">{', ' + t.note}</span></span
           >{/if}{#if gmOnly}<span class="cmark"
             ><Icon name="eyeOff" /><span class="vh">{', ' + t.noteHid}</span></span
           >{/if}</span
@@ -97,6 +102,10 @@
     >
     <span class="cchev"><Icon name="chevron" /></span>
     {#if line && !open}<span class="cfx">{line}</span>{/if}
+    <!-- Hidden from the name: the mark above already says «Заметка». -->
+    {#if noted}<span class="cnline" aria-hidden="true"
+        ><Icon name="eye" /><span><b>{t.notePub}:</b> {noted}</span></span
+      >{/if}
   </button>
   {#if field}{@render field()}{:else if qtyText}<span class="cqv">{qtyText}</span>{/if}
   {#if open}<div class="cfull" id="crow-{id}">{@render children?.()}</div>{/if}
@@ -270,6 +279,36 @@
     font-size: var(--t-data);
     line-height: 18px;
     color: var(--muted);
+  }
+
+  .cnline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    grid-column: 2 / -1;
+    grid-row: 3;
+    min-width: 0;
+    font-size: var(--t-data);
+    line-height: 18px;
+  }
+
+  .cnline > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cnline b {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .cnline :global(svg) {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--muted2);
   }
 
   .crow > :global(.cqf) {

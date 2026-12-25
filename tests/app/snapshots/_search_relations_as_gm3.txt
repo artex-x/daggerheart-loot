@@ -6,6 +6,7 @@
 ## ru :: tree
 RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?as=gm3]
   link "К содержимому" [url=/search?as=gm3#main]
+  link "К результатам" [url=/search?as=gm3#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -21,6 +22,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
     StaticText "Поиск сразу по 1723 позициям - добыча, расходники и снаряжение. ..." [namelen=85 namehash=0ce18bf0]
+    status ""
     searchbox "Поиск по названию или описанию..." [value=спальный мешок focused=true]
     button "Выбрать"
     button "Все" [pressed=true]
@@ -54,6 +56,7 @@ daggerheart.com
 Все
 Выбрать
 ИИ-ассистенты
+К результатам
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
@@ -86,6 +89,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm3]
   link "Skip to content" [url=/en/search?as=gm3#main]
+  link "Skip to results" [url=/en/search?as=gm3#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -101,6 +105,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm3]
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
     StaticText "Search all 1723 entries at once - loot, consumables and equipmen..." [namelen=92 namehash=da82fd74]
+    status ""
     searchbox "Search by name or description..." [value=спальный мешок focused=true]
     button "Select"
     button "All" [pressed=true]
@@ -155,6 +160,7 @@ Search by name or description...
 Select
 Sentry's BedrollItemHomebrewA bedroll for a long road.
 Skip to content
+Skip to results
 Tables
 Terms of use
 Tracker's BedrollItemHomebrewA bedroll for a long road.

@@ -351,9 +351,28 @@
     e.preventDefault();
     document.getElementById('main')?.focus();
   }
+
+  /* A table and the search page have a second skip link, past the controls above the rows. */
+  const resultsPage = $derived(
+    app.route.kind === 'tables' ||
+      (app.route.kind === 'section' && app.route.section === 'search')
+  );
+  function skipToResults(e: MouseEvent): void {
+    e.preventDefault();
+    const box = document.querySelector('[data-primary]');
+    /* The first row's control, not a section head's «copy link» before it. */
+    const target =
+      box?.querySelector<HTMLElement>('[data-row] :is(button, a, input)') ??
+      box?.querySelector<HTMLElement>('button, a, input') ??
+      document.getElementById('main');
+    target?.focus();
+  }
 </script>
 
 <a class="skip" href="#main" onclick={skip}>{app.t.skipToContent}</a>
+{#if resultsPage}
+  <a class="skip" href="#main" onclick={skipToResults}>{app.t.skipToResults}</a>
+{/if}
 
 <header class="topbar" class:away={!head.shown} bind:this={topbar}>
   <div class="topbar-in">
@@ -707,6 +726,12 @@
     box-shadow: 0 0 0 3px rgb(var(--gold-rgb) / 14%);
   }
 
+  @media (forced-colors: active) {
+    .acct.on {
+      border-color: Highlight;
+    }
+  }
+
   @media (max-width: 600px) {
     .acct {
       height: 44px;
@@ -822,6 +847,12 @@
     margin-inline: auto;
     padding: 26px 0 48px;
     min-height: 60vh;
+  }
+
+  /* While an account read is in flight the footer stays below the window, so it does not
+     jump when the content arrives. */
+  main:has(:global([data-loading])) {
+    min-height: 100vh;
   }
 
   /* The skip link lands here, and a focused region with no ring of its own

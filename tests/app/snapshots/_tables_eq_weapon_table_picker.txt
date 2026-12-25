@@ -243,6 +243,7 @@ daggerheart.com
 Зачарованный ЧакрамHope & FearМагическое · Искусность · Средне ·... [namelen=248 namehash=d3fbf7d1]
 ИИ-ассистенты
 Изогнутый КинжалУникальноеФизическое · Искусность · Вплотную · d... [namelen=167 namehash=ab262adc]
+К результатам
 К содержимому
 КастетHope & FearФизическое · Сила · Вплотную · d8+1 физ · Однор... [namelen=69 namehash=5ec52643]
 Кастеты с лезвиямиУникальноеФизическое · Сила · Вплотную · d10+6... [namelen=185 namehash=19f81e8a]
@@ -1123,6 +1124,7 @@ Sign in
 Singing SwordUniqueHope & FearPhysical · Presence · Very Close ·... [namelen=179 namehash=6755e9ec]
 Siphoning GauntletsUniqueMagic · Presence · Melee · d10+9 mag · ... [namelen=177 namehash=72a7b3bd]
 Skip to content
+Skip to results
 Sledge AxeUniquePhysical · Strength · Melee · d12+13 phy · Two-H... [namelen=180 namehash=c177539c]
 SledgehammerUniqueBeast FeastPhysical · Strength · Melee · d10+3... [namelen=189 namehash=3d807e9d]
 SlingshotUniqueBeast FeastPhysical · Finesse · Far · d6+3 phy · ... [namelen=74 namehash=b55fd3bc]

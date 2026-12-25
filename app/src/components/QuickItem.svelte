@@ -113,6 +113,7 @@
       }
       ids = store.newIds();
       lists.add(listId, [pair.key], (id) => app.knows(id));
+      app.newItemMade();
       oncreated?.();
       const shown = name.trim();
       name = '';

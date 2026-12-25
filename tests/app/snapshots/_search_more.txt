@@ -5,6 +5,7 @@
 ## ru :: tree
 RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
   link "К содержимому" [url=/search#main]
+  link "К результатам" [url=/search#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -22,13 +23,14 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
     menu "Ещё" [orientation=vertical]
       menuitem "Открывать при запуске" [focused=true]
     StaticText "Поиск сразу по 1723 позициям - добыча, расходники и снаряжение."
+    status ""
     searchbox "Поиск по названию или описанию..."
     button "Фильтры" [expanded=false]
     StaticText "Что ищем?"
     StaticText "Ищет по названиям и описаниям, по-русски и по-английски сразу."
     button "зелье" [pressed=false]
     button "меч" [pressed=false]
-    button "лечения зелья" [pressed=false]
+    button "зелье лечения" [pressed=false]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -48,6 +50,7 @@ daggerheart.com
 Войти
 Ещё
 ИИ-ассистенты
+К результатам
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
@@ -59,12 +62,13 @@ daggerheart.com
 Установить как приложение
 Фильтры
 зелье
-лечения зелья
+зелье лечения
 меч
 
 ## en :: tree
 RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
   link "Skip to content" [url=/en/search#main]
+  link "Skip to results" [url=/en/search#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -82,13 +86,14 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
     menu "More" [orientation=vertical]
       menuitem "Open on start" [focused=true]
     StaticText "Search all 1723 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=e407ab6b]
+    status ""
     searchbox "Search by name or description..."
     button "Filters" [expanded=false]
     StaticText "What are you looking for?"
     StaticText "Searches names and text in Russian and English at once."
     button "potion" [pressed=false]
     button "sword" [pressed=false]
-    button "healing potions" [pressed=false]
+    button "healing potion" [pressed=false]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -115,9 +120,10 @@ Search
 Search by name or description...
 Sign in
 Skip to content
+Skip to results
 Tables
 Terms of use
 daggerheart.com
-healing potions
+healing potion
 potion
 sword

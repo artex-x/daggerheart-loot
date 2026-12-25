@@ -36,6 +36,7 @@
   import PickerRow from './PickerRow.svelte';
   import PinItem from './PinItem.svelte';
   import RecordHost from './RecordHost.svelte';
+  import ResultSaid from './ResultSaid.svelte';
   import SearchBox from './SearchBox.svelte';
   import SelMode from './SelMode.svelte';
   import SectionHead from './SectionHead.svelte';
@@ -58,7 +59,7 @@
   } from '../lib/filters.js';
   import { FRAME_ORDER, frameName } from '../lib/frames.js';
   import { SECTION_PROP } from '../lib/sectionProps.js';
-  import { homebrewItemHash, tablesHash } from '../lib/hash.js';
+  import { homebrewItemHash, sectionHash, tablesHash } from '../lib/hash.js';
   import { helpFor } from '../lib/help.js';
   import {
     groupsOf,
@@ -117,11 +118,11 @@
   /* The equipment tables draw a second body shape - see the header comment. */
   const eqKind = $derived(EQ_TABLE[table]);
 
-  /* The search box is memory only - docs/specs/STATE.md is explicit that
-     what was asked on a page is not remembered, and it does not touch the
-     address. The view switch changes this visit; the default is the Display
+  /* The search text is kept for the tab (docs/specs/STATE.md, "The rule") and does not
+     touch the address. The view switch changes this visit; the default is the Display
      section's (docs/specs/FEATURES.md, "Tables and search"). */
-  let q = $state('');
+  const askedKey = $derived(`tables/${table}`);
+  const q = $derived(app.asked.get(askedKey) ?? '');
   const terms = $derived(parseQuery(q));
   const view = $derived(app.shownTablesView);
   const VIEWS = $derived([
@@ -305,6 +306,12 @@
     t.shownOf.replace('%n', String(filtered.length)).replace('%m', String(shownRows.length))
   );
   const values = $derived(chosen.map((c) => c.label).join(', '));
+
+  /* «Искать везде»: the same text on the search page. */
+  function searchEverywhere(): void {
+    app.keepAsked('search', q);
+    app.go(sectionHash('search'));
+  }
 
   /* The empty state's cause names the query, the values, or both; none for a picked value
      that no row offers. One pass with a function: `$&` or `%v` in a query stays text. */
@@ -668,6 +675,15 @@
   onDestroy(() => {
     app.setSelectable([]);
   });
+
+  /* The announced count; an alternate table counts its drawn entries. */
+  const said = $derived.by(() => {
+    if (!narrowed) return '';
+    if (!drawnIds.length) return t.nothing;
+    return bodyKind === 'alt'
+      ? t.shownOf.replace('%n', String(drawnIds.length)).replace('%m', String(shownRows.length))
+      : countText;
+  });
 </script>
 
 <!-- eslint-disable @typescript-eslint/no-confusing-void-expression -- a `{@render}` tag of a
@@ -772,6 +788,11 @@
   />
 {/if}
 
+<!-- Keyed: another table's kept count arrives with its page and is not said. -->
+{#key askedKey}
+  <ResultSaid text={said} />
+{/key}
+
 <RecordHost {app} {index}>
   {#snippet children(openRecord)}
     {#if !index}
@@ -803,10 +824,10 @@
         <div class="grow">
           <SearchBox
             value={q}
-            placeholder={t.searchShort}
+            placeholder={t.findInTable}
             label={t.searchPh}
             oninput={(v: string) => {
-              q = v;
+              app.keepAsked(askedKey, v);
             }}
           />
         </div>
@@ -856,6 +877,7 @@
             shown={filtered.length}
             {band}
             open={filterOpen}
+            {said}
             onclose={() => {
               filterOpen = false;
               filterToggle?.focus();
@@ -880,6 +902,11 @@
             {#if altSections.length === 0}
               <Empty title={t.nothing} glyph={emptyGlyph}>
                 {#if emptyCause}<p class="cause">{emptyCause}</p>{/if}
+                {#if terms.length}
+                  <Button variant="primary" onclick={searchEverywhere}
+                    >{t.searchAll.replace('%q', () => q.trim())}</Button
+                  >
+                {/if}
               </Empty>
             {:else}
               {#each altSections as s (s.key)}
@@ -924,6 +951,12 @@
               {#if chosenCount(facetState, facetGroups) > 0}
                 <Button variant="primary" onclick={() => void resetFromEmpty()}
                   >{t.resetFilters}</Button
+                >
+              {/if}
+              {#if terms.length}
+                <Button
+                  variant={chosenCount(facetState, facetGroups) > 0 ? 'plain' : 'primary'}
+                  onclick={searchEverywhere}>{t.searchAll.replace('%q', () => q.trim())}</Button
                 >
               {/if}
             </Empty>
@@ -1174,7 +1207,7 @@
     .rowscol.statcols {
       display: grid;
       grid-template-columns:
-        [sel] auto [art] 72px [text] minmax(0, 1fr)
+        [sel] auto [art] 76px [text] minmax(0, 1fr)
         [s1] auto [s2] auto [s3] auto [s4] auto [s5] auto
         [end];
     }
@@ -1193,6 +1226,8 @@
       display: grid;
       grid-template-columns: subgrid;
       row-gap: 8px;
+      /* `.rows`' 8 px `gap` would inset the subgrid and narrow the picture's gap. */
+      column-gap: 0;
     }
 
     .statcols :global(.rows > .row) {

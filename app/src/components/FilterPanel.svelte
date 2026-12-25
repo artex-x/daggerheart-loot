@@ -13,6 +13,7 @@
   import ChipRow from './ChipRow.svelte';
   import FoldButton from './FoldButton.svelte';
   import Icon from './Icon.svelte';
+  import ResultSaid from './ResultSaid.svelte';
   import Sheet from './Sheet.svelte';
   import Switch from './Switch.svelte';
   import { watchStickyTop } from './stickyTop.js';
@@ -40,6 +41,9 @@
     oncopylink?: (() => void) | undefined;
     /** The «Свои предметы» switch, the sheet's first row where it is drawn. */
     own?: { on: boolean; onchange: () => void } | undefined;
+    /** The page's announced count, said again inside the sheet: the page behind it is
+     *  inert. */
+    said?: string;
   }
 
   const {
@@ -54,7 +58,8 @@
     onclear,
     onreset,
     oncopylink,
-    own
+    own,
+    said = ''
   }: Props = $props();
 
   const t = $derived(app.t);
@@ -161,6 +166,7 @@
   <Sheet {app} label={t.filters} title={heading} {onclose}>
     {#snippet head()}{@render linkButton()}{/snippet}
     {@render filterRows()}
+    <ResultSaid text={said} />
     {#snippet foot()}
       <Button size="sm" variant="ghost" disabled={!n} onclick={() => void reset()}
         >{t.reset}</Button

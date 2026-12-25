@@ -5,6 +5,7 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/eq_secondary]
   link "К содержимому" [url=/tables/eq_secondary#main]
+  link "К результатам" [url=/tables/eq_secondary#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -30,6 +31,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "Оружие" [url=/tables/eq_weapon]
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
+    status ""
     searchbox "Поиск по названию или описанию..."
     button "Список" [pressed=true]
     button "Сетка" [pressed=false]
@@ -153,6 +155,7 @@ daggerheart.com
 Игла ПустотыУникальноеHope & FearФизическое · Искусность · Вплот... [namelen=170 namehash=8878883c]
 Инстинкт
 Искусность
+К результатам
 К содержимому
 Клинок ЭхаУникальноеHope & FearМагическое · Влияние · Вплотную ·... [namelen=194 namehash=52b72adf]
 Колючая ПроволокаУникальноеHope & FearФизическое · Искусность · ... [namelen=241 namehash=effa3fae]
@@ -283,6 +286,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_secondary]
   link "Skip to content" [url=/en/tables/eq_secondary#main]
+  link "Skip to results" [url=/en/tables/eq_secondary#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -308,6 +312,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_secondary]
     link "Weapons" [url=/en/tables/eq_weapon]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
+    status ""
     searchbox "Search by name or description..."
     button "List" [pressed=true]
     button "Grid" [pressed=false]
@@ -528,6 +533,7 @@ Select
 ShortswordPhysical · Agility · Melee · d8 phy · One-HandedPaired... [namelen=123 namehash=789667bf]
 Sign in
 Skip to content
+Skip to results
 Small DaggerPhysical · Finesse · Melee · d8 phy · One-HandedPair... [namelen=125 namehash=dd65d2e5]
 Small RevolverColossus of the DrylandsPhysical · Finesse · Far ·... [namelen=153 namehash=df5b1c0b]
 Soul ChainUniqueHope & FearMagic · Presence · Very Close · d6+5 ... [namelen=204 namehash=377ad9ef]

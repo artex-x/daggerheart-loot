@@ -138,10 +138,10 @@ const PAGES = [
          meta line; up to 760 px a row's «Заметка» is in its unfolded part. */
       if (await d.count('.lhead')) {
         await d.openMore('.lhead-acts .morewrap > [aria-haspopup="menu"]');
-        await either(d, 'click', 'Цены: как в книге', 'Prices: as in the book');
+        await either(d, 'click', 'Цены: горстями и мешками', 'Prices: in handfuls and bags');
         await either(d, 'click', 'Заметки', 'Notes');
       } else {
-        await either(d, 'click', 'Как в книге', 'As in the book');
+        await either(d, 'click', 'Горстями и мешками', 'Handfuls and bags');
         await either(d, 'click', 'Изменить', 'Edit');
       }
       if (await d.count('button.cbody')) await d.unfold(0);

@@ -23,9 +23,9 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
 4
 API
 EN
-EN - пусто
+EN (не заполнен)
 RU
-RU - пусто
+RU (не заполнен)
 daggerheart.com
 Аккаунт: gm1@example.test
 Без ранга
@@ -92,7 +92,7 @@ Choose from items
 Consumable
 Done
 EN
-EN - empty
+EN (empty)
 Equipment
 HomebrewAlder Workshop+ New source...
 In print
@@ -109,7 +109,7 @@ Numbered list
 On screen
 Privacy
 RU
-RU - empty
+RU (empty)
 Roll
 Rule cards
 Save

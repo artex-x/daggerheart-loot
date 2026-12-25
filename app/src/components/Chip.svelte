@@ -176,6 +176,17 @@
     font-weight: 600;
   }
 
+  /* Forced colors drop the fill, so a lit pill takes the system's selection colors. */
+  @media (forced-colors: active) {
+    .chip.on,
+    .chip.neutral.on {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+  }
+
   /* off `.chip.sm` in style.css */
   .chip.sm {
     padding: 5px 11px;

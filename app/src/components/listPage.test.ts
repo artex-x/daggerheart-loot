@@ -161,7 +161,7 @@ describe('the address', () => {
         '/roll/std'
       );
       expect(screen.queryByRole('textbox', { name: 'Название списка' })).toBeNull();
-      expect(screen.queryByRole('button', { name: 'Сохранить себе' })).toBeNull();
+      expect(screen.queryByRole('button', { name: 'Сохранить в мои списки' })).toBeNull();
       expect(container.querySelector('[aria-current="page"]')).toBeNull();
       expect(document.title).toBe('Генератор лута Daggerheart');
       await new Promise((r) => setTimeout(r, 200));
@@ -208,7 +208,7 @@ describe("the list's entries read", () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Список не загрузился' })
     ).toBeInTheDocument();
-    expect(screen.getByText('Не получилось загрузить списки аккаунта.')).toBeInTheDocument();
+    expect(screen.getByText('Проверьте соединение и повторите.')).toBeInTheDocument();
     const retry = screen.getByRole('button', { name: 'Повторить' });
     expect(retry).toHaveClass('primary');
     await expectNoA11yViolations(container);
@@ -261,7 +261,7 @@ describe('the money picker', () => {
        than restored to the live app's own aria-current on the selected one
        alone - nothing measured the money picker as a special case. */
     await openA();
-    expect(screen.getByRole('button', { name: 'Как в книге' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Горстями и мешками' })).toHaveAttribute(
       'aria-pressed',
       'true'
     );
@@ -273,7 +273,7 @@ describe('the money picker', () => {
 
   it('draws only when some entry has a price', async () => {
     await openA();
-    expect(screen.getByRole('button', { name: 'Как в книге' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Горстями и мешками' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Монетами' })).toBeInTheDocument();
   });
 
@@ -296,9 +296,11 @@ describe('the money picker', () => {
     expect(
       screen.getByRole('button', { name: 'Монетами' }).querySelector('svg')
     ).not.toBeNull();
-    expect(screen.getByRole('button', { name: 'Как в книге' }).querySelector('svg')).toBeNull();
+    expect(
+      screen.getByRole('button', { name: 'Горстями и мешками' }).querySelector('svg')
+    ).toBeNull();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Как в книге' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Горстями и мешками' }));
     expect((await readList(cloud, page, A_ID))?.money).toBeUndefined();
   });
 
@@ -2066,7 +2068,7 @@ describe('an account list', () => {
     const cloud = fakeCloud(SEED, 'gm1', { offline: true });
     const { container } = openAs(cloud);
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Не получилось загрузить списки аккаунта.'
+      'Проверьте соединение и повторите.'
     );
     expect(
       screen.getByRole('heading', { level: 1, name: 'Список не загрузился' })
@@ -2248,12 +2250,22 @@ describe('homebrew entries', () => {
     });
   });
 
-  it('draws «Свой предмет» on an empty list, with no instruction sentence', async () => {
+  it('draws the plate of an empty list above «Свой предмет», with no instruction sentence', async () => {
     const { container } = open(fakeCloud(SEED, 'gm1'), '00000000-0000-4000-8000-000000000102');
     const row = await screen.findByRole('button', { name: 'Добавить свой предмет' });
     expect(row).toHaveAttribute('aria-expanded', 'false');
-    expect(container.querySelector('.empty')).toBeNull();
-    expect(container).not.toHaveTextContent(/Пока пусто/);
+    const plate = container.querySelector('.empty') as HTMLElement;
+    expect(plate).toHaveTextContent('Список пуст');
+    expect(within(plate).getByRole('link', { name: 'Открыть таблицы' })).toHaveAttribute(
+      'href',
+      '/tables'
+    );
+    expect(within(plate).getByRole('link', { name: 'Поиск' })).toHaveAttribute(
+      'href',
+      '/search'
+    );
+    expect(within(plate).getByRole('link', { name: 'Бросок' })).toBeInTheDocument();
+    expect(plate.querySelector('p:not(.title)')).toBeNull();
     await expectNoA11yViolations(container);
   });
 

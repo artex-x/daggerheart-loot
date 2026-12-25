@@ -18,6 +18,7 @@
   import PageHead from './PageHead.svelte';
   import PinItem from './PinItem.svelte';
   import RecordHost from './RecordHost.svelte';
+  import ResultSaid from './ResultSaid.svelte';
   import SearchBox from './SearchBox.svelte';
   import SelMode from './SelMode.svelte';
   import Switch from './Switch.svelte';
@@ -63,9 +64,8 @@
     own > 0 ? t.subSearch + ' ' + plural(own, t.subSearchOwn, app.lang) : t.subSearch
   );
 
-  /* Page memory only, the same as `TablesPage`'s own `q` - `docs/specs/STATE.md` is
-     explicit that what was asked on a page is not remembered. */
-  let q = $state('');
+  /* Kept for the tab, the same as `TablesPage`'s own text (docs/specs/STATE.md). */
+  const q = $derived(app.asked.get('search') ?? '');
 
   const terms = $derived(parseQuery(q));
   const statLine = $derived(statLineFor(app.lang, t));
@@ -157,12 +157,14 @@
     });
   });
 
+  const said = $derived(!terms.length ? '' : found.length ? countText : t.nothing);
+
   const searchBox = (): HTMLElement | null =>
     document.querySelector<HTMLElement>('.searchrow input[type="search"]');
 
   /* An example fills the box; the box keeps the focus. */
   async function tryExample(text: string): Promise<void> {
-    q = text;
+    app.keepAsked('search', text);
     await tick();
     searchBox()?.focus();
   }
@@ -172,7 +174,7 @@
   async function resetFromEmpty(): Promise<void> {
     const kinds = narrowed;
     if (kinds) app.resetKinds();
-    else q = '';
+    else app.keepAsked('search', '');
     await tick();
     const target = kinds
       ? ((filterToggle?.isConnected ? filterToggle : null) ??
@@ -221,6 +223,8 @@
   <PageHead {app} title={t.search} sub={intro} help={null} />
 {/if}
 
+<ResultSaid text={said} />
+
 <RecordHost {app} {index}>
   {#snippet children(openRecord)}
     {#if !index}
@@ -234,7 +238,7 @@
             label={t.searchPh}
             focus
             oninput={(v: string) => {
-              q = v;
+              app.keepAsked('search', v);
             }}
           />
         </div>
@@ -294,6 +298,7 @@
           shown={found.length}
           {band}
           open={filterOpen}
+          {said}
           onclose={() => {
             filterOpen = false;
             filterToggle?.focus();

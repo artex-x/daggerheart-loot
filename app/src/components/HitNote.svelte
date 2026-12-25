@@ -111,6 +111,13 @@
     margin-bottom: 2px;
   }
 
+  @media print {
+    .hitnote,
+    .hitnote b {
+      color: #000;
+    }
+  }
+
   .htext {
     min-width: 0;
     max-width: var(--note-measure, var(--measure-text));

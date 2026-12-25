@@ -193,7 +193,7 @@ describe('#/tables/homebrew', () => {
     expect(headings()).toEqual(['Холодное оружие']);
     expect(rowIds()).toEqual([AXE]);
     expect(router.hash()).toBe('#/tables/homebrew');
-    expect(screen.getByPlaceholderText(t.searchShort)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(t.findInTable)).toBeInTheDocument();
     expect(screen.queryByRole('switch')).toBeNull();
     expect(chips().every((a) => !a.textContent.match(/\d/))).toBe(true);
     await userEvent.click(screen.getByRole('button', { name: t.viewList }));
@@ -582,7 +582,7 @@ describe('#/tables/homebrew', () => {
       null
     );
     expect(await screen.findByText('Топор Пепла')).toBeInTheDocument();
-    const box = screen.getByPlaceholderText(t.searchShort);
+    const box = screen.getByPlaceholderText(t.findInTable);
     await userEvent.type(box, 'Пепла');
     expect(rowIds()).toEqual([AXE]);
     await userEvent.clear(box);

@@ -29,8 +29,8 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
           button "Предмет" [pressed=true]
           button "Расходник" [pressed=false]
           button "Снаряжение" [pressed=false]
-        button "RU - пусто" [pressed=true]
-        button "EN - пусто" [pressed=false]
+        button "RU (не заполнен)" [pressed=true]
+        button "EN (не заполнен)" [pressed=false]
         StaticText "Название"
         textbox "Название" [multiline=false readonly=false required=true]
         StaticText "Описание"
@@ -82,9 +82,9 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
 4
 API
 EN
-EN - пусто
+EN (не заполнен)
 RU
-RU - пусто
+RU (не заполнен)
 daggerheart.com
 Аккаунт: gm1@example.test
 Без ранга
@@ -145,8 +145,8 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
           button "Item" [pressed=true]
           button "Consumable" [pressed=false]
           button "Equipment" [pressed=false]
-        button "RU - empty" [pressed=true]
-        button "EN - empty" [pressed=false]
+        button "RU (empty)" [pressed=true]
+        button "EN (empty)" [pressed=false]
         StaticText "Name"
         textbox "Name" [multiline=false readonly=false required=true]
         StaticText "Description"
@@ -207,7 +207,7 @@ Choose from items
 Consumable
 Create
 EN
-EN - empty
+EN (empty)
 Equipment
 In print
 Install as an app
@@ -223,7 +223,7 @@ Numbered list
 On screen
 Privacy
 RU
-RU - empty
+RU (empty)
 Roll
 Rule cards
 Save

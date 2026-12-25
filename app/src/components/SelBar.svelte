@@ -205,7 +205,7 @@
             size="sm"
             onclick={() => {
               answer(false);
-            }}>{t.notifyNever}</Button
+            }}>{t.notifyNo}</Button
           >
           <label><input type="checkbox" bind:checked={remember} />{t.notifyRemember}</label>
         </div>

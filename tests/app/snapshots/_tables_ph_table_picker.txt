@@ -106,6 +106,7 @@ daggerheart.com
 Дополнения
 Закрыть
 ИИ-ассистенты
+К результатам
 К содержимому
 Конфиденциальность
 Легендарная Винтовка с ПрицеломОсновное оружиеРанг 4 · Физическо... [namelen=221 namehash=268b3a3f]
@@ -336,6 +337,7 @@ Search by name or description...
 Select
 Sign in
 Skip to content
+Skip to results
 Supplements
 Table: Pistolheart
 Tables

@@ -318,11 +318,11 @@ describe('the sent line and the decision', () => {
     expect(lineOf(s)).toBeNull();
     await s.send('tok', TWO);
     expect(lineOf(s)).toBe(
-      'Запрос (2 позиции · 4 шт.) ждёт ответа владельца до 30 дней; когда владелец его откроет - не больше часа. Если владелец его примет, взятое спишут из этого списка.'
+      'Отправлено: 2 позиции · 4 шт. Владелец подтвердит, и предметы уйдут из списка.'
     );
     expect(lineOf(s, [{ item: 'ci1', qty: 1 }])).toBeNull();
     expect(s.lineFor('tok', TWO)?.(dict('en'), 'en')).toBe(
-      "The request (2 items · 4 pcs) waits up to 30 days for the owner's answer; once the owner opens it, no more than an hour. If the owner applies it, what you took comes off this list."
+      'Sent: 2 items · 4 pcs. The owner confirms, then the items leave the list.'
     );
     s.dismiss();
     expect(lineOf(s)).toBeNull();
@@ -354,7 +354,7 @@ describe('the sent line and the decision', () => {
     said.length = 0;
     s.decided({ id: 'someone-else', status: 'applied', partial: false });
     expect(said).toEqual([]);
-    expect(lineOf(s)).toContain('ждёт ответа');
+    expect(lineOf(s)).toContain('Владелец подтвердит');
   });
 
   it('says the applied and the partial texts', async () => {
@@ -419,7 +419,7 @@ describe('the sent line and the decision', () => {
     await s.send('tok', TWO);
     s.decided({ id: 'id-1', status: 'declined', partial: false });
     await s.send('tok', ONE);
-    expect(lineOf(s, ONE)).toContain('ждёт ответа');
+    expect(lineOf(s, ONE)).toContain('Владелец подтвердит');
   });
 });
 

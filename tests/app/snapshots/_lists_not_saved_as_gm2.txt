@@ -1,6 +1,6 @@
 # #/lists ~ not saved as gm2
 # route: #/lists
-# why: a create with no network: the new card first, and the count line ends «· Не сохранено» in the danger color and «Повторить»
+# why: a create with no network, then back on the index: the new card first, and the count line ends «· Не сохранено» in the danger color and «Повторить»
 # as: gm2
 
 ## ru :: tree
@@ -17,10 +17,10 @@ RootWebArea "Мои списки - Генератор лута Daggerheart" [url
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
-  main ""
+  main "" [focused=true]
     heading "Мои списки" [level=1]
     button "Открывать при запуске" [pressed=false]
-    button "Новый список" [expanded=false focused=true]
+    button "Новый список" [expanded=false]
     status ""
       StaticText "Не сохранено"
     StaticText "2 списка из 50"
@@ -89,10 +89,10 @@ RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists?as=gm2]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
-  main ""
+  main "" [focused=true]
     heading "My lists" [level=1]
     button "Open on start" [pressed=false]
-    button "New list" [expanded=false focused=true]
+    button "New list" [expanded=false]
     status ""
       StaticText "Not saved"
     StaticText "2 lists of 50"

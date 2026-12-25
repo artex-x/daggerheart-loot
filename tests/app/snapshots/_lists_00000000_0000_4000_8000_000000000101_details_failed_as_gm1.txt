@@ -21,7 +21,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
   main ""
     heading "Список не загрузился" [level=1]
     alert ""
-      StaticText "Не получилось загрузить списки аккаунта."
+      StaticText "Проверьте соединение и повторите."
     button "Повторить"
   contentinfo ""
     navigation "Страницы сайта"
@@ -67,7 +67,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
   main ""
     heading "The list did not load" [level=1]
     alert ""
-      StaticText "Could not load the lists in your account."
+      StaticText "Check your connection and retry."
     button "Retry"
   contentinfo ""
     navigation "Site pages"

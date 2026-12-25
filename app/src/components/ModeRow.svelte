@@ -191,6 +191,15 @@
     font-weight: 650;
   }
 
+  @media (forced-colors: active) {
+    .mode.on {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+  }
+
   /* The label keeps the width of its lit weight, so a lit pill does not move its neighbors
      (DESIGN.md, "Sibling pills"). */
   .pl {

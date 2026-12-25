@@ -488,6 +488,7 @@
     }
     rowKey = pair.key;
     ids = store.newIds();
+    app.newItemMade();
     settled(pair.id, 1, content, written, true);
     app.replace(homebrewItemHash(pair.key));
   }

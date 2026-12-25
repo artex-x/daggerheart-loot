@@ -26,6 +26,7 @@ RootWebArea "Склад - Генератор лута Daggerheart" [url=/lists/0
     button "Заметки" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     status ""
+    status ""
     searchbox "Поиск по названию или описанию..."
     button "Фильтры" [expanded=false]
     button "Выбрать"
@@ -110,6 +111,7 @@ RootWebArea "Склад - Daggerheart Loot Generator" [url=/en/lists/00000000-00
     StaticText " · "
     button "Notes" [expanded=false]
     button "More" [expanded=false haspopup=menu]
+    status ""
     status ""
     searchbox "Search by name or description..."
     button "Filters" [expanded=false]

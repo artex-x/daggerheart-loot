@@ -34,9 +34,11 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
         StaticText "0"
     button "Открывать при запуске" [pressed=false]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
+    status ""
     button "Новый комплект"
     StaticText "1 комплект · 1 карта из 100"
     button "Импорт из файла" [expanded=false]
+    status ""
     button "Сон под звёздами" [expanded=true]
     StaticText "2 предмета"
     button "Изменить"
@@ -123,9 +125,11 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets/hb_st
         StaticText "0"
     button "Open on start" [pressed=false]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
+    status ""
     button "New set"
     StaticText "1 set · 1 card of 100"
     button "Import from file" [expanded=false]
+    status ""
     button "Sleep Under the Stars" [expanded=true]
     StaticText "2 items"
     button "Edit"

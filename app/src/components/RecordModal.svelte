@@ -60,8 +60,10 @@
     dialog.showModal();
     dialog.querySelector<HTMLElement>('.dlg-x')?.focus();
     app.dialogOpen = true;
+    const release = app.env.router.layer(() => dialog?.close());
     return () => {
       app.dialogOpen = false;
+      release();
     };
   });
 

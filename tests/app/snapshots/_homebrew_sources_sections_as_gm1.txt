@@ -34,9 +34,11 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
         StaticText "1"
     button "Открывать при запуске" [pressed=false]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
+    status ""
     button "Новый источник"
     StaticText "1 источник из 20"
     button "Импорт из файла" [expanded=false]
+    status ""
     link "Мастерская Ольхи" [url=/tables/homebrew/f_src-hb_alderworkshopaaa]
     ... StaticText x7 of 11 same-shape siblings elided
     button "Разделы" [expanded=true]
@@ -121,9 +123,11 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sources?as
         StaticText "1"
     button "Open on start" [pressed=false]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
+    status ""
     button "New source"
     StaticText "1 source of 20"
     button "Import from file" [expanded=false]
+    status ""
     link "Alder Workshop" [url=/en/tables/homebrew/f_src-hb_alderworkshopaaa]
     ... StaticText x7 of 11 same-shape siblings elided
     button "Sections" [expanded=true]

@@ -1,6 +1,6 @@
 # #/lists/00000000-0000-4000-8000-000000000102 as gm1
 # route: #/lists/00000000-0000-4000-8000-000000000102
-# why: «Пустой список»: «0 позиций из 100 · Сохранено» and no instruction sentence (DESIGN.md, "The Clarity Rule"), then the row «Добавить свой предмет» folded
+# why: «Пустой список»: «0 позиций из 100 · Сохранено» the plate «Список пуст» with «Открыть таблицы», «Поиск» and «Бросок», then the row «Добавить свой предмет» folded
 # as: gm1
 
 ## ru :: tree
@@ -26,6 +26,10 @@ RootWebArea "Пустой список - Генератор лута Daggerheart
     button "Ещё" [expanded=false haspopup=menu]
     button "Заметки" [expanded=false]
     status ""
+    StaticText "Список пуст"
+    link "Открыть таблицы" [url=/tables]
+    link "Поиск" [url=/search]
+    link "Бросок" [url=/roll/std]
     button "Добавить свой предмет" [expanded=false]
     status ""
     status ""
@@ -54,6 +58,7 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Название списка
+Открыть таблицы
 Поделиться
 Поиск
 Таблицы
@@ -83,6 +88,10 @@ RootWebArea "Пустой список - Daggerheart Loot Generator" [url=/en/li
     button "More" [expanded=false haspopup=menu]
     button "Notes" [expanded=false]
     status ""
+    StaticText "The list is empty"
+    link "Open the tables" [url=/en/tables]
+    link "Search" [url=/en/search]
+    link "Roll" [url=/en/roll/std]
     button "Add your own item" [expanded=false]
     status ""
     status ""
@@ -107,6 +116,7 @@ List name
 LootDaggerheart
 More
 Notes
+Open the tables
 Privacy
 RU
 Roll

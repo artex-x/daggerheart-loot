@@ -482,14 +482,8 @@ describe('signed in as gm2', () => {
     expect(screen.getByRole('group', { name: 'Default table view' })).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Print color' })).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Card size' })).toBeInTheDocument();
-    const notify = screen.getByLabelText<HTMLSelectElement>(
-      "When I take from someone else's list"
-    );
-    expect([...notify.options].map((o) => o.textContent)).toEqual([
-      'Ask',
-      'Notify the owner',
-      "Don't notify"
-    ]);
+    const notify = screen.getByLabelText<HTMLSelectElement>('Tell list owners what I take');
+    expect([...notify.options].map((o) => o.textContent)).toEqual(['Ask', 'Always', 'Never']);
     expect(notify).not.toHaveAttribute('aria-describedby');
     expect(within(rows()[0]!).getByText('Current')).toBeInTheDocument();
     expect(screen.getByText('Your lists and items in one ZIP archive.')).toBeInTheDocument();
@@ -602,12 +596,12 @@ describe('the Display section', () => {
     for (const g of ['Язык', 'Вид таблиц по умолчанию', 'Цвет печати', 'Размер карты']) {
       expect(d.getByRole('group', { name: g })).toHaveClass('neutral');
     }
-    const notify = d.getByLabelText<HTMLSelectElement>('Когда беру из чужого списка');
+    const notify = d.getByLabelText<HTMLSelectElement>('Сообщать владельцу, что я беру');
     expect(notify.selectedOptions[0]?.textContent).toBe('Спрашивать');
     expect([...notify.options].map((o) => o.textContent)).toEqual([
       'Спрашивать',
-      'Сообщать владельцу',
-      'Не сообщать'
+      'Всегда',
+      'Никогда'
     ]);
     expect(notify).not.toHaveAttribute('aria-describedby');
     expect(d.queryByRole('checkbox')).toBeNull();
@@ -736,7 +730,7 @@ describe('the Display section', () => {
       const select = d.getByLabelText<HTMLSelectElement>('Раздел при запуске');
       await userEvent.selectOptions(select, 'Поиск');
       expect(setHome).toHaveBeenCalledWith('#/search');
-      expect(await screen.findByRole('alert')).toHaveTextContent(/Не удалось сохранить/);
+      expect(await screen.findByRole('alert')).toHaveTextContent(/Не сохранено/);
       expect(select.value).toBe('#/roll/std');
     } finally {
       setHome.mockRestore();
@@ -766,9 +760,9 @@ describe('the Display section', () => {
     expect(select).toBeEnabled();
     await userEvent.selectOptions(select, 'Поиск');
     expect(storage.get(HOME_KEY)).toBe('#/search');
-    const notify = d.getByLabelText<HTMLSelectElement>('Когда беру из чужого списка');
+    const notify = d.getByLabelText<HTMLSelectElement>('Сообщать владельцу, что я беру');
     await userEvent.selectOptions(notify, 'never');
-    expect(notify.selectedOptions[0]?.textContent).toBe('Не сообщать');
+    expect(notify.selectedOptions[0]?.textContent).toBe('Никогда');
     await waitFor(async () => {
       const read = await cloud.prefs.load();
       expect(read.ok && read.prefs?.notifyGm).toBe('never');

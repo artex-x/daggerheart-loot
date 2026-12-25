@@ -1293,7 +1293,7 @@ const STATES = [
     why: 'the grid view with «меч» typed: the tiles whose names hold the word, the word marked',
     enter: async (d) => {
       await d.click('Сетка');
-      await d.type('Поиск', 'меч');
+      await d.type('Найти в таблице', 'меч');
     }
   },
   {
@@ -1962,7 +1962,7 @@ const STATES = [
     id: '#/lists ~ created as gm2',
     route: '#/lists',
     as: 'gm2',
-    why: 'the new account list first, «0 позиций · изменён только что», the field closed, the focus on «Новый список», the toast',
+    why: '«Создать» on the index opens the new list: «0 позиций из 100», the plate «Список пуст» and the toast',
     enter: async (d) => {
       await waitCards(d);
       await createList(d, 'Тайник');
@@ -1974,7 +1974,7 @@ const STATES = [
     id: '#/lists ~ not saved as gm2',
     route: '#/lists',
     as: 'gm2',
-    why: 'a create with no network: the new card first, and the count line ends «· Не сохранено» in the danger color and «Повторить»',
+    why: 'a create with no network, then back on the index: the new card first, and the count line ends «· Не сохранено» in the danger color and «Повторить»',
     enter: async (d) => {
       for (let i = 0; i < 40 && !(await d.text()).includes('1 список из 50'); i++)
         await d.settle();
@@ -1983,6 +1983,8 @@ const STATES = [
       /* A hidden tab sends the buffer at once, and it fails; the index draws no
          `[data-saving]` for `writesSettled()` to wait on. */
       await d.hidden();
+      /* The create opened the new list; the index is the page under test. */
+      await d.go('#/lists');
       for (let i = 0; i < 40 && !(await d.text()).includes('Не сохранено'); i++)
         await d.settle();
     },
@@ -2253,7 +2255,7 @@ const STATES = [
     id: EMPTY_LIST + ' as gm1',
     route: EMPTY_LIST,
     as: 'gm1',
-    why: '«Пустой список»: «0 позиций из 100 · Сохранено» and no instruction sentence (DESIGN.md, "The Clarity Rule"), then the row «Добавить свой предмет» folded'
+    why: '«Пустой список»: «0 позиций из 100 · Сохранено» the plate «Список пуст» with «Открыть таблицы», «Поиск» and «Бросок», then the row «Добавить свой предмет» folded'
   },
   {
     id: GM2_LIST + ' as gm2',
@@ -2619,7 +2621,7 @@ const STATES = [
     id: LIST_A + ' ~ noted as gm4',
     route: '#/lists',
     as: 'gm4',
-    why: 'the price switch «Цены:» with «Как в книге» pressed and «Например: 7 мешков 5 горстей», the list notes read-only with «Изменить», row 2 priced and noted: both notes read-only in its row, «Заметка, заполнена», has-note',
+    why: 'the price switch «Цены:» with «Горстями и мешками» pressed and «Например: 7 мешков 5 горстей», the list notes read-only with «Изменить», row 2 priced and noted: both notes read-only in its row, «Заметка, заполнена», has-note',
     enter: async (d) => {
       await onAccount(d, NOTED_SPECS);
     }
@@ -3150,7 +3152,7 @@ const STATES = [
   {
     id: '#/s/player-token-1',
     route: '#/s/player-token-1',
-    why: "the players' view signed out: «Лавка кузнеца», the sub, «Обновлено 3 дня назад», «Сохранить себе», the players' list note, nine rows, no GM note, no 26 October line"
+    why: "the players' view signed out: «Лавка кузнеца», the sub, «Обновлено 3 дня назад», «Сохранить в мои списки», the players' list note, nine rows, no GM note, no 26 October line"
   },
   {
     id: '#/s/gm-token-1',
@@ -3167,7 +3169,7 @@ const STATES = [
     id: '#/s/gm-token-1 as gm2',
     route: '#/s/gm-token-1',
     as: 'gm2',
-    why: 'another user on the GM link: read-only, the GM notes, «Сохранить себе», no own line'
+    why: 'another user on the GM link: read-only, the GM notes, «Сохранить в мои списки», no own line'
   },
   {
     id: '#/s/player-token-1 ~ updated live',
@@ -3214,9 +3216,9 @@ const STATES = [
   {
     id: '#/s/player-token-1 ~ saved',
     route: '#/s/player-token-1',
-    why: 'signed out, after «Сохранить себе»: the button pressed and the sign-in prompt under it',
+    why: 'signed out, after «Сохранить в мои списки»: the button pressed and the sign-in prompt under it',
     enter: async (d) => {
-      await d.click('Сохранить себе');
+      await d.click('Сохранить в мои списки');
     }
   },
   {
@@ -3320,7 +3322,7 @@ const STATES = [
   {
     id: '#/s/player-token-1 ~ sent',
     route: '#/s/player-token-1',
-    why: 'signed out, ci1 and cc1 ticked and «Отправить запрос владельцу» pressed: both ticks and both take lines kept, «Запрос отправлен» disabled last in the bar, the muted line under the actions «Запрос (2 позиции · 7 шт.) ждёт ответа владельца до 30 дней; когда владелец его откроет - не больше часа. Если владелец его примет, взятое спишут из этого списка.», the toast «Запрос отправлен владельцу списка.»',
+    why: 'signed out, ci1 and cc1 ticked and «Отправить запрос владельцу» pressed: both ticks and both take lines kept, «Запрос отправлен» disabled last in the bar, the muted line under the actions «Отправлено: 2 позиции · 7 шт. Владелец подтвердит, и предметы уйдут из списка.», the toast «Запрос отправлен владельцу списка.»',
     enter: async (d) => {
       await d.tick('Первоклассный Спальный Мешок');
       await d.tick('Зелье Быстрого Шага');
@@ -3433,9 +3435,9 @@ const STATES = [
     id: '#/s/gm-token-1 ~ saved as gm2',
     route: '#/s/gm-token-1',
     as: 'gm2',
-    why: 'signed in, after «Сохранить себе»: the copy at #/lists/<uuid(5000)> with both GM notes, «Поделиться», the toast «Список «Лавка кузнеца» создан»',
+    why: 'signed in, after «Сохранить в мои списки»: the copy at #/lists/<uuid(5000)> with both GM notes, «Поделиться», the toast «Копия списка «Лавка кузнеца» сохранена в «Мои списки»»',
     enter: async (d) => {
-      await d.click('Сохранить себе');
+      await d.click('Сохранить в мои списки');
     },
     /* a 4000ms toast; arrived at afresh per language - see this file's header */
     timed: true
@@ -5183,9 +5185,9 @@ const STATES = [
     why: 'a new card named «Alder Brand» in English and given a Russian text, then «Создать карту»: the form switched to «EN», «Карта правил «Alder Brand» уже есть.» under the name, nothing made',
     enter: async (d) => {
       await d.press('Новая карта правил');
-      await d.click('EN - пусто');
+      await d.click('EN (не заполнен)');
       await d.type('Название карты', 'Alder Brand');
-      await d.click('RU - пусто');
+      await d.click('RU (не заполнен)');
       await d.type('Текст карты', 'Цель горит.');
       await d.press('Создать карту');
     }

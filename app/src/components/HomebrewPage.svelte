@@ -24,6 +24,7 @@
   import PickerRow from './PickerRow.svelte';
   import Panel from './Panel.svelte';
   import PinItem from './PinItem.svelte';
+  import ResultSaid from './ResultSaid.svelte';
   import SearchBox from './SearchBox.svelte';
   import SelMode from './SelMode.svelte';
   import SignInPrompt from './SignInPrompt.svelte';
@@ -73,11 +74,11 @@
   const ready = $derived(!!app.user && store.status === 'ready');
 
   /* The Items tab's filter: the picked values are the address (`#/homebrew/f_...`); the
-     query and the sheet are page memory, empty each time the tab opens. A segment this page
+     query is kept for the tab, the sheet is page memory, closed each time the tab opens. A segment this page
      did not write (a filter address, Back, «Предметы» pressed) opens the sheet, as on the
      tables and shared pages (docs/specs/ROUTES.md, "Homebrew"; docs/specs/STATE.md). */
   const HB_GROUPS = groupsFor('homebrew');
-  let findQ = $state('');
+  const findQ = $derived(app.asked.get('homebrew/items') ?? '');
   let filterOpen = $state(false);
   let seenSeg = $state('');
   /* Whether the search box and the filter are drawn: from the eighth item or a value in
@@ -90,7 +91,6 @@
     const on = tab;
     untrack(() => {
       if (on !== 'items') {
-        findQ = '';
         filterOpen = false;
         seenSeg = '';
         finding = false;
@@ -121,7 +121,9 @@
     if (
       tab === 'items' &&
       !finding &&
-      (store.records.length >= LIST_SEARCH_AT || chosenCount(inForce, HB_GROUPS) > 0)
+      (store.records.length >= LIST_SEARCH_AT ||
+        findQ !== '' ||
+        chosenCount(inForce, HB_GROUPS) > 0)
     )
       finding = true;
   });
@@ -251,6 +253,10 @@
   });
   const hide = $derived(hiddenTags('homebrew', inForce, false));
 
+  const said = $derived(
+    tab !== 'items' || !narrowed ? '' : drawn.length ? shownText : t.nothing
+  );
+
   /* «Импорт из файла»: the toggle, and the panel's component once its chunk loaded. */
   type ImportView = typeof HomebrewImport;
   let importing = $state(false);
@@ -367,6 +373,8 @@
   />
 {/if}
 
+<ResultSaid text={said} />
+
 {#if app.user === null}
   <SignInPrompt {app} lead={t.hbSignIn} after={{ hash: app.hash }} />
 {:else if app.user}
@@ -425,7 +433,7 @@
                     placeholder={t.searchShort}
                     label={t.hbFindOwn}
                     oninput={(v: string) => {
-                      findQ = v;
+                      app.keepAsked('homebrew/items', v);
                     }}
                   />
                 </div>
@@ -478,6 +486,7 @@
                 shown={drawn.length}
                 {band}
                 open={filterOpen}
+                {said}
                 onclose={() => {
                   filterOpen = false;
                   filterToggle?.focus();

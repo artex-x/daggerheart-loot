@@ -12,6 +12,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     button "Все" [pressed=true]
     button "Предметы" [pressed=false]
     button "Снаряжение" [pressed=false]
+    status ""
     button "Сбросить" [disabled=true]
     button "Показать 39"
     status ""
@@ -92,6 +93,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
     button "All" [pressed=true]
     button "Items" [pressed=false]
     button "Equipment" [pressed=false]
+    status ""
     button "Reset" [disabled=true]
     button "Show 39"
     status ""

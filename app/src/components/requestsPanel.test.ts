@@ -482,7 +482,7 @@ describe('the requests panel', () => {
       );
     });
     expect(cells(p.querySelector('.req')!)).toEqual(['Bedroll', '2', '1', '1', '150 gp']);
-    expect(within(p).getByRole('button', { name: 'Apply' })).toBeInTheDocument();
+    expect(within(p).getByRole('button', { name: 'Accept' })).toBeInTheDocument();
     expect(within(p).getByRole('button', { name: 'Decline' })).toBeInTheDocument();
     await expectNoA11yViolations(container);
   });

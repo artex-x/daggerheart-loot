@@ -686,6 +686,7 @@ const COVERED: Record<string, string> = {
   'ImportFileRow.svelte': 'importFileRow.test.ts, the row with both links',
   'ImportLines.svelte':
     "importPanel.test.ts's grouped report and refusals, and homebrewImport.test.ts's refused file",
+  'ResultSaid.svelte': 'resultSaid.test.ts, and every page test with a search box',
   'RollPanel.svelte': 'roll.test.ts, and the pressed states above',
   'PrintCard.svelte': "printPage.test.ts's axe cases of both layouts and sizes",
   'PrintPage.svelte': "printPage.test.ts's axe cases of the sheet and its states",

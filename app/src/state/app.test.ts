@@ -118,6 +118,7 @@ function quirkyRouter(start: string): RouterPort & { fire: (h: string) => void }
     },
     base: () => 'https://example.test/',
     canGoBack: () => true,
+    layer: () => () => undefined,
     back() {
       /* Unused by this suite's one test. */
     },
@@ -2642,7 +2643,7 @@ describe('account lists', () => {
       note: 'Открыта с рассвета до заката.'
     });
     expect(app.cloudLists?.get('00000000-0000-4000-8000-000000005000')?.hnote).toBeUndefined();
-    expect(app.toast?.msg).toBe('Список «Лавка кузнеца» создан');
+    expect(app.toast?.msg).toBe('Копия списка «Лавка кузнеца» сохранена в «Мои списки»');
     expect(app.cloning).toBe(false);
     app.stop();
   });
@@ -6254,5 +6255,113 @@ describe('the 45 s re-read of a hidden tab', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe('the text and the roll kept for the tab', () => {
+  const flush = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
+
+  function kept(app: AppState): void {
+    for (const key of [
+      'search',
+      'share/token',
+      'tables/core_item',
+      'list/1',
+      'lists',
+      'homebrew/items',
+      'tables/homebrew'
+    ]) {
+      app.keepAsked(key, 'топор');
+    }
+    app.rolls.catalog = {
+      mode: 'any',
+      n: 2,
+      counts: { weapon: 1, secondary: 1, armor: 1, item: 1, consumable: 1 },
+      tiers: [],
+      books: [],
+      frames: [],
+      own: true,
+      results: ['ci1', 'hb_emberaxeaaaaaaaa']
+    };
+  }
+
+  const LEFT = ['search', 'share/token', 'tables/core_item'];
+
+  it('drops an empty text', () => {
+    const app = new AppState(at('#/search'));
+    app.keepAsked('search', 'топор');
+    app.keepAsked('search', '');
+    expect(app.asked.has('search')).toBe(false);
+  });
+
+  it("forgets the reader's own pages and items when the session ends", async () => {
+    const cloud = fakeCloud(SEED, 'gm1');
+    const app = new AppState(at('#/roll/std', { cloud }));
+    app.start();
+    await flush();
+    kept(app);
+    await cloud.auth.signOut();
+    expect([...app.asked.keys()]).toEqual(LEFT);
+    expect(app.rolls.catalog).toMatchObject({ own: false, results: ['ci1'] });
+    app.stop();
+  });
+
+  it('forgets them when another user signs in', async () => {
+    const cloud = fakeCloud(SEED, 'gm1');
+    let change: (s: Session | null) => void = () => undefined;
+    cloud.auth.onChange = (fn) => {
+      change = fn;
+      return () => undefined;
+    };
+    const app = new AppState(at('#/roll/std', { cloud }));
+    app.start();
+    await flush();
+    kept(app);
+    change({ userId: 'other', email: 'other@example.test', provider: 'google' });
+    expect([...app.asked.keys()]).toEqual(LEFT);
+    app.stop();
+  });
+
+  it('drops the text that would hide the row an address names', () => {
+    const app = new AppState(at('#/roll/std'));
+    app.start();
+    app.keepAsked('tables/core_item', 'топор');
+    app.go('#/tables/core_item');
+    expect(app.asked.get('tables/core_item'), 'a plain address keeps it').toBe('топор');
+    app.go('#/tables/core_item/ci1');
+    expect(app.asked.has('tables/core_item')).toBe(false);
+    app.keepAsked('tables/eq_weapon', 'топор');
+    app.replace('#/tables/eq_weapon/f_tier-1');
+    expect(app.asked.get('tables/eq_weapon'), 'a rewrite keeps it').toBe('топор');
+    app.go('#/roll/std');
+    app.go('#/tables/eq_weapon/f_tier-1');
+    expect(app.asked.has('tables/eq_weapon')).toBe(false);
+    app.stop();
+  });
+
+  it('keeps the text across a source chip of the own items table', () => {
+    const app = new AppState(at('#/roll/std'));
+    app.start();
+    app.go('#/tables/homebrew');
+    app.keepAsked('tables/homebrew', 'топор');
+    app.go('#/tables/homebrew/f_src-hb');
+    expect(app.asked.get('tables/homebrew'), 'a chip is a filter change').toBe('топор');
+    app.go('#/roll/std');
+    app.go('#/tables/homebrew/f_src-hb');
+    expect(app.asked.has('tables/homebrew'), 'a link from another page drops it').toBe(false);
+    app.stop();
+  });
+
+  it('keeps the text on a Back to an address that names a row', () => {
+    const router = memoryRouter('#/roll/std');
+    const app = new AppState(fakeEnv({ router }));
+    app.start();
+    app.go('#/tables/core_item/ci1');
+    app.keepAsked('tables/core_item', 'топор');
+    app.go('#/roll/std');
+    router.back();
+    expect(app.route).toMatchObject({ kind: 'tables', table: 'core_item' });
+    expect(app.asked.get('tables/core_item')).toBe('топор');
+    app.stop();
   });
 });

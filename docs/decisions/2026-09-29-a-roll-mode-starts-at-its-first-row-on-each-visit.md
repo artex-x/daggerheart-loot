@@ -1,5 +1,6 @@
 # 2026-09-29 - A roll mode starts at its first row on each visit; no number crosses tabs
 
+- Superseded by "A search and a roll stay in tab memory until a reload" (2026-12-24).
 - Task: `persist-4b-requests-polish` (planner, 2026-09-29, on the owner's bug report; the owner waived the review).
 - Decision: Wondrous, Dread and The Dragon's Vault share one branch of
   `App.svelte`; the `RollPanel` there is keyed on the section, so each

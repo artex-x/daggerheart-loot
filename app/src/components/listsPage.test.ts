@@ -20,7 +20,7 @@ import {
   memoryStorage,
   noData
 } from '../ports/index.js';
-import type { CloudPort, Env } from '../ports/index.js';
+import type { CloudPort, Env, MemoryRouter } from '../ports/index.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
 import { DAY, listOf, manyLists, seedWith, TWO_LISTS } from '../test/seed.js';
 import type { Loot } from '../lib/data.js';
@@ -275,10 +275,11 @@ describe('the name filter', () => {
   });
 
   it('clears the query on a create and shows the new card first', async () => {
-    const { container } = await openIndex(manyAccount(8));
+    const { container, router } = await openIndex(manyAccount(8));
     await userEvent.type(findBox(), 'zzz');
     await userEvent.type(await openField(), 'Тайник');
     await userEvent.click(screen.getByRole('button', { name: 'Создать' }));
+    await backToIndex(router);
 
     expect(findBox()).toHaveValue('');
     expect(cardNames(container)[0]).toBe('Тайник');
@@ -286,9 +287,16 @@ describe('the name filter', () => {
   });
 });
 
+/** A create opens the new list: Back returns to the index. */
+async function backToIndex(router: MemoryRouter): Promise<void> {
+  expect(router.hash()).toMatch(/^#\/lists\/./);
+  router.back();
+  await screen.findByRole('button', { name: 'Новый список' });
+}
+
 describe('«Новый список»', () => {
-  it('opens the field in place with its label, the focus inside, and Enter creates', async () => {
-    const { container } = await openIndex(TWO_LISTS);
+  it('opens the field in place with its label, the focus inside, and Enter creates and opens', async () => {
+    const { container, router } = await openIndex(TWO_LISTS);
     expect(screen.queryByRole('textbox', { name: 'Название списка' })).toBeNull();
     expect(primary()).toHaveAttribute('aria-expanded', 'false');
     const field = await openField();
@@ -298,12 +306,10 @@ describe('«Новый список»', () => {
     expect(screen.getByText('Название списка').tagName).toBe('LABEL');
     await expectNoA11yViolations(container);
     await userEvent.type(field, 'Тайник{Enter}');
-    expect(cardNames(container)[0]).toBe('Тайник');
     expect(screen.getByText('Список «Тайник» создан')).toBeInTheDocument();
+    await backToIndex(router);
+    expect(cardNames(container)[0]).toBe('Тайник');
     expect(screen.queryByRole('textbox', { name: 'Название списка' })).toBeNull();
-    await waitFor(() => {
-      expect(primary()).toHaveFocus();
-    });
   });
 
   it('discards on «Отмена» and on Escape, and the focus returns to the primary', async () => {
@@ -424,9 +430,10 @@ describe('«Показать ещё»', () => {
   });
 
   it('puts a card created on a folded page first, and the button counts one more', async () => {
-    const { container } = await openIndex(manyAccount(30), 200);
+    const { container, router } = await openIndex(manyAccount(30), 200);
     await userEvent.type(await openField(), 'Тайник');
     await userEvent.click(screen.getByRole('button', { name: 'Создать' }));
+    await backToIndex(router);
     expect(cardNames(container)[0]).toBe('Тайник');
     expect(container.querySelectorAll('.listcard')).toHaveLength(24);
     expect(more(7)).toBeInTheDocument();
@@ -630,10 +637,11 @@ describe('with sign-in configured', () => {
   it('creates an account list, first on the page', async () => {
     const cloud = fakeCloud(SEED, 'gm2');
     const page = fakePage();
-    const { container } = withCloud(cloud, { page });
+    const { container, router } = withCloud(cloud, { page });
     await screen.findByText('Список второго ГМа');
     await userEvent.type(await openField(), 'Тайник');
     await userEvent.click(screen.getByRole('button', { name: 'Создать' }));
+    await backToIndex(router);
     expect(cardNames(container)).toEqual(['Тайник', 'Список второго ГМа']);
     expect(screen.getByText('Список «Тайник» создан')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Тайник/ })).toHaveAttribute(
@@ -712,12 +720,13 @@ describe('with sign-in configured', () => {
   it('shows «Не сохранено» and «Повторить» in the count line after a create that cannot be sent', async () => {
     const cloud = fakeCloud(SEED, 'gm2');
     const page = fakePage();
-    const { container } = withCloud(cloud, { page });
+    const { container, router } = withCloud(cloud, { page });
     await screen.findByText('Список второго ГМа');
     expect(countText(container)).toBe('1 список из 50');
     cloud.setOffline(true);
     await userEvent.type(await openField(), 'Тайник');
     await userEvent.click(screen.getByRole('button', { name: 'Создать' }));
+    await backToIndex(router);
     page.fireHidden();
     await waitFor(() => {
       expect(countText(container)).toBe('2 списка из 50 · Не сохраненоПовторить');
@@ -742,11 +751,12 @@ describe('with sign-in configured', () => {
   it('keeps the focus on «Повторить» when the retry fails again', async () => {
     const cloud = fakeCloud(SEED, 'gm2');
     const page = fakePage();
-    const { container } = withCloud(cloud, { page });
+    const { container, router } = withCloud(cloud, { page });
     await screen.findByText('Список второго ГМа');
     cloud.setOffline(true);
     await userEvent.type(await openField(), 'Тайник');
     await userEvent.click(screen.getByRole('button', { name: 'Создать' }));
+    await backToIndex(router);
     page.fireHidden();
     await waitFor(() => {
       expect(countText(container)).toContain('Не сохранено');

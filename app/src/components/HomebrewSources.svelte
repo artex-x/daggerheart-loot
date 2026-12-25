@@ -18,6 +18,7 @@
   import Icon from './Icon.svelte';
   import MoreMenu from './MoreMenu.svelte';
   import NameField from './NameField.svelte';
+  import ResultSaid from './ResultSaid.svelte';
   import SearchBox from './SearchBox.svelte';
   import { limitText } from '../lib/cloudLists.js';
   import { ROW_FOLD_AT, foldRows } from '../lib/folds.js';
@@ -58,7 +59,7 @@
   /* The sources whose sections' fold is open: page memory. */
   const sectOpen = new SvelteSet<string>();
   let newSource = $state<HTMLButtonElement | undefined>(undefined);
-  let findQ = $state('');
+  const findQ = $derived(app.asked.get('homebrew/sources') ?? '');
 
   const named = (v: { en?: string; ru?: string }): string =>
     (lang === 'ru' ? v.ru || v.en : v.en || v.ru) ?? '';
@@ -289,11 +290,18 @@
         value={findQ}
         placeholder={t.hbFindSources}
         oninput={(v: string) => {
-          findQ = v;
+          app.keepAsked('homebrew/sources', v);
         }}
       />
     </div>
   {/if}
+  <ResultSaid
+    text={!q
+      ? ''
+      : shownBooks.length || homeShown
+        ? t.shownOf.replace('%n', String(shownBooks.length)).replace('%m', String(books.length))
+        : t.nothing}
+  />
   {#if q && !shownBooks.length && !homeShown}
     <Empty>{t.nothing}</Empty>
   {:else}

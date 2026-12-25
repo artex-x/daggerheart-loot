@@ -38,6 +38,7 @@ daggerheart.com
 Ещё
 Закрыть
 ИИ-ассистенты
+К результатам
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
@@ -136,6 +137,7 @@ Select
 Sentry's BedrollItemHomebrewA bedroll for a long road.
 Share
 Skip to content
+Skip to results
 Tables
 Terms of use
 Tracker's BedrollItemHomebrewA bedroll for a long road.

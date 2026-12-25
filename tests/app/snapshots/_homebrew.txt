@@ -19,6 +19,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
   main ""
     heading "Мои предметы" [level=1]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
+    status ""
     StaticText "Войдите, чтобы создавать свои предметы."
     button "Войти"
   contentinfo ""
@@ -64,6 +65,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew]
   main ""
     heading "My items" [level=1]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
+    status ""
     StaticText "Sign in to create your own items."
     button "Sign in"
   contentinfo ""

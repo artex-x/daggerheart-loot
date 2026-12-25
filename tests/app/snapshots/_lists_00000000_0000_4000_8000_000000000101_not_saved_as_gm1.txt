@@ -27,7 +27,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     button "Бросить по списку" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
-    button "Как в книге" [pressed=false]
+    button "Горстями и мешками" [pressed=false]
     button "Монетами" [pressed=true]
     button "Для игроков, заполнена" [pressed=true]
     button "Только для мастера, заполнена" [pressed=false]
@@ -40,6 +40,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     textbox "Для игроков" [value=Открыта с рассвета до полуночи. description=Видна по ссылке для игроков focused=true multiline=true readonly=false required=false]
     button "Готово"
     button "Очистить"
+    status ""
     status ""
     searchbox "Поиск по названию или описанию..."
     ... button x10 of 14 same-shape siblings elided
@@ -112,6 +113,7 @@ daggerheart.com
 Брошюра по Истории Искусства
 Выбрать
 Гарпун Левиафана
+Горстями и мешками
 Готово
 Для игроков, заполнена
 Добавить свой предмет
@@ -132,7 +134,6 @@ daggerheart.com
 Зелье Быстрого Шага
 ИИ-ассистенты
 К содержимому
-Как в книге
 Кол-во: Брошюра по Истории Искусства
 Кол-во: Гарпун Левиафана
 Кол-во: Зелье Быстрого Шага
@@ -214,7 +215,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
     button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     button "Roll on this list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
-    button "As in the book" [pressed=false]
+    button "Handfuls and bags" [pressed=false]
     button "In coins" [pressed=true]
     button "For players, filled" [pressed=true]
     button "GM only, filled" [pressed=false]
@@ -227,6 +228,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
     textbox "For players" [value=Открыта с рассвета до полуночи. description=Shown on the players' link focused=true multiline=true readonly=false required=false]
     button "Done"
     button "Clear"
+    status ""
     status ""
     searchbox "Search by name or description..."
     ... button x10 of 14 same-shape siblings elided
@@ -294,7 +296,6 @@ API
 Account: gm1@example.test
 Add your own item
 Art History Booklet
-As in the book
 Bold
 Broadsword
 Bulleted list
@@ -307,6 +308,7 @@ Filters
 For players, filled
 GM only, filled
 Gambeson Armor
+Handfuls and bags
 In coins
 Install as an app
 Italic

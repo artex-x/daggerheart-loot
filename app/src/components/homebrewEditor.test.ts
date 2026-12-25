@@ -704,7 +704,7 @@ describe('both languages', () => {
       [...container.querySelectorAll('.preview .eqstats span')].map((s) => s.textContent);
     /* The preview draws the language of the text switch. */
     expect(chips()).toEqual(['Tier 2']);
-    await press(t.hbTextLang, 'RU - пусто');
+    await press(t.hbTextLang, 'RU (не заполнен)');
     expect(chips()).toEqual(['Ранг 2']);
   });
 
@@ -715,16 +715,20 @@ describe('both languages', () => {
       'aria-pressed',
       'true'
     );
-    expect(within(lang()).getByRole('button', { name: 'RU - пусто' })).toBeInTheDocument();
+    expect(
+      within(lang()).getByRole('button', { name: 'RU (не заполнен)' })
+    ).toBeInTheDocument();
     cleanup();
     await editor(null);
-    expect(within(lang()).getByRole('button', { name: 'RU - пусто' })).toHaveAttribute(
+    expect(within(lang()).getByRole('button', { name: 'RU (не заполнен)' })).toHaveAttribute(
       'aria-pressed',
       'true'
     );
     await userEvent.type(screen.getByLabelText(/Название/), 'Рог');
     expect(within(lang()).getByRole('button', { name: 'RU' })).toBeInTheDocument();
-    expect(within(lang()).getByRole('button', { name: 'EN - пусто' })).toBeInTheDocument();
+    expect(
+      within(lang()).getByRole('button', { name: 'EN (не заполнен)' })
+    ).toBeInTheDocument();
   });
 
   it('namesAProblemOfTheHiddenLanguageInTheSummary', async () => {
@@ -769,7 +773,7 @@ describe('both languages', () => {
     expect(card).not.toHaveAttribute('lang');
     cleanup();
     const view = await editor(null);
-    await press(t.hbTextLang, 'EN - пусто');
+    await press(t.hbTextLang, 'EN (не заполнен)');
     expect(within(preview(view.container)).getByText('New item')).toBeInTheDocument();
   });
 
@@ -930,7 +934,7 @@ describe('a session end', () => {
 
   it('opens a carried English-only draft on the English boxes', async () => {
     const { container, back } = await carried('#/homebrew/new', async () => {
-      await press(t.hbTextLang, 'EN - пусто');
+      await press(t.hbTextLang, 'EN (не заполнен)');
       await userEvent.type(screen.getByLabelText(/Название/), 'Horn');
     });
     await back();
@@ -2144,6 +2148,17 @@ describe('the link state and the actions', () => {
     expect(dialog.asked).toEqual([]);
     app.go('#/lists');
     expect(dialog.asked).toEqual([t.leaveUnsaved]);
+  });
+
+  it('empties the own item texts on the first save, so none hides the new item', async () => {
+    const { app } = await editor(null);
+    app.keepAsked('homebrew/items', 'топор');
+    app.keepAsked('tables/homebrew', 'топор');
+    app.keepAsked('search', 'топор');
+    await userEvent.type(screen.getByLabelText(/Название/), 'Рог');
+    await save();
+    await toastSays('Предмет «Рог» создан');
+    expect([...app.asked.keys()]).toEqual(['search']);
   });
 
   it('keeps a picture choice made during a save for the next save', async () => {

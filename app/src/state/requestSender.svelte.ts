@@ -260,7 +260,8 @@ export class RequestSender {
       return v.partial ? (t) => t.requestPartialSentLine : (t) => t.requestAppliedSentLine;
     }
     const what = sentSummary(lines);
-    return (t, lang) => t.requestSentLine.replace('%s', what(t, lang));
+    /* The template ends the sentence, so the summary's own «шт.» gives up its period. */
+    return (t, lang) => t.requestSentLine.replace('%s', () => what(t, lang).replace(/\.$/, ''));
   }
 
   #drop(): void {

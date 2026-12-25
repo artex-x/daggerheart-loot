@@ -6,6 +6,7 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/eq_weapon?as=gm1]
   link "К содержимому" [url=/tables/eq_weapon?as=gm1#main]
+  link "К результатам" [url=/tables/eq_weapon?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -32,6 +33,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "Оружие" [url=/tables/eq_weapon]
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
+    status ""
     searchbox "Поиск по названию или описанию..."
     button "Список" [pressed=false]
     button "Сетка" [pressed=true]
@@ -432,6 +434,7 @@ daggerheart.com
 Инфернальные Кастеты
 Искатель Врагов
 Искусность
+К результатам
 К содержимому
 Карманный Пистолет
 Кастет
@@ -1219,6 +1222,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=gm1]
   link "Skip to content" [url=/en/tables/eq_weapon?as=gm1#main]
+  link "Skip to results" [url=/en/tables/eq_weapon?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -1245,6 +1249,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
     link "Weapons" [url=/en/tables/eq_weapon]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
+    status ""
     searchbox "Search by name or description..."
     button "List" [pressed=false]
     button "Grid" [pressed=true]
@@ -2301,6 +2306,7 @@ Singing SwordPhysical · Presence · Very Close · d8+5 phy · One-H... [namelen
 Siphoning Gauntlets
 Siphoning GauntletsMagic · Presence · Melee · d10+9 mag · Two-Ha... [namelen=68 namehash=c5606a53]
 Skip to content
+Skip to results
 Skrtstick
 Sky Gnome Pickaxe
 Skycutter

@@ -415,7 +415,7 @@ async function focusSurvivesKeystroke() {
     (ph) =>
       document.activeElement instanceof HTMLInputElement &&
       document.activeElement.placeholder === ph,
-    'Поиск'
+    'Найти в таблице'
   );
   ok(stillFocused, '12 (focus survives input): focus left the search box after the redraw');
   await ctx.close();
@@ -2546,7 +2546,7 @@ async function shareLinksOfAnAccountList() {
   await ctx.close();
 }
 
-/** 44. A share link signed out: «Сохранить себе» opens the prompt, the
+/** 44. A share link signed out: «Сохранить в мои списки» opens the prompt, the
  *  sign-in comes back and copies the list by itself - the players' notes,
  *  none of the GM's. */
 async function saveShareLinkAfterSignIn() {
@@ -2554,7 +2554,7 @@ async function saveShareLinkAfterSignIn() {
   const { ctx, page, d } = await fresh({ width: 1180, height: 900 });
   await d.open('#/s/player-token-1');
   await waitIn(page, bodyHas, 'Лавка кузнеца');
-  await d.press('Сохранить себе');
+  await d.press('Сохранить в мои списки');
   ok(
     await waitIn(page, bodyHas, 'Войдите, и список сохранится в ваш аккаунт.'),
     at + 'the prompt did not open under the button'
@@ -2675,7 +2675,8 @@ async function liveSharePage() {
       () =>
         document.querySelector('h1')?.textContent === 'Лавка у моста' &&
         document.body.innerText.includes('Обновлено только что') &&
-        document.querySelector('.said')?.textContent === 'Список обновлён'
+        /* The search row holds a region of its own, earlier in the page. */
+        [...document.querySelectorAll('.said')].some((s) => s.textContent === 'Список обновлён')
     ),
     at + 'the edit, «Обновлено только что» or «Список обновлён» did not show within 1 s'
   );
@@ -5756,8 +5757,28 @@ async function editorLayoutAndSheet() {
         h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)
       );
     });
+  for (const width of [320, 360]) {
+    const { ctx, page, d } = await fresh({ width, height: 720 });
+    try {
+      await d.open('#/homebrew/hb_emberaxeaaaaaaaa', { as: 'gm1' });
+      await waitIn(page, () => !!document.querySelector('#hb-name'));
+      await page.$eval('#hb-name', (el) => {
+        el.value = 'Очень длинное название предмета '.repeat(2).slice(0, 60);
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      await d.settle();
+      /* Half a line: descenders overflow the box of a whole title by a pixel or two. */
+      const cut = await page.$eval(
+        '.ttl',
+        (h) => h.scrollHeight > h.clientHeight + parseFloat(getComputedStyle(h).lineHeight) / 2
+      );
+      ok(!cut, at + width + ': a 60-character name is cut');
+    } finally {
+      await ctx.close();
+    }
+  }
   for (const [width, most] of [
-    [360, 1],
+    [360, 3],
     [1180, 3]
   ]) {
     const { ctx, page, d } = await fresh({ width, height: 720 });
@@ -9638,8 +9659,9 @@ function plateProbe() {
   let above = null;
   for (const e of document.querySelectorAll('main *')) {
     if (e === plate || e.contains(plate) || plate.contains(e) || !vis(e)) continue;
-    /* An open sheet lies over the page, not above the plate. */
-    if (e.closest('dialog')) continue;
+    /* An open sheet lies over the page, not above the plate; a hidden status draws
+       nothing. */
+    if (e.closest('dialog, .vh')) continue;
     const r = e.getBoundingClientRect();
     if (r.bottom > pr.top + 0.5 || r.right <= pr.left || r.left >= pr.right) continue;
     if (!above || r.bottom > above.bottom) above = { bottom: r.bottom, el: e.className };
@@ -12519,6 +12541,42 @@ async function statColumns() {
     }
   }
 
+  /* The picture keeps its gap to the name, and starts where a plain table's does. */
+  const art = (page) =>
+    page.evaluate(() => {
+      let gap = Infinity;
+      const left = [];
+      for (const row of [...document.querySelectorAll('.rows > .row')].slice(0, 30)) {
+        const a = row.querySelector('.ra').getBoundingClientRect();
+        const t = row.querySelector('.rt b').getBoundingClientRect();
+        gap = Math.min(gap, t.left - a.right);
+        left.push(a.left - row.getBoundingClientRect().left);
+      }
+      return { gap, left: Math.max(...left) };
+    });
+  for (const width of [1440, 1920]) {
+    for (const lang of ['ru', 'en']) {
+      const plain = await fresh({ width, height: 900, lang });
+      await plain.d.open('#/tables/core_item', { lang });
+      const base = await art(plain.page);
+      await plain.ctx.close();
+      for (const table of ['#/tables/eq_weapon', '#/tables/eq_armor']) {
+        const where = at + table + ' ' + width + ' ' + lang + ': ';
+        const { ctx, page } = await openState(table, width, 900, lang);
+        try {
+          const m = await art(page);
+          ok(m.gap >= 8, where + 'the picture is ' + m.gap + ' px from the name');
+          ok(
+            Math.abs(m.left - base.left) <= 1,
+            where + 'the picture starts at ' + m.left + ', not ' + base.left
+          );
+        } finally {
+          await ctx.close();
+        }
+      }
+    }
+  }
+
   /* One pixel under the rule the sentence stays. */
   for (const lang of ['ru', 'en']) {
     const where = at + '1439 ' + lang + ': ';
@@ -12758,6 +12816,7 @@ async function oneSignInPlate() {
     let above = null;
     for (const e of document.querySelectorAll('main *')) {
       if (e === plate || e.contains(plate) || plate.contains(e) || !vis(e)) continue;
+      if (e.closest('.vh')) continue;
       const r = e.getBoundingClientRect();
       if (r.bottom > pr.top + 0.5 || r.right <= pr.left || r.left >= pr.right) continue;
       if (!above || r.bottom > above.bottom) above = { bottom: r.bottom, el: e.className };
@@ -13554,6 +13613,425 @@ async function accountPagesLoadApart() {
   }
 }
 
+/** Returns the path and the scroll offset, and what holds the focus. */
+const placeOf = (page) =>
+  page.evaluate(() => ({
+    path: location.pathname,
+    y: Math.round(window.scrollY),
+    focus: document.activeElement?.closest('[data-row]')?.getAttribute('data-row') ?? null,
+    open: !!document.querySelector('dialog[open]')
+  }));
+
+/** Presses Back as a reader does and waits for `done` in the page. */
+async function goBack(page, d, done, ...args) {
+  await page.evaluate(() => history.back());
+  const held = await waitIn(page, done, ...args);
+  await d.settle();
+  return held;
+}
+
+/** 144. Back closes the top dialog or sheet and stays on the page (docs/specs/FEATURES.md,
+ *  "Chrome"): a record dialog, one closed by Escape, a filter sheet with a pick, a dialog's
+ *  own page link, and a toast that swaps the dialog for the add sheet. */
+async function backClosesLayers() {
+  for (const [width, height] of [
+    [360, 740],
+    [1180, 720]
+  ]) {
+    const at = '144 (Back) ' + width + ': ';
+    const { ctx, page, d } = await fresh({ width, height });
+    try {
+      await d.open('#/roll/std');
+      await d.click('Таблицы');
+      const ROW = '[data-row] button.row-main';
+      await page.evaluate(() => window.scrollTo(0, 300));
+      await d.settle();
+      const open = async () => {
+        await page.evaluate((sel) => {
+          const b = [...document.querySelectorAll(sel)][4];
+          b.focus({ preventScroll: true });
+          b.click();
+        }, ROW);
+        await waitIn(page, () => !!document.querySelector('dialog[open]'));
+        await d.settle();
+      };
+
+      await open();
+      const before = await placeOf(page);
+      ok(
+        await goBack(page, d, () => !document.querySelector('dialog[open]')),
+        at + 'Back left the dialog open'
+      );
+      const after = await placeOf(page);
+      ok(after.path === '/tables', at + 'Back left the table - ' + after.path);
+      ok(after.y === before.y, at + 'the scroll moved from ' + before.y + ' to ' + after.y);
+      ok(!!after.focus, at + 'the focus is not on the row');
+      ok(
+        await goBack(page, d, () => location.pathname === '/roll/std'),
+        at + 'the next Back did not open the roll'
+      );
+
+      await d.click('Таблицы');
+      await open();
+      await page.keyboard.press('Escape');
+      await waitIn(page, () => !document.querySelector('dialog[open]'));
+      await new Promise((r) => setTimeout(r, 300));
+      ok(
+        await goBack(page, d, () => location.pathname === '/roll/std'),
+        at + 'after Escape one Back was a dead press'
+      );
+
+      await d.click('Таблицы');
+      await open();
+      await d.click('Открыть страницу');
+      await waitIn(page, () => location.pathname.startsWith('/i/'));
+      ok(
+        await goBack(page, d, () => location.pathname === '/tables'),
+        at + 'Back from the record page missed the table'
+      );
+      const back = await placeOf(page);
+      ok(!back.open && !!back.focus, at + 'the row lost the focus - ' + JSON.stringify(back));
+
+      if (width < 1000) {
+        await d.open('#/tables/eq_weapon');
+        await d.click('Фильтры');
+        await waitIn(page, () => !!document.querySelector('dialog.sheet[open]'));
+        await page.click('dialog.sheet .chip[data-fval="tier:2"]');
+        await d.settle();
+        const path = (await placeOf(page)).path;
+        ok(path.includes('tier'), at + 'the pick is not in the address - ' + path);
+        ok(
+          await goBack(page, d, () => !document.querySelector('dialog[open]')),
+          at + 'Back left the sheet open'
+        );
+        const kept = await placeOf(page);
+        ok(kept.path === path, at + 'Back dropped the pick - ' + kept.path);
+      }
+    } finally {
+      await ctx.close();
+    }
+  }
+
+  const at = '144 (Back, the toast swaps a dialog for a sheet): ';
+  const { ctx, page, d } = await fresh({ width: 1180, height: 720 });
+  try {
+    await d.open('#/s/player-token-1', { as: 'gm2', holdToasts: true });
+    await waitIn(page, () => !!document.querySelector('.said[data-live="live"]'));
+    await d.tick('Первоклассный Спальный Мешок');
+    await d.click('Отправить запрос владельцу');
+    await waitIn(page, () => !!document.querySelector('.sentline'));
+    await page.click('[data-row] button.row-main');
+    await waitIn(page, () => !!document.querySelector('dialog[open]'));
+    await d.fake('decideNewest', 'player-token-1', 'applied');
+    ok(
+      await waitIn(page, () => !!document.querySelector('dialog[open] .toast button')),
+      at + 'no toast button in the dialog'
+    );
+    await page.click('dialog[open] .toast button');
+    ok(
+      await waitIn(page, () => !!document.querySelector('dialog.sheet[open]')),
+      at + 'no add sheet'
+    );
+    await new Promise((r) => setTimeout(r, 300));
+    ok(
+      await goBack(page, d, () => !document.querySelector('dialog[open]')),
+      at + 'Back left the sheet open'
+    );
+    ok((await placeOf(page)).path === '/s/player-token-1', at + 'Back left the page');
+  } finally {
+    await ctx.close();
+  }
+}
+
+/** Counts each time a status region takes a text that matches `re`. */
+const listen = (page) =>
+  page.evaluate(() => {
+    window.__said = [];
+    new MutationObserver((list) => {
+      for (const m of list) {
+        for (const n of m.addedNodes) {
+          const region = m.target.closest?.('.said');
+          const text = region ? (n.textContent ?? '').trim() : '';
+          if (/Показано|Ничего не найдено/.test(text)) {
+            window.__said.push({ text, sheet: !!region.closest('dialog') });
+          }
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  });
+const heard = (page) => page.evaluate(() => window.__said);
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** 145. A changed result count is said once, after the typing stops, and inside the open
+ *  filter sheet (docs/specs/FEATURES.md, "Chrome"). */
+async function countsAreSaid() {
+  for (const [route, as] of [
+    ['#/search', undefined],
+    ['#/tables/eq_weapon', undefined],
+    [SHOP, 'gm1']
+  ]) {
+    const at = '145 (counts) ' + route + ': ';
+    const { ctx, page, d } = await fresh({ width: 1180, height: 900 });
+    try {
+      await d.open(route, as ? { as } : {});
+      await waitIn(page, () => !!document.querySelector('input[type="search"]'));
+      await listen(page);
+      await page.focus('input[type="search"]');
+      await page.keyboard.type('кольцо', { delay: 60 });
+      await pause(1400);
+      const said = await heard(page);
+      ok(said.length === 1, at + 'six keys said ' + JSON.stringify(said));
+      await page.keyboard.type('щщщ', { delay: 20 });
+      await pause(1400);
+      const none = await heard(page);
+      ok(
+        none.at(-1)?.text === 'Ничего не найдено',
+        at + 'no match said ' + JSON.stringify(none)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+
+  const at = '145 (counts) the filter sheet: ';
+  const { ctx, page, d } = await fresh({ width: 360, height: 740 });
+  try {
+    await d.open('#/tables/eq_weapon');
+    await d.click('Фильтры');
+    await waitIn(page, () => !!document.querySelector('dialog.sheet[open]'));
+    await listen(page);
+    await page.click('dialog.sheet .chip[data-fval="tier:2"]');
+    await pause(1400);
+    const said = await heard(page);
+    ok(
+      said.some((s) => s.sheet),
+      at + 'nothing said inside the sheet ' + JSON.stringify(said)
+    );
+  } finally {
+    await ctx.close();
+  }
+}
+
+/** 146. Forced colors keep the current tab and the lit pill apart from the others, and a
+ *  caret stays a triangle (DESIGN.md, "Navigation"). */
+async function forcedColorsKeepState() {
+  const at = '146 (forced colors): ';
+  const { ctx, page, d } = await fresh({ width: 1180, height: 900 });
+  try {
+    const cdp = await page.createCDPSession();
+    await cdp.send('Emulation.setEmulatedMedia', {
+      features: [
+        { name: 'forced-colors', value: 'active' },
+        { name: 'prefers-reduced-motion', value: 'reduce' }
+      ]
+    });
+    await d.open('#/tables/eq_weapon', { as: 'gm1' });
+    const differs = (current, others, prop) =>
+      page.evaluate(
+        (a, b, p) => {
+          const now = document.querySelector(a);
+          const rest = [...document.querySelectorAll(b)].filter((e) => e !== now);
+          if (!now || !rest.length) return null;
+          const value = getComputedStyle(now)[p];
+          return rest.every((e) => getComputedStyle(e)[p] !== value);
+        },
+        current,
+        others,
+        prop
+      );
+    ok(
+      (await differs('.tabs a.on:not(.tab)', '.tabs a:not(.tab)', 'borderBottomColor')) ===
+        true,
+      at + 'the current job looks like the others'
+    );
+    await d.open('#/roll/std');
+    ok(
+      (await differs('.mode.on', '.mode', 'backgroundColor')) === true,
+      at + 'the lit mode pill looks like the others'
+    );
+    await d.open('#/lists', { as: 'gm1' });
+    await waitIn(page, () => !!document.querySelector('.caret'));
+    const sides = await page.evaluate(() => {
+      const s = getComputedStyle(document.querySelector('.caret'));
+      return [
+        s.borderTopColor,
+        s.borderRightColor,
+        s.borderBottomColor,
+        s.borderLeftColor
+      ].filter((c) => c === 'rgba(0, 0, 0, 0)').length;
+    });
+    ok(sides === 3, at + 'the caret has ' + sides + ' transparent sides, not 3');
+  } finally {
+    await ctx.close();
+  }
+}
+
+/** 147. A browser print of a shared list leaves its controls out, and a page that waits for
+ *  a read keeps the footer below the window. */
+async function sharedPrintAndLoading() {
+  const at = '147 (print of /s/): ';
+  {
+    const { ctx, page, d } = await fresh({ width: 1180, height: 900 });
+    try {
+      await d.open('#/s/player-token-1');
+      await waitIn(page, () => !!document.querySelector('[data-row]'));
+      const rows = await d.count('[data-row]');
+      await d.media('print');
+      const m = await page.evaluate(() => {
+        const shown = (sel) =>
+          [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).length;
+        const note = document.querySelector('.hitnote');
+        return {
+          controls: shown('.lfind, .selmode, .card-acts button'),
+          rows: shown('[data-row]'),
+          color: note ? getComputedStyle(note).color : null
+        };
+      });
+      ok(m.controls === 0, at + m.controls + ' controls print');
+      ok(m.rows === rows, at + m.rows + ' of ' + rows + ' rows print');
+      ok(m.color === null || m.color === 'rgb(0, 0, 0)', at + 'the note prints ' + m.color);
+    } finally {
+      await ctx.close();
+    }
+  }
+  for (const width of [360, 1180]) {
+    const { ctx, page, d } = await fresh({ width, height: 720 });
+    try {
+      await d.open(SHOP, { as: 'gm1', hold: 'rows:stall' });
+      ok(
+        await waitIn(page, () => !!document.querySelector('[data-loading]')),
+        at + width + ': no loading line'
+      );
+      const tall = await page.evaluate(
+        () => document.getElementById('main').getBoundingClientRect().height >= innerHeight
+      );
+      ok(tall, at + width + ': the footer is in the window while the list loads');
+    } finally {
+      await ctx.close();
+    }
+  }
+}
+
+/** 148. A search text and a roll stay in tab memory until a reload (docs/specs/STATE.md,
+ *  "The rule"). */
+async function textAndRollStay() {
+  const at = '148 (kept): ';
+  const { ctx, page, d } = await fresh({ width: 1180, height: 900 });
+  try {
+    const value = () =>
+      page.evaluate(() => document.querySelector('input[type="search"]')?.value ?? null);
+    const names = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('[data-primary] .card-name')].map((e) =>
+          e.textContent.trim()
+        )
+      );
+    const type = async (text) => {
+      await page.focus('input[type="search"]');
+      await page.keyboard.type(text);
+      await d.settle();
+    };
+    const link = (path) => async () => {
+      await d.go('#' + path);
+    };
+    const back = (path) => goBack(page, d, (p) => location.pathname === p, path);
+
+    for (const route of ['#/roll/std', '#/roll/catalog']) {
+      await d.open(route);
+      await d.click('Бросить').catch(() => d.click('d12'));
+      const drawn = await names();
+      await link('/i/ci1')();
+      await back(route.slice(1));
+      const again = await names();
+      ok(
+        drawn.length > 0 && again.join('|') === drawn.join('|'),
+        at + route + ': the roll changed from ' + drawn + ' to ' + again
+      );
+    }
+
+    await d.open('#/search');
+    await type('меч');
+    await link('/i/ci1')();
+    await back('/search');
+    ok((await value()) === 'меч', at + 'the search text is ' + (await value()));
+    ok((await d.count('[data-row]')) > 0, at + 'the results are gone');
+
+    await d.open('#/tables/core_item');
+    await type('факел');
+    await d.go('#/tables/eq_weapon');
+    ok((await value()) === '', at + 'a second table took the text');
+    await d.go('#/tables/core_item');
+    ok((await value()) === 'факел', at + 'the table lost its text');
+    /* A followed link, not `d.go`: a hash write arrives as Back does and keeps the text. */
+    await link('/i/ci1')();
+    await page.click('a[href="/tables/core_item/ci1"]');
+    await d.settle();
+    ok(
+      (await value()) === '' && (await d.count('[data-row="ci1"]')) === 1,
+      at + 'an anchored row stays hidden'
+    );
+    await type('факел');
+    await page.reload({ waitUntil: 'load' });
+    await ready(page);
+    ok((await value()) === '', at + 'a reload kept the text');
+  } finally {
+    await ctx.close();
+  }
+}
+
+/** 149. A shared list numbers its rows 1 to N, also while filtered; the card keeps the
+ *  book's number (docs/specs/FEATURES.md, "Tables and search"). */
+async function sharedNumbers() {
+  const at = '149 (numbers on /s/): ';
+  const { ctx, page, d } = await fresh({ width: 1180, height: 900 });
+  try {
+    await d.open('#/s/player-token-1');
+    await waitIn(page, () => !!document.querySelector('[data-row] .rnum'));
+    const numbers = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('[data-row]')].map((row) => [
+          row.getAttribute('data-row'),
+          row.querySelector('.rnum')?.textContent.trim()
+        ])
+      );
+    const all = await numbers();
+    ok(
+      all.length > 0 && all.every(([, n], i) => n === String(i + 1)),
+      at + 'the rows read ' + JSON.stringify(all)
+    );
+    await page.focus('input[type="search"]');
+    await page.keyboard.type('зелье');
+    await d.settle();
+    const few = await numbers();
+    const whole = new Map(all);
+    ok(
+      few.length > 0 && few.length < all.length && few.every(([id, n]) => whole.get(id) === n),
+      at + 'filtered, the rows read ' + JSON.stringify(few)
+    );
+    /* A row whose number in the list is not its number in the book. */
+    const other = await page.evaluate(() => {
+      const all = Object.values(window.LOOT.items).flat();
+      for (const row of document.querySelectorAll('[data-row]')) {
+        const n = row.querySelector('.rnum')?.textContent.trim();
+        const roll = all.find((r) => r.id === row.getAttribute('data-row'))?.roll;
+        if (roll && String(roll) !== n) return { id: row.getAttribute('data-row'), roll };
+      }
+      return null;
+    });
+    ok(!!other, at + 'no row differs from its book number');
+    if (other) {
+      await page.click('[data-row="' + other.id + '"] button.row-main');
+      await waitIn(page, () => !!document.querySelector('dialog[open]'));
+      const badge = await page.evaluate(() =>
+        document.querySelector('dialog[open] .badge.num')?.textContent.trim()
+      );
+      ok(badge === String(other.roll), at + 'the card reads ' + badge + ', not ' + other.roll);
+    }
+  } finally {
+    await ctx.close();
+  }
+}
+
 const CASES = [
   ['1 (new list from the card)', newListFromCard],
   ['2 (selection bar)', newListFromBar],
@@ -13690,7 +14168,13 @@ const CASES = [
   ['140 (a field draws the focus ring)', fieldRing],
   ['141 (the add sheet with motion on)', addSheetWithMotion],
   ['142 (the header at 200% zoom)', headerAtZoom],
-  ['143 (the account pages load apart)', accountPagesLoadApart]
+  ['143 (the account pages load apart)', accountPagesLoadApart],
+  ['144 (Back closes the top layer)', backClosesLayers],
+  ['145 (the announced count)', countsAreSaid],
+  ['146 (forced colors)', forcedColorsKeepState],
+  ['147 (print of a shared list and loading)', sharedPrintAndLoading],
+  ['148 (the text and the roll stay)', textAndRollStay],
+  ['149 (the numbers of a shared list)', sharedNumbers]
 ];
 
 /* `--only=<text>` keeps the cases whose label holds the text, as `golden.js` narrows its states. */

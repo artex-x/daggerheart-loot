@@ -866,7 +866,9 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 - **Jobs:** three real links, «Бросок» / "Roll", «Таблицы» / "Tables" and
   «Поиск» / "Search", each with its icon before the label (the die, the table,
   the magnifier), at 14px weight 560 in Ash Violet with a 2px transparent bottom
-  border. The lit job turns that border gold and the label Seal Gold Soft.
+  border. The lit job turns that border gold and the label Seal Gold Soft. Forced colors keep
+  the current place visible: the underline of a tab takes `Highlight` and the others `Canvas`, a
+  lit pill takes `Highlight` and `HighlightText`.
   «Бросок» stands for the seventeen roll pages and opens the last one of the tab.
 - **Picker row:** up to 760px the first row of `main` on the seventeen roll pages, the
   tables and «Мои предметы», 8px under the header (the one picker face above). On a roll
@@ -977,6 +979,9 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   shows each fact once.
 - The quantity is a target apart from the button: a 42x44px field on the
   owner's page, the text «×2» on `/s/`, laid on the body's reserved last column.
+- On `/s/` a folded row with a players' note adds one cut line under it: the eye, «Для
+  игроков:» and the text without its formatting. It replaces the note mark; a GM note alone
+  keeps the mark, and the owner's page keeps the mark.
   No remove control on the folded row: removing is in the unfolded row's «Ещё».
 - The rows are flat: one divider under each, no box, no fill. A GM-only entry
   keeps its box on the Vault Wall ground; a ticked row keeps its lit ground. The unfolded part has

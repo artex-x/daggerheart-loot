@@ -5,6 +5,7 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables]
   link "К содержимому" [url=/tables#main]
+  link "К результатам" [url=/tables#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -35,6 +36,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     ... StaticText x3 of 7 same-shape siblings elided
     StaticText "Класс и урон."
     StaticText " Класс - раздел книги, а не тип урона: оружие с уроном «физ/маг»..." [namelen=87 namehash=bbd330bc]
+    status ""
     searchbox "Поиск по названию или описанию..."
     button "Список" [pressed=true]
     button "Сетка" [pressed=false]
@@ -128,6 +130,7 @@ daggerheart.su
 Выбрать
 Дополнения
 ИИ-ассистенты
+К результатам
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
@@ -148,6 +151,7 @@ daggerheart.su
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
   link "Skip to content" [url=/en/tables#main]
+  link "Skip to results" [url=/en/tables#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -178,6 +182,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
     ... StaticText x3 of 7 same-shape siblings elided
     StaticText "Class and damage."
     StaticText " Class is the table the book prints the weapon in, not its damag..." [namelen=119 namehash=bb35c8db]
+    status ""
     searchbox "Search by name or description..."
     button "List" [pressed=true]
     button "Grid" [pressed=false]
@@ -282,6 +287,7 @@ Search by name or description...
 Select
 Sign in
 Skip to content
+Skip to results
 Supplements
 Tables
 Terms of use

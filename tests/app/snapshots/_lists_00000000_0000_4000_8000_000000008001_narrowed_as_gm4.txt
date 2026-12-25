@@ -28,6 +28,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "Ещё" [expanded=false haspopup=menu]
     ... button x3 of 7 same-shape siblings elided
     status ""
+    status ""
     searchbox "Поиск по названию или описанию..."
     button "Фильтры · 1" [expanded=false focused=true]
     button "Выбрать"
@@ -128,6 +129,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "Roll on this list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     ... button x3 of 7 same-shape siblings elided
+    status ""
     status ""
     searchbox "Search by name or description..."
     button "Filters · 1" [expanded=false focused=true]

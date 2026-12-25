@@ -23,6 +23,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     button "Все" [pressed=true]
     button "Есть улучшение" [pressed=false]
     button "Уникальные" [pressed=false]
+    status ""
     button "Сбросить"
     button "Показать 0"
     status ""
@@ -70,7 +71,7 @@ daggerheart.com
 Сбросить
 Сбросить всё
 Сила
-Сохранить себе
+Сохранить в мои списки
 Средне
 Ссылка на фильтры
 Таблицы
@@ -101,6 +102,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     button "All" [pressed=true]
     button "Upgradable" [pressed=false]
     button "Unique" [pressed=false]
+    status ""
     button "Reset"
     button "Show 0"
     status ""

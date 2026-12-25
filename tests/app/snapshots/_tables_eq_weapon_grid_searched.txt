@@ -5,6 +5,7 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/eq_weapon]
   link "К содержимому" [url=/tables/eq_weapon#main]
+  link "К результатам" [url=/tables/eq_weapon#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -30,6 +31,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "Оружие" [url=/tables/eq_weapon]
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
+    status ""
     searchbox "Поиск по названию или описанию..." [value=меч focused=true]
     button "Список" [pressed=false]
     button "Сетка" [pressed=true]
@@ -146,6 +148,7 @@ daggerheart.com
 ИИ-ассистенты
 Инстинкт
 Искусность
+К результатам
 К содержимому
 Колдующий МечМагическое · Сила · Вплотную · d10+4 маг · Двуручно... [namelen=65 namehash=9aeffaff]
 Конфиденциальность
@@ -206,6 +209,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
   link "Skip to content" [url=/en/tables/eq_weapon#main]
+  link "Skip to results" [url=/en/tables/eq_weapon#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -231,6 +235,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     link "Weapons" [url=/en/tables/eq_weapon]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
+    status ""
     searchbox "Search by name or description..." [value=меч focused=true]
     button "List" [pressed=false]
     button "Grid" [pressed=true]
@@ -386,6 +391,7 @@ ShadowbladeMagic · Presence · Melee · d8 phy/mag · One-Handed
 Sign in
 Singing SwordPhysical · Presence · Very Close · d8+5 phy · One-H... [namelen=69 namehash=67701df7]
 Skip to content
+Skip to results
 Strength
 Supplements
 Tables

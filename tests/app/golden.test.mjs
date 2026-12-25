@@ -70,6 +70,18 @@ describe('clean - joined vs split text nodes (CLAUDE.md, "port the live app\'s t
     assert.equal(out.children.length, 0);
   });
 
+  it('drops an announced count from a status region and keeps any other words', () => {
+    const status = (text) => ({
+      role: 'status',
+      name: '',
+      children: [{ role: 'StaticText', name: text, children: [] }]
+    });
+    for (const text of ['Показано 6 из 6', '3 of 9 shown', 'Ничего не найдено']) {
+      assert.equal(clean(status(text)).children.length, 0, text);
+    }
+    assert.equal(clean(status('Список обновлён')).children.length, 1);
+  });
+
   it('keeps two StaticText children as-is (a split text node) - never collapsed', () => {
     const node = {
       role: 'button',

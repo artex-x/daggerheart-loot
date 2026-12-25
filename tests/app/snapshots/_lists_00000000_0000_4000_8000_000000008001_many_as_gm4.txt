@@ -28,6 +28,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "Ещё" [expanded=false haspopup=menu]
     ... button x15 of 19 same-shape siblings elided
     status ""
+    status ""
     searchbox "Поиск по названию или описанию..."
     button "Выбрать"
     spinbutton "Позиция в списке: Первоклассный Спальный Мешок" [value=1 valuetext=1 required=false valuemin=1 valuemax=14]
@@ -206,6 +207,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "Roll on this list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     ... button x15 of 19 same-shape siblings elided
+    status ""
     status ""
     searchbox "Search by name or description..."
     button "Select"

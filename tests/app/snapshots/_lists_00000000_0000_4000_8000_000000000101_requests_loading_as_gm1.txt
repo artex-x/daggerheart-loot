@@ -27,11 +27,12 @@ RootWebArea "(2) Лавка кузнеца - Генератор лута Daggerh
     button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     button "Бросить по списку" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
-    button "Как в книге" [pressed=false]
+    button "Горстями и мешками" [pressed=false]
     button "Монетами" [pressed=true]
     ... button x11 of 15 same-shape siblings elided
     status ""
       StaticText "Загружаем..."
+    status ""
     status ""
     searchbox "Поиск по названию или описанию..."
     button "Выбрать"
@@ -104,6 +105,7 @@ daggerheart.com
 Брошюра по Истории Искусства
 Выбрать
 Гарпун Левиафана
+Горстями и мешками
 Добавить свой предмет
 Ещё
 Ещё: Брошюра по Истории Искусства
@@ -122,7 +124,6 @@ daggerheart.com
 ИИ-ассистенты
 Изменить
 К содержимому
-Как в книге
 Кол-во: Брошюра по Истории Искусства
 Кол-во: Гарпун Левиафана
 Кол-во: Зелье Быстрого Шага
@@ -197,11 +198,12 @@ RootWebArea "(2) Лавка кузнеца - Daggerheart Loot Generator" [url=/e
     button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     button "Roll on this list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
-    button "As in the book" [pressed=false]
+    button "Handfuls and bags" [pressed=false]
     button "In coins" [pressed=true]
     ... button x11 of 15 same-shape siblings elided
     status ""
       StaticText "Loading..."
+    status ""
     status ""
     searchbox "Search by name or description..."
     button "Select"
@@ -269,7 +271,6 @@ API
 Account: gm1@example.test
 Add your own item
 Art History Booklet
-As in the book
 Broadsword
 Casting Dagger
 EN
@@ -277,6 +278,7 @@ Edit
 Ember Axe
 Filters
 Gambeson Armor
+Handfuls and bags
 In coins
 Install as an app
 Leviathan Harpoon

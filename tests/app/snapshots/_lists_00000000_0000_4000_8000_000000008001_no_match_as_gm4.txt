@@ -28,6 +28,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "Ещё" [expanded=false haspopup=menu]
     button "Заметки" [expanded=false]
     status ""
+    status ""
     searchbox "Поиск по названию или описанию..." [value=жжжж focused=true]
     button "Фильтры" [expanded=false]
     StaticText "Ничего не найдено"
@@ -95,6 +96,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "Roll on this list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     button "Notes" [expanded=false]
+    status ""
     status ""
     searchbox "Search by name or description..." [value=жжжж focused=true]
     button "Filters" [expanded=false]

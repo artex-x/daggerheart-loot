@@ -24,6 +24,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       button "Мои предметы: Предметы" [haspopup=dialog]
     link "Новый предмет" [url=/homebrew/new]
     button "Ещё" [expanded=false haspopup=menu]
+    status ""
     searchbox "Найти предмет"
     button "Фильтры" [expanded=false]
     heading "Хоумбрю 39" [level=2]
@@ -191,6 +192,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
       button "My items: Items" [haspopup=dialog]
     link "New item" [url=/en/homebrew/new]
     button "More" [expanded=false haspopup=menu]
+    status ""
     searchbox "Find an item"
     button "Filters" [expanded=false]
     heading "Homebrew 39" [level=2]

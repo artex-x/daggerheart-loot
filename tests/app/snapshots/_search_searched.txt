@@ -5,6 +5,7 @@
 ## ru :: tree
 RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
   link "К содержимому" [url=/search#main]
+  link "К результатам" [url=/search#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
       StaticText "Лут"
@@ -20,6 +21,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
     StaticText "Поиск сразу по 1723 позициям - добыча, расходники и снаряжение."
+    status ""
     searchbox "Поиск по названию или описанию..." [value=меч focused=true]
     button "Выбрать"
     button "Все" [pressed=true]
@@ -57,6 +59,7 @@ daggerheart.com
 Доспех Железного ДереваБроняУникальноеРанг 2 · Пороги 9/20 · Бро... [namelen=196 namehash=788381e5]
 Доспех из Гробового ДереваБроняТёмное сердце АндалурииРанг 1 · П... [namelen=172 namehash=805186ca]
 ИИ-ассистенты
+К результатам
 К содержимому
 Колдующий МечОсновное оружиеУникальноеРанг 2 · Магическое · Сила... [namelen=203 namehash=456e359f]
 Конфиденциальность
@@ -224,6 +227,7 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
   link "Skip to content" [url=/en/search#main]
+  link "Skip to results" [url=/en/search#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
       StaticText "Loot"
@@ -239,6 +243,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
     StaticText "Search all 1723 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=e407ab6b]
+    status ""
     searchbox "Search by name or description..." [value=меч focused=true]
     button "Select"
     button "All" [pressed=true]
@@ -435,6 +440,7 @@ ShortswordSecondary weaponTier 1 · Physical · Agility · Melee · ... [namelen
 Sign in
 Singing SwordPrimary weaponUniqueHope & FearTier 3 · Physical · ... [namelen=202 namehash=cf053f4f]
 Skip to content
+Skip to results
 Tables
 Terms of use
 WhipswordPrimary weaponHope & FearTier 1 · Physical · Finesse · ... [namelen=178 namehash=30e471c3]

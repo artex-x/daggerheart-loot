@@ -55,6 +55,23 @@ const LOOT: Loot = {
   refs: {}
 };
 
+describe('the second skip link', () => {
+  it('moves the focus past the controls to the first row of a table', async () => {
+    render(App, { env: at('#/tables/core_item', { data: fakeData(LOOT) }) });
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(document.activeElement).toHaveTextContent(dict('ru').skipToResults);
+    await userEvent.keyboard('{Enter}');
+    expect(document.activeElement?.closest('[data-row="ci1"]')).not.toBeNull();
+    await expectNoA11yViolations(document.body);
+  });
+
+  it('is absent on a page with no results', () => {
+    render(App, { env: at('#/roll/std', { data: fakeData(LOOT) }) });
+    expect(screen.queryByRole('link', { name: dict('ru').skipToResults })).toBeNull();
+  });
+});
+
 describe('the tab title', () => {
   it("titles a record page with the record's own name", () => {
     render(App, { env: at('#/i/ci1', { data: fakeData(LOOT) }) });

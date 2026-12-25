@@ -289,4 +289,17 @@
     border-bottom-color: currentcolor;
     transform: translateY(-2px);
   }
+
+  /* The triangle is a border, so forced colors would paint its hidden sides too. */
+  @media (forced-colors: active) {
+    .caret {
+      forced-color-adjust: none;
+      border-top-color: ButtonText;
+    }
+
+    .caret.up {
+      border-top-color: transparent;
+      border-bottom-color: ButtonText;
+    }
+  }
 </style>

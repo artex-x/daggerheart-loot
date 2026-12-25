@@ -23,6 +23,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Все" [pressed=true]
     button "Есть улучшение" [pressed=false]
     button "Уникальные" [pressed=false]
+    status ""
     button "Сбросить" [disabled=true]
     button "Показать 529"
     status ""
@@ -271,6 +272,7 @@ daggerheart.com
 Изогнутый КинжалУникальноеФизическое · Искусность · Вплотную · d... [namelen=167 namehash=ab262adc]
 Инстинкт
 Искусность
+К результатам
 К содержимому
 КастетHope & FearФизическое · Сила · Вплотную · d8+1 физ · Однор... [namelen=69 namehash=5ec52643]
 Кастеты с лезвиямиУникальноеФизическое · Сила · Вплотную · d10+6... [namelen=185 namehash=19f81e8a]
@@ -638,6 +640,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     button "All" [pressed=true]
     button "Upgradable" [pressed=false]
     button "Unique" [pressed=false]
+    status ""
     button "Reset" [disabled=true]
     button "Show 529"
     status ""
@@ -1185,6 +1188,7 @@ Sign in
 Singing SwordUniqueHope & FearPhysical · Presence · Very Close ·... [namelen=179 namehash=6755e9ec]
 Siphoning GauntletsUniqueMagic · Presence · Melee · d10+9 mag · ... [namelen=177 namehash=72a7b3bd]
 Skip to content
+Skip to results
 Sledge AxeUniquePhysical · Strength · Melee · d12+13 phy · Two-H... [namelen=180 namehash=c177539c]
 SledgehammerUniqueBeast FeastPhysical · Strength · Melee · d10+3... [namelen=189 namehash=3d807e9d]
 SlingshotUniqueBeast FeastPhysical · Finesse · Far · d6+3 phy · ... [namelen=74 namehash=b55fd3bc]
