@@ -28,7 +28,7 @@
 
   .pickrow :global(.btn.sm) {
     flex: none;
-    height: 40px;
+    height: max(40px, var(--thumb));
   }
 
   .pickrow :global(.morewrap) {
@@ -36,7 +36,7 @@
   }
 
   .pickrow :global(.morewrap .btn.sm) {
-    height: 40px;
+    height: max(40px, var(--thumb));
   }
 
   /* Up to 600 px the 42 px switch track of the tables takes its 2 px from this margin

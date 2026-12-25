@@ -298,7 +298,7 @@
 
   .rp-ctrl :global(.btn.primary) {
     flex: none;
-    height: 40px;
+    height: max(40px, var(--thumb));
   }
 
   .rp-ctrl > :global(.btn.primary:only-child) {
@@ -338,7 +338,7 @@
   }
 
   .rp.two .reshead {
-    min-height: 32px;
+    min-height: max(32px, var(--thumb));
     margin: 0 0 12px;
   }
 
@@ -347,7 +347,7 @@
   }
 
   .rp.two .reshead > :global(.btn) {
-    height: 32px;
+    height: max(32px, var(--thumb));
   }
 
   .rp-open {

@@ -1,6 +1,6 @@
 # #/roll/std ~ account menu as gm1
 # route: #/roll/std
-# why: the account menu open: «Аккаунт», «Мои списки», «Мои предметы», «Выйти»
+# why: the account menu open: «Аккаунт», «Выйти»
 # as: gm1
 
 ## ru :: tree
@@ -15,13 +15,12 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
     button "Аккаунт: gm1@example.test" [expanded=true haspopup=menu]
     menu "Меню аккаунта" [orientation=vertical]
       menuitem "Аккаунт" [focused=true]
-      menuitem "Мои списки"
-      menuitem "Мои предметы"
       menuitem "Выйти"
     navigation "Разделы"
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Бросок" [level=1]
     navigation "Режим броска"
@@ -110,8 +109,6 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Мои предметы
-Мои списки
 На единицу больше
 На единицу меньше
 Оберегающая Свеча
@@ -131,6 +128,7 @@ daggerheart.com
 Расходники
 Результат броска
 Скопировать все варианты
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -150,6 +148,7 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std?as=g
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Roll" [level=1]
     navigation "Roll mode"
@@ -228,6 +227,7 @@ EN
 Hope & Fear
 Install as an app
 Items
+Lists
 LootDaggerheart
 More: Caltrops
 More: Premium Bedroll

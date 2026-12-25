@@ -147,7 +147,7 @@
 
   /* The thumb target; the track gives up its inset so the header keeps its height
      (DESIGN.md, "The Phone-First Rule"), and the pressed option fills it. */
-  @media (max-width: 600px) {
+  @media screen and (max-width: 600px), screen and (pointer: coarse) {
     .seg {
       padding: 0 1px;
     }
@@ -158,6 +158,23 @@
       min-height: var(--thumb);
       min-width: var(--thumb);
       justify-content: center;
+    }
+  }
+
+  /* Three options of a form share the row in equal columns (docs/specs/FEATURES.md, "The
+     editor"). */
+  @media (max-width: 600px) {
+    :global(form) .seg:has(> button:nth-child(3):last-child) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%;
+    }
+
+    :global(form) .seg:has(> button:nth-child(3):last-child) button {
+      padding-inline: 2px;
+      gap: 3px;
+      letter-spacing: 0;
+      line-height: 1.2;
     }
   }
 </style>

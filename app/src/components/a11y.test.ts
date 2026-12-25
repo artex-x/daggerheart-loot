@@ -616,6 +616,7 @@ const COVERED: Record<string, string> = {
   'FormField.svelte': 'the own-item panel above, and every field of homebrewEditor.test.ts',
   'TextArea.svelte': 'the own-item panel above, and the description in homebrewEditor.test.ts',
   'HelpButton.svelte': "a11y.test.ts: PageHead's help panel states above, closed and open",
+  'ListsTabs.svelte': 'listsTabs.test.ts, over both pages of the lists job',
   'HitNote.svelte':
     "the list page's priced, noted entry with the roll panel open above, the shared list below, and a formatted note in sharedListPage.test.ts, and the folded and the open long note in hitNote.test.ts",
   'ListPage.svelte': 'listPage.test.ts, and both list-page states below',

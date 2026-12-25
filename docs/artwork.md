@@ -297,7 +297,8 @@ face from `@fontsource-variable/source-sans-3`, and fontconfig renders TTF.
 | `LICENSE.md` | `89ad2c4f66dd29127527493e729c31e731f111cf10faf5774c3db9275ed0c22c` |
 
 The card stands on the app's page ground: a vertical gradient from `--bg2`
-(`#14111d`) at the top to `--bg` (`#0e0c15`) at 520 px. The title is
+(`#14111d`) at the top to `#0e0c15` at 520 px, the `--bg` value before 2026-12-25: the cards,
+the record stubs and the icons keep it, because each messenger already holds them. The title is
 `--txt`, «DAGGERHEART» is the header's muted brand line (`--muted2`, letter
 spacing 2), and the subtitle is `--muted`. The mark ("Icons" above) stands
 in an 84 px box at (50, 258) before the title. Gold is on the mark only, as

@@ -17,7 +17,11 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
+    navigation "Списки"
+      link "Списки" [url=/lists]
+      link "Мои предметы" [url=/homebrew]
     heading "Мои предметы" [level=1]
     navigation "Мои предметы"
       link "Предметы 12" [url=/homebrew]
@@ -90,6 +94,7 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Мастерская Ольхи
+Мои предметы
 Найти предмет
 Новый предмет
 Открывать при запуске
@@ -106,6 +111,7 @@ daggerheart.com
 Расходники
 Сбросить
 Снаряжение
+Списки
 Таблицы
 Топор Тлеющих УглейОсновное оружиеУникальноеРанг 2 · Магическое ... [namelen=163 namehash=a5051659]
 Условия использования
@@ -127,7 +133,11 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/f_src-hb_a
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
+    navigation "Lists"
+      link "Lists" [url=/en/lists]
+      link "My items" [url=/en/homebrew]
     heading "My items" [level=1]
     navigation "My items"
       link "Items 12" [url=/en/homebrew]
@@ -205,7 +215,9 @@ Item 007ItemA generated item for the measure.
 Item 008ItemA generated item for the measure.
 Items
 Items 12
+Lists
 LootDaggerheart
+My items
 New item
 Open on start
 Pistols

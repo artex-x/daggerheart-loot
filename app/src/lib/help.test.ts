@@ -254,7 +254,7 @@ describe('the help for a section', () => {
     expect(textOf(helpFor('mwt', 'en'), 0)).toContain('Hornet Hold 11 and The Drome 17');
   });
 
-  it('writes no help for «Мои предметы» and «Мои списки»', () => {
+  it('writes no help for «Мои предметы» and «Списки»', () => {
     for (const lang of LANGS) {
       expect(helpFor('homebrew', lang)).toBeNull();
       expect(helpFor('lists', lang)).toBeNull();

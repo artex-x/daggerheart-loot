@@ -110,7 +110,7 @@
   }
 
   .badge.fear {
-    color: var(--fear);
+    color: var(--fear-text);
     border-color: rgb(138 114 214 / 55%);
   }
 </style>

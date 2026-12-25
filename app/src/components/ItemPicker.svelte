@@ -385,10 +385,4 @@
   .pickmsg.said {
     padding: 8px 14px;
   }
-
-  @media (max-width: 600px) {
-    input {
-      height: 44px;
-    }
-  }
 </style>

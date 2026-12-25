@@ -1,6 +1,6 @@
 <script lang="ts">
-  /* The frame every route sits in: the brand, the three jobs, the language and the
-     account control, then the mode row on the roll sections. */
+  /* The frame every route sits in: the brand, the four jobs, the language and the account
+     control; up to 760 px the jobs are the bar at the window's bottom. */
   import AccountMenu from './AccountMenu.svelte';
   import AddSheet from './AddSheet.svelte';
   import Icon from './Icon.svelte';
@@ -34,18 +34,6 @@
      reader never sees «Войти» flash; a build with no sign-in draws none. */
   const accountShown = $derived(app.env.cloud !== null && app.user !== undefined);
   const onAccount = $derived(app.route.kind === 'account');
-  /* The account pages light the control's ring: the account, the lists and «Мои
-     предметы» with its editor (docs/specs/FEATURES.md, "Chrome"). */
-  const acctPage = $derived.by(() => {
-    const k = app.route.kind;
-    return (
-      k === 'account' ||
-      k === 'storedList' ||
-      k === 'homebrew' ||
-      k === 'homebrewItem' ||
-      (k === 'section' && app.section === 'lists')
-    );
-  });
   const userId = $derived(app.user?.userId ?? null);
 
   /* The account menu forgets itself on a navigation and on a user change. */
@@ -176,10 +164,10 @@
     );
   }
 
-  /* The mode controls change form at 761 px (the picker, the head's pills); a focused one
-     keeps the focus by its index, the last when the new form has fewer. Read here, before
-     any part of the frame redraws. */
-  const PILLS = 'nav.modes .mode, nav.modes .picker';
+  /* The mode controls and the jobs change form at 761 px (the picker or the head's pills,
+     the bar or the header's row); a focused one keeps the focus by its index, the last when
+     the new form has fewer. Read here, before any part of the frame redraws. */
+  const MOVED = ['nav.modes .mode, nav.modes .picker', 'nav.tabs a'];
   let wasNarrow: boolean | null = null;
   $effect.pre(() => {
     const now = app.band === 'narrow';
@@ -187,19 +175,23 @@
       const moved = wasNarrow !== null && wasNarrow !== now;
       wasNarrow = now;
       const active = document.activeElement;
-      const at = moved && active ? [...document.querySelectorAll(PILLS)].indexOf(active) : -1;
-      if (at < 0) return;
-      void tick().then(() => {
-        if (document.activeElement !== document.body) return;
-        const found = document.querySelectorAll<HTMLElement>(PILLS);
-        (found[at] ?? found[found.length - 1])?.focus();
-      });
+      if (!moved || !active) return;
+      for (const form of MOVED) {
+        const at = [...document.querySelectorAll(form)].indexOf(active);
+        if (at < 0) continue;
+        void tick().then(() => {
+          if (document.activeElement !== document.body) return;
+          const found = document.querySelectorAll<HTMLElement>(form);
+          (found[at] ?? found[found.length - 1])?.focus();
+        });
+      }
     });
   });
 
-  /* The header hides up to 760 px only (DESIGN.md, "The Hidden Header Rule"). */
+  /* The header hides up to 760 px, and in a short window at each width (DESIGN.md, "The
+     Hidden Header Rule"). */
   $effect(() => {
-    if (app.band !== 'narrow') return;
+    if (app.band !== 'narrow' && !app.short) return;
     const scroll = app.env.scroll;
     return scroll.onscroll(() => {
       head = nextHeader(head, {
@@ -258,8 +250,8 @@
     return row?.querySelector<HTMLElement>('button.row-main, .tile') ?? null;
   }
 
-  /* A header press changes the page and keeps the focus on its link, so the toast's live
-     region says the page's name once. */
+  /* A press in the navigation changes the page and keeps the focus on its link, so the
+     toast's live region says the page's name once. */
   let navSaid = $state('');
   let navSaidOff: ReturnType<typeof setTimeout> | undefined;
   onDestroy(() => {
@@ -297,7 +289,10 @@
       clearTimeout(navSaidOff);
       navSaid = '';
       void tick().then(() => {
-        if (app.navigations === now && topbar?.contains(document.activeElement)) {
+        if (
+          app.navigations === now &&
+          document.activeElement?.closest('.topbar, nav.tabs, .liststabs')
+        ) {
           navSaid = pageName ?? '';
           navSaidOff = setTimeout(() => {
             navSaid = '';
@@ -315,6 +310,7 @@
   $effect(() => {
     const nav = app.navigations;
     void app.band;
+    void app.short;
     untrack(() => {
       const r = app.route;
       const anchored = r.kind === 'tables' && r.anchor !== '';
@@ -326,7 +322,7 @@
     });
   });
 
-  /* The focus fix reads the header's real height: a narrow window wraps the brand row. */
+  /* The focus fix reads the header's real height: under 301 px the row wraps. */
   $effect(() => {
     const el = topbar;
     if (!el || typeof ResizeObserver !== 'function') return;
@@ -427,7 +423,7 @@
             <button
               type="button"
               class="acct in"
-              class:on={acctPage}
+              class:on={onAccount}
               bind:this={acctButton}
               aria-label={`${app.t.account}: ${app.user.email}`}
               aria-haspopup="menu"
@@ -457,7 +453,7 @@
         {:else}
           <a
             class="acct"
-            class:on={acctPage}
+            class:on={onAccount}
             bind:this={signInLink}
             href={app.href(ACCOUNT_HASH)}
             aria-current={onAccount ? 'page' : undefined}
@@ -466,7 +462,7 @@
         {/if}
       {/if}
     </div>
-    <TabBar {app} />
+    {#if app.band !== 'narrow'}<TabBar {app} />{/if}
   </div>
 </header>
 
@@ -489,6 +485,9 @@
      forward Tab reaches its buttons before the footer's links. It is fixed to the window's
      bottom, and the footer's bottom padding keeps its height clear under the page. -->
 <SelBar {app} />
+
+<!-- Outside the header: its `backdrop-filter` is the containing block of a fixed child. -->
+{#if app.band === 'narrow'}<TabBar {app} bar away={app.short && !head.shown} />{/if}
 
 <!-- The share page's add sheet: the bar's «В список» and an accepted request's toast open it. -->
 {#if app.addSheet}
@@ -551,8 +550,8 @@
   }
 
   /* off `.topbar` in style.css. Sticky and translucent: the tabs stay reachable
-     while a long table scrolls under them; up to 760 px the header leaves on a scroll
-     down and returns on a scroll up. */
+     while a long table scrolls under them; up to 760 px, and in a short window, the header
+     leaves on a scroll down and returns on a scroll up. */
   .topbar {
     position: sticky;
     top: 0;
@@ -585,22 +584,7 @@
     margin-right: auto;
   }
 
-  /* Up to 760 px the jobs take their own row under the brand (DESIGN.md, "The Two
-     Breakpoints Rule"). */
-  @media (max-width: 760px) {
-    .topbar-in {
-      flex-wrap: wrap;
-      row-gap: 11px;
-      min-height: 0;
-      padding-top: 11px;
-    }
-
-    .topbar-in > :global(.tabs) {
-      order: 3;
-      flex-basis: 100%;
-      margin-right: 0;
-    }
-
+  @media (max-width: 760px), (max-height: 480px) {
     .topbar {
       transition: transform 0.2s ease-out;
     }
@@ -612,10 +596,26 @@
     }
   }
 
+  /* The on-screen keyboard leaves a short window no room for the header. */
+  @media (max-height: 480px) {
+    .topbar:has(
+      ~ :global(
+        main
+          :is(
+            input:not([type='checkbox'], [type='radio'], [type='button'], [type='file']),
+            textarea
+          ):focus
+      )
+    ) {
+      transform: translateY(-100%);
+    }
+  }
+
   .brand {
     display: flex;
     align-items: center;
     gap: 10px;
+    min-height: var(--thumb);
     text-decoration: none;
     color: var(--txt);
   }
@@ -657,8 +657,26 @@
     gap: 8px;
   }
 
+  @media (min-width: 761px) and (max-width: 899px) {
+    .topbar-in {
+      gap: 8px;
+    }
+
+    .brand-txt i {
+      letter-spacing: 0.08em;
+    }
+  }
+
+  /* The brand's second line gives its width to the controls, so the header stays one row. */
+  @media (max-width: 340px) {
+    .brand-txt i {
+      display: none;
+    }
+  }
+
   /* 200% zoom on a 360 px phone is a 180 px window, as in `TabBar.svelte`. */
   @media (max-width: 300px) {
+    .topbar-in,
     .topbar-right {
       flex-wrap: wrap;
       justify-content: flex-end;
@@ -671,8 +689,8 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    height: 38px;
-    min-width: 38px;
+    height: max(38px, var(--thumb));
+    min-width: max(38px, var(--thumb));
     padding: 0 14px 0 11px;
     border-radius: 999px;
     background: var(--surface);
@@ -718,8 +736,7 @@
     text-transform: uppercase;
   }
 
-  /* On the account pages, and while the menu is open: the gold ring instead of a
-     lit job. */
+  /* On the account page, and while the menu is open: the gold ring. */
   .acct.on,
   .acct[aria-expanded='true'] {
     border-color: var(--gold);
@@ -733,11 +750,6 @@
   }
 
   @media (max-width: 600px) {
-    .acct {
-      height: 44px;
-      min-width: 44px;
-    }
-
     /* The brand row holds the brand, the language switch and «Войти» / "Sign in" on
        one line at 360 px with a classic scrollbar (313 px of row), measured 2026-10-30:
        the gaps, the switch's side padding and the brand line's tracking give way. */
@@ -754,11 +766,11 @@
     }
 
     .brand-txt i {
-      letter-spacing: 0.08em;
+      letter-spacing: 0;
     }
 
     .topbar .topbar-right :global(.seg button) {
-      padding-inline: 9px;
+      padding-inline: 8px;
     }
 
     .acct {
@@ -772,11 +784,17 @@
     width: var(--wrap);
     margin-inline: auto;
     margin-top: 20px;
-    /* The selection bar is fixed over the window's bottom: the page ends above it. */
-    padding: 22px 0 calc(40px + var(--selbar-h, 0px));
+    /* The selection bar and the job bar are fixed over the window's bottom: the page ends
+       above them. */
+    padding: 22px 0 calc(40px + var(--selbar-h, 0px) + var(--nav-h, 0px));
     color: var(--muted2);
     font-size: var(--t-data);
     border-top: 1px solid var(--line);
+  }
+
+  /* The record's dock is fixed there too; the print dock sticks inside its page. */
+  :global(body:has(.itempage .cardpick)) .foot {
+    padding-bottom: calc(40px + var(--pdock-h, 0px));
   }
 
   .foot p {
@@ -799,8 +817,8 @@
     text-decoration: underline;
   }
 
-  /* A text link reaches the target by its padded box and keeps its line: 24 px from 601 px,
-     the thumb target up to 600 px (DESIGN.md, "The Phone-First Rule"); the license's
+  /* A text link reaches the target by its padded box and keeps its line: 24 px, and
+     the thumb target on touch (DESIGN.md, "The Phone-First Rule"); the license's
      summary is the footer's last line. */
   @media screen {
     .foot-nav a {
@@ -813,23 +831,20 @@
     }
   }
 
-  @media screen and (min-width: 601px) {
+  @media screen {
     .foot-licence summary {
       padding-block: max(0px, calc((24px - 1lh) / 2));
       margin-block: min(0px, calc((1lh - 24px) / 2));
     }
   }
 
-  @media screen and (max-width: 600px) {
-    .brand {
-      padding-block: 5px;
-      margin-block: -5px;
-    }
-
+  @media screen and (max-width: 600px), screen and (pointer: coarse) {
     .foot-licence summary {
       display: flex;
       align-items: center;
       min-height: var(--thumb);
+      padding-block: 0;
+      margin-block: 0;
     }
   }
 

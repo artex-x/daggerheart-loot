@@ -139,8 +139,6 @@
     padding: 10px 0;
     width: var(--wrap);
     margin-inline: auto;
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
   }
 
   .selall {
@@ -148,7 +146,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 40px;
+    min-height: max(40px, var(--thumb));
     padding-right: 4px;
     font-size: var(--t-small);
     font-weight: 600;
@@ -207,6 +205,7 @@
       grid-template-columns: auto minmax(0, 1fr);
       grid-template-areas: 'all clear' 'summ summ' 'acts acts' 'below below';
       row-gap: 4px;
+      padding-block: 9px;
     }
 
     .selclear {

@@ -41,7 +41,7 @@
     column-gap: 6px;
     flex: 1 1 auto;
     min-width: 0;
-    min-height: 40px;
+    min-height: max(40px, var(--thumb));
     padding: 1px 8px 1px 12px;
     border: 1px solid var(--line2);
     border-radius: var(--r-sm);
@@ -98,7 +98,7 @@
     width: 100%;
     opacity: 0;
     font: inherit;
-    font-size: 16px;
+    font-size: var(--t-body);
     cursor: pointer;
   }
 </style>

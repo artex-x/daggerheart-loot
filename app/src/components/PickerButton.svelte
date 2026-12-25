@@ -39,7 +39,7 @@
     align-items: center;
     gap: 2px;
     max-width: 100%;
-    min-height: 40px;
+    min-height: max(40px, var(--thumb));
     padding: 0;
     border: 0;
     background: none;
@@ -49,7 +49,7 @@
     text-align: left;
   }
 
-  /* Two lines fit the row's 40 px. The Russian row leaves 94 px at 360 (measured
+  /* Two lines fit the row's 40 px and more. The Russian row leaves 94 px at 360 (measured
      2026-11-03): a larger face cuts «Расходники» and «Environments». */
   .picker-t {
     display: -webkit-box;
@@ -57,6 +57,8 @@
     -webkit-line-clamp: 2;
     line-clamp: 2;
     min-width: 0;
+    /* The glyphs' overhang under the last line, at every text size. */
+    padding-bottom: 0.1em;
     overflow: hidden;
     overflow-wrap: anywhere;
   }

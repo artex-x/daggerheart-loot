@@ -13,11 +13,10 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     button "RU" [pressed=true]
     button "EN" [pressed=false]
     button "Аккаунт: gm3@example.test" [expanded=false haspopup=menu]
-    navigation "Разделы"
-      link "Бросок" [url=/roll/std]
-      link "Таблицы" [url=/tables]
-      link "Поиск" [url=/search]
   main ""
+    navigation "Списки"
+      link "Списки" [url=/lists]
+      link "Мои предметы" [url=/homebrew]
     heading "Мои предметы" [level=1]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
     navigation "Мои предметы"
@@ -33,6 +32,11 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     ... button x36 of 40 same-shape siblings elided
     button "Учебный палаш 8 ОСНОВНОЕ ОРУЖИЕ Ранг 2 · Физическое · Проворност..." [namelen=132 namehash=d1ab0fbe]
     button "Учебный палаш 9 ОСНОВНОЕ ОРУЖИЕ Ранг 3 · Физическое · Проворност..." [namelen=132 namehash=a6b2658d]
+  navigation "Разделы"
+    link "Бросок" [url=/roll/std]
+    link "Таблицы" [url=/tables]
+    link "Поиск" [url=/search]
+    link "Списки" [url=/lists]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -57,6 +61,7 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Мешок спокойных сновПредметСпальный мешок для долгой дороги.
+Мои предметы
 Мои предметы: Предметы
 Найти предмет
 Новый предмет
@@ -83,6 +88,7 @@ daggerheart.com
 Спальный мешок странникаПредметСпальный мешок для долгой дороги.
 Спальный мешок тишиныПредметСпальный мешок для долгой дороги.
 Спальный мешок у костраПредметСпальный мешок для долгой дороги.
+Списки
 Таблицы
 Тёплый спальный мешокПредметСпальный мешок для долгой дороги.
 Условия использования
@@ -114,11 +120,10 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
     button "RU" [pressed=false]
     button "EN" [pressed=true]
     button "Account: gm3@example.test" [expanded=false haspopup=menu]
-    navigation "Sections"
-      link "Roll" [url=/en/roll/std]
-      link "Tables" [url=/en/tables]
-      link "Search" [url=/en/search]
   main ""
+    navigation "Lists"
+      link "Lists" [url=/en/lists]
+      link "My items" [url=/en/homebrew]
     heading "My items" [level=1]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
     navigation "My items"
@@ -134,6 +139,11 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
     ... button x36 of 40 same-shape siblings elided
     button "Warden's Bedroll ITEM A bedroll for a long road."
     button "Warm Bedroll ITEM A bedroll for a long road."
+  navigation "Sections"
+    link "Roll" [url=/en/roll/std]
+    link "Tables" [url=/en/tables]
+    link "Search" [url=/en/search]
+    link "Lists" [url=/en/lists]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -160,9 +170,11 @@ Find an item
 Healer's BedrollItemA bedroll for a long road.
 Hermit's BedrollItemA bedroll for a long road.
 Install as an app
+Lists
 LootDaggerheart
 More
 Moss PillowItemA rolled bed for a night on the road.
+My items
 My items: Items
 New item
 Nomad's BedrollItemA bedroll for a long road.

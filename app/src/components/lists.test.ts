@@ -116,7 +116,7 @@ describe('the row under a full card', () => {
     const { container } = await openCard(TWO_LISTS);
     await openMenuOn('Лавка в порту');
 
-    expect(screen.getByText('Списки')).toHaveClass('lbl');
+    expect(screen.getByText('Списки', { selector: '.lbl' })).toHaveClass('lbl');
     expect(chipNames(container)).toEqual(['Лавка в порту', 'Клад дракона']);
     expect(
       [...container.querySelectorAll('.pickchips .lrow .lc')].map((c) => c.textContent)
@@ -281,10 +281,10 @@ describe('the row under a full card', () => {
     try {
       await userEvent.click(screen.getByRole('button', { name: 'Новый список' }));
       expect(screen.getByPlaceholderText('Клад дракона')).toHaveFocus();
-      expect(screen.getByText('Списки')).toBeInTheDocument();
+      expect(screen.getByText('Списки', { selector: '.lbl' })).toBeInTheDocument();
 
       await userEvent.click(screen.getByRole('button', { name: 'Отмена' }));
-      expect(screen.getByText('Списки')).toBeInTheDocument();
+      expect(screen.getByText('Списки', { selector: '.lbl' })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Новый список' })).toBeInTheDocument();
     } finally {
       document.body.removeEventListener('click', onBubble);
@@ -295,10 +295,10 @@ describe('the row under a full card', () => {
   it('closes on a click outside the control', async () => {
     await openCard(TWO_LISTS);
     await openMenuOn('Лавка в порту');
-    expect(screen.getByText('Списки')).toBeInTheDocument();
+    expect(screen.getByText('Списки', { selector: '.lbl' })).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('heading', { level: 1 }));
-    expect(screen.queryByText('Списки')).not.toBeInTheDocument();
+    expect(screen.queryByText('Списки', { selector: '.lbl' })).not.toBeInTheDocument();
   });
 });
 
@@ -606,7 +606,7 @@ describe('with sign-in configured', () => {
     cloud.auth.session = () => new Promise(() => undefined);
     const { container } = withCloud(cloud);
     await openMenu();
-    expect(screen.getByText('Списки')).toBeInTheDocument();
+    expect(screen.getByText('Списки', { selector: '.lbl' })).toBeInTheDocument();
     expect(chipNames(container)).toEqual([]);
     expect(screen.queryByRole('button', { name: 'Новый список' })).not.toBeInTheDocument();
   });

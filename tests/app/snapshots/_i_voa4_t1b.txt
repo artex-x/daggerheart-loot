@@ -16,11 +16,12 @@ RootWebArea "Губитель из Сухостоя - Генератор лут�
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
     StaticText "УНИКАЛЬНОЕ"
     heading "Губитель из Сухостоя" [level=1]
-    ... StaticText x11 of 15 same-shape siblings elided
+    ... StaticText x15 of 19 same-shape siblings elided
     link "показать в таблице" [url=/tables/vault_of_ages/voa4_t1b]
     StaticText "потратить Надежду"
     StaticText ", чтобы поднять его как Гнилого Зомби под вашим контролем. Он ос..." [namelen=452 namehash=16d591e3]
@@ -55,6 +56,7 @@ daggerheart.com
 Печать
 Поделиться
 Поиск
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -74,11 +76,12 @@ RootWebArea "Deadwood Slayer - Daggerheart Loot Generator" [url=/i/en/voa4_t1b?v
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     StaticText "PRIMARY WEAPON"
     StaticText "UNIQUE"
     heading "Deadwood Slayer" [level=1]
-    ... StaticText x11 of 15 same-shape siblings elided
+    ... StaticText x15 of 19 same-shape siblings elided
     link "show in the table" [url=/en/tables/vault_of_ages/voa4_t1b]
     StaticText "spend a Hope"
     StaticText " to revive it as a Rotted Zombie under your control. It stays wi..." [namelen=390 namehash=77a68e25]
@@ -103,6 +106,7 @@ API
 Add to list
 EN
 Install as an app
+Lists
 LootDaggerheart
 More
 Print

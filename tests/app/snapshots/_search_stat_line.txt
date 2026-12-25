@@ -17,6 +17,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
@@ -209,6 +210,7 @@ daggerheart.com
 СкипетрОсновное оружиеРанг 1 · Магическое · Влияние · Далеко · d... [namelen=186 namehash=9aee2e9c]
 Снаряжение
 Солдатская ПикаОсновное оружиеУникальноеHope & FearРанг 3 · Физи... [namelen=236 namehash=deed5499]
+Списки
 Стальная АлебардаОсновное оружиеУникальноеРанг 2 · Физическое · ... [namelen=160 namehash=01805fe1]
 Таблицы
 Топор ЛабрисОсновное оружиеУникальноеРанг 3 · Физическое · Сила ... [namelen=129 namehash=3bbc6a82]
@@ -365,6 +367,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
@@ -398,6 +401,7 @@ EN
 Equipment
 Install as an app
 Items
+Lists
 LootDaggerheart
 Open on start
 Privacy

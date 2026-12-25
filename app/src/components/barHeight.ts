@@ -3,7 +3,8 @@
  * scroll padding and toast stop clear of it (`tokens.css`, `Toast.svelte`).
  *
  * @param el the bar
- * @param name the property, `--selbar-h`, `--ebar-h` or a dialog's `--dock-h`
+ * @param name the property, `--selbar-h`, `--ebar-h`, `--pdock-h`, `--nav-h` or a
+ *   dialog's `--dock-h`
  * @param root the element that holds the property: the document's root, or a dialog whose
  *   own toast copy reads it
  * @returns the cleanup for an `$effect`, which removes the property

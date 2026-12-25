@@ -17,6 +17,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
@@ -104,6 +105,7 @@ daggerheart.com
 Скипетр ИнеяОсновное оружиеУникальноеHope & FearРанг 3 · Магичес... [namelen=221 namehash=e27e542a]
 Складная ДубинкаВторичное оружиеУникальноеHope & FearРанг 2 · Фи... [namelen=250 namehash=952758a1]
 Снаряжение
+Списки
 Таблицы
 Укреплённый Полный ДоспехБроняУникальноеРанг 4 · Пороги 15/40 · ... [namelen=173 namehash=5c9a943f]
 Улучшенная Кольчуга из Змиевой ЧешуиБроняArazo's ArtifactsРанг 2... [namelen=240 namehash=87af6d14]
@@ -239,6 +241,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
@@ -321,6 +324,7 @@ Legendary ShortswordSecondary weaponTier 4 · Physical · Agility ... [namelen=1
 Legendary WhipswordPrimary weaponHope & FearTier 4 · Physical · ... [namelen=192 namehash=fd3eb678]
 Legendary Wyrmscale HauberkArmorArazo's ArtifactsTier 4 · Thresh... [namelen=209 namehash=82fa9a7b]
 Legendary Wyverntail WhipPrimary weaponArazo's ArtifactsTier 4 ·... [namelen=297 namehash=243d1c5d]
+Lists
 LongswordPrimary weaponTier 1 · Physical · Agility · Melee · d10... [namelen=83 namehash=86d04352]
 LootDaggerheart
 Monett's CloakArmorUniqueTier 3 · Thresholds 16/39 · Armor 6Magi... [namelen=122 namehash=728d03d1]

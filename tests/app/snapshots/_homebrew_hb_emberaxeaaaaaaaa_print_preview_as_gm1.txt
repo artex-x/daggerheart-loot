@@ -17,6 +17,7 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     link "Мои предметы" [url=/homebrew]
     heading "Топор Тлеющих Углей" [level=1]
@@ -110,17 +111,19 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
       button "Сохранить"
       button "Удалить"
       StaticText "Предмет есть в 1 списке: изменения появятся в нём сразу, в том ч..." [namelen=89 namehash=99b77b9e]
-    button "На экране" [pressed=false]
-    button "На печати" [pressed=true]
-    button "Цвет" [pressed=false]
-    button "Ч/б" [pressed=true]
-    button "63×88" [pressed=false]
-    button "44×63" [pressed=true]
-    StaticText "2"
-    ... StaticText x12 of 16 same-shape siblings elided
-    heading "ТОПОР ТЛЕЮЩИХ УГЛЕЙ" [level=2]
-    StaticText "Лезвие тлеет и не гаснет под дождём."
-    StaticText "Хоумбрю · Мастерская Ольхи · Холодное оружие"
+    generic ""
+      button "На экране" [pressed=false]
+      button "На печати" [pressed=true]
+      button "Цвет" [pressed=false]
+      button "Ч/б" [pressed=true]
+      button "63×88" [pressed=false]
+      button "44×63" [pressed=true]
+      StaticText "2"
+      StaticText "РАНГ"
+      ... StaticText x11 of 15 same-shape siblings elided
+      heading "ТОПОР ТЛЕЮЩИХ УГЛЕЙ" [level=2]
+      StaticText "Лезвие тлеет и не гаснет под дождём."
+      StaticText "Хоумбрю · Мастерская Ольхи · Холодное оружие"
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -189,6 +192,7 @@ daggerheart.com
 Сила
 Снаряжение
 Сохранить
+Списки
 Список
 Средне
 Таблица
@@ -220,6 +224,7 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     link "My items" [url=/en/homebrew]
     heading "Ember Axe" [level=1]
@@ -313,17 +318,19 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
       button "Save"
       button "Delete"
       StaticText "The item is in 1 list: changes appear there at once, for players..." [namelen=81 namehash=cd6f853a]
-    button "On screen" [pressed=false]
-    button "In print" [pressed=true]
-    button "Color" [pressed=false]
-    button "B&W" [pressed=true]
-    button "63×88" [pressed=false]
-    button "44×63" [pressed=true]
-    StaticText "2"
-    ... StaticText x12 of 16 same-shape siblings elided
-    heading "ТОПОР ТЛЕЮЩИХ УГЛЕЙ" [level=2]
-    StaticText "Лезвие тлеет и не гаснет под дождём."
-    StaticText "Хоумбрю · Мастерская Ольхи · Холодное оружие"
+    generic ""
+      button "On screen" [pressed=false]
+      button "In print" [pressed=true]
+      button "Color" [pressed=false]
+      button "B&W" [pressed=true]
+      button "63×88" [pressed=false]
+      button "44×63" [pressed=true]
+      StaticText "2"
+      StaticText "РАНГ"
+      ... StaticText x11 of 15 same-shape siblings elided
+      heading "ТОПОР ТЛЕЮЩИХ УГЛЕЙ" [level=2]
+      StaticText "Лезвие тлеет и не гаснет под дождём."
+      StaticText "Хоумбрю · Мастерская Ольхи · Холодное оружие"
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -368,6 +375,7 @@ Instinct
 Italic
 Item
 Knowledge
+Lists
 LootDaggerheart
 Made from
 Magic

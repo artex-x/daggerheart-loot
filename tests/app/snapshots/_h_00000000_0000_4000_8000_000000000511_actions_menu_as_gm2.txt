@@ -17,12 +17,13 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
     StaticText "УНИКАЛЬНОЕ"
     heading "Топор Тлеющих Углей" [level=1]
-    ... StaticText x7 of 11 same-shape siblings elided
-    StaticText "Двуручное"
+    ... StaticText x11 of 15 same-shape siblings elided
+    StaticText "Магическое"
     StaticText "Лезвие тлеет и не гаснет под дождём."
     button "В список" [expanded=false]
     button "Поделиться"
@@ -66,6 +67,7 @@ daggerheart.com
 Скопировать ссылку
 Скопировать текст
 Сохранить себе
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -84,12 +86,13 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/h/00000000-0000-40
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     StaticText "PRIMARY WEAPON"
     StaticText "UNIQUE"
     heading "Ember Axe" [level=1]
-    ... StaticText x7 of 11 same-shape siblings elided
-    StaticText "Two-Handed"
+    ... StaticText x11 of 15 same-shape siblings elided
+    StaticText "Magic"
     StaticText "The blade smoulders and does not go out in the rain."
     button "Add to list" [expanded=false]
     button "Share"
@@ -123,6 +126,7 @@ Copy name
 Copy text
 EN
 Install as an app
+Lists
 LootDaggerheart
 More
 Print

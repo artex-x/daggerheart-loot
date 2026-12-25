@@ -68,6 +68,7 @@ daggerheart.com
 Спальный мешок странникаПредметХоумбрюСпальный мешок для долгой ... [namelen=71 namehash=85b5fd17]
 Спальный мешок тишиныПредметХоумбрюСпальный мешок для долгой дор... [namelen=68 namehash=46afd68a]
 Спальный мешок у костраПредметХоумбрюСпальный мешок для долгой д... [namelen=70 namehash=164f3632]
+Списки
 Таблицы
 Тёплый спальный мешокПредметХоумбрюСпальный мешок для долгой дор... [namelen=68 namehash=c3e96eda]
 Условия использования
@@ -119,6 +120,7 @@ Healer's BedrollItemHomebrewA bedroll for a long road.
 Hermit's BedrollItemHomebrewA bedroll for a long road.
 Install as an app
 Items
+Lists
 LootDaggerheart
 More
 No. 1Premium BedrollItemDuring downtime, you automatically clear... [namelen=74 namehash=e0bf73ae]

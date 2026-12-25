@@ -16,6 +16,7 @@ RootWebArea "Fitzgibbon's Antiques & Oddities - Генератор лута Dagg
       link "Бросок" [url=/roll/fitzgibbons_antiques_and_oddities]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Бросок" [level=1]
     navigation "Режим броска"
@@ -83,6 +84,7 @@ daggerheart.com
 Поделиться: Напёрсток Ткача Эфира
 Поиск
 Результат броска
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -101,6 +103,7 @@ RootWebArea "Fitzgibbon's Antiques & Oddities - Daggerheart Loot Generator" [url
       link "Roll" [url=/en/roll/fitzgibbons_antiques_and_oddities]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Roll" [level=1]
     navigation "Roll mode"
@@ -150,6 +153,7 @@ EN
 Fitzgibbon's Antiques & Oddities
 Fitzgibbon's Antiques & Oddities Volume 1
 Install as an app
+Lists
 LootDaggerheart
 More: Aetherweaver's Thimble
 One higher

@@ -47,7 +47,8 @@
   .page-h {
     margin: 0 0 4px;
     font-size: var(--t-page);
-    font-weight: var(--h-page-weight);
+    font-family: var(--display);
+    font-weight: var(--display-weight);
     letter-spacing: var(--h-page-spacing);
     display: flex;
     align-items: center;

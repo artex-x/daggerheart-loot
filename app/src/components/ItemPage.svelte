@@ -17,6 +17,7 @@
   import StatusRegion from './StatusRegion.svelte';
   import TableLink from './TableLink.svelte';
   import UpdatedLine from './UpdatedLine.svelte';
+  import { watchBarHeight } from './barHeight.js';
   import { isCloudId } from '../lib/cloudLists.js';
   import { cardVersion, itemHash, tablesHash } from '../lib/hash.js';
   import { isHomebrewRecord } from '../lib/homebrew.js';
@@ -148,6 +149,8 @@
           }}
           onopen={opener(openRecord)}
           manage={view?.mine ?? false}
+          dock={(el: HTMLElement) =>
+            app.band === 'narrow' ? watchBarHeight(el, '--pdock-h') : undefined}
         >
           {#snippet pick()}
             <PickRow {app} {it} {index} owner={view?.mine ?? false} />

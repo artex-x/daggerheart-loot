@@ -2136,13 +2136,14 @@ describe('the scroll port', () => {
 });
 
 describe('the viewport port', () => {
-  it('reads the band and the large step from three media queries and follows them', () => {
-    const state = { narrow: true, wide: false, large: false };
+  it('reads the band, the large step and the short window from four queries and follows them', () => {
+    const state = { narrow: true, wide: false, large: false, short: false };
     const listeners: (() => void)[] = [];
     try {
       vi.stubGlobal('matchMedia', (q: string) => ({
         get matches() {
           if (q === '(min-width: 1440px)') return state.large;
+          if (q === '(max-height: 480px)') return state.short;
           return q === '(max-width: 760px)' ? state.narrow : state.wide;
         },
         addEventListener: (_: string, cb: () => void) => listeners.push(cb),
@@ -2162,7 +2163,11 @@ describe('the viewport port', () => {
       state.large = true;
       listeners[2]?.();
       expect(port.large()).toBe(true);
-      expect(seen).toEqual(['mid', 'wide', 'wide']);
+      expect(port.short()).toBe(false);
+      state.short = true;
+      listeners[3]?.();
+      expect(port.short()).toBe(true);
+      expect(seen).toEqual(['mid', 'wide', 'wide', 'wide']);
       stop();
       expect(listeners).toHaveLength(0);
     } finally {
@@ -2183,11 +2188,11 @@ describe('the viewport port', () => {
     const port = fakeViewport('narrow');
     const seen: string[] = [];
     const stop = port.onchange((b) => seen.push(b));
-    port.set('mid', true);
-    expect(port.large()).toBe(true);
+    port.set('mid', true, true);
+    expect([port.large(), port.short()]).toEqual([true, true]);
     stop();
     port.set('wide');
-    expect(port.large()).toBe(true);
+    expect([port.large(), port.short()]).toEqual([true, true]);
     expect(port.band()).toBe('wide');
     expect(seen).toEqual(['mid']);
   });

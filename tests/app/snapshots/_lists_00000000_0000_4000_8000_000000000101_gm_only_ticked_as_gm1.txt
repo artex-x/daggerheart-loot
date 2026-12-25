@@ -17,6 +17,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     StaticText "Лавка кузнеца"
     textbox "Название списка" [value=Лавка кузнеца multiline=true readonly=false required=false]
@@ -185,6 +186,7 @@ daggerheart.com
 Скопировать текст
 Скрыть от игроков (2)
 Снять выделение
+Списки
 Стеганый Доспех
 Таблицы
 Топор Тлеющих Углей
@@ -218,6 +220,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     StaticText "Лавка кузнеца"
     textbox "List name" [value=Лавка кузнеца multiline=true readonly=false required=false]
@@ -337,6 +340,7 @@ In coins
 Install as an app
 Leviathan Harpoon
 List name
+Lists
 LootDaggerheart
 Max, take all: Premium Bedroll
 Min, take 1: Premium Bedroll

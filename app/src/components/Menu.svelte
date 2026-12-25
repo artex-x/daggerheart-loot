@@ -110,6 +110,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    min-height: var(--thumb);
     padding: 9px 12px;
     border-radius: var(--r-sm);
     color: var(--txt);
@@ -125,12 +126,6 @@
   .menu :global([role='menuitem']:hover),
   .menu :global([role='menuitem']:focus) {
     background: var(--surface2);
-  }
-
-  @media (max-width: 600px) {
-    .menu :global([role='menuitem']) {
-      min-height: 44px;
-    }
   }
 
   .menu:global([data-side='up']) {

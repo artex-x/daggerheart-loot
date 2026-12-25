@@ -33,11 +33,14 @@ function headerBottom(inDialog: boolean): number {
   return Math.max(0, bottom);
 }
 
-/** The room the selection bar and the print dock take at the window's bottom. */
-function barsHeight(): number {
+/** The room the page's bars take at the window's bottom; a dialog lies over them. */
+function barsHeight(inDialog: boolean): number {
+  if (inDialog) return 0;
   const style = getComputedStyle(document.documentElement);
-  const read = (name: string): number => parseFloat(style.getPropertyValue(name)) || 0;
-  return read('--selbar-h') + read('--pdock-h');
+  return ['--selbar-h', '--pdock-h', '--nav-h'].reduce(
+    (sum, name) => sum + (parseFloat(style.getPropertyValue(name)) || 0),
+    0
+  );
 }
 
 /**
@@ -89,7 +92,7 @@ export function openOverlay(
     const view = viewport();
     const inDialog = !!box.closest('dialog[open]');
     const topInset = view.top + GAP + headerBottom(inDialog);
-    const bottomInset = GAP + barsHeight();
+    const bottomInset = GAP + barsHeight(inDialog);
     box.style.maxHeight = '';
     box.style.overflowY = '';
     const h = box.offsetHeight;

@@ -66,7 +66,7 @@
     font-weight: 600;
   }
 
-  /* The thumb target up to 600 px and 24 px from 601 px, the growth given back (DESIGN.md,
+  /* The thumb target on touch, else 24 px, the growth given back (DESIGN.md,
      "The Phone-First Rule"). */
   .linkbtn {
     position: relative;

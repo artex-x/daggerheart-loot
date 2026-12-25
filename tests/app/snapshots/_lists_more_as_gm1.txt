@@ -4,7 +4,7 @@
 # as: gm1
 
 ## ru :: tree
-RootWebArea "Мои списки - Генератор лута Daggerheart" [url=/lists?as=gm1]
+RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists?as=gm1]
   link "К содержимому" [url=/lists?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -13,12 +13,11 @@ RootWebArea "Мои списки - Генератор лута Daggerheart" [url
     button "RU" [pressed=true]
     button "EN" [pressed=false]
     button "Аккаунт: gm1@example.test" [expanded=false haspopup=menu]
-    navigation "Разделы"
-      link "Бросок" [url=/roll/std]
-      link "Таблицы" [url=/tables]
-      link "Поиск" [url=/search]
   main ""
-    heading "Мои списки" [level=1]
+    navigation "Списки"
+      link "Списки" [url=/lists]
+      link "Мои предметы" [url=/homebrew]
+    heading "Списки" [level=1]
     button "Новый список" [expanded=false]
     button "Ещё" [expanded=true haspopup=menu]
     menu "Ещё" [orientation=vertical]
@@ -40,6 +39,11 @@ RootWebArea "Мои списки - Генератор лута Daggerheart" [url
       StaticText "Трофеи"
       StaticText "2 позиции · изменён в прошлом месяце"
     button "Ещё: Трофеи" [expanded=false haspopup=menu]
+  navigation "Разделы"
+    link "Бросок" [url=/roll/std]
+    link "Таблицы" [url=/tables]
+    link "Поиск" [url=/search]
+    link "Списки" [url=/lists]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -68,17 +72,19 @@ daggerheart.com
 Конфиденциальность
 Лавка кузнеца, 10 позиций, изменён 3 дня назад
 ЛутDaggerheart
+Мои предметы
 Новый список
 Открывать при запуске
 Поиск
 Пустой список, 0 позиций, изменён 1 час назад
+Списки
 Таблицы
 Трофеи, 2 позиции, изменён в прошлом месяце
 Условия использования
 Установить как приложение
 
 ## en :: tree
-RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
+RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
   link "Skip to content" [url=/en/lists?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -87,12 +93,11 @@ RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
     button "RU" [pressed=false]
     button "EN" [pressed=true]
     button "Account: gm1@example.test" [expanded=false haspopup=menu]
-    navigation "Sections"
-      link "Roll" [url=/en/roll/std]
-      link "Tables" [url=/en/tables]
-      link "Search" [url=/en/search]
   main ""
-    heading "My lists" [level=1]
+    navigation "Lists"
+      link "Lists" [url=/en/lists]
+      link "My items" [url=/en/homebrew]
+    heading "Lists" [level=1]
     button "New list" [expanded=false]
     button "More" [expanded=true haspopup=menu]
     menu "More" [orientation=vertical]
@@ -114,6 +119,11 @@ RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
       StaticText "Трофеи"
       StaticText "2 items · edited last month"
     button "More: Трофеи" [expanded=false haspopup=menu]
+  navigation "Sections"
+    link "Roll" [url=/en/roll/std]
+    link "Tables" [url=/en/tables]
+    link "Search" [url=/en/search]
+    link "Lists" [url=/en/lists]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -131,11 +141,13 @@ Account: gm1@example.test
 EN
 Import from file
 Install as an app
+Lists
 LootDaggerheart
 More
 More: Лавка кузнеца
 More: Пустой список
 More: Трофеи
+My items
 New list
 Open on start
 Privacy

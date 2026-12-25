@@ -17,6 +17,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -238,6 +239,7 @@ daggerheart.com
 Сила
 Складная ДубинкаУникальноеHope & FearФизическое · Сила · Вплотну... [namelen=225 namehash=d74f52a1]
 Снаряжение
+Списки
 Список
 Средне
 Ссылка на раздел
@@ -298,6 +300,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_secondary]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -503,6 +506,7 @@ Legendary Wooden StakeDark Heart of AndaluriaPhysical · Strength... [namelen=19
 Link to this section
 Link to this table
 List
+Lists
 LootDaggerheart
 Magic
 Many Worlds Tavern

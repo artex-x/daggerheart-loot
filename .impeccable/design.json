@@ -637,7 +637,7 @@
       "A five-hue tag system that lives on badges alone.",
       "Tonal depth from a four-step surface ramp, plus exactly one shadow.",
       "One self-hosted UI face, Source Sans 3, with tabular figures.",
-      "A locked type scale of ten steps (plus a 19px numeral), enforced by a test.",
+      "A locked type scale in rem (plus a 19px numeral), enforced by a test.",
       "Monospace only for a value a person types or counts.",
       "Two worlds in one product: the dark screen, and the white printed card."
     ],
@@ -663,8 +663,8 @@
         "section": "colors"
       },
       {
-        "name": "The Ten Steps Rule",
-        "body": "The scale is 23, 20, 18, 16, 15, 14, 13, 12 and 11.5 px plus the 19px numeral: the --t-* tokens in tokens.css. A component takes a size from a token, never a literal. Data text is never below 13px. tests/app/typo.js fails on a size outside the list.",
+        "name": "The Type Steps Rule",
+        "body": "The scale is 28, 23, 20, 18, 16, 15, 14 and 13 px plus the 19px numeral: the --t-* tokens in tokens.css, in rem. A component takes a size from a token, never a literal. No text is below 13px. tests/app/typo.js fails on a size outside the list.",
         "section": "typography"
       },
       {
@@ -684,7 +684,7 @@
       },
       {
         "name": "The Local Font Rule",
-        "body": "One self-hosted family from the build's own origin. No font service and no font from another origin, ever.",
+        "body": "Two self-hosted families from the build's own origin: Source Sans 3 for the interface, Source Serif 4 for headings and record names. No font service and no font from another origin, ever.",
         "section": "typography"
       },
       {
@@ -699,7 +699,7 @@
       },
       {
         "name": "The Phone-First Rule",
-        "body": "Player surfaces are designed at 360x640 first. Up to 600px every pressed control is at least 40x40px (--thumb).",
+        "body": "Player surfaces are designed at 360x640 first. Up to 600px, and on touch at every width, every pressed control is at least 44x44px (--thumb).",
         "section": "layout"
       },
       {

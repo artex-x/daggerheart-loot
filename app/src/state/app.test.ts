@@ -1047,7 +1047,9 @@ describe('the layout band', () => {
     expect(app.band).toBe('mid');
     expect(app.large).toBe(false);
     viewport.set('wide', true);
-    expect(app.large).toBe(true);
+    expect([app.large, app.short]).toEqual([true, false]);
+    viewport.set('wide', true, true);
+    expect(app.short).toBe(true);
     viewport.set('mid', false);
     app.stop();
     viewport.set('wide');
@@ -2643,7 +2645,7 @@ describe('account lists', () => {
       note: 'Открыта с рассвета до заката.'
     });
     expect(app.cloudLists?.get('00000000-0000-4000-8000-000000005000')?.hnote).toBeUndefined();
-    expect(app.toast?.msg).toBe('Копия списка «Лавка кузнеца» сохранена в «Мои списки»');
+    expect(app.toast?.msg).toBe('Копия списка «Лавка кузнеца» сохранена в «Списки»');
     expect(app.cloning).toBe(false);
     app.stop();
   });

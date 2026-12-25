@@ -17,12 +17,13 @@ RootWebArea "Палаш - Генератор лута Daggerheart" [url=/i/q1?as
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
     heading "Палаш" [level=1]
     StaticText "Снаряжение · Оружие · Ранг 1 "
     link "показать в таблице" [url=/tables/eq_weapon/q1]
-    ... StaticText x8 of 12 same-shape siblings elided
+    ... StaticText x12 of 16 same-shape siblings elided
     StaticText "РАНГ"
     StaticText "1"
     button "Учебный палаш 1 (HB)" [description=Учебный палаш 1 (HB)]
@@ -76,6 +77,7 @@ daggerheart.com
 Поделиться
 Поиск
 Продвинутый Палаш
+Списки
 Таблицы
 Улучшенный Палаш
 Условия использования
@@ -112,12 +114,13 @@ RootWebArea "Broadsword - Daggerheart Loot Generator" [url=/i/en/q1?as=gm3&v=<v>
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     StaticText "PRIMARY WEAPON"
     heading "Broadsword" [level=1]
     StaticText "Equipment · Weapons · Tier 1 "
     link "show in the table" [url=/en/tables/eq_weapon/q1]
-    ... StaticText x8 of 12 same-shape siblings elided
+    ... StaticText x12 of 16 same-shape siblings elided
     StaticText "TIER"
     StaticText "1"
     button "Practice Broadsword 1 (HB)" [description=Practice Broadsword 1 (HB)]
@@ -163,6 +166,7 @@ EN
 Improved Broadsword
 Install as an app
 Legendary Broadsword
+Lists
 LootDaggerheart
 More
 Practice Broadsword 1 (HB)

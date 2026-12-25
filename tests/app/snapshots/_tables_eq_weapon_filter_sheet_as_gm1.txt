@@ -523,6 +523,7 @@ daggerheart.com
 Скипетр ЭлиасаМагическое · Влияние · Далеко · d6+3 маг · Одноруч... [namelen=67 namehash=9dc6c6dd]
 СкипетрМагическое · Влияние · Далеко · d6 маг · Двуручное
 Солдатская ПикаФизическое · Проворность · Близко · d10+5 физ · Д... [namelen=72 namehash=d29e0457]
+Списки
 Список
 Средне
 Ссылка на раздел
@@ -1140,6 +1141,7 @@ Legendary WhipswordPhysical · Finesse · Very Close · d8+9 phy · ... [namelen
 Legendary Wyverntail WhipPhysical · Agility · Very Close · d10+6... [namelen=81 namehash=0bb96c1d]
 Link to this section
 List
+Lists
 LongbowPhysical · Agility · Very Far · d8+3 phy · Two-Handed
 LongswordPhysical · Agility · Melee · d10+3 phy · Two-Handed
 LootDaggerheart

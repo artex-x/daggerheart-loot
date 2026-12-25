@@ -16,6 +16,7 @@ RootWebArea "Grandam's Bags - Генератор лута Daggerheart" [url=/rol
       link "Бросок" [url=/roll/grandams_bags]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Бросок" [level=1]
     navigation "Режим броска"
@@ -81,6 +82,7 @@ daggerheart.com
 Поделиться: Омела
 Поиск
 Результат броска
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -99,6 +101,7 @@ RootWebArea "Grandam's Bags - Daggerheart Loot Generator" [url=/en/roll/grandams
       link "Roll" [url=/en/roll/grandams_bags]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Roll" [level=1]
     navigation "Roll mode"
@@ -146,6 +149,7 @@ EN
 Grandam's Bags
 Grandam's Bags of Magic, Mischief and Merriment
 Install as an app
+Lists
 LootDaggerheart
 Mistletoe
 More: Mistletoe

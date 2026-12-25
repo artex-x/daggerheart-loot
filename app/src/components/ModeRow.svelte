@@ -164,6 +164,7 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
+    min-height: var(--thumb);
     text-decoration: none;
     border: 1px solid var(--line2);
     background: var(--surface);

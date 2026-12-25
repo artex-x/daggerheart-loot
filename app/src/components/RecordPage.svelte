@@ -11,6 +11,7 @@
   import RecordCard from './RecordCard.svelte';
   import RecordHost from './RecordHost.svelte';
   import TableLink from './TableLink.svelte';
+  import { watchBarHeight } from './barHeight.js';
   import { isHomebrewKey } from '../lib/homebrew.js';
   import { tablesHash } from '../lib/hash.js';
   import { tableOf, whereFrom } from '../lib/label.js';
@@ -98,6 +99,8 @@
           }}
           onopen={openRecord}
           manage={isHomebrewKey(it.id)}
+          dock={(el: HTMLElement) =>
+            app.band === 'narrow' ? watchBarHeight(el, '--pdock-h') : undefined}
         >
           {#snippet pick()}
             <PickRow {app} {it} {index} />

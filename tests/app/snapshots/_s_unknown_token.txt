@@ -16,6 +16,7 @@ RootWebArea "Генератор лута Daggerheart" [url=/s/unknown-token]
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Список больше не доступен" [level=1]
     StaticText "Владелец удалил эту ссылку или список."
@@ -44,6 +45,7 @@ daggerheart.com
 ЛутDaggerheart
 На главную
 Поиск
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -62,6 +64,7 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/s/unknown-token]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "This list is no longer available" [level=1]
     StaticText "The owner deleted this link or the list."
@@ -83,6 +86,7 @@ API
 EN
 Home
 Install as an app
+Lists
 LootDaggerheart
 Privacy
 RU

@@ -17,6 +17,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -208,6 +209,7 @@ daggerheart.com
 Скопировать текст
 Снаряжение
 Снять выделение
+Списки
 Список
 Ссылка на таблицу
 Таблицы
@@ -234,6 +236,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -396,6 +399,7 @@ Items
 Lakestrider Boots
 Link to this table
 List
+Lists
 LootDaggerheart
 Lorekeeper
 Manacles

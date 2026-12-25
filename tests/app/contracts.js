@@ -286,19 +286,55 @@ const { ok } = rep;
     await hCtx.close();
   }
 
+  /* It loads the data as `window.LOOT`. */
+  const stubs = require('../../tools/build-share-pages.js');
+
   console.log('the stat line');
   const lines = JSON.parse(
     fs.readFileSync(path.join(FIX, 'statlines', 'equipment.json'), 'utf8')
   );
   const ids = Object.keys(lines);
+  /* The table row draws the line; its tier is in the line or in the heading over the row. The
+     record card draws the same parts as labeled pairs (`app/src/lib/i18n.test.ts`). */
+  const { items, eq } = global.window.LOOT;
+  const eqOf = new Map(
+    [...Object.values(items).flat(), ...eq].filter((it) => it.eq).map((it) => [it.id, it.eq.t])
+  );
   for (const lang of ['ru', 'en']) {
     const { ctx, page, d } = await fresh({ width: 1280, height: 900, lang });
+    /* One open per table: a page of 200 rows costs seconds, and its rows arrive in steps. */
+    const drawn = {};
+    for (const type of new Set(ids.map((id) => eqOf.get(id)))) {
+      const mine = ids.filter((id) => eqOf.get(id) === type);
+      await d.open('#/tables/eq_' + type);
+      await page
+        .waitForFunction(
+          (all) => all.every((id) => document.querySelector('[data-row="' + id + '"]')),
+          { timeout: 20000 },
+          mine
+        )
+        .catch(() => {});
+      Object.assign(
+        drawn,
+        await page.evaluate(
+          (all) =>
+            Object.fromEntries(
+              all.map((id) => {
+                const row = document.querySelector('[data-row="' + id + '"]');
+                const line = row?.querySelector('.rstats')?.textContent.split('\u00a0· ') ?? [];
+                const heading = row?.closest('.tsection')?.querySelector('h2')?.textContent;
+                return [id, { line, heading: heading?.trim() ?? '' }];
+              })
+            ),
+          mine
+        )
+      );
+    }
     for (const id of ids) {
-      await d.open('#/i/' + id);
-      const parts = await page.evaluate(() => {
-        const box = document.querySelector('.eqstats');
-        return box ? [...box.querySelectorAll('span')].map((s) => s.textContent) : null;
-      });
+      const { line, heading } = drawn[id];
+      /* A section names its tier, «Артефакты» in the plural. */
+      const [tier] = lines[id][lang];
+      const parts = line[0] === tier || !heading.startsWith(tier) ? line : [tier, ...line];
       ok(
         JSON.stringify(parts) === JSON.stringify(lines[id][lang]),
         id +
@@ -317,7 +353,6 @@ const { ok } = rep;
   /* The stub builder copies the record page's path words (tools/share-card.mjs,
      PATH_TEXT); one record per table in each language catches a drift, and a rung of
      each lined roll pool, which names its tier and no roll. */
-  const stubs = require('../../tools/build-share-pages.js');
   const firstOf = { 'arazo rung': 'aa20', 'ph rung': 'ph38' };
   for (const arr of Object.values(global.window.LOOT.items).concat([global.window.LOOT.eq])) {
     for (const it of arr) {

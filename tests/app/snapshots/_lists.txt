@@ -1,9 +1,9 @@
 # #/lists
 # route: #/lists
-# why: signed out: the head with the pin and no primary, the plate with the kind glyph and the sign-in prompt
+# why: signed out: the two tabs, the head with the pin and no primary, the plate with the kind glyph, what a list is for and «Войти»
 
 ## ru :: tree
-RootWebArea "Мои списки - Генератор лута Daggerheart" [url=/lists]
+RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists]
   link "К содержимому" [url=/lists#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -16,10 +16,14 @@ RootWebArea "Мои списки - Генератор лута Daggerheart" [url
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
-    heading "Мои списки" [level=1]
+    navigation "Списки"
+      link "Списки" [url=/lists]
+      link "Мои предметы" [url=/homebrew]
+    heading "Списки" [level=1]
     button "Открывать при запуске" [pressed=false]
-    StaticText "Войдите, чтобы создавать списки: они хранятся в аккаунте и откры..." [namelen=91 namehash=6acb7841]
+    StaticText "Соберите находки в список и отправьте игрокам ссылкой. Список хр..." [namelen=126 namehash=7fc51380]
     button "Войти"
   contentinfo ""
     navigation "Страницы сайта"
@@ -42,14 +46,16 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
+Мои предметы
 Открывать при запуске
 Поиск
+Списки
 Таблицы
 Условия использования
 Установить как приложение
 
 ## en :: tree
-RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists]
+RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists]
   link "Skip to content" [url=/en/lists#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -62,10 +68,14 @@ RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
-    heading "My lists" [level=1]
+    navigation "Lists"
+      link "Lists" [url=/en/lists]
+      link "My items" [url=/en/homebrew]
+    heading "Lists" [level=1]
     button "Open on start" [pressed=false]
-    StaticText "Sign in to create lists: they are kept in your account and open ..." [namelen=78 namehash=3401c3a9]
+    StaticText "Collect finds in a list and send it to your players as one link...." [namelen=145 namehash=35ace91e]
     button "Sign in"
   contentinfo ""
     navigation "Site pages"
@@ -82,7 +92,9 @@ AI assistants
 API
 EN
 Install as an app
+Lists
 LootDaggerheart
+My items
 Open on start
 Privacy
 RU

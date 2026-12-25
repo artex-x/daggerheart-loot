@@ -15,7 +15,7 @@
 <style>
   .selmode {
     flex: none;
-    height: 40px;
+    height: max(40px, var(--thumb));
     padding: 0 11px;
     border: 1px solid var(--line2);
     border-radius: var(--r-sm);

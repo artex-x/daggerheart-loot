@@ -859,7 +859,14 @@
     });
   }
 
-  $effect(() => (ebar && narrow ? watchBarHeight(ebar, '--ebar-h') : undefined));
+  $effect(() => (ebar ? watchBarHeight(ebar, '--ebar-h') : undefined));
+
+  /* From 761 to 799 px the preview stands under the form (docs/specs/FEATURES.md, "Saving"). */
+  function toPreview(): void {
+    if (!previewColumn) return;
+    previewColumn.focus({ preventScroll: true });
+    app.env.scroll.into(previewColumn, { block: 'start' });
+  }
 </script>
 
 <!-- eslint-disable @typescript-eslint/no-confusing-void-expression -- a `{@render}` tag
@@ -1559,8 +1566,13 @@
                 </MoreMenu>
               </span>
             {/if}
-          {:else if stored}
-            <Button variant="danger" onclick={() => void remove()}>{t.del}</Button>
+          {:else}
+            {#if app.band === 'mid'}
+              <span class="topreview"><Button onclick={toPreview}>{t.hbPreview}</Button></span>
+            {/if}
+            {#if stored}
+              <Button variant="danger" onclick={() => void remove()}>{t.del}</Button>
+            {/if}
           {/if}
         </div>
         {#if uploadingArt}
@@ -1577,6 +1589,7 @@
     {#if !narrow}
       <div
         class="preview"
+        tabindex="-1"
         bind:this={previewColumn}
         lang={editIn === app.lang ? undefined : editIn}
       >
@@ -1651,7 +1664,12 @@
   /* A shorter picture keeps the actions in view at 1280x800. */
   @media (min-width: 800px) and (max-width: 1439px) {
     .preview :global(.card.full .card-media) {
-      max-height: clamp(240px, 100dvh - 560px, 420px);
+      max-height: clamp(140px, 100dvh - 662px, 420px);
+    }
+
+    .preview :global(.card.full .statb) {
+      margin-block: 0;
+      padding-block: 6px;
     }
   }
 
@@ -1827,21 +1845,34 @@
   }
 
   /* The fold's summary reaches the thumb target by its padded box. */
-  @media screen and (max-width: 600px) {
-    .rel summary {
-      padding-block: max(0px, calc((var(--thumb) - 1lh) / 2));
-      margin-block: min(0px, calc((1lh - var(--thumb)) / 2));
-    }
-
-    .rel[open] summary {
-      margin-bottom: calc(12px + min(0px, calc((1lh - var(--thumb)) / 2)));
-    }
+  .rel summary {
+    padding-block: max(0px, calc((var(--thumb) - 1lh) / 2));
+    margin-block: min(0px, calc((1lh - var(--thumb)) / 2));
   }
 
+  .rel[open] summary {
+    margin-bottom: calc(12px + min(0px, calc((1lh - var(--thumb)) / 2)));
+  }
+
+  /* The form's bar, on the ground of `Sheet.svelte`'s foot. */
   .ebar {
     display: flex;
     flex-wrap: wrap;
     gap: var(--gap-sm);
+    margin: 0 -18px;
+    padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+
+  .topreview {
+    display: contents;
+  }
+
+  @media (min-width: 800px) {
+    .topreview {
+      display: none;
+    }
   }
 
   /* The link state line and its dot, in the preview card's foot and the phone bar. */
@@ -1889,16 +1920,7 @@
     min-width: 0;
   }
 
-  /* The form's bar up to 760 px, on the ground of `Sheet.svelte`'s foot. A keyboard leaves no
-     room for it on a short window. */
   @media (max-width: 760px) {
-    .ebar {
-      margin: 0 -18px;
-      padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-    }
-
     .ebar :global(.btn.sm) {
       height: 44px;
     }
@@ -1937,7 +1959,8 @@
     }
   }
 
-  @media (max-width: 760px) and (min-height: 481px) {
+  /* A keyboard leaves no room for the bar on a short window. */
+  @media (min-height: 481px) {
     .ebar {
       position: sticky;
       bottom: 0;
@@ -1987,11 +2010,5 @@
     text-align: left;
     text-decoration: underline;
     cursor: pointer;
-  }
-
-  @media (max-width: 600px) {
-    select {
-      height: 44px;
-    }
   }
 </style>

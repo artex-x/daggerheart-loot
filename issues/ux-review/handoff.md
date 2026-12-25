@@ -3,87 +3,71 @@
 
 ## Status
 - Task status: in_progress
-- Last agent: planner (B2 refresh, 2026-12-25)
+- Last agent: implementer (B2 review remediation, 2026-12-25)
 - NEEDS_HUMAN_CONFIRMATION: no (the owner approved Q1-Q20, 2026-12-24)
 - Branch: `claude/ux-review`
-- Base / starting commit: d9ef6d82
-- Pushed: yes (the B1 commit and its remediation commit)
+- Base / starting commit: 8df5e7ea (the merge of main after release 1)
+- Pushed: yes; wait for the CI run of the remediation commit
 
 ## Completed
-- Batch name/id: B1 - Defects, Back, continuity and copy (steps 1-13, acceptance 1-23)
-- What shipped: a search text and a roll stay in the tab; Back closes the top dialog; the defects
-  and the wording of the UX review; after the review, a source chip and Back keep the table text,
-  a new own item empties the own item texts, a table switch says no count, the specs match
-- Files changed: `app/src/` (`state/app.svelte.ts`, `ports/router.ts`, `lib/dict.ts`, the page
-  components and their tests), `tests/app/` (`states.js`, `inventory.js`, `golden.js`,
-  `contracts.js`, goldens), `tests/e2e/flows.mjs`, `docs/specs/`, `docs/decisions/`, the READMEs
-- Kept behavior: a page scrolled under an open dialog returns to the offset of the open (the
-  browser restores it on `back()`); the fix leaves entries in `manual` scroll restoration after a
-  navigation from a dialog, so the reason and the trade-off are in the Back decision
-- Kept behavior: the filter sheet that a filter link opens holds one history entry, so the first
-  Back closes it; `tests/app/contracts.js` names this count
-- Deviations and rationale: the toast key is `copySaved` (`listCopied` already names another toast);
-  the question button keeps its words through a new key `notifyNo`; the art track is 76px (8px gap),
-  because 80px made the RU weapon rows taller (case 128); the way back takes its own line only when
-  the name does not fit beside it, because an own line always broke the First-Screen Rule (case 83);
-  the second skip link takes the first control of the first row, not the section head's link;
-  the request sentence drops the summary's last period («шт.. »); a Sets or Rules address that
-  names a card drops the kept text on a followed link
-- Existing inventory states cover the empty list, the note line and the table with no match
-- Review: `reviews/B1.md`, fix-then-continue; one remediation pass done: both blockers, risks 1-4
-  and 6 and local nits 1-5 fixed, risk 5 kept (above), risk 7 goes to the B2 refresh
-- Acceptance 6 and 16: case 144 (toast and add sheet) and case 149; all others as written
+- Batch name/id: B2 - Foundation, navigation, record and docks (steps 1-16; step 17 and the goldens
+  are open, below)
+- What shipped: the new colors, `rem` steps from 13 px, 44 px on touch; «Списки» as the fourth job with
+  a count, the bottom bar and the one-row header; the shared tabs; the stat block; one dock on the
+  record page and in the dialog; one height rule; the editor's bar at every width
+- Budget (four numbers, measured): configured first load 208.6 and total 368.1 kB, unconfigured 204.5
+  and 307.9 kB; the limits are 209, 369, 205 and 308 by the standing rule. The configured total is
+  under 370, so there is no ceiling decision: B3 carries the item, with 1.9 kB left
+- Fonts: 12 more files, 167.3 kB; the configured build has 42 files, so the asset cap is 180
+- Deviations and rationale: the record page's dock is `position: fixed`, not sticky in the article,
+  because a short text at 760x900 left it in the middle of the window (the dialog's dock is sticky as
+  planned); the tabs are drawn by `App.svelte` over the page, so they stay over a chunk that failed and
+  keep the focus across a switch; the job bar keeps the focus across 761 px by its index, as the mode
+  pills do; from 761 to 899 px the jobs and the brand are 32 px tighter, or «Войти» leaves the window;
+  up to 600 px the brand's second line has no tracking, because 13 px is wider than 11.5 px;
+  `ModeRow` and the owner row's fields take the thumb size too (not in the plan's list); the three
+  equal columns of step 5 hold up to 600 px in any `<form>`
+- Placed lines: acceptance 19 (B1 nit 7) is closed with no edit; the B3 lines of the plan are unchanged
 
 ## Verification
-- Commands run (exact): `npm run build:test`; `node tests/app/states.js "--only=<n> ("` for 78, 83, 84,
-  88, 92, 108, 116, 125, 126, 128, 141, 144-149; `node tests/app/golden.js --update --shard=n/4`;
-  `rtk npm run check:fast`
-- Results: each state case passed; `golden.js "--only=#/s/"` (compare) unchanged; `check:fast` is
-  the commit gate of this batch, green as `VITEST_MAX_WORKERS=4 rtk npm run check:fast` (101 files,
-  4154 tests). Two runs before it failed on timeouts and timing bounds under host load (other
-  programs held about 3 cores). The unconfigured budget passed its limits by 0.7 and 0.9 kB, raised to
-  203 and 306 (standing rule, `.claude/README.md`); configured with placeholder values: 206.8 of
-  208 and 366.2 of 367
-- CI run 51669234831 of ec610d92: red (browser 1, 3, 4, 5 and e2e), fixed in the remediation:
-  goldens held or missed the delayed count (`golden.js` drops it); plate probes measured to a
-  hidden status; cases 12 and 52 read the old placeholder and the first region; the share filter
-  link holds the sheet's history entry; F13 expected the index after a create
-- Remediation: `contracts.js`; `states.js --only=` 12, 52, 110, 131, 149; `golden.js --only=`
-  `#/search`, `#/tables/eq_secondary`, `#/tables/homebrew/f_`, `#/tables/eq_weapon/f_src`, the two
-  `#/lists` states; `golden.test.mjs`; `npm run screens`; `check:fast` passed (57 files, 2373
-  tests, budget in limits). Not run locally: the e2e F13 change and the full golden shards
-- Gates: CI run of the remediation commit is pending
+- Commands run (exact): `npm run build:test`; `node tests/app/states.js "--only=<n> ("` for 50, 83, 85,
+  86, 88, 92, 102, 109, 118, 122, 123, 131, 142, 150, 151, 152; `node tests/run-all.js` for `app/typo`,
+  `app/hues`, `app/contracts`, `derived`, `contracts`; `node tests/app/sweep.js 360`; the configured
+  budget line and `npm run build && npm run budget`; `rtk npm run check:fast`
+- Results: each one passed on the final tree of its files. Case 83: every row passes with no new
+  exception; five exceptions went down and one is gone (`DESIGN.md`, "The First-Screen Rule"). The
+  `pointer: coarse` emulation works. The whole component suite passed in parts
+- Not run locally: the golden shards, the other sweep widths, `app/print`, the other state cases, e2e
+- Gates: the first CI run of B2 is expected red: the goldens hold the old navigation
 
 ## Next batch (implement-ready)
-- Name: B2 - Foundation, navigation, record and docks
-- Plan review: **required before B2** (`docs/fixtures/urls/routes.json` changes the lit job); report
-  `reviews/plan-B2.md`. The implementer waits for its approve or for its applied findings
-- Objective: the color, type and touch foundation; «Списки» in one navigation with a bottom bar on a
-  phone; the main action always in view on a record and in the editor
-- In scope, out of scope, files, steps 1-17: `plan.md`, "B2", parts a, b and c and "the end"
-- Acceptance: `plan.md`, "B2", lines 1-19
-- Moved out of B2, each with an acceptance line in B3: the one-row selection bar with «Все» above the
-  rows (part b); previous and next in the dialog, serif row names, nit 6 (part c)
-- Budget (B1-r7): 366.2 kB configured now. There is no dead text to cut. Steps 3, 8 and 11 remove
-  CSS and one effect; only if the total passes 370 kB the ceiling goes to 390 kB in the same commit, with its
-  decision file
-- Verification commands, one heavy command at a time, never a full local browser run:
-  - in each part `VITEST_MAX_WORKERS=4 npx vitest run <touched tests>`; `npm run typecheck` once
-  - `npm run build:test`; `node tests/app/states.js "--only=<n> ("` for 50, 83, 85, 86, 88, 92, 102,
-    109, 122, 123, 131, 142, 150, 151, 152; `node tests/run-all.js app/contracts`, then `app/typo`,
-    then `app/hues`; `node tests/app/sweep.js 360`
-  - `VITEST_MAX_WORKERS=4 rtk npm run check:fast`; the configured budget line of `.claude/README.md`
-  - push; take the goldens from the first (red) CI run; `npm run screens`; push; a green CI run
-- Risks and do-nots: `plan.md`, "B2", the last section. The main one: the first screen at 360x640
-- Fallback: cut after part b, with its own review and release
+- Name: the release squash of B2, after a green CI run of the tip
+- Remediation (`reviews/B2.md`): blocker 1, risks 1-2 and nits 1-4 fixed; risks 3-4 go to the B3
+  refresh. Run 51735269042 was red in cases 101 (the test now reads a centered dossier, as planned),
+  127 (13 px is the smallest step) and 129 (the phone selection bar's padding is 9 px, was 10)
+- Acceptance 15 departs: `/homebrew` at 900x720 is a new First-Screen exception (`DESIGN.md`)
+- Verified locally: state cases 101, 111, 127, 129, 150, 151, 152; golden `#/lists`; `check:fast`
+- Second commit of B2: the goldens from run 51719391010 (each diff group has a planned cause: the
+  fourth job, «Списки», the tabs, the stat pairs, the dock wrapper, «Печать» under «Ещё», the lead),
+  the README pictures, and the red cases 65, 74, 77, 83, 89, 91, 94, 95, 96, 98, 100, 111, 112, 126,
+  128 and `app/print`
+- Product changes of that commit, for the review: `PrintCard` keeps the old dark well `#0a0810` (the
+  screen token changed the printed card); tile badge tracking 0.03em; stat column gap 12px (was 16);
+  `.pickrow` side inset 2px up to 340px
+- Test expectations changed with a cause: 44 px picker; 65 limit 1070; homebrew at 900x720 starts at
+  317 at most; half a pixel of tolerance in case 83
+- Verified locally: each listed state case alone, `app/print`, `check:fast`. Not run: the golden
+  shards, `app/contracts`, `app/typo`, `app/hues`, the sweeps, e2e (CI)
+- After the release: B3 needs a planner refresh (outline in `plan.md`)
+- Risks and do-nots: `plan.md`, "B2", the last section
+- Fallback: not used
 
 ## Blockers
 - None.
 
 ## Deferred
 - `plan.md`, "Items not planned": each dropped P3 item with its reason
-- Review nit 6 («Искать везде» keeps the kind pick): B3 part c. Nit 7: closed in the B2 plan, the
-  code does not do it
+- Review nit 6 («Искать везде» keeps the kind pick): B3 part c
 
 ## Notes
 - Mocks path: `issues/ux-review/mocks/`, `f<NN>-<slug>-before.jpg` and `-after.jpg`; `probe-*` files
@@ -93,11 +77,7 @@
 - Release: each batch is one release (Q20): the review's approve, a green CI run, then the squash
 - Cleanup performed / retained artifacts: none
 - Session end partial progress (if any): none
-- Durable items written to their homes this batch (file, section): three `docs/decisions/` files of
-  2026-12-24; `FEATURES.md`, `STATE.md`, `COVERAGE.md`, `DESIGN.md`, `PRODUCT.md`
-- CI fix: run 51688011772 of c0a0a273 failed only `app/states` "148 (kept): an anchored row stays
-  hidden". The case was stale: `d.go` writes the hash, which arrives as Back does. It now follows
-  the row link of `/i/ci1`. `rtk npm run build:test`; `node tests/app/states.js "--only=148 ("`
-  passed twice; `rtk npm run check:fast` before the commit
-- Previous sha: c0a0a273 (the remediation: ec610d92; B1 itself: d9ef6d82). For B2: the CI fix
-  commit that follows c0a0a273, or the merge of `origin/main` that follows the B1 squash
+- Durable items written to their homes this batch (file, section): four `docs/decisions/` files of
+  2026-12-25 with four pointers; `DESIGN.md`, `FEATURES.md`, `ROUTES.md`, `STATE.md`, `CONTRACTS.md`,
+  `META.md`, `COVERAGE.md`, `PRODUCT.md`, `docs/artwork.md`, `.claude/README.md` (budget)
+- Previous sha: 91f306a3

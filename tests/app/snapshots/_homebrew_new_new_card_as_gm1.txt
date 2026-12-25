@@ -17,6 +17,7 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     link "Мои предметы" [url=/homebrew]
     heading "Новый предмет" [level=1]
@@ -90,12 +91,13 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
       button "Отмена"
       StaticText "Карта создаётся сразу, в источнике этого предмета, и выбирается ..." [namelen=95 namehash=592442a3]
       button "Сохранить"
-    button "На экране" [pressed=true]
-    button "На печати" [pressed=false]
-    StaticText "ПРЕДМЕТ"
-    StaticText "ХОУМБРЮ"
-    heading "Новый предмет" [level=2]
-    StaticText "Ссылка появится после сохранения"
+    generic ""
+      button "На экране" [pressed=true]
+      button "На печати" [pressed=false]
+      StaticText "ПРЕДМЕТ"
+      StaticText "ХОУМБРЮ"
+      heading "Новый предмет" [level=2]
+      StaticText "Ссылка появится после сохранения"
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -143,6 +145,7 @@ daggerheart.com
 Снаряжение
 Создать карту
 Сохранить
+Списки
 Список
 Таблица
 Таблицы
@@ -165,6 +168,7 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     link "My items" [url=/en/homebrew]
     heading "New item" [level=1]
@@ -238,12 +242,13 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
       button "Cancel"
       StaticText "The card is created at once, in this item's source, and chosen h..." [namelen=97 namehash=2001d8c5]
       button "Save"
-    button "On screen" [pressed=true]
-    button "In print" [pressed=false]
-    StaticText "ПРЕДМЕТ"
-    StaticText "ХОУМБРЮ"
-    heading "Новый предмет" [level=2]
-    StaticText "Save the item to get its link"
+    generic ""
+      button "On screen" [pressed=true]
+      button "In print" [pressed=false]
+      StaticText "ПРЕДМЕТ"
+      StaticText "ХОУМБРЮ"
+      heading "Новый предмет" [level=2]
+      StaticText "Save the item to get its link"
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -277,6 +282,7 @@ In print
 Install as an app
 Italic
 Item
+Lists
 LootDaggerheart
 Made from
 My items

@@ -17,6 +17,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -227,6 +228,7 @@ daggerheart.com
 Расходники
 Сетка
 Снаряжение
+Списки
 Список
 Ссылка на таблицу
 Таблица: The Dragon's Vault
@@ -249,6 +251,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/dragons_vault]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -448,6 +451,7 @@ Install as an app
 Items
 Link to this table
 List
+Lists
 LootDaggerheart
 Open on start
 Other

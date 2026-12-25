@@ -237,9 +237,9 @@
     color: var(--muted2);
   }
 
-  /* The thumb target at phone width: each part is 40 px tall inside the box's border
+  /* The thumb target: each part is 44 px tall inside the box's border
      (DESIGN.md, "The Phone-First Rule"). */
-  @media (max-width: 600px) {
+  @media screen and (max-width: 600px), screen and (pointer: coarse) {
     .qgroup {
       height: auto;
     }
@@ -255,8 +255,8 @@
 
     /* 16 px: a smaller field makes iOS zoom the page on focus (as `RollSelect.svelte`). */
     .qgroup input {
-      width: 40px;
-      font-size: 16px;
+      width: 44px;
+      font-size: var(--t-body);
     }
   }
 </style>

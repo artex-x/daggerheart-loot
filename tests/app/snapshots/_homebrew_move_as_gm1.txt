@@ -44,6 +44,7 @@ daggerheart.com
 Комплекты 1
 Конфиденциальность
 ЛутDaggerheart
+Мои предметы
 Настой кузнеца
 Настой кузнецаРасходникВыпейте перед работой у горна: до конца с... [namelen=100 namehash=a6f81fe6]
 Новый предмет
@@ -57,6 +58,7 @@ daggerheart.com
 Скачать JSON (3)
 Скопировать текст
 Снять выделение
+Списки
 Таблицы
 Топор Тлеющих Углей
 Топор Тлеющих УглейОсновное оружиеУникальноеРанг 2 · Магическое ... [namelen=163 namehash=a5051659]
@@ -101,9 +103,11 @@ HomebrewAlder Workshop
 Import from file
 Install as an app
 Items 4
+Lists
 LootDaggerheart
 Move
 Move (3)
+My items
 New item
 No sectionPistolsBlades
 Open on start

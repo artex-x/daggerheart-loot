@@ -10,7 +10,7 @@ RootWebArea "Палаш - Генератор лута Daggerheart" [url=/i/q1?v=
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
     StaticText "CORE"
     heading "Улучшенный Палаш" [level=2]
-    ... StaticText x8 of 12 same-shape siblings elided
+    ... StaticText x12 of 16 same-shape siblings elided
     StaticText "РАНГ"
     button "Палаш" [description=Палаш]
     StaticText "2"
@@ -43,6 +43,7 @@ daggerheart.com
 Поделиться
 Поиск
 Продвинутый Палаш
+Списки
 Таблицы
 Улучшенный Палаш
 Условия использования
@@ -57,7 +58,7 @@ RootWebArea "Broadsword - Daggerheart Loot Generator" [url=/i/en/q1?v=<v>]
     StaticText "PRIMARY WEAPON"
     StaticText "CORE"
     heading "Improved Broadsword" [level=2]
-    ... StaticText x8 of 12 same-shape siblings elided
+    ... StaticText x12 of 16 same-shape siblings elided
     StaticText "TIER"
     button "Broadsword" [description=Broadsword]
     StaticText "2"
@@ -80,6 +81,7 @@ EN
 Improved Broadsword
 Install as an app
 Legendary Broadsword
+Lists
 LootDaggerheart
 More
 Open page

@@ -10,7 +10,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
     StaticText "CORE"
     heading "Палаш" [level=2]
-    ... StaticText x8 of 12 same-shape siblings elided
+    ... StaticText x12 of 16 same-shape siblings elided
     StaticText "РАНГ"
     StaticText "1"
     button "Улучшенный Палаш" [description=Улучшенный Палаш]
@@ -18,10 +18,10 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Легендарный Палаш" [description=Легендарный Палаш]
     button "В список" [expanded=false]
     button "Поделиться"
-    button "Печать" [description=Собрать карточки для печати: девять на лист A4 expanded=false]
     button "Ещё" [expanded=true haspopup=menu]
     menu "Ещё" [orientation=vertical]
-      menuitem "Скопировать текст" [focused=true]
+      menuitem "Печать" [description=Собрать карточки для печати: девять на лист A4 focused=true]
+      menuitem "Скопировать текст"
       menuitem "Скопировать название"
       menuitem "Скопировать изображение"
       menuitem "Скопировать ссылку"
@@ -500,6 +500,7 @@ daggerheart.com
 Скопировать текст
 Солдатская ПикаУникальноеHope & FearФизическое · Проворность · Б... [namelen=212 namehash=5db8fc70]
 Сохранить себе
+Списки
 Список
 Ссылка на раздел
 Стальная АлебардаУникальноеФизическое · Сила · Близко · d8+4 физ... [namelen=136 namehash=03502bf3]
@@ -603,7 +604,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     StaticText "PRIMARY WEAPON"
     StaticText "CORE"
     heading "Broadsword" [level=2]
-    ... StaticText x8 of 12 same-shape siblings elided
+    ... StaticText x12 of 16 same-shape siblings elided
     StaticText "TIER"
     StaticText "1"
     button "Improved Broadsword" [description=Improved Broadsword]
@@ -611,10 +612,10 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     button "Legendary Broadsword" [description=Legendary Broadsword]
     button "Add to list" [expanded=false]
     button "Share"
-    button "Print" [description=Lay these out for printing: nine to an A4 sheet expanded=false]
     button "More" [expanded=true haspopup=menu]
     menu "More" [orientation=vertical]
-      menuitem "Copy text" [focused=true]
+      menuitem "Print" [description=Lay these out for printing: nine to an A4 sheet focused=true]
+      menuitem "Copy text"
       menuitem "Copy name"
       menuitem "Copy image"
       menuitem "Copy link"
@@ -1103,6 +1104,7 @@ Legendary WhipswordHope & FearPhysical · Finesse · Very Close · ... [namelen=
 Legendary Wyverntail WhipArazo's ArtifactsPhysical · Agility · V... [namelen=274 namehash=e781aa40]
 Link to this section
 List
+Lists
 LongbowPhysical · Agility · Very Far · d8+3 phy · Two-HandedCumb... [namelen=85 namehash=f85c200f]
 LongswordPhysical · Agility · Melee · d10+3 phy · Two-Handed
 LootDaggerheart

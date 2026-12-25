@@ -1,10 +1,10 @@
 # #/lists/00000000-0000-4000-8000-000000000101 ~ session ended as gm1
 # route: #/lists/00000000-0000-4000-8000-000000000101
-# why: a rename with no network, then a sign-out in another tab: the address kept, «Мои списки» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same
+# why: a rename with no network, then a sign-out in another tab: the address kept, «Списки» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same
 # as: gm1
 
 ## ru :: tree
-RootWebArea "Мои списки - Генератор лута Daggerheart" [url=/lists/00000000-0000-4000-8000-000000000101?as=gm1]
+RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists/00000000-0000-4000-8000-000000000101?as=gm1]
   link "К содержимому" [url=/lists/00000000-0000-4000-8000-000000000101?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -17,8 +17,9 @@ RootWebArea "Мои списки - Генератор лута Daggerheart" [url
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
-    heading "Мои списки" [level=1]
+    heading "Списки" [level=1]
     StaticText "Сессия закончилась - войдите, чтобы сохранить изменения."
     button "Войти"
   contentinfo ""
@@ -44,12 +45,13 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Поиск
+Списки
 Таблицы
 Условия использования
 Установить как приложение
 
 ## en :: tree
-RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-000000000101?as=gm1]
+RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-000000000101?as=gm1]
   link "Skip to content" [url=/en/lists/00000000-0000-4000-8000-000000000101?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -62,8 +64,9 @@ RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists/00000000-0000
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
-    heading "My lists" [level=1]
+    heading "Lists" [level=1]
     StaticText "Your session ended - sign in to save your changes."
     button "Sign in"
   contentinfo ""
@@ -82,6 +85,7 @@ AI assistants
 API
 EN
 Install as an app
+Lists
 LootDaggerheart
 Privacy
 RU

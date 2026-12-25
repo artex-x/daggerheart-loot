@@ -17,6 +17,7 @@ RootWebArea "Аккаунт - Генератор лута Daggerheart" [url=/acc
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Аккаунт" [level=1]
     heading "ОТОБРАЖЕНИЕ НА ВСЕХ УСТРОЙСТВАХ" [level=2]
@@ -80,7 +81,7 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Обычные правилаАльтернативные таблицыВся базаWondrous Environmen... [namelen=333 namehash=eaec378e]
+Обычные правилаАльтернативные таблицыВся базаWondrous Environmen... [namelen=329 namehash=57494f3d]
 Отключить Charkeeper
 Отключить ChatGPT
 Отключить Claude
@@ -89,6 +90,7 @@ daggerheart.com
 Поиск
 Сетка
 Скачать мои данные (ZIP)
+Списки
 Список
 СпрашиватьВсегдаНикогда
 Таблицы
@@ -113,6 +115,7 @@ RootWebArea "Account - Daggerheart Loot Generator" [url=/en/account?as=gm1]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Account" [level=1]
     heading "DISPLAY ON ALL YOUR DEVICES" [level=2]
@@ -181,6 +184,7 @@ EN
 Grid
 Install as an app
 List
+Lists
 LootDaggerheart
 Privacy
 RU
@@ -190,7 +194,7 @@ Search
 Sign out
 Sign out everywhere
 Skip to content
-Standard rulesAlternate tablesWhole catalogWondrous Environments... [namelen=322 namehash=929700e0]
+Standard rulesAlternate tablesWhole catalogWondrous Environments... [namelen=319 namehash=7decaa00]
 Tables
 Terms of use
 daggerheart.com

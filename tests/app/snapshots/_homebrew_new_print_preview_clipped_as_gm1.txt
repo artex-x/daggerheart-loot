@@ -17,6 +17,7 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     link "Мои предметы" [url=/homebrew]
     heading "Свиток долгой ночи" [level=1]
@@ -63,16 +64,17 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
         StaticText "Без источника предмет лежит в «Хоумбрю»."
       DisclosureTriangle "Связи" [expanded=false]
       button "Сохранить"
-    button "На экране" [pressed=false]
-    button "На печати" [pressed=true]
-    button "Цвет" [pressed=true]
-    button "Ч/б" [pressed=false]
-    button "63×88" [pressed=false]
-    button "44×63" [pressed=true]
-    StaticText "ПРЕДМЕТ"
-    heading "СВИТОК ДОЛГОЙ НОЧИ" [level=2]
-    StaticText "Раз за отдых вы можете развернуть свиток и прочитать его вслух д..." [namelen=3000 namehash=cbfd5e8c]
-    StaticText "Хоумбрю"
+    generic ""
+      button "На экране" [pressed=false]
+      button "На печати" [pressed=true]
+      button "Цвет" [pressed=true]
+      button "Ч/б" [pressed=false]
+      button "63×88" [pressed=false]
+      button "44×63" [pressed=true]
+      StaticText "ПРЕДМЕТ"
+      heading "СВИТОК ДОЛГОЙ НОЧИ" [level=2]
+      StaticText "Раз за отдых вы можете развернуть свиток и прочитать его вслух д..." [namelen=3000 namehash=cbfd5e8c]
+      StaticText "Хоумбрю"
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -119,6 +121,7 @@ daggerheart.com
 Расходник
 Снаряжение
 Сохранить
+Списки
 Список
 Таблица
 Таблицы
@@ -143,6 +146,7 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     link "My items" [url=/en/homebrew]
     heading "Свиток долгой ночи" [level=1]
@@ -189,16 +193,17 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
         StaticText "With no source the item goes to Homebrew."
       DisclosureTriangle "Relations" [expanded=false]
       button "Save"
-    button "On screen" [pressed=false]
-    button "In print" [pressed=true]
-    button "Color" [pressed=true]
-    button "B&W" [pressed=false]
-    button "63×88" [pressed=false]
-    button "44×63" [pressed=true]
-    StaticText "ПРЕДМЕТ"
-    heading "СВИТОК ДОЛГОЙ НОЧИ" [level=2]
-    StaticText "Раз за отдых вы можете развернуть свиток и прочитать его вслух д..." [namelen=3000 namehash=cbfd5e8c]
-    StaticText "Хоумбрю"
+    generic ""
+      button "On screen" [pressed=false]
+      button "In print" [pressed=true]
+      button "Color" [pressed=true]
+      button "B&W" [pressed=false]
+      button "63×88" [pressed=false]
+      button "44×63" [pressed=true]
+      StaticText "ПРЕДМЕТ"
+      heading "СВИТОК ДОЛГОЙ НОЧИ" [level=2]
+      StaticText "Раз за отдых вы можете развернуть свиток и прочитать его вслух д..." [namelen=3000 namehash=cbfd5e8c]
+      StaticText "Хоумбрю"
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -234,6 +239,7 @@ In print
 Install as an app
 Italic
 Item
+Lists
 LootDaggerheart
 Made from
 My items

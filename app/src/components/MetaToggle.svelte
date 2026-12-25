@@ -17,12 +17,13 @@
 >
 
 <style>
-  /* A 24 px target; up to 600 px the thumb target by its padded box, the line's height kept. */
+  /* A 24 px target; on touch the thumb target by its padded box, the line's height kept. */
   .metat {
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    min-height: 24px;
+    min-height: max(24px, var(--thumb));
+    margin-block: min(0px, calc((24px - var(--thumb)) / 2));
     padding: 0;
     border: 0;
     background: none;
@@ -40,12 +41,5 @@
 
   .metat[aria-expanded='true'] :global(svg) {
     transform: rotate(180deg);
-  }
-
-  @media screen and (max-width: 600px) {
-    .metat {
-      min-height: var(--thumb);
-      margin-block: min(0px, calc((24px - var(--thumb)) / 2));
-    }
   }
 </style>

@@ -52,6 +52,7 @@ daggerheart.com
 Поиск
 Результат броска
 Смола Бездны
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -84,6 +85,7 @@ Alternate tables
 Close
 EN
 Install as an app
+Lists
 LootDaggerheart
 More
 More: Abyssal Sap

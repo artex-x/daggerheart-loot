@@ -5,9 +5,29 @@ batches. It holds no production code. Items keep the report's numbers.
 
 ## Status
 
-- Mode: regrouped from eight batches to three (owner, 2026-12-24). B1 is committed and reviewed
-  (c0a0a273); B2 is next and implement-ready (refresh of 2026-12-25).
+- Mode: regrouped from eight batches to three (owner, 2026-12-24). B1 is released (main 11a8264e);
+  B2 is implemented (2026-12-25), its goldens come from CI, then its review.
 - Plan review: required before B2 (trigger: a public contract change)
+- Plan review findings applied: reviews/plan-B2.md
+  - blocker 1: "Files", steps 10 and 16 - the stat line fixture stays and the browser case reads the
+    table row; the review page's card, its classes, sizes and hash; the `FEATURES.md` stat line.
+  - blocker 2: "Out of scope", "Files", steps 1 and 16 - the static pages take `#0b0a10` through
+    `tools/build-pages.js`; `docs/artwork.md` says which ground keeps the old value.
+  - blocker 3: steps 2 and 14 - one import, `600.css`; the rejected subset option is reworded.
+  - blocker 4: step 11, acceptance 20, case 152 - `auto 1fr` rows, 32 px column gap, 14 px row gap.
+  - risk 1: steps 3, 15 and 16 - `CompactRow` item dropped, `SharedListPage` in one list, `Menu` added.
+  - risk 2: "Files", steps 6 and 16, RU/EN parity - `pages/src/privacy.html` and `ROUTES.md`.
+  - risk 3: "Files", steps 6 and 16 - the rule keys on `resolves.hash`; `hash.test.ts` and
+    `/lists/<id>` in `nav.test.ts`.
+  - risk 4: "Files", step 16 - added font bytes, the file count and the asset cap of `sw.js`.
+  - risk 5: steps 7 and 15 - the bar stays while it holds the keyboard focus; case 150.
+  - risk 6: step 16 (decision file 3), "B3 part c" acceptance - the cost is named; one flow walk
+    starts at `/i/<id>` signed out.
+  - nit 1: step 7 - both `scroll-padding-bottom` rules and both `.toast.page` rules.
+  - nit 2: step 7 - `barsHeight()` counts the bars only outside a dialog.
+  - nit 3: step 8 - the effect that resets `head` also reads `app.short`.
+  - nit 4: "Standing checks", Scale - "at most 256 px from the top".
+  - nit 5: "Files", step 11 - `recordHost.test.ts` is changed on purpose.
 - NEEDS_HUMAN_CONFIRMATION: no. The owner approved Q1-Q20 as recommended (2026-12-24).
 - The contract change: `docs/fixtures/urls/routes.json` pins the lit job of each route, and B2 lights
   «Списки» on the lists and homebrew routes.
@@ -20,7 +40,7 @@ batches. It holds no production code. Items keep the report's numbers.
 | Batch | Items | Questions | Release | State |
 |---|---|---|---|---|
 | B1 Defects, Back, continuity and copy | 1-10, P3 set | Q1-Q6, Q20 | first | done |
-| B2 Foundation, navigation, record and docks | 11, 12, 13, 16, 17, 19, 23, 20 (tokens, face, record) | Q7-Q13 | second | implement-ready |
+| B2 Foundation, navigation, record and docks | 11, 12, 13, 16, 17, 19, 23, 20 (tokens, face, record) | Q7-Q13 | second | implemented; goldens and review open |
 | B3 Roll, lists, tables and the standards | 14, 15, 18, 21, 22, 20 (roll, rows) | Q14-Q19 | third | outline |
 
 ## Current state and objective
@@ -644,7 +664,7 @@ docks hide the bar of part b.
 - Previous and next in the record dialog (flows 11): moved to B3 part c, because the detail pane
   needs the same walk over the filtered rows.
 - Serif names in table rows, list rows and tiles: B3 part c. The mix in between is accepted.
-- `og/` share cards, icons, `i/*.html` and the static pages keep the old ground color.
+- `og/` share cards, icons and `i/*.html` keep the old ground color.
 - `data.js`, ids, routes, stored data, `PrintCard`, `supabase/`.
 
 ### Files
@@ -654,14 +674,18 @@ docks hide the bar of part b.
 | `package.json`, `package-lock.json`, `app/src/main.ts` | `@fontsource/source-serif-4` 5.3.2, exact |
 | `app/src/styles/tokens.css`, `app/index.html`, `app/public/manifest.webmanifest` | tokens, `--thumb`, `--nav-h`, theme color |
 | `app/src/ports/types.ts`, `ports/viewport.ts`, `ports/ports.test.ts`, `state/app.svelte.ts` | `short` |
-| `app/src/lib/nav.ts`, `nav.test.ts`, `lib/i18n.ts`, `i18n.test.ts`, `lib/dict.ts` | `jobOf(route)`, `statPairs`, words |
+| `app/src/lib/nav.ts`, `nav.test.ts`, `lib/hash.test.ts`, `lib/i18n.ts`, `i18n.test.ts`, `lib/dict.ts` | `jobOf(route)`, `statPairs`, words |
 | `components/TabBar.svelte`, `Shell.svelte`, `AccountMenu.svelte`, `overlay.ts`, `Toast.svelte`, `barHeight.ts` | navigation, header |
 | `components/ListsTabs.svelte` (new), `listsTabs.test.ts` (new), `a11y.test.ts` (its list), `ListsPage.svelte`, `HomebrewPage.svelte` | the shared tabs |
 | `components/RecordCard.svelte`, `RecordModal.svelte`, `RecordPage.svelte`, `ItemPage.svelte`, `PickRow.svelte` | stat block, dock, columns |
 | `components/HomebrewEditor.svelte`, `Seg.svelte` | save bar, equal columns |
 | `PageHead`, `PageTitle`, `ErrorPage`, `SearchPage`, `ListPage`, `Crumb`, `SectionHead` (`.svelte`) | the serif face |
 | the components of step 3 | touch size |
-| the tests of each touched component | changed on purpose where they pin the old behavior |
+| the tests of each touched component | changed on purpose where they pin the old behavior; `recordHost.test.ts` expects `.card-body > .cardpick:last-child` (step 11) |
+| `tools/build-pages.js`, `pages/src/privacy.html`, the generated `pages/` | steps 1 and 6 |
+| `tools/artwork/review/review.mjs`, `tools/artwork/lib.mjs`, `lib.test.mjs` | step 10 |
+| `app/public/sw.js`, `tests/sw.test.mjs` | step 16, only if the cap rule of `META.md` asks for a new cap |
+| `tests/app/contracts.js` | step 10, "the stat line" |
 | `docs/fixtures/urls/routes.json`, `tests/contracts.js`, `llms.txt`, `docs/specs/CONTRACTS.md`, `ROUTES.md` | the contract set |
 | `tests/app/states.js`, `sweep.js`, `typo.js`, `inventory.js`, `snapshots/*`, `tests/e2e/flows.mjs` | step 15 |
 | `docs/specs/FEATURES.md`, `STATE.md`, `COVERAGE.md`, `META.md`, `DESIGN.md`, `PRODUCT.md`, `docs/decisions/`, `.claude/README.md`, `.impeccable/design.json` | step 16 |
@@ -677,6 +701,9 @@ docks hide the bar of part b.
    - Add `--fear-text`: the hue of `--fear`, lighter until it is 4.5:1 or more on `--surface2`; use
      it where `--fear` is a text color (`.altcol` and the badge `fear`). The die mark keeps `--fear`.
    - `theme-color` in `app/index.html` and both colors of the manifest: `#0b0a10`.
+   - `tools/build-pages.js` takes its `theme-color` from the manifest, but its `body` and
+     `details pre` grounds are literals. Set both to `#0b0a10` and run `node tools/build.js`.
+     `i/*.html`, `og/` and the icons keep the old ground.
    - Look for a literal of the old colors in `app/src` and for `#0a0810` fades over pictures.
 
 2. **Type (Q8, Q9).** The steps in `rem` (px / 16), same names: page 1.4375, section 1.25, title
@@ -686,8 +713,10 @@ docks hide the bar of part b.
      `HomebrewPage` `.countline`, `SearchPage`, `TablesPage`, `PrintPage`. Also fix each literal
      `font-size: <n>px` of a component that is not `PrintCard`.
    - Install the static package at the exact version (not the variable one: one weight is used, and
-     its file is smaller). Import `latin-600.css`, `latin-ext-600.css` and `cyrillic-600.css` in
-     `main.ts`. No `preload`: `font-display: swap` and a fixed `line-height` keep the page still.
+     its file is smaller). Import `@fontsource/source-serif-4/600.css` only in `main.ts`: its faces
+     have a `unicode-range`, the per-subset files have none. A Russian page then fetches latin
+     (21.5 kB) and cyrillic (14.8 kB), an English page latin. No `preload`: `font-display: swap`
+     and a fixed `line-height` keep the page still.
    - Tokens `--display: 'Source Serif 4', Georgia, 'Times New Roman', serif` and
      `--display-weight: 600`. Use both on: the `h1` of `PageHead`, `PageTitle`, `ErrorPage`,
      `SearchPage`, `ListPage` and `Crumb`; `.card-name` of `RecordCard` (`full` and `face`); the
@@ -701,14 +730,16 @@ docks hide the bar of part b.
      margins or `min-height: var(--thumb)`: **remove the media wrapper**. With `--thumb: 0px` they
      change nothing, and the CSS gets smaller. Files: `AccountPage`, `Crumb`, `HomebrewCards`,
      `HomebrewEditor`, `HomebrewSources`, `ImportFileRow`, `ImportPanel`, `MetaToggle`,
-     `RecordCard` (`.card-name a`), `SharedListPage`, `Toast`.
+     `RecordCard` (`.card-name a`), `Toast`.
    - Blocks with `min-width: var(--thumb)` on a flex item, or with other declarations (`Chip`, `Seg`,
      `NumberField`, `PickQty`, `TableRows`, `Shell`, `SharedListPage`): keep the block and change its
      condition to the two-part one above, because `min-width: 0px` lets an item shrink.
    - Fixed control heights become `max(<n>px, var(--thumb))`: `PickerRow`, `PickerButton`, `SelMode`,
      `SelectionBar` `.selall`, `TableNav` `.tab`, `RollSelect`, `RollPage`, `ListFind`, `ListsPage`,
      `HomebrewPage`, `HomebrewCards`, `HomebrewSources`, `SearchPage`, `TablesPage`, `DialogClose`,
-     `HelpButton`. `CompactRow` line 350 takes `var(--thumb)`.
+     `HelpButton`.
+   - `Menu.svelte`: its items are 44 px only up to 600 px. Use `min-height: var(--thumb)` with no
+     media wrapper.
    - The dense mouse layout does not change: at 1180 px with a mouse no box moves for this step.
 
 4. **Safe area (responsive R10).** `--wrap: min(1440px, 100% - 32px - env(safe-area-inset-left) -
@@ -734,6 +765,10 @@ docks hide the bar of part b.
      a phrase, not the page's name.
    - `AccountMenu` keeps «Аккаунт», the rule and «Выйти». `acctPage` in `Shell` is true on `account`
      only.
+   - `pages/src/privacy.html` sends the reader to «на странице «Мои списки»»: write «на странице
+     «Списки»», then run `node tools/build.js`. The English page says "lists page" and stays.
+   - `nav.test.ts` names `/lists/<id>`, which no fixture row covers. `hash.test.ts` calls `jobOf` on
+     `parseHash(fx.resolves.hash)` for each row and expects `resolves.tab`.
 
 7. **The bar.** `TabBar` takes `bar: boolean`. `Shell` draws it inside the header from 761 px and, up
    to 760 px, after `SelBar` and before the footer. Not inside `.topbar`: its `backdrop-filter`
@@ -743,14 +778,18 @@ docks hide the bar of part b.
      and a top `--line` border; four equal columns, the icon over a 13 px label, 56 px tall plus the
      bottom safe area; the current job has a 2 px gold line at its top and `--gold-soft` text. Forced
      colors: `Canvas` and `Highlight`, as the header's tabs. Under 301 px it wraps to two rows.
-   - `watchBarHeight(el, '--nav-h')`. Add `--nav-h` to `scroll-padding-bottom` (`tokens.css`), the
-     footer's bottom padding, `.toast.page` and `barsHeight()` in `overlay.ts`. A hidden bar has a
-     height of 0, so each reader of the value follows with no more code.
+   - `watchBarHeight(el, '--nav-h')`. Add `--nav-h` to both `scroll-padding-bottom` rules of
+     `tokens.css`, the footer's bottom padding, both `.toast.page` rules of `Toast.svelte` (the
+     second rule of each file is for 480 px of height) and `barsHeight()` in `overlay.ts`.
+     `barsHeight()` counts the bars only outside a dialog, as `headerBottom` does: in a dialog the
+     job bar is behind the backdrop. A hidden bar has a height of 0, so each reader of the value
+     follows with no more code.
    - It is `display: none` while one of these is in the page:
      `body:has(.selbarwrap:not(.idle), .itempage .cardpick, .pdock, .ebar)`. No rule for the
      on-screen keyboard: the page has no `interactive-widget`, so the keyboard covers a fixed bar.
    - In a window of 480 px height or less it leaves and returns with the header (`head.shown`).
-     Taller, it stays on a scroll down.
+     Taller, it stays on a scroll down. It does not leave while it holds the keyboard focus: give it
+     the header's condition, `.away:not(:has(:focus-visible))` (WCAG 2.4.11).
    - Print: hidden.
    - Named consequence, from the approved Q10 and Q11: on a record page, the print page and the
      editor a phone has no job bar; the brand link and Back are the ways out. Departure from the mock
@@ -762,7 +801,8 @@ docks hide the bar of part b.
    - `short`: `ViewportPort.short()` for `(max-height: 480px)`, told through `onchange`; `AppState`
      gets `short` beside `large`; the fake's `set` takes it last. `Shell` runs its scroll listener
      when the band is narrow **or** `app.short`; the `.away` and `transition` rules move to
-     `@media (max-width: 760px), (max-height: 480px)`.
+     `@media (max-width: 760px), (max-height: 480px)`. The effect that resets `head` on a band
+     change also reads `app.short`.
    - Responsive R12: in a window of 480 px height or less, the header is out of view while a text
      field in `main` has the focus (CSS: `.topbar:has(~ main ...:focus)`).
 
@@ -794,6 +834,14 @@ docks hide the bar of part b.
     - The tier is in the ladder. With no ladder it is one more pair (`t.tier`) only where no `sub`
       line names it (the dialog and the preview).
     - The dossier is centered from 761 px: `margin-inline: auto`.
+    - `tests/app/contracts.js`, "the stat line", compares `.eqstats span` of `#/i/<id>` with
+      `docs/fixtures/statlines/equipment.json`. The fixture does not change; the browser case reads
+      the stat line from the record's table row, which keeps it; `i18n.test.ts` proves `statPairs`
+      against the same fixture.
+    - The review page follows the site's card (`docs/artwork.md`, "The card follows the site's
+      card"), in the same commit: `renderCard` of `tools/artwork/review/review.mjs` draws the stat
+      block; update `REVIEW_CARD_CLASSES` and `REVIEW_ART_SIZES` of `tools/artwork/lib.mjs` and
+      `CARD_HEAD_SHA256` of `tools/artwork/lib.test.mjs`.
 
 11. **One dock (Q11).** In `RecordCard`, a dossier draws `.cardpick` as the **last child of the
     article**, not of `.card-body`; the plate card of the editor's preview keeps today's place.
@@ -803,7 +851,10 @@ docks hide the bar of part b.
       with no wrap for the three controls; a sign-in prompt takes its own row in it. Not a grid: a
       sticky grid item cannot leave its row.
     - From 761 px it is a grid: the picture in column 1 over both rows, the body in column 2 row 1, the
-      actions in column 2 row 2, not sticky, as today.
+      actions in column 2 row 2, not sticky, as today. `grid-template-rows: auto 1fr`;
+      `column-gap: 32px`; the row gap keeps today's 14 px. With two `auto` rows the tall picture
+      pushes the actions away from a short text.
+    - `recordHost.test.ts` expects `.card-body > .cardpick:last-child`: change it on purpose.
     - Remove the dock CSS, the `--dock-clear` effect and the 480 px block of `RecordModal`; the sheet
       keeps its own head, width and `--dock-h`. `Toast` then needs one rule for a dialog up to 760 px
       in place of three.
@@ -836,7 +887,8 @@ docks hide the bar of part b.
       2026-12-09), the comment of `tools/bundle-budget.mjs`, the table in `.claude/README.md`. Reason:
       20 kB is the smallest earlier step, B3 needs it too, and the total holds chunks that load in the
       background; the first load (208 of 250) is what a visit waits for, and its ceiling stays.
-      Rejected: shorter texts; fewer font subsets (0.3 kB); a third release with no new controls.
+      Rejected: shorter texts; our own `@font-face` rules for fewer subsets (a small gain, and a
+      second copy of the package's ranges); a third release with no new controls.
     - The owner decides past a ceiling. He is away and told the task to take the recommended option
       (`context.md`); the orchestrator logs this one in chat.
     - If the total is 370 kB or less, write nothing: the B3 refresh carries the item.
@@ -846,12 +898,14 @@ docks hide the bar of part b.
 15. **Tests.** New cases and states:
     - 150, the job bar: 320x640, 360x640, 640x360, RU and EN: four jobs in the window, labels uncut;
       hidden on each of the four conditions of step 7 and back after; at the page's end no footer link
-      is under it; a toast and an open menu end above it; at 640x360 it leaves on a scroll down.
-      Badge: 0, 1, 120 («99+»).
+      is under it; a toast and an open menu end above it; at 640x360 it leaves on a scroll down, and
+      stays while a job has the keyboard focus. Badge: 0, 1, 120 («99+»).
     - 151, touch by input, `isMobile` and `hasTouch`: 640x360, 768x1024, 1024x768 on `/roll/std`,
-      `/tables/eq_weapon`, `/i/q1`, `/lists`: `targets` with floor 44. With a mouse at 1024x768 the
-      small button is 32 px. If the emulation does not give `pointer: coarse`, stop and report.
-    - 152, docks and short windows: the acceptance lines 9-13.
+      `/tables/eq_weapon`, `/i/q1`, `/lists`, and one open menu: `targets` with floor 44. With a
+      mouse at 1024x768 the small button is 32 px. If the emulation does not give `pointer: coarse`,
+      stop and report.
+    - 152, docks and short windows: the acceptance lines 9-13 and 20 (measure today's position of
+      line 20 before step 11).
     - Changed: 50 (the menu), 83, 86, 87, 88, 91, 92, 102, 109, 118, 122, 123, 131, 142 and each case
       that names «Мои списки» or opens a page through the account menu (also in `tests/e2e/flows.mjs`).
     - `sweep.js`: the thumb floor 40 becomes 44. `typo.js`: the scale 28, 23, 20, 19, 18, 16, 15, 14,
@@ -861,27 +915,40 @@ docks hide the bar of part b.
       dialog; correct each `why` that names the menu or «Мои списки».
 
 16. **Specs and decisions, in the same commit.**
-    - Contract set: `routes.json` (`tab` becomes `lists` on `#/lists` and on each `#/homebrew...` row,
-      nothing else), `tests/contracts.js` (each `tab` is one of the four jobs or null, and exactly the
-      lists and homebrew rows say `lists`), `CONTRACTS.md` (the line on the lit job), `ROUTES.md`
-      ("Sections"), `llms.txt` («Мои списки» in the archive paragraph).
+    - Contract set: `routes.json` (`tab` becomes `lists` on each row whose `resolves.hash` is
+      `#/lists` or starts with `#/homebrew`, nothing else; three `#/homebrew...` rows resolve to
+      `#/roll/std` and keep `roll`), `tests/contracts.js` (each `tab` is one of the four jobs or
+      null, and exactly those rows, keyed on `resolves.hash`, say `lists`), `CONTRACTS.md` (the line
+      on the lit job), `ROUTES.md` ("Sections", and the account menu's «Мои списки»), `llms.txt`
+      («Мои списки» in the archive paragraph).
     - `FEATURES.md`: "Chrome" (jobs, header, bar, account menu, ring, thumb size, short windows, the
       hidden header), "Records" (the stat block, the dock, what «Ещё» holds up to 760 px), "Lists" and
-      "Homebrew" (the tabs, the name, the signed-out lead), "The editor" and "Saving".
+      "Homebrew" (the tabs, the name, the signed-out lead), "The editor" and "Saving". Also in
+      "Records" the line "Every weapon's stat line - record card, ...": the card names the class as a
+      pair, on a secondary weapon too. Also the menu line "An item is 44px tall at 600px and below":
+      add touch input.
     - `DESIGN.md`: the frontmatter; "Colors"; "Typography" ("The Ten Steps Rule" becomes "The Type
       Steps Rule": 28, 23, 20, 18, 16, 15, 14, 13 and the 19 px numeral, in `rem`, nothing under
       13 px); "The Local Font Rule"; "The One Width Rule"; "The Two Breakpoints Rule" (with the height
       rule of 480 px); "The Dossier Rule"; "The Hidden Header Rule"; "The Same Label Rule"; "The
       Phone-First Rule"; "Navigation"; "Forms". Update the two lines of `.impeccable/design.json`.
     - `STATE.md` row "UI": `short`. `META.md`: the measured budget. `COVERAGE.md`: cases 150-152 and
-      the changed ones. `docs/artwork.md`: the share card keeps its own ground.
+      the changed ones. `docs/artwork.md`: the share card and the icons keep their own ground;
+      "Icons" and the share card text both call `#0e0c15` the `--bg` color, which is now the old
+      value.
+    - Font files (`npm run budget` counts none): record the added font bytes in decision file (2);
+      count the files of the configured build again (`600.css` emits a `.woff` beside each
+      `.woff2`); apply the cap rule of `META.md` to `app/public/sw.js`, `tests/sw.test.mjs` and the
+      text.
     - `PRODUCT.md`, "Accessibility & Inclusion": two rows with their checks: 44 px on touch (cases 109
       and 151, the sweep); no text under 13 px, and the browser's text size works (`app/typo`).
     - `docs/decisions/`, four files from the template, then `node tools/decisions.js`: (1) touch size
       by input, 13 px floor, `rem` (Q7, Q8); (2) direction A and Source Serif 4 for names (Q9; pointer
       in the 2026-10-29 font file; rejected: direction B, the variable package, new share cards);
       (3) four jobs and the bottom bar (Q10; pointers in the 2026-10-29 header file and the 2026-09-26
-      homebrew file; rejected: both bars on a record, tabs under the head); (4) one height rule of
+      homebrew file; rejected: both bars on a record, tabs under the head; cost: a shared record
+      link on a phone lands on a page with no job list, and the brand link opens the roll page
+      only); (4) one height rule of
       480 px (Q12). Cite no Q number, batch id or task path in them.
 
 17. `npm run screens` once, on the final tree: the README pictures change. Correct the words of both
@@ -894,7 +961,7 @@ docks hide the bar of part b.
 | State | What the screen shows | Proof |
 |---|---|---|
 | badge at 0, 1, 99, 100 or more requests | none, «1», «99», «99+»; the spoken text has the real number | component test, case 150 |
-| `/lists` empty, one, 50 (the limit), 150 | the tabs, then today's page; the first card starts at 256 px or higher at 360x640 | case 83, 102 |
+| `/lists` empty, one, 50 (the limit), 150 | the tabs, then today's page; the first card starts at most 256 px from the top at 360x640 | case 83, 102 |
 | one past the list limit | unchanged (the refusal toast ends above the bar) | case 150 (toast) |
 | a record with 1 to 4 rungs, and with an own-item ladder of 3x | unchanged; the rungs are 44 px on touch and wrap | case 88, sweep |
 | the add menu with 150 lists from the dock | opens up, scrolls inside, its search and «Новый список» in view | case 88 |
@@ -930,7 +997,8 @@ Departures: a record, print or editor page draws no job bar on a phone (named in
 rows stay in the UI face until B3.
 
 **RU/EN parity**: changed in both languages: `menuLists`, `copySaved`, `hbImportZipLists`,
-`signInToCreate`; new in both: `jobListsNew`. The stat labels exist in both.
+`signInToCreate`; new in both: `jobListsNew`. The stat labels exist in both. The privacy page
+changes in RU only: the English page says "lists page", which stays true.
 
 ### Acceptance
 
@@ -964,6 +1032,7 @@ rows stay in the UI face until B3.
 18. Every touched component test ends with `expectNoA11yViolations`.
 19. The B1 nit "the lists index announces from a hidden search" has its outcome: `ListsPage` passes
     the text to `ListFind`, which draws only with 8 lists or more, so nothing is said. Closed, no edit.
+20. At 1180 px on `/i/q1` the actions start where they start today (within 2 px).
 
 ### Verification (targeted; one heavy command at a time)
 
@@ -1081,6 +1150,8 @@ the detail pane of part c, which then follows with its own review. Q18 is the le
   disable one control, and Back closes the dialog in one press.
 - Acceptance (from B2): each record name in a row, a list row and a tile draws in Source Serif 4
   (`app/typo`).
+- Acceptance (from the B2 plan review): the flow walk after B3 starts one flow at `/i/<id>`,
+  signed out.
 - Acceptance (from B1): after a kind pick on `/search`, «Искать везде» from a table shows all kinds.
 - Acceptance (B1-r7): the configured total stays under its ceiling; the refresh reads the number that
   the B2 handoff records.

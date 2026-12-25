@@ -184,7 +184,7 @@
     border-radius: 0 6px 0 0;
     background: var(--over-art);
     color: var(--txt);
-    font: 600 var(--t-label) / 16px var(--ui);
+    font: 600 var(--t-label) / 1.2 var(--ui);
     font-variant-numeric: tabular-nums;
     text-align: center;
   }
@@ -203,7 +203,7 @@
     overflow: hidden;
     font-size: var(--t-control);
     font-weight: 600;
-    line-height: 20px;
+    line-height: 1.33;
     overflow-wrap: anywhere;
   }
 
@@ -220,7 +220,7 @@
     gap: 2px 6px;
     min-width: 0;
     font-size: var(--t-data);
-    line-height: 20px;
+    line-height: 1.54;
     color: var(--muted);
   }
 
@@ -228,7 +228,7 @@
     flex: none;
     padding: 0 5px;
     font-size: var(--t-label);
-    line-height: 16px;
+    line-height: 1.2;
     letter-spacing: 0.04em;
     white-space: nowrap;
   }
@@ -277,7 +277,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     font-size: var(--t-data);
-    line-height: 18px;
+    line-height: 1.4;
     color: var(--muted);
   }
 
@@ -289,7 +289,7 @@
     grid-row: 3;
     min-width: 0;
     font-size: var(--t-data);
-    line-height: 18px;
+    line-height: 1.4;
   }
 
   .cnline > span {
@@ -312,7 +312,7 @@
   }
 
   .crow > :global(.cqf) {
-    width: 42px;
+    width: 44px;
     height: 44px;
     padding: 0;
     border: 1px solid var(--field-line);
@@ -341,7 +341,7 @@
   /* 16 px: a smaller field makes iOS zoom the page on focus (as `RollSelect.svelte`). */
   @media (max-width: 600px) {
     .crow > :global(.cqf) {
-      font-size: 16px;
+      font-size: var(--t-body);
     }
   }
 

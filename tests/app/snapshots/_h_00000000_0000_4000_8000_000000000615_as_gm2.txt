@@ -17,6 +17,7 @@ RootWebArea "Спальный мешок долгой дороги через п
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     StaticText "ПРЕДМЕТ"
     heading "Спальный мешок долгой дороги через перевал, болота, пустоши и ст..." [level=1 namelen=120 namehash=084a20d9]
@@ -57,6 +58,7 @@ daggerheart.com
 Печать
 Поделиться
 Поиск
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -75,6 +77,7 @@ RootWebArea "Bedroll of the long road over the pass, through the marshes, the...
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     StaticText "ITEM"
     heading "Bedroll of the long road over the pass, through the marshes, the..." [level=1 namelen=120 namehash=bbb6ed09]
@@ -105,6 +108,7 @@ Account: gm2@example.test
 Add to list
 EN
 Install as an app
+Lists
 LootDaggerheart
 More
 Premium Bedroll

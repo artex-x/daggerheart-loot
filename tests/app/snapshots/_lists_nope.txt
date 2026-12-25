@@ -3,7 +3,7 @@
 # why: not an account address, signed out: the same plate as on an account address; the address not rewritten
 
 ## ru :: tree
-RootWebArea "Мои списки - Генератор лута Daggerheart" [url=/lists/nope]
+RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists/nope]
   link "К содержимому" [url=/lists/nope#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -16,8 +16,9 @@ RootWebArea "Мои списки - Генератор лута Daggerheart" [url
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
-    heading "Мои списки" [level=1]
+    heading "Списки" [level=1]
     StaticText "Войдите, чтобы открыть список: он открывается только в аккаунте,..." [namelen=81 namehash=1dd1fa19]
     button "Войти"
   contentinfo ""
@@ -42,12 +43,13 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Поиск
+Списки
 Таблицы
 Условия использования
 Установить как приложение
 
 ## en :: tree
-RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists/nope]
+RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists/nope]
   link "Skip to content" [url=/en/lists/nope#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -60,8 +62,9 @@ RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists/nope]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
-    heading "My lists" [level=1]
+    heading "Lists" [level=1]
     StaticText "Sign in to open this list: it opens only in the account where it..." [namelen=74 namehash=ca4eb23a]
     button "Sign in"
   contentinfo ""
@@ -79,6 +82,7 @@ AI assistants
 API
 EN
 Install as an app
+Lists
 LootDaggerheart
 Privacy
 RU

@@ -3,7 +3,7 @@
 # why: signed in with no network: the head with «Новый список», the read failed and «Повторить»
 
 ## ru :: tree
-RootWebArea "Мои списки - Генератор лута Daggerheart" [url=/lists]
+RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists]
   link "К содержимому" [url=/lists#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -16,8 +16,12 @@ RootWebArea "Мои списки - Генератор лута Daggerheart" [url
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
-    heading "Мои списки" [level=1]
+    navigation "Списки"
+      link "Списки" [url=/lists]
+      link "Мои предметы" [url=/homebrew]
+    heading "Списки" [level=1]
     button "Открывать при запуске" [pressed=false]
     button "Новый список" [expanded=false]
     status ""
@@ -45,16 +49,18 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
+Мои предметы
 Новый список
 Открывать при запуске
 Повторить
 Поиск
+Списки
 Таблицы
 Условия использования
 Установить как приложение
 
 ## en :: tree
-RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists]
+RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists]
   link "Skip to content" [url=/en/lists#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -67,8 +73,12 @@ RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
-    heading "My lists" [level=1]
+    navigation "Lists"
+      link "Lists" [url=/en/lists]
+      link "My items" [url=/en/homebrew]
+    heading "Lists" [level=1]
     button "Open on start" [pressed=false]
     button "New list" [expanded=false]
     status ""
@@ -91,7 +101,9 @@ API
 Account: gm1@example.test
 EN
 Install as an app
+Lists
 LootDaggerheart
+My items
 New list
 Open on start
 Privacy

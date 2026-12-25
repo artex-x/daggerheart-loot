@@ -1,6 +1,7 @@
 <script lang="ts">
   /* The action row on the record page, in the record dialog and on `#/h/`: «В список»,
-     «Поделиться», «Печать», «Изменить» on an own item, and «Ещё», which holds the copies and
+     «Поделиться», «Печать», «Изменить» on an own item, and «Ещё»; up to 760 px the row is
+     the dock, and «Печать» and «Изменить» lead «Ещё». «Ещё» also holds the copies and
      «Сохранить себе» on another account's item and on a catalog record; its second line
      names what changes, tied to the item by `aria-describedby`; each press makes one more
      copy (docs/specs/FEATURES.md, "Records").
@@ -55,16 +56,23 @@
   );
   let asking = $state(false);
   let printAsking = $state(false);
+  const narrow = $derived(app.band === 'narrow');
+  const printable = $derived(app.printTarget !== 'none');
+  const printOff = $derived(app.printing || app.printTarget === 'wait');
+  const editHref = $derived(
+    app.homebrew?.has(it.id) && !foreign ? app.href(homebrewItemHash(it.id)) : null
+  );
 
   function pressPrint(): void {
     const target = app.printTarget;
-    if (target === 'prompt') printAsking = !printAsking;
+    /* One sign-in prompt at a time: two do not fit in the fixed dock of a phone. */
+    if (target === 'prompt') [printAsking, asking] = [!printAsking, false];
     else if (target === 'cloud') void app.print([it.id]);
   }
 
   function press(): void {
     const target = app.newListTarget;
-    if (target === 'prompt') asking = !asking;
+    if (target === 'prompt') [asking, printAsking] = [!asking, false];
     else if (target === 'cloud') void app.saveItem(it);
   }
 
@@ -85,19 +93,35 @@
 
 <AddToList {app} key={it.id} ids={[it.id]} primary size="md" returnToRecord={inModal} />
 <RecordActions {app} {index} {it} row="share" {extra} />
-{#if app.printTarget !== 'none'}
+{#if printable && !narrow}
   <Button
     title={t.printHint}
-    disabled={app.printing || app.printTarget === 'wait'}
+    disabled={printOff}
     expanded={app.printTarget === 'prompt' ? printAsking : undefined}
     onclick={pressPrint}><Icon name="print" />{t.print}</Button
   >
 {/if}
-{#if app.homebrew?.has(it.id) && !foreign}
-  <Button href={app.href(homebrewItemHash(it.id))} sameTab><Icon name="note" />{t.edit}</Button>
+{#if editHref && !narrow}
+  <Button href={editHref} sameTab><Icon name="note" />{t.edit}</Button>
 {/if}
 <MoreMenu {app} id={menuId}>
   {#snippet children(close: () => void)}
+    {#if printable && narrow}
+      <button
+        type="button"
+        role="menuitem"
+        tabindex="-1"
+        title={t.printHint}
+        disabled={printOff}
+        onclick={() => {
+          close();
+          pressPrint();
+        }}><Icon name="print" />{t.print}</button
+      >
+    {/if}
+    {#if editHref && narrow}
+      <a role="menuitem" tabindex="-1" href={editHref}><Icon name="note" />{t.edit}</a>
+    {/if}
     <RecordActions {app} {index} {it} row="menu" {extra} onpicked={close} />
     {#if offered}
       <div role="separator" class="msep"></div>
@@ -167,7 +191,6 @@
 
   .saveprompt {
     flex-basis: 100%;
-    grid-column: 1 / -1;
   }
 
   .saveprompt :global(.signin.boxed) {

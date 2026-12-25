@@ -16,6 +16,7 @@ RootWebArea "Formidable Flasks - Генератор лута Daggerheart" [url=/
       link "Бросок" [url=/roll/formidable_flasks]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Бросок" [level=1]
     navigation "Режим броска"
@@ -86,6 +87,7 @@ daggerheart.com
 Поиск
 Результат броска
 Семейство
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -105,6 +107,7 @@ RootWebArea "Formidable Flasks - Daggerheart Loot Generator" [url=/en/roll/formi
       link "Roll" [url=/en/roll/formidable_flasks]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Roll" [level=1]
     navigation "Roll mode"
@@ -159,6 +162,7 @@ Family
 Flask of Vigor
 Formidable Flasks
 Install as an app
+Lists
 LootDaggerheart
 More: Flask of Vigor
 One higher

@@ -660,7 +660,7 @@
   }
 
   /* The thumb target by its padded box; the lead line keeps its height. */
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: 600px), screen and (pointer: coarse) {
     .shhead :global(.page-sub .btn) {
       min-height: var(--thumb);
       min-width: var(--thumb);
@@ -701,6 +701,13 @@
     align-items: center;
     border-top: 1px solid rgb(216 171 94 / 22%);
     padding: 8px 11px;
+  }
+
+  /* At 320 px the take box, five 44 px parts, needs the side insets. */
+  @media screen and (max-width: 340px) {
+    .pickrow {
+      padding-inline: 2px;
+    }
   }
 
   /* An entry's notes, under its main line at the take line's inset. */

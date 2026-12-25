@@ -17,7 +17,11 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
+    navigation "Списки"
+      link "Списки" [url=/lists]
+      link "Мои предметы" [url=/homebrew]
     heading "Мои предметы" [level=1]
     navigation "Мои предметы"
       link "Предметы 4" [url=/homebrew]
@@ -91,6 +95,7 @@ daggerheart.com
 Конфиденциальность
 Курсив
 ЛутDaggerheart
+Мои предметы
 Новый предмет
 Нумерованный список
 Открывать при запуске
@@ -99,6 +104,7 @@ daggerheart.com
 Предметы 4
 Просмотр
 Создать карту
+Списки
 Список
 Таблица
 Таблицы
@@ -121,7 +127,11 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/rules?as=g
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
+    navigation "Lists"
+      link "Lists" [url=/en/lists]
+      link "My items" [url=/en/homebrew]
     heading "My items" [level=1]
     navigation "My items"
       link "Items 4" [url=/en/homebrew]
@@ -193,7 +203,9 @@ Import from file
 Install as an app
 Italic
 Items 4
+Lists
 LootDaggerheart
+My items
 New item
 Numbered list
 Open on start

@@ -73,7 +73,12 @@ async function either(d, how, ru, en) {
 
 /** Presses a print control signed out, which opens its sign-in prompt; the driver names
  *  it by its text, as a screen reader does. */
-const pressPrint = (d) => either(d, 'click', 'Печать', 'Print');
+const pressPrint = async (d) => {
+  /* A record's dock holds it in «Ещё» up to 760 px. */
+  if ((await d.count('.cardpick')) && !(await d.count('.cardpick > .btn + .btn')))
+    await d.openMore();
+  await either(d, 'click', 'Печать', 'Print');
+};
 
 /** Makes gm4's set named by one unbroken 80-character word in its 80-character source, in
  *  the page's language, and waits for its toast. */
@@ -675,9 +680,8 @@ function headCap(width) {
           where + ': link to nowhere — ' + rep2.badLinks.slice(0, 3).join(', ')
         );
         ok(!rep2.craftBad.length, where + ': craft — ' + rep2.craftBad.slice(0, 3).join(' | '));
-        /* Six tabs hold one row at 768 and 1180 in both languages: docs/specs/FEATURES.md, "Chrome". */
-        if (width >= 768)
-          ok(rep2.tabRows <= 1, where + ': the header tabs wrap to ' + rep2.tabRows + ' rows');
+        /* The jobs hold one row at every width in both languages: docs/specs/FEATURES.md, "Chrome". */
+        ok(rep2.tabRows <= 1, where + ': the jobs wrap to ' + rep2.tabRows + ' rows');
 
         if (/^таблица /.test(label)) {
           const head = await headHeight(page);
@@ -687,10 +691,10 @@ function headCap(width) {
 
         /* Every pressable control is a thumb target up to 600 px, else at least 24 px or
            spaced (DESIGN.md, "The Phone-First Rule"); `targets` names what fails its hit test. */
-        const floor = width <= 600 ? 40 : 24;
+        const floor = width <= 600 ? 44 : 24;
         for (const t of await targets(
           page,
-          width <= 600 ? { floor: 40, menuFloor: 44 } : { floor: 24, spacing: true }
+          width <= 600 ? { floor } : { floor, spacing: true }
         ))
           ok(
             false,

@@ -424,7 +424,7 @@ const ru = {
 
   /* The lists index, off `renderLists` (`git show 23c00a6^:app.js`). */
   listCreated: 'Список «%s» создан',
-  copySaved: 'Копия списка «%s» сохранена в «Мои списки»',
+  copySaved: 'Копия списка «%s» сохранена в «Списки»',
   share: 'Поделиться',
   del: 'Удалить',
   listEmpty: 'Список пуст',
@@ -538,7 +538,8 @@ const ru = {
   account: 'Аккаунт',
   signIn: 'Войти',
   menuLabel: 'Меню аккаунта',
-  menuLists: 'Мои списки',
+  menuLists: 'Списки',
+  jobListsNew: 'новых запросов: %n',
   displayHead: 'Отображение на всех устройствах',
   defaultTablesView: 'Вид таблиц по умолчанию',
   displayHome: 'Раздел при запуске',
@@ -636,7 +637,7 @@ const ru = {
   savedState: 'Сохранено',
   notSaved: 'Не сохранено',
   signInToCreate:
-    'Войдите, чтобы создавать списки: они хранятся в аккаунте и открываются на любом устройстве.',
+    'Соберите находки в список и отправьте игрокам ссылкой. Список хранится в аккаунте. Броски, таблицы и поиск работают без входа.',
   signInToCreateShort: 'Войдите, чтобы создать список.',
   signInToSave: 'Войдите, и список сохранится в ваш аккаунт.',
   deleteCloudConfirm:
@@ -1011,7 +1012,7 @@ const ru = {
   hbImportZipNone: 'В архиве нет файла homebrew.json.',
   hbImportZipMany: 'В архиве несколько файлов homebrew.json: распакуйте его и выберите нужный.',
   hbImportZipPacked: 'Архив сжат другой программой: распакуйте его и выберите homebrew.json.',
-  hbImportZipLists: 'Затем импортируйте файл lists.json из архива на странице «Мои списки».',
+  hbImportZipLists: 'Затем импортируйте файл lists.json из архива на странице «Списки».',
   hbImportDone: 'Импортировано предметов: %n',
   hbImportDoneUpdated: 'обновлено: %n',
   hbImportDoneSkipped: 'пропущено: %n',
@@ -1607,7 +1608,7 @@ const en: Dict = {
   homeReset: 'The app will open on the standard rules again',
 
   listCreated: 'List "%s" created',
-  copySaved: 'A copy of "%s" is saved in My lists',
+  copySaved: 'A copy of "%s" is saved in Lists',
   share: 'Share',
   del: 'Delete',
   listEmpty: 'The list is empty',
@@ -1704,7 +1705,8 @@ const en: Dict = {
   account: 'Account',
   signIn: 'Sign in',
   menuLabel: 'Account menu',
-  menuLists: 'My lists',
+  menuLists: 'Lists',
+  jobListsNew: 'new requests: %n',
   displayHead: 'Display on all your devices',
   defaultTablesView: 'Default table view',
   displayHome: 'Section on start',
@@ -1796,7 +1798,7 @@ const en: Dict = {
   savedState: 'Saved',
   notSaved: 'Not saved',
   signInToCreate:
-    'Sign in to create lists: they are kept in your account and open on any device.',
+    'Collect finds in a list and send it to your players as one link. The list is kept in your account. Rolls, tables and search work without sign-in.',
   signInToCreateShort: 'Sign in to create a list.',
   signInToSave: 'Sign in and the list is saved to your account.',
   deleteCloudConfirm:
@@ -2162,7 +2164,7 @@ const en: Dict = {
   hbImportZipMany: 'The archive holds several homebrew.json files: unzip it and choose one.',
   hbImportZipPacked:
     'Another program compressed this archive: unzip it and choose homebrew.json.',
-  hbImportZipLists: "Then import the archive's lists.json on the My lists page.",
+  hbImportZipLists: "Then import the archive's lists.json on the Lists page.",
   hbImportDone: 'Items imported: %n',
   hbImportDoneUpdated: 'updated: %n',
   hbImportDoneSkipped: 'skipped: %n',

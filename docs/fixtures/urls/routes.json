@@ -775,7 +775,7 @@
     "why": "lists index",
     "resolves": {
       "hash": "#/lists",
-      "tab": null,
+      "tab": "lists",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1114,7 +1114,7 @@
     "why": "the signed-in author's own items; signed out the sign-in prompt, with no sign-in configured the not-found page, address kept",
     "resolves": {
       "hash": "#/homebrew",
-      "tab": null,
+      "tab": "lists",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1126,7 +1126,7 @@
     "why": "the Items tab of «Мои предметы» with its filter; signed out the sign-in prompt, with no sign-in configured the not-found page, address kept",
     "resolves": {
       "hash": "#/homebrew/f_kind-item.src-hb",
-      "tab": null,
+      "tab": "lists",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1138,7 +1138,7 @@
     "why": "on the Items tab src holds any number of values, OR'd (the table's source chip holds one); a value no row offers is not in force; address kept",
     "resolves": {
       "hash": "#/homebrew/f_src-hb-hb_alderworkshopaaa.sect-hb_sectbladesaaaaaa",
-      "tab": null,
+      "tab": "lists",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1214,7 +1214,7 @@
     "why": "the editor of a new own item; address kept in every build",
     "resolves": {
       "hash": "#/homebrew/new",
-      "tab": null,
+      "tab": "lists",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1226,7 +1226,7 @@
     "why": "the editor of one own item by its key; another account's key draws not found, address kept",
     "resolves": {
       "hash": "#/homebrew/hb_emberaxeaaaaaaaa",
-      "tab": null,
+      "tab": "lists",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1238,7 +1238,7 @@
     "why": "the Sources tab of «Мои предметы»; signed out the sign-in prompt, with no sign-in configured the not-found page, address kept",
     "resolves": {
       "hash": "#/homebrew/sources",
-      "tab": null,
+      "tab": "lists",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1250,7 +1250,7 @@
     "why": "the Sets tab of «Мои предметы»; read as #/homebrew is, address kept",
     "resolves": {
       "hash": "#/homebrew/sets",
-      "tab": null,
+      "tab": "lists",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1262,7 +1262,7 @@
     "why": "the Sets tab with one set open and scrolled to (gm1 holds this set); address kept",
     "resolves": {
       "hash": "#/homebrew/sets/hb_aldersetaaaaaaaa",
-      "tab": null,
+      "tab": "lists",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1274,7 +1274,7 @@
     "why": "the Rules tab with a key the account does not hold: the tab with nothing open, address kept",
     "resolves": {
       "hash": "#/homebrew/rules/hb_aaaaaaaaaaaaaaaa",
-      "tab": null,
+      "tab": "lists",
       "mode": null,
       "rows": 0,
       "printCards": 0,

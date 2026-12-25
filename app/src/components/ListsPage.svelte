@@ -598,7 +598,7 @@
 
   /* Up to 760 px the `h1`, the primary and «Ещё» share one line from 360 px (RU 308 of 313 px,
      measured 2026-11-06); at 320 px the primary and «Ещё» wrap under the `h1` together. Both
-     are the small button of every head, 40 px up to 600 px (DESIGN.md, "The Phone-First
+     are the small button of every head, 44 px on touch (DESIGN.md, "The Phone-First
      Rule"); the primary takes the compact padding of «Ещё» (`MoreMenu`). */
   @media (max-width: 760px) {
     .headx {
@@ -674,7 +674,7 @@
   /* The import is as tall as «Выбрать» beside it, as on «Мои предметы». `.btn.btn`: `Button`'s
      own `.btn.sm` rule ties this one on specificity. */
   .end :global(.btn.btn.sm) {
-    height: 40px;
+    height: max(40px, var(--thumb));
   }
 
   .count {

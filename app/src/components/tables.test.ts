@@ -675,7 +675,7 @@ describe('the selection bar', () => {
     await openBar();
     await userEvent.click(rowCheckboxes()[0] as HTMLElement);
     await openBarMenu();
-    expect(screen.getByText('Списки')).toHaveClass('lbl');
+    expect(screen.getByText('Списки', { selector: '.lbl' })).toHaveClass('lbl');
     expect(document.querySelector('.dropmenu .lrow')).toHaveAttribute('aria-pressed');
   });
 
@@ -685,7 +685,7 @@ describe('the selection bar', () => {
     await userEvent.click(boxes[0] as HTMLElement);
     await userEvent.click(boxes[1] as HTMLElement);
     await openBarMenu();
-    expect(screen.getByText('Списки')).toHaveClass('lbl');
+    expect(screen.getByText('Списки', { selector: '.lbl' })).toHaveClass('lbl');
     const rows = [...document.querySelectorAll('.dropmenu .lrow')];
     expect(rows.length).toBeGreaterThan(0);
     for (const r of rows) expect(r).not.toHaveAttribute('aria-pressed');

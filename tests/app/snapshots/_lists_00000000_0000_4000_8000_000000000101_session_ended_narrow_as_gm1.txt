@@ -1,10 +1,10 @@
 # #/lists/00000000-0000-4000-8000-000000000101 ~ session ended, narrow as gm1
 # route: #/lists/00000000-0000-4000-8000-000000000101
-# why: the same session end at 360 px: «Мои списки» and the plate with its lead and «Войти», as the other sign-in plates at that width
+# why: the same session end at 360 px: «Списки» and the plate with its lead and «Войти», as the other sign-in plates at that width
 # as: gm1
 
 ## ru :: tree
-RootWebArea "Мои списки - Генератор лута Daggerheart" [url=/lists/00000000-0000-4000-8000-000000000101?as=gm1]
+RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists/00000000-0000-4000-8000-000000000101?as=gm1]
   link "К содержимому" [url=/lists/00000000-0000-4000-8000-000000000101?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -13,14 +13,15 @@ RootWebArea "Мои списки - Генератор лута Daggerheart" [url
     button "RU" [pressed=true]
     button "EN" [pressed=false]
     link "Войти" [url=/account]
-    navigation "Разделы"
-      link "Бросок" [url=/roll/std]
-      link "Таблицы" [url=/tables]
-      link "Поиск" [url=/search]
   main ""
-    heading "Мои списки" [level=1]
+    heading "Списки" [level=1]
     StaticText "Сессия закончилась - войдите, чтобы сохранить изменения."
     button "Войти"
+  navigation "Разделы"
+    link "Бросок" [url=/roll/std]
+    link "Таблицы" [url=/tables]
+    link "Поиск" [url=/search]
+    link "Списки" [url=/lists]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -44,12 +45,13 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Поиск
+Списки
 Таблицы
 Условия использования
 Установить как приложение
 
 ## en :: tree
-RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-000000000101?as=gm1]
+RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-000000000101?as=gm1]
   link "Skip to content" [url=/en/lists/00000000-0000-4000-8000-000000000101?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -58,14 +60,15 @@ RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists/00000000-0000
     button "RU" [pressed=false]
     button "EN" [pressed=true]
     link "Sign in" [url=/en/account]
-    navigation "Sections"
-      link "Roll" [url=/en/roll/std]
-      link "Tables" [url=/en/tables]
-      link "Search" [url=/en/search]
   main ""
-    heading "My lists" [level=1]
+    heading "Lists" [level=1]
     StaticText "Your session ended - sign in to save your changes."
     button "Sign in"
+  navigation "Sections"
+    link "Roll" [url=/en/roll/std]
+    link "Tables" [url=/en/tables]
+    link "Search" [url=/en/search]
+    link "Lists" [url=/en/lists]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -82,6 +85,7 @@ AI assistants
 API
 EN
 Install as an app
+Lists
 LootDaggerheart
 Privacy
 RU

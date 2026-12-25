@@ -31,19 +31,12 @@ async function openMenu(): Promise<HTMLElement> {
 const items = (): HTMLElement[] => screen.getAllByRole('menuitem');
 
 describe('the account menu', () => {
-  it('holds «Аккаунт», «Мои списки», «Мои предметы» and «Выйти» in that order, the first focused', async () => {
+  it('holds «Аккаунт» and «Выйти» in that order, the first focused', async () => {
     const { container } = signedIn();
     const menu = await openMenu();
-    expect(items().map((i) => i.textContent)).toEqual([
-      'Аккаунт',
-      'Мои списки',
-      'Мои предметы',
-      'Выйти'
-    ]);
+    expect(items().map((i) => i.textContent)).toEqual(['Аккаунт', 'Выйти']);
     expect(items()[0]).toHaveAttribute('href', '/account');
-    expect(items()[1]).toHaveAttribute('href', '/lists');
-    expect(items()[2]).toHaveAttribute('href', '/homebrew');
-    expect(items()[3]?.tagName).toBe('BUTTON');
+    expect(items()[1]?.tagName).toBe('BUTTON');
     expect(items().every((i) => i.getAttribute('tabindex') === '-1')).toBe(true);
     expect(menu).toHaveClass('acctmenu');
     expect(menu).not.toHaveClass('dropmenu');
@@ -61,14 +54,14 @@ describe('the account menu', () => {
     });
     await userEvent.keyboard('{ArrowDown}');
     expect(items()[1]).toHaveFocus();
-    await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}');
+    await userEvent.keyboard('{ArrowDown}');
     expect(items()[0]).toHaveFocus();
     await userEvent.keyboard('{ArrowUp}');
-    expect(items()[3]).toHaveFocus();
+    expect(items()[1]).toHaveFocus();
     await userEvent.keyboard('{Home}');
     expect(items()[0]).toHaveFocus();
     await userEvent.keyboard('{End}');
-    expect(items()[3]).toHaveFocus();
+    expect(items()[1]).toHaveFocus();
   });
 
   it('closes on Escape and gives focus back to the control', async () => {
@@ -120,12 +113,7 @@ describe('the account menu', () => {
     });
     await userEvent.click(await screen.findByRole('button', { name: /^Account: / }));
     expect(screen.getByRole('menu', { name: 'Account menu' })).toBeInTheDocument();
-    expect(items().map((i) => i.textContent)).toEqual([
-      'Account',
-      'My lists',
-      'My items',
-      'Sign out'
-    ]);
+    expect(items().map((i) => i.textContent)).toEqual(['Account', 'Sign out']);
     await expectNoA11yViolations(container);
   });
 
@@ -134,7 +122,7 @@ describe('the account menu', () => {
   it('closes on a choice of a link', async () => {
     signedIn();
     await openMenu();
-    await userEvent.click(screen.getByRole('menuitem', { name: 'Мои списки' }));
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Аккаунт' }));
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
   });
 

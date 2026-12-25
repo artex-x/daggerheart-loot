@@ -179,12 +179,13 @@
   .page-h {
     margin: 0;
     font-size: var(--t-page);
-    font-weight: var(--h-page-weight);
+    font-family: var(--display);
+    font-weight: var(--display-weight);
     letter-spacing: var(--h-page-spacing);
   }
 
   .homebtn {
-    height: 32px;
+    height: max(32px, var(--thumb));
     flex: none;
     gap: 6px;
     padding: 0 12px 0 10px;

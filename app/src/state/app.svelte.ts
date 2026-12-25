@@ -546,6 +546,8 @@ export class AppState {
   band = $state<Band>('wide');
   /** From 1440 px: the editor's preview draws as the dossier. */
   large = $state(false);
+  /** A window of 480 px of height or less (`ViewportPort.short`). */
+  short = $state(false);
 
   /**
    * A page's own selection bar, drawn by `SelBar` in the bar's one place in place of its
@@ -704,6 +706,7 @@ export class AppState {
     this.#home = homeOf(env.storage.get(HOME_KEY));
     this.band = env.viewport.band();
     this.large = env.viewport.large();
+    this.short = env.viewport.short();
     const local = readLocalPrefs(env);
     this.#tablesView = local.view;
     this.#printBW = local.printBw;
@@ -874,6 +877,7 @@ export class AppState {
     this.#stopBand = this.env.viewport.onchange((b) => {
       this.band = b;
       this.large = this.env.viewport.large();
+      this.short = this.env.viewport.short();
     });
     this.#stopSettings = this.env.storage.onExternalChange((key) => {
       if (key === null || SETTINGS_KEYS.includes(key)) this.#followSettings();

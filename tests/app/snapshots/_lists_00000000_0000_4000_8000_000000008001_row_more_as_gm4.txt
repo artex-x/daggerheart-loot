@@ -13,10 +13,6 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "RU" [pressed=true]
     button "EN" [pressed=false]
     button "Аккаунт: gm4@example.test" [expanded=false haspopup=menu]
-    navigation "Разделы"
-      link "Бросок" [url=/roll/std]
-      link "Таблицы" [url=/tables]
-      link "Поиск" [url=/search]
   main ""
     StaticText "Клад дракона"
     textbox "Название списка" [value=Клад дракона multiline=false readonly=false required=false]
@@ -47,6 +43,11 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "Добавить свой предмет" [expanded=false]
     status ""
     status ""
+  navigation "Разделы"
+    link "Бросок" [url=/roll/std]
+    link "Таблицы" [url=/tables]
+    link "Поиск" [url=/search]
+    link "Списки" [url=/lists]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -93,6 +94,7 @@ daggerheart.com
 Позиция в списке: Первоклассный Спальный Мешок
 Поиск
 Скрыть от игроков
+Списки
 Таблицы
 Убрать из списка
 Условия использования
@@ -109,10 +111,6 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "RU" [pressed=false]
     button "EN" [pressed=true]
     button "Account: gm4@example.test" [expanded=false haspopup=menu]
-    navigation "Sections"
-      link "Roll" [url=/en/roll/std]
-      link "Tables" [url=/en/tables]
-      link "Search" [url=/en/search]
   main ""
     StaticText "Клад дракона"
     textbox "List name" [value=Клад дракона multiline=false readonly=false required=false]
@@ -143,6 +141,11 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "Add your own item" [expanded=false]
     status ""
     status ""
+  navigation "Sections"
+    link "Roll" [url=/en/roll/std]
+    link "Tables" [url=/en/tables]
+    link "Search" [url=/en/search]
+    link "Lists" [url=/en/lists]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -169,6 +172,7 @@ EN
 Hide from players
 Install as an app
 List name
+Lists
 LootDaggerheart
 More
 More: Premium Bedroll

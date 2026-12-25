@@ -727,6 +727,19 @@ const FIX = path.join(__dirname, '..', 'docs', 'fixtures');
     workerPaths.some((m) => m(p)) ||
     rewrites.some((r) => r.status === 200 && r.match(p));
   const routeRows = JSON.parse(fs.readFileSync(path.join(FIX, 'urls', 'routes.json'), 'utf8'));
+  /* The lit job (docs/specs/ROUTES.md, "Sections"): one of four, and the lists job on the
+     lists and the own items alone. */
+  for (const row of routeRows) {
+    const { hash, tab } = row.resolves;
+    ok(
+      ['roll', 'tables', 'search', 'lists', null].includes(tab),
+      row.hash + ': no such job ' + tab
+    );
+    ok(
+      (tab === 'lists') === (hash === '#/lists' || hash.startsWith('#/homebrew')),
+      row.hash + ': the lists job is ' + (tab === 'lists' ? 'lit' : 'not lit')
+    );
+  }
   for (const row of routeRows) {
     /* A row the app answers with the home section names no page of its own. */
     if (row.resolves.hash !== row.hash) continue;

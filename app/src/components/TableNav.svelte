@@ -285,7 +285,9 @@
   .tab {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
+    justify-content: center;
+    min-width: var(--thumb);
+    min-height: max(40px, var(--thumb));
     max-width: 100%;
     padding: 0 2px;
     border-bottom: 2px solid transparent;

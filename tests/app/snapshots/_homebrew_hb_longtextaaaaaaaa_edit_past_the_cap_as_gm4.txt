@@ -17,6 +17,7 @@ RootWebArea "Свиток долгой ночи - Генератор лута Da
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     link "Мои предметы" [url=/homebrew]
     heading "Свиток долгой ночи" [level=1]
@@ -65,16 +66,17 @@ RootWebArea "Свиток долгой ночи - Генератор лута Da
       DisclosureTriangle "Связи" [expanded=false]
       button "Сохранить"
       button "Удалить"
-    button "На экране" [pressed=true]
-    button "На печати" [pressed=false]
-    StaticText "ПРЕДМЕТ"
-    StaticText "ХОУМБРЮ"
-    heading "Свиток долгой ночи" [level=2]
-    StaticText "Раз за отдых вы можете развернуть свиток и прочитать его вслух д..." [namelen=3000 namehash=22b79c07]
-    StaticText "Сохранено"
-    button "В список" [expanded=false]
-    button "Скопировать ссылку" [description=Сохранено]
-    button "Поделиться"
+    generic ""
+      button "На экране" [pressed=true]
+      button "На печати" [pressed=false]
+      StaticText "ПРЕДМЕТ"
+      StaticText "ХОУМБРЮ"
+      heading "Свиток долгой ночи" [level=2]
+      StaticText "Раз за отдых вы можете развернуть свиток и прочитать его вслух д..." [namelen=3000 namehash=22b79c07]
+      StaticText "Сохранено"
+      button "В список" [expanded=false]
+      button "Скопировать ссылку" [description=Сохранено]
+      button "Поделиться"
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -121,6 +123,7 @@ daggerheart.com
 Скопировать ссылку
 Снаряжение
 Сохранить
+Списки
 Список
 Таблица
 Таблицы
@@ -144,6 +147,7 @@ RootWebArea "Scroll of the Long Night - Daggerheart Loot Generator" [url=/en/hom
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     link "My items" [url=/en/homebrew]
     heading "Scroll of the Long Night" [level=1]
@@ -192,16 +196,17 @@ RootWebArea "Scroll of the Long Night - Daggerheart Loot Generator" [url=/en/hom
       DisclosureTriangle "Relations" [expanded=false]
       button "Save"
       button "Delete"
-    button "On screen" [pressed=true]
-    button "In print" [pressed=false]
-    StaticText "ПРЕДМЕТ"
-    StaticText "ХОУМБРЮ"
-    heading "Свиток долгой ночи" [level=2]
-    StaticText "Раз за отдых вы можете развернуть свиток и прочитать его вслух д..." [namelen=3000 namehash=22b79c07]
-    StaticText "Saved"
-    button "Add to list" [expanded=false]
-    button "Copy link" [description=Saved]
-    button "Share"
+    generic ""
+      button "On screen" [pressed=true]
+      button "In print" [pressed=false]
+      StaticText "ПРЕДМЕТ"
+      StaticText "ХОУМБРЮ"
+      heading "Свиток долгой ночи" [level=2]
+      StaticText "Раз за отдых вы можете развернуть свиток и прочитать его вслух д..." [namelen=3000 namehash=22b79c07]
+      StaticText "Saved"
+      button "Add to list" [expanded=false]
+      button "Copy link" [description=Saved]
+      button "Share"
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -235,6 +240,7 @@ In print
 Install as an app
 Italic
 Item
+Lists
 LootDaggerheart
 Made from
 My items

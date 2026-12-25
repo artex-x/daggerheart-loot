@@ -134,7 +134,8 @@ function setLang(next) {
 
 /* ---------- the card ---------- */
 
-// The card head of RecordCard.svelte: badges, name, stat chips, description.
+// The card head of RecordCard.svelte: badges, name, the stat block or the tier chip,
+// description.
 function renderCard(record, cardLang) {
   const { label, i18n, desc, dict } = mods;
   const t = dict.dict(cardLang);
@@ -154,12 +155,25 @@ function renderCard(record, cardLang) {
     el('h2', { class: 'card-name' }, el('span', { text: i18n.nameOf(record, cardLang) }))
   );
 
-  const stats = i18n.cardStats(record, cardLang, {
-    tier: t.tier,
-    thresholds: t.eqTh,
-    armorScore: t.eqScore,
-    artifact: t.voaArtifact1
-  });
+  const pairs = i18n.statPairs(record, cardLang, t);
+  if (record.eq) {
+    const tier = record.eq.tier;
+    pairs.push({ label: t.tier, value: tier === 'A' ? t.voaArtifact1 : String(tier) });
+    const box = el('dl', { class: 'statb' });
+    for (const p of pairs) {
+      box.append(
+        el(
+          'div',
+          p.main ? { class: 'main' } : {},
+          el('dt', { text: p.label }),
+          el('dd', { text: p.value })
+        )
+      );
+    }
+    frag.append(box);
+  }
+
+  const stats = i18n.cardStats(record, t);
   if (stats.length) {
     const box = el('div', { class: 'eqstats' });
     for (const chip of stats) box.append(el('span', { text: chip }));

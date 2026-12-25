@@ -16,11 +16,12 @@ RootWebArea "Тесак - Генератор лута Daggerheart" [url=/i/f1?v=
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
     StaticText "УНИКАЛЬНОЕ"
     heading "Тесак" [level=1]
-    ... StaticText x7 of 11 same-shape siblings elided
+    ... StaticText x11 of 15 same-shape siblings elided
     link "показать в таблице" [url=/tables/other_frames/f1]
     StaticText "Надёжное:"
     StaticText " +1 к Броскам Атаки"
@@ -54,6 +55,7 @@ daggerheart.com
 Печать
 Поделиться
 Поиск
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -73,11 +75,12 @@ RootWebArea "Cleaver - Daggerheart Loot Generator" [url=/i/en/f1?v=<v>]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     StaticText "PRIMARY WEAPON"
     StaticText "UNIQUE"
     heading "Cleaver" [level=1]
-    ... StaticText x7 of 11 same-shape siblings elided
+    ... StaticText x11 of 15 same-shape siblings elided
     link "show in the table" [url=/en/tables/other_frames/f1]
     StaticText "Reliable:"
     StaticText " +1 to attack rolls"
@@ -101,6 +104,7 @@ API
 Add to list
 EN
 Install as an app
+Lists
 LootDaggerheart
 More
 Print

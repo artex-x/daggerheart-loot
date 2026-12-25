@@ -1,6 +1,6 @@
 # #/lists/00000000-0000-4000-8000-000000009999 as gm1
 # route: #/lists/00000000-0000-4000-8000-000000009999
-# why: signed in, an id the account does not hold: «Этого списка нет в вашем аккаунте», the cause with «Вы вошли как gm1@example.test.», «Мои списки» and «Открыть таблицы»
+# why: signed in, an id the account does not hold: «Этого списка нет в вашем аккаунте», the cause with «Вы вошли как gm1@example.test.», «Списки» and «Открыть таблицы»
 # as: gm1
 
 ## ru :: tree
@@ -17,10 +17,11 @@ RootWebArea "Генератор лута Daggerheart" [url=/lists/00000000-0000-
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Этого списка нет в вашем аккаунте" [level=1]
     StaticText "Его удалили, или он сохранён в другом аккаунте. Вы вошли как gm1..." [namelen=78 namehash=8ae82719]
-    link "Мои списки" [url=/lists]
+    link "Списки" [url=/lists]
     link "Открыть таблицы" [url=/tables]
     status ""
       StaticText "Этого списка нет в вашем аккаунте"
@@ -45,9 +46,9 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Мои списки
 Открыть таблицы
 Поиск
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -66,10 +67,11 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "This list is not in your account" [level=1]
     StaticText "It was deleted, or it is in another account. You are signed in a..." [namelen=83 namehash=c3831bd9]
-    link "My lists" [url=/en/lists]
+    link "Lists" [url=/en/lists]
     link "Open the tables" [url=/en/tables]
     status ""
       StaticText "This list is not in your account"
@@ -89,8 +91,8 @@ API
 Account: gm1@example.test
 EN
 Install as an app
+Lists
 LootDaggerheart
-My lists
 Open the tables
 Privacy
 RU

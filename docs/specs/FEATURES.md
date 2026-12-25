@@ -114,7 +114,7 @@ starts with one random record, and a return shows the same draw and choices.
   one and the supplements: the homebrew group's source tabs hold the GM's own
   text, so `/tables/homebrew` alone may draw a taller row, and the supplements
   draw one tab, the picker.
-- The seventeen roll sections share the header's roll job «Бросок» / "Roll" and draw
+- The seventeen roll sections share the roll job «Бросок» / "Roll" and draw
   the mode picker in the picker row up to 760 px and the four mode pills of the page
   head from 761 px ("Chrome";
   `docs/decisions/2026-11-10-the-roll-modes-are-a-picker-row-up-to-760-px.md`, which
@@ -694,8 +694,8 @@ are `app/src/lib/catalogRoll.ts`).
   draws the heading and «Новый список» / "New list" alone, with «нужен вход» /
   "sign-in required" under the name as its description, with no empty line and no
   separator, and the button opens the sign-in prompt in its place (two steps, kept).
-- The index's head is the page head with «Мои списки», no line under it and no help
-  (Q8.1). From 761 px the pin and the primary «Новый список» (plus icon) share its row,
+- The index's head is the page head with «Списки», under the two tabs of the lists job
+  («Списки» and «Мои предметы», "Homebrew"), with no line under it and no help. From 761 px the pin and the primary «Новый список» (plus icon) share its row,
   the primary at the column's right edge; «Импорт из файла» (while the account lists are
   read) is the last control before «Выбрать» in the count row, or in the search row from
   the eighth list, where the two follow the box and the count, as on every tab of «Мои
@@ -903,9 +903,9 @@ are `app/src/lib/catalogRoll.ts`).
   one, «Мин» sets it to 1, «Макс» to the whole quantity, and each is
   disabled at its end. A keyboard press that disables its own button moves
   the focus to the field; ArrowUp and ArrowDown in the field step it, and
-  it draws no native spin buttons. At 600 px or less each part of the control
-  is 40 px tall, «-» and «+» 40 px wide, each end at least 44 px wide and the
-  field 40 px wide; «Взять» moves above the control where the row has no
+  it draws no native spin buttons. On touch, and at 600 px or less, each part of the control
+  is 44 px tall, «-» and «+» 44 px wide, each end at least 44 px wide and the
+  field 44 px wide; «Взять» moves above the control where the row has no
   room. The field narrows the count to
   1..quantity; an emptied field puts its value back on commit. The count lives in memory only and clears with its
   tick, on "clear selection", and on a navigation. The total is the sum of
@@ -1003,7 +1003,7 @@ address kept, and no add-to-list control is drawn.
   add-to-list menu or by "Сохранить в мои списки" on a shared page is an account list.
   Signed out, each of those places draws the sign-in prompt instead: one line
   and one «Войти», never a provider button. On the index the collection's plate holds
-  the prompt («Войдите, чтобы создавать списки: ...»); in the menu the
+  the prompt («Соберите находки в список ...»); in the menu the
   new-list slot is (no list row is drawn; «Отмена» folds it back to
   «Новый список»; «Войти» takes the focus); on a shared page «Сохранить
   себе» reads pressed and opens the prompt under it, and a second press folds
@@ -1028,8 +1028,12 @@ address kept, and no add-to-list control is drawn.
   record's page `#/i/<id>`); a shared list is saved into the account and opened. Leaving
   `#/account` any other way forgets it, and so does a navigation or a
   sign-out before the action finishes.
-- **The index**: the heading «Мои списки» / "My lists" (the menu item's
-  name; the header has no Lists job). Signed in, the head with
+- **The index**: the heading «Списки» / "Lists" (the job's and the tab's name).
+  Signed out, one sign-in plate says what a list is for: «Соберите находки в список и
+  отправьте игрокам ссылкой. Список хранится в аккаунте. Броски, таблицы и поиск
+  работают без входа.» / "Collect finds in a list and send it to your players as one link.
+  The list is kept in your account. Rolls, tables and search work without sign-in.".
+  Signed in, the head with
   «Новый список» (its name field opens in place), then the count line «3 списка
   из 50» / "3 lists of 50" (the limit from `my_limit()`, an override's own
   number; «3 списка» when the limit read failed; with a known limit «0
@@ -1204,7 +1208,7 @@ address kept, and no add-to-list control is drawn.
   скрытых позиций» / «С заметками «Только для мастера»»), «Скопировать» is a plain
   button and «Удалить ссылку» a bare text button in the danger color, so the panel draws
   no gold; each link keeps its own delete (owner, 2026-11-05). The link is a target of
-  40 px up to 600 px and 24 px from 601 px; the panel grows to hold it.
+  44 px on touch, else 24 px; the panel grows to hold it.
 - **The list card** of a share link's preview link: the list name (or «Без
   названия» / "Untitled"), «N позиций» / "N items" of the entries that the
   link's audience sees - a players' link counts the entries without «Только
@@ -1271,7 +1275,7 @@ address kept, and no add-to-list control is drawn.
   between the two, once that list's entries are read (the page reads them; after a
   failed read the line draws without the count). «Сохранить в мои списки» saves a
   copy into the account with only the notes the link shows (a player link's
-  copy has no GM note), toasts «Копия списка «%s» сохранена в «Мои списки»» and opens it;
+  copy has no GM note), toasts «Копия списка «%s» сохранена в «Списки»» and opens it;
   signed out it opens the sign-in prompt
   under it, and after the sign-in the copy is made by itself; a refusal
   toasts the limit text or «Не получилось сохранить список себе. Проверьте
@@ -1348,7 +1352,7 @@ address kept, and no add-to-list control is drawn.
   one button with a 20 px chevron (`aria-expanded`); a press unfolds the full
   row under it and keeps the focus. The unfolded rows are page memory, by entry
   id, folded when another list opens; nothing is stored. The quantity is a
-  target of its own beside the button: on the owner's page a 42x44 px live field
+  target of its own beside the button: on the owner's page a 44x44 px live field
   named «Кол-во: <name>» / "Qty: <name>" that writes through the account's buffer
   (a focus writes nothing), on `/s/` the text «×2», nothing at 1. In the
   selection mode a tick column draws at the left and the field turns to the
@@ -1404,12 +1408,12 @@ address kept, and no add-to-list control is drawn.
   is kept for the tab, per list; the filter starts empty on another list, and a
   reload clears both.
 - **Signed out**: an account address, or an address that is no account id, draws
-  the heading «Мои списки» / "My lists" (the tab title says the same) and the
+  the heading «Списки» / "Lists" (the tab title says the same) and the
   sign-in plate: the kind glyph, «Войдите, чтобы открыть список: он открывается
   только в аккаунте, где его создали.» / "Sign in to open this list: it opens only
   in the account where it was made." and the one action «Войти», which returns to
   that address. There is no error page, no status line and no second action (the
-  header's «Таблицы» is the way out). While the session is unknown nothing is drawn
+  job «Таблицы» is the way out). While the session is unknown nothing is drawn
   and the tab title stays plain.
 - **Not found** (A18, `ErrorPage`): nothing while the session is
   unknown; «Загружаем...» while the session's account read runs;
@@ -1419,7 +1423,7 @@ address kept, and no add-to-list control is drawn.
   signed in, for an id the account does not hold (a local id an older build made
   among them), «Этого списка нет в вашем аккаунте» / "This list is not in your
   account", «Его удалили, или он сохранён в другом аккаунте. Вы вошли как
-  <email>.» (the last sentence only with an email), the primary «Мои списки» and
+  <email>.» (the last sentence only with an email), the primary «Списки» and
   «Открыть таблицы». The title is the page's one `h1`.
 - **Delete** asks through the browser's confirm «Удалить список «%s»? Ссылки
   для игроков и мастера перестанут работать. Отменить удаление нельзя.»; the
@@ -1645,7 +1649,7 @@ address kept, and no add-to-list control is drawn.
   refuse the move leave the page as it is. A hidden tab holds the toast
   and shows it when the tab is shown again. The press marks nothing read.
   The tab title counts the unread requests that have not expired, on every
-  page: «(2) Мои списки - Генератор лута Daggerheart»; a read request
+  page: «(2) Списки - Генератор лута Daggerheart»; a read request
   leaves the count, while the index card counts pending ones. The prefix is
   a count before the page's name and changes no word of it, so it is not a
   rule 4 departure. Another tab or device keeps its count until its next
@@ -1772,25 +1776,34 @@ address kept, and no add-to-list control is drawn.
 ## Records
 
 - Card in a modal from a table row, or a full page at `#/i/<id>`. The record page's dossier is
-  as wide as the dialog's card, at most 980 px, at the column's left edge.
+  as wide as the dialog's card, at most 980 px, centered from 761 px.
 - The picture goes one step deeper than where it is drawn. On a roll result and on a
   list's roll hit it is the button «Открыть карточку» / "Open card", which opens the
   record dialog over the page; in the dialog it is the link «Открыть страницу» / "Open
   page" to the record's page; on the record page and in the editor's preview it is a
   picture only, no control.
 - **The item page and the dialog.** `#/i/<id>`, `#/h/<uuid>` and the record dialog
-  draw one dossier: no plate, the picture beside the text from 761 px and above
-  it, cropped to 4:3, up to 760 px; the art file is not touched. The name is drawn
+  draw one dossier: no plate, the picture beside the text from 560 px and above
+  it, cropped to 4:3 and at most 40% of the window's height, below that; the art file is
+  not touched. The name is drawn
   once, the page's `h1` under the badge row, with the path line under it; in the
   dialog it is an `h2` with no path line and no «показать в таблице». The path line
   gives the source and the number, so the page's badge row draws neither; the dialog
-  draws both as badges. Loot with a numeric tier (Vault of Ages, Mighty Treasures, an
-  own item) shows it as one chip, «Ранг 3» / "Tier 3", in the row where equipment shows
-  its stats: on the page, in the dialog and in the editor's preview. A roll result, a row
+  draws both as badges. Equipment shows its stats as labeled pairs between two rules: a
+  weapon's «Урон» / "Damage" (the largest), «Дистанция», «Характеристика», «Хват» and
+  «Класс», an armor's «Пороги» and «Броня»; a part the record lacks draws no pair. The
+  tier is said once: in the ladder, in the path line, or, on a card with neither, as one
+  more pair. Loot with a numeric tier (Vault of Ages, Mighty Treasures, an
+  own item) shows it as one chip, «Ранг 3» / "Tier 3", in the place of the pairs:
+  on the page, in the dialog and in the editor's preview. A roll result, a row
   and a tile do not (owner, 2026-12-23). The action
-  row is the same at every width, in this order: «В список» / "Add to list" (the
-  one gold primary, on a line of its own up to 760 px), «Поделиться», «Печать»,
-  «Изменить» (the author only) and «Ещё». «Ещё» is a menu of «Скопировать текст»,
+  row is, in this order: «В список» / "Add to list" (the one gold primary), «Поделиться»,
+  «Печать», «Изменить» (the author only) and «Ещё». Up to 760 px it is a dock of one row at
+  the bottom of the window or of the sheet, «В список», «Поделиться» and «Ещё», at every
+  height; «Печать» and «Изменить» are then the first items of «Ещё», with the same icons
+  and disabled states, and at 340 px and below the dock's labels stay and its icons go. A
+  sign-in prompt takes its own row in the dock, and its «Отмена» returns the focus to the
+  control that opened it. «Ещё» is a menu of «Скопировать текст»,
   «Скопировать название», «Скопировать изображение» (with a picture only),
   «Скопировать ссылку» (with a link only) and «Сохранить себе» with its second
   line; a pressed item and Escape return the focus to «Ещё», and in the dialog
@@ -1947,7 +1960,8 @@ address kept, and no add-to-list control is drawn.
   because every place it is drawn already shows the surrounding context (a
   table, a section, a list of results).
 - Every weapon's stat line - record card, table row, copied text, share
-  stub - names its class, secondary weapons too; the print card's class tag
+  stub - names its class, secondary weapons too; the card shows it as the pair «Класс» /
+  "Class"; the print card's class tag
   says the same (`docs/DECISIONS.md`, 2026-09-24).
 - `#/i/<id>` for an id the data does not know draws the not-found page of the
   item routes: the title «Предмета по этому адресу нет» / "No item at this
@@ -2148,10 +2162,8 @@ address kept, and no add-to-list control is drawn.
   modal, the page behind it is inert, and focus moves to its labeled «Закрыть» on
   open, also when the card scrolls, and returns to the opener on close. From 761 px it
   is a centered card up to 980 px wide, «Закрыть» staying in view while the card
-  scrolls. Up to 760 px it is a bottom sheet with a sticky head and a sticky action
-  dock of two columns, the last control spanning both when the count is odd; in a
-  window shorter than 481 px the dock joins the scroll, because it would take almost
-  half of the height.
+  scrolls. Up to 760 px it is a bottom sheet with a sticky head and the record page's
+  dock.
 - The modal leaves the address bar as it is (owner, 2026-10-28): opening and
   closing it writes nothing, and its copy button hands out the record's link
   while the bar shows the page under it (rule 17 of "Consistency rules").
@@ -2171,10 +2183,15 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
 "My items". Homebrew items live in the account only
 (`docs/decisions/2026-09-30-a-homebrew-item-carries-the-whole-catalog-shape.md`).
 
+- **The tabs of the lists job**: `/lists` and `#/homebrew` with its tabs start with the
+  same two links, «Списки» / "Lists" and «Мои предметы» / "My items", in the underlined look
+  of the table tabs, in a navigation named «Списки». They stand 8 px under the header at
+  every width, signed in and out, while a page loads and over a failed load, so a switch
+  moves nothing and keeps the focus on the pressed link. One list and the editor draw none.
 - **`#/homebrew` and its tabs**: the list head of the catalog ("Tables and
   search"), on every tab. Up to 760 px, once the items are read, the heading
-  «Мои предметы» and its lead line are read, not drawn; one row, the picker row (8 px
-  under the header, one line at 320 px, the picker face of the tables and the roll pages),
+  «Мои предметы» and its lead line are read, not drawn; one row, the picker row (under
+  the two tabs, one line at 320 px, the picker face of the tables and the roll pages),
   holds the tab picker (named «Мои предметы: Предметы» / "My items: Items"), on the Items tab
   «Новый предмет» with the plus icon (rule 8), and «Ещё» («Импорт из файла» and the pin).
   The picker opens a sheet with the four tabs, their counts and the limit
@@ -2490,7 +2507,7 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   «gone» banner there is no line and no action. From 1440 px the preview takes
   the rest of the row and its screen card is a dossier (DESIGN.md, "The Dossier
   Rule"); below that, from 800 px, its picture is as tall as the window less
-  560 px, from 240 to 420 px, so the
+  662 px, from 140 to 420 px, so the
   actions show at 1280x800 without scrolling the column (owner, 2026-12-22).
 - **The print view**: above the card, «Показать карточку» / "Show the card"
   with «На экране» / "On screen" (pressed at each mount) and «На печати» /
@@ -2615,12 +2632,14 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   saves. The browser never deletes a file: the database deletes a file no
   item names (`META.md` section 3).
 - **Saving**: «Сохранить», Ctrl+S or Cmd+S, or Enter in any one-line field
-  of the form saves. From 761 px the button row reads «Сохранить» and, on a
-  stored item, «Удалить». Up to 760 px it is a bar stuck to the bottom of the
-  window: «Сохранить», «Предпросмотр» (opens a sheet with the view switch, the
-  print switches and the card; the focus returns to it) and, on a stored item,
-  «Ещё», which opens upward with «Удалить»; a window shorter than 481 px leaves
-  the bar in the flow. The way back is the breadcrumb and never reads «Отмена»,
+  of the form saves. The buttons are a bar stuck to the bottom of the window at every
+  width. From 761 px it reads «Сохранить» and, on a stored item, «Удалить»; from 761 to
+  799 px also «Предпросмотр», which moves the page and the focus to the preview under the
+  form. Up to 760 px it holds «Сохранить», «Предпросмотр» (opens a sheet with the view
+  switch, the print switches and the card; the focus returns to it) and, on a stored item,
+  «Ещё», which opens upward with «Удалить». A window of 480 px of height or less leaves
+  the bar in the flow. Up to 600 px a choice of three options fills the row in three equal
+  columns. The way back is the breadcrumb and never reads «Отмена»,
   which would say that a save is undone. A refusal line under the buttons redraws in the
   language on screen after a switch. A new item's save replaces the address with
   `#/homebrew/<key>` and keeps the form and the focus; an edit writes over
@@ -2748,7 +2767,7 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   (`docs/decisions/2026-10-10-a-key-the-account-does-not-hold-becomes-a-derived-key.md`).
   A file whose derived key equals another of its keys draws the error report. A
   zip's `lists.json` draws «Затем импортируйте файл lists.json из архива на
-  странице «Мои списки».» (the second step of "Moving to another account"). A
+  странице «Списки».» (the second step of "Moving to another account"). A
   file the app refuses whole says why in one alert line (not
   JSON, not an items file, another version or none, nothing in it, not a data
   archive, a zip with no `homebrew.json`, with two at one depth, or compressed
@@ -2840,7 +2859,7 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   load the stale toast ("Chrome").
 - **Moving to another account**: the zip of «Скачать мои данные (ZIP)» loads
   back in two presses, its `homebrew.json` on «Мои предметы» first, then its
-  `lists.json` on «Мои списки», so the lists link the moved items, not new copies
+  `lists.json` on «Списки», so the lists link the moved items, not new copies
   (`docs/decisions/2026-10-02-a-lists-file-is-version-2-only-when-it-holds-homebrew.md`).
 
 ## Print
@@ -3213,7 +3232,7 @@ right, so the tab order and the reading order agree
   the one sentence «Списки и свои предметы одним архивом ZIP.» / "Your lists and
   items in one ZIP archive." (the two import panels give the order, the
   archive's `homebrew.json` on «Мои предметы» first, then its `lists.json` on
-  «Мои списки», and the 1000 limit), then, only
+  «Списки», and the 1000 limit), then, only
   while the account holds an item with a picture, «Картинок в архиве нет:
   после переноса добавьте их заново.» (the files never carry a picture), and «Скачать
   мои данные (ZIP)» ("Account
@@ -3474,9 +3493,10 @@ allow or refuse its access to the account.
   not drawn; `/lists` has no help; `/homebrew` has no help, and its `h1` is read,
   not drawn, once its items are read. The editor's heading is the breadcrumb row.
   An open panel is as wide as its text (DESIGN.md, "The Measure Rule").
-- Up to 600 px every control a person presses is a thumb target of at least 40x40 px,
-  and a menu item and a row 44 px (owner, 2026-11-05; DESIGN.md, "The Phone-First
-  Rule").
+- Up to 600 px, and at every width on a device whose main input is touch
+  (`pointer: coarse`), every control a person presses is a thumb target of at least
+  44x44 px (DESIGN.md, "The Phone-First Rule"). A mouse from 601 px keeps the dense
+  sizes.
 - The pin beside the H1 reads «Открывать при запуске» / "Open on start" with
   the home icon; pinned it reads «Открывается при запуске» / "Opens on start"
   with the check of the neutral pressed state (`Seg`), never a gold fill. From
@@ -3538,15 +3558,13 @@ allow or refuse its access to the account.
 - The toast is a plate: `--surface` with a 1px `--muted2` border, `--txt`
   text, the Float shadow and `--r` corners, at most the window's width less
   16 px a side and the line measure, 26 px off the bottom and 26 px above the selection
-  bar while the bar shows (the bar is fixed to the window's bottom on a page of any
-  length); inside a modal up to 760 px, 26 px above the record dialog's dock or the
-  sheet's foot (under 481 px of window height the record dialog's dock moves with the
-  card, and the toast's bottom rises above the dock's top while the dock is in view);
+  bar, a dock, the editor's bar or the job bar while one shows; inside a modal up to
+  760 px, 26 px above the record dialog's dock or the sheet's foot;
   while an open menu or popover reaches into the bottom 80 px of the window, the toast's
   bottom rises to 8 px above the overlay's top (`--overlay-clear`). The element carries
   `role` (`status`, `alert` for an error) and `aria-live` at all times; an idle toast
-  stays in the accessibility tree as a clipped 1px box that draws nothing. After a header
-  press the page's toast region says the page's name for a second. Its action button is `--surface2` with a
+  stays in the accessibility tree as a clipped 1px box that draws nothing. After a press
+  on a job or on a tab of the lists job the page's toast region says the page's name for a second. Its action button is `--surface2` with a
   `--line2` border. The error toast takes the Alarm Red fill (`--danger`) with
   dark ink (`--ink-on-gold`, about 5.6:1). No toast is gold.
 - The footer carries, on every page, the sources, the credit of the Russian
@@ -3578,13 +3596,11 @@ allow or refuse its access to the account.
   sign-in configured only, and only once the session is known (a signed-in
   reader never sees «Войти» flash), on `Seg`'s track. Signed out it is a
   link to `#/account`: the person icon and «Войти» / "Sign in", the label
-  visible at every width. Signed in it is a menu button, 38px tall (44px at
-  600px and below): the email's first letter in a circle (the icon when there
+  visible at every width. Signed in it is a menu button, 38px tall (44px on
+  touch and up to 600px): the email's first letter in a circle (the icon when there
   is no email), then a chevron, named «Аккаунт: <email>» / "Account: <email>",
   with `aria-haspopup="menu"` and `aria-expanded`. Either one carries the gold
-  ring on the account pages - `#/account`, `#/lists`, `#/lists/<uuid>`,
-  `#/homebrew` with its tabs and the editor - where no job is lit; only on
-  `#/account` it carries `aria-current="page"`. The button also carries the
+  ring and `aria-current="page"` on `#/account`. The button also carries the
   ring while its menu is open. A build with no sign-in draws no control at
   all.
 - **The overlay rule.** A menu or a popover (the account menu, «Ещё», the add-to-list
@@ -3592,18 +3608,17 @@ allow or refuse its access to the account.
   room around its control: down where the room below holds it, else up, else on the
   larger side with its own scroll; its right edge is the control's (the add-to-list
   popover of a record's or a result's row, its left edge), and it keeps a 16 px gutter at
-  each window edge. The room excludes the shown page header (outside a dialog), the selection
-  bar and the print dock. It follows its control while the page or the dialog's card
+  each window edge. The room excludes, outside a dialog, the shown page header, the selection
+  bar, a dock and the job bar. It follows its control while the page or the dialog's card
   scrolls, and re-places itself on a resize and on the on-screen keyboard. Opening one
   never scrolls the page or a dialog's card: the first item takes the focus with
   `preventScroll`, and a close returns the focus to the control with `preventScroll`
-  while the control is in the window. A control in the sticky header, the editor's bar or
-  the print dock keeps the page where it is on a focus (a negative `scroll-margin` that
+  while the control is in the window. A control in the sticky header, the editor's bar, a
+  dock or the job bar keeps the page where it is on a focus (a negative `scroll-margin` that
   cancels the page's `scroll-padding`).
 - The account menu «Меню аккаунта» / "Account menu" opens under the
-  signed-in control, right-aligned, and holds, in this order, «Аккаунт» /
-  "Account" (`#/account`), «Мои списки» / "My lists" (`#/lists`), «Мои
-  предметы» / "My items" (`#/homebrew`) and, after a rule, «Выйти» / "Sign
+  signed-in control, right-aligned, and holds «Аккаунт» /
+  "Account" (`#/account`) and, after a rule, «Выйти» / "Sign
   out", which signs out as the account page's
   «Выйти» does and says «Вы вышли из аккаунта.» (from an account list's
   page the address becomes `#/lists`). The first item takes the focus; Up
@@ -3611,32 +3626,39 @@ allow or refuse its access to the account.
   closes it and returns the focus to the control; a choice, a click outside
   the menu and the control, focus moving elsewhere, a navigation or a
   change of user close it. A second press on the control closes it. An
-  item is 44px tall at 600px and below.
+  item is 44px tall on touch and at 600px and below.
 - The brand is the vault-die mark and the wordmark «Лут» in Russian, «Loot» in
   English, over «DAGGERHEART»; the wordmark follows the language in the header
   only (the tab title, the manifest and `en/index.html` keep their names).
-- The header draws three jobs in every build, each a link with its icon before
-  its label: «Бросок» / "Roll" (the die), «Таблицы» / "Tables" (the table) and
-  «Поиск» / "Search" (the magnifier). «Бросок» opens the last roll section of
+- The navigation draws four jobs, each a link with its icon and its label: «Бросок» /
+  "Roll" (the die), «Таблицы» / "Tables" (the table), «Поиск» / "Search" (the magnifier)
+  and «Списки» / "Lists" (the list; a build with no sign-in draws no fourth job). «Списки»
+  shows the number of new purchase requests, none at zero and «99+» past 99; a hidden text
+  says the real number, «новых запросов: N» / "new requests: N". «Бросок» opens the last roll section of
   the tab, else the pinned start section when it is a roll section, else
   `#/roll/std`. The lit job carries `aria-current="page"`, gold text and the
-  gold underline: «Бросок» on the seventeen roll sections, «Таблицы» on every table,
-  «Поиск» on search. No job is lit on a record, an item, a print sheet, a share
-  link, the lists, a list page, the account page or «Мои предметы».
-  `#/lists` is reached from the account menu (`ROUTES.md`, "Sections"). The
-  three jobs hold one row at 360 px in both languages; a label never gives way
-  to an icon.
-- From 761 px the brand, the jobs, the language switch and the account control
-  share one row and the sticky header is 63 px tall; up to 760 px the jobs take
-  a second row and the header is 111 px at 360 px in both languages (measured
-  2026-10-30 in the built app, 313 px of row with a classic scrollbar).
-- Up to 760 px the whole header leaves on a scroll down and returns on a scroll
-  up, on every page, past a 10 px dead zone. It stays at the top of the page, on a
+  gold line: «Бросок» on the seventeen roll sections, «Таблицы» on every table,
+  «Поиск» on search, «Списки» on the lists, a list page, «Мои предметы» with its tabs and
+  the editor. No job is lit on a record, an item, a print sheet, a share
+  link or the account page. A label never gives way to an icon.
+- The header is one row, 63 px tall: the brand, the jobs from 761 px, the language switch
+  and the account control. At 340 px and below the brand draws no «DAGGERHEART», so the
+  row holds at 320 px in both languages, signed in and out.
+- Up to 760 px the jobs are a bar fixed to the window's bottom, one row of equal columns
+  with the icon over the label, about 57 px and the safe area. The bar is not drawn while a
+  selection bar, a record's dock, the print dock or the editor's bar shows, so a phone
+  draws one bar; on a record, the print page and the editor the brand link and Back are the
+  way out. The footer ends above it. It stays on a scroll down.
+- Up to 760 px, and at every width in a window of 480 px of height or less, the whole
+  header leaves on a scroll down and returns on a scroll
+  up, on every page, past a 10 px dead zone; in the short window the job bar goes and comes
+  with it. In the short window the header is also out of view while a text field of the
+  page has the focus. It stays at the top of the page, on a
   short page, after a navigation and while a menu, a sheet, a dialog, a text field
-  or a drag owns the page; a keyboard focus inside it brings it back. A focused control and
+  or a drag owns the page; a keyboard focus inside it, or inside the job bar, brings it back. A focused control and
   a linked target stop clear of its full height, so a Tab never lands under it.
 - The seventeen roll sections draw the picker row up to 760 px: the first row of `main`,
-  8 px under the header, 40 px tall (DESIGN.md, "The Head Order Rule"). It holds the
+  8 px under the header, 40 px tall, 44 px on touch (DESIGN.md, "The Head Order Rule"). It holds the
   mode picker, named «Режим броска: <имя>» / "Roll mode: <name>", which reads the page's
   name (one or two lines, no book line, `aria-haspopup="dialog"`, `data-section` the
   section's canonical key, no `aria-current`), and «Ещё» last; the picker takes the free
@@ -3673,8 +3695,12 @@ allow or refuse its access to the account.
   Broader coverage was the owner's call. A text field, a select, a number box and
   a quantity group show the same ring on focus, also from a mouse, and also under
   forced colors. Every disabled control has one opacity.
-- Under 301 px (200% zoom on a 360 px phone) the header's jobs and its right
+- Under 301 px (200% zoom on a 360 px phone) the job bar and the header's right
   group wrap to more rows, and no control leaves the window.
+- Headings and the names of record cards draw in Source Serif 4
+  (`@fontsource/source-serif-4`, weight 600, with Cyrillic), self-hosted as the UI face is;
+  Georgia draws them until it arrives
+  (`docs/decisions/2026-12-25-the-page-is-darker-and-names-draw-in-source-serif-4.md`).
 - The UI face is self-hosted: Source Sans 3 from
   `@fontsource-variable/source-sans-3` (variable, upright and italic, with
   Cyrillic), imported in `main.ts` and served from the build's own
@@ -3734,8 +3760,8 @@ Each rule keeps its number: a review cites it by number.
   data for up to 30 more days, and that copies others saved stay with them, and its
   confirm lists what goes («Будут удалены:») and ends in the one filled danger
   button.
-- **4. One name**: the menu item, the page heading and the tab name a page
-  the same way: `#/lists` is «Мои списки» / "My lists" in the menu, the heading,
+- **4. One name**: the job or the tab, the page heading and the tab title name a page
+  the same way: `#/lists` is «Списки» / "Lists" in the job, its tab, the heading,
   the tab title, the start-section option and the buttons to it; `/roll/alt` is
   «Альтернативные таблицы» / "Alternate tables" in the lit mode pill, the tab title
   and the start-section option; `/roll/catalog` is «Вся база» / "Whole catalog" in the pill,

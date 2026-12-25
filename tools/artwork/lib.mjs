@@ -771,6 +771,8 @@ export const REVIEW_CARD_CLASSES = [
   'card-meta',
   'card-name',
   'eqstats',
+  'statb',
+  'main',
   'card-desc',
   'mdtext',
   'badge',

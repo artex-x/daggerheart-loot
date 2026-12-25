@@ -16,6 +16,7 @@ RootWebArea "Стопка Бича Страха - Генератор лута Da
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     StaticText "РАСХОДНИК"
     heading "Стопка Бича Страха" [level=1]
@@ -58,6 +59,7 @@ heartofdaggers.com
 Печать
 Поделиться
 Поиск
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -77,6 +79,7 @@ RootWebArea "Fearsbane Shot - Daggerheart Loot Generator" [url=/i/en/ff40?v=<v>]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     StaticText "CONSUMABLE"
     heading "Fearsbane Shot" [level=1]
@@ -108,6 +111,7 @@ API
 Add to list
 EN
 Install as an app
+Lists
 LootDaggerheart
 More
 Print

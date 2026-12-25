@@ -17,6 +17,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -141,6 +142,7 @@ daggerheart.com
 Прочее
 Сетка
 Снаряжение
+Списки
 Список
 Ссылка на таблицу
 Таблица: Arazo's Artifacts
@@ -180,6 +182,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/arazos_artifac
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -310,6 +313,7 @@ Legendary Wyrmscale HauberkArmorTier 4 · Thresholds 14/38 · Armo... [namelen=1
 Legendary Wyverntail WhipPrimary weaponTier 4 · Physical · Agili... [namelen=280 namehash=c021e082]
 Link to this table
 List
+Lists
 LootDaggerheart
 Open on start
 Other

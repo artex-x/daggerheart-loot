@@ -17,6 +17,9 @@ RootWebArea "(2) Обычные правила - Генератор лута Dag
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки , новых запросов: 2" [url=/lists]
+        StaticText "Списки"
+        StaticText ", новых запросов: 2"
   main ""
     heading "Бросок" [level=1]
     navigation "Режим броска"
@@ -125,6 +128,7 @@ daggerheart.com
 Расходники
 Результат броска
 Скопировать все варианты
+Списки2, новых запросов: 2
 Таблицы
 Условия использования
 Установить как приложение
@@ -144,6 +148,9 @@ RootWebArea "(2) Standard rules - Daggerheart Loot Generator" [url=/en/roll/std?
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists , new requests: 2" [url=/en/lists]
+        StaticText "Lists"
+        StaticText ", new requests: 2"
   main ""
     heading "Roll" [level=1]
     navigation "Roll mode"
@@ -224,6 +231,7 @@ EN
 Hope & Fear
 Install as an app
 Items
+Lists2, new requests: 2
 LootDaggerheart
 More: Caltrops
 More: Premium Bedroll

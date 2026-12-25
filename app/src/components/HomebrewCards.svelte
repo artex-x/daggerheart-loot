@@ -642,7 +642,7 @@
   }
 
   .add :global(.btn.sm) {
-    height: 40px;
+    height: max(40px, var(--thumb));
   }
 
   .find {
@@ -670,7 +670,7 @@
   }
 
   .end :global(.btn.sm) {
-    height: 40px;
+    height: max(40px, var(--thumb));
   }
 
   .cards,
@@ -773,10 +773,8 @@
 
   /* A member's link reaches the thumb target by its padded box (DESIGN.md, "The
      Phone-First Rule"). */
-  @media screen and (max-width: 600px) {
-    .members a {
-      padding-block: max(0px, calc((var(--thumb) - 1lh) / 2));
-      margin-block: min(0px, calc((1lh - var(--thumb)) / 2));
-    }
+  .members a {
+    padding-block: max(0px, calc((var(--thumb) - 1lh) / 2));
+    margin-block: min(0px, calc((1lh - var(--thumb)) / 2));
   }
 </style>

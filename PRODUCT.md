@@ -151,3 +151,5 @@ Usability rules on top of WCAG, each with its check:
 - A return to a page keeps its search text and its roll until a reload (case 148).
 - A changed result count is announced to a screen reader (case 145).
 - Forced colors keep the current tab and the lit pill visible (case 146).
+- A control is 44x44 px or more on touch at every width (cases 109 and 151, `tests/app/sweep.js`).
+- No text is under 13 px, and the browser's text size moves every step (`tests/app/typo.js`).

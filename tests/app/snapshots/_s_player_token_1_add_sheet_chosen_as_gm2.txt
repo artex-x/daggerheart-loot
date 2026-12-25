@@ -68,6 +68,7 @@ daggerheart.com
 Скопировать текст
 Снять выделение
 Сохранить в мои списки
+Списки
 Список второго ГМа
 Стеганый Доспех
 Таблицы
@@ -124,6 +125,7 @@ Filters
 Gambeson Armor
 Install as an app
 Leviathan Harpoon
+Lists
 LootDaggerheart
 Max, take all: Premium Bedroll
 Min, take 1: Premium Bedroll

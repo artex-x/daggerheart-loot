@@ -89,6 +89,29 @@ describe('openOverlay', () => {
     expect(box.style.left).toBe('684px');
   });
 
+  it('leaves the room of the page bars free, and not in a dialog, which lies over them', () => {
+    const root = document.documentElement.style;
+    root.setProperty('--nav-h', '57px');
+    root.setProperty('--pdock-h', '3px');
+    try {
+      const { control, box } = setup(rect(300, 340), { h: 600, w: 220 });
+      popover(box);
+      openOverlay(box, control);
+      expect(box.style.maxHeight).toBe('284px');
+      const dialog = document.createElement('dialog');
+      dialog.open = true;
+      document.body.append(dialog);
+      const inner = setup(rect(300, 340), { h: 600, w: 220 });
+      popover(inner.box);
+      dialog.append(inner.control, inner.box);
+      openOverlay(inner.box, inner.control);
+      expect(inner.box.style.maxHeight).toBe('344px');
+    } finally {
+      root.removeProperty('--nav-h');
+      root.removeProperty('--pdock-h');
+    }
+  });
+
   it('lifts the toast above a box that reaches the bottom of the window, and lets it go', () => {
     const { control, box } = setup(rect(400, 440), { h: 200, w: 220 });
     popover(box);
