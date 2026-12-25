@@ -5,18 +5,22 @@ batches. It holds no production code. Items keep the report's numbers.
 
 ## Status
 
-- Mode: regrouped from eight batches to three (owner, 2026-12-24). B1 is done; B2 is next.
-- Plan review: not required (no trigger fired)
+- Mode: regrouped from eight batches to three (owner, 2026-12-24). B1 is committed and reviewed
+  (c0a0a273); B2 is next and implement-ready (refresh of 2026-12-25).
+- Plan review: required before B2 (trigger: a public contract change)
 - NEEDS_HUMAN_CONFIRMATION: no. The owner approved Q1-Q20 as recommended (2026-12-24).
-- B2 changes a public contract fixture. When B1 is closed, the B2 refresh replaces the review
-  line above with a `required before B2 (trigger: a public contract change)` line. The line is not
-  written now, because `agent-guard.mjs` would then block B1.
+- The contract change: `docs/fixtures/urls/routes.json` pins the lit job of each route, and B2 lights
+  «Списки» on the lists and homebrew routes.
+- Defaults that the B2 refresh took while the owner is away (log them in chat): a configured bundle
+  ceiling of 390 kB if the total passes 370 (B2 step 14); the one-row selection bar goes to B3 part b
+  and previous and next in the dialog to B3 part c; the two tabs stand over the page head; a static
+  serif package in place of the variable one.
 - No open design question is left in any batch.
 
 | Batch | Items | Questions | Release | State |
 |---|---|---|---|---|
 | B1 Defects, Back, continuity and copy | 1-10, P3 set | Q1-Q6, Q20 | first | done |
-| B2 Foundation, navigation, record and docks | 11, 12, 13, 16, 17, 19, 23, 20 (tokens, face, record) | Q7-Q13 | second | outline |
+| B2 Foundation, navigation, record and docks | 11, 12, 13, 16, 17, 19, 23, 20 (tokens, face, record) | Q7-Q13 | second | implement-ready |
 | B3 Roll, lists, tables and the standards | 14, 15, 18, 21, 22, 20 (roll, rows) | Q14-Q19 | third | outline |
 
 ## Current state and objective
@@ -262,21 +266,23 @@ goldens, the `FIRST_SCREEN` table and the sweep.
 Each batch is built in parts, in the order of its section. A part ends with its focused checks
 only. The full gates, the commit, the push and the review run once for each batch.
 
-Gate cost of one batch: `check:fast` 10-14 min, one CI run about 15 min, a golden re-seed up to
-15 min, `check:built` a few minutes in B2 and B3, one review. Three batches: 1.75-2.25 h of gate
-time, against about 4 h for eight. One remediation cycle costs 25-30 min more; with one in each
-batch the total is 3-3.75 h. The plan review of B2 runs no gate. No batch touches `supabase/`, so
-no `check:db`.
+Gate cost of one batch on paper: `check:fast` 10-14 min, one CI run about 15 min, a golden re-seed up
+to 15 min, one review. B1 showed that this host is far slower: `check:fast` took 25 min and more, and
+the local browser runs took hours. So from B2 the browser gates run in CI: two `check:fast` runs, one
+test build, the named cases and two or three CI runs for a batch, 1.5-2 h, and 0.75 h more for a
+remediation cycle. The plan review of B2 runs no gate. No batch touches `supabase/`, so no
+`check:db`.
 
-Gates of every batch: `rtk npm run check:fast`, then a push and a green CI run. B2 and B3 also run
-`npm run check:built` (bundle budget). Each batch changes the UI, so each gets a review.
+Gates of every batch: `rtk npm run check:fast`, then a push and a green CI run, which also runs
+`check:built`'s parts. B2 and B3 also measure the configured budget once on this host. Each batch
+changes the UI, so each gets a review.
 
 Release: after the review's approve and a green CI run, the orchestrator squash-merges the branch
 onto `main`. `claude/ux-review` then merges `origin/main` and carries on.
 
 ---
 
-## B1 - Defects, Back, continuity and copy (implement-ready)
+## B1 - Defects, Back, continuity and copy (done)
 
 ### Objective
 
@@ -615,85 +621,386 @@ keeps the note icon and `/s/` gets the line, because the player does not know th
 
 ---
 
-## B2 - Foundation, navigation, record and docks (outline)
+## B2 - Foundation, navigation, record and docks (implement-ready)
 
-One batch, three parts in this order: the tokens first, because each dock is measured with the
-44 px controls; then the bottom bar; then the docks that hide it. The refresh writes the four
-checks, the steps and the review line; it settles no design question. It measures each
-`FIRST_SCREEN` row once, for all three parts. A public contract fixture changes in part b.
+### Objective
 
-Decision and spec writes of B2: one decision each for Q7 with Q8 (touch by input, 13 px floor,
-`rem`), Q9 (the look and the serif face; pointers in the 2026-10-29 font decision), Q10 (four jobs
-and the bottom bar; pointers in the 2026-10-29 header decision and the 2026-09-26 homebrew
-decision) and Q12 (the short window rule). Q11 and Q13 are lines of `DESIGN.md` and `FEATURES.md`.
-`PRODUCT.md` gets the Q19 rows for touch size and for text.
+Give the app its color, type and touch foundation, one navigation with «Списки» in it, and a main
+action that is always in view on a record page, in the record dialog and in the editor.
 
-Fallback split, only if the implementer reports that one pass cannot hold the batch: cut after
-part b, with the same review and release.
+### In scope
 
-### B2 part a - Color, type, touch (Q7-Q9)
+Items 11, 12, 13, 16, 17, 19, 23 and the token, face and record part of 20 (Q7-Q13); the P3 items
+named in the steps. Part a is steps 1-5, part b is steps 6-9, part c is steps 10-14, the end is
+steps 15-17. One batch and one release: each dock is measured with the 44 px controls, and the
+docks hide the bar of part b.
 
-- Tokens: `--bg #0b0a10`, `--surface #1b1727`, `--surface2 #272139`, `--line #3a3353`,
-  `--muted #b2abc8` (7.01:1 on `--surface2`), `--muted2 #9b93b3` (5.3:1), `--art-well #1d1a27`,
-  `--field-line #7d75a0` (3.61:1). Recompute `--sticky-bg`, `--badge-bg`, `--fear` as text (4.01:1,
-  used in `.altcol`) and the art fades before the commit.
-- Type: the steps in `rem`; label and badge become 13 px; a new 28 px display step for a record's
-  `h1`. Fixed `line-height` in px that follow text become unitless. `app/typo` also runs at a 24 px
-  root size.
-- Face: `@fontsource-variable/source-serif-4`, pinned, Latin and Cyrillic, weight 600, for `h1`,
-  record names and section names; upright only. The print card and the static pages keep Source
-  Sans 3. Raise the bundle budget only for CSS, not for fonts.
-- Touch: `--thumb: 44px` for `(max-width: 600px), (pointer: coarse)`, `screen` only. Lift the
-  `--thumb` rules that sit inside `max-width: 600px` in `AccountPage`, `Chip`, `Crumb`,
-  `HomebrewCards`, `HomebrewEditor`, `HomebrewSources`, `ImportFileRow`, `ImportPanel`,
-  `MetaToggle`, `NumberField`, `PickQty`, `RecordCard`, `Seg`, `SharedListPage`, `Shell`,
-  `TableRows` and `Toast`.
-- Safe area (responsive R10): `--wrap` subtracts the left and right insets.
-- P3 placed here: rules text a step brighter and 15 px, stats in `--txt` (visual F11).
-- Gates: `app/hues`, `app/typo`, all sweep widths; a new states case with a touch viewport at
-  640x360, 768x1024 and 1024x768; the sweep floor becomes 44.
-- Specs: `DESIGN.md` frontmatter, "Colors", "Typography", "The Phone-First Rule".
-- Mocks: `f11-*`, `f23-*`, `f20-*` (color and face only).
-- Main risk: the first-screen numbers at 360x640 grow with 44 px controls, before part b gives the
-  space of the job row back.
+### Out of scope
 
-### B2 part b - Navigation and header (Q10)
+- The layout of the rows, the roll controls and the filled gold pills: B3.
+- The selection bar in one row and «Все» above the rows (the rest of Q12, responsive R5): moved to
+  B3 part b, because Q15 changes the actions of the same bar. B2 only keeps the bar whole with 44 px
+  controls (case 85).
+- Previous and next in the record dialog (flows 11): moved to B3 part c, because the detail pane
+  needs the same walk over the filtered rows.
+- Serif names in table rows, list rows and tiles: B3 part c. The mix in between is accepted.
+- `og/` share cards, icons, `i/*.html` and the static pages keep the old ground color.
+- `data.js`, ids, routes, stored data, `PrintCard`, `supabase/`.
 
-- `lib/nav.ts`: a fourth job `lists`, lit on `/lists`, `/lists/<id>`, `/homebrew*` and the editor.
-  `TabBar.svelte`: the job row from 761 px, a fixed bottom bar up to 760 px with the safe area.
-- A badge with `ownerRequests.unreadCount`, spoken in the link's name.
-- The bar hides while a selection bar, a record dock, the print dock, the editor bar or a text
-  field with the on-screen keyboard is active. `Toast` and `scroll-padding-bottom` count its height.
-- `/lists` and `/homebrew` share the tabs «Списки» and «Мои предметы»; the account menu keeps
-  «Аккаунт» and «Выйти». The signed-out `/lists` plate uses the text of `ia-copy.md`, P1.3.
-- Header up to 760 px: one row. Up to 340 px: no second brand line (item 13).
-- P3 placed here: the header hides while a field has the focus in a short window (responsive R12).
-- Contract set in one commit: `docs/fixtures/urls/routes.json`, `tests/contracts.js`,
-  `tests/app/contracts.js`, `CONTRACTS.md`, `ROUTES.md`, `llms.txt` where it names the menu.
-- A build with no sign-in draws three jobs.
-- Acceptance: 320x640 header at most 64 px; 0, 1 and 99+ requests in the badge; no control under
-  the bar at 320x640, 360x640 and 640x360; print draws no bar.
-- Mocks: `f13-*`, `f19-*`.
-- Settled: the bottom bar stays on a scroll down, so the navigation is always in reach. In a window
-  of 480 px height or less it leaves and returns with the header (Q12).
+### Files
 
-### B2 part c - Record, docks and short windows (Q11-Q13)
+| File | Change |
+|---|---|
+| `package.json`, `package-lock.json`, `app/src/main.ts` | `@fontsource/source-serif-4` 5.3.2, exact |
+| `app/src/styles/tokens.css`, `app/index.html`, `app/public/manifest.webmanifest` | tokens, `--thumb`, `--nav-h`, theme color |
+| `app/src/ports/types.ts`, `ports/viewport.ts`, `ports/ports.test.ts`, `state/app.svelte.ts` | `short` |
+| `app/src/lib/nav.ts`, `nav.test.ts`, `lib/i18n.ts`, `i18n.test.ts`, `lib/dict.ts` | `jobOf(route)`, `statPairs`, words |
+| `components/TabBar.svelte`, `Shell.svelte`, `AccountMenu.svelte`, `overlay.ts`, `Toast.svelte`, `barHeight.ts` | navigation, header |
+| `components/ListsTabs.svelte` (new), `listsTabs.test.ts` (new), `a11y.test.ts` (its list), `ListsPage.svelte`, `HomebrewPage.svelte` | the shared tabs |
+| `components/RecordCard.svelte`, `RecordModal.svelte`, `RecordPage.svelte`, `ItemPage.svelte`, `PickRow.svelte` | stat block, dock, columns |
+| `components/HomebrewEditor.svelte`, `Seg.svelte` | save bar, equal columns |
+| `PageHead`, `PageTitle`, `ErrorPage`, `SearchPage`, `ListPage`, `Crumb`, `SectionHead` (`.svelte`) | the serif face |
+| the components of step 3 | touch size |
+| the tests of each touched component | changed on purpose where they pin the old behavior |
+| `docs/fixtures/urls/routes.json`, `tests/contracts.js`, `llms.txt`, `docs/specs/CONTRACTS.md`, `ROUTES.md` | the contract set |
+| `tests/app/states.js`, `sweep.js`, `typo.js`, `inventory.js`, `snapshots/*`, `tests/e2e/flows.mjs` | step 15 |
+| `docs/specs/FEATURES.md`, `STATE.md`, `COVERAGE.md`, `META.md`, `DESIGN.md`, `PRODUCT.md`, `docs/decisions/`, `.claude/README.md`, `.impeccable/design.json` | step 16 |
+| `tools/bundle-budget.mjs` | step 14, only if a limit is passed |
+| `README.md`, `README.ru.md`, `docs/img/screens/*` | step 17 |
 
-- One dock for the dialog and the page: move the dock CSS of `RecordModal.svelte` to a shared
-  place; `RecordPage` and `ItemPage` use it up to 760 px. One row of three controls.
-- Picture: at most `40dvh`; two columns from 560 px, by container width.
-- The height rule: one custom media value of 480 px, used by `Shell`, `RecordCard`, `RecordModal`,
-  `SelectionBar`, `RollPage` and `HomebrewEditor`. Remove the single-component copies.
-- Selection bar: one row (count, main action, «Ещё») up to 760 px; «Все» goes above the rows
-  (responsive R5).
-- Editor: the sticky bar at each width; `--ebar-h` at each width.
-- Record: the stat block (damage 23 px; trait, range and burden 16 px; thresholds and score for
-  armor); the tier only in the ladder; the dossier centered (visual F3, F6).
-- P3 placed here: segmented controls of three options in equal columns on a phone (visual F15);
-  previous and next in the dialog (flows 11), which B3 part c reuses.
-- Acceptance: at 640x360 `/i/q1` shows the name and «В список» with no scroll; at 360x640 and
-  760x900 «В список» is in view; «Сохранить» is in view at 761x900 and 1180x720 at scroll 0.
-- Mocks: `f12-*`, `f16-*`, `f17-*`, `f20-record-*`.
+### Steps, part a - color, type, touch
+
+1. **Color (Q9).** In `tokens.css`: `--bg #0b0a10`, `--surface #1b1727`, `--surface2 #272139`,
+   `--line #3a3353`, `--muted #b2abc8`, `--muted2 #9b93b3`, `--art-well #1d1a27`,
+   `--field-line #7d75a0`, `--sticky-bg rgb(11 10 16 / 86%)`. `--bg2`, `--line2`, `--gold` and the
+   kind hues stay. Update the contrast numbers in the comments from a calculation, not from memory.
+   - Add `--fear-text`: the hue of `--fear`, lighter until it is 4.5:1 or more on `--surface2`; use
+     it where `--fear` is a text color (`.altcol` and the badge `fear`). The die mark keeps `--fear`.
+   - `theme-color` in `app/index.html` and both colors of the manifest: `#0b0a10`.
+   - Look for a literal of the old colors in `app/src` and for `#0a0810` fades over pictures.
+
+2. **Type (Q8, Q9).** The steps in `rem` (px / 16), same names: page 1.4375, section 1.25, title
+   1.125, body 1, control 0.9375, small 0.875, data 0.8125, num 1.1875. `--t-label` and `--t-badge`
+   become 0.8125rem (13 px). New `--t-display: 1.75rem` (28 px).
+   - Text line boxes in px become unitless: `CompactRow` (five, and the `/ 16px` of its `font`),
+     `HomebrewPage` `.countline`, `SearchPage`, `TablesPage`, `PrintPage`. Also fix each literal
+     `font-size: <n>px` of a component that is not `PrintCard`.
+   - Install the static package at the exact version (not the variable one: one weight is used, and
+     its file is smaller). Import `latin-600.css`, `latin-ext-600.css` and `cyrillic-600.css` in
+     `main.ts`. No `preload`: `font-display: swap` and a fixed `line-height` keep the page still.
+   - Tokens `--display: 'Source Serif 4', Georgia, 'Times New Roman', serif` and
+     `--display-weight: 600`. Use both on: the `h1` of `PageHead`, `PageTitle`, `ErrorPage`,
+     `SearchPage`, `ListPage` and `Crumb`; `.card-name` of `RecordCard` (`full` and `face`); the
+     heading of `SectionHead`. `PickerButton` keeps the UI face and `--h-page-weight`.
+   - `.card.dossier .card-name`: `--t-page` up to 760 px, `--t-display` from 761 px.
+   - `.card.dossier .card-desc`: `--t-control`, `--txt`, line height 1.6, at every width (visual F11).
+
+3. **Touch size (Q7).** `--thumb: 44px` in
+   `@media screen and (max-width: 600px), screen and (pointer: coarse)`. Else it is 0.
+   - Blocks that hold only `max(0px, calc((var(--thumb) - 1lh) / 2))` paddings, the matching negative
+     margins or `min-height: var(--thumb)`: **remove the media wrapper**. With `--thumb: 0px` they
+     change nothing, and the CSS gets smaller. Files: `AccountPage`, `Crumb`, `HomebrewCards`,
+     `HomebrewEditor`, `HomebrewSources`, `ImportFileRow`, `ImportPanel`, `MetaToggle`,
+     `RecordCard` (`.card-name a`), `SharedListPage`, `Toast`.
+   - Blocks with `min-width: var(--thumb)` on a flex item, or with other declarations (`Chip`, `Seg`,
+     `NumberField`, `PickQty`, `TableRows`, `Shell`, `SharedListPage`): keep the block and change its
+     condition to the two-part one above, because `min-width: 0px` lets an item shrink.
+   - Fixed control heights become `max(<n>px, var(--thumb))`: `PickerRow`, `PickerButton`, `SelMode`,
+     `SelectionBar` `.selall`, `TableNav` `.tab`, `RollSelect`, `RollPage`, `ListFind`, `ListsPage`,
+     `HomebrewPage`, `HomebrewCards`, `HomebrewSources`, `SearchPage`, `TablesPage`, `DialogClose`,
+     `HelpButton`. `CompactRow` line 350 takes `var(--thumb)`.
+   - The dense mouse layout does not change: at 1180 px with a mouse no box moves for this step.
+
+4. **Safe area (responsive R10).** `--wrap: min(1440px, 100% - 32px - env(safe-area-inset-left) -
+   env(safe-area-inset-right))`. `SelectionBar` then drops its own two side insets.
+
+5. **Editor choices (visual F15).** `Seg`: up to 600 px a group of exactly three options
+   (`:has(> button:nth-child(3):last-child)`) in a form is a grid of three equal columns at full
+   width. The header's switch and the two-option groups do not change.
+
+### Steps, part b - navigation and header
+
+6. **Four jobs (Q10).** `nav.ts`: `Job` gets `'lists'`; `jobOf` takes the **route**, not the section:
+   the roll sections, `tables` and `search` as today; `lists` for the section `lists`, `storedList`,
+   `homebrew` and `homebrewItem`; else null. `/tables/homebrew` stays «Таблицы». In a build with no
+   sign-in (`app.env.cloud === null`) `TabBar` draws three jobs.
+   - The fourth job: the icon `listBullet`, the label `t.menuLists`, the address `#/lists`.
+   - Badge: `ownerRequests.unreadCount(app.now)`; none at 0; the number up to 99, then «99+». It is
+     `aria-hidden`; a hidden text after the label says it: `jobListsNew` «новых запросов: %n» / "new
+     requests: %n", with the real number.
+   - `menuLists` becomes «Списки» / "Lists": one name in the job, the tab, the `h1` and the tab title.
+     Also `copySaved` («... сохранена в «Списки»» / "... is saved in Lists") and `hbImportZipLists`
+     («... на странице «Списки».» / "... on the Lists page."). «Сохранить в мои списки» stays: it is
+     a phrase, not the page's name.
+   - `AccountMenu` keeps «Аккаунт», the rule and «Выйти». `acctPage` in `Shell` is true on `account`
+     only.
+
+7. **The bar.** `TabBar` takes `bar: boolean`. `Shell` draws it inside the header from 761 px and, up
+   to 760 px, after `SelBar` and before the footer. Not inside `.topbar`: its `backdrop-filter`
+   makes it the containing block of a fixed child. Only one `nav.tabs` is in the page at a time.
+   When the band changes, a focused job keeps the focus by its `data-job` (as the mode pills do).
+   - Look (mock `f19-lists-in-360`): fixed at the bottom, `z-index: 40`, `--sticky-bg` with the blur
+     and a top `--line` border; four equal columns, the icon over a 13 px label, 56 px tall plus the
+     bottom safe area; the current job has a 2 px gold line at its top and `--gold-soft` text. Forced
+     colors: `Canvas` and `Highlight`, as the header's tabs. Under 301 px it wraps to two rows.
+   - `watchBarHeight(el, '--nav-h')`. Add `--nav-h` to `scroll-padding-bottom` (`tokens.css`), the
+     footer's bottom padding, `.toast.page` and `barsHeight()` in `overlay.ts`. A hidden bar has a
+     height of 0, so each reader of the value follows with no more code.
+   - It is `display: none` while one of these is in the page:
+     `body:has(.selbarwrap:not(.idle), .itempage .cardpick, .pdock, .ebar)`. No rule for the
+     on-screen keyboard: the page has no `interactive-widget`, so the keyboard covers a fixed bar.
+   - In a window of 480 px height or less it leaves and returns with the header (`head.shown`).
+     Taller, it stays on a scroll down.
+   - Print: hidden.
+   - Named consequence, from the approved Q10 and Q11: on a record page, the print page and the
+     editor a phone has no job bar; the brand link and Back are the ways out. Departure from the mock
+     `f20-record-360`, which draws both.
+
+8. **The header.** Up to 760 px one row; remove the wrap rules of the job row. Measure and set the
+   two first-paint values of `--sticky-h` in `tokens.css`. Up to 340 px `.brand-txt i` is not drawn
+   (item 13), so RU and EN, signed out and in, keep one row at 320 px.
+   - `short`: `ViewportPort.short()` for `(max-height: 480px)`, told through `onchange`; `AppState`
+     gets `short` beside `large`; the fake's `set` takes it last. `Shell` runs its scroll listener
+     when the band is narrow **or** `app.short`; the `.away` and `transition` rules move to
+     `@media (max-width: 760px), (max-height: 480px)`.
+   - Responsive R12: in a window of 480 px height or less, the header is out of view while a text
+     field in `main` has the focus (CSS: `.topbar:has(~ main ...:focus)`).
+
+9. **The shared tabs.** `ListsTabs.svelte` takes `app` and `current: 'lists' | 'homebrew'`: two links
+   in the underlined tab look of `TableNav` (`--t-small`, 600, gold underline, forced colors), with
+   `aria-current="page"`; the `nav` is named `t.menuLists`.
+   - It is the first row of `main` on `/lists` and on `/homebrew` with its tabs, in each band and each
+     state (signed out, loading, failed). `#main:has(> .liststabs)` takes the 8 px top padding of
+     `PickerRow`. Not on `/lists/<id>`, not in the editor.
+   - Departure from the mocks `f19-lists-in-*`: the tabs are over the page head, not under it, so a
+     switch moves nothing and the four pills of «Мои предметы» stay under their parent level.
+   - Signed out, `/lists` keeps one sign-in plate; its lead `signInToCreate` becomes «Соберите находки
+     в список и отправьте игрокам одной ссылкой. Список хранится в аккаунте. Броски, таблицы и поиск
+     работают без входа.» / "Collect finds in a list and send it to your players as one link. The list
+     is kept in your account. Rolls, tables and search work without sign-in." Departure from
+     `f19-lists-out-*`: no example list and no second button.
+
+### Steps, part c - record, docks, short windows
+
+10. **The stat block (Q9).** New `statPairs(it, lang, t)` in `lib/i18n.ts`, built from the same maps as
+    `eqCells`: `{ label, value, main? }[]`, empty parts dropped. A weapon: `pcDmg` with the damage and
+    its type (`main`), `eqRange`, `eqTrait`, `eqBurden`, `eqClass`. Armor: `eqTh`, `eqScore`. All
+    labels exist in both languages.
+    - `RecordCard` draws it for `full` in place of the chips of equipment: a `<dl>` between two
+      `--line` rules, labels 13 px `--muted`, values 16 px 650 `--txt`, `main` 23 px in the UI face,
+      two columns up to 560 px, else a wrapping row. Loot keeps its tier chip; `face` keeps its line.
+      Departure from the mock: the damage is not in serif (serif is for names) and the class is its
+      own pair, because it is never inferred from the damage type.
+    - The tier is in the ladder. With no ladder it is one more pair (`t.tier`) only where no `sub`
+      line names it (the dialog and the preview).
+    - The dossier is centered from 761 px: `margin-inline: auto`.
+
+11. **One dock (Q11).** In `RecordCard`, a dossier draws `.cardpick` as the **last child of the
+    article**, not of `.card-body`; the plate card of the editor's preview keeps today's place.
+    - Up to 760 px the article is `display: flex; flex-wrap: wrap`, and `.cardpick` is a full-width
+      item: `position: sticky; bottom: 0; z-index: 3`, side margins -16 px, padding
+      `12px 16px calc(12px + env(safe-area-inset-bottom))`, `--surface`, a top `--line` border, one row
+      with no wrap for the three controls; a sign-in prompt takes its own row in it. Not a grid: a
+      sticky grid item cannot leave its row.
+    - From 761 px it is a grid: the picture in column 1 over both rows, the body in column 2 row 1, the
+      actions in column 2 row 2, not sticky, as today.
+    - Remove the dock CSS, the `--dock-clear` effect and the 480 px block of `RecordModal`; the sheet
+      keeps its own head, width and `--dock-h`. `Toast` then needs one rule for a dialog up to 760 px
+      in place of three.
+    - `RecordPage` and `ItemPage`: while the band is narrow, `watchBarHeight` of the dock to
+      `--pdock-h`. The dock's controls take the negative `scroll-margin-bottom` of the print dock.
+    - `PickRow` in the narrow band: «В список», «Поделиться», «Ещё»; «Печать» and «Изменить» are the
+      first items of «Ещё» there, before the copies, with the same icons, names and disabled states.
+      From 761 px the row does not change.
+    - Fit at 360 px RU: `--t-small`, side padding 9 px, gap 6 px. Up to 340 px the icons of the dock
+      go and the labels stay (The Same Label Rule).
+
+12. **Picture and columns.** Up to 559 px the picture is 4:3 at full width and at most `40dvh`, page
+    and dialog (in place of `45dvh` and `width: auto`). From 560 to 760 px it stands beside the text:
+    40% of the width, square, gap 16 px, and at most `50dvh` in a window of 480 px height or less. A
+    media query is enough: up to 760 px the page and the sheet are as wide as the window.
+
+13. **Editor (Q13).** The sticky look of `.ebar` applies at each width in a window over 480 px;
+    `--ebar-h` is watched at each width. Under 481 px it stays in the flow, as recorded.
+    - From 761 px the buttons keep `md` and «Удалить» stays in the bar (mock `f17-editor-save`).
+    - From 761 to 799 px the bar also draws «Предпросмотр»: a press scrolls to the preview column
+      under the form and puts the focus on it (`tabindex="-1"`). CSS hides the button from 800 px.
+
+14. **Bundle budget (B1-r7).** There is no text to cut: a scan of `dict.ts` on 2026-12-25 found no
+    unused key in 1024. The cuts are the media wrappers of step 3, the effect and CSS of step 11, the
+    job row CSS of step 8 and the two menu links.
+    - After part c run `npm run build`, `npm run budget` and the configured line of `.claude/README.md`,
+      "The configured bundle budget". A passed limit rises to the measured size, by the standing rule.
+    - Only if the **configured total is over 370 kB**: raise its ceiling to **390 kB** in this commit.
+      Homes: a decision file "The configured bundle ceiling rises to 390 kB" (amends 2026-12-23 and
+      2026-12-09), the comment of `tools/bundle-budget.mjs`, the table in `.claude/README.md`. Reason:
+      20 kB is the smallest earlier step, B3 needs it too, and the total holds chunks that load in the
+      background; the first load (208 of 250) is what a visit waits for, and its ceiling stays.
+      Rejected: shorter texts; fewer font subsets (0.3 kB); a third release with no new controls.
+    - The owner decides past a ceiling. He is away and told the task to take the recommended option
+      (`context.md`); the orchestrator logs this one in chat.
+    - If the total is 370 kB or less, write nothing: the B3 refresh carries the item.
+
+### Steps, the end
+
+15. **Tests.** New cases and states:
+    - 150, the job bar: 320x640, 360x640, 640x360, RU and EN: four jobs in the window, labels uncut;
+      hidden on each of the four conditions of step 7 and back after; at the page's end no footer link
+      is under it; a toast and an open menu end above it; at 640x360 it leaves on a scroll down.
+      Badge: 0, 1, 120 («99+»).
+    - 151, touch by input, `isMobile` and `hasTouch`: 640x360, 768x1024, 1024x768 on `/roll/std`,
+      `/tables/eq_weapon`, `/i/q1`, `/lists`: `targets` with floor 44. With a mouse at 1024x768 the
+      small button is 32 px. If the emulation does not give `pointer: coarse`, stop and report.
+    - 152, docks and short windows: the acceptance lines 9-13.
+    - Changed: 50 (the menu), 83, 86, 87, 88, 91, 92, 102, 109, 118, 122, 123, 131, 142 and each case
+      that names «Мои списки» or opens a page through the account menu (also in `tests/e2e/flows.mjs`).
+    - `sweep.js`: the thumb floor 40 becomes 44. `typo.js`: the scale 28, 23, 20, 19, 18, 16, 15, 14,
+      13; the second face on the headings; a pass with a root size of 24 px at 360 and 1180 px on
+      `/roll/std`, `/tables/eq_weapon`, `/i/q1` and `/lists` as gm1: no sideways scroll, no cut control.
+    - `inventory.js`: the record dock at 360 px, `/lists` signed out at 360 px, an armor record in the
+      dialog; correct each `why` that names the menu or «Мои списки».
+
+16. **Specs and decisions, in the same commit.**
+    - Contract set: `routes.json` (`tab` becomes `lists` on `#/lists` and on each `#/homebrew...` row,
+      nothing else), `tests/contracts.js` (each `tab` is one of the four jobs or null, and exactly the
+      lists and homebrew rows say `lists`), `CONTRACTS.md` (the line on the lit job), `ROUTES.md`
+      ("Sections"), `llms.txt` («Мои списки» in the archive paragraph).
+    - `FEATURES.md`: "Chrome" (jobs, header, bar, account menu, ring, thumb size, short windows, the
+      hidden header), "Records" (the stat block, the dock, what «Ещё» holds up to 760 px), "Lists" and
+      "Homebrew" (the tabs, the name, the signed-out lead), "The editor" and "Saving".
+    - `DESIGN.md`: the frontmatter; "Colors"; "Typography" ("The Ten Steps Rule" becomes "The Type
+      Steps Rule": 28, 23, 20, 18, 16, 15, 14, 13 and the 19 px numeral, in `rem`, nothing under
+      13 px); "The Local Font Rule"; "The One Width Rule"; "The Two Breakpoints Rule" (with the height
+      rule of 480 px); "The Dossier Rule"; "The Hidden Header Rule"; "The Same Label Rule"; "The
+      Phone-First Rule"; "Navigation"; "Forms". Update the two lines of `.impeccable/design.json`.
+    - `STATE.md` row "UI": `short`. `META.md`: the measured budget. `COVERAGE.md`: cases 150-152 and
+      the changed ones. `docs/artwork.md`: the share card keeps its own ground.
+    - `PRODUCT.md`, "Accessibility & Inclusion": two rows with their checks: 44 px on touch (cases 109
+      and 151, the sweep); no text under 13 px, and the browser's text size works (`app/typo`).
+    - `docs/decisions/`, four files from the template, then `node tools/decisions.js`: (1) touch size
+      by input, 13 px floor, `rem` (Q7, Q8); (2) direction A and Source Serif 4 for names (Q9; pointer
+      in the 2026-10-29 font file; rejected: direction B, the variable package, new share cards);
+      (3) four jobs and the bottom bar (Q10; pointers in the 2026-10-29 header file and the 2026-09-26
+      homebrew file; rejected: both bars on a record, tabs under the head); (4) one height rule of
+      480 px (Q12). Cite no Q number, batch id or task path in them.
+
+17. `npm run screens` once, on the final tree: the README pictures change. Correct the words of both
+    READMEs that name the header or the menu.
+
+### Standing checks
+
+**Scale**
+
+| State | What the screen shows | Proof |
+|---|---|---|
+| badge at 0, 1, 99, 100 or more requests | none, «1», «99», «99+»; the spoken text has the real number | component test, case 150 |
+| `/lists` empty, one, 50 (the limit), 150 | the tabs, then today's page; the first card starts at 256 px or higher at 360x640 | case 83, 102 |
+| one past the list limit | unchanged (the refusal toast ends above the bar) | case 150 (toast) |
+| a record with 1 to 4 rungs, and with an own-item ladder of 3x | unchanged; the rungs are 44 px on touch and wrap | case 88, sweep |
+| the add menu with 150 lists from the dock | opens up, scrolls inside, its search and «Новый список» in view | case 88 |
+| a weapon with every stat, armor, loot, a homebrew item with empty stats | 5 pairs, 2 pairs, the tier chip, only the filled pairs | `i18n.test.ts`, golden |
+| the longest name (120) and the longest text | the name wraps whole in both sizes; the dock stays in view | case 88 at 320 and 360 px |
+| the longest stat words, RU | each pair wraps inside its column at 320 px | sweep, case 88 |
+| 360 px and 1180 px | new header, bar, tabs, dock, colors and face; at 1180 px no control height changes | sweep, `app/typo`, `app/hues` |
+| a root size of 24 px | no sideways scroll and no cut control | `app/typo` |
+
+Row order: unchanged. Primary action: the dock or the bar at the window's bottom. Heights at 360x640:
+header about 62 px, job bar 56 px, record dock about 69 px, editor bar as today plus 4 px. Menus open
+by the room that `barsHeight()` leaves; with the keyboard open they keep today's visual viewport
+rule. Nothing sticky can grow past the window: the dock with an open sign-in prompt is the tallest
+case, at most 45% of 640x360, else the prompt's row scrolls with the page.
+
+**Error scenarios**
+
+| Scenario | Behavior |
+|---|---|
+| Session unknown or loading | four jobs with no badge; no jump when the session arrives |
+| Failed read of requests | no badge, as the tab title today |
+| `/lists` or `/homebrew` fails to load, chunk or data | the tabs stay over the error, so the other page is one press away |
+| Failed write, offline, conflict in the editor | unchanged; the bar shows them, «Сохранить» stays disabled on a conflict |
+| The record is deleted while its page is open | the not-found page draws; the dock goes and the job bar returns |
+| The serif file fails to load | Georgia draws the names; no line of text is lost |
+| Stale tab, revert | nothing is stored; an old tab keeps its old menu, and each address opens in both builds |
+
+**Consistency**: one name «Списки» in the job, the tabs, the `h1` and the tab title; «Мои предметы»
+is unchanged. The dock is one component on the page and in the dialog. The four action names hold on
+each surface; only their place changes up to 760 px (as «Ещё» of the shared page). Rule 20 (focus)
+holds for the band change and for «Печать» from the menu: the prompt returns the focus to «Ещё».
+Departures: a record, print or editor page draws no job bar on a phone (named in step 7); names in
+rows stay in the UI face until B3.
+
+**RU/EN parity**: changed in both languages: `menuLists`, `copySaved`, `hbImportZipLists`,
+`signInToCreate`; new in both: `jobListsNew`. The stat labels exist in both.
+
+### Acceptance
+
+1. `app/hues`, `app/typo` and axe pass on every sweep width; `--muted` is 7:1 or more and `--muted2`
+   5:1 or more on `--surface2`; `--field-line` is 3:1 or more; each text token is measured.
+2. No text of the app is under 13 px, and each step follows a root size of 24 px (`app/typo`).
+3. Headings and card names draw in Source Serif 4 from `/assets/`, Cyrillic too; the print card and
+   its fit are unchanged (`app/print` passes with no edit).
+4. Case 151 as step 15 says; the sweep passes with a floor of 44 at 360 and 390 px.
+5. `routes.json`, `app/contracts` and `tests/contracts.js` agree: the 9 `#/homebrew...` rows and `#/lists` light
+   `lists`, no other row changes; an unconfigured build draws three jobs (`tabBar.test.ts`).
+6. Case 150 as step 15 says. Print draws no bar and no tabs.
+7. The header at 320x640 is at most 64 px in RU and EN, signed out and in; case 142 passes at 180 px.
+8. `/lists` and `/homebrew` start with the same two tabs at the same place (±1 px) at 360, 768 and
+   1180 px, signed out and in; the account menu holds «Аккаунт» and «Выйти».
+9. At 360x640, 320x640 and 760x900, scroll 0: the record page and the dialog show the name and
+   «В список» in the window; the dock is one row with uncut labels in RU and EN.
+10. At 640x360 `/i/q1` shows the name and «В список» with no scroll, the picture beside the name; the
+    header leaves on a scroll down there and at 900x400, and returns on a scroll up.
+11. «Печать» and «Изменить» work from «Ещё» up to 760 px, signed in and out, with the focus rules.
+12. The editor at 761x900, 799x900 and 1180x720, scroll 0: «Сохранить» is in the window; at 761 and
+    799 px «Предпросмотр» brings the preview into view; a toast ends above the bar.
+13. A toast in the record dialog and on the record page ends above the dock at 360x640 and 640x360.
+14. The stat block of a weapon and an armor on the page, in the dialog and in the preview; the tier
+    is said once beside the ladder.
+15. Every `FIRST_SCREEN` row passes with **no new exception**; an exception that is now too loose by
+    more than 8 px goes down to the measured value.
+16. The budget passes for both builds, as step 14 says; the handoff records the four numbers.
+17. The specs, the contract set, the four decision files with their pointers and the index, and the
+    two `PRODUCT.md` rows exist (`derived`, `contracts` stages).
+18. Every touched component test ends with `expectNoA11yViolations`.
+19. The B1 nit "the lists index announces from a hidden search" has its outcome: `ListsPage` passes
+    the text to `ListFind`, which draws only with 8 lists or more, so nothing is said. Closed, no edit.
+
+### Verification (targeted; one heavy command at a time)
+
+B1 took many hours on this host. CI is the full gate, and it re-seeds the goldens.
+
+1. In each part: `npx vitest run <the tests of the touched files>` with `VITEST_MAX_WORKERS=4`, and
+   `npm run typecheck` once at the end of the part. No `npm run check`, no `check:built`, no full
+   `sweep.js`, `states.js` or `golden.js` run on this host.
+2. After part c, one `npm run build:test`, then one call at a time:
+   `node tests/app/states.js "--only=<n> ("` for 50, 83, 85, 86, 88, 92, 102, 109, 122, 123, 131, 142,
+   150, 151, 152; `node tests/run-all.js app/contracts`; `node tests/run-all.js app/typo`;
+   `node tests/run-all.js app/hues`; `node tests/app/sweep.js 360`.
+3. `VITEST_MAX_WORKERS=4 rtk npm run check:fast` (Bash timeout 600000), the configured budget line,
+   the commit, the push.
+4. The first CI run is red on purpose: the job list is in almost every golden. Take the texts from
+   it (`.claude/README.md`, "CI credit": `gh run download <id> --pattern "failure-output-browser-*"`),
+   copy `golden/*.txt` into `tests/app/snapshots/`, and read the diff **by cause** with a filter
+   script in the scratchpad: the fourth job, the place of the job list, the tabs, the account menu,
+   «Списки», the stat block, the place of the actions. A line that no cause explains is a finding.
+   Fix every other red suite of that run in the same commit.
+5. `npm run screens`, `check:fast`, the second push, a green CI run. The review reads that tree.
+
+Gate cost: two or three CI runs, two `check:fast` runs, one test build, one screens run.
+
+### Risks and do-nots
+
+- Do not put the bar inside `.topbar`, and do not draw two `nav.tabs`.
+- Do not add a record's walk, a selection bar change or a row restyle: they are B3.
+- Do not change `PrintCard`, its sizes or the print tokens.
+- Main risk: `FIRST_SCREEN` at 360x640. Each 44 px row adds 4 px and each 13 px label may add 1 px; the
+  one-row header gives about 49 px back. If a page still fails, take the space from its margins.
+- `.pickrow` and the 42 px switch track share a height: check the tables head cap of the sweep.
+- `min-height: var(--thumb)` inside a line of text moves the line: keep its negative margin.
+- Android can report `pointer: coarse` with a mouse attached; that device keeps the large controls.
+- A width change over 760 px remounts the job list only; a dialog must not remount.
+- Fallback split, only if one pass cannot hold the batch: cut after part b with its own review and
+  release. Then the dock condition `.itempage .cardpick` of step 7 waits for part c.
 
 ## B3 - Roll, lists, tables and the standards (outline)
 
@@ -714,7 +1021,8 @@ the detail pane of part c, which then follows with its own review. Q18 is the le
 
 - `DiceBar.svelte`: two columns from 761 px, 64 px tall, gold border and die glyph; the caption
   «Бросить» at each width. `rolled` has a "nothing rolled yet" state that prints «Строка N».
-- `ModeRow`: an underline for the current mode, no gold fill.
+- `ModeRow`: an underline for the current mode, no gold fill; the same for the group chips of
+  `TableNav` and the pills of `HomebrewTabs` (Q9).
 - Actions in the card foot; «Поделиться» in «Ещё» on a phone; a plain «ИЛИ» line (visual F7).
 - «Настроить» keeps its name; a control «Свой бросок» / "My roll" beside the heading opens the
   number field (ia P2.1).
@@ -734,6 +1042,10 @@ the detail pane of part c, which then follows with its own review. Q18 is the le
   «Сообщить, что беру» first in the bar. A GM link and the owner's own view keep today's set.
 - `AddToList`: a check mark on the button while a list holds the record; the accessible name says
   it. The menu does not change.
+- Inherited from B2 (Q12, responsive R5): up to 760 px the selection bar is one row (the count, the
+  main action, «Ещё» with «Снять выделение» last), also in a window of 480 px height or less; «Все»
+  goes above the rows, in the place of «Выбрать» while the selection mode is on. Its callers: `SelBar`,
+  `ListsPage`, `ListPage`.
 - Owner list: the head over both columns, one caption row, quiet fields with a mouse, note and «Ещё»
   as icons. `SharePanel` opens under its button (visual F14).
 - P3 placed here: the list name on its own line and a visible «Поделиться» on a phone (flows 9, 10);
@@ -743,6 +1055,8 @@ the detail pane of part c, which then follows with its own review. Q18 is the le
 - Error rows for the refresh: a send that fails, a link that is revoked during the selection, an
   entry that goes while it is ticked.
 - Acceptance: from an open `/s/player-token-1` at 360 px a request takes three presses.
+- Acceptance (from B2): at 360x640 and 640x360 the selection bar is one row on each of its pages, no
+  control is cut in RU or EN, and «Все» ticks the drawn rows.
 - Mocks: `f14-*`, `f22-*`.
 
 ### B3 part c - Tables, search and the standards (Q17-Q19)
@@ -752,6 +1066,10 @@ the detail pane of part c, which then follows with its own review. Q18 is the le
 - The detail pane from 1440 px on `/tables/*` and `/search`: `RecordHost` draws the dossier in the
   pane in place of the dialog; previous and next walk the filtered rows; no layer entry in history.
   Remove the stat columns and their case 128. Below 1440 px the dialog stays.
+- Inherited from B2 (flows 11): previous and next in the record dialog below 1440 px, with the same
+  walk over the filtered rows as the pane.
+- Inherited from B1 (nit 6): «Искать везде» drops the kind pick of `/search`, so it shows everything.
+- Row, list-row and tile names in Source Serif 4 (`--display`), with the row restyle.
 - Flat rows with dividers, 80 px pictures from 761 px (visual F10, without a grid default).
 - A sticky row on a phone: search, «Фильтры», the current tier (responsive R8).
 - The search start plate takes the width of the search row (visual F18).
@@ -759,6 +1077,13 @@ the detail pane of part c, which then follows with its own review. Q18 is the le
   the sweep; the text spacing check at 360 px; a timed case at 4x CPU that warns only. `PRODUCT.md`
   names the bar. The review prompt gets the four heuristic questions of `a11y-standards.md`.
 - Acceptance: at 4x CPU a view switch paints in 500 ms (logged); no row lost after the last step.
+- Acceptance (from B2): in the dialog, next opens the next filtered row, the first and last rows
+  disable one control, and Back closes the dialog in one press.
+- Acceptance (from B2): each record name in a row, a list row and a tile draws in Source Serif 4
+  (`app/typo`).
+- Acceptance (from B1): after a kind pick on `/search`, «Искать везде» from a table shows all kinds.
+- Acceptance (B1-r7): the configured total stays under its ceiling; the refresh reads the number that
+  the B2 handoff records.
 - Mocks: `f20-tables-*`, `f21-*`.
 - Settled: no row opens by itself in the pane. It shows a short hint until a row is picked, so no
   picture loads and no focus moves without a press.
@@ -791,8 +1116,8 @@ the detail pane of part c, which then follows with its own review. Q18 is the le
 
 - Each new state gets an `inventory.js` entry and a golden, in the same commit.
 - Nothing is stored and nothing migrates. A revert of any batch leaves no data behind.
-- No route, id, file format or API answer changes. B2 changes the lit job of `/lists` in
-  `docs/fixtures/urls/routes.json`.
+- No route, id, file format or API answer changes. B2 changes the lit job of `/lists` and of the
+  `/homebrew` routes in `docs/fixtures/urls/routes.json`.
 
 ## Not checked
 

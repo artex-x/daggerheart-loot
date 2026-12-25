@@ -40,6 +40,21 @@ State whether the project's usability standards must be raised.
   and confirm that each of the 23 findings is closed; (2) walk the flows,
   signed out and signed in, for new defects. The owner can test on a real phone
   after the B2 release is live.
+- Owner, 2026-12-25 00:30 local: the owner is away (AFK). Take the recommended
+  option at each choice and log it in chat. The orchestrator set the Windows
+  sleep timer on charger power to 0; restore it with
+  `powercfg /change standby-timeout-ac 30` when the work ends.
+- Owner, 2026-12-25: "I will be afk next few hours so feel free to land and
+  deliver everything get back to me only if some strong blocker". This
+  approves each push to `main`, each release squash and the closeout,
+  including the deletion of the task branch. Do not stop to ask; log each
+  default in chat. Report only a strong blocker.
+- B2 refresh, 2026-12-25, defaults taken for the absent owner (home: the B2 decision files, except
+  the split): the configured bundle ceiling rises from 370 to 390 kB only if B2 passes 370; the
+  one-row selection bar, and previous and next in the dialog, ship with B3; the tabs «Списки» and
+  «Мои предметы» stand over the page head; Source Serif 4 is the static 600 package.
+- This host is slow (`check:fast` 25 min and more): from B2 CI runs the browser suites and writes the
+  golden texts (`.claude/README.md`, "CI credit").
 - The mocks directory is untracked scratch: never `git add` it.
 - Task id `ux-review` (chosen by the orchestrator).
 

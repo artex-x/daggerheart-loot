@@ -13962,7 +13962,10 @@ async function textAndRollStay() {
     ok((await value()) === '', at + 'a second table took the text');
     await d.go('#/tables/core_item');
     ok((await value()) === 'факел', at + 'the table lost its text');
-    await d.go('#/tables/core_item/ci1');
+    /* A followed link, not `d.go`: a hash write arrives as Back does and keeps the text. */
+    await link('/i/ci1')();
+    await page.click('a[href="/tables/core_item/ci1"]');
+    await d.settle();
     ok(
       (await value()) === '' && (await d.count('[data-row="ci1"]')) === 1,
       at + 'an anchored row stays hidden'

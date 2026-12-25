@@ -3,11 +3,11 @@
 
 ## Status
 - Task status: in_progress
-- Last agent: implementer (B1 remediation)
+- Last agent: planner (B2 refresh, 2026-12-25)
 - NEEDS_HUMAN_CONFIRMATION: no (the owner approved Q1-Q20, 2026-12-24)
 - Branch: `claude/ux-review`
 - Base / starting commit: d9ef6d82
-- Pushed: yes for the B1 commit; the remediation is in the working tree, not committed
+- Pushed: yes (the B1 commit and its remediation commit)
 
 ## Completed
 - Batch name/id: B1 - Defects, Back, continuity and copy (steps 1-13, acceptance 1-23)
@@ -55,19 +55,35 @@
 - Gates: CI run of the remediation commit is pending
 
 ## Next batch (implement-ready)
-- Name: B2 - Foundation, navigation, record and docks (outline; needs the planner refresh first)
-- Objective and scope: `plan.md`, "B2"
-- Plan review: required before B2 (`docs/fixtures/urls/routes.json` changes)
+- Name: B2 - Foundation, navigation, record and docks
+- Plan review: **required before B2** (`docs/fixtures/urls/routes.json` changes the lit job); report
+  `reviews/plan-B2.md`. The implementer waits for its approve or for its applied findings
+- Objective: the color, type and touch foundation; «Списки» in one navigation with a bottom bar on a
+  phone; the main action always in view on a record and in the editor
+- In scope, out of scope, files, steps 1-17: `plan.md`, "B2", parts a, b and c and "the end"
+- Acceptance: `plan.md`, "B2", lines 1-19
+- Moved out of B2, each with an acceptance line in B3: the one-row selection bar with «Все» above the
+  rows (part b); previous and next in the dialog, serif row names, nit 6 (part c)
+- Budget (B1-r7): 366.2 kB configured now. There is no dead text to cut. Steps 3, 8 and 11 remove
+  CSS and one effect; only if the total passes 370 kB the ceiling goes to 390 kB in the same commit, with its
+  decision file
+- Verification commands, one heavy command at a time, never a full local browser run:
+  - in each part `VITEST_MAX_WORKERS=4 npx vitest run <touched tests>`; `npm run typecheck` once
+  - `npm run build:test`; `node tests/app/states.js "--only=<n> ("` for 50, 83, 85, 86, 88, 92, 102,
+    109, 122, 123, 131, 142, 150, 151, 152; `node tests/run-all.js app/contracts`, then `app/typo`,
+    then `app/hues`; `node tests/app/sweep.js 360`
+  - `VITEST_MAX_WORKERS=4 rtk npm run check:fast`; the configured budget line of `.claude/README.md`
+  - push; take the goldens from the first (red) CI run; `npm run screens`; push; a green CI run
+- Risks and do-nots: `plan.md`, "B2", the last section. The main one: the first screen at 360x640
+- Fallback: cut after part b, with its own review and release
 
 ## Blockers
 - None.
 
 ## Deferred
 - `plan.md`, "Items not planned": each dropped P3 item with its reason
-- B2 refresh: review risk 7 (the configured bundle total is 3.8 kB under its ceiling; plan a cut
-  or ask the owner)
-- Review nits 6 and 7: «Искать везде» keeps the kind pick; the lists index announces from a hidden
-  search
+- Review nit 6 («Искать везде» keeps the kind pick): B3 part c. Nit 7: closed in the B2 plan, the
+  code does not do it
 
 ## Notes
 - Mocks path: `issues/ux-review/mocks/`, `f<NN>-<slug>-before.jpg` and `-after.jpg`; `probe-*` files
@@ -79,4 +95,9 @@
 - Session end partial progress (if any): none
 - Durable items written to their homes this batch (file, section): three `docs/decisions/` files of
   2026-12-24; `FEATURES.md`, `STATE.md`, `COVERAGE.md`, `DESIGN.md`, `PRODUCT.md`
-- Previous sha: d9ef6d82
+- CI fix: run 51688011772 of c0a0a273 failed only `app/states` "148 (kept): an anchored row stays
+  hidden". The case was stale: `d.go` writes the hash, which arrives as Back does. It now follows
+  the row link of `/i/ci1`. `rtk npm run build:test`; `node tests/app/states.js "--only=148 ("`
+  passed twice; `rtk npm run check:fast` before the commit
+- Previous sha: c0a0a273 (the remediation: ec610d92; B1 itself: d9ef6d82). For B2: the CI fix
+  commit that follows c0a0a273, or the merge of `origin/main` that follows the B1 squash
