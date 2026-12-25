@@ -1793,7 +1793,8 @@
     max-width: 360px;
   }
 
-  .dmg select {
+  /* The die keeps its width at 320 px; the bonus field takes the rest. */
+  .dmg .col:first-child {
     flex: none;
   }
 
@@ -1816,7 +1817,7 @@
   .althead {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
   }
 
   .althead :global(.btn.bare) {
@@ -1950,7 +1951,7 @@
      235 px at 320 (measured 2026-11-04, RU): no button breaks its word. */
   @media (max-width: 380px) {
     .ebar {
-      gap: 4px;
+      gap: 8px;
       padding-inline: 10px;
     }
 

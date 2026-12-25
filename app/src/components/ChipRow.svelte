@@ -24,7 +24,7 @@
   .chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
+    gap: 8px;
   }
 
   .subchips {

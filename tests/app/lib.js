@@ -418,7 +418,86 @@ async function targets(page, { floor, menuFloor = floor, spacing = false }) {
   );
 }
 
+/**
+ * Returns every pair of visible controls that each draw a box and stand under 8 px apart
+ * (DESIGN.md, "The 8px Gap Rule"): `{ a, b, gap }`. Controls of two layers (a dock, a menu,
+ * a sheet over the page) and the parts of one control are not paired.
+ */
+async function gaps(page) {
+  return page.evaluate(() => {
+    const SEL =
+      'button, a[href], input:not([type=hidden]), select, textarea, summary, ' +
+      '[role^=menuitem], [role=option], [role=tab], [tabindex="0"]';
+    const ONE =
+      '.numbox, .qgroup, .seg, [role=radiogroup], [role=menu], [role=listbox], ' +
+      '[role=tablist], nav.tabs';
+    const modal = [...document.querySelectorAll('dialog[open]')].find((x) =>
+      x.matches(':modal')
+    );
+    const seen = (c) => c !== 'transparent' && !c.endsWith(', 0)') && !c.endsWith('/ 0)');
+    const boxed = (el) => {
+      if (el.matches('input:not([type=checkbox], [type=radio]), select, textarea')) return true;
+      const s = getComputedStyle(el);
+      return (
+        s.backgroundImage !== 'none' ||
+        seen(s.backgroundColor) ||
+        (parseFloat(s.borderTopWidth) > 0 && seen(s.borderTopColor))
+      );
+    };
+    const layerOf = (el) => {
+      for (let e = el; e && e !== document.body; e = e.parentElement) {
+        const s = getComputedStyle(e);
+        if (/fixed|sticky/.test(s.position) || e.matches('dialog, [role=menu], [popover]'))
+          return e;
+        if (s.position === 'absolute' && s.zIndex !== 'auto') return e;
+      }
+      return null;
+    };
+    /* The box as drawn: cut by every scrolling or clipping ancestor. */
+    const drawn = (el) => {
+      let { left, top, right, bottom } = el.getBoundingClientRect();
+      for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) {
+        const s = getComputedStyle(e);
+        if (s.clipPath === 'inset(50%)') return null;
+        if (s.overflowX === 'visible' && s.overflowY === 'visible') continue;
+        const c = e.getBoundingClientRect();
+        left = Math.max(left, c.left);
+        top = Math.max(top, c.top);
+        right = Math.min(right, c.right);
+        bottom = Math.min(bottom, c.bottom);
+      }
+      return right - left < 2 || bottom - top < 2 ? null : { left, top, right, bottom };
+    };
+    const name = (el) =>
+      (el.getAttribute('aria-label') || el.textContent || el.tagName).trim().slice(0, 30);
+    const found = [];
+    for (const el of (modal ?? document).querySelectorAll(SEL)) {
+      if (el.closest('[hidden], [inert], [aria-hidden="true"], a.skip')) continue;
+      if (!el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+      const box = boxed(el) && drawn(el);
+      if (box) found.push({ el, box, layer: layerOf(el) });
+    }
+    const out = [];
+    for (const [i, a] of found.entries())
+      for (const b of found.slice(i + 1)) {
+        if (a.layer !== b.layer || a.el.contains(b.el) || b.el.contains(a.el)) continue;
+        const one = a.el.closest(ONE);
+        if (one && one === b.el.closest(ONE)) continue;
+        const gap = Math.max(
+          a.box.left - b.box.right,
+          b.box.left - a.box.right,
+          a.box.top - b.box.bottom,
+          b.box.top - a.box.bottom
+        );
+        if (gap < 7.5)
+          out.push({ a: name(a.el), b: name(b.el), gap: Math.round(gap * 10) / 10 });
+      }
+    return out;
+  });
+}
+
 module.exports = {
+  gaps,
   targets,
   TARGET_ALLOW,
   baseUrl,

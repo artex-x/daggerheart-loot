@@ -504,7 +504,7 @@
 
   .picker-new {
     display: flex;
-    gap: 6px;
+    gap: 8px;
     flex-wrap: wrap;
     align-items: center;
     width: 100%;

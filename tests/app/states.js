@@ -26,7 +26,8 @@ const {
   sharedPage,
   reporter,
   closeBrowser,
-  targets
+  targets,
+  gaps
 } = require('./lib.js');
 const { TARGETS, ready } = require('./driver.js');
 const { HB_FILE, STATES, hbImportOpen } = require('./inventory.js');
@@ -3490,6 +3491,10 @@ async function relationFolds() {
       at + w + 'q1 does not draw 7 rungs closed - ' + String(await d.count('.steps .step'))
     );
     const closed = await page.evaluate(() => document.querySelector('.steps')?.offsetHeight);
+    /* At 360 the fixed dock covers the fold button at scroll 0: the press needs it clear. */
+    await page.evaluate(() =>
+      document.querySelector('.steps .btn.bare')?.scrollIntoView({ block: 'center' })
+    );
     await d.press('и ещё 12');
     const open = await page.evaluate(
       (foldSrc, boxSrc) => {
@@ -5859,7 +5864,7 @@ async function editorLayoutAndSheet() {
  *  measures the row at 1180 px alone; `mid` adds 768x1024 and 900x720, the mid band. A roll page draws its result for the number
  *  field's first value, so no roll is made and the offset is deterministic. */
 const FIRST_SCREEN = [
-  { state: '#/roll/std', shipped: true, exception: 282 },
+  { state: '#/roll/std', shipped: true, exception: 287 },
   { state: '#/roll/alt', shipped: true },
   { state: '#/roll/alt ~ crit', shipped: true },
   /* The count beside «Бросить» on one line keeps the first card at about 246 px. */
@@ -14545,6 +14550,54 @@ async function docksInView() {
   }
 }
 
+/* The states of case 153: one for each row of controls that once stood closer than 8 px. */
+const GAP_STATES = [
+  '#/roll/std',
+  '#/roll/wondrous',
+  '#/roll/alt',
+  '#/roll/catalog',
+  '#/i/q1',
+  '#/i/ci1 ~ new list',
+  '#/i/ci1 ~ new list as gm2',
+  '#/tables/wondrous',
+  '#/tables/eq_weapon ~ table picker',
+  '#/lists as gm1',
+  '#/lists/00000000-0000-4000-8000-000000000201 as gm2',
+  '#/homebrew as gm1',
+  '#/homebrew/new ~ new card as gm1',
+  '#/homebrew/new ~ equipment as gm1',
+  '#/homebrew/hb_emberaxeaaaaaaaa ~ bar more as gm1',
+  '#/p/set-missing1 as gm2',
+  '#/roll/vault_of_ages ~ picker sheet'
+];
+
+/** 153. Two boxed controls stand 8 px apart on touch (DESIGN.md, "The 8px Gap Rule"). */
+async function controlGaps() {
+  const at = '153 (gaps between controls): ';
+  for (const id of GAP_STATES) {
+    const state = STATES.find((s) => s.id === id);
+    if (!state) throw new Error('no inventory state ' + id);
+    const { ctx, page, d } = await fresh({ width: 390, height: 844, storage: state.storage });
+    try {
+      await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+      const { as, items, sections, sources, hold } = state;
+      await d.open(state.route, { as, items, sections, sources, hold });
+      if (state.enter) await state.enter(d);
+      await d.settled(id);
+      for (const width of [390, 320, 760]) {
+        await page.setViewport({ width, height: 844, isMobile: true, hasTouch: true });
+        await page.evaluate(
+          () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+        );
+        for (const g of await gaps(page))
+          ok(false, at + id + ' ' + width + ': «' + g.a + '» «' + g.b + '» ' + g.gap + ' px');
+      }
+    } finally {
+      await ctx.close();
+    }
+  }
+}
+
 const CASES = [
   ['1 (new list from the card)', newListFromCard],
   ['2 (selection bar)', newListFromBar],
@@ -14690,7 +14743,8 @@ const CASES = [
   ['149 (the numbers of a shared list)', sharedNumbers],
   ['150 (the job bar)', jobBar],
   ['151 (touch by input)', touchByInput],
-  ['152 (docks and short windows)', docksInView]
+  ['152 (docks and short windows)', docksInView],
+  ['153 (gaps between controls)', controlGaps]
 ];
 
 /* `--only=<text>` keeps the cases whose label holds the text, as `golden.js` narrows its states. */

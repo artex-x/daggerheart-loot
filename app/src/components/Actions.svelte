@@ -18,7 +18,7 @@
   /* off `.card-acts` in style.css */
   .card-acts {
     display: flex;
-    gap: 6px;
+    gap: 8px;
     flex-wrap: wrap;
     align-items: center;
     margin-top: auto;

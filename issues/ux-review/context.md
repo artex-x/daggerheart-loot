@@ -55,6 +55,21 @@ State whether the project's usability standards must be raised.
   «Мои предметы» stand over the page head; Source Serif 4 is the static 600 package.
 - This host is slow (`check:fast` 25 min and more): from B2 CI runs the browser suites and writes the
   golden texts (`.claude/README.md`, "CI credit").
+- Owner, 2026-12-25: own items leave the «Списки» tabs ("I find it not very
+  intuitive that new items live under lists"; "looks better, let's reco4rd t
+  this way"). B3 does it: a fifth job, signed in only; phone bar label
+  «Предметы» / "Items" on one line; page title and desktop header «Мои
+  предметы» / "My items". Mock: `mocks/own-items-options.html`, option A.
+  This changes release 2 (four jobs, shared tabs) and departs from The Same
+  Label Rule for this one label (two lines took too much space). Home:
+  `docs/decisions/`, `FEATURES.md`, `ROUTES.md`, `DESIGN.md`, with the
+  contract fixture `docs/fixtures/urls/routes.json`.
+- Owner, 2026-12-25, later ("lgtm"; replaces the names in the item above): the
+  fifth job and the page are «Хоумбрю» / "Homebrew" everywhere (bar, desktop
+  header, title), so The Same Label Rule holds. The default source (items with
+  no source) is renamed «Без источника» / "No source"; check the stored name,
+  import and export before the change. Mock: the first figure of
+  `mocks/own-items-options.html`.
 - The mocks directory is untracked scratch: never `git add` it.
 - Task id `ux-review` (chosen by the orchestrator).
 

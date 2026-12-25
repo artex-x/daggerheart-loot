@@ -602,7 +602,7 @@
      Rule"); the primary takes the compact padding of «Ещё» (`MoreMenu`). */
   @media (max-width: 760px) {
     .headx {
-      gap: 4px;
+      gap: 8px;
     }
 
     .headx :global(.btn) {

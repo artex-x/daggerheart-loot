@@ -127,7 +127,7 @@
   --h-page-weight: 680;
   --h-page-spacing: -0.01em;
 
-  --gap-sm: 6px;
+  --gap-sm: 8px;
 
   /* The space above an empty plate: twice a chip row's gap, so the plate reads as the next
      block (DESIGN.md, "Empty state"). */

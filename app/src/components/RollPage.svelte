@@ -306,6 +306,12 @@
     justify-content: center;
   }
 
+  /* One column: the results line keeps 8 px under the dice and the roll button (DESIGN.md,
+     "The 8px Gap Rule"). */
+  .rp:not(.two) .reshead {
+    margin-top: 8px;
+  }
+
   .rp-set {
     margin-top: 16px;
   }
@@ -319,11 +325,11 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
     min-height: max(28px, var(--thumb));
     /* Up to 760 px 4 px part the line's 40 px buttons from the first card, so the two do
        not read as one block; the first screen holds it (DESIGN.md, "The First-Screen Rule"). */
-    margin: 0 0 4px;
+    margin: 0 0 8px;
   }
 
   .reshead h2 {

@@ -38,7 +38,7 @@
 <style>
   .sheetlinks {
     display: grid;
-    gap: 2px;
+    gap: 8px;
   }
 
   .cap {
