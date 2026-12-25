@@ -15,7 +15,11 @@
   two tabs; `/homebrew` at 900x720 is a new First-Screen exception (acceptance 15).
 - B2 budget at its first commit: configured first load 208.6 and total 368.1 kB (ceiling 370),
   unconfigured 204.5 and 307.9 kB. Fonts added 12 files; the asset cap is 180.
-- Gap fix 4ff8f686 (8 px between controls) and its follow-up: tighter insets on the 320 px search row and the pickrow, case 63 scrolls the fold button clear of the dock. CI not yet checked.
+- Gap fix 4ff8f686 (8 px between controls) and its follow-up: tighter insets on the 320 px search row and the pickrow, case 63 scrolls the fold button clear of the dock.
+- CI run 51763690218 (eefe9b50): `app/sweep 768` timed out once on the craft card page (30 s), passed
+  on the re-run of the job and in a local run of the whole 768 sweep (2026-12-25). The gate does not
+  count a browser re-run, so the owner approved one fresh full run. A second timeout there is a
+  defect to investigate, not a flake.
 
 ## Verification
 - CI green for 1af668a9 (run 51743387985); the release run on `main` is 51745926941.
