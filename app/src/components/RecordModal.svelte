@@ -221,6 +221,8 @@
       width: 100%;
       max-height: min(92dvh, 100%);
       padding: 0;
+      /* A keyboard focus stops above the sticky dock (WCAG 2.4.11). */
+      scroll-padding-bottom: var(--dock-h, 0px);
       background: var(--surface);
       border-width: 1px 0 0;
       border-radius: var(--r) var(--r) 0 0;

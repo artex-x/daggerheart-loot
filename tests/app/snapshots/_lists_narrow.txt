@@ -18,7 +18,7 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
       link "Мои предметы" [url=/homebrew]
     heading "Списки" [level=1]
     button "Ещё" [expanded=false haspopup=menu]
-    StaticText "Соберите находки в список и отправьте игрокам одной ссылкой. Спи..." [namelen=132 namehash=009b46cc]
+    StaticText "Соберите находки в список и отправьте игрокам ссылкой. Список хр..." [namelen=126 namehash=7fc51380]
     button "Войти"
   navigation "Разделы"
     link "Бросок" [url=/roll/std]

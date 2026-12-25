@@ -632,7 +632,8 @@ From 761px to 999px the rule is checked at 768x1024
 and 900x720 too, with one more exception: `/tables/*` in a 720px window starts at 291px,
 the pills' own row under the heading (The Head Order Rule), held to 294px (measured
 2026-11-07, when the supplements' tabs became the picker; it was 334px with their two lines;
-owner, 2026-11-05). A design aims at 240px and 270px, so a small face or
+owner, 2026-11-05); and `/homebrew` at 900x720 starts at 317px at most, because the two
+tabs of the lists job stand over the page (measured 2026-12-25). A design aims at 240px and 270px, so a small face or
 line-box difference does not fail the rule. The primary content is the first
 roll result on a roll page, the table on `/tables/*`, the item on `/i/` and
 `/h/`, the first result on `/search`, the first settings panel on `/account`,

@@ -734,6 +734,25 @@ describe('«Печать»', () => {
     app.stop();
   });
 
+  it('keeps one sign-in prompt: each press closes the other one', async () => {
+    const app = await started(fakeCloud(SEED));
+    const { container } = render(PickRow, { app, index: app.index!, it: record(app) });
+    const save = async (): Promise<void> => {
+      await userEvent.click(screen.getByRole('button', { name: t.moreMenu }));
+      await userEvent.click(await screen.findByRole('menuitem', { name: t.saveItem }));
+    };
+    await userEvent.click(printButton() as HTMLElement);
+    await save();
+    expect(screen.getByText(t.signInToSaveItem)).toBeInTheDocument();
+    expect(screen.queryByText(t.signInToPrint)).toBeNull();
+    await userEvent.click(printButton() as HTMLElement);
+    expect(screen.getByText(t.signInToPrint)).toBeInTheDocument();
+    expect(screen.queryByText(t.signInToSaveItem)).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: t.signIn }));
+    await expectNoA11yViolations(container);
+    app.stop();
+  });
+
   it('leads «Ещё» up to 760 px, and its prompt gives the focus back to «Ещё»', async () => {
     const app = await started(fakeCloud(SEED));
     app.band = 'narrow';

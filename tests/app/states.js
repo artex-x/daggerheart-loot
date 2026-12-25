@@ -7659,9 +7659,14 @@ function measureWide() {
   return {
     /* Not the dialog's card, which is centered in the window by design; and the form's panel,
        since the form sits inside the panel's padding. */
-    dossierL: [...document.querySelectorAll('.card.dossier')]
+    /* The record page's dossier is centered in the column (DESIGN.md, "The One Width
+       Rule"): each one's distance from the column's center. */
+    dossierOff: [...document.querySelectorAll('.card.dossier')]
       .filter((e) => !e.closest('dialog, .preview'))
-      .map((e) => e.getBoundingClientRect().left),
+      .map((e) => {
+        const r = e.getBoundingClientRect();
+        return r.left + r.width / 2 - (main.left + main.width / 2);
+      }),
     formL: [...document.querySelectorAll('.hbform')].map(
       (e) => e.parentElement.getBoundingClientRect().left
     ),
@@ -7822,8 +7827,12 @@ async function pageColumnOnWideWindows() {
         m.numbox.every((w) => w <= 480.5),
         where + 'the number box is wider than 480 px'
       );
-      /* Each of the three surfaces starts at the column's left edge, so none is centered. */
-      for (const key of ['dossierL', 'formL', 'accountL'])
+      ok(
+        m.dossierOff.every((x) => Math.abs(x) <= 1),
+        where + 'the dossier is off center: ' + JSON.stringify(m.dossierOff)
+      );
+      /* The form and the account start at the column's left edge, so neither is centered. */
+      for (const key of ['formL', 'accountL'])
         ok(
           m[key].every((x) => Math.abs(x - m.mainL) <= 1),
           where + key + ' is off the column edge: ' + JSON.stringify(m[key]) + ' vs ' + m.mainL
@@ -10267,12 +10276,7 @@ async function textMeasure() {
             if (!lead || !btn) return null;
             const range = document.createRange();
             range.selectNodeContents(lead);
-            const lines = [...range.getClientRects()];
-            /* A wrapped lead is balanced, so its lines end short of the box the button follows. */
-            const right =
-              new Set(lines.map((r) => Math.round(r.top))).size > 1
-                ? lead.getBoundingClientRect().right
-                : lines[0].right;
+            const right = Math.max(...[...range.getClientRects()].map((r) => r.right));
             return { gap: btn.getBoundingClientRect().left - right };
           });
           ok(
@@ -12383,7 +12387,7 @@ async function listFieldsAndInset() {
       for (const [sel, want] of [
         ['.lrow-meta input[data-qty]', 13],
         ['.lrow-meta input[data-gold]', 13],
-        ['.lrow-n', 12]
+        ['.lrow-n', 13]
       ]) {
         const got = await size(page, sel);
         ok(got === want, where + sel + ' is ' + got + ' px');
@@ -12800,7 +12804,7 @@ async function oneSignInPlate() {
   const TWO = '#/p/set-twocards';
   const LEADS = {
     '#/lists': {
-      ru: 'Соберите находки в список и отправьте игрокам одной ссылкой. Список хранится в аккаунте. Броски, таблицы и поиск работают без входа.',
+      ru: 'Соберите находки в список и отправьте игрокам ссылкой. Список хранится в аккаунте. Броски, таблицы и поиск работают без входа.',
       en: 'Collect finds in a list and send it to your players as one link. The list is kept in your account. Rolls, tables and search work without sign-in.'
     },
     [SHOP]: {
@@ -14181,8 +14185,11 @@ async function jobBar() {
         at + 'the menu covers the bar'
       );
       await page.click('[role="menu"] [role="menuitem"]');
-      if (await waitIn(page, () => !!document.querySelector('.toast.page:popover-open')))
-        ok(await toastEnds(), at + 'the toast covers the bar');
+      ok(
+        await waitIn(page, () => !!document.querySelector('.toast.page:popover-open')),
+        at + 'no toast'
+      );
+      ok(await toastEnds(), at + 'the toast covers the bar');
       await page.keyboard.press('Escape');
       await d.press('Выбрать');
       await page.evaluate(() => document.querySelector('[data-row] input')?.click());
@@ -14336,15 +14343,17 @@ async function touchByInput() {
   try {
     await d.open('#/lists', { as: 'gm1' });
     await d.settled(at);
-    const h = await page.evaluate(() => {
-      const probe = document.createElement('div');
-      probe.style.height = 'max(32px, var(--thumb))';
-      document.body.append(probe);
-      const got = probe.getBoundingClientRect().height;
-      probe.remove();
-      return got;
-    });
-    ok(h === 32, at + 'a mouse gives a small button of ' + h + ' px');
+    const got = await page.evaluate(() =>
+      [...document.querySelectorAll('main .btn.sm')].map((b) => ({
+        name: b.textContent.trim(),
+        cls: b.parentElement.className,
+        h: b.getBoundingClientRect().height
+      }))
+    );
+    ok(
+      got.some((b) => b.h === 32),
+      at + 'a mouse gives no small button of 32 px - ' + JSON.stringify(got)
+    );
   } finally {
     await ctx.close();
   }
@@ -14423,6 +14432,23 @@ async function docksInView() {
         await d.settled(where);
         await openRecordDialog(page, 'q1');
         check(await read('dialog[open]'), 'the dialog: ');
+        if (width === 360 || height === 360) {
+          const under = [];
+          for (let i = 0; i < 30; i++) {
+            await page.keyboard.press('Tab');
+            const hit = await page.evaluate(() => {
+              const el = document.activeElement;
+              const dock = document.querySelector('dialog[open] .cardpick');
+              if (!el.closest('dialog[open]') || dock.contains(el)) return null;
+              const top = el.getBoundingClientRect().top;
+              return top >= dock.getBoundingClientRect().top
+                ? { name: el.textContent.trim(), top }
+                : null;
+            });
+            if (hit) under.push(hit);
+          }
+          ok(!under.length, where + 'a focus lands under the dock - ' + JSON.stringify(under));
+        }
       } finally {
         await ctx.close();
       }

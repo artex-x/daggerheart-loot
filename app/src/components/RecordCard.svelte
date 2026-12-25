@@ -1236,10 +1236,10 @@
       width: auto;
     }
 
-    /* The dock's controls sit inside the `scroll-padding-bottom` band of `tokens.css`: the
-       negative margin cancels it, so a focus does not scroll the page. */
+    /* The dock's controls sit inside the `scroll-padding-bottom` band of the page or of the
+       record dialog: the negative margin cancels it, so a focus does not scroll. */
     .card.dossier .cardpick :global(:is(a, button)) {
-      scroll-margin-bottom: calc(-1 * var(--pdock-h, 0px));
+      scroll-margin-bottom: calc(-1 * var(--dock-h, var(--pdock-h, 0px)));
     }
   }
 

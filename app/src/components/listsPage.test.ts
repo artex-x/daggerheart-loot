@@ -476,7 +476,7 @@ describe('with sign-in configured', () => {
     expect(container.querySelector('.empty .glyph svg')).not.toBeNull();
     expect(
       screen.getByText(
-        'Соберите находки в список и отправьте игрокам одной ссылкой. Список хранится в аккаунте. Броски, таблицы и поиск работают без входа.'
+        'Соберите находки в список и отправьте игрокам ссылкой. Список хранится в аккаунте. Броски, таблицы и поиск работают без входа.'
       )
     ).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Новый список' })).toBeNull();

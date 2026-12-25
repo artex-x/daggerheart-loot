@@ -1030,7 +1030,7 @@ address kept, and no add-to-list control is drawn.
   sign-out before the action finishes.
 - **The index**: the heading «Списки» / "Lists" (the job's and the tab's name).
   Signed out, one sign-in plate says what a list is for: «Соберите находки в список и
-  отправьте игрокам одной ссылкой. Список хранится в аккаунте. Броски, таблицы и поиск
+  отправьте игрокам ссылкой. Список хранится в аккаунте. Броски, таблицы и поиск
   работают без входа.» / "Collect finds in a list and send it to your players as one link.
   The list is kept in your account. Rolls, tables and search work without sign-in.".
   Signed in, the head with

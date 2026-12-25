@@ -205,6 +205,7 @@
       grid-template-columns: auto minmax(0, 1fr);
       grid-template-areas: 'all clear' 'summ summ' 'acts acts' 'below below';
       row-gap: 4px;
+      padding-block: 9px;
     }
 
     .selclear {

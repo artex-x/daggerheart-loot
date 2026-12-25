@@ -65,13 +65,14 @@
 
   function pressPrint(): void {
     const target = app.printTarget;
-    if (target === 'prompt') printAsking = !printAsking;
+    /* One sign-in prompt at a time: two do not fit in the fixed dock of a phone. */
+    if (target === 'prompt') [printAsking, asking] = [!printAsking, false];
     else if (target === 'cloud') void app.print([it.id]);
   }
 
   function press(): void {
     const target = app.newListTarget;
-    if (target === 'prompt') asking = !asking;
+    if (target === 'prompt') [asking, printAsking] = [!asking, false];
     else if (target === 'cloud') void app.saveItem(it);
   }
 

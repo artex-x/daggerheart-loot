@@ -3,11 +3,11 @@
 
 ## Status
 - Task status: in_progress
-- Last agent: implementer (B2 second commit, 2026-12-25)
+- Last agent: implementer (B2 review remediation, 2026-12-25)
 - NEEDS_HUMAN_CONFIRMATION: no (the owner approved Q1-Q20, 2026-12-24)
 - Branch: `claude/ux-review`
 - Base / starting commit: 8df5e7ea (the merge of main after release 1)
-- Pushed: yes; wait for the CI run of the second B2 commit
+- Pushed: yes; wait for the CI run of the remediation commit
 
 ## Completed
 - Batch name/id: B2 - Foundation, navigation, record and docks (steps 1-16; step 17 and the goldens
@@ -41,7 +41,12 @@
 - Gates: the first CI run of B2 is expected red: the goldens hold the old navigation
 
 ## Next batch (implement-ready)
-- Name: the review of B2, after a green CI run of the tip
+- Name: the release squash of B2, after a green CI run of the tip
+- Remediation (`reviews/B2.md`): blocker 1, risks 1-2 and nits 1-4 fixed; risks 3-4 go to the B3
+  refresh. Run 51735269042 was red in cases 101 (the test now reads a centered dossier, as planned),
+  127 (13 px is the smallest step) and 129 (the phone selection bar's padding is 9 px, was 10)
+- Acceptance 15 departs: `/homebrew` at 900x720 is a new First-Screen exception (`DESIGN.md`)
+- Verified locally: state cases 101, 111, 127, 129, 150, 151, 152; golden `#/lists`; `check:fast`
 - Second commit of B2: the goldens from run 51719391010 (each diff group has a planned cause: the
   fourth job, «Списки», the tabs, the stat pairs, the dock wrapper, «Печать» under «Ещё», the lead),
   the README pictures, and the red cases 65, 74, 77, 83, 89, 91, 94, 95, 96, 98, 100, 111, 112, 126,
@@ -50,9 +55,7 @@
   screen token changed the printed card); tile badge tracking 0.03em; stat column gap 12px (was 16);
   `.pickrow` side inset 2px up to 340px
 - Test expectations changed with a cause: 44 px picker; 65 limit 1070; homebrew at 900x720 starts at
-  317 at most; half a pixel of tolerance in case 83; a wrapped sign-in lead is measured by its box
-- Open for the review: at 1180 and 1920 px RU the sign-in lead on `/lists` wraps (balanced), so
-  «Войти» stands about 200 px right of the last glyph
+  317 at most; half a pixel of tolerance in case 83
 - Verified locally: each listed state case alone, `app/print`, `check:fast`. Not run: the golden
   shards, `app/contracts`, `app/typo`, `app/hues`, the sweeps, e2e (CI)
 - After the release: B3 needs a planner refresh (outline in `plan.md`)
@@ -77,4 +80,4 @@
 - Durable items written to their homes this batch (file, section): four `docs/decisions/` files of
   2026-12-25 with four pointers; `DESIGN.md`, `FEATURES.md`, `ROUTES.md`, `STATE.md`, `CONTRACTS.md`,
   `META.md`, `COVERAGE.md`, `PRODUCT.md`, `docs/artwork.md`, `.claude/README.md` (budget)
-- Previous sha: d417efb3
+- Previous sha: 91f306a3

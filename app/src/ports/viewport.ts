@@ -1,5 +1,5 @@
-/* The layout band, the large step and the short window. DESIGN.md, "The Two Breakpoints Rule", gives the
- * three widths. A port because jsdom has no `matchMedia`. */
+/* The layout band, the large step and the short window. DESIGN.md, "The Two Breakpoints
+ * Rule", gives the three widths. A port because jsdom has no `matchMedia`. */
 
 import type { Band, ViewportPort } from './types.js';
 
