@@ -3491,6 +3491,10 @@ async function relationFolds() {
       at + w + 'q1 does not draw 7 rungs closed - ' + String(await d.count('.steps .step'))
     );
     const closed = await page.evaluate(() => document.querySelector('.steps')?.offsetHeight);
+    /* At 360 the fixed dock covers the fold button at scroll 0: the press needs it clear. */
+    await page.evaluate(() =>
+      document.querySelector('.steps .btn.bare')?.scrollIntoView({ block: 'center' })
+    );
     await d.press('и ещё 12');
     const open = await page.evaluate(
       (foldSrc, boxSrc) => {

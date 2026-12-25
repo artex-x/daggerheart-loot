@@ -1033,7 +1033,7 @@
 
   /* The picker is the page's only visible name here: the switch gives it the width. */
   :global(.pickrow .seg.small button) {
-    padding-inline: 6px;
+    padding-inline: 4px;
   }
 
   /* The search row: the search first, «Выбрать» last, every control at one height. */

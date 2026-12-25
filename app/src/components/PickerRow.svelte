@@ -37,6 +37,7 @@
 
   .pickrow :global(.morewrap .btn.sm) {
     height: max(40px, var(--thumb));
+    padding-inline: 4px;
   }
 
   /* Up to 600 px the 42 px switch track of the tables takes its 2 px from this margin

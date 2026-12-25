@@ -492,7 +492,7 @@
 
     .searchrow :global(.btn.sm),
     .searchrow :global(button.selmode) {
-      padding: 0 6px;
+      padding: 0 5px;
     }
 
     .searchrow .grow {

@@ -15,6 +15,7 @@
   two tabs; `/homebrew` at 900x720 is a new First-Screen exception (acceptance 15).
 - B2 budget at its first commit: configured first load 208.6 and total 368.1 kB (ceiling 370),
   unconfigured 204.5 and 307.9 kB. Fonts added 12 files; the asset cap is 180.
+- Gap fix 4ff8f686 (8 px between controls) and its follow-up: tighter insets on the 320 px search row and the pickrow, case 63 scrolls the fold button clear of the dock. CI not yet checked.
 
 ## Verification
 - CI green for 1af668a9 (run 51743387985); the release run on `main` is 51745926941.
@@ -24,6 +25,8 @@
 - Name: B3 - Roll, lists, tables and the standards (outline in `plan.md`)
 - Step 1: planner refresh. It settles B2-r3 (the configured total has about 1.9 kB left) and B2-r4
   (the dock in short windows wider than 760 px, for example 844x390).
+- The refresh also places: own items as a fifth job (`context.md`, 2026-12-25; it changes a public
+  contract fixture, so a plan review is due).
 - Then B3, its review, the second two-agent review (`context.md`), the last release and the closeout.
 - Agent ages are unknown: each resume is a spawn.
 
