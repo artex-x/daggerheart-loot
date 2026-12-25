@@ -660,7 +660,7 @@
   }
 
   /* The thumb target by its padded box; the lead line keeps its height. */
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: 600px), screen and (pointer: coarse) {
     .shhead :global(.page-sub .btn) {
       min-height: var(--thumb);
       min-width: var(--thumb);

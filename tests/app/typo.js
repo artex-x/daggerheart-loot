@@ -1,7 +1,7 @@
 /* Typography, measured against the built app rather than the live one -
- * ported from tests/typo.js. Two faces are allowed - the interface one and
- * the monospace one for numbers - and sizes have to come from an agreed
- * scale, the same rule the live-app suite enforced.
+ * ported from tests/typo.js. Three faces are allowed - the interface one, the
+ * monospace one for numbers, and the serif for headings and record names - and sizes
+ * have to come from an agreed scale, which follows the browser's text size.
  *
  * Five grips reach the parts that only exist after a click on the live app -
  * `[data-act="fOpen"]`, `.cardpick [data-act="menu"]`, `.helpbtn`,
@@ -22,12 +22,17 @@
  * of quietly skipping it. */
 const { fresh, reporter, closeBrowser } = require('./lib.js');
 
-/* The family the self-hosted package declares (DESIGN.md, "The Local Font Rule"). */
+/* The families the self-hosted packages declare (DESIGN.md, "The Local Font Rule"). */
 const UI = 'Source Sans 3 Variable';
+const SERIF = 'Source Serif 4';
+/* Where the serif draws, and nowhere else. */
+const SERIF_IN = 'h1, h1 *, .card-name, .card-name *, .tsec-head h2, .titleinput';
 const MONO = 'ui-monospace';
-/* The ten steps, largest first: the nine of tokens.css and the numeral 19
-   (DESIGN.md, "The Ten Steps Rule"). */
-const SCALE = [23, 20, 19, 18, 16, 15, 14, 13, 12, 11.5];
+/* The steps of tokens.css, largest first, with the numeral 19 (DESIGN.md, "The Type Steps
+   Rule"). */
+const SCALE = [28, 23, 20, 19, 18, 16, 15, 14, 13];
+/* The pages measured again with the browser's text size at 24 px. */
+const LARGE_TEXT = ['#/roll/std', '#/tables/eq_weapon', '#/i/q1', '#/lists'];
 
 /* The subset each language needs first: the face whose unicode-range holds
    this range must have loaded on a page in that language. */
@@ -226,6 +231,41 @@ function cutsOf(page) {
   );
 }
 
+/** Returns the families and the sizes outside the rules at a root size of `root` px. */
+function badType(page, root) {
+  return page.evaluate(
+    ({ UI, MONO, SERIF, SERIF_IN, SCALE, root }) => {
+      const out = { fam: [], size: [] };
+      const allowed = SCALE.map((s) => (s * root) / 16);
+      document.querySelectorAll('body *').forEach((e) => {
+        const box = e.getBoundingClientRect();
+        if (!box.width || !box.height) return;
+        const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+        const field = /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.tagName);
+        if (!own && !field) return;
+        if (e.type === 'checkbox' || e.type === 'radio') return;
+        const c = getComputedStyle(e);
+        /* A heading that is read, not drawn. */
+        if (c.clipPath === 'inset(50%)') return;
+        const fam = c.fontFamily.split(',')[0].replace(/["']/g, '');
+        const name =
+          e.tagName.toLowerCase() +
+          (typeof e.className === 'string' && e.className
+            ? '.' + e.className.trim().split(/\s+/)[0]
+            : '');
+        /* The serif names a heading or a record; a name in the UI face is as wrong. */
+        const want = e.matches(SERIF_IN) ? [SERIF] : [UI, MONO];
+        if (!want.includes(fam)) out.fam.push(name + ' → ' + fam);
+        const size = parseFloat(c.fontSize);
+        if (!allowed.some((s) => Math.abs(s - size) < 0.06))
+          out.size.push(name + ' → ' + c.fontSize);
+      });
+      return out;
+    },
+    { UI, MONO, SERIF, SERIF_IN, SCALE, root }
+  );
+}
+
 /** Returns the icon's vertical center against its label's first line box, for
  *  each button with an icon in the group of that accessible name. */
 async function iconCentres(page, groupName) {
@@ -290,58 +330,45 @@ async function iconCentres(page, groupName) {
         ok(found[grip], where + ': expected control not found — ' + grip);
       }
 
-      const bad = await page.evaluate(
-        ({ UI, MONO, SCALE }) => {
-          const out = { fam: [], size: [] };
-          document.querySelectorAll('body *').forEach((e) => {
-            const box = e.getBoundingClientRect();
-            if (!box.width || !box.height) return;
-            const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
-            const field = /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.tagName);
-            if (!own && !field) return;
-            if (e.type === 'checkbox' || e.type === 'radio') return;
-            const c = getComputedStyle(e);
-            const fam = c.fontFamily.split(',')[0].replace(/["']/g, '');
-            const name =
-              e.tagName.toLowerCase() +
-              (typeof e.className === 'string' && e.className
-                ? '.' + e.className.trim().split(/\s+/)[0]
-                : '');
-            if (fam !== UI && fam !== MONO) out.fam.push(name + ' → ' + fam);
-            if (SCALE.indexOf(Math.round(parseFloat(c.fontSize) * 10) / 10) < 0)
-              out.size.push(name + ' → ' + c.fontSize);
-          });
-          return out;
-        },
-        { UI, MONO, SCALE }
-      );
+      const bad = await badType(page, 16);
 
       if (hash === PAGES[0]) {
         const [lo, hi] = FACE_RANGE[lang];
-        const face = await page.evaluate(
-          async (lo, hi) => {
-            await document.fonts.ready;
-            /* Chrome writes a range without leading zeros (`U+400-45F`). */
-            const holds = (u) =>
-              u.split(/,\s*/).some((r) => {
-                const [a, b] = r.replace(/^U\+/i, '').split('-');
-                return parseInt(a, 16) <= lo && parseInt(b ?? a, 16) >= hi;
-              });
-            const f = [...document.fonts].find(
-              (x) =>
-                x.family.replace(/["']/g, '') === 'Source Sans 3 Variable' &&
-                x.style === 'normal' &&
-                holds(x.unicodeRange)
-            );
-            return f ? f.status : 'absent';
-          },
-          lo,
-          hi
-        );
-        ok(
-          face === 'loaded',
-          where + ': the face for U+' + lo.toString(16) + '-' + hi.toString(16) + ' is ' + face
-        );
+        for (const family of [UI, SERIF]) {
+          const face = await page.evaluate(
+            async (lo, hi, family) => {
+              await document.fonts.ready;
+              /* Chrome writes a range without leading zeros (`U+400-45F`). */
+              const holds = (u) =>
+                u.split(/,\s*/).some((r) => {
+                  const [a, b] = r.replace(/^U\+/i, '').split('-');
+                  return parseInt(a, 16) <= lo && parseInt(b ?? a, 16) >= hi;
+                });
+              const f = [...document.fonts].find(
+                (x) =>
+                  x.family.replace(/["']/g, '') === family &&
+                  x.style === 'normal' &&
+                  holds(x.unicodeRange)
+              );
+              return f ? f.status : 'absent';
+            },
+            lo,
+            hi,
+            family
+          );
+          ok(
+            face === 'loaded',
+            where +
+              ': ' +
+              family +
+              ' for U+' +
+              lo.toString(16) +
+              '-' +
+              hi.toString(16) +
+              ' is ' +
+              face
+          );
+        }
       }
 
       const cut = await cutsOf(page);
@@ -411,11 +438,59 @@ async function iconCentres(page, groupName) {
     }
   }
 
+  /* The browser's text size: each step grows with the root, no page scrolls sideways and no
+     control or whole message is cut. */
+  for (const lang of ['ru', 'en']) {
+    for (const width of [360, 1180]) {
+      const { ctx, page, d } = await fresh({ width, height: 900, lang });
+      for (const hash of LARGE_TEXT) {
+        await d.open(hash, { as: 'gm1' });
+        await page.evaluate(() => {
+          document.documentElement.style.fontSize = '24px';
+        });
+        await new Promise((r) => setTimeout(r, 300));
+        const where = hash + ' ' + lang + ' ' + width + ' at a root size of 24 px';
+        const got = await page.evaluate(() => {
+          const wide = document.documentElement.clientWidth;
+          return {
+            over: document.documentElement.scrollWidth - wide,
+            cut: [...document.querySelectorAll('button, a[href], input, select')]
+              .filter((e) => {
+                const r = e.getBoundingClientRect();
+                const c = getComputedStyle(e);
+                if (r.width < 2 || c.clipPath === 'inset(50%)' || c.position === 'absolute')
+                  return false;
+                return (
+                  r.right > wide + 1 ||
+                  (/^(BUTTON|A)$/.test(e.tagName) &&
+                    c.overflow !== 'visible' &&
+                    e.scrollWidth > e.clientWidth + 1)
+                );
+              })
+              .map(
+                (e) => e.tagName + '.' + e.className + ' ' + e.textContent.trim().slice(0, 24)
+              )
+          };
+        });
+        ok(got.over <= 0, where + ': a sideways scroll of ' + got.over + ' px');
+        ok(!got.cut.length, where + ': a cut control - ' + got.cut.slice(0, 4).join(' | '));
+        const cut = await cutsOf(page);
+        ok(!cut.length, where + ': a whole message is cut - ' + cut.slice(0, 3).join(', '));
+        const bad = await badType(page, 24);
+        ok(
+          !bad.size.length,
+          where + ': size outside the scale — ' + bad.size.slice(0, 3).join(', ')
+        );
+      }
+      await ctx.close();
+    }
+  }
+
   await closeBrowser();
   console.log(
     rep.failed
       ? '\n' + rep.failed + ' FAILED'
-      : '\ntypography (dist-test/): the self-hosted face, two fonts and ten steps across every page'
+      : '\ntypography (dist-test/): the self-hosted faces, three fonts and one scale across every page'
   );
   process.exit(rep.failed ? 1 : 0);
 })();

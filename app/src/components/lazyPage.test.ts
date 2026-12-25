@@ -65,7 +65,7 @@ describe('a page of its own chunk', () => {
       release = r;
     });
     const { container } = open('#/lists');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Мои списки');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Списки');
     expect(screen.getByText('Загружаем...')).toHaveAttribute('role', 'status');
     expect(container.querySelector('[data-drawing]')).not.toBeNull();
     await expectNoA11yViolations(container);
@@ -74,7 +74,7 @@ describe('a page of its own chunk', () => {
       expect(container.querySelector('[data-drawing]')).toBeNull();
     }, slow);
     expect(screen.queryByText('Загружаем...')).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Мои списки');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Списки');
   });
 
   it('says the failed load, and «Повторить» loads the page', async () => {
@@ -82,7 +82,7 @@ describe('a page of its own chunk', () => {
     const { container } = open('#/lists');
     expect(await screen.findByText(FAILED)).toHaveAttribute('role', 'alert');
     expect(container.querySelector('[data-drawing]')).toBeNull();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Мои списки');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Списки');
     await expectNoA11yViolations(container);
     await userEvent.click(screen.getByRole('button', { name: 'EN' }));
     expect(screen.getByText('Could not load the page.')).toBeInTheDocument();
@@ -91,7 +91,7 @@ describe('a page of its own chunk', () => {
       expect(screen.queryByText('Could not load the page.')).not.toBeInTheDocument();
       expect(container.querySelector('[data-drawing]')).toBeNull();
     }, slow);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('My lists');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Lists');
   });
 
   it('says a new version after the second failure, and its button reloads', async () => {

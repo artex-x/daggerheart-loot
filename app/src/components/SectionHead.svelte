@@ -38,8 +38,9 @@
 
   .lbl {
     margin: 0;
+    font-family: var(--display);
     font-size: var(--t-body);
-    font-weight: 650;
+    font-weight: var(--display-weight);
     color: var(--txt);
   }
 

@@ -267,7 +267,7 @@
     scroll-margin-top: var(--anchor-gap);
   }
 
-  @media (max-width: 600px) {
+  @media screen and (max-width: 600px), screen and (pointer: coarse) {
     .selbox {
       width: max(38px, var(--thumb));
     }
@@ -437,6 +437,11 @@
 
   .tile-b {
     padding: 9px 10px 11px;
+  }
+
+  /* A long word breaks at a large text size, or the tile cuts it. */
+  .tile-b {
+    overflow-wrap: anywhere;
   }
 
   .tile-b b {

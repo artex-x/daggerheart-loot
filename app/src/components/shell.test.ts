@@ -377,10 +377,54 @@ describe('the header on a scroll up to 760 px', () => {
   it('keeps the hidden header in the tree with its controls', async () => {
     const { container, top } = await narrow();
     expect(top).toHaveClass('away');
-    expect(
-      within(top as HTMLElement).getByRole('navigation', { name: 'Разделы' })
-    ).toBeVisible();
+    expect(within(top as HTMLElement).getByRole('button', { name: 'EN' })).toBeVisible();
     await expectNoA11yViolations(container);
+  });
+
+  it('leaves in a short window at any width, and the job bar with it on a narrow one', async () => {
+    const wide = fakeViewport('wide');
+    const page = await narrow({ viewport: wide });
+    expect(page.top).not.toHaveClass('away');
+    wide.set('wide', false, true);
+    await tick();
+    page.scroll.quiet();
+    await down(page.scroll);
+    expect(page.top).toHaveClass('away');
+    wide.set('narrow', false, true);
+    await tick();
+    const bar = page.container.querySelector('nav.tabs');
+    expect(bar).toHaveClass('bar');
+    expect(bar).not.toHaveClass('away');
+    page.scroll.quiet();
+    await down(page.scroll);
+    expect(bar).toHaveClass('away');
+  });
+
+  it('keeps the job bar on a scroll down in a taller window', async () => {
+    const { container, top } = await narrow();
+    expect(top).toHaveClass('away');
+    expect(container.querySelector('nav.tabs')).not.toHaveClass('away');
+  });
+
+  it('draws one job list, in the header from 761 px and after the page below, and keeps the focus', async () => {
+    const { container, viewport, top } = await narrow();
+    const lists = (): NodeListOf<HTMLElement> => container.querySelectorAll('nav.tabs');
+    const job = (): HTMLElement =>
+      lists()[0]?.querySelector('[data-job="search"]') as HTMLElement;
+    expect(lists()).toHaveLength(1);
+    expect(top.contains(lists()[0] as Node)).toBe(false);
+    job().focus();
+    viewport.set('wide');
+    await waitFor(() => {
+      expect(top.contains(lists()[0] as Node)).toBe(true);
+      expect(job()).toHaveFocus();
+    });
+    expect(lists()).toHaveLength(1);
+    viewport.set('narrow');
+    await waitFor(() => {
+      expect(job()).toHaveFocus();
+    });
+    expect(lists()[0]).toHaveClass('bar');
   });
 });
 
@@ -1252,7 +1296,7 @@ describe('the unread requests count in the tab title', () => {
       env: fakeEnv({ router, data: fakeData(LOOT), cloud: two() })
     });
     await waitFor(() => {
-      expect(document.title).toBe('(2) Мои списки - Генератор лута Daggerheart');
+      expect(document.title).toBe('(2) Списки - Генератор лута Daggerheart');
     });
     await expectNoA11yViolations(container);
     router.navigate('#/lists/' + uuid(101));
@@ -1291,7 +1335,7 @@ describe('the unread requests count in the tab title', () => {
     await waitFor(() => {
       expect(container.querySelector('main')?.dataset['requests']).toBe('ready');
     });
-    expect(document.title).toBe('Мои списки - Генератор лута Daggerheart');
+    expect(document.title).toBe('Списки - Генератор лута Daggerheart');
   });
 });
 
@@ -1429,20 +1473,19 @@ describe('the account control', () => {
   );
 
   it.each([
-    '#/account',
     '#/lists',
     '#/lists/' + uuid(101),
     '#/homebrew',
     '#/homebrew/sets',
     '#/homebrew/new',
     '#/homebrew/hb_emberaxeaaaaaaaa'
-  ])('rings the control on the account page %s and lights no job', async (hash) => {
+  ])('leaves the ring off on %s, where the lists job is lit', async (hash) => {
     render(App, { env: at(hash, { cloud: fakeCloud(SEED, 'gm1') }) });
     const button = await screen.findByRole('button', { name: 'Аккаунт: gm1@example.test' });
-    expect(button).toHaveClass('on');
+    expect(button).not.toHaveClass('on');
     expect(
       screen.getByRole('navigation', { name: 'Разделы' }).querySelector('[aria-current]')
-    ).toBeNull();
+    ).toHaveAttribute('data-job', 'lists');
   });
 
   it.each(['#/i/ci1', '#/roll/std'])('leaves the ring off on %s', async (hash) => {
@@ -1451,9 +1494,11 @@ describe('the account control', () => {
     expect(button).not.toHaveClass('on');
   });
 
-  it('rings the signed-out control on the lists page', async () => {
-    render(App, { env: at('#/lists', { cloud: fakeCloud(SEED) }) });
-    expect(await screen.findByRole('link', { name: 'Войти' })).toHaveClass('on');
+  it('rings the control on the account page', async () => {
+    render(App, { env: at('#/account', { cloud: fakeCloud(SEED, 'gm1') }) });
+    expect(
+      await screen.findByRole('button', { name: 'Аккаунт: gm1@example.test' })
+    ).toHaveClass('on');
   });
 
   it('keeps «Войти» as visible text, not a hidden name', async () => {
@@ -1480,36 +1525,41 @@ describe('the account control', () => {
   });
 });
 
-describe('the three jobs and the lists in every build', () => {
+describe('the jobs and the lists in every build', () => {
   const tabLinks = (): string[] =>
     [...screen.getByRole('navigation', { name: 'Разделы' }).querySelectorAll('a')].map(
       (a) => a.getAttribute('href') ?? ''
     );
 
-  it('draws three jobs and no Lists job signed out, signed in and with no sign-in', async () => {
+  it('draws the lists job signed out and signed in, and three jobs with no sign-in', async () => {
     for (const cloud of [fakeCloud(SEED), fakeCloud(SEED, 'gm1'), null]) {
       render(App, { env: at('#/roll/std', { cloud }) });
       await waitFor(() => {
-        expect(tabLinks()).toEqual(['/roll/std', '/tables', '/search']);
+        expect(tabLinks()).toEqual([
+          '/roll/std',
+          '/tables',
+          '/search',
+          ...(cloud ? ['/lists'] : [])
+        ]);
       });
       cleanup();
     }
   });
 
-  it('titles #/lists «Мои списки» and "My lists"', async () => {
+  it('titles #/lists «Списки» and "Lists"', async () => {
     render(App, { env: at('#/lists', { cloud: fakeCloud(SEED) }) });
-    expect(document.title).toBe('Мои списки - Генератор лута Daggerheart');
+    expect(document.title).toBe('Списки - Генератор лута Daggerheart');
     await userEvent.click(screen.getByRole('button', { name: 'EN' }));
-    expect(document.title).toBe('My lists - Daggerheart Loot Generator');
+    expect(document.title).toBe('Lists - Daggerheart Loot Generator');
   });
 
-  it('titles a signed-out account list address «Мои списки» and "My lists"', async () => {
+  it('titles a signed-out account list address «Списки» and "Lists"', async () => {
     render(App, { env: at('#/lists/' + uuid(101), { cloud: fakeCloud(SEED) }) });
     await waitFor(() => {
-      expect(document.title).toBe('Мои списки - Генератор лута Daggerheart');
+      expect(document.title).toBe('Списки - Генератор лута Daggerheart');
     });
     await userEvent.click(screen.getByRole('button', { name: 'EN' }));
-    expect(document.title).toBe('My lists - Daggerheart Loot Generator');
+    expect(document.title).toBe('Lists - Daggerheart Loot Generator');
   });
 
   it('keeps the plain title of an account list address while the session is unknown', async () => {

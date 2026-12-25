@@ -445,10 +445,4 @@
     border-color: var(--gold);
     outline-offset: 0;
   }
-
-  @media (max-width: 600px) {
-    select {
-      height: 44px;
-    }
-  }
 </style>

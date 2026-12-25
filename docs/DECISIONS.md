@@ -14,6 +14,10 @@ deleted.
 
 ## Index
 
+- 2026-12-25 - [Lists is the fourth job, and a phone has a bottom bar](decisions/2026-12-25-lists-is-the-fourth-job-and-a-phone-has-a-bottom-bar.md)
+- 2026-12-25 - [One rule serves a window of 480 px of height or less](decisions/2026-12-25-one-rule-serves-a-window-of-480-px-of-height-or-less.md)
+- 2026-12-25 - [The page is darker, and headings and record names draw in Source Serif 4](decisions/2026-12-25-the-page-is-darker-and-names-draw-in-source-serif-4.md)
+- 2026-12-25 - [The touch size follows the input, and text is 13 px or more, in rem](decisions/2026-12-25-the-touch-size-follows-the-input-and-text-is-13-px-or-more.md)
 - 2026-12-24 - [A production restore deletes again the accounts deleted since the backup](decisions/2026-12-24-a-production-restore-deletes-again-the-accounts-deleted-since.md)
 - 2026-12-24 - [A search and a roll stay in tab memory until a reload](decisions/2026-12-24-a-search-and-a-roll-stay-in-tab-memory-until-a-reload.md)
 - 2026-12-24 - [Back closes the top dialog through one history entry](decisions/2026-12-24-back-closes-the-top-dialog-through-one-history-entry.md)
@@ -260,7 +264,7 @@ deleted.
 - 2026-09-26 - [An import is one `import_lists()` transaction: every list or none](decisions/2026-09-26-an-import-is-one-import-lists-transaction.md)
 - 2026-09-26 - [An over-stock request is refused whole; Apply available clamps; zero removes](decisions/2026-09-26-an-over-stock-request-is-refused-whole-apply.md)
 - 2026-09-26 - [Browser lists are read-only while the move is due](decisions/2026-09-26-browser-lists-are-read-only-while-the-move-is-due.md) - superseded
-- 2026-09-26 - [Homebrew is reached from the account menu, not from a tab](decisions/2026-09-26-homebrew-is-reached-from-the-account-menu.md)
+- 2026-09-26 - [Homebrew is reached from the account menu, not from a tab](decisions/2026-09-26-homebrew-is-reached-from-the-account-menu.md) - superseded in part
 - 2026-09-26 - [Import validation is the client's; the count limits are the database's](decisions/2026-09-26-import-validation-is-the-clients-count-limits-the-databases.md) - superseded in part
 - 2026-09-26 - [Production restore is an owner-run command gated by a same-backup drill](decisions/2026-09-26-production-restore-is-an-owner-run-command-gated.md)
 - 2026-09-26 - [Purchase requests are written only by a bounded function any link holder calls](decisions/2026-09-26-purchase-requests-are-written-only-by-a-bounded.md)

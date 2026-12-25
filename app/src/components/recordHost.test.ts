@@ -94,7 +94,7 @@ describe('the record modal of a page', () => {
     expect(first).toHaveTextContent('Закрыть');
     expect(document.activeElement).toBe(first);
     expect(
-      dialog.querySelector('.card.dossier .card-body > .cardpick:last-child')
+      dialog.querySelector('.card.dossier > .card-body + .cardpick:last-child')
     ).not.toBeNull();
     await expectNoA11yViolations(view.container);
   });

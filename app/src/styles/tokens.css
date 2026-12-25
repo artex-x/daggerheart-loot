@@ -5,35 +5,36 @@
  * is the point: it makes "these two are the same color on purpose" visible,
  * and it makes changing them one edit.
  *
- * The palette is the live site's, carried across unchanged. The contrast
- * numbers in the comments were measured, not guessed, and are the reason two of
- * these values are what they are. */
+ * The contrast numbers in the comments are calculated (WCAG 2.2), and are the reason
+ * some of these values are what they are. */
 
 :root {
   color-scheme: dark;
 
-  --bg: #0e0c15;
+  --bg: #0b0a10;
   --bg2: #14111d;
-  --surface: #1a1626;
-  --surface2: #221d31;
-  --line: #312a45;
+  --surface: #1b1727;
+  --surface2: #272139;
+  --line: #3a3353;
   --line2: #3f3758;
-  /* The boundary of a field, 3.08:1 on `--surface2` (WCAG 1.4.11). */
-  --field-line: #6e6690;
+  /* The boundary of a field, 3.61:1 on `--surface2` (WCAG 1.4.11). */
+  --field-line: #7d75a0;
 
   --txt: #ece8f6;
   /* Prose a step under Chalk: a description, a help panel, the markup preview. */
   --txt-soft: #cfc8e0;
-  --muted: #9b93b3;
-  /* 4.93:1 on a panel, 5.41:1 on the page background. The #736b8c this
-     replaced was 3.89:1, and it carried every section label, placeholder and
-     empty state - which is exactly the text someone reads when already lost. */
-  --muted2: #8a83a3;
+  /* Secondary text: 7.01:1 on `--surface2`, 7.97:1 on `--surface`, 8.97:1 on the page. */
+  --muted: #b2abc8;
+  /* Captions: 5.30:1 on `--surface2`, 6.02:1 on `--surface`, 6.78:1 on the page. It
+     carries every section label, placeholder and empty state. */
+  --muted2: #9b93b3;
 
   --gold: #d8ab5e;
   --gold-soft: #f0d091;
   --hope: #e9b949;
   --fear: #8a72d6;
+  /* The fear hue as text: 4.97:1 on `--surface2`, where `--fear` is 4.01:1. */
+  --fear-text: #9a85dd;
   /* `--gold` as an `r g b` triple, for the handful of places that need it at
      an opacity `--gold` itself cannot carry - moved here from `Badge.svelte`'s
      own `.uniq`/`.num` variants, not a new value invented for them. */
@@ -66,7 +67,7 @@
      was the base rule's `background` alone; every variant sits on it. */
   --badge-bg: rgb(10 8 16 / 50%);
   /* The ground of a sticky bar. */
-  --sticky-bg: rgb(14 12 21 / 86%);
+  --sticky-bg: rgb(11 10 16 / 86%);
   /* The ground of a mark over artwork. */
   --over-art: rgb(10 8 16 / 82%);
   /* The keyboard ring of every control and field. */
@@ -81,32 +82,38 @@
 
   /* The UI face is self-hosted from the build's own origin
      (`@fontsource-variable/source-sans-3`, imported in `main.ts`); the system
-     stack after it draws while the face loads (`font-display: swap`). */
+     stack after it draws while the face loads (`font-display: swap`). `--display` is the
+     face of headings and record names, at one weight. */
   --ui:
     'Source Sans 3 Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Source Serif 4', georgia, 'Times New Roman', serif;
+  --display-weight: 600;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  /* The ten type steps (DESIGN.md, "The Ten Steps Rule"); `tests/app/typo.js`
-     holds the same list. Data text never goes below `--t-data`. */
-  --t-page: 23px;
-  --t-section: 20px;
-  --t-title: 18px;
-  --t-body: 16px;
-  --t-control: 15px;
-  --t-small: 14px;
-  --t-data: 13px;
-  --t-label: 12px;
-  --t-badge: 11.5px;
+  /* The type steps (DESIGN.md, "The Type Steps Rule"), px / 16, so they follow the
+     browser's text size; `tests/app/typo.js` holds the same list. No text goes below
+     13 px. */
+  --t-display: 1.75rem;
+  --t-page: 1.4375rem;
+  --t-section: 1.25rem;
+  --t-title: 1.125rem;
+  --t-body: 1rem;
+  --t-control: 0.9375rem;
+  --t-small: 0.875rem;
+  --t-data: 0.8125rem;
+  --t-label: 0.8125rem;
+  --t-badge: 0.8125rem;
   /* The numeral step, mono: the number field's value. */
-  --t-num: 19px;
+  --t-num: 1.1875rem;
 
   /* The dark square every screen picture and kind glyph sits on (`ArtWell`). */
-  --art-well: #0a0810;
+  --art-well: #1d1a27;
 
   /* The page container, off `.wrap`: one width for the header and the content,
      centered. It grows with the window to 1440px; past that only the side space
-     grows (DESIGN.md, "Layout"). */
-  --wrap: min(1440px, 100% - 32px);
+     grows (DESIGN.md, "Layout"). The safe area keeps a phone on its side clear of the
+     notch. */
+  --wrap: min(1440px, 100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right));
 
   /* The record dialog's card and the record page's dossier: one width for one
      dossier; its width is stated in DESIGN.md, "The One Width Rule". */
@@ -126,8 +133,9 @@
      block (DESIGN.md, "Empty state"). */
   --gap-plate: 16px;
 
-  /* The thumb target up to 600px (DESIGN.md, "The Phone-First Rule"); 0 lets a floor of
-     `max(<size>, var(--thumb))` keep the size from 601px. */
+  /* The thumb target up to 600 px and on a device whose main input is touch (DESIGN.md,
+     "The Phone-First Rule"); 0 lets a floor of `max(<size>, var(--thumb))` keep the size
+     elsewhere. */
   --thumb: 0px;
 
   /* The color every gold-filled control prints its own text in - a button,
@@ -136,7 +144,7 @@
   --ink-on-gold: #1a1206;
 
   /* The header's height, for the first paint: `Shell.svelte` sets the measured one
-     once it is mounted, because a narrow window can wrap the brand row. */
+     once it is mounted, because a very narrow window can wrap the row. */
   --sticky-h: 63px;
 
   /* The space between the header and a linked section, row or card. */
@@ -146,22 +154,10 @@
   --anchor-top: calc(var(--sticky-h) + var(--anchor-gap));
 }
 
-@media (max-width: 760px) {
-  :root {
-    --sticky-h: 105px;
-  }
-}
-
-@media (max-width: 600px) {
-  :root {
-    --sticky-h: 111px;
-  }
-}
-
 /* `screen`: print never takes the thumb floor. */
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 600px), screen and (pointer: coarse) {
   :root {
-    --thumb: 40px;
+    --thumb: 44px;
   }
 }
 
@@ -183,17 +179,20 @@ html {
   /* A focused control and a linked target stop clear of the header at its full height,
      whether it is shown or hidden (WCAG 2.4.11). */
   scroll-padding-top: var(--sticky-h);
-  /* A focused control scrolls clear of the sticky selection bar, the editor's bottom bar
-     and the print page's dock (`SelectionBar.svelte`, `HomebrewEditor.svelte` and
-     `PrintPage.svelte` set the heights while mounted). */
-  scroll-padding-bottom: calc(var(--selbar-h, 0px) + var(--ebar-h, 0px) + var(--pdock-h, 0px));
+  /* A focused control scrolls clear of the sticky selection bar, the editor's bottom bar,
+     the print page's and the record's dock, and the job bar (`SelectionBar.svelte`,
+     `HomebrewEditor.svelte`, `PrintPage.svelte`, `RecordCard.svelte` and `TabBar.svelte`
+     set the heights while mounted; a hidden bar is 0). */
+  scroll-padding-bottom: calc(
+    var(--selbar-h, 0px) + var(--ebar-h, 0px) + var(--pdock-h, 0px) + var(--nav-h, 0px)
+  );
 }
 
 /* Under 481 px of height the editor's bar stays in the flow (`HomebrewEditor.svelte`); the
-   print page's dock sticks at every height. */
+   docks and the job bar stick at every height. */
 @media (max-height: 480px) {
   html {
-    scroll-padding-bottom: calc(var(--selbar-h, 0px) + var(--pdock-h, 0px));
+    scroll-padding-bottom: calc(var(--selbar-h, 0px) + var(--pdock-h, 0px) + var(--nav-h, 0px));
   }
 }
 
@@ -236,8 +235,8 @@ a {
   color: var(--gold-soft);
 }
 
-/* Every placeholder of the app, at full opacity: `--muted2` is 5.19:1 on `--bg2`, and at 0.7 it
-   was 3.17:1. A browser's default can be lower than 1. */
+/* Every placeholder of the app, at full opacity: `--muted2` is 6.40:1 on `--bg2`. A
+   browser's default can be lower than 1. */
 input::placeholder,
 textarea::placeholder {
   color: var(--muted2);

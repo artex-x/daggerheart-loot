@@ -44,11 +44,12 @@
     upgradesTo
   } from '../lib/data.js';
   import { isHomebrewKey, isHomebrewRecord, oneLangOf, textLangOf } from '../lib/homebrew.js';
-  import { cardStats, eqParts, nameOf } from '../lib/i18n.js';
+  import { cardStats, eqParts, nameOf, statPairs } from '../lib/i18n.js';
   import { parseMarkup } from '../lib/markup.js';
   import type { AltCol, Index } from '../lib/data.js';
   import type { Lang, Record_ } from '../lib/types.js';
   import type { Snippet } from 'svelte';
+  import type { Attachment } from 'svelte/attachments';
 
   interface Props {
     /**
@@ -99,6 +100,8 @@
     /** The action row, or the add-to-list control in the editor's preview - only the full
      *  card draws it, the same as `actions`. */
     pick?: Snippet | undefined;
+    /** Watches the action row, the dock at the window's bottom up to 760 px. */
+    dock?: Attachment<HTMLElement> | undefined;
     /** The viewer is the author: an own set's name and each own rule card link to their
      *  tabs on «Мои предметы». The account's own card on a catalog record links there too. */
     manage?: boolean;
@@ -121,6 +124,7 @@
     pageLink = false,
     actions,
     pick,
+    dock,
     manage = false
   }: Props = $props();
 
@@ -129,16 +133,33 @@
   const name = $derived(nameOf(it, lang));
   /* The relation lines, the set and the ladder are the full card's (DESIGN.md, "Cards"). */
   const whole = $derived(variant === 'full');
-  /* Chips rather than a sentence, as the live app draws them, and without the
-     type word: the badge row above already says what kind of thing this is. */
-  const stats = $derived.by(() => {
-    const labels = {
-      tier: t.tier,
-      thresholds: t.eqTh,
-      armorScore: t.eqScore,
-      artifact: t.voaArtifact1
-    };
-    return whole ? cardStats(it, lang, labels) : eqParts(it, lang, labels, { noType: true });
+  /* Without the type word: the badge row above already says what kind of thing this is. */
+  const chips = $derived(
+    whole
+      ? cardStats(it, t)
+      : eqParts(
+          it,
+          lang,
+          {
+            tier: t.tier,
+            thresholds: t.eqTh,
+            armorScore: t.eqScore,
+            artifact: t.voaArtifact1
+          },
+          { noType: true }
+        )
+  );
+  /* The equipment's stat block. The tier is in the ladder or in the line under the name; a
+     card with neither says it as one more pair. */
+  const pairs = $derived.by(() => {
+    if (!whole || !it.eq) return [];
+    const { tier } = it.eq;
+    return [
+      ...statPairs(it, lang, t),
+      ...(sub || ladder.length
+        ? []
+        : [{ label: t.tier, value: tier === 'A' ? t.voaArtifact1 : String(tier) }])
+    ];
   });
   const blocks = $derived(descBlocks(it, lang));
   /* A homebrew text written in one language only, shown on a screen of the other. */
@@ -266,6 +287,12 @@
   </ArtWell>
 {/snippet}
 
+{#snippet foot()}
+  {#if pick}
+    <div class="cardpick" {@attach dock}>{@render pick()}</div>
+  {/if}
+{/snippet}
+
 <article class="card {variant}" class:dossier data-id={it.id}>
   <!-- The picture goes one step deeper than where it is drawn: a result opens the dialog,
        the dialog links to the page, and on the page or the editor's preview it is a
@@ -316,9 +343,18 @@
       <div class="card-sub">{@render sub()}</div>
     {/if}
 
-    {#if stats.length}
+    {#if pairs.length}
+      <dl class="statb">
+        {#each pairs as p (p.label)}
+          <div class:main={'main' in p}>
+            <dt>{p.label}</dt>
+            <dd>{p.value}</dd>
+          </div>
+        {/each}
+      </dl>
+    {:else if chips.length}
       <div class="eqstats">
-        {#each stats as chip, i (i)}
+        {#each chips as chip, i (i)}
           <span>{chip}</span>
         {/each}
       </div>
@@ -489,10 +525,9 @@
       <Actions>{@render actions()}</Actions>
     {/if}
 
-    {#if pick}
-      <div class="cardpick">{@render pick()}</div>
-    {/if}
+    {#if !dossier}{@render foot()}{/if}
   </div>
+  {#if dossier}{@render foot()}{/if}
 </article>
 
 <style>
@@ -648,8 +683,9 @@
 
   .card-name {
     margin: 0;
+    font-family: var(--display);
     font-size: var(--t-title);
-    font-weight: 680;
+    font-weight: var(--display-weight);
     letter-spacing: -0.01em;
     line-height: 1.28;
     display: flex;
@@ -683,12 +719,9 @@
 
   /* The name link reaches the thumb target by its padded box; no line moves (DESIGN.md,
      "The Phone-First Rule"). */
-  @media screen and (max-width: 600px) {
-    .card-name a {
-      display: inline-block;
-      padding-block: max(0px, calc((var(--thumb) - 1lh) / 2));
-      margin-block: min(0px, calc((1lh - var(--thumb)) / 2));
-    }
+  .card-name a {
+    padding-block: max(0px, calc((var(--thumb) - 1lh) / 2));
+    margin-block: min(0px, calc((1lh - var(--thumb)) / 2));
   }
 
   /* off `.eqstats` in style.css */
@@ -716,6 +749,50 @@
     font-size: var(--t-small);
     line-height: 1.55;
     overflow-wrap: anywhere;
+  }
+
+  /* The stat block of equipment (DESIGN.md, "Cards"): a label over its value. */
+  .statb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 8px 28px;
+    margin: 4px 0;
+    padding: 8px 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .statb > div {
+    min-width: 0;
+  }
+
+  .statb dt {
+    font-size: var(--t-data);
+    line-height: 1.3;
+    color: var(--muted);
+  }
+
+  .statb dd {
+    margin: 0;
+    font-size: var(--t-body);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+    color: var(--txt);
+    overflow-wrap: anywhere;
+  }
+
+  .statb .main dd {
+    font-size: var(--t-page);
+    line-height: 1.2;
+  }
+
+  @media (max-width: 559px) {
+    .statb {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 16px;
+    }
   }
 
   /* The body's 8px gap less 2px: the line belongs to the text under it. */
@@ -819,8 +896,9 @@
 
   /* From 601 px the fold of a relation line keeps the line's height, as the line's links do:
      a 24 px padded box came 0.4 px from a badge on the line above (DESIGN.md, "Badges";
-     measured 2026-11-06 at 1180 px). Up to 600 px it keeps the thumb target. */
-  @media screen and (min-width: 601px) {
+     measured 2026-11-06 at 1180 px). On touch and up to 600 px it keeps the
+     thumb target. */
+  @media screen and (min-width: 601px) and (not (pointer: coarse)) {
     .craft p :global(.btn.bare) {
       min-height: 0;
       margin-block: 0;
@@ -1072,9 +1150,9 @@
   /* ---------- the dossier ----------
      Last: these override the card's base and phone rules of equal specificity. */
   .card.dossier {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    flex-flow: row wrap;
+    align-content: start;
+    gap: 14px 16px;
     background: none;
     border: 0;
     box-shadow: none;
@@ -1083,19 +1161,25 @@
   }
 
   .card.dossier .card-media {
-    max-height: none;
+    max-height: 40dvh;
     aspect-ratio: 4 / 3;
     border-radius: var(--r);
   }
 
   .card.dossier .card-body {
+    flex: 1 0 100%;
     padding: 0;
   }
 
   .card.dossier .card-name {
     font-size: var(--t-page);
-    font-weight: var(--h-page-weight);
     letter-spacing: var(--h-page-spacing);
+  }
+
+  .card.dossier .card-desc {
+    font-size: var(--t-control);
+    line-height: 1.6;
+    color: var(--txt);
   }
 
   .card-sub {
@@ -1116,43 +1200,109 @@
     margin: 0;
   }
 
-  /* `position` anchors «Ещё» up to 760 px (PickRow.svelte). */
   .card.dossier .cardpick {
-    position: relative;
     gap: 8px;
-    margin-top: 6px;
+    margin-top: 0;
     padding-top: 0;
     border-top: 0;
   }
 
+  /* The dock (DESIGN.md, "The Dossier Rule"): the action row sticks to the bottom of the
+     window or of the sheet. A flex item, not a grid one, which cannot leave its row. */
   @media (max-width: 760px) {
-    .card.dossier .cardpick :global(.seldrop) {
-      flex: 1 0 100%;
+    .card.dossier .cardpick {
+      position: sticky;
+      bottom: 0;
+      z-index: 3;
+      flex: 0 0 calc(100% + 32px);
+      gap: 6px;
+      margin: 0 -16px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: var(--surface);
+      border-top: 1px solid var(--line);
     }
 
-    .card.dossier .cardpick :global(.seldrop > .btn) {
+    /* The insets of three controls on one line at 360 px in RU. */
+    .card.dossier .cardpick :global(.btn) {
       width: 100%;
       justify-content: center;
+      padding: 0 9px;
+      gap: 6px;
+      font-size: var(--t-small);
     }
 
-    /* `.btn.sm`'s insets: «Поделиться», «Печать» and «Ещё» share one line at 360 in RU. */
-    .card.dossier .cardpick > :global(.btn),
-    .card.dossier .cardpick :global(.morewrap > .btn) {
-      padding: 0 11px;
-      gap: 6px;
+    .card.dossier .cardpick > :global(:is(.btn, .seldrop, .morewrap)) {
+      flex: 1 1 auto;
+      width: auto;
+    }
+
+    /* The dock's controls sit inside the `scroll-padding-bottom` band of `tokens.css`: the
+       negative margin cancels it, so a focus does not scroll the page. */
+    .card.dossier .cardpick :global(:is(a, button)) {
+      scroll-margin-bottom: calc(-1 * var(--pdock-h, 0px));
     }
   }
 
+  /* The page's dock is on the window's bottom under a short text too; the footer keeps its
+     height clear (`Shell.svelte`). */
+  @media (max-width: 760px) {
+    :global(.itempage) > .card.dossier .cardpick {
+      position: fixed;
+      inset: auto 0 0;
+      margin: 0;
+    }
+  }
+
+  /* The labels stay whole at 320 px, so the icons go (DESIGN.md, "The Same Label Rule"). */
+  @media (max-width: 340px) {
+    .card.dossier .cardpick > :global(:is(.btn, .seldrop, .morewrap) svg),
+    .card.dossier .cardpick > :global(:is(.seldrop, .morewrap) > .btn svg),
+    .card.dossier .cardpick > :global(.btn svg) {
+      display: none;
+    }
+  }
+
+  @media (min-width: 560px) {
+    .card.dossier .card-media {
+      width: 40%;
+      max-height: none;
+      aspect-ratio: 1;
+    }
+
+    .card.dossier .card-body {
+      flex: 1 1 0;
+    }
+  }
+
+  @media (min-width: 560px) and (max-width: 760px) and (max-height: 480px) {
+    .card.dossier .card-media {
+      max-height: 50dvh;
+    }
+  }
+
+  /* The actions follow a text shorter than the picture: the second row takes the rest. */
   @media (min-width: 761px) {
     .card.dossier {
+      display: grid;
       grid-template-columns: clamp(260px, 40%, 460px) minmax(0, 1fr);
-      max-width: var(--dossier-w);
-      gap: 32px;
+      grid-template-rows: auto 1fr;
+      gap: 14px 32px;
       align-items: start;
+      max-width: var(--dossier-w);
+      margin-inline: auto;
     }
 
     .card.dossier .card-media {
-      aspect-ratio: 1;
+      grid-row: 1 / span 2;
+      width: 100%;
+    }
+
+    .card.dossier :is(.card-body, .cardpick) {
+      grid-column: 2;
+    }
+
+    .card.dossier .card-name {
+      font-size: var(--t-display);
     }
   }
 </style>

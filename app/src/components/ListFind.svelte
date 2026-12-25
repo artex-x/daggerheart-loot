@@ -140,7 +140,7 @@
 
   .lfind :global(input[type='search']),
   .lfind :global(.btn.sm) {
-    height: 40px;
+    height: max(40px, var(--thumb));
   }
 
   @media (max-width: 760px) {
@@ -149,7 +149,7 @@
       margin-bottom: 8px;
     }
 
-    /* 36 px, as mock F, and the thumb target up to 600 px: the first entry must start in
+    /* 36 px, as mock F, and the thumb target on touch: the first entry must start in
        the first screen at 360x640, so the row gives the growth back from its margin. */
     .lfind :global(input[type='search']),
     .lfind :global(.btn.sm),

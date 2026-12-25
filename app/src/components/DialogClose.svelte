@@ -18,7 +18,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: 40px;
+    min-height: max(40px, var(--thumb));
     padding: 0 12px;
     border: 1px solid var(--line2);
     border-radius: var(--r-sm);

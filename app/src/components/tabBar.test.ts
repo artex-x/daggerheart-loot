@@ -1,9 +1,12 @@
-/* The three jobs of the header: their links, icons and the lit job
+/* The four jobs of the navigation: their links, icons and the lit job
  * (docs/specs/FEATURES.md, "Chrome"). */
 import { cleanup, render, within } from '@testing-library/svelte';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fakeCloud } from '../ports/fake-cloud.js';
+import { SEED } from '../ports/fake-cloud-seed.js';
 import { fakeEnv, memoryRouter, memoryStorage } from '../ports/index.js';
 import { AppState } from '../state/app.svelte.js';
+import { OwnerRequests } from '../state/ownerRequests.svelte.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
 import TabBar from './TabBar.svelte';
 
@@ -11,9 +14,15 @@ afterEach(cleanup);
 
 const HOME_KEY = 'dhloot.home.v1';
 
-function bar(hash: string, lang: 'ru' | 'en' = 'ru', stored: Record<string, string> = {}) {
+function bar(
+  hash: string,
+  lang: 'ru' | 'en' = 'ru',
+  stored: Record<string, string> = {},
+  cloud = true
+) {
   const app = new AppState(
     fakeEnv({
+      ...(cloud ? { cloud: fakeCloud(SEED) } : {}),
       router: memoryRouter(hash),
       storage: memoryStorage({ 'dhloot.lang.v1': lang, ...stored })
     })
@@ -25,21 +34,26 @@ function bar(hash: string, lang: 'ru' | 'en' = 'ru', stored: Record<string, stri
 
 describe('the job row', () => {
   it.each([
-    ['ru', ['Бросок', 'Таблицы', 'Поиск'], 'Разделы', ['/roll/std', '/tables', '/search']],
+    [
+      'ru',
+      ['Бросок', 'Таблицы', 'Поиск', 'Списки'],
+      'Разделы',
+      ['/roll/std', '/tables', '/search', '/lists']
+    ],
     [
       'en',
-      ['Roll', 'Tables', 'Search'],
+      ['Roll', 'Tables', 'Search', 'Lists'],
       'Sections',
-      ['/en/roll/std', '/en/tables', '/en/search']
+      ['/en/roll/std', '/en/tables', '/en/search', '/en/lists']
     ]
   ] as const)(
-    'draws three labeled links with their icons in %s',
+    'draws four labeled links with their icons in %s',
     async (lang, names, label, hrefs) => {
       const { view, nav, links } = bar('#/roll/std', lang);
       expect(nav).toHaveAttribute('aria-label', label);
       expect(links.map((a) => a.textContent)).toEqual(names);
       expect(links.map((a) => a.getAttribute('href'))).toEqual(hrefs);
-      expect(links.map((a) => a.dataset['job'])).toEqual(['roll', 'tables', 'search']);
+      expect(links.map((a) => a.dataset['job'])).toEqual(['roll', 'tables', 'search', 'lists']);
       for (const a of links) expect(a.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
       await expectNoA11yViolations(view.container);
     }
@@ -51,7 +65,11 @@ describe('the job row', () => {
     ['#/roll/hnf', 'roll'],
     ['#/tables/eq_weapon', 'tables'],
     ['#/tables', 'tables'],
-    ['#/search', 'search']
+    ['#/search', 'search'],
+    ['#/lists', 'lists'],
+    ['#/lists/abc', 'lists'],
+    ['#/homebrew', 'lists'],
+    ['#/homebrew/new', 'lists']
   ])('lights one job with aria-current on %s', (hash, job) => {
     const { links } = bar(hash);
     const lit = links.filter((a) => a.getAttribute('aria-current') === 'page');
@@ -59,7 +77,7 @@ describe('the job row', () => {
     expect(lit[0]).toHaveClass('on');
   });
 
-  it.each(['#/lists', '#/lists/abc', '#/i/ci1', '#/p/set-emberaxe', '#/account', '#/homebrew'])(
+  it.each(['#/i/ci1', '#/p/set-emberaxe', '#/account', '#/s/player-token-1'])(
     'lights no job on %s',
     (hash) => {
       const { nav } = bar(hash);
@@ -67,6 +85,30 @@ describe('the job row', () => {
       expect(nav.querySelector('a.on')).toBeNull();
     }
   );
+
+  it('draws three jobs in a build with no sign-in', () => {
+    const { links } = bar('#/lists', 'ru', {}, false);
+    expect(links.map((a) => a.dataset['job'])).toEqual(['roll', 'tables', 'search']);
+  });
+
+  it.each([
+    [0, 'Списки', null],
+    [1, 'Списки, новых запросов: 1', '1'],
+    [99, 'Списки, новых запросов: 99', '99'],
+    [120, 'Списки, новых запросов: 120', '99+']
+  ])('says %i new requests on «Списки»', async (n, name, badge) => {
+    const { app } = bar('#/roll/std');
+    cleanup();
+    const count = vi.spyOn(OwnerRequests.prototype, 'unreadCount').mockReturnValue(n);
+    try {
+      const { container } = render(TabBar, { app, bar: true });
+      const link = within(container).getByRole('link', { name });
+      expect(link.querySelector('[aria-hidden="true"].n')?.textContent ?? null).toBe(badge);
+      await expectNoA11yViolations(container);
+    } finally {
+      count.mockRestore();
+    }
+  });
 
   it('links «Бросок» to the last roll section of this tab', () => {
     const { links } = bar('#/roll/dread_gm_toolbox');

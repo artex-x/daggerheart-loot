@@ -435,7 +435,7 @@ describe('the requests panel', () => {
     await waitFor(() => {
       expect(document.activeElement).toBe(document.getElementById('main'));
     });
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Мои списки');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Списки');
   });
 
   it('hands the focus to the main landmark when the request is gone before «Показать»', async () => {

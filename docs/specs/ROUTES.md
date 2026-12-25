@@ -91,19 +91,19 @@ old address: `roll/wondrous`, `roll/dread`, `roll/voa`, `roll/dv`,
 An old id still opens the same page, with its anchor or filter tail; the
 address is not rewritten. Filter values (`f_src-dread`) keep the internal keys.
 
-The header draws three jobs over them in every build: «Бросок» / "Roll" for the
-seventeen roll sections, «Таблицы» / "Tables" and «Поиск» / "Search"
-(`app/src/lib/nav.ts`). «Бросок» opens the last roll section of the tab, else the
+The navigation draws four jobs over them: «Бросок» / "Roll" for the
+seventeen roll sections, «Таблицы» / "Tables", «Поиск» / "Search" and
+«Списки» / "Lists" (`app/src/lib/nav.ts`). «Бросок» opens the last roll section of the tab, else the
 pinned start section when it is a roll section, else `#/roll/std`. The seventeen roll
 sections draw the mode picker in the picker row up to 760 px and the same controls in the page
 head from 761 px: Core rules, the alternate tables, the whole catalog (`roll/catalog`, no
 URL id of its own; `roll/all` stays a legacy name of Core rules) and
 one «Дополнения» / "Supplements" group of the fourteen supplement sections (the picker's sheet)
 (`roll/wondrous_environments` to `roll/grandams_bags`); every supplement
-address stays its own section (`FEATURES.md`, "Chrome"). `#/lists` has no job: it
-stays a section route, reached from the account menu's «Мои списки», a bookmark or
-a pin. A build
-with no sign-in configured draws the not-found page for it, the address kept.
+address stays its own section (`FEATURES.md`, "Chrome"). «Списки» opens
+`#/lists` and lights on it, on `#/lists/<uuid>` and on every `#/homebrew` address. A build
+with no sign-in configured draws three jobs, and the not-found page at `#/lists`, the
+address kept.
 
 ## Legacy section names
 

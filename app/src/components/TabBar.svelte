@@ -1,11 +1,13 @@
 <script lang="ts">
-  /* The three jobs of the header (docs/specs/ROUTES.md, "Sections"). «Бросок» opens the
-   * last roll section of this tab (`AppState.rollHash`); the roll sections' own row is
-   * `ModeRow.svelte`. The class stays `tabs`: the browser suites read `nav.tabs`.
+  /* The four jobs (docs/specs/ROUTES.md, "Sections"): in the header from 761 px, the bar at
+   * the window's bottom up to 760 px. «Бросок» opens the last roll section of this tab
+   * (`AppState.rollHash`); the roll sections' own row is `ModeRow.svelte`. The class stays
+   * `tabs`: the browser suites read `nav.tabs`.
    *
    * Real links, not buttons: middle-click, copy-link and open-in-new-tab all
    * work for free, and the address is the state. */
   import Icon from './Icon.svelte';
+  import { watchBarHeight } from './barHeight.js';
   import { jobOf, type Job } from '../lib/nav.js';
   import type { Dict } from '../lib/dict.js';
   import type { IconName } from '../lib/icons.js';
@@ -13,45 +15,57 @@
 
   interface Props {
     app: AppState;
+    /** The bar at the window's bottom. */
+    bar?: boolean;
+    /** The bar left with the header in a short window. */
+    away?: boolean;
   }
 
-  const { app }: Props = $props();
+  const { app, bar = false, away = false }: Props = $props();
 
-  const lit = $derived(jobOf(app.section));
+  let nav = $state<HTMLElement | undefined>(undefined);
+  $effect(() => (bar && nav ? watchBarHeight(nav, '--nav-h') : undefined));
 
-  const jobs = $derived<[Job, IconName, keyof Dict, string][]>([
-    ['roll', 'die', 'jobRoll', app.rollHash],
-    ['tables', 'table', 'tables', '#/tables'],
-    ['search', 'search', 'search', '#/search']
-  ]);
+  const lit = $derived(jobOf(app.route));
+  /* The owner's new purchase requests, on «Списки». */
+  const unread = $derived(app.ownerRequests?.unreadCount(app.now) ?? 0);
+
+  /* A build with no sign-in has no lists (docs/specs/ROUTES.md). */
+  const jobs = $derived.by(() => {
+    const all: [Job, IconName, keyof Dict, string][] = [
+      ['roll', 'die', 'jobRoll', app.rollHash],
+      ['tables', 'table', 'tables', '#/tables'],
+      ['search', 'search', 'search', '#/search'],
+      ['lists', 'listBullet', 'menuLists', '#/lists']
+    ];
+    return app.env.cloud ? all : all.slice(0, 3);
+  });
 </script>
 
-<nav class="tabs" aria-label={app.t.sectionsLabel}>
+<nav class="tabs" class:bar class:away aria-label={app.t.sectionsLabel} bind:this={nav}>
   {#each jobs as [job, icon, key, hash] (job)}
     <a
       href={app.href(hash)}
       data-job={job}
       class:on={job === lit}
-      aria-current={job === lit ? 'page' : undefined}><Icon name={icon} />{app.t[key]}</a
+      aria-current={job === lit ? 'page' : undefined}
+      ><Icon name={icon} />{app.t[key]}{#if job === 'lists' && unread > 0}<span
+          class="n"
+          aria-hidden="true">{unread > 99 ? '99+' : unread}</span
+        ><span class="vh">, {app.t.jobListsNew.replace('%n', String(unread))}</span>{/if}</a
     >
   {/each}
 </nav>
 
 <style>
-  /* off `.tabs` in style.css. Three jobs hold one row at 360 in both languages. */
+  /* off `.tabs` in style.css: one row in the header. */
   .tabs {
     display: flex;
     gap: 4px;
   }
 
-  /* 200% zoom on a 360 px phone is a 180 px window. */
-  @media (max-width: 300px) {
-    .tabs {
-      flex-wrap: wrap;
-    }
-  }
-
   a {
+    position: relative;
     flex: none;
     text-decoration: none;
     color: var(--muted);
@@ -66,10 +80,15 @@
     gap: 7px;
   }
 
-  /* The RU bar is 8 px past the body at 320 px with a classic scrollbar (measured 2026-11-10). */
-  @media (max-width: 340px) {
+  /* Four jobs beside the brand and «Войти» in RU need 32 px less at 761 px. */
+  @media (min-width: 761px) and (max-width: 899px) {
+    .tabs {
+      gap: 0;
+    }
+
     a {
-      padding-inline: 11px;
+      padding-inline: 8px;
+      gap: 5px;
     }
   }
 
@@ -82,20 +101,97 @@
     border-bottom-color: var(--gold);
   }
 
-  /* The underline is the only mark of the current job, so forced colors name it. */
+  .n {
+    min-width: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--ink-on-gold);
+    font-size: var(--t-data);
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  /* The bar (DESIGN.md, "Navigation"): it gives its place to a page's own bar, so a phone
+     never draws two. */
+  .bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    gap: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--sticky-bg);
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(14px);
+    transition: transform 0.2s ease-out;
+  }
+
+  :global(body:has(.selbarwrap:not(.idle), .itempage .cardpick, .pdock, .ebar)) .bar {
+    display: none;
+  }
+
+  /* With the header, and like it back for a keyboard focus (WCAG 2.4.11). */
+  .bar.away:not(:has(:focus-visible)) {
+    transform: translateY(100%);
+  }
+
+  .bar a {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: 56px;
+    padding: 0 2px;
+    border-top: 2px solid transparent;
+    border-bottom: 0;
+    font-size: var(--t-data);
+    line-height: 1.3;
+    /* The bar sits inside the `scroll-padding-bottom` band of `tokens.css`. */
+    scroll-margin-bottom: calc(-1 * var(--nav-h, 0px));
+  }
+
+  .bar a.on {
+    border-top-color: var(--gold);
+  }
+
+  .bar :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+
+  .bar .n {
+    position: absolute;
+    top: 3px;
+    left: calc(50% + 6px);
+  }
+
+  /* 200% zoom on a 360 px phone is a 180 px window. */
+  @media (max-width: 300px) {
+    .bar {
+      flex-wrap: wrap;
+    }
+
+    .bar a {
+      flex-basis: 50%;
+      min-height: var(--thumb);
+    }
+  }
+
+  /* The line is the only mark of the current job, so forced colors name it. */
   @media (forced-colors: active) {
     a {
-      border-bottom-color: Canvas;
+      border-block-color: Canvas;
     }
 
     a.on {
-      border-bottom-color: Highlight;
+      border-block-color: Highlight;
     }
   }
 
   /* This component's share of the `@media print` block of `git show 23c00a6^:style.css`, which
-     names `.tabs` alongside `.topbar`. The header is already `display: none` under print;
-     a nav that ever moves out of it would otherwise print across the first sheet. */
+     names `.tabs` alongside `.topbar`. */
   @media print {
     .tabs {
       display: none !important;

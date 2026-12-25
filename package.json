@@ -43,6 +43,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@fontsource-variable/source-sans-3": "5.3.2",
+    "@fontsource/source-serif-4": "5.3.2",
     "@orama/stemmers": "3.1.18",
     "@supabase/auth-js": "2.120.1",
     "@supabase/postgrest-js": "2.120.1",

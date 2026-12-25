@@ -274,8 +274,11 @@ export interface ViewportPort {
   band(): Band;
   /** Returns true from 1440 px, a component step above the bands. */
   large(): boolean;
-  /** Calls `cb` with the new band on each change, a `large` change too; returns the
-   *  unsubscribe. */
+  /** Returns true in a window of 480 px of height or less (DESIGN.md, "The Two
+   *  Breakpoints Rule"). */
+  short(): boolean;
+  /** Calls `cb` with the new band on each change, a `large` or `short` change too; returns
+   *  the unsubscribe. */
   onchange(cb: (band: Band) => void): () => void;
 }
 

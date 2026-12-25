@@ -1977,7 +1977,8 @@
     color: var(--txt);
     font: inherit;
     font-size: var(--t-page);
-    font-weight: var(--h-page-weight);
+    font-family: var(--display);
+    font-weight: var(--display-weight);
     letter-spacing: var(--h-page-spacing);
     padding: 0 0 4px;
   }
@@ -2362,7 +2363,7 @@
     margin-bottom: 0;
   }
 
-  /* The thumb target up to 600 px (DESIGN.md, "The Phone-First Rule"). */
+  /* The thumb target (DESIGN.md, "The Phone-First Rule"). */
   .money-act :global(.numbox) {
     margin: 0;
     height: max(32px, var(--thumb) + 2px);
@@ -2748,7 +2749,7 @@
   .lrow-meta input {
     position: relative;
     width: 64px;
-    height: 30px;
+    height: max(30px, var(--thumb));
     padding: 0 8px;
     border-radius: 8px;
     background: var(--bg2);
@@ -2779,7 +2780,7 @@
     outline-offset: 0;
   }
 
-  /* off `.lrow-pick` (`git show 23c00a6^:style.css`); the thumb target up to 600 px. */
+  /* off `.lrow-pick` (`git show 23c00a6^:style.css`); the thumb target on touch. */
   .lrow-pick {
     display: flex;
     align-items: center;
@@ -2957,7 +2958,7 @@
   @media (max-width: 600px) {
     .cfields .lrow-n,
     .cfields input[data-gold] {
-      font-size: 16px;
+      font-size: var(--t-body);
     }
 
     .cfields input[data-gold] {
@@ -2966,7 +2967,7 @@
     }
 
     .narea :global(textarea) {
-      font-size: 16px;
+      font-size: var(--t-body);
     }
 
     /* The band goes under the name; the small row gap ties it to its own row, not the next. */

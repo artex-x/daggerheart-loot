@@ -648,11 +648,9 @@
 
   /* A text link reaches the thumb target by its padded box (DESIGN.md, "The Phone-First
      Rule"). */
-  @media screen and (max-width: 600px) {
-    .by-ai {
-      padding-block: max(0px, calc((var(--thumb) - 1lh) / 2));
-      margin-block: min(0px, calc((1lh - var(--thumb)) / 2));
-    }
+  .by-ai {
+    padding-block: max(0px, calc((var(--thumb) - 1lh) / 2));
+    margin-block: min(0px, calc((1lh - var(--thumb)) / 2));
   }
 
   .ids {
@@ -698,12 +696,6 @@
   select:focus {
     border-color: var(--gold);
     outline-offset: 0;
-  }
-
-  @media (max-width: 600px) {
-    select {
-      height: 44px;
-    }
   }
 
   .pv {

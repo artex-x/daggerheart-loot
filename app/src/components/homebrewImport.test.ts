@@ -308,7 +308,7 @@ describe('the import panel', () => {
     await importButton(5);
     expect(previews(container)).toEqual([
       'Источников: 1, разделов: 2, карт: 2, предметов: 3.',
-      'Затем импортируйте файл lists.json из архива на странице «Мои списки».'
+      'Затем импортируйте файл lists.json из архива на странице «Списки».'
     ]);
   });
 

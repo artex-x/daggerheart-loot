@@ -422,11 +422,4 @@
     border-color: var(--gold);
     outline-offset: 0;
   }
-
-  @media (max-width: 600px) {
-    .cardform :global(input),
-    select {
-      height: 44px;
-    }
-  }
 </style>

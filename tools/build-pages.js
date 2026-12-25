@@ -158,7 +158,7 @@ function page({ id, lang, title, desc, body }) {
 <link rel="apple-touch-icon" href="${t.rootHref}icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="${esc(SHORT_NAME)}">
 <style>
-  body{background:#0e0c15;color:#ece8f6;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  body{background:#0b0a10;color:#ece8f6;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
        margin:0;padding:24px}
   main{max-width:70ch;margin:0 auto}
   h1{font-size:22px;margin:0 0 10px}
@@ -178,7 +178,7 @@ function page({ id, lang, title, desc, body }) {
   /* A connection section expands by the native details element; the row is a target of 24 px,
      and 40 px up to 600 px. */
   details{margin:0 0 8px;border:1px solid #d8ab5e;border-radius:6px;background:#17142a;padding:0 12px}
-  details pre{background:#0e0c15}
+  details pre{background:#0b0a10}
   details[open]{padding-bottom:4px}
   summary{--tg:24px;display:flex;align-items:center;gap:8px;min-height:var(--tg);cursor:pointer;
        list-style:none;font-weight:600;color:#ece8f6;border-radius:4px}

@@ -358,7 +358,7 @@
 
   .psheet-n {
     margin: 0 0 8px;
-    line-height: 20px;
+    line-height: 1.54;
     text-align: center;
     color: var(--muted);
     font-size: var(--t-data);

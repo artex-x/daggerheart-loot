@@ -7,6 +7,7 @@
   import ErrorPage from './components/ErrorPage.svelte';
   import ItemPage from './components/ItemPage.svelte';
   import LazyPage from './components/LazyPage.svelte';
+  import ListsTabs from './components/ListsTabs.svelte';
   import NoData from './components/NoData.svelte';
   import NoPage from './components/NoPage.svelte';
   import PickerRollPanel from './components/PickerRollPanel.svelte';
@@ -35,6 +36,17 @@
 
   $effect(() => app.start());
 
+  /* The two pages of the lists job share their first row. */
+  const hub = $derived(
+    !app.env.cloud
+      ? null
+      : app.section === 'lists'
+        ? 'lists'
+        : app.route.kind === 'homebrew'
+          ? 'homebrew'
+          : null
+  );
+
   /* A signed-in reader opens the account pages, so they load behind the first one. */
   $effect(() => {
     if (app.user) void loadPages();
@@ -52,6 +64,7 @@
   <!-- A page that throws mid-render draws a named error and a way to try again, not a
        blank middle under the tab bar. -->
   <svelte:boundary>
+    {#if hub}<ListsTabs {app} current={hub} />{/if}
     {#if app.route.kind === 'section'}
       {@const cfg = ROLL_TABLE[app.route.section]}
       {@const pr = PICKER_ROLL[app.route.section]}

@@ -1073,7 +1073,7 @@ describe('a share link', () => {
       expect(router.hash()).toBe('#/lists/' + uuid(5000));
     });
     expect(
-      await screen.findByText('Копия списка «Лавка кузнеца» сохранена в «Мои списки»')
+      await screen.findByText('Копия списка «Лавка кузнеца» сохранена в «Списки»')
     ).toBeInTheDocument();
   });
 
@@ -1281,7 +1281,7 @@ describe('saving with sign-in configured', () => {
       expect(router.hash()).toBe('#/lists/' + uuid(5000));
     });
     expect(
-      await screen.findByText('Копия списка «Монеты» сохранена в «Мои списки»')
+      await screen.findByText('Копия списка «Монеты» сохранена в «Списки»')
     ).toBeInTheDocument();
     page.fireHidden();
     await waitFor(async () => {

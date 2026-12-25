@@ -144,7 +144,7 @@ describe('the head', () => {
   it('draws the pin and the primary from 761 px, the import in the count row before «Выбрать», no sub line and no help', async () => {
     const { container } = await openIndex(TWO_LISTS);
     const head = container.querySelector('.page-head') as HTMLElement;
-    expect(within(head).getByRole('heading', { level: 1, name: 'Мои списки' })).toBeVisible();
+    expect(within(head).getByRole('heading', { level: 1, name: 'Списки' })).toBeVisible();
     expect(within(head).getByRole('button', { name: 'Открывать при запуске' })).toBeVisible();
     expect(within(head).queryByRole('button', { name: 'Импорт из файла' })).toBeNull();
     /* The collection's tool row, as on every tab of «Мои предметы» (rule 9). */
@@ -213,7 +213,7 @@ describe('a dataset that did not load', () => {
       })
     });
     await screen.findByRole('button', { name: 'Аккаунт: gm1@example.test' });
-    expect(screen.getByRole('heading', { level: 1, name: 'Мои списки' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Списки' })).toBeInTheDocument();
     expect(screen.getByText('Данные не загрузились. Обновите страницу.')).toBeInTheDocument();
     expect(screen.queryByRole('textbox', { name: 'Название списка' })).not.toBeInTheDocument();
     expect(document.querySelectorAll('.listcard')).toHaveLength(0);
@@ -476,7 +476,7 @@ describe('with sign-in configured', () => {
     expect(container.querySelector('.empty .glyph svg')).not.toBeNull();
     expect(
       screen.getByText(
-        'Войдите, чтобы создавать списки: они хранятся в аккаунте и открываются на любом устройстве.'
+        'Соберите находки в список и отправьте игрокам одной ссылкой. Список хранится в аккаунте. Броски, таблицы и поиск работают без входа.'
       )
     ).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Новый список' })).toBeNull();

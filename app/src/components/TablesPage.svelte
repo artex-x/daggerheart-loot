@@ -1048,7 +1048,7 @@
   .searchrow :global(input[type='search']),
   .searchrow :global(.btn.sm),
   .searchrow :global(.switch) {
-    height: 40px;
+    height: max(40px, var(--thumb));
   }
 
   .searchrow :global(.seg.small button) {
@@ -1087,7 +1087,7 @@
 
   .count.line {
     margin: -4px 0 6px;
-    line-height: 16px;
+    line-height: 1.25;
   }
 
   /* DESIGN.md "Components", "The Field Measure Rule": the next controls follow the box. */
@@ -1195,7 +1195,7 @@
   }
 
   .altcol.fear {
-    color: var(--fear);
+    color: var(--fear-text);
   }
 
   /* The stat columns (DESIGN.md, "The Stat Columns Rule"): from 1440 px the equipment rows

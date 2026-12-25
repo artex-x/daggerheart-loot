@@ -550,7 +550,7 @@
   }
 
   .add :global(.btn.sm) {
-    height: 40px;
+    height: max(40px, var(--thumb));
   }
 
   .find {
@@ -578,7 +578,7 @@
   }
 
   .end :global(.btn.sm) {
-    height: 40px;
+    height: max(40px, var(--thumb));
   }
 
   .sections {
@@ -606,12 +606,9 @@
   }
 
   /* The name link reaches the thumb target by its padded box. */
-  @media screen and (max-width: 600px) {
-    a.name {
-      display: inline-block;
-      padding-block: max(0px, calc((var(--thumb) - 1lh) / 2));
-      margin-block: min(0px, calc((1lh - var(--thumb)) / 2));
-    }
+  a.name {
+    padding-block: max(0px, calc((var(--thumb) - 1lh) / 2));
+    margin-block: min(0px, calc((1lh - var(--thumb)) / 2));
   }
 
   .count {

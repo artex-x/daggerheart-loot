@@ -494,7 +494,7 @@ The account's data zip holds one file per kind: `lists.json`, and
 `homebrew.json` when the account holds own items. Unzip it and read
 `lists.json` as above. To restore a zip into another account the GM loads
 it twice, `homebrew.json` first on «Мои предметы», then `lists.json` on
-«Мои списки», so the lists keep live references. The site imports either
+«Списки», so the lists keep live references. The site imports either
 the JSON file or that zip, but hand a GM a JSON file in one code block,
 never a zip.
 

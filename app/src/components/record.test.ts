@@ -332,6 +332,13 @@ const LOOT: Loot = {
 const at = (id: string, over: Partial<Env> = {}): Env =>
   fakeEnv({ router: memoryRouter(`#/i/${id}`), data: fakeData(LOOT), ...over });
 
+/** The stat block's pairs, in order. */
+const statsOf = (c: Element): (string | undefined)[][] =>
+  [...c.querySelectorAll('.statb > div')].map((d) => [
+    d.querySelector('dt')?.textContent,
+    d.querySelector('dd')?.textContent
+  ]);
+
 const openMore = async (more = 'Ещё'): Promise<void> => {
   await userEvent.click(await screen.findByRole('button', { name: more }));
 };
@@ -467,13 +474,16 @@ describe('a record on its own page', () => {
     ).toBeInTheDocument();
   });
 
-  it('puts the stats under the name as chips, one value each', () => {
-    /* Chips rather than a sentence, as the live app draws them, and without
-       the type word - the badge row above already says what kind it is. */
-    render(App, { env: at('q1') });
-    for (const chip of ['Ранг 1', 'Физическое', 'Проворность', 'Вплотную', 'd8+3']) {
-      expect(screen.getByText(chip), chip).toBeInTheDocument();
-    }
+  it('puts the stats under the name as labeled pairs, the damage first', () => {
+    const { container } = render(App, { env: at('q1') });
+    expect(statsOf(container)).toEqual([
+      ['Урон', 'd8+3'],
+      ['Дистанция', 'Вплотную'],
+      ['Характеристика', 'Проворность'],
+      ['Хват', 'Одноручное'],
+      ['Класс', 'Физическое']
+    ]);
+    expect(container.querySelector('.statb .main dt')).toHaveTextContent('Урон');
     /* The type word is a badge above the name, not a chip in the stat row -
        the row is values, and saying "primary weapon" twice on one card is one
        time too many. */
@@ -702,13 +712,11 @@ describe('the path at the top of the page, and the tag on the badge', () => {
     expect(sub?.childNodes[0]?.textContent?.trim()).toBe('Vault of Ages · Проклятый предмет');
   });
 
-  it('names an artifact weapon an artifact on the badge, the path and the stat row', async () => {
+  it('names an artifact weapon an artifact on the badge and the path, not in the stats', async () => {
     const { container } = render(App, { env: at('voa_a3') });
     const sub = container.querySelector('p.subline');
     expect(sub?.childNodes[0]?.textContent?.trim()).toBe('Vault of Ages · Артефакт');
-    const stats = [...container.querySelectorAll('.eqstats span')].map((el) => el.textContent);
-    expect(stats[0]).toBe('Артефакт');
-    expect(stats).toContain('d10+6');
+    expect(statsOf(container)[0]).toEqual(['Урон', 'd10+6']);
     expect(container.textContent).not.toContain('Ранг');
     expect(container.querySelector('.badge.tier')).toHaveTextContent('Артефакт');
     await expectNoA11yViolations(container);
@@ -1018,13 +1026,12 @@ describe('the tier ladder', () => {
        record (`!isFrameRecord(it)`, once at `RecordCard.svelte:177`). f1
        stands alone (`eq.line: ''`) and cannot prove the guard's removal; f2
        and f3 share one, so this is a frame record's own page showing both a
-       ladder and the tier word on its stat chip - the larger, user-visible
-       half, which real frame records with a line (`f37`-`f44` and 54
-       others) now get too. */
+       ladder and the tier word in its path line, which real frame records with a
+       line (`f37`-`f44` and 54 others) now get too. */
     const { container } = render(App, { env: at('f2') });
     const steps = screen.getByText('Ранг').parentElement;
     expect(steps?.textContent.replace('Ранг', '').trim()).toBe('12');
-    expect(screen.getByText('Ранг 1')).toBeInTheDocument();
+    expect(container.querySelector('p.subline')).toHaveTextContent('Ранг 1');
     expect(screen.getByRole('button', { name: 'Кухонный Нож Мастера' })).toBeInTheDocument();
     await expectNoA11yViolations(container);
   });
@@ -1104,57 +1111,6 @@ describe('the tier ladder', () => {
     /* Only the menu closed - a second, unclaimed Escape is what closes the
        modal, the native <dialog> behavior this must not fight. */
     expect(screen.getByRole('dialog')).toBeInTheDocument();
-  });
-});
-
-describe('the dock clearance of the dialog toast in a short window', () => {
-  let app: AppState | undefined;
-  const dockAt = (top: number, short: boolean): HTMLElement => {
-    vi.stubGlobal('matchMedia', (q: string) => ({ matches: short, media: q }));
-    vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(360);
-    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
-      this: Element
-    ) {
-      return { top: this.classList.contains('cardpick') ? top : 0 } as DOMRect;
-    });
-    app = new AppState(at('ci1'));
-    app.start();
-    const ci1 = app.index?.byId.get('ci1');
-    if (!app.index || !ci1) throw new Error('The test data has no ci1.');
-    render(RecordModal, { app, index: app.index, it: ci1, onclose: () => {} });
-    return screen.getByRole('dialog');
-  };
-
-  afterEach(() => {
-    app?.stop();
-    app = undefined;
-    vi.unstubAllGlobals();
-    vi.restoreAllMocks();
-  });
-
-  it('lifts the toast above a dock that is in view', () => {
-    const dialog = dockAt(300, true);
-    expect(dialog.style.getPropertyValue('--dock-clear')).toBe('68px');
-  });
-
-  it('writes nothing while the dock is out of view, and drops the value on a resize', () => {
-    const dialog = dockAt(400, true);
-    expect(dialog.style.getPropertyValue('--dock-clear')).toBe('');
-    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({
-      top: 300
-    } as DOMRect);
-    window.dispatchEvent(new Event('resize'));
-    expect(dialog.style.getPropertyValue('--dock-clear')).toBe('68px');
-    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({
-      top: 400
-    } as DOMRect);
-    window.dispatchEvent(new Event('resize'));
-    expect(dialog.style.getPropertyValue('--dock-clear')).toBe('');
-  });
-
-  it('writes nothing in a window that is not short', () => {
-    const dialog = dockAt(300, false);
-    expect(dialog.style.getPropertyValue('--dock-clear')).toBe('');
   });
 });
 
@@ -2352,6 +2308,14 @@ describe('the relation lines and the Core tag by card variant', () => {
 
   it.each(['voa2_a1', 'ci1'])('draws no chip on the full card of %s', (id) => {
     expect(card(id, 'full').querySelector('.eqstats')).toBeNull();
+  });
+
+  it('says the tier of equipment once: in the ladder, or as a pair with no path line', () => {
+    expect(statsOf(card('q1', 'full', true)).map((p) => p[0])).not.toContain('Ранг');
+    cleanup();
+    expect(statsOf(card('f1', 'full', true)).at(-1)).toEqual(['Ранг', '1']);
+    cleanup();
+    expect(statsOf(card('voa4_a3', 'full', true)).at(-1)).toEqual(['Ранг', 'Артефакт']);
   });
 
   it('draws the chip after the path line on the record page', async () => {

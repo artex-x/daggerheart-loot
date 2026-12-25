@@ -9,6 +9,9 @@ import { takeConnect, takeRedirect } from './ports/redirect.js';
    (DESIGN.md, "The Local Font Rule"). */
 import '@fontsource-variable/source-sans-3/wght.css';
 import '@fontsource-variable/source-sans-3/wght-italic.css';
+/* The face of headings and record names: one weight, and `600.css` alone holds the
+   `unicode-range` of each subset. */
+import '@fontsource/source-serif-4/600.css';
 import './styles/tokens.css';
 
 const target = document.getElementById('app');

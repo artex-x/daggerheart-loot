@@ -18,7 +18,7 @@
      *  `danger-fill` is the one irreversible press of a confirm, the account's
      *  «Удалить навсегда» (DESIGN.md, "Buttons"). */
     variant?: 'plain' | 'primary' | 'toggle' | 'ghost' | 'danger' | 'danger-fill' | 'bare';
-    /** `sm` is the 32px row on a card (40px up to 600px, the thumb target); the default
+    /** `sm` is the 32px row on a card (44px on touch, the thumb target); the default
      *  46px is the panel's. */
     size?: 'md' | 'sm';
     title?: string;
@@ -245,7 +245,7 @@
   }
 
   /* Text alone reaches the target by its padded box and gives the growth back by a
-     negative margin, so no line moves: 24 px from 601 px, the thumb target up to 600 px
+     negative margin, so no line moves: 24 px from 601 px, the thumb target on touch
      (DESIGN.md, "The Phone-First Rule"). */
   @media screen {
     .btn.bare {

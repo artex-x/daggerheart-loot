@@ -281,35 +281,23 @@
     pointer-events: none;
   }
 
-  /* The page's toast floats above the selection bar, the editor's bottom bar and the print
-     page's dock (each sets its height). */
+  /* The page's toast floats above the selection bar, the editor's bottom bar, a dock and the
+     job bar (each sets its height). */
   .toast.page {
     bottom: max(
-      calc(26px + var(--selbar-h, 0px) + var(--ebar-h, 0px) + var(--pdock-h, 0px)),
+      calc(
+        26px + var(--selbar-h, 0px) + var(--ebar-h, 0px) + var(--pdock-h, 0px) +
+          var(--nav-h, 0px)
+      ),
       var(--overlay-clear, 0px)
     );
   }
 
   /* Up to 760 px a dialog's copy floats above the record dialog's dock or a sheet's foot,
-     which sit at the window's bottom (`--dock-h` on the dialog); a short window's dock joins
-     the scroll (`RecordModal`). From 761 px the modal is centered and the copy keeps its place. */
-  @media (max-width: 760px) and (min-height: 481px) {
-    .toast:not(.page) {
-      bottom: max(calc(26px + var(--dock-h, 0px)), var(--overlay-clear, 0px));
-    }
-  }
-
-  /* A short window's dock joins the card's scroll: while it is in view the copy rises above it
-     (`RecordModal` writes `--dock-clear`). */
-  @media (max-width: 760px) and (max-height: 480px) {
-    .toast:not(.page) {
-      bottom: max(26px, var(--dock-clear, 0px), var(--overlay-clear, 0px));
-    }
-  }
-
-  /* A sheet's foot stays on the window's bottom at every height. */
+     which sit at the window's bottom (`--dock-h` on the dialog). From 761 px the modal is
+     centered and the copy keeps its place. */
   @media (max-width: 760px) {
-    :global(dialog.sheet) .toast:not(.page) {
+    .toast:not(.page) {
       bottom: max(calc(26px + var(--dock-h, 0px)), var(--overlay-clear, 0px));
     }
   }
@@ -318,7 +306,7 @@
   @media (max-height: 480px) {
     .toast.page {
       bottom: max(
-        calc(26px + var(--selbar-h, 0px) + var(--pdock-h, 0px)),
+        calc(26px + var(--selbar-h, 0px) + var(--pdock-h, 0px) + var(--nav-h, 0px)),
         var(--overlay-clear, 0px)
       );
     }
@@ -357,12 +345,10 @@
     border-color: var(--gold);
   }
 
-  @media screen and (max-width: 600px) {
-    .toast-act {
-      display: inline-flex;
-      align-items: center;
-      min-height: var(--thumb);
-    }
+  .toast-act {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--thumb);
   }
 
   @keyframes toastIn {

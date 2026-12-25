@@ -194,7 +194,7 @@
   }
 
   /* The thumb target (DESIGN.md, "The Phone-First Rule"); the label keeps its center. */
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: 600px), screen and (pointer: coarse) {
     .chip {
       display: inline-flex;
       align-items: center;

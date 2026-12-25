@@ -23,6 +23,7 @@ import { communities, communityGroup, sectionGroup } from './sections.js';
 import { VOLUME_ORDER, volumeName } from './sectionProps.js';
 import {
   cardStats,
+  statPairs,
   descOf,
   eqLine,
   eqCells,
@@ -146,25 +147,54 @@ describe('the pieces of the line', () => {
   });
 });
 
-describe('the chips of a full card', () => {
+describe('the stat block of a full card', () => {
+  /* The fixture's line without its tier, which the ladder or the line under the name holds;
+     an armor's part leads with its label. */
+  for (const id of Object.keys(FIXTURE)) {
+    for (const lang of ['ru', 'en'] as const) {
+      it(`holds each part of the stat line of ${id} in ${lang}`, () => {
+        const record = index.byId.get(id) as Record_;
+        const got = statPairs(record, lang, dict(lang)).map((p) =>
+          record.eq?.t === 'armor' ? `${p.label} ${p.value}` : p.value
+        );
+        expect([...got].sort()).toEqual([...(FIXTURE[id]?.[lang] ?? [])].slice(1).sort());
+      });
+    }
+  }
+
+  it('leads with the damage of a weapon and labels each part', () => {
+    const blade = index.byId.get('q26') as Record_;
+    expect(statPairs(blade, 'ru', dict('ru'))).toEqual([
+      { label: 'Урон', value: 'd10+3 физ', main: true },
+      { label: 'Дистанция', value: 'Вплотную' },
+      { label: 'Характеристика', value: 'Проворность' },
+      { label: 'Хват', value: 'Двуручное' },
+      { label: 'Класс', value: 'Физическое' }
+    ]);
+  });
+
+  it('leaves out a part the record lacks, and is empty for loot', () => {
+    const bare = { ...(index.byId.get('q26') as Record_) };
+    bare.eq = { t: 'weapon', tier: 1, dmg: 'd6' };
+    expect(statPairs(bare, 'en', dict('en'))).toEqual([
+      { label: 'Damage', value: 'd6', main: true }
+    ]);
+    expect(statPairs(index.byId.get('ci1') as Record_, 'en', dict('en'))).toEqual([]);
+  });
+});
+
+describe('the chip of a full loot card', () => {
   const loot = (tier?: Record_['tier']) =>
     ({ ...(index.byId.get('ci1') as Record_), tier }) as Record_;
 
-  it('are the stat block of equipment, without the type', () => {
-    const blade = index.byId.get('q26') as Record_;
-    expect(cardStats(blade, 'ru', LABELS.ru)).toEqual(
-      eqParts(blade, 'ru', LABELS.ru, { noType: true })
-    );
+  it('is its numeric tier, in both languages', () => {
+    expect(cardStats(loot(3), LABELS.ru)).toEqual(['Ранг 3']);
+    expect(cardStats(loot(3), LABELS.en)).toEqual(['Tier 3']);
   });
 
-  it('are the numeric tier of loot, in both languages', () => {
-    expect(cardStats(loot(3), 'ru', LABELS.ru)).toEqual(['Ранг 3']);
-    expect(cardStats(loot(3), 'en', LABELS.en)).toEqual(['Tier 3']);
-  });
-
-  it('are none for loot with a lettered tier or no tier', () => {
+  it('is absent for loot with a lettered tier or no tier', () => {
     for (const tier of ['A', 'C', undefined] as const) {
-      expect(cardStats(loot(tier), 'ru', LABELS.ru)).toEqual([]);
+      expect(cardStats(loot(tier), LABELS.ru)).toEqual([]);
     }
   });
 });
@@ -190,7 +220,7 @@ describe('the interface words', () => {
     expect(dict('ru').providers).toBe('Способы входа');
   });
 
-  it('names each section by its label, and the lists «Мои списки»', () => {
+  it('names each section by its label, and the lists «Списки»', () => {
     for (const lang of ['ru', 'en'] as const) {
       const t = dict(lang);
       for (const [s, key] of Object.entries(SECTION_LABEL) as [Section, keyof typeof t][]) {
@@ -198,8 +228,8 @@ describe('the interface words', () => {
       }
     }
     expect(Object.keys(SECTION_LABEL)).toHaveLength(20);
-    expect(sectionLabel('lists', dict('ru'))).toBe('Мои списки');
-    expect(sectionLabel('lists', dict('en'))).toBe('My lists');
+    expect(sectionLabel('lists', dict('ru'))).toBe('Списки');
+    expect(sectionLabel('lists', dict('en'))).toBe('Lists');
     expect(sectionLabel('roll/alt', dict('ru'))).toBe('Альтернативные таблицы');
     expect(sectionLabel('roll/alt', dict('en'))).toBe('Alternate tables');
   });
@@ -257,7 +287,7 @@ describe('the interface words', () => {
       "Import the archive's homebrew.json on the My items page first: then the lists link those items, not copies."
     );
     expect(dict('en').hbImportZipLists).toBe(
-      "Then import the archive's lists.json on the My lists page."
+      "Then import the archive's lists.json on the Lists page."
     );
     expect(dict('ru').importZipHomebrew).toMatch(/^Сначала /);
     expect(dict('ru').hbImportZipLists).toMatch(/^Затем /);

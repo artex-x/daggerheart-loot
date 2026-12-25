@@ -488,7 +488,7 @@
   @media (max-width: 600px) {
     /* 16 px: a smaller field makes iOS zoom the page on focus. */
     .newname {
-      font-size: 16px;
+      font-size: var(--t-body);
     }
   }
 

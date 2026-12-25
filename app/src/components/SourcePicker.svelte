@@ -169,10 +169,4 @@
     width: auto;
     min-width: 0;
   }
-
-  @media (max-width: 600px) {
-    select {
-      height: 44px;
-    }
-  }
 </style>

@@ -382,7 +382,8 @@
     margin: 0;
     min-width: 0;
     font-size: var(--t-page);
-    font-weight: var(--h-page-weight);
+    font-family: var(--display);
+    font-weight: var(--display-weight);
     letter-spacing: var(--h-page-spacing);
     overflow-wrap: anywhere;
   }
@@ -401,7 +402,7 @@
 
   .searchrow :global(input[type='search']),
   .searchrow :global(.btn.sm) {
-    height: 40px;
+    height: max(40px, var(--thumb));
   }
 
   .searchrow .grow {
@@ -438,7 +439,7 @@
     min-width: 0;
     max-width: 100%;
     margin: 0 0 10px;
-    line-height: 16px;
+    line-height: 1.25;
     font-size: var(--t-data);
     color: var(--muted);
     white-space: nowrap;

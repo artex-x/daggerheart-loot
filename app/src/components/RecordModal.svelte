@@ -68,48 +68,8 @@
   });
 
   /* Up to 760 px the toast floats over the action dock, not over its buttons (`Toast`). */
-  $effect(() => {
-    void it;
-    const dock = dialog?.querySelector<HTMLElement>('.cardpick');
-    return dialog && dock ? watchBarHeight(dock, '--dock-h', dialog) : undefined;
-  });
-
-  /* Under 481 px of height the dock joins the card's scroll, and the toast rises above it
-     while it is in view (`Toast`'s `--dock-clear`). */
-  $effect(() => {
-    void it;
-    const box = dialog;
-    const dock = box?.querySelector<HTMLElement>('.cardpick');
-    const card = box?.querySelector<HTMLElement>('.modal-card');
-    if (!box || !dock || !card) return;
-    /* jsdom has no `matchMedia`: there the window is never short. */
-    const short =
-      typeof matchMedia === 'function'
-        ? matchMedia('(max-width: 760px) and (max-height: 480px)')
-        : undefined;
-    const write = (): void => {
-      const top = dock.getBoundingClientRect().top;
-      if (short?.matches && top < window.innerHeight) {
-        box.style.setProperty('--dock-clear', `${String(window.innerHeight - top + 8)}px`);
-      } else box.style.removeProperty('--dock-clear');
-    };
-    write();
-    /* The card's entrance moves the dock, and the picture and the text change its top as they
-       load. */
-    const watch = typeof ResizeObserver === 'function' ? new ResizeObserver(write) : undefined;
-    const content = card.querySelector('.card');
-    if (content) watch?.observe(content);
-    card.addEventListener('scroll', write, { passive: true });
-    card.addEventListener('animationend', write);
-    window.addEventListener('resize', write);
-    return () => {
-      watch?.disconnect();
-      card.removeEventListener('scroll', write);
-      card.removeEventListener('animationend', write);
-      window.removeEventListener('resize', write);
-      box.style.removeProperty('--dock-clear');
-    };
-  });
+  const dock = (el: HTMLElement): (() => void) | undefined =>
+    watchBarHeight(el, '--dock-h', el.closest('dialog') ?? undefined);
 
   /* Every way this dialog closes - the close button, the backdrop, Escape -
      ends in the browser firing the dialog's own "close" event, so one handler
@@ -162,6 +122,7 @@
         app.markArtBroken(bad);
       }}
       manage={own}
+      {dock}
     >
       {#snippet pick()}
         <!-- The row toasts through `app.say`; the toast is drawn inside this dialog while
@@ -249,7 +210,7 @@
     padding-right: 112px;
   }
 
-  /* The bottom sheet and its dock, which anchors both menus. */
+  /* The bottom sheet; its dock is `RecordCard`'s. */
   @media (max-width: 760px) {
     dialog[open] {
       padding: 0;
@@ -279,54 +240,6 @@
 
     .modal-card :global(.card.dossier) {
       padding: 0 16px;
-    }
-
-    .modal-card :global(.card.dossier .cardpick) {
-      position: sticky;
-      bottom: 0;
-      z-index: 3;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 12px -16px 0;
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-    }
-
-    .modal-card :global(.cardpick > .btn),
-    .modal-card :global(.cardpick .morewrap),
-    .modal-card :global(.cardpick .morewrap > .btn) {
-      width: 100%;
-      justify-content: center;
-    }
-
-    .modal-card :global(.cardpick > :last-child:nth-child(odd)) {
-      grid-column: 1 / -1;
-    }
-
-    .modal-card :global(.card.dossier .cardpick .seldrop) {
-      position: static;
-    }
-
-    /* The picture fills the card in a short window and pushes the dock out of view (measured
-       at 600x500, 760x560 and 700x481, 2026-11-10): at most 45dvh, its width by 4:3. */
-    .modal-card :global(.card.dossier .card-media) {
-      max-height: 45dvh;
-      width: auto;
-      max-width: 100%;
-      justify-self: center;
-    }
-  }
-
-  /* A dock of two rows would take almost half of a window this short, so it joins the
-     scroll; `relative` keeps it the menus' anchor. */
-  @media (max-width: 760px) and (max-height: 480px) {
-    .modal-card :global(.card.dossier .cardpick) {
-      position: relative;
-      margin: 12px 0 16px;
-      padding: 0;
-      border-top: 0;
     }
   }
 

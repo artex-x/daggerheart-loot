@@ -140,7 +140,7 @@
     align-items: center;
     gap: 8px;
     width: 100%;
-    /* A row target up to 600 px (DESIGN.md, "The Phone-First Rule"). */
+    /* A row target on touch (DESIGN.md, "The Phone-First Rule"). */
     min-height: max(36px, var(--thumb) + 4px);
     padding: 0 8px;
     border: 0;
@@ -249,7 +249,7 @@
   /* 16 px: a smaller field makes iOS zoom the page on focus (as `RollSelect.svelte`). */
   @media (max-width: 600px) {
     input.pickq {
-      font-size: 16px;
+      font-size: var(--t-body);
     }
   }
 </style>

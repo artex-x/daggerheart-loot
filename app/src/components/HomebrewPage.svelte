@@ -580,7 +580,7 @@
 
   .tools :global(input[type='search']),
   .tools :global(.btn.sm) {
-    height: 40px;
+    height: max(40px, var(--thumb));
   }
 
   .grow {
@@ -621,7 +621,7 @@
     align-items: baseline;
     margin: 6px 0 0;
     font-size: var(--t-data);
-    line-height: 16px;
+    line-height: 1.25;
     color: var(--muted);
     white-space: nowrap;
   }

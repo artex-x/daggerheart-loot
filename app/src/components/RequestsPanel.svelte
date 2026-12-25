@@ -582,7 +582,7 @@
     overflow-wrap: anywhere;
   }
 
-  /* «Открыть» after the notice: the thumb target up to 600 px and 24 px from 601 px by a
+  /* «Открыть» after the notice: the thumb target on touch, else 24 px, by a
      padded box, the growth given back (DESIGN.md, "The Phone-First Rule"). */
   .ntext a {
     position: relative;

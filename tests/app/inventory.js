@@ -586,7 +586,23 @@ const ROW2_CI2 = 'Пронзительная Свирель';
 
 const STATES = [
   { id: '#/i/ci1', route: '#/i/ci1', why: 'a loot record' },
-  { id: '#/i/q1', route: '#/i/q1', why: 'an equipment record' },
+  { id: '#/i/q1', route: '#/i/q1', why: 'an equipment record: the stat pairs, the ladder' },
+  {
+    id: '#/i/ci1 ~ dock',
+    route: '#/i/ci1',
+    width: 360,
+    why: 'up to 760 px: the dock «В список», «Поделиться», «Ещё», no job bar, and «Ещё» open with «Печать» first',
+    enter: (d) => d.openMore(),
+    again: (d) => d.openMore()
+  },
+  {
+    id: '#/i/q313 ~ armor dialog',
+    route: '#/i/q313',
+    why: "an armor's dialog: «Пороги» and «Броня» as pairs, the tier in the ladder",
+    enter: async (d) => {
+      await d.click('Улучшенный Стеганый Доспех');
+    }
+  },
   {
     id: '#/i/nope',
     // The old form: the host answers /i/nope, an id with no file, with 404.html.
@@ -1897,7 +1913,13 @@ const STATES = [
   {
     id: '#/lists',
     route: '#/lists',
-    why: 'signed out: the head with the pin and no primary, the plate with the kind glyph and the sign-in prompt'
+    why: 'signed out: the two tabs, the head with the pin and no primary, the plate with the kind glyph, what a list is for and «Войти»'
+  },
+  {
+    id: '#/lists ~ narrow',
+    route: '#/lists',
+    width: 360,
+    why: 'signed out at 360 px: the header with no jobs, the two tabs, «Ещё» beside the heading, the plate, then the job bar with «Списки» current'
   },
   {
     id: '#/lists as gm1',
@@ -1911,7 +1933,7 @@ const STATES = [
   {
     id: '#/lists ~ page not loaded',
     route: '#/roll/std',
-    why: "signed out, the account pages' chunk did not load: the heading «Мои списки» over «Не получилось загрузить страницу.» and «Повторить»",
+    why: "signed out, the account pages' chunk did not load: the heading «Списки» over «Не получилось загрузить страницу.» and «Повторить»",
     enter: async (d) => {
       await d.failChunk('accountPages');
       await d.go('#/lists');
@@ -2049,7 +2071,7 @@ const STATES = [
     id: '#/lists ~ requests as gm1',
     route: '#/lists',
     as: 'gm1',
-    why: 'two purchase requests on «Лавка кузнеца», one per link: the neutral chip «Новое в списке (2)» in its card and in its link name; no chip on the other cards; the toast «Новых запросов по списку «Лавка кузнеца»: 2» with «Открыть»; the tab title «(2) Мои списки - ...»',
+    why: 'two purchase requests on «Лавка кузнеца», one per link: the neutral chip «Новое в списке (2)» in its card and in its link name; no chip on the other cards; the toast «Новых запросов по списку «Лавка кузнеца»: 2» with «Открыть»; the tab title «(2) Списки - ...»',
     enter: async (d) => {
       await twoRequests(d);
       for (let i = 0; i < 40 && !(await d.count('.listcard-new')); i++) await d.settle();
@@ -2224,7 +2246,7 @@ const STATES = [
     id: SHOP + ' ~ session ended as gm1',
     route: SHOP,
     as: 'gm1',
-    why: 'a rename with no network, then a sign-out in another tab: the address kept, «Мои списки» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same',
+    why: 'a rename with no network, then a sign-out in another tab: the address kept, «Списки» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same',
     enter: async (d) => {
       await d.fake('setOffline', true);
       await d.type(NAME.ru.rename, ' у моста');
@@ -2240,7 +2262,7 @@ const STATES = [
     route: SHOP,
     as: 'gm1',
     width: 360,
-    why: 'the same session end at 360 px: «Мои списки» and the plate with its lead and «Войти», as the other sign-in plates at that width',
+    why: 'the same session end at 360 px: «Списки» and the plate with its lead and «Войти», as the other sign-in plates at that width',
     enter: async (d) => {
       await d.fake('setOffline', true);
       await d.type(NAME.ru.rename, ' у моста');
@@ -2594,13 +2616,13 @@ const STATES = [
   {
     id: SHOP,
     route: SHOP,
-    why: 'signed out on an account address: the heading «Мои списки» and the sign-in plate with «Войдите, чтобы открыть список: он открывается только в аккаунте, где его создали.» and «Войти»'
+    why: 'signed out on an account address: the heading «Списки» and the sign-in plate with «Войдите, чтобы открыть список: он открывается только в аккаунте, где его создали.» and «Войти»'
   },
   {
     id: LIST_GONE + ' as gm1',
     route: LIST_GONE,
     as: 'gm1',
-    why: 'signed in, an id the account does not hold: «Этого списка нет в вашем аккаунте», the cause with «Вы вошли как gm1@example.test.», «Мои списки» and «Открыть таблицы»',
+    why: 'signed in, an id the account does not hold: «Этого списка нет в вашем аккаунте», the cause with «Вы вошли как gm1@example.test.», «Списки» and «Открыть таблицы»',
     enter: async (d) => {
       await d.settled();
     }
@@ -3435,7 +3457,7 @@ const STATES = [
     id: '#/s/gm-token-1 ~ saved as gm2',
     route: '#/s/gm-token-1',
     as: 'gm2',
-    why: 'signed in, after «Сохранить в мои списки»: the copy at #/lists/<uuid(5000)> with both GM notes, «Поделиться», the toast «Копия списка «Лавка кузнеца» сохранена в «Мои списки»»',
+    why: 'signed in, after «Сохранить в мои списки»: the copy at #/lists/<uuid(5000)> with both GM notes, «Поделиться», the toast «Копия списка «Лавка кузнеца» сохранена в «Списки»»',
     enter: async (d) => {
       await d.click('Сохранить в мои списки');
     },
@@ -3983,7 +4005,7 @@ const STATES = [
     id: '#/roll/std ~ account menu as gm1',
     route: '#/roll/std',
     as: 'gm1',
-    why: 'the account menu open: «Аккаунт», «Мои списки», «Мои предметы», «Выйти»',
+    why: 'the account menu open: «Аккаунт», «Выйти»',
     enter: async (d) => {
       await d.press('Аккаунт: gm1@example.test');
     }

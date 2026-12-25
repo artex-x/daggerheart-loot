@@ -78,7 +78,7 @@
       align-items: center;
       gap: 6px;
       width: auto;
-      height: 32px;
+      height: max(32px, var(--thumb));
       padding: 0 12px 0 10px;
       border-radius: var(--r-sm);
       font: 600 var(--t-data) / 1 var(--ui);

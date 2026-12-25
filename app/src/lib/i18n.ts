@@ -140,12 +140,47 @@ export function eqParts(
   return out.filter(Boolean);
 }
 
+/** One part of a record's stat block. */
+export interface StatPair {
+  label: string;
+  value: string;
+  /** The part that leads the block: a weapon's damage. */
+  main?: true;
+}
+
 /**
- * Returns the chips of a full record card: the stat block, or the numeric tier of loot.
- * `'A'` and `'C'` are badges.
+ * Returns the stat block of a full record card: a weapon's damage, range, trait, burden and
+ * class, an armor's thresholds and score, each with its label. A part the record lacks is
+ * left out; a record with no `eq` returns none.
  */
-export function cardStats(it: Record_, lang: Lang, labels: StatLabels): string[] {
-  if (it.eq) return eqParts(it, lang, labels, { noType: true });
+export function statPairs(
+  it: Record_,
+  lang: Lang,
+  t: Pick<Dict, 'pcDmg' | 'eqRange' | 'eqTrait' | 'eqBurden' | 'eqClass' | 'eqTh' | 'eqScore'>
+): StatPair[] {
+  const cells = eqCells(it, lang, { tier: '', thresholds: '', armorScore: '', artifact: '' });
+  const order: [string, number][] =
+    it.eq?.t === 'armor'
+      ? [
+          [t.eqTh, 0],
+          [t.eqScore, 1]
+        ]
+      : [
+          [t.pcDmg, 3],
+          [t.eqRange, 2],
+          [t.eqTrait, 1],
+          [t.eqBurden, 4],
+          [t.eqClass, 0]
+        ];
+  return order.flatMap(([label, at]): StatPair[] => {
+    const value = cells[at]?.trim();
+    if (!value) return [];
+    return [at === 3 ? { label, value, main: true } : { label, value }];
+  });
+}
+
+/** Returns the chip of a full loot card, its numeric tier. `'A'` and `'C'` are badges. */
+export function cardStats(it: Record_, labels: Pick<StatLabels, 'tier'>): string[] {
   return typeof it.tier === 'number' ? [`${labels.tier} ${String(it.tier)}`] : [];
 }
 

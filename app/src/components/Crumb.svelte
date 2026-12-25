@@ -34,7 +34,8 @@
     align-items: center;
     flex: none;
     gap: 4px;
-    min-height: 24px;
+    min-height: max(24px, var(--thumb));
+    margin-block: min(0px, calc((24px - var(--thumb)) / 2));
     color: var(--muted);
     font-size: var(--t-small);
     text-decoration: none;
@@ -42,13 +43,6 @@
 
   .back:hover {
     color: var(--txt);
-  }
-
-  @media screen and (max-width: 600px) {
-    .back {
-      min-height: var(--thumb);
-      margin-block: min(0px, calc((24px - var(--thumb)) / 2));
-    }
   }
 
   .ttl {
@@ -60,7 +54,8 @@
     margin: 0;
     overflow: hidden;
     font-size: var(--t-page);
-    font-weight: var(--h-page-weight);
+    font-family: var(--display);
+    font-weight: var(--display-weight);
     letter-spacing: var(--h-page-spacing);
     line-height: 1.25;
     overflow-wrap: anywhere;
@@ -73,6 +68,13 @@
     .crumb {
       flex-wrap: wrap;
       row-gap: 0;
+    }
+  }
+
+  /* A 60-character name keeps to its three lines at 320 px. */
+  @media (max-width: 340px) {
+    .ttl {
+      font-size: var(--t-section);
     }
   }
 </style>

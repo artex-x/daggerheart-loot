@@ -734,6 +734,52 @@ describe('«Печать»', () => {
     app.stop();
   });
 
+  it('leads «Ещё» up to 760 px, and its prompt gives the focus back to «Ещё»', async () => {
+    const app = await started(fakeCloud(SEED));
+    app.band = 'narrow';
+    const { container } = render(PickRow, { app, index: app.index!, it: record(app) });
+    expect(printButton()).toBeNull();
+    const more = screen.getByRole('button', { name: t.moreMenu });
+    await userEvent.click(more);
+    const [first] = await screen.findAllByRole('menuitem');
+    expect(first).toHaveAccessibleName(t.print);
+    expect(first?.querySelector('svg')).not.toBeNull();
+    await expectNoA11yViolations(container);
+    await userEvent.click(first as HTMLElement);
+    expect(screen.getByText(t.signInToPrint)).toBeInTheDocument();
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: t.signIn }));
+    await userEvent.click(screen.getByRole('button', { name: t.cancel }));
+    expect(document.activeElement).toBe(more);
+    app.stop();
+  });
+
+  it('is disabled in «Ещё» while a set is made', async () => {
+    const app = await started(fakeCloud(SEED, 'gm2'));
+    app.band = 'narrow';
+    app.printing = true;
+    render(PickRow, { app, index: app.index!, it: record(app) });
+    await userEvent.click(screen.getByRole('button', { name: t.moreMenu }));
+    expect(await screen.findByRole('menuitem', { name: t.print })).toBeDisabled();
+    app.stop();
+  });
+
+  it('is followed by «Изменить» on an own item up to 760 px', async () => {
+    const app = await started(fakeCloud(SEED, 'gm1'));
+    await waitFor(() => {
+      expect(app.recordFor(AXE_KEY)).toBeTruthy();
+    });
+    app.band = 'narrow';
+    const axe = app.recordFor(AXE_KEY);
+    if (!axe) throw new Error('no axe');
+    render(PickRow, { app, index: app.index!, it: axe });
+    expect(screen.queryByRole('link', { name: t.edit })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: t.moreMenu }));
+    const items = await screen.findAllByRole('menuitem');
+    expect(items.slice(0, 2).map((i) => i.textContent.trim())).toEqual([t.print, t.edit]);
+    expect(items[1]).toHaveAttribute('href', '/homebrew/' + AXE_KEY);
+    app.stop();
+  });
+
   it("returns a modal's sign-in to the record's own address, and a second press closes it", async () => {
     const app = await started(fakeCloud(SEED), '#/tables/core_item');
     render(PickRow, { app, index: app.index!, it: record(app), inModal: true });

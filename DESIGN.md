@@ -9,16 +9,16 @@ colors:
   seal-gold-pressed: "#c99b52"
   seal-gold-pressed-deep: "#b8873f"
   ink-on-gold: "#1a1206"
-  vault-ink: "#0e0c15"
+  vault-ink: "#0b0a10"
   vault-ink-deep: "#14111d"
-  vault-wall: "#1a1626"
-  vault-wall-lit: "#221d31"
-  seam: "#312a45"
+  vault-wall: "#1b1727"
+  vault-wall-lit: "#272139"
+  seam: "#3a3353"
   seam-lit: "#3f3758"
   chalk: "#ece8f6"
   chalk-soft: "#cfc8e0"
-  ash-violet: "#9b93b3"
-  ash-violet-low: "#8a83a3"
+  ash-violet: "#b2abc8"
+  ash-violet-low: "#9b93b3"
   relic-blue: "#7a8ee0"
   philtre-green: "#9ec96a"
   forge-copper: "#d48e6a"
@@ -26,7 +26,8 @@ colors:
   patina-teal: "#5ec9c4"
   hope-amber: "#e9b949"
   fear-violet: "#8a72d6"
-  field-line: "#6e6690"
+  fear-violet-text: "#9a85dd"
+  field-line: "#7d75a0"
   alarm-red: "#e0685f"
   alarm-red-text: "#f0a49d"
   tag-ground: "rgb(10 8 16 / 50%)"
@@ -40,48 +41,54 @@ colors:
   print-die: "#f7ef83"
   print-strip-line: "#75788a"
 typography:
+  display:
+    fontFamily: "'Source Serif 4', georgia, 'Times New Roman', serif"
+    fontSize: "28px"
+    fontWeight: 600
+    lineHeight: 1.28
+    letterSpacing: "-0.01em"
   headline:
-    fontFamily: "'Source Sans 3 Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "{typography.display.fontFamily}"
     fontSize: "23px"
-    fontWeight: 680
+    fontWeight: 600
     letterSpacing: "-0.01em"
   section:
-    fontFamily: "{typography.headline.fontFamily}"
+    fontFamily: "{typography.display.fontFamily}"
     fontSize: "20px"
-    fontWeight: 680
+    fontWeight: 600
     lineHeight: 1.28
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "{typography.headline.fontFamily}"
+    fontFamily: "{typography.display.fontFamily}"
     fontSize: "18px"
-    fontWeight: 680
+    fontWeight: 600
     lineHeight: 1.28
     letterSpacing: "-0.01em"
   body:
-    fontFamily: "{typography.headline.fontFamily}"
+    fontFamily: "'Source Sans 3 Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.6
   control:
-    fontFamily: "{typography.headline.fontFamily}"
+    fontFamily: "{typography.body.fontFamily}"
     fontSize: "15px"
     fontWeight: 600
   body-small:
-    fontFamily: "{typography.headline.fontFamily}"
+    fontFamily: "{typography.body.fontFamily}"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.55
   data:
-    fontFamily: "{typography.headline.fontFamily}"
+    fontFamily: "{typography.body.fontFamily}"
     fontSize: "13px"
     fontWeight: 400
   label:
-    fontFamily: "{typography.headline.fontFamily}"
+    fontFamily: "{typography.body.fontFamily}"
     fontSize: "12px"
     fontWeight: 650
     letterSpacing: "0.1em"
   badge:
-    fontFamily: "{typography.headline.fontFamily}"
+    fontFamily: "{typography.body.fontFamily}"
     fontSize: "11.5px"
     fontWeight: 650
     letterSpacing: "0.07em"
@@ -244,7 +251,7 @@ the two disagree, the code is right and this file is stale.
 - A five-hue tag system that lives on badges alone.
 - Tonal depth from a four-step surface ramp, plus exactly one shadow.
 - One self-hosted UI face, Source Sans 3, with tabular figures.
-- A locked type scale of ten steps, enforced by a test.
+- A locked type scale, enforced by a test.
 - Monospace only for a value a person types or counts: a number field, a rung,
   a quantity, a price, damage dice. Every label is set in the UI face.
 - Two worlds in one product: the dark screen, and the white printed card.
@@ -292,26 +299,27 @@ ordinary item.
 
 ### Neutral
 
-- **Vault Ink** (`#0e0c15`): the page ground. The top of the page is one
+- **Vault Ink** (`#0b0a10`): the page ground. The top of the page is one
   linear ground, `linear-gradient(180deg, var(--bg2) 0, var(--bg) 520px)`,
-  that scrolls with the page (`background-attachment: scroll`). The site share
-  cards draw the same ground.
+  that scrolls with the page (`background-attachment: scroll`). The share cards, the
+  record stubs and the icons keep the older `#0e0c15` (`docs/artwork.md`).
 - **Vault Ink Deep** (`#14111d`): input wells, and the top of the page ground. An input is a hole in the plate,
   darker than the plate it sits in.
-- **Vault Wall** (`#1a1626`) and **Vault Wall Lit** (`#221d31`): the plate ramp.
+- **Vault Wall** (`#1b1727`) and **Vault Wall Lit** (`#272139`): the plate ramp.
   Panels and cards fill top-down from Lit to Wall.
-- **Seam** (`#312a45`) and **Seam Lit** (`#3f3758`): the hairline borders. Seam
+- **Seam** (`#3a3353`) and **Seam Lit** (`#3f3758`): the hairline borders. Seam
   outlines a plate; Seam Lit outlines a button or a chip.
-- **Field Line** (`#6e6690`, `--field-line`): the border of a field, 3:1 or more
+- **Field Line** (`#7d75a0`, `--field-line`): the border of a field, 3:1 or more
   on every ground (WCAG 1.4.11).
 - **Chalk** (`#ece8f6`): primary text.
 - **Chalk Soft** (`#cfc8e0`, `--txt-soft`): prose a step under Chalk - a record's
   description, a help panel, the markup preview.
-- **Ash Violet** (`#9b93b3`): secondary text and the resting state of every
-  control label.
-- **Ash Violet Low** (`#8a83a3`): captions, placeholders and empty states. It
-  measures 4.93:1 on a panel and 5.41:1 on the page ground. Its predecessor
-  measured 3.89:1 and carried exactly the text a lost person reads.
+- **Ash Violet** (`#b2abc8`): secondary text and the resting state of every
+  control label. 7:1 or more on every ground.
+- **Ash Violet Low** (`#9b93b3`): captions, placeholders and empty states. 5.3:1 on
+  Vault Wall Lit, 6.0:1 on Vault Wall and 6.8:1 on the page ground.
+- **Fear Violet Text** (`#9a85dd`, `--fear-text`): the fear hue where it is text, 4.97:1 on
+  Vault Wall Lit; Fear Violet itself is 4.01:1 there and keeps the die mark and the ring.
 
 ### Named Rules
 
@@ -343,41 +351,48 @@ surface color and never white.
 `@fontsource-variable/source-sans-3`, upright and italic, with full Cyrillic),
 with the system stack behind it (`-apple-system`, `BlinkMacSystemFont`,
 `Segoe UI`, Roboto).
+**Display Font:** Source Serif 4 (`'Source Serif 4'`, `--display`, from
+`@fontsource/source-serif-4` at weight 600, with full Cyrillic), with Georgia behind it:
+page and section headings and the names of record cards.
 The print card uses the UI font too (`var(--ui)`), at its own sizes.
 **Numeral Font:** `ui-monospace`, with `SF Mono`, Menlo and Consolas behind it.
 
-**Character:** One neutral workhorse family does everything, and a monospace
-face is reserved for values a person types or counts. The pairing has no voice of its own on purpose. The
-record names and the artwork carry the setting; the interface type carries the
-catalog.
+**Character:** A serif names things, one neutral workhorse family does everything else, and
+a monospace face is reserved for values a person types or counts. The serif is for names
+only: a control, a stat and a number never take it. Names in table rows, list rows and
+tiles are in the UI font.
 
 ### Hierarchy
 
-- **Headline** (`--t-page`, 680, 23px, -0.01em): the page title. One per route.
-- **Section** (`--t-section`, 20px): a section heading, and a record name on a
+- **Display** (`--t-display`, serif 600, 28px): a record's name on a dossier from 761px;
+  23px below it.
+- **Headline** (`--t-page`, serif 600, 23px, -0.01em): the page title. One per route. In the
+  UI font it is the damage that leads a stat block.
+- **Section** (`--t-section`, serif 600, 20px): a record name on a
   full card, where the record is the subject of the page rather than one result
   in a grid.
-- **Title** (`--t-title`, 680, 18px, 1.28, -0.01em): a record name on a card.
+- **Title** (`--t-title`, serif 600, 18px, 1.28, -0.01em): a record name on a card.
 - **Body** (`--t-body`, 400, 16px, 1.6): the page default, set on `body` and
   inherited by every control through `font: inherit`. Its measure follows The Measure
   Rule.
 - **Control** (`--t-control`, 15px): a control label.
 - **Body Small** (`--t-small`, 400, 14px, 1.55): record descriptions and
-  secondary prose. 1.62 on a full card.
+  secondary prose. A dossier's description is 15px at 1.6 in Chalk.
 - **Data** (`--t-data`, 13px): a stat line, a meta line, a small control. The
-  floor for data text.
-- **Label** (`--t-label`, 650, 12px, 0.1em, uppercase): field captions and
+  floor of the scale.
+- **Label** (`--t-label`, 650, 13px, 0.1em, uppercase): field captions and
   section labels, in Ash Violet Low.
-- **Badge** (`--t-badge`, 650, 11.5px, 0.07em, uppercase): every tag.
+- **Badge** (`--t-badge`, 650, 13px, 0.07em, uppercase): every tag.
 - **Numeral** (`--t-num`, 650, 19px, monospace): the value in a number field.
 
 ### Named Rules
 
-**The Ten Steps Rule.** The scale is exactly 23, 20, 18, 16, 15, 14, 13, 12 and
-11.5 px, plus the 19 px numeral: the tokens `--t-page` to `--t-badge` and
-`--t-num` in `tokens.css`. A component takes a size from a token, never a
-literal. Data text is never below 13 px; only a label and a badge go under it.
-`tests/app/typo.js` measures every rendered element on its routes against that
+**The Type Steps Rule.** The scale is exactly 28, 23, 20, 18, 16, 15, 14 and 13 px, plus the
+19 px numeral: the tokens `--t-display` to `--t-badge` and
+`--t-num` in `tokens.css`, in `rem`, so the browser's text size moves every step. A
+component takes a size from a token, never a literal, and a text line box is unitless. No
+text is under 13 px. `tests/app/typo.js` repeats four pages with a root size of 24 px and
+measures every rendered element on its routes against that
 list and fails on a size that is not in it. A new step is a decision, and it
 lands in both places or not at all.
 
@@ -426,22 +441,24 @@ measure (The Row Text Rule). A menu item's second line keeps the 28ch of its 320
 the one exception. At 360px every class takes the column. `tests/app/states.js` cases 111,
 132 and 133 measure it.
 
-**The Local Font Rule.** One self-hosted family, from the build's own origin:
-the woff2 files of `@fontsource-variable/source-sans-3`, imported in `main.ts`
-and preloaded for the Latin and Cyrillic subsets in `app/index.html`. No font
+**The Local Font Rule.** Two self-hosted families, from the build's own origin, both imported
+in `main.ts`: `@fontsource-variable/source-sans-3`,
+preloaded for the Latin and Cyrillic subsets in `app/index.html`, and
+`@fontsource/source-serif-4/600.css` for headings and record names, not preloaded. No font
 service and no font from another origin, ever; `tests/app/typo.js` fails on a
 font request outside `/assets/`. The print card takes the same face, and its
 fit runs again once the face has loaded (`FontsPort`); a tab with no cached
-face prints in the system stack behind it.
+face prints in the system stack behind it. Georgia draws the names until the serif arrives.
 
 ## Layout
 
-One width governs everything: `--wrap: min(1440px, 100% - 32px)`. The header
-bar, the job row, `main` and the footer all take it, so the brand,
+One width governs everything: `--wrap: min(1440px, 100% - 32px)`, less the safe area at the
+sides. The header
+bar, `main` and the footer all take it, so the brand,
 the first control of the picker row (up to 760px) and the first word of the page share a left edge
 at every viewport. The 32px
 subtraction is the gutter, and `viewport-fit=cover` plus `env(safe-area-inset-*)`
-keeps the selection bar clear of a display cutout. The column grows with the
+keeps the bars clear of a display cutout. The column grows with the
 window from 1213px to 1472px, where it reaches 1440px, and stays 1440px and
 centered above that. A window up to 1212px draws as it did at 1180px, with two
 exceptions: the record page's dossier is at most 980px from a 1013px window, and the
@@ -451,13 +468,14 @@ of the column.
 320px is the narrowest width a page is built for (WCAG 1.4.10 reflow is defined
 at 320); a 280px window scrolls sideways.
 
-The page is a vertical stack: a sticky translucent header (`rgb(14 12 21 / 86%)`
-over a 14px backdrop blur) that holds the brand row and the three jobs (63px from
-761px, 111px at 360px; up to 760px it leaves on a scroll down and returns on a
-scroll up), the content, then the footer. Up to 760px the picker row of the roll pages,
+The page is a vertical stack: a sticky translucent header (`rgb(11 10 16 / 86%)`
+over a 14px backdrop blur) that holds the brand, the language and the account, and the
+four jobs from 761px (63px; up to 760px and in a short window it leaves on a scroll down
+and returns on a scroll up), the content, then the footer. Up to 760px the jobs are a bar
+fixed to the window's bottom. Up to 760px the picker row of the roll pages,
 the tables and «Мои предметы» is the first row of `main`, 8px under the header (The Head
 Order Rule). `main`
-carries 26px of top padding (8px where a picker row is its first child), 48px of bottom padding, and a 60vh minimum so a
+carries 26px of top padding (8px where a picker row or the lists job's tabs are its first child), 48px of bottom padding, and a 60vh minimum so a
 short route does not collapse. `scrollbar-gutter: stable` on `html` reserves the
 scrollbar whether a route needs one or not; without it a short page after a long
 one shifts the content fifteen pixels sideways.
@@ -471,20 +489,23 @@ so a one-field panel has no trailing gap.
 
 **The One Width Rule.** Anything that spans the page takes `var(--wrap)`. A new
 full-width element does not invent its own container or its own gutter. From
-1472px the column stays 1440px and centered; a reading surface keeps its measure
-at the column's left edge: the dossier at most 980px (`--dossier-w`), the
+1472px the column stays 1440px and centered; the dossier, at most 980px (`--dossier-w`), is
+centered in it, and a reading surface keeps its measure at the column's left edge: the
 editor's form at most 720px (it bites from about a 1206px window), and the account at
 most 1100px; from 1440px the editor's preview takes the rest of the column beside the
 form; text inside them keeps its class's measure (The Measure Rule).
 
 **The Two Breakpoints Rule.** The system has two, and a third step for the header.
-From 761px the brand, the three jobs, the language switch and the account
-control share one row, and the page head's pin and «Справка» show their labels;
-the sticky header is 63px. Up to 760px the jobs take a second row and the
-header is 111px at 360px in both languages (at most 112px). A linked section,
+From 761px the brand, the four jobs, the language switch and the account
+control share one row, and the page head's pin and «Справка» show their labels.
+Up to 760px the jobs are the bar at the window's bottom (Navigation). The sticky header is
+one row of 63px at every width. One height step serves short windows: at 480px of height or
+less (`ViewportPort.short`) the header and the job bar leave on a scroll down at each width,
+the header is out of view while a text field has the focus, and the editor's bar is in the
+flow. A linked section,
 row or card lands `--anchor-gap` (12px) under the header; `--sticky-h`, the
 header's measured height, is the page's `scroll-padding-top`, so a focused
-control stops clear of it. At 600px every target takes the thumb size (The
+control stops clear of it. Up to 600px and on touch every target takes the thumb size (The
 Phone-First Rule), row actions take their own line, and a roll card can be the tall face
 from 601px (The Roll Page Rule). The catalog adds one step, 1000px: from it the filter
 column sits beside the rows; from 761px it draws the wide head (the `h1`, the
@@ -508,8 +529,8 @@ one column below it, two from it, in the DOM order of the one column.
 «Настроить»); the pin, the help and the copy of every option are items of «Ещё». One
 exception: «Вся база» puts its two set actions, «Все в список» and «Скопировать все», first
 in «Ещё» up to 760px and as two buttons of the results line from 761px, where the other
-pages keep the copy; its count shares the control line with «Бросить», 40px tall (42px up to
-600px: the 40px stepper targets and the box border), and its results
+pages keep the copy; its count shares the control line with «Бросить», 40px tall (46px up to
+600px: the 44px stepper targets and the box border), and its results
 line reads «Бросок: N предметов». From 761px: the head (The Head
 Order Rule) with the `h1` «Бросок», the four mode pills and the labeled pin and help, a
 320px control pane, the results. The `h1` names the job at every width; the lit pill and
@@ -526,21 +547,24 @@ the labeled pin, then the search row and a row of kind chips that ends in the co
 line, so a picked kind adds no line above the first result.
 
 **The Dossier Rule.** A record page and the record dialog are one dossier: the
-picture beside the text from 761px and 4:3 above it below, no plate on a page. The
-name is drawn once. The dialog is a sheet at the bottom with a sticky dock up to 760px, not
-sticky in a window shorter than 481px, where two rows would take almost half of the
-height: a component rule, not a breakpoint. From 1440px the editor's preview is a
+picture beside the text from 560px (40% of the width, square), and 4:3 above it below, at most
+40dvh, or 50dvh beside the text in a short window; no plate on a page. The
+name is drawn once. The dialog is a sheet at the bottom up to 760px. Up to 760px the action
+row of the page and of the dialog is one dock: a row on the Vault Wall ground under a Seam
+line that sticks to the bottom of the window or the sheet at every height, with «В список»,
+«Поделиться» and «Ещё»; «Печать» and «Изменить» lead «Ещё» there. Equipment stats are
+labeled pairs between two Seam lines, the damage first and largest. From 1440px the editor's preview is a
 dossier too, with three controls («В список», «Скопировать ссылку», «Поделиться») under
 its link state line. «В список», «Поделиться», «Печать» and
-«Ещё» are the same four labeled controls on every record surface at every width;
-«Изменить» joins for the author. Two exceptions. The editor's preview holds its three
+«Ещё» are the same four labeled controls on every record surface;
+«Изменить» joins for the author; only their place changes up to 760px. Two exceptions. The editor's preview holds its three
 controls at every width. A roll result holds three controls, no
 «Печать», and a plain «В список», because the page's gold primary is the roll; on «Вся
 база» the three are «Перебросить», «В список» and «Ещё», which holds «Поделиться» first,
 because a reroll of one card is the per-card action of a draw. The
 copies and «Сохранить себе» live in «Ещё», a `Menu` that opens by the window's room in the
-top layer, on a page and in the dialog alike (FEATURES.md "Chrome", the overlay rule). Up to
-760px the dialog's picture is at most 45dvh tall, so the dock is in view in a short window. «В список» is the one
+top layer, on a page and in the dialog alike (FEATURES.md "Chrome", the overlay rule).
+«В список» is the one
 gold primary; an open «Ещё» is not drawn pressed, because gold marks a choice. A label
 never gives way to an icon (The Same Label Rule).
 
@@ -558,7 +582,7 @@ sheet, and the roll's «Дополнения ▾» opens the roll picker's sheet
 one sheet. Up to 760px a page with siblings reads its heading, not draws it, and the
 picker row names the page: the picker, the page's own tools, «Ещё» last (the tables' view
 switch, «Новый предмет» on the Items tab; the roll row holds none, because «Настроить»
-belongs to the results line). The row sits 8px under the header, 40px tall, 4px (6px from
+belongs to the results line). The row sits 8px under the header (under the lists job's tabs on «Мои предметы»), 40px tall, 44px on touch, 4px (6px from
 601px) above the page's first row, and the picker takes the free width, so «Ещё» holds still
 on a switch. The three pages draw one picker face (`--t-small`, two lines at most). The head's geometry follows the band only, never the content: the heading
 is constant, so a switch between siblings moves no pill, a row that some contents lack
@@ -573,17 +597,18 @@ Russian the chips take two lines (the rows start at 288px at 1000x720, measured
 place and no check (The Check Rule), and keeps its rest width: its label reserves the width
 of its lit weight, so lighting it moves no neighbor. Owner, 2026-11-05.
 
-**The Hidden Header Rule.** Up to 760px the whole header leaves on a scroll down
-and returns on a scroll up, on every page, because a phone reader needs the rows
+**The Hidden Header Rule.** Up to 760px, and at each width in a window of 480px of height or
+less, the whole header leaves on a scroll down and returns on a scroll up, on every page, because a phone reader needs the rows
 more than the jobs. It slides in 0.2s, or appears at once under reduced motion. It
 is shown at the top of a page, on a short page and after a navigation; a menu, a
 sheet, a dialog, a text field or a drag freezes it; a keyboard focus inside brings it back.
+The job bar stays on a scroll down; in the short window it goes and comes with the header.
 It never leaves the tab order. A focus on a header control keeps the page where it is: the
 header's controls carry a negative `scroll-margin-top` that cancels the page's `scroll-padding-top`.
 
 **The Same Label Rule.** A label does not change with the width, and a control
-is never only an icon where its label fits: the three jobs keep their labels at
-360px, the signed-out account control keeps «Войти» / "Sign in" at every width,
+is never only an icon where its label fits: the four jobs keep their labels at
+320px, the record dock drops its icons, not its labels, at 340px and below, the signed-out account control keeps «Войти» / "Sign in" at every width,
 the editor's phone bar draws its copy button as an icon, named «Скопировать ссылку»,
 beside the link state line, where the label does not fit at 320px; and the pin and the
 help are labeled buttons («Открывать при запуске» /
@@ -595,19 +620,15 @@ are items of «Ещё» on the catalog, the roller, `/homebrew`, `/search` and
 **The First-Screen Rule.** At 360x640 and at 1180x720, in Russian and in
 English, at scroll 0, the primary content of a route starts no lower than 40%
 of the viewport height (256px at 640, 288px at 720); the header counts as a
-control above it. Named exceptions: `/roll/std` at 360x640 starts at 322px, for
-the rarities on the dice (owner, 2026-10-29; it was 325px before the roll's picker row
-took the tables' place, 319.2px measured 2026-11-07); `/s/<token>` at 360x640 with its search
-row starts at 309px (owner, 2026-11-03, 286px; the built page measured 301px on 2026-11-05
-and 308.2px on 2026-11-06, when «Сохранить себе» took the thumb size, and the exception took
-it while the owner was away); `/s/<token>` with a 120-character list
-name, which takes three lines at every width, starts at 382px at 360x640 and at 312px at
-1180x720 (owner accepted the cost; measured 2026-12-23 and 2026-11-05); a GM link, which
-says «Ссылка мастера» under the name, starts at 356px at 360x640 and at 300px at 1180x720
-(measured 2026-12-23); and an account list's page with its folded requests or notices strip (a 6px inset up to
-760px) and its search row at 360x640 starts at 304px (the notices strip measured 260px on
-2026-11-06; measured 2026-11-05 while the owner was
-away, the owner's figure was 292px). From 761px to 999px the rule is checked at 768x1024
+control above it. Named exceptions: `/roll/std` at 360x640 starts at 282px, for
+the rarities on the dice (owner, 2026-10-29); `/s/<token>` at 360x640 with its search
+row starts at 269px (owner, 2026-11-03); `/s/<token>` with a 120-character list
+name, which takes three lines at every width, starts at 342px at 360x640 and at 312px at
+1180x720 (owner accepted the cost); a GM link, which
+says «Ссылка мастера» under the name, starts at 316px at 360x640 and at 300px at 1180x720;
+and an account list's page with its folded requests strip and its search row at 360x640
+starts at 265px. The one-row header took 40 to 48px from each of them (measured 2026-12-25).
+From 761px to 999px the rule is checked at 768x1024
 and 900x720 too, with one more exception: `/tables/*` in a 720px window starts at 291px,
 the pills' own row under the heading (The Head Order Rule), held to 294px (measured
 2026-11-07, when the supplements' tabs became the picker; it was 334px with their two lines;
@@ -627,19 +648,19 @@ time; GMs use a laptop about 80% of the time (`PRODUCT.md`, "Users"). The
 player surfaces (the shared list, the list page, the item, search, `/lists`)
 are designed at 360x640 first, then widened. The GM surfaces (the roller, the
 tables, homebrew, print) keep both widths and still pass the First-Screen Rule
-on a phone. Every mock and every review checks 360x640 first. Up to 600px every
-control a person presses is a thumb target of at least 40x40px (`--thumb`), the size of
-the mode row and the dice; a menu item and a row are 44px. A control with a box grows its
-box; a text link grows its padded box and keeps its line. From 601px the small button is
-32px. At every width a target is at least 24x24px or keeps the WCAG 2.5.8 spacing; a link
+on a phone. Every mock and every review checks 360x640 first. Up to 600px, and at every
+width on a device whose main input is touch (`pointer: coarse`), every
+control a person presses is a thumb target of at least 44x44px (`--thumb`). A control with a box grows its
+box; a text link grows its padded box and keeps its line. With a mouse from 601px the small
+button is 32px. At every width a target is at least 24x24px or keeps the WCAG 2.5.8 spacing; a link
 inside a sentence is the one exception, and a craft or relation line's link counts as one.
 From 601px a text control (a bare button, a footer link, the license summary) takes a
 24px padded box and gives the growth back, so no line moves. The fold «и ещё N» of a
 relation line is the exception: from 601px it keeps the line's height, as the line's links
 do, because a 24px box there comes closer than 2px to a badge on the line above ("Badges").
-Owner, 2026-11-05; sources: Android adaptive app quality, Tier 2 (Touch_Targets), and
+Owner, 2026-12-24; sources: Android adaptive app quality, Tier 2 (Touch_Targets), and
 Apple's Human Interface Guidelines, Accessibility. `tests/app/sweep.js` and
-`tests/app/states.js` case 109 hit-test it.
+`tests/app/states.js` cases 109 and 151 hit-test it.
 
 ## Elevation & Depth
 
@@ -708,7 +729,7 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 ### Buttons
 
 - **Shape:** 9px radius at full size (46px tall, 0 18px padding); 8px radius at
-  small size (32px tall from 601px and 40px up to 600px, 0 11px padding, 13px text).
+  small size (32px tall, 44px on touch and up to 600px, 0 11px padding, 13px text).
 - **Plain:** Vault Wall fill, Seam Lit border, Chalk label at 15px weight 600.
   The default.
 - **Primary:** a top-down gold gradient (`#e2b76c` to Seal Gold), an `#e8c27c`
@@ -737,7 +758,7 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 ### Chips
 
 - **Style:** pill, Vault Wall fill, Seam Lit border, Ash Violet label at 13px
-  weight 540; 40px tall and at least 40px wide up to 600px, the label centered.
+  weight 540; at least 44x44px on touch and up to 600px, the label centered.
 - **Chosen:** Seal Gold fill, Ink on Gold label at weight 650, for a choice
   that narrows the view, with the `check` icon before the label (The Check Rule).
 - **Pressed default:** a chip that stands for no narrowing («Все») takes the
@@ -863,13 +884,20 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 
 ### Navigation
 
-- **Jobs:** three real links, «Бросок» / "Roll", «Таблицы» / "Tables" and
-  «Поиск» / "Search", each with its icon before the label (the die, the table,
-  the magnifier), at 14px weight 560 in Ash Violet with a 2px transparent bottom
+- **Jobs:** four real links, «Бросок» / "Roll", «Таблицы» / "Tables",
+  «Поиск» / "Search" and «Списки» / "Lists", each with its icon before the label (the die, the
+  table, the magnifier, the list), at 14px weight 560 in Ash Violet with a 2px transparent bottom
   border. The lit job turns that border gold and the label Seal Gold Soft. Forced colors keep
   the current place visible: the underline of a tab takes `Highlight` and the others `Canvas`, a
   lit pill takes `Highlight` and `HighlightText`.
-  «Бросок» stands for the seventeen roll pages and opens the last one of the tab.
+  «Бросок» stands for the seventeen roll pages and opens the last one of the tab. «Списки»
+  carries a gold count of new purchase requests, «99+» past 99.
+- **Job bar:** up to 760px the jobs are one bar fixed to the window's bottom on the header's
+  ground: four equal columns, a 20px icon over a 13px label, 56px and the safe area, the lit
+  job under a 2px gold line at the top. A selection bar, a dock or the editor's bar takes
+  its place, so a phone draws one bar. Under 301px it wraps to two rows.
+- **Lists tabs:** «Списки» and «Мои предметы» are two underlined tabs, the first row of both
+  pages at every width, over the page head.
 - **Picker row:** up to 760px the first row of `main` on the seventeen roll pages, the
   tables and «Мои предметы», 8px under the header (the one picker face above). On a roll
   page the picker names the mode («Обычные правила ▾»); it opens a sheet titled «Бросок»
@@ -879,22 +907,19 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   «Альтернативные таблицы», «Вся база» and the button «Дополнения ▾», which shows the open
   supplement's name and opens the same sheet, centered. The controls compose the chip's
   tokens; the lit one takes the Seal Gold fill of the current place.
-- **Header:** sticky, translucent, blurred, with a one-pixel seam under it; 63px
-  from 761px, 111px at 360px. The DOM order is the brand, the language switch, the
-  account control, then the jobs, the reading order of the two rows up to 760px; from
-  761px the one row draws the jobs after the brand, so the Tab order there differs
-  from the visual order (WCAG 2.4.3). Kept: one DOM serves both layouts, and no
-  order was found that keeps both looks (2026-11-06).
+- **Header:** sticky, translucent, blurred, with a one-pixel seam under it, one row of 63px.
+  The DOM order is the brand, the language switch, the account control, then the jobs from
+  761px, which the row draws after the brand, so the Tab order there differs
+  from the visual order (WCAG 2.4.3).
 - **Brand:** the vault die - a d12 decagon in Seal Gold with a Seal Gold Soft
   face and a keyhole cut through it, with a 35 per cent gold drop shadow -
   beside a two-line wordmark: «Лут» in Russian, «Loot» in English, over
   «DAGGERHEART». The wordmark follows the language in the header only; the tab
-  title and the manifest keep their names. The same mark is the favicon, the
+  title and the manifest keep their names. At 340px and below «DAGGERHEART» is not drawn. The same mark is the favicon, the
   app icon and the share cards' mark (`docs/artwork.md`, "Icons").
 - **Account control:** 8px after the language switch, on the switch's own
   track - a person glyph and «Войти» signed out, a gold-soft initial in a
-  circle with a chevron signed in, with the gold ring on the account pages
-  (the account, the lists and «Мои предметы»), where no job is lit, and while
+  circle with a chevron signed in, with the gold ring on the account page and while
   its menu is open.
 
 - **List head:** `/homebrew` draws the catalog's: up to 760px the picker row (the shared
@@ -964,7 +989,7 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   a choice the summary and its warning line (the warning color, because a held line blocks
   nothing) come into view above the foot, then two independent folds, closed at each
   opening, each panel under its own button: the table (four columns up to 600px with the
-  price under the name, five from 601px) and the two copy toggles (40px targets up to
+  price under the name, five from 601px) and the two copy toggles (44px targets on touch and up to
   600px). The foot is a ghost «Отмена» and the primary «Добавить», last. The other pages
   keep the one-press menu.
 
@@ -977,7 +1002,7 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   a 20px chevron. The whole body is one `<button aria-expanded>`; a press unfolds
   the full row under it. Unfolded, the head drops its one line and the full row
   shows each fact once.
-- The quantity is a target apart from the button: a 42x44px field on the
+- The quantity is a target apart from the button: a 44x44px field on the
   owner's page, the text «×2» on `/s/`, laid on the body's reserved last column.
 - On `/s/` a folded row with a players' note adds one cut line under it: the eye, «Для
   игроков:» and the text without its formatting. It replaces the note mark; a GM note alone
@@ -989,6 +1014,7 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 
 ### Forms
 
+- Up to 600px a choice of three options fills its row in three equal columns.
 - A field is `FormField`: its caption, the control, its error line. An optional
   field carries the muted word «необязательно» after the caption, outside the
   `<label>`; a required field carries no mark, and no legend explains marks.
@@ -997,9 +1023,10 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 - A field has no «?» unless it states a constraint of the site and has no room
   for a caption (`FEATURES.md`, rule 15). A caption under a field states a fact
   the person must know before typing, at the data size in Ash Violet.
-- The editor's sticky bar: up to 760px the buttons of a long form stick to the
-  bottom of the window on the Vault Wall ground under a Seam top border, with
-  the safe-area padding; a window under 481px leaves them in the flow. It holds
+- The editor's sticky bar: the buttons of a long form stick to the
+  bottom of the window at every width, on the Vault Wall ground under a Seam top border, with
+  the safe-area padding; a window of 480px of height or less leaves them in the flow. From
+  761 to 799px, where the preview stands under the form, the bar also holds «Предпросмотр». It holds
   one gold button. A menu may hold a single danger action where the bar has no
   room: a danger button in a sticky bar invites a mis-tap.
 - The preview sheet: up to 760px the live card moves from the column into a
@@ -1032,13 +1059,12 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 ### Toast
 
 - **Style:** a fixed plate 26px off the bottom, centered, and 26px above the selection
-  bar while the bar shows; inside a modal up to 760px, 26px above the record dialog's
-  dock or the sheet's foot (under 481px of window height the record dialog's dock moves
-  with the card, and its toast rises above the dock while the dock is in view): Vault Wall fill, a
+  bar, a dock, the editor's bar or the job bar while one shows; inside a modal up to 760px,
+  26px above the record dialog's dock or the sheet's foot: Vault Wall fill, a
   1px Ash Violet Low (`--muted2`) border, Chalk text, `--r` corners and the
   Float shadow, entering on a 0.2s rise. No toast is gold. The error flavor is
   the Alarm Red fill with Ink on Gold text (about 5.6:1). The action flavor
-  holds a Vault Wall Lit button with a Seam Lit border, 40px tall up to 600px.
+  holds a Vault Wall Lit button with a Seam Lit border, 44px tall on touch and up to 600px.
 - **Width:** as wide as its text, at most the line measure (The Measure Rule) and the
   window less 16px a side; a long
   name wraps inside it, so it stays a few lines high at 360px.

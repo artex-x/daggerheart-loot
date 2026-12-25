@@ -2036,7 +2036,7 @@ describe('an account list', () => {
     expect(router.hash()).toBe(SHOP);
   });
 
-  it('draws the sign-in plate signed out, headed «Мои списки», and «Войти» opens the account page', async () => {
+  it('draws the sign-in plate signed out, headed «Списки», and «Войти» opens the account page', async () => {
     const { container, router } = openAs(fakeCloud(SEED));
     expect(
       await screen.findByText(
@@ -2044,7 +2044,7 @@ describe('an account list', () => {
       )
     ).toHaveClass('signin-lead');
     expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual([
-      'Мои списки'
+      'Списки'
     ]);
     expect(container.querySelector('.empty .glyph')).not.toBeNull();
     expect(container.querySelector('.errpage')).toBeNull();
@@ -2082,7 +2082,7 @@ describe('an account list', () => {
     );
   });
 
-  it('names the account it looked in for an id the account does not hold, with «Мои списки»', async () => {
+  it('names the account it looked in for an id the account does not hold, with «Списки»', async () => {
     const { container } = openAs(fakeCloud(SEED, 'gm2'));
     expect(
       await screen.findByText(
@@ -2098,10 +2098,11 @@ describe('an account list', () => {
       );
     });
     expect([...container.querySelectorAll('.erracts .btn')].map((b) => b.textContent)).toEqual([
-      'Мои списки',
+      'Списки',
       'Открыть таблицы'
     ]);
-    expect(screen.getByRole('link', { name: 'Мои списки' })).toHaveAttribute('href', '/lists');
+    const page = within(document.getElementById('main') as HTMLElement);
+    expect(page.getByRole('link', { name: 'Списки' })).toHaveAttribute('href', '/lists');
     await expectNoA11yViolations(container);
   });
 

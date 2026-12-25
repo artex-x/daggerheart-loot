@@ -842,9 +842,9 @@ describe('the start-section option of the lists', () => {
     return text;
   };
 
-  it('reads «Мои списки» and "My lists"', async () => {
-    expect(await optionOf()).toBe('Мои списки');
-    expect(await optionOf('en')).toBe('My lists');
+  it('reads «Списки» and "Lists"', async () => {
+    expect(await optionOf()).toBe('Списки');
+    expect(await optionOf('en')).toBe('Lists');
   });
 });
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SUPPLEMENTS, isRoll, isSupplement, jobOf, modeOf } from './nav.js';
+import { parseHash } from './hash.js';
 import { navGroupOf } from './tables.js';
 import { SECTIONS } from './types.js';
 
@@ -15,7 +16,7 @@ describe('the jobs and the mode row', () => {
   it('lights the roll job and the section itself as the mode on each roll section', () => {
     for (const s of [...ROLL_OWN, ...SUPPLEMENTS]) {
       expect(isRoll(s), s).toBe(true);
-      expect(jobOf(s), s).toBe('roll');
+      expect(jobOf({ kind: 'section', section: s }), s).toBe('roll');
       expect(modeOf(s), s).toBe(s);
     }
   });
@@ -28,18 +29,29 @@ describe('the jobs and the mode row', () => {
   });
 
   it('lights the tables and search jobs with no mode', () => {
-    expect([jobOf('tables'), modeOf('tables')]).toEqual(['tables', null]);
-    expect([jobOf('search'), modeOf('search')]).toEqual(['search', null]);
+    const tables = { kind: 'tables', table: null, anchor: '', filter: {} } as const;
+    expect([jobOf(tables), modeOf('tables')]).toEqual(['tables', null]);
+    expect(jobOf({ ...tables, table: 'homebrew' })).toBe('tables');
+    expect([jobOf({ kind: 'section', section: 'search' }), modeOf('search')]).toEqual([
+      'search',
+      null
+    ]);
   });
 
-  it('lights no job and no mode on the lists section or with no section open', () => {
-    expect([jobOf('lists'), modeOf('lists')]).toEqual([null, null]);
-    expect([jobOf(null), modeOf(null), isSupplement(null), isRoll(null)]).toEqual([
-      null,
-      null,
-      false,
-      false
+  it('lights the lists job on the lists, one list, the own items and the editor', () => {
+    expect([jobOf({ kind: 'section', section: 'lists' }), modeOf('lists')]).toEqual([
+      'lists',
+      null
     ]);
+    expect(jobOf(parseHash('#/lists/00000000-0000-4000-8000-000000000301'))).toBe('lists');
+    expect(jobOf({ kind: 'homebrew', tab: 'sets', key: null, filter: {} })).toBe('lists');
+    expect(jobOf({ kind: 'homebrewItem', key: null })).toBe('lists');
+  });
+
+  it('lights no job on a record, a shared list or the account, and no mode with no section', () => {
+    for (const hash of ['#/i/q1', '#/s/player-token-1', '#/account', '#/p/set-emberaxe'])
+      expect(jobOf(parseHash(hash)), hash).toBeNull();
+    expect([modeOf(null), isSupplement(null), isRoll(null)]).toEqual([null, false, false]);
   });
 
   it('lists the supplement books in the order of the tables page row', () => {

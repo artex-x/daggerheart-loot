@@ -268,15 +268,15 @@ describe('hashed build files: cache first, never revalidated, capped', () => {
   it('evicts the oldest file when the 141st arrives', async () => {
     const w = load();
     const assets = await w.caches.open('dhloot-assets-v1');
-    for (let i = 0; i < 140; i++) await assets.put(SCOPE + 'assets/f' + i + '.js', body('f'));
+    for (let i = 0; i < 180; i++) await assets.put(SCOPE + 'assets/f' + i + '.js', body('f'));
     w.net.fn = async () => body('newest');
-    const ev = dispatch(w, req('assets/f140.js'));
+    const ev = dispatch(w, req('assets/f180.js'));
     await (await ev.response).text();
     await Promise.all(ev.waits);
     const keys = [...assets.entries.keys()];
-    assert.equal(keys.length, 140);
+    assert.equal(keys.length, 180);
     assert.equal(keys[0], SCOPE + 'assets/f1.js');
-    assert.equal(keys[139], SCOPE + 'assets/f140.js');
+    assert.equal(keys[179], SCOPE + 'assets/f180.js');
   });
 });
 

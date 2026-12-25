@@ -32,6 +32,7 @@ import {
   type Route
 } from './hash.js';
 import { decodeFilter, encodeFilter, groupsFor, passes } from './filters.js';
+import { jobOf } from './nav.js';
 import { isTableId, SECTIONS, type TableId } from './types.js';
 
 interface RouteFixture {
@@ -64,11 +65,10 @@ describe('golden route fixtures', () => {
     it(fx.hash + ' - ' + fx.why, () => {
       const route = parseHash(fx.hash);
 
-      /* The fixture records the lit job and the lit mode (nav.ts `jobOf`, `modeOf`); only
-         the tables job is read here. */
-      if (fx.resolves.tab === 'tables') {
-        expect(route.kind).toBe('tables');
-      }
+      /* The fixture records the lit job and the lit mode (nav.ts `jobOf`, `modeOf`). */
+      /* A bare address holds no route: the app opens the home section. */
+      const resolved = parseHash(fx.resolves.hash);
+      if (resolved.kind !== 'unknown') expect(jobOf(resolved)).toBe(fx.resolves.tab);
       if (route.kind === 'section' && route.section.startsWith('roll/')) {
         expect(fx.resolves.mode).toBe(sectionHash(route.section));
       }

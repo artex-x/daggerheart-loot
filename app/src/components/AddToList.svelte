@@ -538,7 +538,7 @@
 
     /* 16 px: a smaller field makes iOS zoom the page on focus (as `RollSelect.svelte`). */
     .picker-new input {
-      font-size: 16px;
+      font-size: var(--t-body);
     }
   }
 </style>

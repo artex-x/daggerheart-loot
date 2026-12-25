@@ -12,7 +12,7 @@
 <a class="itemtable" {href}>{label}</a>
 
 <style>
-  /* The thumb target up to 600 px and 24 px from 601 px by a padded box, the growth given
+  /* The thumb target on touch, else 24 px, by a padded box, the growth given
      back; positioned so the lines after it do not paint over the box (DESIGN.md, "The
      Phone-First Rule"). */
   .itemtable {
