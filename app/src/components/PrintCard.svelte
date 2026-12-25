@@ -546,6 +546,8 @@
     align-items: flex-start;
     justify-content: center;
     overflow: hidden;
+    /* The printed card keeps its own dark ground: the screen token does not reach paper. */
+    --art-well: #0a0810;
     background: var(--art-well);
   }
 

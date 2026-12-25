@@ -10,7 +10,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
     StaticText "CORE"
     heading "Палаш" [level=2]
-    ... StaticText x8 of 12 same-shape siblings elided
+    ... StaticText x12 of 16 same-shape siblings elided
     StaticText "РАНГ"
     StaticText "1"
     button "Улучшенный Палаш" [description=Улучшенный Палаш]
@@ -18,7 +18,6 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Легендарный Палаш" [description=Легендарный Палаш]
     button "В список" [expanded=false]
     button "Поделиться"
-    button "Печать" [description=Собрать карточки для печати: девять на лист A4 expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     status ""
 
@@ -371,7 +370,6 @@ daggerheart.com
 Палочка ЭссекаУникальноеМагическое · Знание · Далеко · d8+13 маг... [namelen=171 namehash=b4558a2f]
 Парящие Осколки КлинкаУникальноеМагическое · Инстинкт · Средне ·... [namelen=193 namehash=1d268001]
 Перчатки СлиянияУникальноеМагическое · Знание · Очень далеко · d... [namelen=147 namehash=a6cf437e]
-Печать
 Платиновый ЭстокУникальноеHope & FearФизическое · Искусность · В... [namelen=182 namehash=f6ae4191]
 Поглощающие РукавицыУникальноеМагическое · Влияние · Вплотную · ... [namelen=173 namehash=c6aa1c7a]
 Поделиться
@@ -489,6 +487,7 @@ daggerheart.com
 Скипетр ЭлиасаУникальноеМагическое · Влияние · Далеко · d6+3 маг... [namelen=153 namehash=a4235446]
 СкипетрМагическое · Влияние · Далеко · d6 маг · ДвуручноеУниверс... [namelen=162 namehash=c60ef277]
 Солдатская ПикаУникальноеHope & FearФизическое · Проворность · Б... [namelen=212 namehash=5db8fc70]
+Списки
 Список
 Ссылка на раздел
 Стальная АлебардаУникальноеФизическое · Сила · Близко · d8+4 физ... [namelen=136 namehash=03502bf3]
@@ -592,7 +591,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     StaticText "PRIMARY WEAPON"
     StaticText "CORE"
     heading "Broadsword" [level=2]
-    ... StaticText x8 of 12 same-shape siblings elided
+    ... StaticText x12 of 16 same-shape siblings elided
     StaticText "TIER"
     StaticText "1"
     button "Improved Broadsword" [description=Improved Broadsword]
@@ -600,7 +599,6 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     button "Legendary Broadsword" [description=Legendary Broadsword]
     button "Add to list" [expanded=false]
     button "Share"
-    button "Print" [description=Lay these out for printing: nine to an A4 sheet expanded=false]
     button "More" [expanded=false haspopup=menu]
     status ""
 
@@ -1082,6 +1080,7 @@ Legendary WhipswordHope & FearPhysical · Finesse · Very Close · ... [namelen=
 Legendary Wyverntail WhipArazo's ArtifactsPhysical · Agility · V... [namelen=274 namehash=e781aa40]
 Link to this section
 List
+Lists
 LongbowPhysical · Agility · Very Far · d8+3 phy · Two-HandedCumb... [namelen=85 namehash=f85c200f]
 LongswordPhysical · Agility · Melee · d10+3 phy · Two-Handed
 LootDaggerheart
@@ -1094,7 +1093,6 @@ More
 Open page
 PitchforkUniqueBeast FeastPhysical · Strength · Melee · d10+3 ph... [namelen=78 namehash=d6e51167]
 Platinum EstocUniqueHope & FearPhysical · Finesse · Melee · d8+7... [namelen=180 namehash=add647b5]
-Print
 Privacy
 QuarterstaffPhysical · Instinct · Melee · d10+3 phy · Two-Handed
 RU

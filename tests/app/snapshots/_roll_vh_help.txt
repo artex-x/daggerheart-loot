@@ -16,6 +16,7 @@ RootWebArea "Escape the Veiled Halls - Генератор лута Daggerheart" 
       link "Бросок" [url=/roll/escape_the_veiled_halls]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Бросок" [level=1]
     navigation "Режим броска"
@@ -80,6 +81,7 @@ daggerheart.com
 Поделиться: Оберег Стойкости
 Поиск
 Результат броска
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -98,6 +100,7 @@ RootWebArea "Escape the Veiled Halls - Daggerheart Loot Generator" [url=/en/roll
       link "Roll" [url=/en/roll/escape_the_veiled_halls]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Roll" [level=1]
     navigation "Roll mode"
@@ -144,6 +147,7 @@ Alternate tables
 EN
 Escape the Veiled Halls
 Install as an app
+Lists
 LootDaggerheart
 More: Resilience Charm
 One higher

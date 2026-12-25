@@ -12,10 +12,6 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
     button "RU" [pressed=true]
     button "EN" [pressed=false]
     link "Войти" [url=/account]
-    navigation "Разделы"
-      link "Бросок" [url=/roll/std]
-      link "Таблицы" [url=/tables]
-      link "Поиск" [url=/search]
   main ""
     heading "Бросок" [level=1]
     StaticText "Бросок по таблицам Core и дополнения Hope & Fear."
@@ -58,6 +54,11 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
     button "В список: Оберегающая Свеча" [expanded=false]
     button "Поделиться: Оберегающая Свеча"
     button "Ещё: Оберегающая Свеча" [expanded=false haspopup=menu]
+  navigation "Разделы"
+    link "Бросок" [url=/roll/std]
+    link "Таблицы" [url=/tables]
+    link "Поиск" [url=/search]
+    link "Списки" [url=/lists]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -114,6 +115,7 @@ daggerheart.com
 Расходники
 Режим броска: Обычные правила
 Результат броска
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -129,10 +131,6 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
     button "RU" [pressed=false]
     button "EN" [pressed=true]
     link "Sign in" [url=/en/account]
-    navigation "Sections"
-      link "Roll" [url=/en/roll/std]
-      link "Tables" [url=/en/tables]
-      link "Search" [url=/en/search]
   main ""
     heading "Roll" [level=1]
     StaticText "A roll over the Core and Hope & Fear tables."
@@ -175,6 +173,11 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
     button "Add to list: Warding Candle" [expanded=false]
     button "Share: Warding Candle"
     button "More: Warding Candle" [expanded=false haspopup=menu]
+  navigation "Sections"
+    link "Roll" [url=/en/roll/std]
+    link "Tables" [url=/en/tables]
+    link "Search" [url=/en/search]
+    link "Lists" [url=/en/lists]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -204,6 +207,7 @@ EN
 Hope & Fear
 Install as an app
 Items
+Lists
 LootDaggerheart
 More
 More: Caltrops

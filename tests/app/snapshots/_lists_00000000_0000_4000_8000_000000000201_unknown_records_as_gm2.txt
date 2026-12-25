@@ -18,6 +18,7 @@ RootWebArea "Список второго ГМа - Генератор лута Da
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     StaticText "Список второго ГМа"
     textbox "Название списка" [value=Список второго ГМа multiline=true readonly=false required=false]
@@ -87,6 +88,7 @@ daggerheart.com
 Позиция в списке: Скипетр
 Поиск
 Скипетр
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -107,6 +109,7 @@ RootWebArea "Список второго ГМа - Daggerheart Loot Generator" [u
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     StaticText "Список второго ГМа"
     textbox "List name" [value=Список второго ГМа multiline=true readonly=false required=false]
@@ -155,6 +158,7 @@ Add your own item
 EN
 Install as an app
 List name
+Lists
 LootDaggerheart
 More
 More: Scepter

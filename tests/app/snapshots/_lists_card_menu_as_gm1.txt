@@ -4,7 +4,7 @@
 # as: gm1
 
 ## ru :: tree
-RootWebArea "Мои списки - Генератор лута Daggerheart" [url=/lists?as=gm1]
+RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists?as=gm1]
   link "К содержимому" [url=/lists?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -17,8 +17,12 @@ RootWebArea "Мои списки - Генератор лута Daggerheart" [url
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
-    heading "Мои списки" [level=1]
+    navigation "Списки"
+      link "Списки" [url=/lists]
+      link "Мои предметы" [url=/homebrew]
+    heading "Списки" [level=1]
     button "Открывать при запуске" [pressed=false]
     button "Новый список" [expanded=false]
     status ""
@@ -69,12 +73,14 @@ daggerheart.com
 Конфиденциальность
 Лавка кузнеца, 10 позиций, изменён 3 дня назад
 ЛутDaggerheart
+Мои предметы
 Новый список
 Открывать при запуске
 Открыть
 Поиск
 Пустой список, 0 позиций, изменён 1 час назад
 Скачать JSON
+Списки
 Таблицы
 Трофеи, 2 позиции, изменён в прошлом месяце
 Удалить список
@@ -82,7 +88,7 @@ daggerheart.com
 Установить как приложение
 
 ## en :: tree
-RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
+RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
   link "Skip to content" [url=/en/lists?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -95,8 +101,12 @@ RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
-    heading "My lists" [level=1]
+    navigation "Lists"
+      link "Lists" [url=/en/lists]
+      link "My items" [url=/en/homebrew]
+    heading "Lists" [level=1]
     button "Open on start" [pressed=false]
     button "New list" [expanded=false]
     status ""
@@ -139,10 +149,12 @@ Download JSON
 EN
 Import from file
 Install as an app
+Lists
 LootDaggerheart
 More: Лавка кузнеца
 More: Пустой список
 More: Трофеи
+My items
 New list
 Open
 Open on start

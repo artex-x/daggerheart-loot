@@ -75,6 +75,7 @@ daggerheart.com
 Сбросить
 Сила
 Сохранить в мои списки
+Списки
 Средне
 Ссылка на фильтры
 Таблицы
@@ -136,6 +137,7 @@ Install as an app
 Instinct
 Items
 Knowledge
+Lists
 LootDaggerheart
 Magic
 Melee

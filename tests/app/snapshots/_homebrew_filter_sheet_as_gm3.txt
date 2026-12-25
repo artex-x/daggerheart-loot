@@ -33,6 +33,7 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Мешок спокойных сновПредметСпальный мешок для долгой дороги.
+Мои предметы
 Мои предметы: Предметы
 Найти предмет
 Новый предмет
@@ -63,6 +64,7 @@ daggerheart.com
 Спальный мешок странникаПредметСпальный мешок для долгой дороги.
 Спальный мешок тишиныПредметСпальный мешок для долгой дороги.
 Спальный мешок у костраПредметСпальный мешок для долгой дороги.
+Списки
 Таблицы
 Тёплый спальный мешокПредметСпальный мешок для долгой дороги.
 Условия использования
@@ -118,9 +120,11 @@ Healer's BedrollItemA bedroll for a long road.
 Hermit's BedrollItemA bedroll for a long road.
 Install as an app
 Items
+Lists
 LootDaggerheart
 More
 Moss PillowItemA rolled bed for a night on the road.
+My items
 My items: Items
 New item
 Nomad's BedrollItemA bedroll for a long road.

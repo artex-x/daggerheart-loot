@@ -1,6 +1,6 @@
 # #/s/gm-token-1 ~ saved as gm2
 # route: #/s/gm-token-1
-# why: signed in, after «Сохранить в мои списки»: the copy at #/lists/<uuid(5000)> with both GM notes, «Поделиться», the toast «Копия списка «Лавка кузнеца» сохранена в «Мои списки»»
+# why: signed in, after «Сохранить в мои списки»: the copy at #/lists/<uuid(5000)> with both GM notes, «Поделиться», the toast «Копия списка «Лавка кузнеца» сохранена в «Списки»»
 # as: gm2
 
 ## ru :: tree
@@ -17,6 +17,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     StaticText "Лавка кузнеца"
     textbox "Название списка" [value=Лавка кузнеца multiline=true readonly=false required=false]
@@ -88,7 +89,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
   status ""
-    StaticText "Копия списка «Лавка кузнеца» сохранена в «Мои списки»"
+    StaticText "Копия списка «Лавка кузнеца» сохранена в «Списки»"
 
 ## ru :: controls
 API
@@ -153,6 +154,7 @@ daggerheart.com
 Поиск
 Поиск по названию или описанию...
 Скипетр
+Списки
 Стеганый Доспех
 Таблицы
 Топор Тлеющих Углей
@@ -184,6 +186,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     StaticText "Лавка кузнеца"
     textbox "List name" [value=Лавка кузнеца multiline=true readonly=false required=false]
@@ -255,7 +258,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
   status ""
-    StaticText "A copy of "Лавка кузнеца" is saved in My lists"
+    StaticText "A copy of "Лавка кузнеца" is saved in Lists"
 
 ## en :: controls
 AI assistants
@@ -275,6 +278,7 @@ In coins
 Install as an app
 Leviathan Harpoon
 List name
+Lists
 LootDaggerheart
 More
 More: Art History Booklet

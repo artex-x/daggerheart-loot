@@ -86,6 +86,7 @@ daggerheart.com
 Скопировать текст
 Скрыть от игроков (1)
 Снять выделение
+Списки
 Таблицы
 Убрать цену (1)
 Удалить (1)
@@ -141,6 +142,7 @@ Hide from players (1)
 In coins
 Install as an app
 List name
+Lists
 LootDaggerheart
 Manacles
 Max, take all: Piper Whistle

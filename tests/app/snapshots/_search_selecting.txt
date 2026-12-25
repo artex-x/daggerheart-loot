@@ -17,6 +17,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
@@ -240,6 +241,7 @@ daggerheart.com
 Скопировать текст
 Снаряжение
 Снять выделение
+Списки
 Стекло Разбитой Судьбы
 Стенающая Костяная Флейта
 Стихийный Длинный Лук
@@ -415,6 +417,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
@@ -618,6 +621,7 @@ Legendary Wyrmscale Hauberk
 Legendary Wyrmscale HauberkArmorArazo's ArtifactsTier 4 · Thresh... [namelen=209 namehash=82fa9a7b]
 Legendary Wyverntail Whip
 Legendary Wyverntail WhipPrimary weaponArazo's ArtifactsTier 4 ·... [namelen=297 namehash=243d1c5d]
+Lists
 Little Forest Spirit
 Longsword
 LongswordPrimary weaponTier 1 · Physical · Agility · Melee · d10... [namelen=83 namehash=86d04352]

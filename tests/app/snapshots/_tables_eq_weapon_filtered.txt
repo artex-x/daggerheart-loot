@@ -17,6 +17,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -181,6 +182,7 @@ daggerheart.com
 Сияющие КольцаМагическое · Проворность · Близко · d10+2 маг · Дв... [namelen=71 namehash=4ed84488]
 СкипетрМагическое · Влияние · Далеко · d6 маг · ДвуручноеУниверс... [namelen=162 namehash=c60ef277]
 Снаряжение
+Списки
 Список
 Средне
 Ссылка на раздел
@@ -210,6 +212,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_ti
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -333,6 +336,7 @@ Knowledge
 Link to this section
 Link to this table
 List
+Lists
 LongbowPhysical · Agility · Very Far · d8+3 phy · Two-HandedCumb... [namelen=85 namehash=f85c200f]
 LongswordPhysical · Agility · Melee · d10+3 phy · Two-Handed
 LootDaggerheart

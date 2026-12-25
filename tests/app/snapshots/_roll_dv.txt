@@ -16,6 +16,7 @@ RootWebArea "The Dragon's Vault - Генератор лута Daggerheart" [url=
       link "Бросок" [url=/roll/dragons_vault]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Бросок" [level=1]
     navigation "Режим броска"
@@ -79,6 +80,7 @@ daggerheart.com
 Поиск
 Результат броска
 Святилище Оградителя
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -97,6 +99,7 @@ RootWebArea "The Dragon's Vault - Daggerheart Loot Generator" [url=/en/roll/drag
       link "Roll" [url=/en/roll/dragons_vault]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Roll" [level=1]
     navigation "Roll mode"
@@ -142,6 +145,7 @@ Add to list: Abjurer's Fane
 Alternate tables
 EN
 Install as an app
+Lists
 LootDaggerheart
 More: Abjurer's Fane
 One higher

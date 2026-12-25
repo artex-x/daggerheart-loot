@@ -17,6 +17,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -1002,6 +1003,7 @@ daggerheart.com
 Снять выделение
 Солдатская Пика
 Солдатская ПикаУникальноеHope & FearФизическое · Проворность · Б... [namelen=212 namehash=5db8fc70]
+Списки
 Список
 Средне
 Ссылка на раздел
@@ -1229,6 +1231,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -2166,6 +2169,7 @@ Life Wand
 Link to this section
 Link to this table
 List
+Lists
 Loathsome Lute
 Lodestone Wand
 Longbow

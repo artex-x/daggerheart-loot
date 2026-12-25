@@ -16,6 +16,7 @@ RootWebArea "Скатка следопыта - Генератор лута Dagge
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     StaticText "ПРЕДМЕТ"
     heading "Скатка следопыта" [level=1]
@@ -65,6 +66,7 @@ daggerheart.com
 Походный плед
 Скатка путника
 Скатка стража
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -83,6 +85,7 @@ RootWebArea "Ranger's Roll - Daggerheart Loot Generator" [url=/en/h/00000000-000
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     StaticText "ITEM"
     heading "Ranger's Roll" [level=1]
@@ -119,6 +122,7 @@ Camp Blanket
 Cancel
 EN
 Install as an app
+Lists
 LootDaggerheart
 More
 Moss Pillow

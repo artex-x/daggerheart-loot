@@ -16,6 +16,7 @@ RootWebArea "Генератор лута Daggerheart" [url=/l/~AAAA]
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Страницы по этому адресу нет" [level=1]
     StaticText "Адрес "
@@ -49,6 +50,7 @@ daggerheart.com
 На главную
 Открыть таблицы
 Поиск
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -67,6 +69,7 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/l/~AAAA]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "No page at this address" [level=1]
     StaticText "The address "
@@ -92,6 +95,7 @@ API
 EN
 Home
 Install as an app
+Lists
 LootDaggerheart
 Open the tables
 Privacy

@@ -1,9 +1,9 @@
 # #/lists ~ page not loaded
 # route: #/roll/std
-# why: signed out, the account pages' chunk did not load: the heading «Мои списки» over «Не получилось загрузить страницу.» and «Повторить»
+# why: signed out, the account pages' chunk did not load: the heading «Списки» over «Не получилось загрузить страницу.» and «Повторить»
 
 ## ru :: tree
-RootWebArea "Мои списки - Генератор лута Daggerheart" [url=/lists]
+RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists]
   link "К содержимому" [url=/lists#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -16,8 +16,12 @@ RootWebArea "Мои списки - Генератор лута Daggerheart" [url
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
-    heading "Мои списки" [level=1]
+    navigation "Списки"
+      link "Списки" [url=/lists]
+      link "Мои предметы" [url=/homebrew]
+    heading "Списки" [level=1]
     alert ""
       StaticText "Не получилось загрузить страницу."
     button "Повторить"
@@ -42,14 +46,16 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
+Мои предметы
 Повторить
 Поиск
+Списки
 Таблицы
 Условия использования
 Установить как приложение
 
 ## en :: tree
-RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists]
+RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists]
   link "Skip to content" [url=/en/lists#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -62,8 +68,12 @@ RootWebArea "My lists - Daggerheart Loot Generator" [url=/en/lists]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
-    heading "My lists" [level=1]
+    navigation "Lists"
+      link "Lists" [url=/en/lists]
+      link "My items" [url=/en/homebrew]
+    heading "Lists" [level=1]
     alert ""
       StaticText "Could not load the page."
     button "Retry"
@@ -82,7 +92,9 @@ AI assistants
 API
 EN
 Install as an app
+Lists
 LootDaggerheart
+My items
 Privacy
 RU
 Retry

@@ -66,6 +66,7 @@ daggerheart.com
 Предметы сообществ
 Раздел книги
 Режим броска: Vault of Ages
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -110,6 +111,7 @@ Fitzgibbon's Antiques & Oddities
 Formidable Flasks
 Grandam's Bags
 Install as an app
+Lists
 LootDaggerheart
 Many Worlds Tavern
 Mighty Treasures

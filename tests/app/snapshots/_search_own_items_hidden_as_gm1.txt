@@ -18,6 +18,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
@@ -106,6 +107,7 @@ daggerheart.com
 Скопировать текст
 Снаряжение
 Снять выделение
+Списки
 Стопорный Ключ
 Таблицы
 Топор Лабрис
@@ -151,6 +153,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm1]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
@@ -239,6 +242,7 @@ Legendary Rope Hatchet
 Legendary Rope HatchetPrimary weaponPistolheartTier 4 · Physical... [namelen=238 namehash=d169fa34]
 Legendary Wood Axe
 Legendary Wood AxeSecondary weaponPistolheartTier 4 · Physical ·... [namelen=268 namehash=57cf00dc]
+Lists
 LootDaggerheart
 No. 10Felling Axe-SawItemRidgeborneThis massive hybrid tool cuts... [namelen=234 namehash=ac3afa6c]
 No. 116Restless VengeancePrimary weaponUniqueThe Dragon's VaultT... [namelen=470 namehash=3605c1f4]

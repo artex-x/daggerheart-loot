@@ -1275,7 +1275,7 @@
     .statcols :global(.row-main.cols .sc) {
       grid-row: 1 / span 2;
       justify-self: end;
-      padding: 2px 0 0 16px;
+      padding: 2px 0 0 12px;
       text-align: right;
       white-space: nowrap;
     }

@@ -17,6 +17,7 @@ RootWebArea "Первоклассный Спальный Мешок - Генер
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     StaticText "ПРЕДМЕТ"
     heading "Первоклассный Спальный Мешок" [level=1]
@@ -85,6 +86,7 @@ daggerheart.com
 Спальный мешок странника
 Спальный мешок тишины
 Спальный мешок у костра
+Списки
 Таблицы
 Тёплый спальный мешок
 Условия использования
@@ -106,6 +108,7 @@ RootWebArea "Premium Bedroll - Daggerheart Loot Generator" [url=/i/en/ci1?as=gm3
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     StaticText "ITEM"
     heading "Premium Bedroll" [level=1]
@@ -158,6 +161,7 @@ EN
 Healer's Bedroll
 Hermit's Bedroll
 Install as an app
+Lists
 LootDaggerheart
 More
 Nomad's Bedroll

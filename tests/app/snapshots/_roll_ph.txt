@@ -16,6 +16,7 @@ RootWebArea "Pistolheart - Генератор лута Daggerheart" [url=/roll/p
       link "Бросок" [url=/roll/pistolheart]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Бросок" [level=1]
     navigation "Режим броска"
@@ -79,6 +80,7 @@ daggerheart.com
 Поделиться: Короткоствольный Револьвер
 Поиск
 Результат броска
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -97,6 +99,7 @@ RootWebArea "Pistolheart - Daggerheart Loot Generator" [url=/en/roll/pistolheart
       link "Roll" [url=/en/roll/pistolheart]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Roll" [level=1]
     navigation "Roll mode"
@@ -141,6 +144,7 @@ Add to list: Snubnose Revolver
 Alternate tables
 EN
 Install as an app
+Lists
 LootDaggerheart
 More: Snubnose Revolver
 One higher

@@ -17,6 +17,7 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     link "Мои предметы" [url=/homebrew]
     heading "Топор Тлеющих Углей" [level=1]
@@ -136,16 +137,18 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
       button "Сохранить"
       button "Удалить"
       StaticText "Предмет есть в 1 списке: изменения появятся в нём сразу, в том ч..." [namelen=89 namehash=99b77b9e]
-    button "На экране" [pressed=true]
-    button "На печати" [pressed=false]
-    StaticText "ОСНОВНОЕ ОРУЖИЕ"
-    ... StaticText x8 of 12 same-shape siblings elided
-    heading "Топор Тлеющих Углей" [level=2]
-    StaticText "Лезвие тлеет и не гаснет под дождём."
-    StaticText "Сохранено"
-    button "В список" [expanded=false]
-    button "Скопировать ссылку" [description=Сохранено]
-    button "Поделиться"
+    generic ""
+      button "На экране" [pressed=true]
+      button "На печати" [pressed=false]
+      StaticText "ОСНОВНОЕ ОРУЖИЕ"
+      StaticText "УНИКАЛЬНОЕ"
+      ... StaticText x13 of 17 same-shape siblings elided
+      heading "Топор Тлеющих Углей" [level=2]
+      StaticText "Лезвие тлеет и не гаснет под дождём."
+      StaticText "Сохранено"
+      button "В список" [expanded=false]
+      button "Скопировать ссылку" [description=Сохранено]
+      button "Поделиться"
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -217,6 +220,7 @@ daggerheart.com
 Скопировать ссылку
 Снаряжение
 Сохранить
+Списки
 Список
 Средне
 Таблица
@@ -246,6 +250,7 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     link "My items" [url=/en/homebrew]
     heading "Ember Axe" [level=1]
@@ -365,16 +370,18 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
       button "Save"
       button "Delete"
       StaticText "The item is in 1 list: changes appear there at once, for players..." [namelen=81 namehash=cd6f853a]
-    button "On screen" [pressed=true]
-    button "In print" [pressed=false]
-    StaticText "ОСНОВНОЕ ОРУЖИЕ"
-    ... StaticText x8 of 12 same-shape siblings elided
-    heading "Топор Тлеющих Углей" [level=2]
-    StaticText "Лезвие тлеет и не гаснет под дождём."
-    StaticText "Saved"
-    button "Add to list" [expanded=false]
-    button "Copy link" [description=Saved]
-    button "Share"
+    generic ""
+      button "On screen" [pressed=true]
+      button "In print" [pressed=false]
+      StaticText "ОСНОВНОЕ ОРУЖИЕ"
+      StaticText "УНИКАЛЬНОЕ"
+      ... StaticText x13 of 17 same-shape siblings elided
+      heading "Топор Тлеющих Углей" [level=2]
+      StaticText "Лезвие тлеет и не гаснет под дождём."
+      StaticText "Saved"
+      button "Add to list" [expanded=false]
+      button "Copy link" [description=Saved]
+      button "Share"
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -417,6 +424,7 @@ Instinct
 Italic
 Item
 Knowledge
+Lists
 LootDaggerheart
 Made from
 Magic

@@ -488,6 +488,7 @@ daggerheart.com
 СкипетрМагическое · Влияние · Далеко · d6 маг · ДвуручноеУниверс... [namelen=162 namehash=c60ef277]
 Снаряжение
 Солдатская ПикаУникальноеHope & FearФизическое · Проворность · Б... [namelen=212 namehash=5db8fc70]
+Списки
 Список
 Ссылка на раздел
 Стальная АлебардаУникальноеФизическое · Сила · Близко · d8+4 физ... [namelen=136 namehash=03502bf3]
@@ -1077,6 +1078,7 @@ Legendary WhipswordHope & FearPhysical · Finesse · Very Close · ... [namelen=
 Legendary Wyverntail WhipArazo's ArtifactsPhysical · Agility · V... [namelen=274 namehash=e781aa40]
 Link to this section
 List
+Lists
 LongbowPhysical · Agility · Very Far · d8+3 phy · Two-HandedCumb... [namelen=85 namehash=f85c200f]
 LongswordPhysical · Agility · Melee · d10+3 phy · Two-Handed
 LootDaggerheart

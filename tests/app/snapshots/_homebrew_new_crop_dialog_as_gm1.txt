@@ -55,6 +55,7 @@ daggerheart.com
 Расходник
 Снаряжение
 Сохранить
+Списки
 Список
 Таблица
 Таблицы
@@ -99,6 +100,7 @@ In print
 Install as an app
 Italic
 Item
+Lists
 LootDaggerheart
 Made from
 My items

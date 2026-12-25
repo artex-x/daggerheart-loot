@@ -68,6 +68,7 @@ daggerheart.com
 Скопировать текст
 Скрыть от игроков (1)
 Снять выделение
+Списки
 Таблицы
 Удалить (1)
 Условия использования
@@ -110,6 +111,7 @@ EN
 Hide from players (1)
 Install as an app
 List name
+Lists
 LootDaggerheart
 Manacles
 More

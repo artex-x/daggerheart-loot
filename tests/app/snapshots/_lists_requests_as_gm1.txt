@@ -1,10 +1,10 @@
 # #/lists ~ requests as gm1
 # route: #/lists
-# why: two purchase requests on «Лавка кузнеца», one per link: the neutral chip «Новое в списке (2)» in its card and in its link name; no chip on the other cards; the toast «Новых запросов по списку «Лавка кузнеца»: 2» with «Открыть»; the tab title «(2) Мои списки - ...»
+# why: two purchase requests on «Лавка кузнеца», one per link: the neutral chip «Новое в списке (2)» in its card and in its link name; no chip on the other cards; the toast «Новых запросов по списку «Лавка кузнеца»: 2» with «Открыть»; the tab title «(2) Списки - ...»
 # as: gm1
 
 ## ru :: tree
-RootWebArea "(2) Мои списки - Генератор лута Daggerheart" [url=/lists?as=gm1]
+RootWebArea "(2) Списки - Генератор лута Daggerheart" [url=/lists?as=gm1]
   link "К содержимому" [url=/lists?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -17,8 +17,14 @@ RootWebArea "(2) Мои списки - Генератор лута Daggerheart" 
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки , новых запросов: 2" [url=/lists]
+        StaticText "Списки"
+        StaticText ", новых запросов: 2"
   main ""
-    heading "Мои списки" [level=1]
+    navigation "Списки"
+      link "Списки" [url=/lists]
+      link "Мои предметы" [url=/homebrew]
+    heading "Списки" [level=1]
     button "Открывать при запуске" [pressed=false]
     button "Новый список" [expanded=false]
     status ""
@@ -68,18 +74,21 @@ daggerheart.com
 Конфиденциальность
 Лавка кузнеца, 10 позиций, изменён 3 дня назад, Новое в списке (... [namelen=66 namehash=39dc80a0]
 ЛутDaggerheart
+Мои предметы
 Новый список
 Открывать при запуске
 Открыть
 Поиск
 Пустой список, 0 позиций, изменён 1 час назад
+Списки
+Списки2, новых запросов: 2
 Таблицы
 Трофеи, 2 позиции, изменён в прошлом месяце
 Условия использования
 Установить как приложение
 
 ## en :: tree
-RootWebArea "(2) My lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
+RootWebArea "(2) Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
   link "Skip to content" [url=/en/lists?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -92,8 +101,14 @@ RootWebArea "(2) My lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists , new requests: 2" [url=/en/lists]
+        StaticText "Lists"
+        StaticText ", new requests: 2"
   main ""
-    heading "My lists" [level=1]
+    navigation "Lists"
+      link "Lists" [url=/en/lists]
+      link "My items" [url=/en/homebrew]
+    heading "Lists" [level=1]
     button "Open on start" [pressed=false]
     button "New list" [expanded=false]
     status ""
@@ -133,10 +148,13 @@ Account: gm1@example.test
 EN
 Import from file
 Install as an app
+Lists
+Lists2, new requests: 2
 LootDaggerheart
 More: Лавка кузнеца
 More: Пустой список
 More: Трофеи
+My items
 New list
 Open
 Open on start

@@ -151,6 +151,7 @@ daggerheart.com
 Расходники
 Сетка
 Снаряжение
+Списки
 Список
 Ссылка на раздел
 Ссылка на таблицу
@@ -323,6 +324,7 @@ Legendary Wood AxeSecondary weaponTier 4 · Physical · Strength ·... [namelen=
 Link to this section
 Link to this table
 List
+Lists
 LootDaggerheart
 Many Worlds Tavern
 Mighty Treasures

@@ -431,6 +431,8 @@
   }
 
   .tile-k :global(.badge) {
+    /* Tighter than a row badge: at 13 px «Вторичное оружие» fits a 390 px tile only so. */
+    letter-spacing: 0.03em;
     text-wrap: balance;
     line-height: 1.2;
   }

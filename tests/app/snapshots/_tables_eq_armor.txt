@@ -17,6 +17,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -206,6 +207,7 @@ daggerheart.com
 Священные Латы ГерояУникальноеHope & FearПороги 13/35 · Броня 7Б... [namelen=301 namehash=2c16cccd]
 Сетка
 Снаряжение
+Списки
 Список
 Среброшелковая БроняТёмное сердце АндалурииПороги 5/11 · Броня 3... [namelen=211 namehash=7c83b60f]
 Ссылка на раздел
@@ -253,6 +255,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_armor]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -428,6 +431,7 @@ Legendary Wyrmscale HauberkArazo's ArtifactsThresholds 14/38 · A... [namelen=19
 Link to this section
 Link to this table
 List
+Lists
 LootDaggerheart
 Mage RobesHope & FearThresholds 4/10 · Armor 2Enchanted: Gain a ... [namelen=126 namehash=0af1681c]
 Many Worlds Tavern

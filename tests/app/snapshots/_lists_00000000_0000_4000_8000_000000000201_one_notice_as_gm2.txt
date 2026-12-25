@@ -17,6 +17,7 @@ RootWebArea "Список второго ГМа - Генератор лута Da
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     StaticText "Список второго ГМа"
     textbox "Название списка" [value=Список второго ГМа multiline=true readonly=false required=false]
@@ -91,6 +92,7 @@ daggerheart.com
 Свернуть
 Скипетр
 Скрыть изменение «Спальный мешок долгой дороги через перевал, бо... [namelen=139 namehash=028772a7]
+Списки
 Таблицы
 Топор Тлеющих Углей
 Условия использования
@@ -112,6 +114,7 @@ RootWebArea "Список второго ГМа - Daggerheart Loot Generator" [u
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     StaticText "Список второго ГМа"
     textbox "List name" [value=Список второго ГМа multiline=true readonly=false required=false]
@@ -166,6 +169,7 @@ Ember Axe
 Hide the change to "Bedroll of the long road over the pass, thro... [namelen=141 namehash=e3d544a4]
 Install as an app
 List name
+Lists
 LootDaggerheart
 More
 More: Ember Axe

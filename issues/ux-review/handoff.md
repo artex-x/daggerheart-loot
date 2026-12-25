@@ -3,11 +3,11 @@
 
 ## Status
 - Task status: in_progress
-- Last agent: implementer (B2, 2026-12-25)
+- Last agent: implementer (B2 second commit, 2026-12-25)
 - NEEDS_HUMAN_CONFIRMATION: no (the owner approved Q1-Q20, 2026-12-24)
 - Branch: `claude/ux-review`
 - Base / starting commit: 8df5e7ea (the merge of main after release 1)
-- Pushed: yes (the first B2 commit; its CI run is red on purpose, see "Next batch")
+- Pushed: yes; wait for the CI run of the second B2 commit
 
 ## Completed
 - Batch name/id: B2 - Foundation, navigation, record and docks (steps 1-16; step 17 and the goldens
@@ -41,17 +41,23 @@
 - Gates: the first CI run of B2 is expected red: the goldens hold the old navigation
 
 ## Next batch (implement-ready)
-- Name: B2, the second commit: goldens, README pictures (step 17), then the review of B2
-- Steps: (1) from the red CI run `gh run download <id> --pattern "failure-output-browser-*"`, copy
-  `golden/*.txt` into `tests/app/snapshots/`, and read the diff by cause: the fourth job, the place of the
-  job list, the tabs, the account menu, «Списки», the lead of the sign-in plate, the stat pairs, the
-  place of the actions, «Предпросмотр» at 768 px (the three new states `#/i/ci1 ~ dock`,
-  `#/i/q313 ~ armor dialog` and `#/lists ~ narrow` have theirs). A line with no cause is a finding
-  (2) fix every other red suite of that run (3) `npm run screens` (4) `check:fast`, commit, push, a green
-  CI run (5) the review reads that tree
+- Name: the review of B2, after a green CI run of the tip
+- Second commit of B2: the goldens from run 51719391010 (each diff group has a planned cause: the
+  fourth job, «Списки», the tabs, the stat pairs, the dock wrapper, «Печать» under «Ещё», the lead),
+  the README pictures, and the red cases 65, 74, 77, 83, 89, 91, 94, 95, 96, 98, 100, 111, 112, 126,
+  128 and `app/print`
+- Product changes of that commit, for the review: `PrintCard` keeps the old dark well `#0a0810` (the
+  screen token changed the printed card); tile badge tracking 0.03em; stat column gap 12px (was 16);
+  `.pickrow` side inset 2px up to 340px
+- Test expectations changed with a cause: 44 px picker; 65 limit 1070; homebrew at 900x720 starts at
+  317 at most; half a pixel of tolerance in case 83; a wrapped sign-in lead is measured by its box
+- Open for the review: at 1180 and 1920 px RU the sign-in lead on `/lists` wraps (balanced), so
+  «Войти» stands about 200 px right of the last glyph
+- Verified locally: each listed state case alone, `app/print`, `check:fast`. Not run: the golden
+  shards, `app/contracts`, `app/typo`, `app/hues`, the sweeps, e2e (CI)
 - After the release: B3 needs a planner refresh (outline in `plan.md`)
 - Risks and do-nots: `plan.md`, "B2", the last section
-- Fallback: not used; one pass held the batch
+- Fallback: not used
 
 ## Blockers
 - None.
@@ -71,4 +77,4 @@
 - Durable items written to their homes this batch (file, section): four `docs/decisions/` files of
   2026-12-25 with four pointers; `DESIGN.md`, `FEATURES.md`, `ROUTES.md`, `STATE.md`, `CONTRACTS.md`,
   `META.md`, `COVERAGE.md`, `PRODUCT.md`, `docs/artwork.md`, `.claude/README.md` (budget)
-- Previous sha: 8df5e7ea
+- Previous sha: d417efb3

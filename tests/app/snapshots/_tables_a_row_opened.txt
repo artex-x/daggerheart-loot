@@ -111,6 +111,7 @@ daggerheart.com
 Расходники
 Сетка
 Снаряжение
+Списки
 Список
 Ссылка на таблицу
 Таблицы
@@ -211,6 +212,7 @@ Install as an app
 Items
 Link to this table
 List
+Lists
 LootDaggerheart
 More
 Open on start

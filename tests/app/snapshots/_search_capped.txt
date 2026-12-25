@@ -17,6 +17,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
@@ -86,6 +87,7 @@ daggerheart.com
 Расходники
 Ручной АрбалетВторичное оружиеРанг 1 · Физическое · Искусность ·... [namelen=95 namehash=4722be47]
 Снаряжение
+Списки
 Стальная АлебардаОсновное оружиеУникальноеРанг 2 · Физическое · ... [namelen=160 namehash=01805fe1]
 Таблицы
 Улучшенная Алебарда УрзоОсновное оружиеArazo's ArtifactsРанг 2 ·... [namelen=216 namehash=e91df834]
@@ -382,6 +384,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
@@ -446,6 +449,7 @@ Legendary Hand CrossbowSecondary weaponTier 4 · Physical · Fines... [namelen=9
 Legendary Repeating CrossbowPrimary weaponDark Heart of Andaluri... [namelen=217 namehash=6d1e160c]
 Legendary Shield of ArcturusSecondary weaponArazo's ArtifactsTie... [namelen=260 namehash=081cacb5]
 Legendary Urzo's HalberdPrimary weaponArazo's ArtifactsTier 4 · ... [namelen=218 namehash=6a4dd082]
+Lists
 LootDaggerheart
 No. 108Hellfire SwordPrimary weaponUniqueThe Dragon's VaultTier ... [namelen=416 namehash=4c453a83]
 No. 10Astral Termite JawsConsumableWondrous EnvironmentsUsing th... [namelen=153 namehash=5a42efde]

@@ -17,6 +17,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -137,6 +138,7 @@ daggerheart.com
 Сигнальная РакетаВторичное оружиеУникальноеРанг 1 · Физическое ·... [namelen=180 namehash=f0f34592]
 СкалкаОсновное оружиеУникальноеРанг 1 · Физическое · Влияние · В... [namelen=95 namehash=69eba58b]
 Снаряжение
+Списки
 Список
 Ссылка на раздел
 Ссылка на таблицу
@@ -174,6 +176,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/other_frames/f
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -278,6 +281,7 @@ Legendary Small RevolverSecondary weaponTier 4 · Physical · Fine... [namelen=1
 Link to this section
 Link to this table
 List
+Lists
 LootDaggerheart
 Motherboard
 Open on start

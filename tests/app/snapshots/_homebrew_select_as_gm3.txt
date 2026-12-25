@@ -17,7 +17,11 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
+    navigation "Списки"
+      link "Списки" [url=/lists]
+      link "Мои предметы" [url=/homebrew]
     heading "Мои предметы" [level=1]
     navigation "Мои предметы"
       link "Предметы 39" [url=/homebrew]
@@ -100,6 +104,7 @@ daggerheart.com
 ЛутDaggerheart
 Мешок спокойных снов
 Мешок спокойных сновПредметСпальный мешок для долгой дороги.
+Мои предметы
 Найти предмет
 Новый предмет
 Открывать при запуске
@@ -156,6 +161,7 @@ daggerheart.com
 Спальный мешок тишиныПредметСпальный мешок для долгой дороги.
 Спальный мешок у костра
 Спальный мешок у костраПредметСпальный мешок для долгой дороги.
+Списки
 Таблицы
 Тёплый спальный мешок
 Тёплый спальный мешокПредметСпальный мешок для долгой дороги.
@@ -207,7 +213,11 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
+    navigation "Lists"
+      link "Lists" [url=/en/lists]
+      link "My items" [url=/en/homebrew]
     heading "My items" [level=1]
     navigation "My items"
       link "Items 39" [url=/en/homebrew]
@@ -303,10 +313,12 @@ Import from file
 Install as an app
 Items
 Items 39
+Lists
 LootDaggerheart
 Moss Pillow
 Moss PillowItemA rolled bed for a night on the road.
 Move (2)
+My items
 New item
 Nomad's Bedroll
 Nomad's BedrollItemA bedroll for a long road.

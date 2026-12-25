@@ -708,8 +708,8 @@ Seal Rule: nobody chose a value there, the reader picked a row).
 Artwork is square, except the record page and the dialog up to 760px and the roll
 card face from 601px, which crop it to 4:3. A record image is `aspect-ratio: 1` with `object-fit: cover`:
 96px beside the text on a roll result's row face, full width and up to 420px on a
-plate card, 60px in a table row, always over the art well (`--art-well`, `#0a0810`) so a
-transparent PNG keeps a ground.
+plate card, 60px in a table row, always over the art well (`--art-well`, `#1d1a27`; the print
+card keeps `#0a0810`) so a transparent PNG keeps a ground.
 
 ### Named Rules
 
@@ -1152,7 +1152,7 @@ not counted (owner, 2026-12-10). The ceiling was 15% until the longer RU rest wo
 **The Stat Columns Rule.** From 1440px a weapon or armor row on `/tables/eq_*` draws its
 stat parts in aligned columns right of its text, in place of the stat sentence: a weapon
 five (class, trait, range, damage, burden), an armor two (thresholds, score), each as wide
-as its widest value in the whole table, right-aligned with tabular figures and a 16px gap.
+as its widest value in the whole table, right-aligned with tabular figures and a 12px gap.
 The page column is the one grid and the sections, rows and row bodies are subgrids of it, so
 the right edges are equal in every row of every section. A missing part leaves its cell
 empty. The description keeps the free width left of the columns and clamps at four lines,

@@ -17,6 +17,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     StaticText "Клад дракона"
     textbox "Название списка" [value=Клад дракона multiline=true readonly=false required=false]
@@ -126,6 +127,7 @@ daggerheart.com
 Разговаривающие Сферы
 Скачать JSON
 Скопировать текст
+Списки
 Таблицы
 Удалить список
 Условия использования
@@ -153,6 +155,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     StaticText "Клад дракона"
     textbox "List name" [value=Клад дракона multiline=true readonly=false required=false]
@@ -226,6 +229,7 @@ Download JSON
 EN
 Install as an app
 List name
+Lists
 LootDaggerheart
 Manacles
 More

@@ -13,11 +13,10 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     button "RU" [pressed=true]
     button "EN" [pressed=false]
     button "Аккаунт: gm3@example.test" [expanded=false haspopup=menu]
-    navigation "Разделы"
-      link "Бросок" [url=/roll/std]
-      link "Таблицы" [url=/tables]
-      link "Поиск" [url=/search]
   main ""
+    navigation "Списки"
+      link "Списки" [url=/lists]
+      link "Мои предметы" [url=/homebrew]
     heading "Мои предметы" [level=1]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
     navigation "Мои предметы"
@@ -65,7 +64,6 @@ EN
 RU
 daggerheart.com
 Аккаунт: gm3@example.test
-Бросок
 В список
 Выбрать все
 Ещё
@@ -75,13 +73,13 @@ daggerheart.com
 ЛутDaggerheart
 Мешок спокойных снов
 Мешок спокойных сновПредметСпальный мешок для долгой дороги.
+Мои предметы
 Мои предметы: Предметы
 Найти предмет
 Новый предмет
 Печать
 Подушка из мха
 Подушка из мхаПредметСвёрнутая постель для ночёвки в пути.
-Поиск
 Походный плед
 Походный пледПредметСвёрнутая постель для ночёвки в пути.
 Святой Венец
@@ -125,7 +123,7 @@ daggerheart.com
 Спальный мешок тишиныПредметСпальный мешок для долгой дороги.
 Спальный мешок у костра
 Спальный мешок у костраПредметСпальный мешок для долгой дороги.
-Таблицы
+Списки
 Тёплый спальный мешок
 Тёплый спальный мешокПредметСпальный мешок для долгой дороги.
 Условия использования
@@ -172,11 +170,10 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
     button "RU" [pressed=false]
     button "EN" [pressed=true]
     button "Account: gm3@example.test" [expanded=false haspopup=menu]
-    navigation "Sections"
-      link "Roll" [url=/en/roll/std]
-      link "Tables" [url=/en/tables]
-      link "Search" [url=/en/search]
   main ""
+    navigation "Lists"
+      link "Lists" [url=/en/lists]
+      link "My items" [url=/en/homebrew]
     heading "My items" [level=1]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
     navigation "My items"
@@ -244,10 +241,12 @@ Healer's BedrollItemA bedroll for a long road.
 Hermit's Bedroll
 Hermit's BedrollItemA bedroll for a long road.
 Install as an app
+Lists
 LootDaggerheart
 More
 Moss Pillow
 Moss PillowItemA rolled bed for a night on the road.
+My items
 My items: Items
 New item
 Nomad's Bedroll
@@ -289,7 +288,6 @@ Privacy
 RU
 Ranger's Roll
 Ranger's RollItemA rolled bed for a night on the road.
-Roll
 Sack of Quiet Dreams
 Sack of Quiet DreamsItemA bedroll for a long road.
 Saintly Belt
@@ -300,14 +298,12 @@ Saintly Circlet
 Saintly CircletItemA piece of a saint's ensemble.
 Saintly Gloves
 Saintly GlovesItemA piece of a saint's ensemble.
-Search
 Select all
 Sentry's Bedroll
 Sentry's BedrollItemA bedroll for a long road.
 Sentry's Roll
 Sentry's RollItemA rolled bed for a night on the road.
 Skip to content
-Tables
 Terms of use
 Tracker's Bedroll
 Tracker's BedrollItemA bedroll for a long road.

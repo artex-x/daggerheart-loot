@@ -16,11 +16,12 @@ RootWebArea "Ночной Покров - Генератор лута Daggerheart
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     StaticText "БРОНЯ"
     StaticText "УНИКАЛЬНОЕ"
     heading "Ночной Покров" [level=1]
-    ... StaticText x10 of 14 same-shape siblings elided
+    ... StaticText x11 of 15 same-shape siblings elided
     link "показать в таблице" [url=/tables/dragons_vault/dve66]
     StaticText "Замедлен"
     StaticText ", у него есть пассивное свойство «Медленный»."
@@ -55,6 +56,7 @@ daggerheart.com
 Печать
 Поделиться
 Поиск
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -74,11 +76,12 @@ RootWebArea "Nightshroud - Daggerheart Loot Generator" [url=/i/en/dve66?v=<v>]
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     StaticText "ARMOR"
     StaticText "UNIQUE"
     heading "Nightshroud" [level=1]
-    ... StaticText x10 of 14 same-shape siblings elided
+    ... StaticText x11 of 15 same-shape siblings elided
     link "show in the table" [url=/en/tables/dragons_vault/dve66]
     StaticText "Slowed"
     StaticText ", they have the "Slow" passive feature."
@@ -103,6 +106,7 @@ API
 Add to list
 EN
 Install as an app
+Lists
 LootDaggerheart
 More
 Print

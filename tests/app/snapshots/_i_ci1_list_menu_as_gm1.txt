@@ -17,6 +17,7 @@ RootWebArea "Первоклассный Спальный Мешок - Генер
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     StaticText "ПРЕДМЕТ"
     heading "Первоклассный Спальный Мешок" [level=1]
@@ -61,6 +62,7 @@ daggerheart.com
 Поделиться
 Поиск
 Пустой список
+Списки
 Таблицы
 Трофеи
 Условия использования
@@ -81,6 +83,7 @@ RootWebArea "Premium Bedroll - Daggerheart Loot Generator" [url=/i/en/ci1?as=gm1
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     StaticText "ITEM"
     heading "Premium Bedroll" [level=1]
@@ -113,6 +116,7 @@ Account: gm1@example.test
 Add to list
 EN
 Install as an app
+Lists
 LootDaggerheart
 More
 New list

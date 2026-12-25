@@ -63,6 +63,7 @@ daggerheart.com
 Сколько предметов: На единицу больше
 Сколько предметов: На единицу меньше
 Скопировать все
+Списки
 Список второго ГМа
 Таблицы
 Условия использования
@@ -111,6 +112,7 @@ How many items
 How many items: One higher
 How many items: One lower
 Install as an app
+Lists
 LootDaggerheart
 More: Fey Mirror
 More: Flask of Sight

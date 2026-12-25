@@ -13,10 +13,6 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
     button "RU" [pressed=true]
     button "EN" [pressed=false]
     button "Аккаунт: gm1@example.test" [expanded=false haspopup=menu]
-    navigation "Разделы"
-      link "Бросок" [url=/roll/std]
-      link "Таблицы" [url=/tables]
-      link "Поиск" [url=/search]
   main ""
     link "Мои предметы" [url=/homebrew]
     heading "Топор Тлеющих Углей" [level=1]
@@ -136,7 +132,6 @@ daggerheart.com
 Без разделаПистолиХолодное оружие+ Новый раздел...
 Близко
 Броня
-Бросок
 В линии
 Влияние
 Вплотную
@@ -170,7 +165,6 @@ daggerheart.com
 Одноручное/двуручное
 Основное оружие
 Очень далеко
-Поиск
 Получается из
 Предмет
 Предпросмотр
@@ -183,7 +177,6 @@ daggerheart.com
 Список
 Средне
 Таблица
-Таблицы
 Убрать картинку
 Улучшается до
 Уникальный
@@ -204,10 +197,6 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
     button "RU" [pressed=false]
     button "EN" [pressed=true]
     button "Account: gm1@example.test" [expanded=false haspopup=menu]
-    navigation "Sections"
-      link "Roll" [url=/en/roll/std]
-      link "Tables" [url=/en/tables]
-      link "Search" [url=/en/search]
   main ""
     link "My items" [url=/en/homebrew]
     heading "Ember Axe" [level=1]
@@ -364,17 +353,14 @@ Privacy
 RU
 Remove the picture
 Replace
-Roll
 Rule cards
 Save
-Search
 Second stat set
 Secondary weapon
 Skip to content
 Spellcast
 Strength
 Table
-Tables
 Terms of use
 Two-Handed
 Unique

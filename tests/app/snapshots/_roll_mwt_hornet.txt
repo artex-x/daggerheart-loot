@@ -16,6 +16,7 @@ RootWebArea "Many Worlds Tavern - Генератор лута Daggerheart" [url=
       link "Бросок" [url=/roll/many_worlds_tavern]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Бросок" [level=1]
     navigation "Режим броска"
@@ -87,6 +88,7 @@ daggerheart.com
 Поделиться: Одолженная Лапа
 Поиск
 Результат броска
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -105,6 +107,7 @@ RootWebArea "Many Worlds Tavern - Daggerheart Loot Generator" [url=/en/roll/many
       link "Roll" [url=/en/roll/many_worlds_tavern]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Roll" [level=1]
     navigation "Roll mode"
@@ -157,6 +160,7 @@ Alternate tables
 EN
 Install as an app
 Lent Leg
+Lists
 LootDaggerheart
 Many Worlds Tavern
 More: Lent Leg

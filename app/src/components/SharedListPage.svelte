@@ -703,6 +703,13 @@
     padding: 8px 11px;
   }
 
+  /* At 320 px the take box, five 44 px parts, needs the side insets. */
+  @media screen and (max-width: 340px) {
+    .pickrow {
+      padding-inline: 2px;
+    }
+  }
+
   /* An entry's notes, under its main line at the take line's inset. */
   .rnotes {
     min-width: 0;

@@ -13,10 +13,6 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "RU" [pressed=true]
     button "EN" [pressed=false]
     link "Войти" [url=/account]
-    navigation "Разделы"
-      link "Бросок" [url=/roll/std]
-      link "Таблицы" [url=/tables]
-      link "Поиск" [url=/search]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -41,6 +37,11 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     heading "Артефакты" [level=2]
     button "Ссылка на раздел"
     button "9 Клятва Равновесия УНИКАЛЬНОЕ VAULT OF AGES Магическое · Инстин..." [namelen=877 namehash=f1a488cd]
+  navigation "Разделы"
+    link "Бросок" [url=/roll/std]
+    link "Таблицы" [url=/tables]
+    link "Поиск" [url=/search]
+    link "Списки" [url=/lists]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -513,6 +514,7 @@ daggerheart.com
 Скипетр ЭлиасаУникальноеМагическое · Влияние · Далеко · d6+3 маг... [namelen=153 namehash=a4235446]
 СкипетрМагическое · Влияние · Далеко · d6 маг · ДвуручноеУниверс... [namelen=162 namehash=c60ef277]
 Солдатская ПикаУникальноеHope & FearФизическое · Проворность · Б... [namelen=212 namehash=5db8fc70]
+Списки
 Список
 Ссылка на раздел
 Ссылка на таблицу
@@ -619,10 +621,6 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     button "RU" [pressed=false]
     button "EN" [pressed=true]
     link "Sign in" [url=/en/account]
-    navigation "Sections"
-      link "Roll" [url=/en/roll/std]
-      link "Tables" [url=/en/tables]
-      link "Search" [url=/en/search]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -643,6 +641,11 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     heading "Artifacts" [level=2]
     button "Link to this section"
     button "9 Oath of Balance UNIQUE VAULT OF AGES Magic · Instinct · Far · ..." [namelen=748 namehash=59386e8b]
+  navigation "Sections"
+    link "Roll" [url=/en/roll/std]
+    link "Tables" [url=/en/tables]
+    link "Search" [url=/en/search]
+    link "Lists" [url=/en/lists]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -1126,6 +1129,7 @@ Legendary WhipswordHope & FearPhysical · Finesse · Very Close · ... [namelen=
 Legendary Wyverntail WhipArazo's ArtifactsPhysical · Agility · V... [namelen=274 namehash=e781aa40]
 Link to this section
 List
+Lists
 LongbowPhysical · Agility · Very Far · d8+3 phy · Two-HandedCumb... [namelen=85 namehash=f85c200f]
 LongswordPhysical · Agility · Melee · d10+3 phy · Two-Handed
 LootDaggerheart

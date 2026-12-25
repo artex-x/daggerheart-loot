@@ -17,6 +17,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -241,6 +242,7 @@ daggerheart.com
 Расходники
 Сетка
 Снаряжение
+Списки
 Список
 Ссылка на раздел
 Ссылка на таблицу
@@ -264,6 +266,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/vault_of_ages/
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -474,6 +477,7 @@ Items
 Link to this section
 Link to this table
 List
+Lists
 LootDaggerheart
 Open on start
 Other

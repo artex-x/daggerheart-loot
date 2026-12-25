@@ -16,6 +16,7 @@ RootWebArea "Альтернативные таблицы - Генератор л
       link "Бросок" [url=/roll/alt]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Бросок" [level=1]
     navigation "Режим броска"
@@ -123,6 +124,7 @@ daggerheart.com
 Редкая
 Самоцвет Проворства
 Скопировать все варианты
+Списки
 Таблица предметов
 Таблица расходников
 Таблицы
@@ -144,6 +146,7 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
       link "Roll" [url=/en/roll/alt]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Roll" [level=1]
     navigation "Roll mode"
@@ -225,6 +228,7 @@ Install as an app
 Items
 Items table
 Legendary
+Lists
 LootDaggerheart
 More: Clay Companion
 More: Gem of Alacrity

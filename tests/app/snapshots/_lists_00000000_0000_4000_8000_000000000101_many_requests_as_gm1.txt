@@ -17,6 +17,9 @@ RootWebArea "(4) Лавка кузнеца - Генератор лута Daggerh
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки , новых запросов: 4" [url=/lists]
+        StaticText "Списки"
+        StaticText ", новых запросов: 4"
   main ""
     StaticText "Лавка кузнеца"
     textbox "Название списка" [value=Лавка кузнеца multiline=true readonly=false required=false]
@@ -174,6 +177,7 @@ daggerheart.com
 Принять доступное
 Свернуть
 Скипетр
+Списки4, новых запросов: 4
 Стеганый Доспех
 Таблицы
 Топор Тлеющих Углей
@@ -207,6 +211,9 @@ RootWebArea "(4) Лавка кузнеца - Daggerheart Loot Generator" [url=/e
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists , new requests: 4" [url=/en/lists]
+        StaticText "Lists"
+        StaticText ", new requests: 4"
   main ""
     StaticText "Лавка кузнеца"
     textbox "List name" [value=Лавка кузнеца multiline=true readonly=false required=false]
@@ -317,6 +324,7 @@ In coins
 Install as an app
 Leviathan Harpoon
 List name
+Lists4, new requests: 4
 LootDaggerheart
 More
 More: Art History Booklet

@@ -88,6 +88,7 @@ daggerheart.com
 Расходники
 Сбросить
 Сила
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -148,6 +149,7 @@ Filters
 Install as an app
 Items
 List name
+Lists
 LootDaggerheart
 Melee
 More

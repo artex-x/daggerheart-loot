@@ -120,6 +120,7 @@ daggerheart.com
 Сила
 СкалкаУникальноеПир зверейФизическое · Влияние · Вплотную · d8+1... [namelen=81 namehash=9257ded8]
 СкимитарHope & FearФизическое · Влияние · Вплотную · d8+1 физ · ... [namelen=74 namehash=d01e6e60]
+Списки
 Список
 Средне
 Ссылка на раздел
@@ -215,6 +216,7 @@ KatanaHope & FearPhysical · Agility · Melee · d10+3 phy · Two-Ha... [namelen
 Knowledge
 Link to this section
 List
+Lists
 LongswordPhysical · Agility · Melee · d10+3 phy · Two-Handed
 LootDaggerheart
 MacePhysical · Strength · Melee · d8+1 phy · One-Handed

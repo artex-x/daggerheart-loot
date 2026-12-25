@@ -133,6 +133,7 @@ daggerheart.com
 Сессия 4
 Сетка
 Снаряжение
+Списки
 Список
 Ссылка на таблицу
 Сундук мага
@@ -250,6 +251,7 @@ Install as an app
 Items
 Link to this table
 List
+Lists
 LootDaggerheart
 More
 New list

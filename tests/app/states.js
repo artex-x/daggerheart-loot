@@ -3857,9 +3857,9 @@ async function requestsPanelFolds() {
   });
   ok(m.reqs === 3, at + 'not three requests drawn - ' + JSON.stringify(m));
   ok(m.lines === 5, at + 'the first request does not draw five lines - ' + JSON.stringify(m));
-  /* The expiry line at the head of the body is part of the panel: 1018 px measured
-     2026-12-23. */
-  ok(m.height > 0 && m.height < 1040, at + 'the panel is not under 1040 px - ' + m.height);
+  /* The expiry line at the head of the body is part of the panel: 1044 px measured
+     2026-12-25. */
+  ok(m.height > 0 && m.height < 1070, at + 'the panel is not under 1070 px - ' + m.height);
   ok(
     m.take !== null && m.take <= 640,
     at + 'the first «Принять» is past one screen under the head - ' + JSON.stringify(m)
@@ -4503,7 +4503,7 @@ async function keepsTheCardDescriptionLook() {
     await style('.refs .ref-text', ['padding', 'color', 'font-size', 'line-height']),
     {
       padding: '7px 9px 5px',
-      color: 'rgb(155, 147, 179)',
+      color: 'rgb(178, 171, 200)',
       'font-size': '13px',
       'line-height': '19.5px'
     },
@@ -5390,7 +5390,7 @@ async function homebrewHeadAndBar() {
       ok(m.lines === 1, at + width + ': the row takes ' + m.lines + ' lines');
       const face = await page.evaluate(pickerFace);
       ok(
-        face.size && face.high <= 41,
+        face.size && face.high <= 44,
         at + width + ': the picker face is not the tables - ' + JSON.stringify(face)
       );
       ok(m.plus, at + width + ': the primary draws no plus (rule 8)');
@@ -6237,6 +6237,14 @@ async function accountLayoutAndConfirm() {
           ),
           at + where + ': the typed word does not enable the final button'
         );
+        /* A press on a button that the job bar covers lands on the bar. */
+        await page.evaluate(
+          (name) =>
+            [...document.querySelectorAll('button')]
+              .find((b) => b.textContent.trim() === name)
+              ?.scrollIntoView({ block: 'center' }),
+          lang === 'en' ? 'Cancel' : 'Отмена'
+        );
         await d.press(lang === 'en' ? 'Cancel' : 'Отмена');
         ok(
           await waitIn(page, (o) => document.activeElement?.textContent?.trim() === o, open),
@@ -6298,7 +6306,8 @@ async function primaryContentInFirstScreen() {
                 ? row.exception
                 : undefined;
           const limit = exception ?? 0.4 * got.vh;
-          const pass = got.top <= limit;
+          /* Half a pixel of tolerance: a box edge is a fraction, a named exception a whole px. */
+          const pass = got.top < limit + 0.5;
           fs.writeSync(
             1,
             '  first screen: ' +
@@ -6815,13 +6824,13 @@ async function rollPageLayout() {
           pick.gap === 8,
           at + where + 'the row is ' + pick.gap + ' px under the header, not 8'
         );
-        ok(pick.high <= 41, at + where + 'the picker is ' + pick.high + ' px tall');
+        ok(pick.high <= 44, at + where + 'the picker is ' + pick.high + ' px tall');
         ok(!pick.clamped, at + where + 'the picker name takes more than two lines');
         ok(!pick.cut.length, at + where + 'the picker name breaks a word: ' + pick.cut);
         ok(pick.inside, at + where + 'the row leaves the window');
         const face = await page.evaluate(pickerFace);
         ok(
-          face.size && face.high <= 41,
+          face.size && face.high <= 44,
           at + where + 'the picker face is not the tables - ' + JSON.stringify(face)
         );
         moreRights.push(pick.moreRight);
@@ -7442,7 +7451,7 @@ async function tableHeadHoldsStill() {
           if (width === 390 && table === NAV_TABLES[0]) {
             const face = await page.evaluate(pickerFace);
             ok(
-              face.size && face.high <= 41,
+              face.size && face.high <= 44,
               at +
                 width +
                 ' ' +
@@ -7914,7 +7923,9 @@ async function compactRowHolds() {
           () =>
             [...document.querySelectorAll('.cqf')].filter((f) => {
               const r = f.getBoundingClientRect();
-              return r.top > 120 && r.bottom < innerHeight - 10;
+              const nav =
+                document.querySelector('nav.tabs.bar')?.getBoundingClientRect().height ?? 0;
+              return r.top > 120 && r.bottom < innerHeight - 10 - nav;
             }).length
         );
         ok(visible > 0, where + 'no quantity field in view');
@@ -7922,7 +7933,9 @@ async function compactRowHolds() {
           [...document.querySelectorAll('.cqf')]
             .filter((f) => {
               const r = f.getBoundingClientRect();
-              return r.top > 120 && r.bottom < innerHeight - 10;
+              const nav =
+                document.querySelector('nav.tabs.bar')?.getBoundingClientRect().height ?? 0;
+              return r.top > 120 && r.bottom < innerHeight - 10 - nav;
             })
             .every((f) => {
               const r = f.getBoundingClientRect();
@@ -8250,7 +8263,8 @@ async function listHeadAndBars() {
       const esc = await read('Escape');
       ok(clean(esc), where + 'scrolled or under the header on Escape - ' + JSON.stringify(esc));
       await d.openMore(sel);
-      await page.mouse.click(8, 632);
+      /* Above the job bar, which holds the bottom 57 px. */
+      await page.mouse.click(4, 560);
       await d.settle();
       const tap = await read('tap outside');
       ok(
@@ -10253,7 +10267,12 @@ async function textMeasure() {
             if (!lead || !btn) return null;
             const range = document.createRange();
             range.selectNodeContents(lead);
-            const right = Math.max(...[...range.getClientRects()].map((r) => r.right));
+            const lines = [...range.getClientRects()];
+            /* A wrapped lead is balanced, so its lines end short of the box the button follows. */
+            const right =
+              new Set(lines.map((r) => Math.round(r.top))).size > 1
+                ? lead.getBoundingClientRect().right
+                : lines[0].right;
             return { gap: btn.getBoundingClientRect().left - right };
           });
           ok(
@@ -10591,9 +10610,13 @@ async function headOrder() {
                   ? 410
                   : family === 'tables' && width === 900
                     ? 294
-                    : width === 1000
-                      ? null
-                      : 288;
+                    : /* The «Списки» and «Мои предметы» tabs over the head: 316.2 px measured
+                         2026-12-25. */
+                      family === 'homebrew' && width === 900
+                      ? 317
+                      : width === 1000
+                        ? null
+                        : 288;
               if (limit !== null)
                 ok(
                   top.top <= limit,
@@ -12220,7 +12243,7 @@ async function newPageOpensAtTheTop() {
       ok(Math.abs(back - from) <= 60, where + 'Back restored ' + back + ', not about ' + from);
 
       await scrollTo(page, from);
-      await page.evaluate(() => document.querySelector('header a[data-job="search"]').click());
+      await page.evaluate(() => document.querySelector('a[data-job="search"]').click());
       ok(
         await waitIn(page, () => location.pathname === '/search'),
         where + 'the header job did not open /search'

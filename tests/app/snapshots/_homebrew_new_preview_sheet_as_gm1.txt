@@ -29,7 +29,6 @@ RU (не заполнен)
 daggerheart.com
 Аккаунт: gm1@example.test
 Без ранга
-Бросок
 Выбрать из предметов
 Выбрать файл
 Жирный
@@ -46,7 +45,6 @@ daggerheart.com
 НетПылающие близнецыУбранство СвятогоКомплект Ольхи (HB)+ Новый ... [namelen=75 namehash=aca7e35f]
 Новая карта правил
 Нумерованный список
-Поиск
 Получается из
 Предмет
 Предпросмотр
@@ -55,7 +53,6 @@ daggerheart.com
 Сохранить
 Список
 Таблица
-Таблицы
 Улучшается до
 Условия использования
 Установить как приложение
@@ -108,13 +105,10 @@ Preview
 Privacy
 RU
 RU (empty)
-Roll
 Rule cards
 Save
-Search
 Skip to content
 Table
-Tables
 Terms of use
 Upgrades to
 daggerheart.com

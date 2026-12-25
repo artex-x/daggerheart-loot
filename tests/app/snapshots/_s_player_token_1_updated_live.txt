@@ -16,6 +16,7 @@ RootWebArea "Лавка у моста - Генератор лута Daggerheart"
       link "Бросок" [url=/roll/std]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
   main ""
     heading "Лавка у моста" [level=1]
     StaticText "10 позиций"
@@ -79,6 +80,7 @@ daggerheart.com
 Поиск
 Поиск по названию или описанию...
 Сохранить в мои списки
+Списки
 Таблицы
 Условия использования
 Установить как приложение
@@ -98,6 +100,7 @@ RootWebArea "Лавка у моста - Daggerheart Loot Generator" [url=/en/s/p
       link "Roll" [url=/en/roll/std]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
   main ""
     heading "Лавка у моста" [level=1]
     StaticText "10 items"
@@ -151,6 +154,7 @@ API
 EN
 Filters
 Install as an app
+Lists
 LootDaggerheart
 Note
 Privacy

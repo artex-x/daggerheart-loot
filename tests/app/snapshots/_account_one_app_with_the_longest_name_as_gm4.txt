@@ -13,10 +13,6 @@ RootWebArea "Аккаунт - Генератор лута Daggerheart" [url=/acc
     button "RU" [pressed=true]
     button "EN" [pressed=false]
     button "Аккаунт: gm4@example.test" [expanded=false haspopup=menu]
-    navigation "Разделы"
-      link "Бросок" [url=/roll/std]
-      link "Таблицы" [url=/tables]
-      link "Поиск" [url=/search]
   main ""
     heading "Аккаунт" [level=1]
     heading "ОТОБРАЖЕНИЕ НА ВСЕХ УСТРОЙСТВАХ" [level=2]
@@ -55,6 +51,11 @@ RootWebArea "Аккаунт - Генератор лута Daggerheart" [url=/acc
     heading "УДАЛЕНИЕ АККАУНТА" [level=2]
     StaticText "Аккаунт и ваши данные удаляются сразу, подключённые приложения т..." [namelen=208 namehash=fd8f8074]
     button "Удалить аккаунт..." [expanded=false]
+  navigation "Разделы"
+    link "Бросок" [url=/roll/std]
+    link "Таблицы" [url=/tables]
+    link "Поиск" [url=/search]
+    link "Списки" [url=/lists]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -80,12 +81,13 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Обычные правилаАльтернативные таблицыВся базаWondrous Environmen... [namelen=333 namehash=eaec378e]
+Обычные правилаАльтернативные таблицыВся базаWondrous Environmen... [namelen=329 namehash=57494f3d]
 Отключить Очень длинное название приложения, которое регистрируе... [namelen=210 namehash=946eea0b]
 Подключить Discord
 Поиск
 Сетка
 Скачать мои данные (ZIP)
+Списки
 Список
 СпрашиватьВсегдаНикогда
 Таблицы
@@ -106,10 +108,6 @@ RootWebArea "Account - Daggerheart Loot Generator" [url=/en/account?as=gm4]
     button "RU" [pressed=false]
     button "EN" [pressed=true]
     button "Account: gm4@example.test" [expanded=false haspopup=menu]
-    navigation "Sections"
-      link "Roll" [url=/en/roll/std]
-      link "Tables" [url=/en/tables]
-      link "Search" [url=/en/search]
   main ""
     heading "Account" [level=1]
     heading "DISPLAY ON ALL YOUR DEVICES" [level=2]
@@ -148,6 +146,11 @@ RootWebArea "Account - Daggerheart Loot Generator" [url=/en/account?as=gm4]
     heading "DELETE ACCOUNT" [level=2]
     StaticText "The account and your data are deleted at once, and the connected..." [namelen=197 namehash=97eee5b2]
     button "Delete account..." [expanded=false]
+  navigation "Sections"
+    link "Roll" [url=/en/roll/std]
+    link "Tables" [url=/en/tables]
+    link "Search" [url=/en/search]
+    link "Lists" [url=/en/lists]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -175,6 +178,7 @@ EN
 Grid
 Install as an app
 List
+Lists
 LootDaggerheart
 Privacy
 RU
@@ -184,7 +188,7 @@ Search
 Sign out
 Sign out everywhere
 Skip to content
-Standard rulesAlternate tablesWhole catalogWondrous Environments... [namelen=322 namehash=929700e0]
+Standard rulesAlternate tablesWhole catalogWondrous Environments... [namelen=319 namehash=7decaa00]
 Tables
 Terms of use
 daggerheart.com

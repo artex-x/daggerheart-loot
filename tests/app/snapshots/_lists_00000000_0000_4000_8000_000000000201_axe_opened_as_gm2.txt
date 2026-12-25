@@ -10,9 +10,9 @@ RootWebArea "Список второго ГМа - Генератор лута Da
     link "Открыть страницу" [url=/h/00000000-0000-4000-8000-000000000511]
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
     StaticText "УНИКАЛЬНОЕ"
-    ... StaticText x6 of 10 same-shape siblings elided
+    ... StaticText x12 of 16 same-shape siblings elided
     heading "Топор Тлеющих Углей" [level=2]
-    StaticText "Двуручное"
+    StaticText "2"
     StaticText "Лезвие тлеет и не гаснет под дождём."
     button "В список" [expanded=false]
     button "Поделиться"
@@ -52,6 +52,7 @@ daggerheart.com
 Позиция в списке: Топор Тлеющих Углей
 Поиск
 Скипетр
+Списки
 Таблицы
 Топор Тлеющих Углей
 Условия использования
@@ -66,9 +67,9 @@ RootWebArea "Список второго ГМа - Daggerheart Loot Generator" [u
     link "Open page" [url=/en/h/00000000-0000-4000-8000-000000000511]
     StaticText "PRIMARY WEAPON"
     StaticText "UNIQUE"
-    ... StaticText x6 of 10 same-shape siblings elided
+    ... StaticText x12 of 16 same-shape siblings elided
     heading "Ember Axe" [level=2]
-    StaticText "Two-Handed"
+    StaticText "2"
     StaticText "The blade smoulders and does not go out in the rain."
     button "Add to list" [expanded=false]
     button "Share"
@@ -87,6 +88,7 @@ EN
 Ember Axe
 Install as an app
 List name
+Lists
 LootDaggerheart
 More
 More: Ember Axe
