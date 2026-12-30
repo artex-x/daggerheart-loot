@@ -384,7 +384,7 @@ const FOCUS_WALK = [
  *  None of the three indicators is checked in isolation, because "has a
  *  box-shadow" and "has a gold border" are also true of plenty of elements
  *  that are not focused at all - `.card`, `.panel` and friends carry a
- *  permanent drop shadow, and `.chip`/`.homebtn` carry a gold border at
+ *  permanent drop shadow, and `.die` carries a gold border at
  *  rest. The walk therefore reads every ancestor (up to four deep) twice:
  *  once while the element holds focus, once with it blurred a moment later
  *  (settled the same way, so a transitioning box-shadow is not read
@@ -428,7 +428,7 @@ async function focusWalk(page, where) {
       async (el, goldColor) => {
         /* Three indicators, read separately rather than pre-collapsed into
            one boolean - a node can carry a permanent gold border (`.chip.on`,
-           `.homebtn.on`) alongside a genuinely focus-driven outline, and
+           `.mode.on`) alongside a genuinely focus-driven outline, and
            OR-ing them at read time hides the outline's own true-to-false
            transition behind the border's constant true. Comparing the
            combined boolean before and after blur missed exactly this: three

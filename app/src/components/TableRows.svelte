@@ -346,7 +346,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* A ticked row and the pane's row are lit and neutral (DESIGN.md, "The Seal Rule"): never gold, no stripe. */
+  /* A ticked row and the pane's row are lit and neutral (DESIGN.md, "The Seal Rule"): never
+     gold, no stripe. */
   .row:is(.sel, .current) {
     background: var(--surface2);
     box-shadow: inset 0 0 0 1px var(--muted2);

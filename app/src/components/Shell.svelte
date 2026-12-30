@@ -166,8 +166,9 @@
   }
 
   /* The mode controls and the jobs change form at 761 px (the picker or the head's pills,
-     the bar or the header's row), and so does «Все» (the page or the bar); a focused one keeps the focus by its index, the last when
-     the new form has fewer. Read here, before any part of the frame redraws. */
+     the bar or the header's row), and so does «Все» (the page or the bar); a focused one keeps
+     the focus by its index, the last when the new form has fewer. Read here, before any part
+     of the frame redraws. */
   const MOVED = ['nav.modes .mode, nav.modes .picker', 'nav.tabs a', '.selall input'];
   let wasNarrow: boolean | null = null;
   $effect.pre(() => {

@@ -51,7 +51,7 @@
     {size}
     {variant}
     {disabled}
-    label={label ?? (icon ? t.moreMenu : undefined)}
+    {label}
     title={icon ? t.moreMenu : undefined}
     haspopup
     expanded={open}

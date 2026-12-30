@@ -359,7 +359,7 @@ the position. A shared picture is one card under its first record, with the
 other records named. Beside the card (under it below 900 px) the same
 picture is drawn at the sizes the site uses: tile 168, roll card face 380 (a 4:3
 crop on the site; the review draws the whole picture), roll row face 96,
-a lone roll 300 (`img/`), row 60 and lists 40 (`img/thumb/`).
+a lone roll 300 (`img/`), row 60, row 80 (from 761 px) and lists 40 (`img/thumb/`).
 
 ### Keys
 

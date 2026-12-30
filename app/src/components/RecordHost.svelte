@@ -65,12 +65,22 @@
     walk?: readonly string[] | undefined;
     /** The page has a place for the detail pane. */
     pane?: boolean;
+    /** The page draws the pane only while it has rows, so no row closes the pane's record. */
+    emptyCloses?: boolean;
     /** Draws the page; receives `openRecord` for a row's `onopen` (the event tells a keyboard
      *  press), the pane or null, and the id of the record in the pane or null. */
     children: Snippet<[(r: Record_, e?: MouseEvent) => void, Snippet | null, string | null]>;
   }
 
-  const { app, index, extra, walk, pane = false, children }: Props = $props();
+  const {
+    app,
+    index,
+    extra,
+    walk,
+    pane = false,
+    emptyCloses = false,
+    children
+  }: Props = $props();
 
   let open = $state<Record_ | null>(null);
   /* Whether the page's index held the open record when it opened. */
@@ -98,6 +108,11 @@
       open = null;
       if (held) void tick().then(() => document.getElementById('main')?.focus());
     }
+  });
+
+  /* A record kept out of sight would open as a dialog when the window narrows. */
+  $effect(() => {
+    if (emptyCloses && paneOn && walk && !walk.length) open = null;
   });
 
   function show(r: Record_): void {

@@ -1688,7 +1688,8 @@ describe('an account list', () => {
     await screen.findByRole('textbox', { name: 'Название списка' });
     const more = await screen.findByRole('button', { name: 'Ещё: Спальный мешок' });
     const row = more.closest('.lrow');
-    /* From 1000 px «Заметка» and «Ещё» are icons with their names and a tooltip. */
+    /* From 1000 px «Заметка» and «Ещё» are icons with a tooltip. The tooltip of «Заметка» is
+       its name, so a screen reader does not say the word twice. */
     expect(
       [...(row?.querySelectorAll('.lrow-acts button') ?? [])].map((b) => [
         b.textContent.trim(),
@@ -1696,7 +1697,7 @@ describe('an account list', () => {
         b.getAttribute('title')
       ])
     ).toEqual([
-      ['', 'Заметка', 'Заметка'],
+      ['', null, 'Заметка'],
       ['', 'Ещё: Спальный мешок', 'Ещё']
     ]);
     expect(sub(container)).toBe('10 позиций из 100 · Сохранено');

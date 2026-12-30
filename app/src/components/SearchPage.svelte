@@ -236,7 +236,7 @@
 
 <ResultSaid text={said} />
 
-<RecordHost {app} {index} walk={drawnIds} pane>
+<RecordHost {app} {index} walk={drawnIds} pane emptyCloses>
   {#snippet children(
     openRecord: (r: Record_, e?: MouseEvent) => void,
     pane: Snippet | null,

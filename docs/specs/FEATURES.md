@@ -776,7 +776,8 @@ are `app/src/lib/catalogRoll.ts`).
   Ссылки для игроков и мастера перестанут работать. Отменить удаление нельзя.» and
   offers no undo; the focus then goes to the next card's «Ещё», else the
   previous one's, else the primary.
-- «Выбрать» opens the selection mode and focuses the bar's «Все»: each card draws
+- «Выбрать» opens the selection mode and focuses «Все» (in the bar; above the cards up to
+  760 px): each card draws
   a pick box in its top right corner, outside the card's link (32 px, a 44 px
   target, named «Выбрать: <name>» / "Select: <name>"), and no «Ещё». A ticked card
   is neutral: a lit border and the check, no gold. The bar is the one selection bar
@@ -1368,7 +1369,7 @@ address kept, and no add-to-list control is drawn.
   back first, and the copied link holds only the values in force. No match
   draws «Ничего не найдено» and «Сбросить всё», which clears the query and the
   filter. A ticked entry the filter hides stays ticked and counted (a buyer
-  picks across filters); the bar's «Все» ticks the drawn rows only. While a
+  picks across filters); «Все» ticks the drawn rows only. While a
   query or a value narrows, the lead line's count reads «Показано N из M» /
   "N of M shown".
 - **The compact row** (owner, 2026-11-03, C1b;
@@ -2216,11 +2217,13 @@ address kept, and no add-to-list control is drawn.
   it to the row and keeps the ticks (an open menu closes first, on its own press). The row of
   the shown record is lit and marked `aria-current`. The address does not change and Back
   leaves the page. A filter or a query keeps the record, with no count while the rows do not
-  hold it; a navigation empties the pane; a record that leaves the index closes it and the
+  hold it; on `/search` a query or a kind with no row closes it, because the start and empty
+  plates take the pane's place; a navigation empties the pane; a record that leaves the index closes it and the
   focus goes to `#main`. A window that crosses 1440 px, or 480 px of height, keeps the record
   open in the other form.
 - **Previous and next** («Предыдущий предмет» / "Previous item", «Следующий предмет» / "Next
-  item"), in the pane and in the modal of `/tables/*` and `/search`: they step through the
+  item"), in the pane and in the modal of `/tables/*` and `/search` (the modal says the new
+  record's name through a hidden status): they step through the
   drawn rows in the page's order. The first and the last record turn one off, and the focus
   then goes to the other. A tier rung outside the rows keeps the place of the last row that
   was shown. The modal keeps one history entry, so Back closes it in one press; after a walk

@@ -196,13 +196,13 @@
   const statLine = $derived(statLineFor(app.lang, t));
   const hay = $derived(hayFor(statLine));
   const narrowed = $derived(terms.length > 0 || chosenCount(inForce, LIST_GROUPS) > 0);
-  /** The rows drawn, each with `at`, its true place in the list. */
   /* What the reader asked for: a new answer draws in steps again (`DrawShare`). */
   const fresh = $derived(`${askedKey}|${encodeFilter(inForce, LIST_GROUPS)}|${q}`);
   keepRowsStart(
     () => app,
     () => fresh
   );
+  /** The rows drawn, each with `at`, its true place in the list. */
   const shownRows = $derived(narrowEntries(rows, inForce, terms, statLine, hay));
   $effect(() => {
     if (
@@ -1748,11 +1748,7 @@
                       class:icon={!compactHead}
                       title={compactHead ? undefined : t.note}
                       data-note-open={id}
-                      aria-label={hasNote
-                        ? t.note + t.noteFilled
-                        : compactHead
-                          ? undefined
-                          : t.note}
+                      aria-label={hasNote ? t.note + t.noteFilled : undefined}
                       aria-expanded={editing.has(id)}
                       onclick={() => {
                         toggleArea(id, m);

@@ -1,6 +1,7 @@
 <script lang="ts">
   /* The search row of the list pages (docs/specs/FEATURES.md, "Account and browser lists",
-     "Lists"): the search box, «Фильтры · N» while a filter row exists and «Выбрать» last («Все» in its place up to 760 px in the mode),
+     "Lists"): the search box, «Фильтры · N» while a filter row exists and «Выбрать» last
+     («Все» in its place up to 760 px in the mode),
      then the filter as a sheet at every width. The page owns the query, the picks and
      whether the sheet is open: the shared page opens it from its address. The lists index
      passes no filter rows: a list has only a name. */

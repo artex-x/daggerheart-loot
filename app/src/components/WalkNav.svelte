@@ -26,19 +26,11 @@
 </script>
 
 <span class="walk" bind:this={root}>
-  <button
-    type="button"
-    aria-label={t.walkPrev}
-    title={t.walkPrev}
-    disabled={!walk.prev}
-    onclick={() => void press(-1)}><Icon name="before" /></button
+  <button type="button" title={t.walkPrev} disabled={!walk.prev} onclick={() => void press(-1)}
+    ><Icon name="before" /></button
   >
-  <button
-    type="button"
-    aria-label={t.walkNext}
-    title={t.walkNext}
-    disabled={!walk.next}
-    onclick={() => void press(1)}><Icon name="after" /></button
+  <button type="button" title={t.walkNext} disabled={!walk.next} onclick={() => void press(1)}
+    ><Icon name="after" /></button
   >
 </span>
 

@@ -840,6 +840,15 @@ export const REVIEW_ART_SIZES = [
     declarations: ['width: 60px', 'border-radius: 8px']
   },
   {
+    label: 'row 80, thumb',
+    px: 80,
+    dir: 'img/thumb/',
+    radius: 8,
+    file: COMPONENTS + 'RowMain.svelte',
+    selector: '.row-main .ra',
+    declarations: ['width: 80px']
+  },
+  {
     label: 'lists 40, thumb',
     px: 40,
     dir: 'img/thumb/',

@@ -1201,15 +1201,14 @@
 
   .card.dossier.slim .cardpick :global(:is(.btn, .seldrop > .btn, .morewrap > .btn)) {
     justify-content: center;
-    width: 100%;
     height: max(40px, var(--thumb));
     padding: 0 8px;
     gap: 6px;
     font-size: var(--t-data);
   }
 
-  .card.dossier.slim .cardpick > :global(.btn) {
-    width: auto;
+  .card.dossier.slim .cardpick > :global(:is(.seldrop, .morewrap) > .btn) {
+    width: 100%;
   }
 
   .card.dossier .card-body {

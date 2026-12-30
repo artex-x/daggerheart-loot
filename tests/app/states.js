@@ -14563,6 +14563,29 @@ async function paneAndWalk() {
           one.bottom <= one.vh,
         at + 'a press on the first row - ' + JSON.stringify(one)
       );
+      for (const lang of ['ru', 'en']) {
+        if (lang === 'en') {
+          await d.press('EN');
+          await d.settle();
+        }
+        const acts = await page.evaluate(() =>
+          [
+            ...document.querySelectorAll(
+              '.rpane .cardpick > .btn, .rpane .cardpick .seldrop > .btn, ' +
+                '.rpane .cardpick .morewrap > .btn'
+            )
+          ].map((b) => ({
+            top: Math.round(b.getBoundingClientRect().top),
+            cut: b.scrollWidth > b.clientWidth
+          }))
+        );
+        ok(
+          acts.length === 4 && acts.every((a) => a.top === acts[0].top && !a.cut),
+          at + lang + ': the action row of the pane is not one line - ' + JSON.stringify(acts)
+        );
+      }
+      await d.press('RU');
+      await d.settle();
       await d.press('Следующий предмет');
       const two = await pane(page);
       ok(two.current.join() === ids[1], at + 'next is not the next row - ' + two.current);

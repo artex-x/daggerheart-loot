@@ -31,5 +31,12 @@ Reports: `reviews/<batch>.md`.
 | plan-B3-r4 80 px row picture: artwork tool, test and doc omitted | risk | local | fixed plan |
 | plan-B3-r5 batch has no safe stop: one implementer per part | risk | local | fixed plan |
 | plan-B3-n1..n7 local nits of the report | nit | local | fixed plan |
+| B3-b1 detail pane action row draws as four lines | blocker | local | fixed B3 |
+| B3-r1 dialog previous/next announce nothing | risk | local | fixed B3 |
+| B3-r2 image review has no 80 px row (plan step 17) | risk | local | fixed B3 |
+| B3-r3 pane's gold action under the fold at 1440x789 | risk | deferred-scope | open (second review) |
+| B3-r4 owner sees the player's offer for a moment | risk | deferred-scope | open (second review) |
+| B3-n1..n6 local nits of the report | nit | local | fixed B3 |
+| B3-n7 rows scroll skipped after a same-table row link | nit | deferred-scope | open (second review) |
 
 B1: no second review look (one remediation cycle, orchestrator's default).

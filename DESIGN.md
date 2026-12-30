@@ -623,7 +623,7 @@ header's controls carry a negative `scroll-margin-top` that cancels the page's `
 
 **The Same Label Rule.** A label does not change with the width, and a control
 is never only an icon where its label fits: the five jobs keep their labels at
-320px and drop their icons, not their labels, from 761px to 899px, the record dock drops its icons, not its labels, at 340px and below, the signed-out account control keeps «Войти» / "Sign in" at every width,
+320px and drop their icons, not their labels, from 761px to 899px, the record dock drops its icons, not its labels, at 340px and below, as the picker row's primary does, «Сохранить в мои списки» / "Save to my lists" on a players' link drops its icon at 400px and below, the signed-out account control keeps «Войти» / "Sign in" at every width,
 the editor's phone bar draws its copy button as an icon, named «Скопировать ссылку»,
 beside the link state line, where the label does not fit at 320px; and the
 help is a labeled button («Справка» / "Help"; the catalog's help is named for its

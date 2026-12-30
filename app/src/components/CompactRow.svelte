@@ -1,9 +1,10 @@
 <script lang="ts">
   /* A list's compact row up to 760 px (docs/specs/FEATURES.md, "Lists"; DESIGN.md, "Compact
      row"): the picture with the true position on a plate, the name on up to two lines, the
-     meta line and, while folded, one clamped line (two for the stats of equipment), all one button that unfolds the full row. The quantity
-     is a target of its own beside the button, never inside it: the caller's `field`, or the
-     text `qtyText`. `ListPage` and `SharedListPage` draw it. */
+     meta line and, while folded, one clamped line (two for the stats of
+     equipment), all one button that unfolds the full row. The quantity is a target of its own
+     beside the button, never inside it: the caller's `field`, or the text `qtyText`.
+     `ListPage` and `SharedListPage` draw it. */
   import type { Snippet } from 'svelte';
   import ArtWell from './ArtWell.svelte';
   import Badge from './Badge.svelte';

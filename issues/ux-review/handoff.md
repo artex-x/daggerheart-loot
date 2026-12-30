@@ -3,12 +3,12 @@
 
 ## Status
 - Task status: in_progress
-- Last agent: implementer (B3 part c and the end, 2026-12-30)
+- Last agent: implementer (B3 review remediation, 2026-12-30)
 - NEEDS_HUMAN_CONFIRMATION: no
 - Branch: `claude/ux-review`, with `origin/main` d8433b80 (the Bog Witch rule cards) merged in
-- Previous sha (before the B3 commit): 8278ad6b. B3 = a8cce237, the merge a64d9a9e, and the commit after
-  it with the goldens and the fixes from the first CI run
-- Pushed: yes, with the B3 commit
+- Previous sha (before the B3 review fixes): 3c75eae2. B3 = a8cce237, the merge a64d9a9e, 3c75eae2 and the
+  commit with the review fixes
+- Pushed: yes, with the review fixes
 - Released: release 1 = main 11a8264e (B1), release 2 = main 16739b8c (B2), gap fix f08153a4
 
 ## Completed
@@ -29,6 +29,20 @@
   configured with placeholder values 212.8 (213), 372.4 (373, ceiling 390). `data.js` 285.2.
 - Not checked by anyone: real phones, iOS Safari, screen readers, real sign-in, paper print. The owner's
   phone test gave no finding.
+
+## B3 review remediation
+- `reviews/B3.md`: blocker 1 (case 154 asserts the one-line action row, RU and EN), risks 1 and 2 and nits
+  1-6 are fixed. `/search` now closes the pane's record when no row is left (`FEATURES.md`, "Records").
+- Commands, 2026-12-30: `npm run format:check` (one file, then written); eslint on the changed files, clean;
+  vitest on recordPane, tables, searchPage, listPage, rollPage: 393 passed, 2 failed in the first run
+  (the title-only «Заметка» assertion, now updated; the 300-row case timed out under the parallel load and
+  passed with its whole file alone); `node --test tools/artwork/lib.test.mjs` passed; `build:test`;
+  `node tests/app/states.js "--only=154 (the pane"` passed (73.9 s).
+- `check:fast` with the default vitest workers failed on a loaded host: 85 of 5170, mostly 30 s timeouts and
+  timing budgets across touched and untouched files (`HyperX NGenuity2Helper` held one core). One run with
+  `VITEST_MAX_WORKERS=3` was stopped from outside; the next one passed on the committed tree.
+- CI goldens can change: the dialog with a walk now holds a status region, and previous, next, the icon
+  «Заметка» and «Ещё» carry no label equal to their tooltip. Take them from the CI run.
 
 ## B3 for the review
 - Acceptance: line 4 was searched with a script and line 7 measured in this run; the other lines rest on the
@@ -55,16 +69,14 @@
   card's top; a focus in the header scrolled a table on a phone; a drop just past the last row of a flat
   list was refused; the position fields of two rows and the chips of `/search` stood under 8 px on touch;
   the sticky search row of a table took two lines at 320 px.
-- Open nit: a control with a `title` equal to its name («Заметка», «Ещё», previous, next) has the same words as
-  its description, so a screen reader can say them twice.
 
 ## Next batch
-- None to build. The B3 batch review, a green CI run and the B3 release.
+- None to build. A green CI run of the pushed commit (with its goldens), then the B3 release.
 - Then (owner, 2026-12-30) the second review with three agents and headless browsers: agent 1 checks the
   23 findings of `report.md` at each size; agent 2 walks the flows signed out and signed in and starts
   one flow at `/i/<id>` signed out; agent 3 takes the states, long content, keyboard and accessibility,
-  the 8 px gap on touch, RU/EN, the Bog Witch source and the Homebrew job. Its fixes ship as a follow-up
-  release; then the closeout.
+  the 8 px gap on touch, RU/EN, the Bog Witch source and the Homebrew job. It also takes the B3 review's
+  risks 3 and 4 and nit 7. Its fixes ship as a follow-up release; then the closeout.
 
 ## Blockers
 - None.

@@ -1,8 +1,8 @@
 <script lang="ts">
   /* A record over the page it was opened from: the same dossier the record page draws,
      actions and all, centered from 761 px and a bottom sheet with a sticky action dock up
-     to 760 px and in a window of 480 px of height or less (DESIGN.md, "The Dossier Rule"). It is one element at every width, so a window
-     that crosses 760 px remounts nothing.
+     to 760 px and in a window of 480 px of height or less (DESIGN.md, "The Dossier Rule").
+     It is one element at every width, so a window that crosses 760 px remounts nothing.
 
      A modal is a state, not a URL, so no route-level check can see it:
      `tests/app/states.js` and `tests/app/golden.js` both visit it.
@@ -13,6 +13,7 @@
   import DialogClose from './DialogClose.svelte';
   import PickRow from './PickRow.svelte';
   import RecordCard from './RecordCard.svelte';
+  import StatusRegion from './StatusRegion.svelte';
   import Toast from './Toast.svelte';
   import WalkNav from './WalkNav.svelte';
   import { watchBarHeight } from './barHeight.js';
@@ -46,10 +47,14 @@
 
   let dialog = $state<HTMLDialogElement | null>(null);
 
+  /* The dialog's own name is read at the opening; a later change of it is not (WCAG 4.1.3). */
+  let walked = $state(false);
+
   /* Another record starts at its top. */
   const fromTop: Action<HTMLElement, string> = (el) => ({
     update: () => {
       el.scrollTop = 0;
+      walked = true;
     }
   });
 
@@ -128,10 +133,11 @@
       {#snippet pick()}
         <!-- The row toasts through `app.say`; the toast is drawn inside this dialog while
              it is open (Toast.svelte). -->
-        <PickRow {app} {it} {index} {extra} inModal />
+        {#key it.id}<PickRow {app} {it} {index} {extra} inModal />{/key}
       {/snippet}
     </RecordCard>
   </div>
+  {#if walk}<StatusRegion text={walked ? nameOf(it, app.lang) : ''} key={it.id} />{/if}
   <Toast {app} inDialog />
 </dialog>
 

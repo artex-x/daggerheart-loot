@@ -1,8 +1,8 @@
 <script lang="ts">
   /* The five roll buttons of the Core rules page. All five are the same action with a
      different number of d12, and a die is an action rather than a choice, so each has a gold
-     line, none a gold fill, and none is lit (DESIGN.md, "The Seal Rule"): you pick by the rarity you are rolling for,
-     which is the caption. */
+     line, none a gold fill, and none is lit (DESIGN.md, "The Seal Rule"): you pick by the
+     rarity you are rolling for, which is the caption. */
   import Die from './Die.svelte';
   import type { DiceChoice } from '../lib/std.js';
 

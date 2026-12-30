@@ -32,9 +32,9 @@ const LOOT: Loot = {
   }
 };
 
-function table(large = true) {
+function table(large = true, hash = '#/tables/core_item') {
   const viewport = fakeViewport('wide', large);
-  const router = memoryRouter('#/tables/core_item');
+  const router = memoryRouter(hash);
   const { container } = render(App, {
     env: fakeEnv({ router, viewport, data: fakeData(LOOT) })
   });
@@ -107,6 +107,18 @@ describe('the detail pane', () => {
     expect(inPane('Предыдущий предмет')).toBeDisabled();
   });
 
+  it('closes the record of the search when its rows leave with the pane', async () => {
+    const { viewport } = table(true, '#/search');
+    await userEvent.type(await screen.findByRole('searchbox'), 'Лампа');
+    await userEvent.click(await screen.findByRole('button', { name: /Лампа/ }));
+    expect(within(pane()).getByRole('heading', { name: 'Лампа' })).toBeInTheDocument();
+    await userEvent.clear(screen.getByRole('searchbox'));
+    flushSync(() => {
+      viewport.set('wide', false);
+    });
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
   it('keeps the record open in the other form when the window crosses the width', async () => {
     const { container, viewport } = table();
     await userEvent.click(rowOf(container, 'ci2'));
@@ -134,8 +146,12 @@ describe('previous and next in the dialog', () => {
     await userEvent.click(rowOf(container, 'ci1'));
     const dialog = screen.getByRole<HTMLDialogElement>('dialog', { name: 'Верёвка' });
     expect(within(dialog).getByRole('button', { name: 'Предыдущий предмет' })).toBeDisabled();
+    const said = dialog.querySelector('.said');
+    expect(said).toHaveTextContent('');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Следующий предмет' }));
     expect(screen.getByRole('dialog', { name: 'Лампа' })).toBe(dialog);
+    expect(dialog.querySelector('.said')).toBe(said);
+    expect(said).toHaveTextContent('Лампа');
     await expectNoA11yViolations(container);
     await userEvent.click(within(dialog).getByRole('button', { name: 'Закрыть' }));
     expect(screen.queryByRole('dialog')).toBeNull();
