@@ -25,7 +25,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     StaticText " · Обновлено 3 дня назад"
     ... StaticText x5 of 9 same-shape siblings elided
     button "Заметка" [expanded=false]
-    button "Заметка мастера" [expanded=false]
+    button "Только для мастера" [expanded=false]
     button "Сохранить в мои списки"
     status ""
     searchbox "Поиск по названию или описанию..."
@@ -75,7 +75,6 @@ daggerheart.com
 Бросок
 Выбрать
 Заметка
-Заметка мастера
 ИИ-ассистенты
 К содержимому
 Конфиденциальность
@@ -85,6 +84,7 @@ daggerheart.com
 Сохранить в мои списки
 Списки
 Таблицы
+Только для мастера
 Условия использования
 Установить как приложение
 Фильтры
@@ -112,7 +112,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     StaticText " · Updated 3 days ago"
     ... StaticText x5 of 9 same-shape siblings elided
     button "Note" [expanded=false]
-    button "GM's note" [expanded=false]
+    button "GM only" [expanded=false]
     button "Save to my lists"
     status ""
     searchbox "Search by name or description..."
@@ -159,7 +159,7 @@ API
 Account: gm2@example.test
 EN
 Filters
-GM's note
+GM only
 Homebrew
 Install as an app
 Lists

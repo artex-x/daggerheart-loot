@@ -152,10 +152,29 @@ State whether the project's usability standards must be raised.
   and the roll control pane (`StdPanel`, `AltPanel`, `CatalogPanel`). A wide row (the `/search` kinds)
   and navigation tabs (`TableNav`, `HomebrewTabs`) do not stretch. Home: `DESIGN.md`. The third review
   looks for further cases.
+  B4+B5 review, risk 2 (decided for the absent owner): the roll settings do not stretch from 761
+  to 999 px; two chips there read as large buttons. From 601 to 760 px they stay stretched.
 - Owner, 2026-12-30 (O19): "make sure reviewer validates that everything we spotted was fixed". The
   B4+B5 review carries one checklist table with a row and a result for every item: O1-O18, P1-P19,
   every S1-S4 finding, and the B3 review's open rows in `reviews.md`. Each row: fixed (with the proof),
   not fixed, or left on purpose (with the reason). An item left on purpose is named to the owner.
+- Phone check works (2026-12-30): `C:\Users\Ignat\.dhloot\android\platform-tools\adb.exe`, Galaxy S24
+  (SM-S921B, Android 17, 1080x2340, density 480, font scale 1.0). Brave answers on
+  `adb forward tcp:<port> localabstract:chrome_devtools_remote`. Open a new tab by `PUT /json/new`;
+  do not read `/json/list` beyond that tab. Auto Blocker was on: the owner turned it off (or its USB
+  switch) for this; remind them to turn it back on, and USB debugging off.
+- REVERT AFTER THE PHONE REVIEW (owner, 2026-12-30: "change settings not to lock it, but revert after
+  review"): the phone had `stay_on_while_plugged_in` = 0 (`screen_off_timeout` = 120000, unchanged).
+  `adb shell svc power stayon usb` set it to 2. Revert: `adb shell settings put global
+  stay_on_while_plugged_in 0` and `adb shell settings put system screen_off_timeout 120000` (also
+  changed, to 2147483647, after the screen went off anyway), then `adb forward --remove-all` and
+  `adb kill-server`. Method that works:
+  `adb shell am start -a android.intent.action.VIEW -d <url> com.brave.browser` opens the page in
+  front (each call adds a tab: add `--es com.android.browser.application_id uxreview` to reuse one, and
+  close the added tabs at the end); then `adb exec-out screencap -p` (Bash). A CDP tab made by `Target.createTarget` does not come
+  to the front, and `Page.captureScreenshot` hangs. The phone is 360x641 at dpr 3.
+  Seen on the first capture, for the third review: on `/roll/std` the 2d12 and 3d12 labels wrap to two
+  lines, and their text nearly touches the box's top and bottom (the second die row looks different).
 - Owner, 2026-12-30 (O13): phone check over adb approved, in the final review round. The owner connects
   the phone (USB debugging, Brave open) then: tell them when the round starts and wait for them, but do
   not block the other reviews. Download Google's Android platform-tools at that time (approved), outside

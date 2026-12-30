@@ -129,7 +129,7 @@ RootWebArea "Список второго ГМа - Daggerheart Loot Generator" [u
     ... button x2 of 6 same-shape siblings elided
     region "New in this list (1)"
       heading "New in this list (1)" [focused=true level=2]
-      button "Show less" [expanded=true]
+      button "Close" [expanded=true]
       StaticText "new"
       StaticText "The author deleted "Bedroll of the long road over the pass, thro..." [namelen=178 namehash=aab57179]
       button "Hide the change to "Bedroll of the long road over the pass, thro..." [namelen=141 namehash=e3d544a4]
@@ -163,6 +163,7 @@ AI assistants
 API
 Account: gm2@example.test
 Add your own item
+Close
 EN
 Ember Axe
 Hide the change to "Bedroll of the long road over the pass, thro... [namelen=141 namehash=e3d544a4]
@@ -191,7 +192,6 @@ Scepter
 Search
 Select
 Share
-Show less
 Skip to content
 Tables
 Terms of use

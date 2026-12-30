@@ -1,6 +1,6 @@
 # #/lists/00000000-0000-4000-8000-000000008001 ~ a row ticked as gm4
 # route: #/lists
-# why: the bar on, the select-all box mixed and named "Выбрать все", "Выбрана 1 позиция", row 1 in the selected gold style, Цены with its caret, Скопировать, Удалить (1) - at 375 the 640px override drops the three to their own full-width block, Удалить (1) wrapping under the other two; no total, row 1 has no price
+# why: the bar on, the select-all box mixed and named "Выбрать все", "Выбрана 1 позиция", row 1 in the selected gold style, Цены with its caret, Скопировать, Убрать (1) - at 375 the 640px override drops the three to their own full-width block, Убрать (1) wrapping under the other two; no total, row 1 has no price
 # as: gm4
 
 ## ru :: tree
@@ -72,9 +72,10 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     generic ""
       StaticText "Выбрана 1 позиция"
     button "Цены" [expanded=false]
+    button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     button "Скопировать текст"
     button "Скрыть от игроков (1)"
-    button "Удалить (1)"
+    button "Убрать (1)"
     button "Снять выделение"
   contentinfo ""
     navigation "Страницы сайта"
@@ -139,7 +140,7 @@ daggerheart.com
 Снять выделение
 Списки
 Таблицы
-Удалить (1)
+Убрать (1)
 Условия использования
 Установить как приложение
 Факел Алистера
@@ -222,9 +223,10 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     generic ""
       StaticText "Selected 1 item"
     button "Prices" [expanded=false]
+    button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     button "Copy text"
     button "Hide from players (1)"
-    button "Delete (1)"
+    button "Remove (1)"
     button "Clear selection"
   contentinfo ""
     navigation "Site pages"
@@ -246,7 +248,6 @@ Arcane Cloak
 Charging Quiver
 Clear selection
 Copy text
-Delete (1)
 EN
 Hide from players (1)
 Homebrew
@@ -292,6 +293,7 @@ Qty: Piper Whistle
 Qty: Premium Bedroll
 Qty: Speaking Orbs
 RU
+Remove (1)
 Roll
 Roll on this list
 Search

@@ -27,7 +27,7 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
       status ""
       region "Предмет"
         heading "Предмет" [level=2]
-        group "Вид"
+        group "Тип"
           button "Предмет" [pressed=false]
           button "Расходник" [pressed=false]
           button "Снаряжение" [pressed=true]
@@ -240,7 +240,7 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
       status ""
       region "Item"
         heading "Item" [level=2]
-        group "Kind"
+        group "Type"
           button "Item" [pressed=false]
           button "Consumable" [pressed=false]
           button "Equipment" [pressed=true]

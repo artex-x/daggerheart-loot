@@ -224,7 +224,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
     button "In coins" [pressed=true]
     region "New in this list (1)"
       heading "New in this list (1)" [level=2]
-      button "Show less" [expanded=true]
+      button "Close" [expanded=true]
       StaticText "When a request expires, it goes away and the list stays as it is..." [namelen=65 namehash=23af57cc]
       StaticText "Through the players' link · just now · expires in 60 minutes"
       ... StaticText x21 of 25 same-shape siblings elided
@@ -307,6 +307,7 @@ Add your own item
 Art History Booklet
 Broadsword
 Casting Dagger
+Close
 Decided this time (1)
 Decline
 EN
@@ -377,7 +378,6 @@ Search
 Search by name or description...
 Select
 Share
-Show less
 Skip to content
 Stride Potion
 Tables

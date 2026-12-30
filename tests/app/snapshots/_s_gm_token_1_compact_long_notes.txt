@@ -18,7 +18,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     StaticText " · Обновлено только что"
     ... StaticText x29 of 33 same-shape siblings elided
     button "Заметка" [expanded=true]
-    button "Заметка мастера" [expanded=true]
+    button "Только для мастера" [expanded=true]
     button "Показать полностью" [expanded=false]
     button "Показать полностью" [expanded=false]
     button "Сохранить в мои списки"
@@ -39,6 +39,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     link "Таблицы" [url=/tables]
     link "Поиск" [url=/search]
     link "Списки" [url=/lists]
+    link "Хоумбрю" [url=/homebrew]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -68,7 +69,6 @@ daggerheart.com
 Войти
 Выбрать
 Заметка
-Заметка мастера
 ИИ-ассистенты
 К содержимому
 Конфиденциальность
@@ -79,9 +79,11 @@ daggerheart.com
 Сохранить в мои списки
 Списки
 Таблицы
+Только для мастера
 Условия использования
 Установить как приложение
 Фильтры
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/gm-token-1?v=<v>]
@@ -99,7 +101,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     StaticText " · Updated just now"
     ... StaticText x29 of 33 same-shape siblings elided
     button "Note" [expanded=true]
-    button "GM's note" [expanded=true]
+    button "GM only" [expanded=true]
     button "Show in full" [expanded=false]
     button "Show in full" [expanded=false]
     button "Save to my lists"
@@ -120,6 +122,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     link "Tables" [url=/en/tables]
     link "Search" [url=/en/search]
     link "Lists" [url=/en/lists]
+    link "Homebrew" [url=/en/homebrew]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -145,7 +148,8 @@ AI assistants
 API
 EN
 Filters
-GM's note
+GM only
+Homebrew
 Install as an app
 Lists
 LootDaggerheart

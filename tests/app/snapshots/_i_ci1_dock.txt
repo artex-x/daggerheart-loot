@@ -27,7 +27,7 @@ RootWebArea "Первоклассный Спальный Мешок - Генер
       menuitem "Скопировать название"
       menuitem "Скопировать изображение"
       menuitem "Скопировать ссылку"
-      menuitem "Сохранить себе" [description=Сначала вход в аккаунт]
+      menuitem "Сохранить себе"
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -86,7 +86,7 @@ RootWebArea "Premium Bedroll - Daggerheart Loot Generator" [url=/i/en/ci1?v=<v>]
       menuitem "Copy name"
       menuitem "Copy image"
       menuitem "Copy link"
-      menuitem "Save to Homebrew" [description=Signs you in first]
+      menuitem "Save to Homebrew"
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]

@@ -18,6 +18,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -27,6 +28,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
+      link "Хоумбрю" [url=/tables/homebrew]
     button "Об этих данных" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     link "Оружие" [url=/tables/eq_weapon]
@@ -235,6 +237,7 @@ daggerheart.com
 Условия использования
 Установить как приложение
 Хабит ШтормаУникальноеHope & FearПороги 9/20 · Броня 4Поглощающе... [namelen=154 namehash=7e70f98d]
+Хоумбрю
 Чешуйчатый ДоспехHope & FearПороги 7/14 · Броня 3Громоздкое: −1 ... [namelen=76 namehash=b10b6245]
 Шипованный Латный ДоспехУникальноеПороги 10/25 · Броня 5Острое: ... [namelen=128 namehash=36dc0814]
 Шёлковая Кольчуга ДунамисаУникальноеПороги 13/36 · Броня 7Замедл... [namelen=200 namehash=cddfd471]
@@ -256,6 +259,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_armor]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -265,6 +269,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_armor]
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
+      link "Homebrew" [url=/en/tables/homebrew]
     button "About this data" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     link "Weapons" [url=/en/tables/eq_weapon]
@@ -396,6 +401,7 @@ Grid
 Hallowed HeroplateUniqueHope & FearThresholds 13/35 · Armor 7Ble... [namelen=249 namehash=c73e2f0f]
 Harrowbone ArmorUniqueThresholds 9/21 · Armor 4Resilient: Before... [namelen=192 namehash=5e21f157]
 Hawkguard's MantleUniqueHope & FearThresholds 9/20 · Armor 4Glid... [namelen=137 namehash=fa34d1e3]
+Homebrew
 Hope & Fear
 Improved Banded ArmorHope & FearThresholds 13/27 · Armor 5Bulky:... [namelen=132 namehash=c32709f8]
 Improved Brigandine ArmorHope & FearThresholds 9/19 · Armor 4Lin... [namelen=105 namehash=886bebcc]

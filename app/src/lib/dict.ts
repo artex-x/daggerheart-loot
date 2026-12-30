@@ -1654,7 +1654,7 @@ const en: Dict = {
   gmOnlyHidden: 'Hidden from players: %n',
   gmOnlyShown: 'Shown to players: %n',
   listNotePhPub: 'e.g. the shop is shut until morning',
-  listNotePhHid: 'e.g. entries 9-10 are kept under the counter',
+  listNotePhHid: 'e.g. items 9-10 are kept under the counter',
   notePhPub: 'What it looks like, what is known about it',
   notePhHid: 'Homebrew, the catch, what only the GM knows',
   noteClear: 'Clear',
@@ -1777,7 +1777,7 @@ const en: Dict = {
   connectAccount: 'Account',
   connectCan: 'The app can',
   connectCanLists:
-    "read, change and delete your lists, their entries and share links, and answer players' requests;",
+    "read, change and delete your lists, their items and share links, and answer players' requests;",
   connectCanItems:
     'read, change and delete your items, sources, sets and rule cards, and upload or remove their pictures;',
   connectCanShared: 'save copies of shared lists and send requests to their owners;',

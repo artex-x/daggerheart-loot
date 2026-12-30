@@ -89,6 +89,7 @@ daggerheart.com
 Установить как приложение
 Физическое
 Фильтры
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/player-token-1?v=<v>]
@@ -142,6 +143,7 @@ EN
 Far
 Filters
 Finesse
+Homebrew
 Hope & Fear
 Install as an app
 Instinct

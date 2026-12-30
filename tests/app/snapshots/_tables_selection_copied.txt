@@ -18,6 +18,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -27,6 +28,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
+      link "Хоумбрю" [url=/tables/homebrew]
     button "Об этих данных" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     link "Предметы" [url=/tables/core_item]
@@ -219,6 +221,7 @@ daggerheart.com
 Установить как приложение
 Факел Алистера
 Футляр для Компаньона
+Хоумбрю
 Хранитель Знаний
 Цепь Парагона
 
@@ -238,6 +241,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -247,6 +251,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
+      link "Homebrew" [url=/en/tables/homebrew]
     button "About this data" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     link "Items" [url=/en/tables/core_item]
@@ -391,6 +396,7 @@ Glamour Stone
 Glider
 Greatstone
 Grid
+Homebrew
 Homing Compasses
 Honing Relic
 Hope & Fear

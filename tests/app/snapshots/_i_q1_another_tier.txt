@@ -48,6 +48,7 @@ daggerheart.com
 Улучшенный Палаш
 Условия использования
 Установить как приложение
+Хоумбрю
 показать в таблице
 
 ## en :: tree
@@ -78,6 +79,7 @@ Advanced Broadsword
 Broadsword
 Close
 EN
+Homebrew
 Improved Broadsword
 Install as an app
 Legendary Broadsword

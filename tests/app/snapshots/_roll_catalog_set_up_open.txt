@@ -50,6 +50,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     link "Таблицы" [url=/tables]
     link "Поиск" [url=/search]
     link "Списки" [url=/lists]
+    link "Хоумбрю" [url=/homebrew]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -112,6 +113,7 @@ daggerheart.com
 Тёмное сердце Андалурии
 Условия использования
 Установить как приложение
+Хоумбрю
 и ещё 7
 
 ## en :: tree
@@ -162,6 +164,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     link "Tables" [url=/en/tables]
     link "Search" [url=/en/search]
     link "Lists" [url=/en/lists]
+    link "Homebrew" [url=/en/homebrew]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -192,6 +195,7 @@ Cursed objects
 Dark Heart of Andaluria
 Dread GM Toolbox
 EN
+Homebrew
 Hope & Fear
 How many items
 How many items: One higher

@@ -45,6 +45,13 @@
     max-width: 100%;
   }
 
+  /* A wrapped label grows the button, so its ink stays on the gold. */
+  .empty > :global(.btn) {
+    height: auto;
+    min-height: 44px;
+    padding-block: 8px;
+  }
+
   .glyph {
     width: 56px;
     height: 56px;

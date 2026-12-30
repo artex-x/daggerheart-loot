@@ -576,7 +576,7 @@ its link state line. «В список», «Поделиться», «Печат
 «Изменить» joins for the author; only their place changes up to 999px. Two exceptions. The editor's preview holds its three
 controls at every width. A roll result holds three controls in the foot of its card, no
 «Печать», and a plain «В список», because the page's gold primary is the roll; «Поделиться»
-and «Ещё» there are text alone, «В список» and «Перебросить» drop their icons at 340px and
+and «Ещё» there are text alone, «В список» and «Перебросить» drop their icons at 359px and
 below, and up to 760px «Поделиться» leads «Ещё»; on «Вся
 база» the three are «Перебросить», «В список» and «Ещё», which holds «Поделиться» first,
 because a reroll of one card is the per-card action of a draw. The
@@ -627,7 +627,7 @@ header's controls carry a negative `scroll-margin-top` that cancels the page's `
 
 **The Same Label Rule.** A label does not change with the width, and a control
 is never only an icon where its label fits: the five jobs keep their labels at
-320px and drop their icons, not their labels, from 761px to 899px, the record dock and a roll result's foot drop their icons, not their labels, at 340px and below, as the picker row's primary does, «Сохранить в мои списки» / "Save to my lists" on a players' link drops its icon at 400px and below, the signed-out account control keeps «Войти» / "Sign in" at every width,
+320px and drop their icons, not their labels, from 761px to 899px, the record dock drops its icons, not its labels, at 340px and below, a roll result's foot at 359px and below, as the picker row's primary does, «Сохранить в мои списки» / "Save to my lists" on a players' link drops its icon at 400px and below, the signed-out account control keeps «Войти» / "Sign in" at every width,
 the editor's phone bar draws its copy button as an icon, named «Скопировать ссылку»,
 beside the link state line, where the label does not fit at 320px; and the
 help is a labeled button («Справка» / "Help"; the catalog's help is named for its
@@ -807,7 +807,8 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 - **A filter row in a column or a sheet:** the chips fill each line (`ChipRow fill`), labels
   centered, so a lone chip is a full-width bar and no row is ragged; «и ещё N» keeps its width.
   The filter column and sheet and the roll settings do it; the `/search` kinds row and the
-  navigation links do not (owner, 2026-12-30).
+  navigation links do not (owner, 2026-12-30). The roll settings do not stretch from 761 to
+  999px, where one line holds two chips and each would read as a large button.
 - **Semantics:** a chip that navigates is an anchor carrying `aria-current`; a
   chip that toggles is a button carrying `aria-pressed`. Middle-click keeps
   working on the navigating kind.
@@ -1063,8 +1064,8 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 
 ### Forms
 
-- Up to 600px a choice of three options fills its row in three equal columns, as do the
-  three-option choices of the equipment group from 1000px.
+- Up to 600px, and from 800 to 860px, a choice of three options fills its row in three equal
+  columns, as do the three-option choices of the equipment group from 1000px.
 - A field is `FormField`: its caption, the control, its error line. An optional
   field carries the muted word «необязательно» after the caption, outside the
   `<label>`; a required field carries no mark, and no legend explains marks.

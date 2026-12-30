@@ -18,6 +18,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Поиск" [level=1]
     button "Ещё" [expanded=false haspopup=menu]
@@ -99,6 +100,7 @@ daggerheart.com
 Улучшенный Щит АрктураВторичное оружиеArazo's ArtifactsРанг 2 · ... [namelen=288 namehash=d703e1b2]
 Условия использования
 Установить как приложение
+Хоумбрю
 Часовой АрбалетОсновное оружиеУникальноеHope & FearРанг 4 · Физи... [namelen=239 namehash=b0e1e76f]
 № 108Меч Адского ПламениОсновное оружиеУникальноеThe Dragon's Va... [namelen=464 namehash=9059bbb8]
 № 10Амулет СкарабеяПредметПодземноеОдин раз за сессию вы можете ... [namelen=425 namehash=8e489ee2]
@@ -385,6 +387,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Search" [level=1]
     button "More" [expanded=false haspopup=menu]
@@ -433,6 +436,7 @@ Equipment
 Gravity ArbalestPrimary weaponUniqueHope & FearTier 4 · Magic · ... [namelen=353 namehash=934c8941]
 HalberdPrimary weaponTier 1 · Physical · Strength · Very Close ·... [namelen=112 namehash=b5c1cc31]
 Hand CrossbowSecondary weaponTier 1 · Physical · Finesse · Far ·... [namelen=86 namehash=5b49c84f]
+Homebrew
 Improved ArcpistolPrimary weaponPistolheartTier 2 · Magic · Know... [namelen=138 namehash=bce07381]
 Improved CrossbowPrimary weaponTier 2 · Physical · Finesse · Far... [namelen=88 namehash=3fcf8a06]
 Improved HalberdPrimary weaponTier 2 · Physical · Strength · Ver... [namelen=121 namehash=e6f5a48f]

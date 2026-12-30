@@ -17,6 +17,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Лавка кузнеца" [level=1]
     StaticText "10 позиций"
@@ -134,6 +135,7 @@ daggerheart.com
 Условия использования
 Установить как приложение
 Фильтры
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/player-token-1?v=<v>]
@@ -150,6 +152,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Лавка кузнеца" [level=1]
     StaticText "10 items"
@@ -234,6 +237,7 @@ EN
 Ember Axe
 Filters
 Gambeson Armor
+Homebrew
 Install as an app
 Leviathan Harpoon
 Lists

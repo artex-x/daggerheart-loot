@@ -281,7 +281,9 @@
           /* The browser restored the offset against the first rows, and clamped it. */
           const { top, bottom } = row.getBoundingClientRect();
           if (bottom < 0 || top > window.innerHeight) {
-            app.env.scroll.into(row.closest('[data-row]') ?? row, { block: 'center' });
+            app.env.scroll.into(row.closest('[data-row], [data-entry]') ?? row, {
+              block: 'center'
+            });
           }
           return;
         }

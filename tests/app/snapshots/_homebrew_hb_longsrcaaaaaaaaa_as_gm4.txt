@@ -27,7 +27,7 @@ RootWebArea "Фляга туманов - Генератор лута Daggerheart
       status ""
       region "Предмет"
         heading "Предмет" [level=2]
-        group "Вид"
+        group "Тип"
           button "Предмет" [pressed=true]
           button "Расходник" [pressed=false]
           button "Снаряжение" [pressed=false]
@@ -160,7 +160,7 @@ RootWebArea "Mist Flask - Daggerheart Loot Generator" [url=/en/homebrew/hb_longs
       status ""
       region "Item"
         heading "Item" [level=2]
-        group "Kind"
+        group "Type"
           button "Item" [pressed=true]
           button "Consumable" [pressed=false]
           button "Equipment" [pressed=false]

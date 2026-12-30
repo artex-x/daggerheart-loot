@@ -145,7 +145,7 @@
     const row = rowControl(last);
     if (!row) return;
     if (focus) row.focus({ preventScroll: true });
-    app.env.scroll.into(row.closest('[data-row]') ?? row, { block: 'nearest' });
+    app.env.scroll.into(row.closest('[data-row], [data-entry]') ?? row, { block: 'nearest' });
   }
 
   const at = $derived(walk ? walk.indexOf(last) : -1);

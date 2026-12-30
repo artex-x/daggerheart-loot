@@ -3,11 +3,11 @@
 
 ## Status
 - Task status: in_progress
-- Last agent: implementer (B5, the owner's choices of the second review, 2026-12-30)
+- Last agent: implementer (the remediation of the B4+B5 review, 2026-12-30)
 - NEEDS_HUMAN_CONFIRMATION: no
 - Branch: `claude/ux-review`, with `origin/main` 2c1f253a (one picture) merged in
-- Previous sha (before the B5 commit): 6495fa4b (B4)
-- Pushed: yes, with B5
+- Previous sha (before the remediation commit): 337d8401 (B5)
+- Pushed: yes, with the remediation
 - Released: B1 (main 11a8264e), B2 (16739b8c, gap fix f08153a4), B3 (277ab9f9). B4 and B5 are not released.
 
 ## Completed
@@ -36,6 +36,20 @@
   `app/contracts`, `app/typo`. `screens` (five pictures changed). `check:fast`: the commit gate.
 - Not checked: real phones, iOS Safari, screen readers. CI supplies the goldens of B4 and B5; the new
   states have no golden text yet.
+
+## B4+B5 remediation (`reviews/B5.md`, verdict fix-then-continue)
+- Blockers 1 and 2, risks 1-4 and nits 1-8 fixed; risk 2 as recommended (`context.md`, O18); risk 5 open.
+  Per-finding rows: `reviews.md`.
+- Goldens: the 277 texts of CI run 52816673134 (337d8401) are in `tests/app/snapshots/`. The log line
+  «#/i/ci1 ~ actions menu :: header: diverges» was the stale `# why` of the committed golden
+  (`inventory.js` already said "no second line"). The remediation changes no golden that was found by
+  search; CI decides.
+- Tests: case 126 (a list of 100 entries, 390 and 1180), 154 (Tab under the pane's row), 160 (820 px,
+  `/roll/catalog` with touch at 320 and 344, a long query on the gold button), 151 (no fallback width).
+  At 337d8401 with the new cases (a detached worktree): 160 fails five times as the review says; 126
+  stops because no row carries `data-entry`.
+- Commands: `format:check`, `lint`, `typecheck` clean; focused vitest 2557 of 2557; `build:test`; cases
+  126, 151, 154, 160 each alone; the 320 ru sweep; `check:fast` (the commit gate).
 
 ## B4
 - Scope and outcome per finding: `reviews.md`. Specs: `FEATURES.md`, `ROUTES.md`, `DESIGN.md`, `DEBT.md` D167,
@@ -72,8 +86,8 @@
   page is for (`FEATURES.md`, "Homebrew"). Fixed in the case.
 
 ## Next batch
-- One review of B4 and B5 (the reviewer checks that each spotted item is fixed, owner), then CI's goldens,
-  then the release.
+- A green CI run of the remediation commit, then the release squash. No second review look. Then the
+  third round; risk 5 of `reviews/B5.md` goes to its owner page.
 
 ## Blockers
 - None.

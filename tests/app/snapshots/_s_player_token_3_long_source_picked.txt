@@ -75,6 +75,7 @@ daggerheart.com
 Установить как приложение
 Физическое
 Фильтры · 1
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Склад - Daggerheart Loot Generator" [url=/en/s/player-token-3/f_src-hb_longsourceaaaaaa?v=<v>]
@@ -119,6 +120,7 @@ Far
 Filter link
 Filters · 1
 Finesse
+Homebrew
 Install as an app
 Items
 Lists

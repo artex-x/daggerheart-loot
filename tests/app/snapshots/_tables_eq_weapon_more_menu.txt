@@ -42,6 +42,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "Таблицы" [url=/tables]
     link "Поиск" [url=/search]
     link "Списки" [url=/lists]
+    link "Хоумбрю" [url=/homebrew]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -606,6 +607,7 @@ daggerheart.com
 Установить как приложение
 Установка для ФейерверковУникальноеПир зверейФизическое · Провор... [namelen=134 namehash=c9007fda]
 Фильтры
+Хоумбрю
 Часовой АрбалетУникальноеHope & FearФизическое · Искусность · Да... [namelen=215 namehash=d53c2ad0]
 Шипастый ЛукУникальноеФизическое · Проворность · Очень далеко · ... [namelen=196 namehash=27c10476]
 ШэнбяоУникальноеФизическое · Влияние · Средне · d8+9 физ · Двуру... [namelen=183 namehash=0467a4ad]
@@ -648,6 +650,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     link "Tables" [url=/en/tables]
     link "Search" [url=/en/search]
     link "Lists" [url=/en/lists]
+    link "Homebrew" [url=/en/homebrew]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -980,6 +983,7 @@ Hammer of WrathUniquePhysical · Strength · Melee · d10+7 phy · T... [namelen
 Hand CannonUniquePhysical · Finesse · Very Far · d6+12 phy · One... [namelen=201 namehash=f9a07123]
 Hand RunesMagic · Instinct · Very Close · d10 mag · One-Handed
 Holy ShotgunDark Heart of AndaluriaMagic · Agility · Very Close ... [namelen=175 namehash=624d615a]
+Homebrew
 Ilmari's RifleUniqueMagic · Finesse · Very Far · d6+6 mag · One-... [namelen=210 namehash=d4cd16a6]
 Impact GauntletUniquePhysical · Strength · Melee · d10+11 phy · ... [namelen=169 namehash=0677c4e9]
 Improved Ageless Eye of the BeastArazo's ArtifactsPhysical · Agi... [namelen=349 namehash=402e2289]

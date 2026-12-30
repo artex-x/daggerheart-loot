@@ -133,6 +133,7 @@ daggerheart.com
 Установить как приложение
 Физическое
 Фильтры · 2
+Хоумбрю
 и ещё 7
 
 ## en :: tree
@@ -208,6 +209,7 @@ Finesse
 GreatswordPhysical · Strength · Melee · d10+3 phy · Two-HandedMa... [namelen=170 namehash=7ede0c2b]
 Grid
 Hallowed AxeMagic · Strength · Melee · d8+1 mag · One-Handed
+Homebrew
 Hope & Fear
 Install as an app
 Instinct

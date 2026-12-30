@@ -722,7 +722,6 @@
     vertical-align: baseline;
   }
 
-  /* The thumb target by its padded box; the lead line keeps its height. */
   /* «Открыть для правки»: a 44 px press area on touch; an inline link moves no line. */
   @media screen and (max-width: 600px), screen and (pointer: coarse) {
     .ownline a {
@@ -730,6 +729,7 @@
     }
   }
 
+  /* The thumb target by its padded box; the lead line keeps its height. */
   @media screen and (max-width: 600px), screen and (pointer: coarse) {
     .shhead :global(.page-sub .btn) {
       min-height: var(--thumb);

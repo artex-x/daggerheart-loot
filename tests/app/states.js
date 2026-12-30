@@ -12400,6 +12400,81 @@ async function newPageOpensAtTheTop() {
       await ctx.close();
     }
   }
+  /* The owner's list: its rows carry `data-entry`, and a folded one has only `.cbody`. */
+  for (const [width, height] of [
+    [390, 844],
+    [1180, 800]
+  ]) {
+    const where = at + 'a far row of a list of 100 entries ' + width + ': ';
+    const { ctx, page, d } = await fresh({ width, height });
+    try {
+      const ids = [
+        ...Array.from({ length: 60 }, (_, i) => 'ci' + (i + 1)),
+        ...Array.from({ length: 40 }, (_, i) => 'cc' + (i + 1))
+      ];
+      await openAccountList(d, { n: 1, name: 'Сто', ids }, where);
+      await waitIn(page, () => !!document.querySelector('[data-entry="ci1"]'));
+      await waitIn(page, () => !document.querySelector('[data-drawing]'));
+      const id = ids[90];
+      await page.evaluate((i) => {
+        document.querySelector(`[data-entry="${i}"]`).scrollIntoView({ block: 'center' });
+      }, id);
+      await d.settle();
+      /* A compact row has no press on its text: unfold it, then «Ещё», «Открыть карточку». */
+      if (width < 760) {
+        await page.evaluate((i) => {
+          document.querySelector(`[data-entry="${i}"] button.cbody`).click();
+        }, id);
+        const more = `[data-entry="${id}"] .morewrap > button`;
+        await page.waitForSelector(more, { timeout: 5000 });
+        await page.click(more);
+        await d.settle();
+        await d.press('Открыть карточку');
+      } else {
+        await page.evaluate((i) => {
+          document.querySelector(`[data-entry="${i}"] button.row-main`).click();
+        }, id);
+      }
+      await page.waitForSelector('dialog[open] a[href^="/i/"]', { timeout: 5000 });
+      await page.evaluate(() => document.querySelector('dialog[open] a[href^="/i/"]').click());
+      ok(
+        await waitIn(page, () => location.pathname.startsWith('/i/')),
+        where + 'the page link did not open the record'
+      );
+      await d.settle();
+      await page.goBack();
+      ok(
+        await waitIn(
+          page,
+          (i) => {
+            const row = document.activeElement?.closest('[data-entry]');
+            const box = row?.getBoundingClientRect();
+            return (
+              row?.getAttribute('data-entry') === i && box.bottom > 0 && box.top < innerHeight
+            );
+          },
+          id
+        ),
+        where +
+          'the row is not in the window with the focus - ' +
+          JSON.stringify(
+            await page.evaluate((i) => {
+              const box = document
+                .querySelector(`[data-entry="${i}"]`)
+                ?.getBoundingClientRect();
+              return {
+                y: scrollY,
+                on: document.activeElement?.tagName + '#' + document.activeElement?.id,
+                top: box?.top,
+                h: innerHeight
+              };
+            }, id)
+          )
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
 }
 
 /** 127. The list page's fields stop the iOS zoom and the row controls follow the text column:
@@ -14323,10 +14398,11 @@ async function touchByInput() {
     const { ctx, page, d } = await fresh({ width: 768, height: 1024, lang: 'en' });
     try {
       await page.setViewport({ width: 768, height: 1024, isMobile: true, hasTouch: true });
-      await d.open(LIST_A_ID, { as: 'gm4', lang: 'en' });
-      await d.settled(at);
+      await openAccountList(d, { n: 1, name: 'A', ids: ['ci1', 'cc1'] }, at);
+      await waitIn(page, () => !!document.querySelector('.lrow-ncell'));
+      await d.settle();
       const w = await page.evaluate(() => ({
-        cell: document.querySelector('.lrow-ncell')?.getBoundingClientRect().width ?? 45,
+        cell: document.querySelector('.lrow-ncell')?.getBoundingClientRect().width ?? 0,
         jobs: [...document.querySelectorAll('header nav.tabs a')].map((a) =>
           Math.round(a.getBoundingClientRect().width)
         )
@@ -14718,6 +14794,45 @@ async function paneAndWalk() {
         m.scrolls && m.top === 0 && m.n === 4 && m.out === 0,
         at + 'the pane at 1440x789 before a scroll - ' + JSON.stringify(m)
       );
+      /* Tab and Shift+Tab never leave the focus under the row at the pane's bottom. */
+      for (const height of [789, 600, 500]) {
+        await page.setViewport({ width: 1440, height });
+        await d.settle();
+        await page.evaluate(() => {
+          const p = document.querySelector('.rpane');
+          p.scrollTop = 0;
+          p.querySelector('button:not(:disabled), a[href]').focus();
+        });
+        for (const shift of [false, true]) {
+          let seen = 0;
+          if (shift) await page.keyboard.down('Shift');
+          for (let i = 0; i < 30; i++) {
+            await page.keyboard.press('Tab');
+            const under = await page.evaluate(() => {
+              const p = document.querySelector('.rpane');
+              const el = document.activeElement;
+              const row = p.querySelector('.cardpick');
+              if (!p.contains(el)) return null;
+              if (row.contains(el)) return 0;
+              return Math.max(
+                0,
+                el.getBoundingClientRect().bottom - row.getBoundingClientRect().top
+              );
+            });
+            if (under === null) break;
+            seen++;
+            ok(under <= 1, at + 'at ' + height + ' the focus is under the row by ' + under);
+          }
+          if (shift) await page.keyboard.up('Shift');
+          ok(seen > 0, at + 'at ' + height + ' no Tab stop in the pane, shift ' + shift);
+          if (!shift)
+            await page.evaluate(() => {
+              [...document.querySelectorAll('.rpane :is(button:not(:disabled), a[href])')]
+                .at(-1)
+                .focus();
+            });
+        }
+      }
     } finally {
       await ctx.close();
     }
@@ -15201,7 +15316,7 @@ async function narrowWraps() {
       })
     );
   for (const lang of ['ru', 'en']) {
-    for (const width of [320, 360, 390, 412, 900, 1180]) {
+    for (const width of [320, 360, 390, 412, 820, 900, 1180]) {
       const where = at + 'the editor ' + width + ' ' + lang + ': ';
       const { ctx, page, d } = await fresh({ width, height: 900, lang });
       try {
@@ -15216,7 +15331,7 @@ async function narrowWraps() {
           !!trait && !!range && !trait.cut && !range.cut,
           where + 'a grid label is cut - ' + JSON.stringify([trait, range])
         );
-        if (width <= 412 || width === 900) {
+        if (width <= 412 || width === 820 || width === 900) {
           ok(
             trait?.cols === 2 && range?.cols === 2,
             where + 'the grids have not two columns - ' + JSON.stringify([trait, range])
@@ -15234,27 +15349,53 @@ async function narrowWraps() {
               where + id + ' is not three equal parts - ' + JSON.stringify(by(id))
             );
         }
-        if (width <= 412)
+        if (width <= 412 || width === 820)
           for (const g of all.filter((g) => g.n <= 5 && !['hb-tr', 'hb-rg'].includes(g.id)))
             ok(g.rows === 1 && !g.cut, where + 'a choice wraps - ' + JSON.stringify(g));
       } finally {
         await ctx.close();
       }
     }
+    /* The whole catalog's foot has three controls; a phone draws no scrollbar. */
+    for (const width of [320, 344]) {
+      const where = at + 'a roll result ' + width + ' ' + lang + ': ';
+      const { ctx, page, d } = await fresh({ width, height: 640, lang });
+      try {
+        await page.setViewport({ width, height: 640, isMobile: true, hasTouch: true });
+        await d.open('#/roll/catalog', { lang });
+        await d.settled(where);
+        await waitIn(page, () => !!document.querySelector('.resacts .btn'));
+        const m = await page.evaluate(() => {
+          const btns = [...document.querySelector('.resacts').querySelectorAll('.btn')];
+          return {
+            n: btns.length,
+            tops: [...new Set(btns.map((b) => Math.round(b.getBoundingClientRect().top)))]
+          };
+        });
+        ok(m.n >= 3 && m.tops.length === 1, where + 'the row wraps - ' + JSON.stringify(m));
+      } finally {
+        await ctx.close();
+      }
+    }
     {
-      const where = at + 'a roll result 320 ' + lang + ': ';
+      /* A long word wraps inside the gold button of an empty plate. */
+      const where = at + 'a long query 320 ' + lang + ': ';
       const { ctx, page, d } = await fresh({ width: 320, height: 640, lang });
       try {
-        await d.open('#/roll/wondrous', { lang });
+        await d.open('#/tables/bog_witch', { lang });
         await d.settled(where);
-        const tops = await page.evaluate(() => [
-          ...new Set(
-            [...document.querySelectorAll('.resacts .btn')].map((b) =>
-              Math.round(b.getBoundingClientRect().top)
-            )
-          )
-        ]);
-        ok(tops.length === 1, where + 'the row wraps - ' + tops);
+        await page.type('.searchrow input[type="search"]', 'x'.repeat(60));
+        await waitIn(page, () => !!document.querySelector('.empty .btn'));
+        const m = await page.evaluate(() =>
+          [...document.querySelectorAll('.empty .btn')].map((b) => ({
+            h: b.clientHeight,
+            text: b.scrollHeight
+          }))
+        );
+        ok(
+          m.length > 0 && m.every((b) => b.text <= b.h + 1),
+          where + 'the label leaves the button - ' + JSON.stringify(m)
+        );
       } finally {
         await ctx.close();
       }

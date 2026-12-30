@@ -364,7 +364,7 @@ the four tabs, and opens it signed out with its sign-in prompt (`STATE.md`,
 `#/tables/homebrew` is the signed-in author's own items as a table. It is read
 in every build: signed out it draws the sign-in prompt, and a build with no
 sign-in configured draws the not-found page and keeps the address. Its group
-chip is drawn signed in only. Its anchors are a section's key (that
+chip is drawn signed out too. Its anchors are a section's key (that
 section's items), a source's key (the source's items outside its sections;
 none when every item sits in a section), `hb` (the items with no source) or
 an item's key. A pin may hold it.

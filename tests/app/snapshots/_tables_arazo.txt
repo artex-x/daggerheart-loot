@@ -18,6 +18,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -27,6 +28,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
+      link "Хоумбрю" [url=/tables/homebrew]
     button "Об этих данных" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     button "Таблица: Arazo's Artifacts" [haspopup=dialog]
@@ -166,6 +168,7 @@ daggerheart.com
 Улучшенный Щит АрктураВторичное оружиеРанг 2 · Физическое · Сила... [namelen=271 namehash=35b13645]
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/arazos_artifacts]
@@ -183,6 +186,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/arazos_artifac
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -192,6 +196,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/arazos_artifac
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
+      link "Homebrew" [url=/en/tables/homebrew]
     button "About this data" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     button "Table: Arazo's Artifacts" [haspopup=dialog]
@@ -274,6 +279,7 @@ Core
 EN
 Equipment
 Grid
+Homebrew
 Hope & Fear
 Improved Ageless Eye of the BeastPrimary weaponTier 2 · Physical... [namelen=355 namehash=1225fc00]
 Improved Axe of the DawnPrimary weaponTier 2 · Physical · Streng... [namelen=257 namehash=038757fa]

@@ -18,6 +18,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -27,6 +28,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
+      link "Хоумбрю" [url=/tables/homebrew]
     button "Об этих данных" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     button "Таблица: Pistolheart" [haspopup=dialog]
@@ -194,6 +196,7 @@ daggerheart.com
 Улучшенный Топорик на ВерёвкеОсновное оружиеРанг 2 · Физическое ... [namelen=247 namehash=e3a9dcae]
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/pistolheart]
@@ -211,6 +214,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/pistolheart]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -220,6 +224,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/pistolheart]
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
+      link "Homebrew" [url=/en/tables/homebrew]
     button "About this data" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     button "Table: Pistolheart" [haspopup=dialog]
@@ -331,6 +336,7 @@ Core
 EN
 Equipment
 Grid
+Homebrew
 Hope & Fear
 Improved ArcpistolPrimary weaponTier 2 · Magic · Knowledge · Far... [namelen=127 namehash=7335249e]
 Improved Bolt Action RiflePrimary weaponTier 2 · Physical · Fine... [namelen=218 namehash=41de43f3]

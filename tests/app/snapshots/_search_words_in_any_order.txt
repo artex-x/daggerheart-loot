@@ -18,6 +18,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Поиск" [level=1]
     button "Ещё" [expanded=false haspopup=menu]
@@ -67,6 +68,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 № 14Мешок СобирателяПредметВоюющие НорыВы получаете следующий Хо... [namelen=263 namehash=aa989887]
 № 18Вязкое Зелье ЛеченияРасходникBog WitchСюрприз! Это Крошечная... [namelen=76 namehash=5f5a86da]
 № 19Зелье ЛеченияРасходникИзлечите 1d4+1 Ран.
@@ -91,6 +93,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Search" [level=1]
     button "More" [expanded=false haspopup=menu]
@@ -123,6 +126,7 @@ All
 Consumables
 EN
 Equipment
+Homebrew
 Install as an app
 Items
 Lists

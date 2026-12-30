@@ -1,6 +1,6 @@
 # #/lists/00000000-0000-4000-8000-000000008001 ~ picked as gm4
 # route: #/lists
-# why: row 2 (x2, 750) ticked and taken at 1: the take line "Взять [1] из 2 = 7 мешков 5 горстей", "Выбрана 1 позиция" (pieces equal entries) and "Итого: 7 мешков 5 горстей", Цены, Скопировать, Удалить (1)
+# why: row 2 (x2, 750) ticked and taken at 1: the take line "Взять [1] из 2 = 7 мешков 5 горстей", "Выбрана 1 позиция" (pieces equal entries) and "Итого: 7 мешков 5 горстей", Цены, Скопировать, Убрать (1)
 # as: gm4
 
 ## ru :: tree
@@ -86,9 +86,10 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
       StaticText "Итого: "
       StaticText "7 мешков 5 горстей"
     button "Цены" [expanded=false]
+    button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     button "Скопировать текст"
     button "Скрыть от игроков (1)"
-    button "Удалить (1)"
+    button "Убрать (1)"
     button "Снять выделение"
   contentinfo ""
     navigation "Страницы сайта"
@@ -161,7 +162,7 @@ daggerheart.com
 Снять выделение
 Списки
 Таблицы
-Удалить (1)
+Убрать (1)
 Условия использования
 Установить как приложение
 Факел Алистера
@@ -258,9 +259,10 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
       StaticText "Total: "
       StaticText "7 bags 5 handfuls"
     button "Prices" [expanded=false]
+    button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     button "Copy text"
     button "Hide from players (1)"
-    button "Delete (1)"
+    button "Remove (1)"
     button "Clear selection"
   contentinfo ""
     navigation "Site pages"
@@ -282,7 +284,6 @@ Arcane Cloak
 Charging Quiver
 Clear selection
 Copy text
-Delete (1)
 EN
 Edit
 Handfuls and bags
@@ -335,6 +336,7 @@ Qty: Piper Whistle
 Qty: Premium Bedroll
 Qty: Speaking Orbs
 RU
+Remove (1)
 Roll
 Roll on this list
 Search

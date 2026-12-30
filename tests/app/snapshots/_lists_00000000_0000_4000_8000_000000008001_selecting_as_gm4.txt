@@ -71,9 +71,10 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     generic ""
       StaticText "Выбрано 0 позиций"
     button "Цены" [disabled=true expanded=false]
+    button "Печать" [description=Собрать карточки для печати: девять на лист A4 disabled=true]
     button "Скопировать текст" [disabled=true]
-    button "Показать игрокам (0)" [disabled=true]
-    button "Удалить (0)" [disabled=true]
+    button "Скрыть от игроков (0)" [disabled=true]
+    button "Убрать (0)" [disabled=true]
     button "Снять выделение"
   contentinfo ""
     navigation "Страницы сайта"
@@ -131,14 +132,14 @@ daggerheart.com
 Позиция в списке: Разговаривающие Сферы
 Позиция в списке: Факел Алистера
 Поиск
-Показать игрокам (0)
 Пронзительная Свирель
 Разговаривающие Сферы
 Скопировать текст
+Скрыть от игроков (0)
 Снять выделение
 Списки
 Таблицы
-Удалить (0)
+Убрать (0)
 Условия использования
 Установить как приложение
 Факел Алистера
@@ -220,9 +221,10 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     generic ""
       StaticText "Selected 0 items"
     button "Prices" [disabled=true expanded=false]
+    button "Print" [description=Lay these out for printing: nine to an A4 sheet disabled=true]
     button "Copy text" [disabled=true]
-    button "Show to players (0)" [disabled=true]
-    button "Delete (0)" [disabled=true]
+    button "Hide from players (0)" [disabled=true]
+    button "Remove (0)" [disabled=true]
     button "Clear selection"
   contentinfo ""
     navigation "Site pages"
@@ -244,8 +246,8 @@ Arcane Cloak
 Charging Quiver
 Clear selection
 Copy text
-Delete (0)
 EN
+Hide from players (0)
 Homebrew
 Install as an app
 List name
@@ -289,12 +291,12 @@ Qty: Piper Whistle
 Qty: Premium Bedroll
 Qty: Speaking Orbs
 RU
+Remove (0)
 Roll
 Roll on this list
 Search
 Select all
 Share
-Show to players (0)
 Skip to content
 Speaking Orbs
 Tables

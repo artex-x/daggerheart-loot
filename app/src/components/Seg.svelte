@@ -165,8 +165,6 @@
     }
   }
 
-  /* Three options of a form share the row in equal columns (docs/specs/FEATURES.md, "The
-     editor"). */
   @media (max-width: 600px) {
     /* A form's choice of two, four or five stays on one row (FEATURES.md, "The editor"); six or
        more, a stored «Артефакт» tier among them, wraps. */
@@ -183,7 +181,11 @@
       letter-spacing: 0;
       line-height: 1.2;
     }
+  }
 
+  /* Three options of a form share the row in equal columns (docs/specs/FEATURES.md, "The
+     editor"): on a phone, and from 800 to 860 px, where a track leaves one alone. */
+  @media (max-width: 600px), (min-width: 800px) and (max-width: 860px) {
     :global(form) .seg:has(> button:nth-child(3):last-child) {
       display: grid;
       grid-template-columns: repeat(3, minmax(min-content, 1fr));
@@ -207,6 +209,7 @@
     }
 
     :global(form .pairs) .seg:has(> button:nth-child(3):last-child) button {
+      min-height: max(31px, var(--thumb));
       padding-inline: 2px;
       gap: 3px;
       letter-spacing: 0;

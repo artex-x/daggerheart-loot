@@ -124,6 +124,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
@@ -220,6 +221,7 @@ Core
 EN
 Equipment
 Grid
+Homebrew
 Hope & Fear
 Install as an app
 Items

@@ -119,16 +119,11 @@
     flex: 1 1 auto;
   }
 
-  /* A tall face is at most 380 px wide (docs/specs/FEATURES.md, "Rolling"). */
+  /* A tall face is at most 380 px wide (docs/specs/FEATURES.md, "Rolling"), and each of two
+     stands in the middle of its half. */
   @container faces (min-width: 641px) {
     .dealt {
       max-width: 380px;
-    }
-  }
-
-  /* Each of two faces stands in the middle of its half. */
-  @container faces (min-width: 641px) {
-    .dealt {
       margin-inline: auto;
     }
   }
@@ -166,9 +161,9 @@
     }
   }
 
-  /* The labels stay whole at 320 px, so the icons go. The buttons are named: an open menu
-     keeps its marks. */
-  @media (max-width: 340px) {
+  /* The labels stay whole on one line up to a 359 px phone, so the icons go. The buttons are
+     named: an open menu keeps its marks. */
+  @media (max-width: 359px) {
     .resacts > :global(.btn > svg:first-child),
     .resacts > :global(.seldrop > .btn > svg:first-child) {
       display: none;

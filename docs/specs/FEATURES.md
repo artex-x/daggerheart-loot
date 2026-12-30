@@ -77,8 +77,9 @@ starts with one random record, and a return shows the same draw and choices.
   on «Вся база» the row is «Перебросить», «В список»
   and «Ещё», which holds «Поделиться» first. A sign-in loads the page again and drops the
   roll, so a sign-in from the row's «В список» returns to the record's own page, with the menu open there.
-  Up to 340 px «В список» and «Перебросить» draw no icon. In the roll settings and the filter
-  column and sheet the chips of a row fill each line (DESIGN.md, "Chips").
+  Up to 359 px «В список» and «Перебросить» draw no icon. In the roll settings and the filter
+  column and sheet the chips of a row fill each line, except in the roll settings from 761 to
+  999 px (DESIGN.md, "Chips").
 - The five dice of Core rules are the page's main action, under the caption «Бросить» /
   "Roll" at every width: a gold border and the die in gold, no fill, and none lit, because a
   die is an action, not a choice. Each draws the count and the rarities it covers: three over
@@ -350,8 +351,8 @@ are `app/src/lib/catalogRoll.ts`).
   the twenty-seventh, `homebrew`, has its group chip wherever sign-in is configured,
   signed out too.
 - The navigation has two levels. The group chips are Core, Hope & Fear, the
-  alternate tables, «Дополнения» / "Supplements", Equipment, Other and, signed
-  in, Homebrew (`TABLE_NAV`), a group labeled «Группа» / "Group" for
+  alternate tables, «Дополнения» / "Supplements", Equipment, Other and
+  Homebrew (`TABLE_NAV`), a group labeled «Группа» / "Group" for
   assistive technology. Under them the book or section of the group are
   underlined tabs, a group labeled by the group's name; the current tab is
   gold text on a gold underline (`aria-current="page"`). «Дополнения» opens
@@ -737,7 +738,7 @@ are `app/src/lib/catalogRoll.ts`).
   icon) and «Ещё», the head buttons of every page (at 320 px the primary and «Ещё» wrap under the `h1`
   together), which holds «Импорт из файла» (while the lists are
   read) and the pin (`PinItem`); no round pin draws. Signed out, the head draws no
-  primary, no import and no pin, so up to 760 px it draws no «Ещё", unless a session is
+  primary, no import and no pin, so up to 760 px it draws no «Ещё», unless a session is
   not yet read.
 - «Новый список» opens the name field in place (rule 8): a panel under the head
   with the visible label «Название списка» / "List name", the input (placeholder
@@ -2543,7 +2544,7 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   источник...», which makes the source at once and selects it), for a named source «Раздел» (with
   «+ Новый раздел...»; a source change resets it)). From 1000 px the short
   choices of the last two groups pair in two columns, and a three-option choice of the
-  equipment group draws three equal parts. «Характеристика» and «Дистанция» are grids of boxes
+  equipment group draws three equal parts, as it does from 800 to 860 px. «Характеристика» and «Дистанция» are grids of boxes
   where they do not fit one row (DESIGN.md, "Segmented control").
   «Характеристика» and the second set's offer the six traits, «Характеристика
   Заклинателя» and «Любая» / "Any" (`any`, the weapon takes any trait, as the
@@ -2722,8 +2723,8 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   form. Up to 760 px it holds «Сохранить», «Предпросмотр» (opens a sheet with the view
   switch, the print switches and the card; the focus returns to it) and, on a stored item,
   «Ещё», which opens upward with «Удалить». A window of 480 px of height or less leaves
-  the bar in the flow. Up to 600 px a choice of three options fills the row in three equal
-  columns, and two, four and five options hold one row. The way back is the breadcrumb and never reads «Отмена»,
+  the bar in the flow. Up to 600 px, and from 800 to 860 px, a choice of three options fills the
+  row in three equal columns, and up to 600 px and two, four and five options hold one row. The way back is the breadcrumb and never reads «Отмена»,
   which would say that a save is undone. A refusal line, in the bar over the buttons, redraws in the
   language on screen after a switch. A new item's save replaces the address with
   `#/homebrew/<key>` and keeps the form and the focus; an edit writes over

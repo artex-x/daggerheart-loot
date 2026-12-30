@@ -38,7 +38,7 @@ Reports: `reviews/<batch>.md`.
 | B3-r4 owner sees the player's offer for a moment | risk | deferred-scope | accepted B4 (`FEATURES.md`, shared page) |
 | B3-n1..n6 local nits of the report | nit | local | fixed B3 |
 | B3-n7 rows scroll skipped after a same-table row link | nit | deferred-scope | fixed B4 |
-| S2-1 Back past the first 60 rows shows the wrong place | blocker | local | fixed B4 (a return with no left row: D167) |
+| S2-1 Back past the first 60 rows shows the wrong place | blocker | local | fixed B4 on tables and `/homebrew`, on the list pages by the B4+B5 remediation (a return with no left row: D167) |
 | S2-2 Back to `/search` goes to the top and the search box | blocker | local | fixed B4 |
 | S2-3 sticky search row cuts the count line | nit | local | fixed B4 |
 | S2-4 short request shows the price of the asked count | risk | local | fixed B5 |
@@ -57,12 +57,21 @@ Reports: `reviews/<batch>.md`.
 | S4-5, S4-7, S4-8, S4-16, S4-17 product choices for the owner | nit | local | fixed B5 |
 | S3-1 Enter on Cancel in a name field does the action | blocker | local | fixed B4 |
 | S3-2 save failure message out of the window | blocker | local | fixed B4 |
-| S3-3, S3-4, S3-7 of `reviews/second-states.md` | risk | local | fixed B4 |
+| S3-3, S3-4 of `reviews/second-states.md` | risk | local | fixed B4 |
+| S3-7 a long word on a gold button | risk | local | scroll fixed B4, the button's text by the B4+B5 remediation |
 | S3-5, S3-6 and the wrap table | risk | local | fixed B5 |
 | S3-9..S3-11 nits of the states report | nit | local | fixed B4 |
 | S3-8 three text links about 20 px high | nit | local | fixed B5 |
 
 | O14..O18 empty plates, result cards, filter chips | risk | local | fixed B5 |
 | B5-c131 case 131 expected the one-line lead on a phone | risk | local | fixed B5 (the case) |
+| B5R-b1 the owner's list scrolls sideways at 320 px with a mouse | blocker | local | fixed remediation |
+| B5R-b2 S2-1 not fixed on the owner's list | blocker | local | fixed remediation (case 126) |
+| B5R-r1 the gold button's text leaves the button (S3-7) | risk | local | fixed remediation |
+| B5R-r2 roll settings chips from 761 to 999 px | risk | local | fixed remediation (no stretch) |
+| B5R-r3 one option alone from 800 to 841 px in the editor | risk | local | fixed remediation |
+| B5R-r4 case 160 checks the wrong roll page | risk | local | fixed remediation |
+| B5R-r5 «Ещё» alone on the author's own item from 1000 px | risk | deferred-scope | open: the owner's page of the third round |
+| B5R-n1..n8 local nits of `reviews/B5.md` | nit | local | fixed remediation |
 
 B1: no second review look (one remediation cycle, orchestrator's default).

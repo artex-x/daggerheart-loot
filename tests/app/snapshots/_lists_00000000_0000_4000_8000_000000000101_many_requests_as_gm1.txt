@@ -43,7 +43,7 @@ RootWebArea "(4) Лавка кузнеца - Генератор лута Daggerh
       button "Принять"
       button "Отклонить"
       ... button x2 of 6 same-shape siblings elided
-      StaticText "180 зол."
+      StaticText "100 зол."
       StaticText " · 1 позиция без цены"
       button "Принять доступное"
       button "Отклонить"
@@ -234,16 +234,16 @@ RootWebArea "(4) Лавка кузнеца - Daggerheart Loot Generator" [url=/e
     button "In coins" [pressed=true]
     region "New in this list (4)"
       heading "New in this list (4)" [level=2]
-      button "Show less" [expanded=true]
+      button "Close" [expanded=true]
       StaticText "When a request expires, it goes away and the list stays as it is..." [namelen=65 namehash=23af57cc]
-      StaticText "Through the GM link · just now"
+      StaticText "Through the GM's link · just now"
       ... StaticText x62 of 66 same-shape siblings elided
       button "and 2 more items" [expanded=false]
       button "Accept"
       button "Decline"
       ... button x2 of 6 same-shape siblings elided
-      StaticText "180 gp"
-      StaticText " · 1 entry without a price"
+      StaticText "100 gp"
+      StaticText " · 1 item without a price"
       button "Accept what is there"
       button "Decline"
       button "and 1 more request" [expanded=false]
@@ -322,6 +322,7 @@ Add your own item
 Art History Booklet
 Broadsword
 Casting Dagger
+Close
 Decline
 EN
 Edit
@@ -391,7 +392,6 @@ Search by name or description...
 Select
 Share
 Show
-Show less
 Skip to content
 Stride Potion
 Tables

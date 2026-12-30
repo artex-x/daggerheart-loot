@@ -17,6 +17,7 @@ RootWebArea "Контракт Нарвиков - Генератор лута Dag
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     StaticText "РАСХОДНИК"
     StaticText "АРТЕФАКТ"
@@ -59,6 +60,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 показать в таблице
 
 ## en :: tree
@@ -76,6 +78,7 @@ RootWebArea "Narvik Contract - Daggerheart Loot Generator" [url=/i/en/voa4_a2?v=
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     StaticText "CONSUMABLE"
     StaticText "ARTIFACT"
@@ -103,6 +106,7 @@ AI assistants
 API
 Add to list
 EN
+Homebrew
 Install as an app
 Lists
 LootDaggerheart

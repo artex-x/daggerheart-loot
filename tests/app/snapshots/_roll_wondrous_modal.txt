@@ -55,6 +55,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Wondrous Environments - Daggerheart Loot Generator" [url=/en/roll/wondrous_environments]
@@ -83,6 +84,7 @@ Add to list: Abyssal Sap
 Alternate tables
 Close
 EN
+Homebrew
 Install as an app
 Lists
 LootDaggerheart

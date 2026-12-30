@@ -22,12 +22,11 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
   main ""
     link "Хоумбрю" [url=/homebrew]
     heading "Новый предмет" [level=1]
-    StaticText "Хоумбрю"
     form ""
       status ""
       region "Предмет"
         heading "Предмет" [level=2]
-        group "Вид"
+        group "Тип"
           button "Предмет" [pressed=true]
           button "Расходник" [pressed=false]
           button "Снаряжение" [pressed=false]
@@ -164,12 +163,11 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
   main ""
     link "Homebrew" [url=/en/homebrew]
     heading "New item" [level=1]
-    StaticText "Homebrew"
     form ""
       status ""
       region "Item"
         heading "Item" [level=2]
-        group "Kind"
+        group "Type"
           button "Item" [pressed=true]
           button "Consumable" [pressed=false]
           button "Equipment" [pressed=false]

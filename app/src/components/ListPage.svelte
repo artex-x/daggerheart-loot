@@ -1816,6 +1816,7 @@
                     class:drop-after={dropGap === at + 1}
                     class:flash={flashId === id}
                     data-index={at}
+                    data-entry={id}
                   >
                     {#if narrow}
                       {#if app.selecting}{@render pick()}{/if}
@@ -3002,7 +3003,7 @@
   @media (max-width: 440px) {
     .cfields {
       display: grid;
-      grid-template-columns: repeat(2, max-content);
+      grid-template-columns: repeat(2, fit-content(100%));
     }
 
     .cfields .lrow-grip {
