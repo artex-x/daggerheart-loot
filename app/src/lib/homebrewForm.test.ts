@@ -6,7 +6,6 @@ import { dict } from './dict.js';
 import {
   canonJson,
   contentProblems,
-  recordOf,
   type BookRow,
   type CardRef,
   type CardRow,
@@ -26,13 +25,11 @@ import {
   formProblems,
   lineOption,
   langOptions,
-  matchRecords,
   namesMatch,
   previewOf,
   problemLang,
   problemText,
   readDraft,
-  recordMatches,
   recordOption,
   type CardDraft,
   type ItemDraft,
@@ -667,33 +664,6 @@ describe('deleteItemAsk', () => {
     expect(deleteItemAsk('Удалить предметы (2)?', true, dict('en'))).toBe(
       'Удалить предметы (2)? ' + dict('en').hbDeleteOthersMany + ' This cannot be undone.'
     );
-  });
-});
-
-describe('matchRecords', () => {
-  const rec = (id: string, ru: string, en: string): Record_ =>
-    recordOf(id, { kind: 'item', ru, en }, null);
-  const all = [
-    rec('hb_aaaaaaaaaaaaaaaa', 'Ёлочный шар', 'Bauble'),
-    rec('hb_bbbbbbbbbbbbbbbb', 'Кольцо', 'Ring'),
-    rec('hb_cccccccccccccccc', 'Скатка', 'Bedroll')
-  ];
-
-  it('keeps every record for a blank or a space query, in order', () => {
-    expect(matchRecords(all, '')).toEqual(all);
-    expect(matchRecords(all, '   ')).toEqual(all);
-  });
-
-  it('matches either language and folds ё to е as search does', () => {
-    expect(matchRecords(all, 'ring').map((r) => r.id)).toEqual(['hb_bbbbbbbbbbbbbbbb']);
-    expect(matchRecords(all, ' КОЛЬ ').map((r) => r.id)).toEqual(['hb_bbbbbbbbbbbbbbbb']);
-    expect(matchRecords(all, 'елоч').map((r) => r.id)).toEqual(['hb_aaaaaaaaaaaaaaaa']);
-    expect(matchRecords(all, 'zzz')).toEqual([]);
-  });
-
-  it('tests one record against a folded query', () => {
-    expect(recordMatches(all[2]!, 'bed')).toBe(true);
-    expect(recordMatches(all[2]!, 'ring')).toBe(false);
   });
 });
 

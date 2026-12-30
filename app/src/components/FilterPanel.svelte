@@ -102,7 +102,7 @@
     )}
     <div class="frow" role="group" aria-labelledby={'flbl-' + row.group}>
       <span class="lbl" id={'flbl-' + row.group}>{row.label}</span>
-      <ChipRow>
+      <ChipRow fill>
         <Chip
           label={t.allShort}
           neutral

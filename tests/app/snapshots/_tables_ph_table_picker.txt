@@ -9,10 +9,10 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Закрыть" [focused=true]
     button "Core" [pressed=false]
     button "Hope & Fear" [pressed=false]
-    button "Альт. таблицы" [pressed=false]
+    ... button x2 of 6 same-shape siblings elided
     button "Дополнения" [pressed=true]
-    button "Снаряжение" [pressed=false]
     button "Прочее" [pressed=false]
+    button "Хоумбрю" [pressed=false]
     link "Wondrous Environments" [url=/tables/wondrous_environments]
     link "Dread GM Toolbox" [url=/tables/dread_gm_toolbox]
     link "Vault of Ages" [url=/tables/vault_of_ages]
@@ -177,6 +177,7 @@ daggerheart.com
 Улучшенный Топорик на ВерёвкеОсновное оружиеРанг 2 · Физическое ... [namelen=247 namehash=e3a9dcae]
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/pistolheart]
@@ -185,10 +186,10 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/pistolheart]
     button "Close" [focused=true]
     button "Core" [pressed=false]
     button "Hope & Fear" [pressed=false]
-    button "Alt. tables" [pressed=false]
+    ... button x2 of 6 same-shape siblings elided
     button "Supplements" [pressed=true]
-    button "Equipment" [pressed=false]
     button "Other" [pressed=false]
+    button "Homebrew" [pressed=false]
     link "Wondrous Environments" [url=/en/tables/wondrous_environments]
     link "Dread GM Toolbox" [url=/en/tables/dread_gm_toolbox]
     link "Vault of Ages" [url=/en/tables/vault_of_ages]
@@ -290,6 +291,7 @@ Fitzgibbon's Antiques & Oddities
 Formidable Flasks
 Grandam's Bags
 Grid
+Homebrew
 Hope & Fear
 Improved ArcpistolPrimary weaponTier 2 · Magic · Knowledge · Far... [namelen=127 namehash=7335249e]
 Improved Bolt Action RiflePrimary weaponTier 2 · Physical · Fine... [namelen=218 namehash=41de43f3]

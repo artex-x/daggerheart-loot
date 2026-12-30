@@ -889,6 +889,7 @@
       {none}
       {onchange}
       neutral
+      grid={options.length > 4}
     />
   </FormField>
 {/snippet}
@@ -1039,12 +1040,12 @@
   <ErrorPage title={t.notFound} said>
     {t.notFoundSub}
     {#snippet actions()}
-      <Button variant="primary" href={app.href(HOMEBREW_HASH)} sameTab>{t.hbToMyItems}</Button>
+      <Button variant="primary" href={app.href(HOMEBREW_HASH)} sameTab>{t.srcHomebrew}</Button>
     {/snippet}
   </ErrorPage>
 {:else}
   <Crumb href={app.href(HOMEBREW_HASH)} label={t.srcHomebrew} {title} />
-  <p class="esub">{sub}</p>
+  {#if sub !== t.srcHomebrew}<p class="esub">{sub}</p>{/if}
   <div class="hbedit">
     <Panel>
       <form
@@ -1113,7 +1114,7 @@
                 onclick={() => void run(ids.key, (c, a) => create(ids, c, a))}
                 >{t.hbSaveAsNew}</Button
               >
-              <Button size="sm" href={app.href(HOMEBREW_HASH)} sameTab>{t.hbToMyItems}</Button>
+              <Button size="sm" href={app.href(HOMEBREW_HASH)} sameTab>{t.srcHomebrew}</Button>
             {/snippet}
           </NoticeBox>
         {/if}
@@ -1519,6 +1520,13 @@
         </details>
 
         <div class="ebar" bind:this={ebar}>
+          <!-- In the bar, which stays in the window: a line under it would not. -->
+          {#if uploadingArt}
+            <p class="hint" role="status">{t.hbArtUploading}</p>
+          {/if}
+          {#if refused}
+            <p class="refused" role="alert">{refused(t, lang)}</p>
+          {/if}
           {#if narrow && storedRecord && linkState && app.index}
             <div class="linkline">
               {@render linkLine('hb-link-bar')}
@@ -1574,12 +1582,6 @@
             {/if}
           {/if}
         </div>
-        {#if uploadingArt}
-          <p class="hint" role="status">{t.hbArtUploading}</p>
-        {/if}
-        {#if refused}
-          <p class="refused" role="alert">{refused(t, lang)}</p>
-        {/if}
         {#if inLists > 0}
           <p class="hint">{plural(inLists, t.hbInListsN, lang)}</p>
         {/if}
@@ -1679,6 +1681,13 @@
     gap: 16px;
   }
 
+  /* The five and six option rows keep one line at 320 px. */
+  @media (max-width: 340px) {
+    .hbform {
+      margin-inline: -2px;
+    }
+  }
+
   .grp {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -1718,7 +1727,7 @@
   }
 
   /* A long choice row wraps instead of running off a narrow screen. */
-  .hbform :global(.seg) {
+  .hbform :global(.seg:not(.grid)) {
     flex-wrap: wrap;
     width: fit-content;
     max-width: 100%;
@@ -1864,6 +1873,10 @@
     border-top: 1px solid var(--line);
   }
 
+  .ebar > p {
+    flex: 1 0 100%;
+  }
+
   .topreview {
     display: contents;
   }
@@ -1998,6 +2011,7 @@
 
   /* A button draws as an inline block, whose baseline is its last line: `top` keeps the
      list's bullet on the first line of a wrapped entry. */
+  /* The 24 px target (DESIGN.md, "The Phone-First Rule"). */
   .errlink {
     display: inline;
     vertical-align: top;
@@ -2006,6 +2020,7 @@
     background: none;
     color: inherit;
     font: inherit;
+    line-height: 24px;
     text-align: left;
     text-decoration: underline;
     cursor: pointer;

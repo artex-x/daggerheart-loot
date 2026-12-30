@@ -1,6 +1,6 @@
 # 2026-12-25 - Lists is the fourth job, and a phone has a bottom bar
 
-- Superseded in part by "Own items are the fifth job, Homebrew, after the sign-in" (2026-12-30): the shared tabs of the lists and the own items, and its rejection of a fifth job.
+- Superseded in part by "Own items are the fifth job, Homebrew" (2026-12-30): the shared tabs of the lists and the own items, and its rejection of a fifth job.
 - Task: `ux-review` (owner, 2026-12-24: approved as recommended).
 - Decision: the fourth job «Списки» / "Lists" lights on the lists, one list, «Мои предметы» and the
   editor, with a count of new purchase requests. Up to 760 px the four jobs are one bar at the

@@ -257,6 +257,26 @@ describe('the address on the way in', () => {
     app.stop();
   });
 
+  it('offers no pin of a page that needs a sign-in to a reader known to be signed out', async () => {
+    const pins = (app: AppState): boolean[] =>
+      ['#/lists', '#/tables/homebrew', '#/search'].map((h) => app.pinOffered(h));
+    const out = new AppState(at('#/roll/std', { cloud: fakeCloud(SEED) }));
+    /* Not read yet: the pin is offered. */
+    expect(pins(out)).toEqual([true, true, true]);
+    out.start();
+    await vi.waitFor(() => {
+      expect(pins(out)).toEqual([false, false, true]);
+    });
+    out.stop();
+    const signedIn = new AppState(at('#/roll/std', { cloud: fakeCloud(SEED, 'gm1') }));
+    signedIn.start();
+    await vi.waitFor(() => {
+      expect(signedIn.user).not.toBeUndefined();
+    });
+    expect(pins(signedIn)).toEqual([true, true, true]);
+    signedIn.stop();
+  });
+
   it('never overrides a real address with a preference', () => {
     /* Someone opening a shared list must land on that list, whatever this
        browser happens to prefer. */

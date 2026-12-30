@@ -257,12 +257,12 @@ describe('the import field', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Import from file' }));
     choose(container, fixture('v4.json'));
     expect(await alertText()).toBe(
-      'Unknown format version: 4. The app reads versions 1, 2 and 3.'
+      'Unknown format version: 4. The site reads versions 1, 2 and 3.'
     );
     choose(container, utf8(JSON.stringify({ format: 'daggerheart-loot/lists', lists: [] })));
     await waitFor(() => {
       expect(screen.getByRole('alert')).toHaveTextContent(
-        'The file has no "version" field. The app reads versions 1, 2 and 3.'
+        'The file has no "version" field. The site reads versions 1, 2 and 3.'
       );
     });
     await expectNoA11yViolations(container);
@@ -282,12 +282,12 @@ describe('the import field', () => {
     [
       'another version',
       fixture('v4.json'),
-      'Неизвестная версия формата: 4. Приложение читает версии 1, 2 и 3.'
+      'Неизвестная версия формата: 4. Сайт читает версии 1, 2 и 3.'
     ],
     [
       'no version',
       utf8(JSON.stringify({ format: 'daggerheart-loot/lists', lists: [] })),
-      'В файле нет поля version. Приложение читает версии 1, 2 и 3.'
+      'В файле нет поля version. Сайт читает версии 1, 2 и 3.'
     ],
     [
       'an empty object',
@@ -855,7 +855,9 @@ describe('own items without a snapshot in a lists file', () => {
     imp.mockResolvedValueOnce({ ok: false, error: 'network' });
     choose(container, fixture('keys-only-v2.json'));
     await userEvent.click(await importButton(2));
-    expect(await alertText()).toBe('Не получилось. Проверьте соединение и попробуйте ещё раз.');
+    expect(await alertText()).toBe(
+      'Не получилось импортировать. Проверьте соединение и попробуйте ещё раз.'
+    );
     const own = await cloud.homebrew.load();
     expect(own.ok && own.items.map((i) => i.key).sort()).toEqual(
       [gm2Key(AXE), gm2Key(LAMP)].sort()
@@ -921,7 +923,9 @@ describe('the press', () => {
     const button = await importButton(1);
     cloud.setOffline(true);
     await userEvent.click(button);
-    expect(await alertText()).toBe('Не получилось. Проверьте соединение и попробуйте ещё раз.');
+    expect(await alertText()).toBe(
+      'Не получилось импортировать. Проверьте соединение и попробуйте ещё раз.'
+    );
     expect(await importButton(1)).toBeEnabled();
     cloud.setOffline(false);
     await userEvent.click(await importButton(1));

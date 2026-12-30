@@ -53,7 +53,6 @@ const { ok } = rep;
        serves at its path (`/nonsense` answers 404.html), so it opens by its old
        fragment form, which the app reads at the root. */
     await rD.open(fx.resolves.hash === fx.hash ? fx.hash : '/' + fx.hash);
-    /* While the session is unknown the page draws the fifth job, as for a signed-in reader. */
     await rPage.waitForFunction(
       () => document.querySelector('main')?.getAttribute('data-lists') !== 'pending',
       { timeout: 6000 }
@@ -135,9 +134,7 @@ const { ok } = rep;
     const wantBar = pathOf(want.hash, 'ru');
     ok(seen.bar === wantBar, fx.hash + ': became ' + seen.bar + ', not ' + wantBar);
     /* Both sides are canonical keys: the job's name and the section's `sectionHash`. */
-    /* The homebrew job is a signed-in reader's; the walk below opens its rows as gm1. */
-    const wantTab = want.tab === 'homebrew' ? null : want.tab;
-    ok(seen.tab === wantTab, fx.hash + ': lit the job ' + seen.tab + ', not ' + wantTab);
+    ok(seen.tab === want.tab, fx.hash + ': lit the job ' + seen.tab + ', not ' + want.tab);
     ok(seen.mode === want.mode, fx.hash + ': lit the mode ' + seen.mode + ', not ' + want.mode);
     ok(
       seen.rows === want.rows,

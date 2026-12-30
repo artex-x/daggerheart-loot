@@ -1,7 +1,6 @@
 /* The jobs of the navigation: their links, icons and the lit job
  * (docs/specs/FEATURES.md, "Chrome"). */
 import { cleanup, render, within } from '@testing-library/svelte';
-import { tick } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fakeCloud } from '../ports/fake-cloud.js';
 import { SEED } from '../ports/fake-cloud-seed.js';
@@ -102,21 +101,16 @@ describe('the job row', () => {
     }
   );
 
-  it('draws four jobs signed out, none lit on the own items', () => {
-    const { nav, links } = bar('#/homebrew', 'ru', {}, true, null);
-    expect(links.map((a) => a.dataset['job'])).toEqual(['roll', 'tables', 'search', 'lists']);
-    expect(nav).not.toHaveClass('five');
-    expect(nav.querySelector('[aria-current]')).toBeNull();
-  });
-
-  it('draws five jobs while a stored session is read, and four when none answers', async () => {
-    const { app, nav } = bar('#/roll/std', 'ru', {}, true, null);
-    app.user = undefined;
-    await tick();
-    expect(nav.querySelectorAll('a')).toHaveLength(5);
-    app.user = null;
-    await tick();
-    expect(nav.querySelectorAll('a')).toHaveLength(4);
+  it('draws five jobs signed out, «Хоумбрю» lit on the own items', () => {
+    const { links } = bar('#/homebrew', 'ru', {}, true, null);
+    expect(links.map((a) => a.dataset['job'])).toEqual([
+      'roll',
+      'tables',
+      'search',
+      'lists',
+      'homebrew'
+    ]);
+    expect(links[4]).toHaveAttribute('aria-current', 'page');
   });
 
   it('draws three jobs in a build with no sign-in', () => {

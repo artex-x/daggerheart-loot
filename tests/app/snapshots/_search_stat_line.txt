@@ -18,6 +18,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Поиск" [level=1]
     button "Ещё" [expanded=false haspopup=menu]
@@ -259,6 +260,7 @@ daggerheart.com
 Условия использования
 Установить как приложение
 Установка для ФейерверковОсновное оружиеУникальноеПир зверейРанг... [namelen=158 namehash=a8b4b43f]
+Хоумбрю
 Шипастый ЛукОсновное оружиеУникальноеРанг 3 · Физическое · Прово... [namelen=220 namehash=d97b2d86]
 ШэнбяоОсновное оружиеУникальноеРанг 4 · Физическое · Влияние · С... [namelen=207 namehash=c993a984]
 Шёлковый ЛукОсновное оружиеУникальноеРанг 2 · Физическое · Прово... [namelen=136 namehash=0edf575e]
@@ -369,6 +371,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Search" [level=1]
     button "More" [expanded=false haspopup=menu]
@@ -400,6 +403,7 @@ Clear the search
 Consumables
 EN
 Equipment
+Homebrew
 Install as an app
 Items
 Lists

@@ -58,7 +58,6 @@ daggerheart.com
 Есть улучшение
 Закрыть
 Заметка
-Заметка мастера
 Знание
 ИИ-ассистенты
 Инстинкт
@@ -83,11 +82,13 @@ daggerheart.com
 Средне
 Ссылка на фильтры
 Таблицы
+Только для мастера
 Уникальные
 Условия использования
 Установить как приложение
 Физическое
 Фильтры · 1
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/gm-token-1/f_kind-weapon?v=<v>]
@@ -139,7 +140,8 @@ Far
 Filter link
 Filters · 1
 Finesse
-GM's note
+GM only
+Homebrew
 Hope & Fear
 Install as an app
 Instinct

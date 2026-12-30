@@ -499,11 +499,8 @@ describe('another device', () => {
     expect(await screen.findByText(t.hbGone, BOX)).toBeInTheDocument();
     expect(said()).toBe(t.hbGone);
     /* The banner's way back and the breadcrumb: the same place. */
-    expect(screen.getByRole('link', { name: t.hbToMyItems })).toHaveAttribute(
-      'href',
-      '/homebrew'
-    );
-    expect(document.querySelector('.crumb .back')).toHaveAttribute('href', '/homebrew');
+    const ways = screen.getAllByRole('link', { name: t.srcHomebrew });
+    expect(ways.map((a) => a.getAttribute('href'))).toEqual(['/homebrew', '/homebrew']);
   });
 
   it('reloads a clean form when a read brings a newer row', async () => {
@@ -525,6 +522,18 @@ describe('another device', () => {
   });
 });
 
+describe('a refused save', () => {
+  it('says so in the save bar, which stays in the window', async () => {
+    const { cloud } = await editor(RING);
+    await userEvent.type(screen.getByLabelText(/Название/), '!');
+    cloud.setOffline(true);
+    await save();
+    await waitFor(() => {
+      expect(document.querySelector('.ebar [role="alert"]')).not.toBeNull();
+    });
+  });
+});
+
 describe('the guard', () => {
   it('draws the breadcrumb as the way back clean and dirty, and asks before that navigation drops edits', async () => {
     const { app, dialog } = await editor(RING, { answer: false });
@@ -537,7 +546,7 @@ describe('the guard', () => {
       'href',
       '/homebrew'
     );
-    expect(screen.queryByRole('link', { name: t.hbToMyItems })).toBeNull();
+    expect(screen.queryAllByRole('link', { name: t.srcHomebrew })).toHaveLength(1);
     /* The memory router sees no link press, so the test makes the link's navigation. */
     app.go('#/homebrew');
     expect(dialog.asked).toEqual([t.leaveUnsaved]);
@@ -792,7 +801,7 @@ describe('the states around the form', () => {
   it('draws not found for a key the store does not hold', async () => {
     const { container } = await editor('hb_nosuchitemaaaaa');
     expect(screen.getByRole('heading', { name: t.notFound })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: t.hbToMyItems })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: t.srcHomebrew })).toHaveAttribute(
       'href',
       '/homebrew'
     );
@@ -1301,6 +1310,16 @@ describe('the groups and the marks', () => {
     const on = within(group(t.hbKind)).getByRole('button', { pressed: true });
     expect(on.querySelector('svg')).toBeInTheDocument();
     expect(on.closest('.seg')).toHaveClass('neutral');
+  });
+
+  it('draws the trait and the range, and no shorter choice, as grids', async () => {
+    const { container } = await editor(null);
+    await press(t.hbKind, t.fEquip);
+    for (const name of [t.hbTrait, t.hbRange]) expect(group(name)).toHaveClass('grid');
+    for (const name of [t.hbCls, t.hbDt, t.hbBurden, t.tier]) {
+      expect(group(name)).not.toHaveClass('grid');
+    }
+    await expectNoA11yViolations(container);
   });
 
   it('names the damage types in full words', async () => {

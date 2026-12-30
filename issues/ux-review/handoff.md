@@ -3,13 +3,12 @@
 
 ## Status
 - Task status: in_progress
-- Last agent: implementer (B3 review remediation, 2026-12-30)
+- Last agent: implementer (the remediation of the B4+B5 review, 2026-12-30)
 - NEEDS_HUMAN_CONFIRMATION: no
-- Branch: `claude/ux-review`, with `origin/main` d8433b80 (the Bog Witch rule cards) merged in
-- Previous sha (before the B3 review fixes): 3c75eae2. B3 = a8cce237, the merge a64d9a9e, 3c75eae2 and the
-  commit with the review fixes
-- Pushed: yes, with the review fixes
-- Released: release 1 = main 11a8264e (B1), release 2 = main 16739b8c (B2), gap fix f08153a4
+- Branch: `claude/ux-review`, with `origin/main` 2c1f253a (one picture) merged in
+- Previous sha (before the remediation commit): 337d8401 (B5)
+- Pushed: yes, with the remediation
+- Released: B1 (main 11a8264e), B2 (16739b8c, gap fix f08153a4), B3 (277ab9f9). B4 and B5 are not released.
 
 ## Completed
 - B1 and B2 are on `main`. Reviews: `reviews/B1.md`, `reviews/plan-B2.md`, `reviews/B2.md`; register
@@ -30,53 +29,65 @@
 - Not checked by anyone: real phones, iOS Safari, screen readers, real sign-in, paper print. The owner's
   phone test gave no finding.
 
-## B3 review remediation
-- `reviews/B3.md`: blocker 1 (case 154 asserts the one-line action row, RU and EN), risks 1 and 2 and nits
-  1-6 are fixed. `/search` now closes the pane's record when no row is left (`FEATURES.md`, "Records").
-- Commands, 2026-12-30: `npm run format:check` (one file, then written); eslint on the changed files, clean;
-  vitest on recordPane, tables, searchPage, listPage, rollPage: 393 passed, 2 failed in the first run
-  (the title-only «Заметка» assertion, now updated; the 300-row case timed out under the parallel load and
-  passed with its whole file alone); `node --test tools/artwork/lib.test.mjs` passed; `build:test`;
-  `node tests/app/states.js "--only=154 (the pane"` passed (73.9 s).
-- `check:fast` with the default vitest workers failed on a loaded host: 85 of 5170, mostly 30 s timeouts and
-  timing budgets across touched and untouched files (`HyperX NGenuity2Helper` held one core). One run with
-  `VITEST_MAX_WORKERS=3` was stopped from outside; the next one passed on the committed tree.
-- CI goldens can change: the dialog with a walk now holds a status region, and previous, next, the icon
-  «Заметка» and «Ещё» carry no label equal to their tooltip. Take them from the CI run.
+## B5 checks (2026-12-30)
+- `typecheck`, `lint`, format: clean. Focused vitest on the touched files: green after the fixes of the
+  old strings. `app/states` cases 83, 89, 97, 101, 105, 129, 131, 151, 152, 153, 154, 157, 160, 161, each
+  alone with `node tests/app/states.js "--only=<n> ("` (`run-all.js` ignores the filter and runs all);
+  `app/contracts`, `app/typo`. `screens` (five pictures changed). `check:fast`: the commit gate.
+- Not checked: real phones, iOS Safari, screen readers. CI supplies the goldens of B4 and B5; the new
+  states have no golden text yet.
 
-## B3 for the review
-- Acceptance: line 4 was searched with a script and line 7 measured in this run; the other lines rest on the
-  cases and component tests that the plan names, not on a separate walk of the list. Each inherited item (B2-r3 step 4, B2-r4 step 3, B1-n6
-  step 19) is built.
-- First-screen exceptions changed by B3 (`DESIGN.md`, "The First-Screen Rule"): `/roll/std` 312 at 360 px
-  and 304 at 900x720; `/s/` 283, its long name 357 at 360 px and 339 at 640x360; the owner's list long
-  name 347 at 1180 px, with requests 304, 322 (900x720) and 355 (1180 px). The plan names only the first,
-  the `/s/` rows and 304.
-- Deviations to judge:
-  - from 761 to 999 px the lead of `/roll/std` and `/roll/alt` is read, not drawn, so the results start
-    in the first screen;
-  - from 1440 px case 106 logs the cut descriptions of the tables and the search and does not count them;
-  - case 83 runs its 320x640 and 640x360 checks in Russian only (694 s with both languages here);
-  - the dialog's name padding is 112 px plus the two controls (216 px on touch), not 208;
-  - the total leaves the bar's cell under 360 px, not 341;
-  - the pane draws only while the rows or a record are drawn;
-  - `/roll/std` keeps five dice in one row in a short window from 560 px; a lone result at 1000 px keeps the
-    96 px picture (the column is under 641 px);
-  - icons go from the empty plate in a short window, the picker row's primary up to 340 px and the players'
-    link actions up to 400 px;
-  - from 761 to 999 px the owner's selection bar takes two lines.
-- Defects found by the browser cases and fixed in code: the dialog head cut «Закрыть» and the walk at the
-  card's top; a focus in the header scrolled a table on a phone; a drop just past the last row of a flat
-  list was refused; the position fields of two rows and the chips of `/search` stood under 8 px on touch;
-  the sticky search row of a table took two lines at 320 px.
+## B4+B5 remediation (`reviews/B5.md`, verdict fix-then-continue)
+- Blockers 1 and 2, risks 1-4 and nits 1-8 fixed; risk 2 as recommended (`context.md`, O18); risk 5 open.
+  Per-finding rows: `reviews.md`.
+- Goldens: the 277 texts of CI run 52816673134 (337d8401) are in `tests/app/snapshots/`. The log line
+  «#/i/ci1 ~ actions menu :: header: diverges» was the stale `# why` of the committed golden
+  (`inventory.js` already said "no second line"). The remediation changes no golden that was found by
+  search; CI decides.
+- Tests: case 126 (a list of 100 entries, 390 and 1180), 154 (Tab under the pane's row), 160 (820 px,
+  `/roll/catalog` with touch at 320 and 344, a long query on the gold button), 151 (no fallback width).
+  At 337d8401 with the new cases (a detached worktree): 160 fails five times as the review says; 126
+  stops because no row carries `data-entry`.
+- Commands: `format:check`, `lint`, `typecheck` clean; focused vitest 2557 of 2557; `build:test`; cases
+  126, 151, 154, 160 each alone; the 320 ru sweep; `check:fast` (the commit gate).
+
+## B4
+- Scope and outcome per finding: `reviews.md`. Specs: `FEATURES.md`, `ROUTES.md`, `DESIGN.md`, `DEBT.md` D167,
+  `COVERAGE.md` (case 159), the fifth-job decision.
+- Changed beyond the reports: the four-job header rules of `TabBar` are gone, so a build with no sign-in
+  draws its three jobs with the old wide insets from 761 to 899 px. `matchRecords` and `recordMatches` are
+  deleted.
+- S2-7 moves the focus to «Все» from 761 px (the report names «Снять выделение»): the same helper.
+- Commands, 2026-12-30: `npm run lint` and `format:check` (one unused import and the format of five files,
+  fixed); `build:test`; cases 126, 142, 146, 150 and 159 of `app/states`, each alone, and `app/contracts`,
+  passed; `golden.js --update` for the new state; `check:fast` (the commit gate). Its first vitest run had
+  7 failures of 4119: five old strings in tests (fixed) and two 30 s timeouts on a loaded host, which
+  passed alone. A second run with `VITEST_MAX_WORKERS=3`: 4119 of 4119 passed, then the budget.
+- Budget (gzip kB, measured, new limit in brackets): unconfigured first load 209.1 (210), total 312.9 (313);
+  configured with placeholder values 213.0 (214), 372.9 (374, ceiling 390). The fixes of the second review
+  add the code. `data.js` 285.9.
+- The new tests of S3-1, S3-2, S2-2, S4-3, S2-5 and S2-6 fail at 79b77271 (a detached worktree, 6 of 6).
+  The browser blocks of case 126, 146 and 159 were not run at the base; the reports measured those defects.
+- Goldens: the signed-out header (five jobs), the renamed words, the sign-in plate, and one new state,
+  `#/search ~ own items read failed as gm1`, come from the CI run.
+- Not checked: real phones, iOS Safari, screen readers.
+
+## B5
+- Scope: `plan.md`, "B5" (P1-P18), and O14-O18 (`context.md`). Specs: `FEATURES.md`, `DESIGN.md`,
+  `DEBT.md` D168, `COVERAGE.md` (cases 160, 161), one new decision file.
+- O14: the start plate of `/search` lost its 720 px; no other plate of a page was narrowed. O15: two
+  tall faces center in their halves; the 2x2 is row faces that fill each half. O16: the lone card has no
+  cap. O17/O18: `ChipRow fill`, used by the filter column and sheet and the three roll panels, at every
+  width (the roll settings are full width up to 999 px).
+- Added beyond the plan: `inventory.js` states `#/i/q1 ~ mid band` and `#/homebrew/sources ~ no match as gm1`;
+  no state for the sets and rule card "nothing found" plates. No new assertion for P13 (case 157 covers
+  its effect).
+- Case 131 (CI run 52793553153 of B4): the case was wrong; the phone plate of `#/homebrew` says what the
+  page is for (`FEATURES.md`, "Homebrew"). Fixed in the case.
 
 ## Next batch
-- None to build. A green CI run of the pushed commit (with its goldens), then the B3 release.
-- Then (owner, 2026-12-30) the second review with three agents and headless browsers: agent 1 checks the
-  23 findings of `report.md` at each size; agent 2 walks the flows signed out and signed in and starts
-  one flow at `/i/<id>` signed out; agent 3 takes the states, long content, keyboard and accessibility,
-  the 8 px gap on touch, RU/EN, the Bog Witch source and the Homebrew job. It also takes the B3 review's
-  risks 3 and 4 and nit 7. Its fixes ship as a follow-up release; then the closeout.
+- A green CI run of the remediation commit, then the release squash. No second review look. Then the
+  third round; risk 5 of `reviews/B5.md` goes to its owner page.
 
 ## Blockers
 - None.
@@ -88,7 +99,9 @@
 - Mocks: `issues/ux-review/mocks/`, untracked. Never `git add` the directory.
 - `issues/homebrew-links/` is untracked and belongs to another task. Do not stage it.
 - `plan.md` holds no full text of B1 and B2 any more: `git show 196a1eda:issues/ux-review/plan.md`.
+- B5 budget (gzip kB, limit in brackets): unconfigured first load 209.4 (210), total 313.6 (314, raised
+  from 313); configured with placeholder values 213.3 (214), 373.5 (374, ceiling 390). `data.js` 285.9.
 - Release rule: each batch is one release: the review, a green CI run, then the squash.
 - Session end partial progress (if any): none
-- Closeout (after B3): move durable items, delete `issues/ux-review/`, delete the task branch, restore the
+- Closeout (after the follow-up release): move durable items, delete `issues/ux-review/`, delete the task branch, restore the
   sleep timer (`context.md`).

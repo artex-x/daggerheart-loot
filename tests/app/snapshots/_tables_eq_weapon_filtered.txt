@@ -18,6 +18,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -27,6 +28,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
+      link "Хоумбрю" [url=/tables/homebrew]
     button "Об этих данных" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     link "Оружие" [url=/tables/eq_weapon]
@@ -195,6 +197,7 @@ daggerheart.com
 Установить как приложение
 Установка для ФейерверковУникальноеПир зверейФизическое · Провор... [namelen=134 namehash=c9007fda]
 Физическое
+Хоумбрю
 и ещё 7
 
 ## en :: tree
@@ -213,6 +216,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_ti
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -222,6 +226,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_ti
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
+      link "Homebrew" [url=/en/tables/homebrew]
     button "About this data" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     link "Weapons" [url=/en/tables/eq_weapon]
@@ -328,6 +333,7 @@ GreatswordPhysical · Strength · Melee · d10+3 phy · Two-HandedMa... [namelen
 Grid
 HalberdPhysical · Strength · Very Close · d10+2 phy · Two-Handed... [namelen=89 namehash=f041e702]
 Holy ShotgunDark Heart of AndaluriaMagic · Agility · Very Close ... [namelen=175 namehash=624d615a]
+Homebrew
 Hope & Fear
 Install as an app
 Instinct

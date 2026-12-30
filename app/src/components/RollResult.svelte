@@ -119,17 +119,12 @@
     flex: 1 1 auto;
   }
 
-  /* A tall face is at most 380 px wide (docs/specs/FEATURES.md, "Rolling"). */
+  /* A tall face is at most 380 px wide (docs/specs/FEATURES.md, "Rolling"), and each of two
+     stands in the middle of its half. */
   @container faces (min-width: 641px) {
     .dealt {
       max-width: 380px;
-    }
-  }
-
-  /* A lone row face, with its large picture. */
-  @container lone (min-width: 641px) {
-    .dealt {
-      max-width: 760px;
+      margin-inline: auto;
     }
   }
 
@@ -153,5 +148,30 @@
   .resacts :global(.seldrop > .btn) {
     width: 100%;
     justify-content: center;
+  }
+
+  /* A lone result fills the column, so «В список» keeps its own width. */
+  @container lone (min-width: 641px) {
+    .resacts :global(.seldrop) {
+      flex: 0 0 auto;
+    }
+
+    .resacts :global(.seldrop > .btn) {
+      width: auto;
+    }
+  }
+
+  /* The labels stay whole on one line up to a 359 px phone, so the icons go. The buttons are
+     named: an open menu keeps its marks. */
+  @media (max-width: 359px) {
+    .resacts > :global(.btn > svg:first-child),
+    .resacts > :global(.seldrop > .btn > svg:first-child) {
+      display: none;
+    }
+
+    .resacts > :global(.btn),
+    .resacts > :global(.seldrop > .btn) {
+      padding-inline: 8px;
+    }
   }
 </style>

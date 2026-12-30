@@ -31,6 +31,10 @@ batches. It holds no production code. Items keep the report's numbers.
   - nit 6: step 1, "Risks and do-nots" - the bar does not wrap in EN at 320 px; no check asks for equal
     columns.
   - nit 7: `handoff.md` - the `Pushed` line.
+- B5 (2026-12-30): implement-ready, P1-P18 of `mocks/second-review.html` (owner: yes to all). It starts
+  after B4 is committed; B4 and B5 ship in one release after one review. Its defaults for the absent
+  owner: "B5", last section.
+- Plan review: not required before B5 (no trigger fired)
 - NEEDS_HUMAN_CONFIRMATION: no. The owner approved Q1-Q20 (2026-12-24) and the fifth job (2026-12-25).
 - The contract change of B3: `docs/fixtures/urls/routes.json` pins the lit job of each route, and the
   nine `#/homebrew...` rows light `homebrew` in place of `lists`. The account API reserves one more
@@ -51,6 +55,7 @@ batches. It holds no production code. Items keep the report's numbers.
 | B1 Defects, Back, continuity and copy | 1-10, P3 set | Q1-Q6, Q20 | first | done |
 | B2 Foundation, navigation, record and docks | 11, 12, 13, 16, 17, 19, 23, 20 (tokens, face, record) | Q7-Q13 | second | done |
 | B3 Roll, lists, tables and the standards | 14, 15, 18, 21, 22, 20 (roll, rows), the fifth job | Q14-Q19 | third | built, in review |
+| B5 The owner's choices of the second review | P1-P18 | O9, O10 | with B4 | implement-ready |
 
 ## Current state and objective
 
@@ -946,6 +951,337 @@ one more remediation cycle and release (0.75-1 h) if it finds a defect. No `chec
   and case 128 then stay until B4. Case 154, acceptance 18 and 19, the pane and walk states, decision 7,
   The Detail Pane Rule and the walk and pane part of acceptance 3 (with their sizes in case 153) and 25
   move to B4 too. Steps 17-19 stay in B3.
+
+## B5 - The owner's choices of the second review (implement-ready)
+
+### Objective
+
+Ship P1-P18 of `mocks/second-review.html` (owner, 2026-12-30: "yes to all including P18"). P19 is
+"keep as is". Where the page differs from a report, the page wins. One batch, one implementer pass, one
+commit. The one split, B4 against B5, is "no choice" against "the owner's choice"; the two ship in one
+release after one review of both.
+
+### Start condition and what B5 builds on
+
+Start after B4 is committed. Read each file in its committed form; B4 has no section here (`reviews.md`,
+rows "fixed B4" and "accepted B4").
+
+| B4 item | B5 builds on it |
+|---|---|
+| O5 / S4-1, S4-2: the job signed out, the plate's lead | P6, P10 (the header links), P11 |
+| S4-3: `/homebrew` searches as the tables do, `emptySearch` | P8 |
+| S4-11: the placeholder «Найти предмет» | P9a |
+| S3-7: `Empty` breaks a long word | P8, P13 |
+| S3-3: the 340 px rule of `RecordCard` names the buttons only | P9b copies that form |
+| S2-3: the sticky media block of `TablesPage` | P9i, P17 |
+| S2-7, S2-8: `selFocus.ts` (`restAfter`, `barRest`) | P5, P15, P18 |
+| S3-2: the refusal line inside `.ebar` | P2, P9e, P10 (same file) |
+| S4-10, S4-15: the `dict.ts` edits | P12 |
+
+### Scope
+
+In: P1-P18. Out: P19; S1-8 (the grid switch takes about 1 s; it is not on the page, so it gets a DEBT
+entry, step 19); a «В список» for the owner's ticks (S4-17); a new string, route, id, stored key,
+migration or API change.
+
+### Files
+
+| File (in `app/src/`) | Items |
+|---|---|
+| `components/RequestsPanel.svelte`, `lib/requests.ts` | P1 |
+| `components/Seg.svelte`, `HomebrewEditor.svelte` | P2, P3, P9e, P9g, P10 |
+| `components/RecordCard.svelte`, `RecordPane.svelte` | P4 |
+| `components/ListPage.svelte` | P5, P8, P9f, P10, P14, P15, P16, P18 |
+| `components/TableNav.svelte`, `TablesPage.svelte` | P6, P9i, P17 |
+| `components/Shell.svelte` | P7 |
+| `components/Empty.svelte`, `SharedListPage.svelte`, `ListsPage.svelte`, `HomebrewPage.svelte`, `HomebrewSources.svelte`, `HomebrewCards.svelte` | P8, P9a, P10, P11, P13 |
+| `components/ListFind.svelte`, `RollResult.svelte`, `NameField.svelte`, `AccountPage.svelte` | P9b, P9c, P9d, P9i |
+| `components/PickRow.svelte` | P9h, P12, P16 |
+| `components/TabBar.svelte` | P10 |
+| `state/app.svelte.ts` | P11 |
+| `components/ListRows.svelte`, `AddToList.svelte`, `lib/dict.ts` | P12 |
+| `lib/icons.ts` | P16 |
+| `tools/bundle-budget.mjs`, `.claude/README.md` ("The configured bundle budget") | step 19 |
+| tests of each touched file, `tests/app/{states,inventory,sweep,typo}.js`, `snapshots/*`, `tests/e2e/flows.mjs` | step 20 |
+| `docs/specs/{FEATURES,DEBT,COVERAGE,META}.md`, `DESIGN.md`, `docs/decisions/`, `docs/DECISIONS.md` | step 21 |
+
+### Steps
+
+Put each new CSS rule after the rules that it overrides.
+
+1. **P1, the price of a short request.** `RequestsPanel`: the price cell is `-` when `took` is 0 (not in
+   the list, or no stock), else «без цены» for a null price, else `priceText(l.price * took, ...)`. Give
+   `requestTotal` the lines as `{ ...l, qty: Math.min(l.qty, stockOf(l.item) ?? 0) }`. `requestTotal`
+   skips a line with `qty` 0, also in `unpriced`. The stored line and the price of the send do not change.
+
+2. **P2, the trait and the range as grids.** `Seg` gets `grid?: boolean` (`class:grid`). The `choice`
+   snippet of `HomebrewEditor` passes `grid={options.length > 4}` (trait 8, range 5, both sets). Change
+   `.hbform :global(.seg)` to `.hbform :global(.seg:not(.grid))`.
+   - Box form: `display: grid; gap: 8px; width: 100%; padding: 0; border: 0; background: none;
+     border-radius: 0`; each button `justify-content: center; min-height: max(40px, var(--thumb));
+     padding: 4px 2px; gap: 3px; letter-spacing: 0; line-height: 1.2; border: 1px solid var(--line);
+     border-radius: var(--r-sm)`.
+   - `@media (max-width: 600px), (min-width: 800px) and (max-width: 999px)`: each `.seg.grid` takes the box
+     form, 2 columns `minmax(0, 1fr)`, `max-width: 360px`; an odd last button spans both.
+   - `@media (min-width: 601px) and (max-width: 799px), (min-width: 1000px)`: `.seg.grid:has(> button:nth-child(7))`
+     (the trait) takes the box form, 4 columns, `max-width: 720px`. The range keeps its track there.
+     From 800 to 999 px the form is 392 px wide, so both take 2 columns.
+
+3. **P3, one row for the language and the tier.** `Seg`, `@media (max-width: 600px)`:
+   - selector `:global(:is(form, .cardform)) .seg:not(.grid, :has(> button:nth-child(3):last-child), :has(> button:nth-child(6)))`:
+     `flex-wrap: nowrap`; its buttons `padding-inline: 6px; gap: 3px; letter-spacing: 0; line-height: 1.2`.
+     Six options or more (a stored «Артефакт» or «Проклятый» tier) keep the wrap.
+   - the three-part rule: `repeat(3, minmax(min-content, 1fr))` in place of `minmax(0, 1fr)` (S1-5).
+
+4. **P9g, three equal parts from 1000 px.** `Seg`, `@media (min-width: 1000px)`:
+   `:global(form .pairs) .seg:has(> button:nth-child(3):last-child)` takes `display: grid; width: 100%;
+   grid-template-columns: repeat(3, minmax(min-content, 1fr))`; its buttons as in the three-part phone rule.
+
+5. **P4, the pane's action row.** `RecordCard`, after `.card.dossier .cardpick`:
+   `.card.dossier.slim .cardpick:not(:has(:global(.saveprompt))) { position: sticky; bottom: -16px;
+   z-index: 1; padding: 8px 0 16px; margin-bottom: -16px; background: var(--surface) }`. An open sign-in
+   prompt ends the stick, so a tall block never covers the pane. Against a focus under the row (WCAG
+   2.4.11): `.rpane` gets `scroll-padding-bottom: 80px`, and the row's links and buttons
+   `scroll-margin-bottom: -80px`.
+
+6. **P5, P15, P16, P18: the owner's list.**
+   - P5: both bar controls read `t.hbRemoveMember` («Убрать» / "Remove") in place of `t.del`.
+   - P15: the label is `gmOnlyHide` while `tickedShown > 0 || !ticked.length`. The action does not change.
+   - P16: «Поделиться» draws `share`. `icons.ts` gets `edit` (Material Icons edit, Apache 2.0, size 15:
+     `M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z`);
+     both «Изменить» of `PickRow` draw it.
+   - P18: `pressPrint(ids = own.ids, qty = qtyById)`. The new «Печать» (icon `print`, `title`
+     `t.printHint`, off with no tick or while `app.printing`) stands after «Цены» and before «Скопировать
+     текст» in `actions`, and first in `more`. It passes `ticked` and
+     `Object.fromEntries(ticked.map((id) => [id, takenOf(id)]))`, as the shared page prints the taken
+     counts. The head «Печать» does not change.
+
+7. **P6, the group signed out.** `TableNav`: `g.id !== 'hb' || !!app.env.cloud`.
+
+8. **P17, no view switch over nothing.** `TablesPage`, narrow `PickerRow` only: draw `viewSwitch` while
+   `table !== 'homebrew' || rows.length`.
+
+9. **P11, no start-page pin where a sign-in is needed.** `app.pinOffered`: return false when
+   `this.env.cloud`, `this.user === null` and the canonical address is `#/lists` or starts with
+   `#/tables/homebrew`. An unread session (`undefined`) still offers it. `ListsPage` narrow head: draw the
+   `MoreMenu` while `signedIn || app.pinOffered()`.
+
+10. **P12, no sign-in notes.** `PickRow`: `second = toLists ? t.saveItemNoteList : ''`. Remove
+    `newNote` of `ListRows` (prop, markup, the `.lnt` CSS), its use in `AddToList`, and the keys
+    `needsSignIn` and `saveItemSignIn` in both languages. Each press still opens its prompt.
+
+11. **P7, large text in the header.** `Shell`: the media query that hides `.brand-txt i` becomes
+    `@media (max-width: 340px), (max-width: 21.25em)`. **The chosen condition:** an `em` of a media query
+    is the reader's text size, so 340 px at 16 px becomes 425 px at 125% and 510 px at 150%. At the
+    default size nothing changes. It also hides the word signed in, where it would fit; that is accepted.
+    A container query is rejected: its containment would move the fixed account menu. At 320 px EN and
+    150%, 5 px still do not fit (on the page; accepted). Comment the reason at the rule.
+
+12. **P8, one "nothing found".** `Empty.children` becomes optional.
+    - `HomebrewPage` items: the plate's one button is `variant="primary"`, normal size: «Сбросить фильтры»
+      while a filter is picked, else «Очистить поиск» (`t.clearSearch`), which empties `homebrew/items`
+      and focuses the search box.
+    - `ListPage` and `SharedListPage`: `glyph="kindItem"`; «Сбросить всё» primary, normal size.
+    - `/lists`, sources, sets and rule cards: `<Empty title={t.nothing} />`, no button.
+
+13. **P13, P14.**
+    - P13: `Empty`, `@media (max-height: 480px)`: `margin-top: 8px`.
+    - P14: in the wide head, wrap `.lnotes` and `.lprices` in `<div class="lfoot">` (only while
+      `!compactHead`). `.lfoot`: `grid-column: 1 / -1; grid-row: 3; display: flex; align-items: flex-start;
+      gap: 24px`; `.lfoot > .lnotes { flex: 1 }`, `.lfoot > .lprices { flex: none }`. The two `.wide >`
+      grid areas go. The mock's fixed 334 px is rejected: it fits the Russian price switch only.
+
+14. **P9a, P9i, at narrow widths.**
+    - `HomebrewPage`, `@media (max-width: 380px)` after its 760 px block, as `TablesPage`:
+      `.tools :global(.btn.sm), .tools :global(button.selmode) { padding: 0 5px }` and `.grow` at
+      `flex-basis: 112px; min-width: 112px`.
+    - P9i: `TablesPage` 380 px block: the search input `padding: 0 5px`. `ListFind`, `@media (max-width: 340px)`:
+      the same. If a placeholder is still cut at 320 px in RU, take 4 px on the two buttons of that row.
+
+15. **P9b-P9f.**
+    - `RollResult`, `@media (max-width: 340px)`: hide the first icon of `.resacts > .btn` and of
+      `.resacts > .seldrop > .btn`, `padding-inline: 8px`. Name the buttons, never `svg` under `.seldrop`
+      (S3-3). The "held" check goes with the icon there, as on the record dock; the name still says it.
+    - `NameField`, `@media (max-width: 600px)`: `.row :global(input) { flex-basis: 100% }`.
+    - `AccountPage`, `@media (max-width: 600px)`: `.confirm :global(.numrow > :first-child) { flex-basis: 100% }`.
+    - `HomebrewEditor`, `@media (max-width: 340px)`: `.hbform { margin-inline: -2px }`.
+    - `ListPage`, `@media (max-width: 440px)`: `.cfields { display: grid; grid-template-columns: repeat(2,
+      max-content) }`, `.cfields .lrow-grip { grid-column: 3; grid-row: 1 / span 2 }`, and the field
+      captions at `letter-spacing: 0.04em`.
+
+16. **P9h, «Печать» in «Ещё» on a tablet.** `PickRow`: the flag is `app.band !== 'wide'` (761-999 px joins
+    the phone). «Печать» and «Изменить» lead «Ещё», on the page and in the dialog. **Departure:** the page
+    says "to about 900 px"; 761-999 px is the site's own band (The Two Breakpoints Rule), and an own item
+    with «Изменить» still wraps above 900 px.
+
+17. **P10, the targets.**
+    - `ListPage`, `@media (pointer: coarse)`: `.lrow-ncell { width: 45px }`, and the «№» caption of `.lcap`
+      takes the same width.
+    - `TabBar`, `@media (min-width: 761px) and (pointer: coarse)`: `a { min-width: var(--thumb);
+      justify-content: center }`.
+    - `HomebrewEditor`: `.errlink { line-height: 24px }` (the named 24 px exception).
+    - On `(max-width: 600px), (pointer: coarse)`: the rule card link `.url` (`HomebrewCards`) and
+      «Открыть для правки» (`.ownline a`, `SharedListPage`) get `padding-block: 12px` with no line that
+      moves (`margin-block: -12px` where the link is a box).
+
+18. **Grep before the tests.** `git grep -nE "needsSignIn|saveItemSignIn|нужен вход|Сначала вход|Удалить \(" -- app tests docs/specs`.
+    Each «Удалить (N)» of the owner's list becomes «Убрать (N)»; `/lists` and «Хоумбрю» keep «Удалить».
+
+19. **Budget and debt.**
+    - About 0.6 kB of room stood before B4. The rule (`.claude/README.md`, "The configured bundle
+      budget"): a batch that passes a limit raises it in the same commit to the measured size rounded up
+      to the next whole kB (the tool compares the unrounded size); past a ceiling (first load 250, total
+      350 unconfigured and 390 configured, `data.js` 350) it stops and asks the owner. Limits before B4:
+      209/313 and 213/373, so no ceiling is near. Measure both builds; write `bundle-budget.mjs`, the
+      README table, `META.md` and the handoff.
+    - `DEBT.md`, next free id: the grid switch of `/tables/eq_weapon` takes 0.8-1.3 s at 4x CPU against
+      the 500 ms of `PRODUCT.md`; a first share of 24 rows is the untried fix.
+
+20. **Tests.**
+    - Component and unit tests, one assertion for each behavior: `requests.test.ts` (a line with `qty` 0),
+      `requestsPanel.test.ts` (100 in place of 180, the `-` cell), `app.test.ts` (`pinOffered`: signed
+      out, unread, signed in), `listPage.test.ts` (the print entries of the ticks with their taken counts,
+      «Убрать (N)», «Скрыть от игроков (0)», the reset button), `pickRow.test.ts` (the `mid` band; no
+      sign-in line), `homebrewPage.test.ts` (both reset buttons and the focus), `homebrewEditor.test.ts`
+      (the trait and range groups have `grid`), the tests of `TableNav`, `TablesPage`, `ListsPage` and the
+      add menu. Each touched component test ends with `expectNoA11yViolations`; axe covers the grid and
+      the bar's «Ещё» with «Печать».
+    - `tests/app/states.js`: extend 151 (the position field and the EN header links at 768 on touch, the
+      24 px links), 154 (the pane's four controls stay inside the pane at 1440x789 before a scroll, with a
+      weapon that has a tier ladder), 157 (the empty list at 640x360 with touch). New, at the next free
+      numbers after B4's last: (a) the wraps: each row of acceptance 2, 3 and 9, RU and EN; (b) large
+      text: CDP `Page.setFontSizes` (standard 24), signed out, `#/roll/std` at 360 and 390, RU and EN.
+      A root style does not move a media query, so `app/typo`'s `LARGE_TEXT` cannot see P7.
+    - `inventory.js`: a state for each plate of step 12 that has none, and for the record page at 768;
+      correct each `why` with an old word. `flows.mjs`: the words of step 18.
+
+21. **Specs and decision, in the same commit.**
+    - `FEATURES.md`: "Tables and search" (the group at all times, the switch), "Lists" (Убрать, «Печать»
+      of the ticks, the label with no tick, the share icon, the plates), "Account and browser lists" (the
+      price and «Итого» of what is taken; no «нужен вход»), "Records" (the pane's row, `Ещё` to 999 px, no
+      sign-in line), "Homebrew" (the plates, the grids, one row), "Chrome" (the pin, the brand line),
+      rule 20 («Очистить поиск»).
+    - `DESIGN.md`: "Segmented control", "The Phone-First Rule" (the 24 px editor links), "The Same Label
+      Rule" (the roll result's icons up to 340 px), "The Dossier Rule", "The Detail Pane Rule", "Empty
+      state", "Selection bar", "Navigation" (the brand line by text size).
+    - `COVERAGE.md`: the cases.
+    - `docs/decisions/`, one file: "A signed-out reader sees the Homebrew group, and no control announces
+      a sign-in" (P6, P11, P12). It supersedes in part 2026-09-30, "Homebrew is first-class in the catalog
+      pages" (the chip signed in only); write both pointers, then `node tools/decisions.js`. Rejected: the
+      group hidden signed out; one note text on each control; a pin that opens a sign-in at each launch.
+
+22. `npm run screens` once on the final tree; commit a changed picture.
+
+### Standing checks
+
+**Scale**
+
+| State | What the screen shows | Proof |
+|---|---|---|
+| request: enough stock; short; item gone; all lines gone | asked sum; taken sum; `-`; no «Итого» | `requestsPanel.test.ts` |
+| owner's list: 0, 1, 100 ticks; over 180 cards | «Печать» off; a set of the ticks; the cap toast | `listPage.test.ts`; the cap is `app.test.ts` |
+| owner's bar, 360 px and 1180 px | one row, «Печать» in «Ещё»; up to two lines, nothing cut | 129, golden |
+| editor: trait 8, range 5, tier 5, a stored 6th tier | grids; one row; the 6th wraps | case (a), golden |
+| longest labels («Характеристика Заклинателя», «Без ранга», EN and RU) | two lines in the box, nothing cut, 320 px | case (a) |
+| lists, sources, sets, cards, items: none found, long query | the plate; the word breaks inside it | golden, `unchanged` for empty and one |
+| no own item, signed out or in | no view switch at any width | component test |
+| pane at 1440x789, weapon with a ladder; prompt open | row at the pane's bottom; no stick with a prompt | 154 |
+| header at 100%, 125%, 150%; 320-412 px | no sideways scroll (EN 320 at 150%: 5 px, accepted) | case (b) |
+| record page 360, 761, 899, 999, 1000 px | one row of actions | case (a) |
+
+Order of rows: unchanged. Primary action: unchanged on each page. Fold heights: the editor grows by up
+to 70 px on a phone (on the page); `/homebrew` at 320 px starts 50 px higher; the owner's list at 1000 px
+19 px higher. Sticky regions: the pane's row, inside the pane only. No popup changes its height.
+
+**Error scenarios**
+
+| Scenario | Behavior |
+|---|---|
+| Loading, failed read | unchanged; the view switch of the own table appears with the first item |
+| «Печать» of ticks fails, offline or at the set limit | today's toast; the ticks stay |
+| Own items not read at the press | today's `hbNotReady` |
+| Another tab removes a ticked entry, or lowers the stock | it leaves the ticks; the printed count and the request's price follow |
+| A requested item leaves the list | `-`, outside the total; accept and decline do not change |
+| Signed out with `#/lists` pinned | the app opens at the sign-in; another start page replaces the pin (on the page) |
+| Session unread | the pin is offered, as now |
+| Stale tab, revert | nothing new is stored; old words only |
+
+**Consistency**: one verb «Убрать» for a removal with undo (rows and bar), «Удалить» for a delete (rule
+10); one "nothing found" shape, short pages with the title only; «Печать» before «Скопировать текст» in
+each bar (the mock of P18 has the other order; the sibling order wins); `share` for «Поделиться» and
+`link` for a copy; rule 20 for the two new presses (a print goes to `#main`, «Очистить поиск» to the
+box). Departures: the owner's bar has no «В список» (S4-17); the range is a track from 601 px and the
+trait a grid; the two links named «Хоумбрю» stay (P19).
+
+**RU/EN parity**: no new string. Reused: `hbRemoveMember`, `clearSearch`, `resetAll`, `resetFilters`,
+`print`, `gmOnlyHide`, `nothing`. Removed in both: `needsSignIn`, `saveItemSignIn`.
+
+### Acceptance
+
+1. P1: 9 asked of 5 in stock at 20 gold reads «Возьмут 5», 100 in the row and in «Итого»; a gone item
+   reads `-` and is not in «без цены».
+2. P2, P3, P9g: in the editor at 320, 360, 390 and 412 px, RU and EN, the trait and range are boxes in 2
+   columns, 44 px high or more, 8 px apart, no label cut; language, tier and «Вид» are one row each. At
+   1180 px the trait is 4 + 4, the range one row, «Хват» and «Тип урона» three equal parts. At 900 px both
+   grids have 2 columns.
+3. P9a-P9f, P9i: at the width that each names (320, 320, 390, 412, 320, EN 412, 320) no control stands
+   alone on a line, and both placeholders are whole at 320 px in RU.
+4. P4: at 1440x789 «В список» is inside the pane on arrival and takes a press; after a scroll of the pane
+   each line is readable; a Tab to a link never stops under the row.
+5. P5, P15, P18: the bar reads «Убрать (N)», «Скрыть от игроков (0)» with no tick, and «Печать» makes a
+   set of the ticked entries only, with their taken counts, at 360 and 1180 px.
+6. P6: signed out, the group «Хоумбрю» is in the tables' row and picker sheet, lit on its page.
+7. P17: with no own item, the own table draws no view switch on a phone or a desktop.
+8. P7: at 150% text, 360 and 390 px, signed out, RU and EN: no sideways scroll, «Войти» whole, the header
+   one row. At the default size the word «Daggerheart» shows from 341 px, as before.
+9. P9h: at 761, 899 and 999 px «Печать» and «Изменить» are in «Ещё» and the actions are one row; at
+   1000 px they are buttons.
+10. P8: each of the seven plates has the title «Ничего не найдено»; the search-page three have the glyph
+    and a gold button; «Очистить поиск» empties the own search and keeps the focus on its box.
+11. P10: on touch the position field is 44 px wide or more, the EN «Roll» and «Lists» too (761-899 px);
+    each editor problem link is 24 px high or more; the two other links have a 44 px press area and no
+    line moves.
+12. P11, P12: signed out, `#/lists` draws no «Ещё», `#/tables/homebrew` offers no pin, and no control
+    says that it needs a sign-in; each press still opens its prompt. Signed in, both pins are back.
+13. P13: at 640x360 on touch the empty list's button ends above the job bar.
+14. P14: at 1000x720 the rows of the owner's list start 19 px higher (303 or less), and the price switch
+    overlaps nothing in RU and EN at 1000 and 1139 px.
+15. P16: «Поделиться» of the owner's list draws the share icon; «Изменить» of an own item the pencil.
+16. Both builds are within their limits; a raised limit is in the four places of step 19.
+17. The DEBT entry, the decision file with both pointers, the index and the spec lines of step 21 exist.
+
+### Verification (one heavy command at a time)
+
+1. `VITEST_MAX_WORKERS=4 npx vitest run <the tests of the touched files>`, then `npm run typecheck`.
+2. `npm run build:test`, then one call at a time: `node tests/app/states.js "--only=<n> ("` for 83, 105,
+   129, 151, 152, 153, 154, 157 and the two new cases; `node tests/run-all.js app/contracts`;
+   `node tests/run-all.js app/typo`.
+3. `VITEST_MAX_WORKERS=4 rtk npm run check:fast` (Bash timeout 600000); `npm run build`, `npm run budget`,
+   then the configured budget line.
+4. Commit, push. The first CI run is red where goldens moved. Take them from it, sort the diff by item
+   (P1, P5, P6, P8, P11, P12, P15, P17, P18, the `mid` record page); a line with no item is a finding.
+5. `npm run screens`, `check:fast`, the second push, a green CI run. One review reads B4 and B5.
+
+No `check:db`: nothing under `supabase/` or `tests/db/`. Gate cost: two `check:fast`, one test build,
+about ten local cases, two CI runs, one screens run, one review: 1.5-2.5 h, plus 0.75 h for a remediation.
+
+### Risks and do-nots
+
+- Do not set `container-type` on an ancestor of the header menu (step 11).
+- Do not hide `svg` under `.seldrop` or `.morewrap` as a whole: the open menu loses its marks (S3-3).
+- `.seg.grid` and `.hbform :global(.seg)` must not fight: keep the `:not(.grid)` of step 2.
+- Check the sign-in prompts in the pane (P4) and in the dock: one at a time, as now.
+- Do not move «Печать» of the lists' or sets' heads; only `PickRow` and the owner's bar change.
+- The ticks of the owner's list are page memory: a Back from the print page finds none. Accepted; the
+  head «Печать» leaves the page too.
+- Do not touch `issues/homebrew-links/` or add `mocks/` to git.
+
+### Defaults taken while the owner is away (log them in chat)
+
+The P7 condition (step 11); 761-999 px for P9h (step 16); P18 prints the taken counts, «Печать» before
+«Скопировать текст»; a request line with nothing taken reads `-`; the range keeps its track from 601 px
+except 800-999 px; the pin rule keeps the pin while the session is unread; the grip takes a third column
+in P9f; a wrapper in place of the mock's margin for P14; S1-8 goes to `DEBT.md`.
 
 ## Items not planned
 

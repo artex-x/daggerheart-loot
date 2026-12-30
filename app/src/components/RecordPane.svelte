@@ -105,6 +105,8 @@
         var(--selbar-h, 0px) - 16px
     );
     overflow: auto;
+    /* A focus stops above the sticky action row (WCAG 2.4.11). */
+    scroll-padding-bottom: 80px;
     padding: 14px 16px 16px;
     background: var(--surface);
     border: 1px solid var(--line);

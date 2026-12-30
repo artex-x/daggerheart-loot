@@ -180,7 +180,7 @@ const NAME = {
     /* Exact, not the default fuzzy match: the action row's own delete-list
        button is named exactly "Удалить", and `d.click()` prefers an exact
        match at every index - the plain name would delete the list instead. */
-    delOne: 'Удалить (1)',
+    delOne: 'Убрать (1)',
     clearPriceOne: 'Убрать цену (1)',
     applyPrices: 'Проставить эти цены',
     discount: 'Сделать скидку',
@@ -218,7 +218,7 @@ const NAME = {
     printHint: 'Lay these out for printing: nine to an A4 sheet',
     printLink: 'Link to this set',
     prices: 'Prices',
-    delOne: 'Delete (1)',
+    delOne: 'Remove (1)',
     clearPriceOne: 'Clear price (1)',
     applyPrices: 'Set these prices',
     discount: 'Discount',
@@ -588,6 +588,12 @@ const STATES = [
   { id: '#/i/ci1', route: '#/i/ci1', why: 'a loot record' },
   { id: '#/i/q1', route: '#/i/q1', why: 'an equipment record: the stat pairs, the ladder' },
   {
+    id: '#/i/q1 ~ mid band',
+    route: '#/i/q1',
+    width: 768,
+    why: 'from 761 to 999 px: the four controls with «Печать» in «Ещё», the picture beside the text'
+  },
+  {
     id: '#/i/ci1 ~ dock',
     route: '#/i/ci1',
     width: 360,
@@ -612,7 +618,7 @@ const STATES = [
   {
     id: '#/i/ci1 ~ actions menu',
     route: '#/i/ci1',
-    why: '«Ещё» open signed out: the four copies, then «Сохранить себе» with the second line «Сначала вход в аккаунт»',
+    why: '«Ещё» open signed out: the four copies, then «Сохранить себе» with no second line',
     enter: (d) => d.openMore(),
     again: (d) => d.openMore()
   },
@@ -1559,7 +1565,7 @@ const STATES = [
   {
     id: '#/i/ci1 ~ list menu',
     route: '#/i/ci1',
-    why: 'signed out, «В список» open: the heading, «Новый список» and «нужен вход» under it',
+    why: 'signed out, «В список» open: the heading and «Новый список» with no note',
     enter: async (d) => {
       await d.click('В список');
     }
@@ -2620,7 +2626,7 @@ const STATES = [
     id: SHOP + ' ~ gm only ticked as gm1',
     route: SHOP,
     as: 'gm1',
-    why: 'one GM-only row and one shown row ticked: «Скрыть от игроков (2)» before «Удалить (2)» in the bar',
+    why: 'one GM-only row and one shown row ticked: «Скрыть от игроков (2)» before «Убрать (2)» in the bar',
     enter: async (d) => {
       await d.openMore(ROW_MORE('Брошюра по Истории Искусства'));
       await d.click('Скрыть от игроков');
@@ -2836,7 +2842,7 @@ const STATES = [
     id: LIST_A + ' ~ a row ticked as gm4',
     route: '#/lists',
     as: 'gm4',
-    why: 'the bar on, the select-all box mixed and named "Выбрать все", "Выбрана 1 позиция", row 1 in the selected gold style, Цены with its caret, Скопировать, Удалить (1) - at 375 the 640px override drops the three to their own full-width block, Удалить (1) wrapping under the other two; no total, row 1 has no price',
+    why: 'the bar on, the select-all box mixed and named "Выбрать все", "Выбрана 1 позиция", row 1 in the selected gold style, Цены with its caret, Скопировать, Убрать (1) - at 375 the 640px override drops the three to their own full-width block, Убрать (1) wrapping under the other two; no total, row 1 has no price',
     enter: async (d) => {
       await onAccount(d, SEVEN_SPECS);
       await d.tick(ROW1_CI1);
@@ -2882,7 +2888,7 @@ const STATES = [
     id: LIST_A + ' ~ picked as gm4',
     route: '#/lists',
     as: 'gm4',
-    why: 'row 2 (x2, 750) ticked and taken at 1: the take line "Взять [1] из 2 = 7 мешков 5 горстей", "Выбрана 1 позиция" (pieces equal entries) and "Итого: 7 мешков 5 горстей", Цены, Скопировать, Удалить (1)',
+    why: 'row 2 (x2, 750) ticked and taken at 1: the take line "Взять [1] из 2 = 7 мешков 5 горстей", "Выбрана 1 позиция" (pieces equal entries) and "Итого: 7 мешков 5 горстей", Цены, Скопировать, Убрать (1)',
     enter: async (d) => {
       await onAccount(d, NOTED_SPECS);
       await d.tick(ROW2_CI2);
@@ -3121,7 +3127,7 @@ const STATES = [
     id: '#/s/gm-token-1 ~ compact',
     route: '#/s/gm-token-1',
     width: 360,
-    why: 'the GM link up to 760 px: «Заметка» and «Заметка мастера» on the lead line, the note marks on the noted rows'
+    why: 'the GM link up to 760 px: «Заметка» and «Только для мастера» on the lead line, the note marks on the noted rows'
   },
   {
     id: '#/s/gm-token-1 ~ compact, long notes',
@@ -3137,7 +3143,7 @@ const STATES = [
       });
       await d.settle();
       await d.click('Заметка');
-      await d.click('Заметка мастера');
+      await d.click('Только для мастера');
     }
   },
   {
@@ -3154,7 +3160,7 @@ const STATES = [
       });
       await d.settle();
       await d.click('Заметка');
-      await d.click('Заметка мастера');
+      await d.click('Только для мастера');
       await d.click('Показать полностью');
     }
   },
@@ -3171,7 +3177,7 @@ const STATES = [
       enter: async (d) => {
         await wideNotes(d, { list: { pub, gm } });
         if (pub) await d.click('Заметка');
-        if (gm) await d.click('Заметка мастера');
+        if (gm) await d.click('Только для мастера');
       }
     },
     {
@@ -4425,6 +4431,17 @@ const STATES = [
     }
   },
   {
+    id: '#/homebrew/sources ~ no match as gm1',
+    route: '#/homebrew/sources',
+    as: 'gm1',
+    items: 66,
+    sources: 14,
+    why: 'a source search with no match: the plate «Ничего не найдено» alone, the count kept',
+    enter: async (d) => {
+      await d.type('Найти источник', 'яяяя');
+    }
+  },
+  {
     id: '#/homebrew/sources ~ section fold as gm1',
     route: '#/homebrew/sources',
     as: 'gm1',
@@ -4614,7 +4631,7 @@ const STATES = [
     id: '#/homebrew/new as gm1',
     route: '#/homebrew/new',
     as: 'gm1',
-    why: 'a new item: the way back and «Новый предмет» on one row, the groups «Предмет» («Вид» on «Предмет», «Название», «Описание», «Картинка», «Ранг» on «Без ранга» then 1-4, the optional ones marked) and «Где лежит» («Источник» on «Хоумбрю» with its caption), «Связи», «Сохранить», the preview card'
+    why: 'a new item: the way back and «Новый предмет» on one row, the groups «Предмет» («Тип» on «Предмет», «Название», «Описание», «Картинка», «Ранг» on «Без ранга» then 1-4, the optional ones marked) and «Где лежит» («Источник» on «Хоумбрю» with its caption), «Связи», «Сохранить», the preview card'
   },
   {
     id: '#/homebrew/new ~ picture refused as gm1',
@@ -4930,6 +4947,16 @@ const STATES = [
     route: '#/search',
     as: 'gm1',
     why: '«топор» typed: the axe ranked with the 13 catalog matches; the intro ends «И 4 ваших предмета.»; «Все» and the three kinds in the kind row and the switch «Свои предметы» on after them',
+    enter: async (d) => {
+      await d.type('Поиск по названию или описанию...', 'топор');
+    }
+  },
+  {
+    id: '#/search ~ own items read failed as gm1',
+    route: '#/search',
+    as: 'gm1',
+    hold: 'own:fail',
+    why: '«топор» typed and the own items did not load: the alert and «Повторить» over the catalog matches',
     enter: async (d) => {
       await d.type('Поиск по названию или описанию...', 'топор');
     }

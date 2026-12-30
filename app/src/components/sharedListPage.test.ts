@@ -169,7 +169,7 @@ const rowCheckboxes = (): HTMLElement[] =>
 
 /** Opens the list notes of the lead line, closed on arrival. */
 async function openNotes(): Promise<void> {
-  for (const name of ['Заметка', 'Заметка мастера', 'Note', "GM's note"]) {
+  for (const name of ['Заметка', 'Только для мастера', 'Note', 'GM only']) {
     const b = screen.queryByRole('button', { name });
     if (b) await userEvent.click(b);
   }
@@ -214,16 +214,16 @@ describe('heading and sub', () => {
     const { container } = await openShared(NOTED_GM, 'Тайник');
 
     const sub = container.querySelector('.page-sub');
-    expect(sub).toHaveTextContent(/^2 позиции · Обновлено .+ · Заметка · Заметка мастера$/);
+    expect(sub).toHaveTextContent(/^2 позиции · Обновлено .+ · Заметка · Только для мастера$/);
     /* Both note toggles are the meta-line toggle of the owner's page: a chevron, an open state. */
-    for (const name of ['Заметка', 'Заметка мастера']) {
+    for (const name of ['Заметка', 'Только для мастера']) {
       const toggle = screen.getByRole('button', { name });
       expect(toggle).toHaveAttribute('aria-expanded', 'false');
       expect(toggle).toHaveClass('metat');
       expect(toggle.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
     }
-    await userEvent.click(screen.getByRole('button', { name: 'Заметка мастера' }));
-    expect(screen.getByRole('button', { name: 'Заметка мастера' })).toHaveAttribute(
+    await userEvent.click(screen.getByRole('button', { name: 'Только для мастера' }));
+    expect(screen.getByRole('button', { name: 'Только для мастера' })).toHaveAttribute(
       'aria-expanded',
       'true'
     );
@@ -1234,7 +1234,7 @@ describe('English', () => {
     await userEvent.click(screen.getByRole('button', { name: 'EN' }));
 
     expect(document.querySelector('.page-sub')).toHaveTextContent(
-      /^2 items · Updated .+ · Note · GM's note$/
+      /^2 items · Updated .+ · Note · GM only$/
     );
     await openNotes();
     /* The list note and ci1's own entry note both carry the label. */
@@ -1356,6 +1356,10 @@ describe('a purchase request', () => {
     expect(ticked()).toBe(1);
     expect(notify()).not.toBeInTheDocument();
     expect(within(bar()).getByRole('button', { name: 'Запрос отправлен' })).toBeDisabled();
+    /* The pressed button turned off: the focus moves to «Все». */
+    await waitFor(() => {
+      expect(bar().querySelector('.selall input')).toHaveFocus();
+    });
     expect(cloud.decide(uuid(5000), 'declined')).toBe(true);
     await expectNoA11yViolations(container);
     cleanup();

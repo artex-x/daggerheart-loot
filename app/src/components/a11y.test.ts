@@ -339,7 +339,7 @@ const STATES: {
     cloud: () => fakeCloud(SEED),
     enter: async () => {
       await userEvent.click(await screen.findByRole('button', { name: 'Заметка' }));
-      await userEvent.click(screen.getByRole('button', { name: 'Заметка мастера' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Только для мастера' }));
       await screen.findByText('Кузнец торгуется, если назвать имя его брата.');
     }
   },

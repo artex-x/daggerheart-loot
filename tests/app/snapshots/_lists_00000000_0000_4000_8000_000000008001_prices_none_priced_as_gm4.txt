@@ -70,7 +70,7 @@ daggerheart.com
 Снять выделение
 Списки
 Таблицы
-Удалить (1)
+Убрать (1)
 Условия использования
 Установить как приложение
 Факел Алистера
@@ -107,7 +107,6 @@ Charging Quiver
 Clear selection
 Close
 Copy text
-Delete (1)
 EN
 Hide from players (1)
 Homebrew
@@ -153,6 +152,7 @@ Qty: Piper Whistle
 Qty: Premium Bedroll
 Qty: Speaking Orbs
 RU
+Remove (1)
 Roll
 Roll on this list
 Search

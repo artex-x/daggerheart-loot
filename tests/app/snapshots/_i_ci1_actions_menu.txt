@@ -1,6 +1,6 @@
 # #/i/ci1 ~ actions menu
 # route: #/i/ci1
-# why: «Ещё» open signed out: the four copies, then «Сохранить себе» with the second line «Сначала вход в аккаунт»
+# why: «Ещё» open signed out: the four copies, then «Сохранить себе» with no second line
 
 ## ru :: tree
 RootWebArea "Первоклассный Спальный Мешок - Генератор лута Daggerheart" [url=/i/ci1?v=<v>]
@@ -17,6 +17,7 @@ RootWebArea "Первоклассный Спальный Мешок - Генер
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     StaticText "ПРЕДМЕТ"
     heading "Первоклассный Спальный Мешок" [level=1]
@@ -32,7 +33,7 @@ RootWebArea "Первоклассный Спальный Мешок - Генер
       menuitem "Скопировать название"
       menuitem "Скопировать изображение"
       menuitem "Скопировать ссылку"
-      menuitem "Сохранить себе" [description=Сначала вход в аккаунт]
+      menuitem "Сохранить себе"
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -68,6 +69,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 показать в таблице
 
 ## en :: tree
@@ -85,6 +87,7 @@ RootWebArea "Premium Bedroll - Daggerheart Loot Generator" [url=/i/en/ci1?v=<v>]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     StaticText "ITEM"
     heading "Premium Bedroll" [level=1]
@@ -100,7 +103,7 @@ RootWebArea "Premium Bedroll - Daggerheart Loot Generator" [url=/i/en/ci1?v=<v>]
       menuitem "Copy name"
       menuitem "Copy image"
       menuitem "Copy link"
-      menuitem "Save to Homebrew" [description=Signs you in first]
+      menuitem "Save to Homebrew"
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -120,6 +123,7 @@ Copy link
 Copy name
 Copy text
 EN
+Homebrew
 Install as an app
 Lists
 LootDaggerheart

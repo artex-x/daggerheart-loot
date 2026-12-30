@@ -1095,7 +1095,7 @@ describe('the link', () => {
     render(App, { env: await atSet('ci1', { clipboard: clip }) });
     await opened();
     await userEvent.click(screen.getByRole('button', { name: 'Ссылка на набор' }));
-    expect(screen.getByText('Не удалось скопировать')).toBeInTheDocument();
+    expect(screen.getByText('Не получилось скопировать')).toBeInTheDocument();
   });
 });
 

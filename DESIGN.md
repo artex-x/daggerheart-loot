@@ -544,8 +544,9 @@ the line reads «Строка 1», after it «Бросок N», so a shown row n
 dice stand under the caption «Бросить», each with its die, the count, which is the largest,
 and the rarity: 3 + 2 up to 760px, one row of five to 999px, two columns of 64px in the pane.
 The roller has one gold primary at most, and a die draws a gold border and no fill (The Seal
-Rule). A roll of two is two tall faces in a results column of at least 641px; a lone result
-there is the row face with a 300px picture, at most 760px wide; otherwise the row face, so a
+Rule). A roll of two is two tall faces in a results column of at least 641px, each in the
+middle of its half; a lone result there fills the column as the row face with a 300px picture,
+a text of at most 70 characters and «В список» at its own width; otherwise the row face, so a
 four-result roll shows every name in the first screen at 1180x720.
 
 **The Search Head Rule.** `/search` takes the list head of the catalog with one
@@ -553,8 +554,8 @@ difference: up to 760px no picker fills the head row, so the `h1` «Поиск»
 visible with «Ещё» (the pin, its one item) on its row. The search row follows on one
 line: the box, «Фильтры», «Выбрать» last. From 761px the page head with the lead and
 «Ещё», then the search row and a row of kind chips that ends in the count
-line, so a picked kind adds no line above the first result. The start plate is as wide as
-the box, at most 720px.
+line, so a picked kind adds no line above the first result. The start plate has the content
+width, as the «Ничего не найдено» plate does (The Field Measure Rule).
 
 **The Dossier Rule.** A record page and the record dialog are one dossier: the
 picture beside the text from 560px (40% of the width, square), and 4:3 above it below, at most
@@ -563,17 +564,20 @@ name is drawn once. Up to 760px, and at each width in a window of 480px of heigh
 the dialog is a sheet at the bottom and the action
 row of the page and of the dialog is one dock: a row on the Vault Wall ground under a Seam
 line that sticks to the bottom of the window or the sheet at every height, with «В список»,
-«Поделиться» and «Ещё»; up to 760px «Печать» and «Изменить» lead «Ещё» there. On a table
+«Поделиться» and «Ещё»; up to 999px «Печать» and «Изменить» lead «Ещё», on the page and in
+the dialog. In the detail pane the action row sticks to the pane's bottom, except while a
+sign-in prompt is open in it. On a table
 and on the search the dialog and the pane step to the previous and the next row (The Detail
 Pane Rule). Equipment stats are
 labeled pairs between two Seam lines, the damage first and largest. From 1440px the editor's preview is a
 dossier too, with three controls («В список», «Скопировать ссылку», «Поделиться») under
 its link state line. «В список», «Поделиться», «Печать» and
 «Ещё» are the same four labeled controls on every record surface;
-«Изменить» joins for the author; only their place changes up to 760px. Two exceptions. The editor's preview holds its three
+«Изменить» joins for the author; only their place changes up to 999px. Two exceptions. The editor's preview holds its three
 controls at every width. A roll result holds three controls in the foot of its card, no
 «Печать», and a plain «В список», because the page's gold primary is the roll; «Поделиться»
-and «Ещё» there are text alone, and up to 760px «Поделиться» leads «Ещё»; on «Вся
+and «Ещё» there are text alone, «В список» and «Перебросить» drop their icons at 359px and
+below, and up to 760px «Поделиться» leads «Ещё»; on «Вся
 база» the three are «Перебросить», «В список» and «Ещё», which holds «Поделиться» first,
 because a reroll of one card is the per-card action of a draw. The
 copies and «Сохранить себе» live in «Ещё», a `Menu` that opens by the window's room in the
@@ -623,7 +627,7 @@ header's controls carry a negative `scroll-margin-top` that cancels the page's `
 
 **The Same Label Rule.** A label does not change with the width, and a control
 is never only an icon where its label fits: the five jobs keep their labels at
-320px and drop their icons, not their labels, from 761px to 899px, the record dock drops its icons, not its labels, at 340px and below, as the picker row's primary does, «Сохранить в мои списки» / "Save to my lists" on a players' link drops its icon at 400px and below, the signed-out account control keeps «Войти» / "Sign in" at every width,
+320px and drop their icons, not their labels, from 761px to 899px, the record dock drops its icons, not its labels, at 340px and below, a roll result's foot at 359px and below, as the picker row's primary does, «Сохранить в мои списки» / "Save to my lists" on a players' link drops its icon at 400px and below, the signed-out account control keeps «Войти» / "Sign in" at every width,
 the editor's phone bar draws its copy button as an icon, named «Скопировать ссылку»,
 beside the link state line, where the label does not fit at 320px; and the
 help is a labeled button («Справка» / "Help"; the catalog's help is named for its
@@ -643,7 +647,7 @@ bar fixed to the window's bottom. Named exceptions, measured 2026-12-30: `/roll/
 that says what to do; with a 120-character list
 name, which takes three lines at every width, it starts at 357px at 360x640, at 312px at
 1180x720 (owner accepted the cost) and at 339px at 640x360, under the job bar's top edge; a GM link, which
-says «Ссылка мастера» under the name, starts at 316px at 360x640 and at 300px at 1180x720;
+says «Ссылка для мастера» under the name, starts at 316px at 360x640 and at 300px at 1180x720;
 the owner's list with a 120-character name starts at 347px at 1180x720, because its
 full-width head shows the whole name on three lines; and
 the owner's list with its folded requests strip and its search row
@@ -680,6 +684,7 @@ From 601px a text control (a bare button, a footer link, the license summary) ta
 24px padded box and gives the growth back, so no line moves. The fold «и ещё N» of a
 relation line is the exception: from 601px it keeps the line's height, as the line's links
 do, because a 24px box there comes closer than 2px to a badge on the line above ("Badges").
+A problem's link in the editor's summary is 24px tall at every width.
 Owner, 2026-12-24; sources: Android adaptive app quality, Tier 2 (Touch_Targets), and
 Apple's Human Interface Guidelines, Accessibility. `tests/app/sweep.js` and
 `tests/app/states.js` cases 109 and 151 hit-test it.
@@ -799,6 +804,11 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   picks one value, the last pick off returns to «Все». This is the model of every
   filter row, the catalog's and search's three kinds included.
 - **Hover:** border to Seal Gold, label to Chalk.
+- **A filter row in a column or a sheet:** the chips fill each line (`ChipRow fill`), labels
+  centered, so a lone chip is a full-width bar and no row is ragged; «и ещё N» keeps its width.
+  The filter column and sheet and the roll settings do it; the `/search` kinds row and the
+  navigation links do not (owner, 2026-12-30). The roll settings do not stretch from 761 to
+  999px, where one line holds two chips and each would read as a large button.
 - **Semantics:** a chip that navigates is an anchor carrying `aria-current`; a
   chip that toggles is a button carrying `aria-pressed`. Middle-click keeps
   working on the navigating kind.
@@ -833,6 +843,11 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   view.
 - Every button carries `aria-pressed`, including the ones whose original did
   not.
+- **A long choice:** five options or more in the editor draw, where they do not fit one row, as
+  a grid of bordered boxes with 8px gaps, not a track: two columns up to 600px and from 800 to
+  999px (an odd last box spans both), and for the trait four columns elsewhere. The range keeps
+  its track from 601px except from 800 to 999px.
+- **In a form up to 600px** two, four and five options hold one row; six or more wrap.
 
 ### Cards
 
@@ -914,7 +929,7 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 ### Navigation
 
 - **Jobs:** four real links, «Бросок» / "Roll", «Таблицы» / "Tables",
-  «Поиск» / "Search" and «Списки» / "Lists", and signed in a fifth, «Хоумбрю» / "Homebrew",
+  «Поиск» / "Search", «Списки» / "Lists" and «Хоумбрю» / "Homebrew",
   each with its icon before the label (the die, the
   table, the magnifier, the list, the wrench), at 14px weight 560 in Ash Violet with a 2px transparent bottom
   border. The lit job turns that border gold and the label Seal Gold Soft. Forced colors keep
@@ -943,7 +958,8 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   face and a keyhole cut through it, with a 35 per cent gold drop shadow -
   beside a two-line wordmark: «Лут» in Russian, «Loot» in English, over
   «DAGGERHEART». The wordmark follows the language in the header only; the tab
-  title and the manifest keep their names. At 340px and below «DAGGERHEART» is not drawn. The same mark is the favicon, the
+  title and the manifest keep their names. At 340px and below, or 21.25em (so a larger text
+  size hides it on a wider phone), «DAGGERHEART» is not drawn. The same mark is the favicon, the
   app icon and the share cards' mark (`docs/artwork.md`, "Icons").
 - **Account control:** 8px after the language switch, on the switch's own
   track - a person glyph and «Войти» signed out, a gold-soft initial in a
@@ -1004,6 +1020,8 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   page's one main action and «Ещё» with the rest, «Снять выделение» its last item. The total
   wraps and is never cut; under 360px it is the first, inert line of «Ещё», because the cell
   has no room for it. «Все» stands above the rows (`SelAll`), in the place of «Выбрать».
+  The owner's list bar holds «Печать» of the ticked entries, before «Скопировать текст», and
+  its removal reads «Убрать (N)», because an undo returns it.
   The main action is gold where it is the page's next step: «В список» on the tables,
   the search and own items, «Сообщить, что беру» on a players' link. «Цены» of the owner's
   list and «Скачать JSON» of `/lists` are plain.
@@ -1046,7 +1064,8 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 
 ### Forms
 
-- Up to 600px a choice of three options fills its row in three equal columns.
+- Up to 600px, and from 800 to 860px, a choice of three options fills its row in three equal
+  columns, as do the three-option choices of the equipment group from 1000px.
 - A field is `FormField`: its caption, the control, its error line. An optional
   field carries the muted word «необязательно» after the caption, outside the
   `<label>`; a required field carries no mark, and no legend explains marks.
@@ -1070,7 +1089,10 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   `--gap-plate` (16px) under the block above it on every page - twice a chip row's gap, so
   it reads as the next block. Beside the filter column the column and the plate share that
   top. The catalog adds the kind glyph in its art well (the only picture), the heading
-  «Ничего не найдено», one cause sentence and a primary reset while a filter is chosen. In a
+  «Ничего не найдено», one cause sentence and a primary reset while a filter is chosen. Every
+  nothing-found plate has that title; on the search page, the own items and both list pages it
+  has the glyph and a primary button, and the lists, sources, sets and rule cards draw the title
+  alone. In a
   window of 480px of height or less the glyph goes and the plate is tighter, so its button is
   in the first screen.
 - A search's start state: the glyph, a title («Что ищем?»), one sentence and example
@@ -1184,7 +1206,8 @@ rows are narrower beside the pane, which shows the whole text (The Detail Pane R
 
 **The Detail Pane Rule.** From 1440px, in a window over 480px of height, `/tables/*` and
 `/search` show the picked record in a pane at the right of the rows in place of the dialog:
-420px wide, sticky under the header, as tall as the window leaves, scrolling inside. Its head
+420px wide, sticky under the header, as tall as the window leaves, scrolling inside, with the
+record's action row stuck to its bottom. Its head
 holds «N из M», previous, next and «Открыть страницу»; its body is the dossier with the
 picture above the text, at most 200px tall. No record opens by itself, and before the first
 press the pane says what a press does. The address does not change, the pane is no layer for
@@ -1194,7 +1217,9 @@ dialog holds the same previous and next. The stats are one sentence at every wid
 `tests/app/states.js` case 154 measures it.
 
 **The Field Measure Rule.** A search box is at most 720px from 761px, and the controls of
-its row follow it on the same line; up to 760px it takes the row's free width. Source:
+its row follow it on the same line; up to 760px it takes the row's free width. The measure is
+for the box alone: a plate takes the content width, so two plates of one page have one width
+(owner, 2026-12-30). Source:
 Android adaptive app quality, Tier 2, UI_Secondary_Elements
 (https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/tier-2).
 

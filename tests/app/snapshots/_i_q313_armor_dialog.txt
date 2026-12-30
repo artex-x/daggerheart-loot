@@ -48,6 +48,7 @@ daggerheart.com
 Улучшенный Стеганый Доспех
 Условия использования
 Установить как приложение
+Хоумбрю
 показать в таблице
 
 ## en :: tree
@@ -78,6 +79,7 @@ Advanced Gambeson Armor
 Close
 EN
 Gambeson Armor
+Homebrew
 Improved Gambeson Armor
 Install as an app
 Legendary Gambeson Armor

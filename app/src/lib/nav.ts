@@ -1,4 +1,4 @@
-/* The navigation has five jobs, the last one after sign-in, and a mode row on the roll
+/* The navigation has five jobs and a mode row on the roll
  * sections (docs/specs/ROUTES.md, "Sections").
  * The sections and their addresses do not change; only what lights does.
  *

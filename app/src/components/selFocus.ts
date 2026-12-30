@@ -1,6 +1,7 @@
 /* Where the focus goes around the selection mode (docs/specs/FEATURES.md, rule 20). The
  * mode's controls sit in the page and in the bar, by the layout band, so each caller finds
  * them in the document. */
+import { tick } from 'svelte';
 
 const find = (selector: string): HTMLElement | null =>
   document.querySelector<HTMLElement>(selector);
@@ -21,3 +22,9 @@ export const barAdd = (): HTMLElement | null =>
 /** Returns the bar's control that stays while an action runs: «Все», or «Ещё» up to 760 px. */
 export const barRest = (): HTMLElement | null =>
   find('.selbarwrap .selall input, .selbarwrap .morewrap > .btn');
+
+/** Moves the focus to `barRest` when the pressed control `at` turned off or left. */
+export async function restAfter(at: Element | null): Promise<void> {
+  await tick();
+  if (at && (!at.isConnected || at.matches(':disabled'))) barRest()?.focus();
+}

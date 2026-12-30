@@ -43,7 +43,8 @@ RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/hom
     StaticText "Показано 0 из 39"
     button "Импорт из файла" [expanded=false]
     StaticText "Ничего не найдено"
-    StaticText "Нет совпадений с «яяяя» в названиях и описаниях этой таблицы."
+    StaticText "Нет совпадений с «яяяя» в названиях и описаниях."
+    button "Очистить поиск"
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -72,6 +73,7 @@ daggerheart.com
 ЛутDaggerheart
 Найти предмет
 Новый предмет
+Очистить поиск
 Поиск
 Предметы 39
 Списки
@@ -120,7 +122,8 @@ RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
     StaticText "0 of 39 shown"
     button "Import from file" [expanded=false]
     StaticText "Nothing found"
-    StaticText "No match for "яяяя" in the names and text of this table."
+    StaticText "No match for "яяяя" in names and descriptions."
+    button "Clear the search"
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -135,6 +138,7 @@ RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
 AI assistants
 API
 Account: gm3@example.test
+Clear the search
 EN
 Find an item
 Homebrew

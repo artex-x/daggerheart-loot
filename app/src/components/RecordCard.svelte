@@ -1118,6 +1118,10 @@
     .card.face .card-name {
       font-size: var(--t-section);
     }
+
+    .card.face .card-desc {
+      max-width: var(--measure-text);
+    }
   }
 
   /* The tall face: the body is not positioned, so the number badge anchors to the card. The
@@ -1252,6 +1256,22 @@
     border-top: 0;
   }
 
+  /* In the detail pane the row stays at the pane's bottom; an open sign-in prompt ends that,
+     so a tall block never covers the pane. */
+  .card.dossier.slim .cardpick:not(:has(:global(.saveprompt))) {
+    position: sticky;
+    bottom: -16px;
+    z-index: 1;
+    padding: 8px 0 16px;
+    margin-bottom: -16px;
+    background: var(--surface);
+  }
+
+  /* The row sits inside the pane's `scroll-padding-bottom` band (`RecordPane.svelte`). */
+  .card.dossier.slim .cardpick :global(:is(a, button)) {
+    scroll-margin-bottom: -80px;
+  }
+
   /* The dock (DESIGN.md, "The Dossier Rule"): the action row sticks to the bottom of the
      window or of the sheet, up to 760 px and in a short window at each width. Only on the
      record page and in the dialog: the editor's preview draws none. A flex item, not a grid
@@ -1304,7 +1324,6 @@
 
   /* The labels stay whole at 320 px, so the icons go (DESIGN.md, "The Same Label Rule"). */
   @media (max-width: 340px) {
-    .card.dossier .cardpick > :global(:is(.btn, .seldrop, .morewrap) svg),
     .card.dossier .cardpick > :global(:is(.seldrop, .morewrap) > .btn svg),
     .card.dossier .cardpick > :global(.btn svg) {
       display: none;

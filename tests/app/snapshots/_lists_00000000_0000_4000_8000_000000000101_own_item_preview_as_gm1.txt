@@ -102,7 +102,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
         StaticText " спрятать письмо."
       button "Добавить в список"
       button "Отмена"
-      StaticText "Предмет сохранится на странице «Хоумбрю» без источника. Вид, ист..." [namelen=113 namehash=92e8cebc]
+      StaticText "Предмет сохранится на странице «Хоумбрю» без источника. Тип, ист..." [namelen=113 namehash=d155c3a7]
     status ""
     status ""
   contentinfo ""
@@ -303,7 +303,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
         StaticText " спрятать письмо."
       button "Add to list"
       button "Cancel"
-      StaticText "The item is saved on the Homebrew page with no source. Its kind,..." [namelen=116 namehash=85dcb882]
+      StaticText "The item is saved on the Homebrew page with no source. Its type,..." [namelen=116 namehash=d8050ee9]
     status ""
     status ""
   contentinfo ""

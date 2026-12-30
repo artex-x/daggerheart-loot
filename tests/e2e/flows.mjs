@@ -454,7 +454,7 @@ export async function runFlows({ env, admin, member, browser, base }) {
         page,
         'F8',
         'the players link offers the GM note',
-        () => !document.body.textContent.includes('Заметка мастера')
+        () => !document.body.textContent.includes('Только для мастера')
       );
       await d.press('Заметка');
       await waitText(page, 'F8', 'Игрокам E2E');
@@ -465,8 +465,8 @@ export async function runFlows({ env, admin, member, browser, base }) {
         () => !document.body.textContent.includes('Мастеру E2E')
       );
       await d.open('#/s/' + tokens.gm);
-      await waitControl(page, 'F8', 'Заметка мастера');
-      await d.press('Заметка мастера');
+      await waitControl(page, 'F8', 'Только для мастера');
+      await d.press('Только для мастера');
       await waitText(page, 'F8', 'Мастеру E2E');
     });
 

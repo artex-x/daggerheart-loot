@@ -758,7 +758,7 @@
   <h1 class="vh">{t.tables}</h1>
   <PickerRow>
     {@render nav()}
-    {@render viewSwitch()}
+    {#if table !== 'homebrew' || rows.length}{@render viewSwitch()}{/if}
     <MoreMenu {app} id="tables-more" size="sm">
       {#snippet children(close: () => void)}
         {#if linkable}
@@ -1146,7 +1146,8 @@
      stick with the first and take 52 px more of the window. */
   @media (max-width: 380px) {
     .searchrow :global(.btn.sm),
-    .searchrow :global(button.selmode) {
+    .searchrow :global(button.selmode),
+    .searchrow :global(input[type='search']) {
       padding: 0 5px;
     }
 
@@ -1169,6 +1170,11 @@
       background: var(--sticky-bg);
       backdrop-filter: blur(14px);
       transition: top 0.2s ease-out;
+    }
+
+    /* The row sticks over the line that follows it, so the line is not pulled up. */
+    .count.line {
+      margin-top: 0;
     }
 
     .tsection > :global(.tsec-head) {

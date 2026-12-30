@@ -212,6 +212,12 @@ describe('requestTotal', () => {
       ])
     ).toEqual({ coins: 360, unpriced: 1 });
     expect(requestTotal([])).toEqual({ coins: 0, unpriced: 0 });
+    expect(
+      requestTotal([
+        { item: 'ci1', qty: 0, price: 150, applied: null },
+        { item: 'q1', qty: 0, price: null, applied: null }
+      ])
+    ).toEqual({ coins: 0, unpriced: 0 });
   });
 });
 
@@ -224,7 +230,7 @@ describe('whoText and ageText', () => {
       'По ссылке для игроков · 10 минут назад · истечёт через 50 минут'
     );
     expect(whoText(req({ audience: 'gm' }), NOW, 'en', en)).toBe(
-      'Through the GM link · 10 minutes ago · expires in 50 minutes'
+      "Through the GM's link · 10 minutes ago · expires in 50 minutes"
     );
   });
 

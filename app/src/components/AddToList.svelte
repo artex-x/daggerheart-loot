@@ -8,7 +8,7 @@
      is the opener: a record id on a card, or the selection bar's own key.
      `menuScope` tells the open menu apart where the same record can be drawn
      twice at once. `ids` is what a chip acts on. */
-  import { onDestroy, untrack } from 'svelte';
+  import { onDestroy, tick, untrack } from 'svelte';
   import Button from './Button.svelte';
   import Icon from './Icon.svelte';
   import ListRows from './ListRows.svelte';
@@ -225,9 +225,17 @@
     action: addToListAction(key, ids, app.picked)
   });
 
+  /* Rule 20: the form leaves with its buttons, and «Новый список» holds its place again. */
+  function toNewRow(): void {
+    void tick().then(() => {
+      root?.querySelector<HTMLElement>('.lnew')?.focus({ preventScroll: true });
+    });
+  }
+
   function cancelNew(): void {
     newListFor = false;
     draft = '';
+    toNewRow();
   }
 
   function createNew(): void {
@@ -246,6 +254,7 @@
     newListFor = false;
     draft = '';
     pickQ = '';
+    toNewRow();
   }
 
   /* Focuses the new-list input the moment its form appears - the live app's
@@ -373,7 +382,6 @@
           }}
           showRows={target !== 'prompt'}
           onnew={target === 'wait' ? undefined : openNew}
-          newNote={target === 'prompt' ? t.needsSignIn : undefined}
           creating={newListFor ? creating : undefined}
         />
       </div>

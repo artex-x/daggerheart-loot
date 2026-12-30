@@ -13,7 +13,13 @@ import { BOOK_NAME_MAX } from '../lib/homebrew.js';
 import type { Record_ } from '../lib/types.js';
 import { fakeCloud, type FakeCloud } from '../ports/fake-cloud.js';
 import { SEED, uuid } from '../ports/fake-cloud-seed.js';
-import { fakeData, fakeEnv, memoryRouter, memoryStorage } from '../ports/index.js';
+import {
+  fakeData,
+  fakeViewport,
+  fakeEnv,
+  memoryRouter,
+  memoryStorage
+} from '../ports/index.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
 
 afterEach(cleanup);
@@ -83,6 +89,7 @@ function page(
   opts: {
     as?: 'gm1' | 'gm2' | 'gm3' | null;
     cloud?: FakeCloud | null;
+    narrow?: boolean;
   } = {}
 ) {
   const as = opts.as === undefined ? 'gm1' : opts.as;
@@ -98,7 +105,8 @@ function page(
       cloud,
       router,
       storage: memoryStorage(),
-      data: fakeData(LOOT)
+      data: fakeData(LOOT),
+      ...(opts.narrow ? { viewport: fakeViewport('narrow') } : {})
     })
   });
   return { ...view, cloud, router };
@@ -593,9 +601,14 @@ describe('#/tables/homebrew', () => {
     expect(rowIds()).toEqual([]);
   });
 
-  it('asks a signed-out reader to sign in, with no group chip and no search box', async () => {
+  it('asks a signed-out reader to sign in, with the group chip, no source chip and no search box', async () => {
     const { container, router } = page('#/tables/homebrew', { as: null });
     expect(await screen.findByText(t.hbTablesSignIn)).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('navigation', { name: t.tables })).getByRole('link', {
+        name: t.srcHomebrew
+      })
+    ).toHaveAttribute('aria-current', 'page');
     expect(container.querySelector('.empty .glyph')).not.toBeNull();
     expect(container.querySelector('.empty .signin-lead')).toHaveTextContent(t.hbTablesSignIn);
     expect(screen.getByRole('button', { name: t.signIn })).toBeInTheDocument();
@@ -619,7 +632,15 @@ describe('#/tables/homebrew', () => {
       'href',
       '/homebrew/new'
     );
+    expect(screen.queryByRole('button', { name: t.viewGrid })).toBeNull();
     await expectNoA11yViolations(container);
+  });
+
+  it('draws no view switch up to 760 px with no own item', async () => {
+    page('#/tables/homebrew', { as: 'gm2', narrow: true });
+    await screen.findByText(t.hbEmptyTitle);
+    expect(screen.queryByRole('button', { name: t.viewGrid })).toBeNull();
+    expect(screen.queryByRole('button', { name: t.viewList })).toBeNull();
   });
 
   it('draws a failed read with «Повторить», which reads again', async () => {

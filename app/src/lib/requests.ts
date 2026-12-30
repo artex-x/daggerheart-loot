@@ -227,7 +227,7 @@ export function pendingFor(
 }
 
 /** Returns a request's total as `totalParts` reads it: the coins of the priced lines,
- *  and how many lines have no price. */
+ *  and how many lines have no price. A line that takes nothing counts in neither. */
 export function requestTotal(lines: readonly RequestLine[]): {
   coins: number;
   unpriced: number;
@@ -235,6 +235,7 @@ export function requestTotal(lines: readonly RequestLine[]): {
   let coins = 0;
   let unpriced = 0;
   for (const l of lines) {
+    if (l.qty === 0) continue;
     if (l.price === null) unpriced++;
     else coins += l.price * l.qty;
   }

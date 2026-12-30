@@ -74,6 +74,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Vault of Ages - Daggerheart Loot Generator" [url=/en/roll/vault_of_ages]
@@ -117,6 +118,7 @@ Escape the Veiled Halls
 Fitzgibbon's Antiques & Oddities
 Formidable Flasks
 Grandam's Bags
+Homebrew
 Install as an app
 Lists
 LootDaggerheart

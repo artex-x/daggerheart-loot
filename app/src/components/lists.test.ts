@@ -589,13 +589,11 @@ describe('with sign-in configured', () => {
         within(menu)
           .getAllByRole('button')
           .map((b) => b.textContent)
-      ).toEqual([lang === 'ru' ? 'Новый списокнужен вход' : 'New listsign-in required']);
+      ).toEqual([lang === 'ru' ? 'Новый список' : 'New list']);
       const press = within(menu).getByRole('button', {
         name: lang === 'ru' ? 'Новый список' : 'New list'
       });
-      expect(press).toHaveAccessibleDescription(
-        lang === 'ru' ? 'нужен вход' : 'sign-in required'
-      );
+      expect(press).not.toHaveAttribute('aria-describedby');
       await expectNoA11yViolations(container);
       cleanup();
     }

@@ -82,6 +82,11 @@ export const ICONS = {
     d: 'M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H8l-4 4V4a1 1 0 0 1 1-1zm3 5h10V6.5H7V8zm0 3h10V9.5H7V11zm0 3h7v-1.5H7V14z',
     size: 14
   },
+  /* «Изменить» (Material Icons edit, Apache 2.0). */
+  edit: {
+    d: 'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z',
+    size: 15
+  },
   /* A row's drag handle, off ICON_GRIP (`git show 23c00a6^:app.js`) - six dots, drawn as one
      path (`IconDef` carries a single `d`) with the standard two-arc idiom for
      a filled circle, one subpath per dot; geometrically exact, so it rasterizes

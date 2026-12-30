@@ -2772,10 +2772,15 @@ export class AppState {
     return true;
   }
 
-  /** Returns whether the pin of an address would change anything: the default start page
-   *  offers none while nothing else is pinned. */
+  /** Returns whether the pin of an address is offered: the default start page offers none
+   *  while nothing else is pinned, and a reader who is signed out gets none for the pages
+   *  that need a sign-in. A session not yet read offers it. */
   pinOffered(hash?: string): boolean {
-    return !(this.#home === DEFAULT_HOME && canonicalHash(hash ?? this.hash) === DEFAULT_HOME);
+    const at = canonicalHash(hash ?? this.hash);
+    if (this.env.cloud && this.user === null) {
+      if (at === '#/lists' || at.startsWith('#/tables/homebrew')) return false;
+    }
+    return !(this.#home === DEFAULT_HOME && at === DEFAULT_HOME);
   }
 
   /** Toggles the pin and says what happened: the pin item of «Ещё». */

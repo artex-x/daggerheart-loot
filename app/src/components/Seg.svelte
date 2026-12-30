@@ -33,6 +33,8 @@
     /** The value a press on the pressed option sends; absent, a pressed option stays
      *  pressed. */
     none?: T | undefined;
+    /** Many options: below some widths a grid of bordered boxes replaces the track. */
+    grid?: boolean;
     onchange: (value: T) => void;
   }
 
@@ -45,6 +47,7 @@
     id,
     describedby,
     none,
+    grid = false,
     onchange
   }: Props<T> = $props();
 </script>
@@ -56,6 +59,7 @@
   class="seg"
   class:small
   class:neutral
+  class:grid
   role="group"
   aria-label={label}
   {id}
@@ -161,18 +165,109 @@
     }
   }
 
-  /* Three options of a form share the row in equal columns (docs/specs/FEATURES.md, "The
-     editor"). */
   @media (max-width: 600px) {
+    /* A form's choice of two, four or five stays on one row (FEATURES.md, "The editor"); six or
+       more, a stored «Артефакт» tier among them, wraps. */
+    :global(:is(form, .cardform))
+      .seg:not(.grid, :has(> button:nth-child(3):last-child), :has(> button:nth-child(6))) {
+      flex-wrap: nowrap;
+    }
+
+    :global(:is(form, .cardform))
+      .seg:not(.grid, :has(> button:nth-child(3):last-child), :has(> button:nth-child(6)))
+      button {
+      padding-inline: 6px;
+      gap: 3px;
+      letter-spacing: 0;
+      line-height: 1.2;
+    }
+  }
+
+  /* Three options of a form share the row in equal columns (docs/specs/FEATURES.md, "The
+     editor"): on a phone, and from 800 to 860 px, where a track leaves one alone. */
+  @media (max-width: 600px), (min-width: 800px) and (max-width: 860px) {
     :global(form) .seg:has(> button:nth-child(3):last-child) {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(min-content, 1fr));
       width: 100%;
     }
 
     :global(form) .seg:has(> button:nth-child(3):last-child) button {
       padding-inline: 2px;
       gap: 3px;
+      letter-spacing: 0;
+      line-height: 1.2;
+    }
+  }
+
+  /* From 1000 px a form's three choices are equal parts too. */
+  @media (min-width: 1000px) {
+    :global(form .pairs) .seg:has(> button:nth-child(3):last-child) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(min-content, 1fr));
+      width: 100%;
+    }
+
+    :global(form .pairs) .seg:has(> button:nth-child(3):last-child) button {
+      min-height: max(31px, var(--thumb));
+      padding-inline: 2px;
+      gap: 3px;
+      letter-spacing: 0;
+      line-height: 1.2;
+    }
+  }
+
+  /* The grid forms of a long choice (DESIGN.md, "Segmented control"): two columns where the
+     form is narrow, four for the trait where it is wide. The range keeps its track there. */
+  @media (max-width: 600px), (min-width: 800px) and (max-width: 999px) {
+    .seg.grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      max-width: 360px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+
+    .seg.grid button {
+      justify-content: center;
+      min-height: max(40px, var(--thumb));
+      padding: 4px 2px;
+      gap: 3px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      letter-spacing: 0;
+      line-height: 1.2;
+    }
+
+    .seg.grid button:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 601px) and (max-width: 799px), (min-width: 1000px) {
+    .seg.grid:has(> button:nth-child(7)) {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      max-width: 720px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+
+    .seg.grid:has(> button:nth-child(7)) button {
+      justify-content: center;
+      min-height: max(40px, var(--thumb));
+      padding: 4px 2px;
+      gap: 3px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
       letter-spacing: 0;
       line-height: 1.2;
     }

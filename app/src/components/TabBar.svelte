@@ -31,9 +31,7 @@
   /* The owner's new purchase requests, on «Списки». */
   const unread = $derived(app.ownerRequests?.unreadCount(app.now) ?? 0);
 
-  /* A build with no sign-in has no lists (docs/specs/ROUTES.md). «Хоумбрю» needs a session;
-     `undefined` counts as one, because only a stored session is waited for, so the row does
-     not change its columns when that session arrives. */
+  /* A build with no sign-in has no lists and no «Хоумбрю» (docs/specs/ROUTES.md). */
   const jobs = $derived.by(() => {
     const all: [Job, IconName, keyof Dict, string][] = [
       ['roll', 'die', 'jobRoll', app.rollHash],
@@ -42,7 +40,7 @@
       ['lists', 'listBullet', 'menuLists', '#/lists'],
       ['homebrew', 'build', 'srcHomebrew', HOMEBREW_HASH]
     ];
-    return all.slice(0, !app.env.cloud ? 3 : app.user === null ? 4 : 5);
+    return all.slice(0, app.env.cloud ? 5 : 3);
   });
 </script>
 
@@ -91,19 +89,7 @@
     gap: 7px;
   }
 
-  /* Four jobs beside the brand and «Войти» in RU need 32 px less at 761 px. */
-  @media (min-width: 761px) and (max-width: 899px) {
-    .tabs {
-      gap: 0;
-    }
-
-    a {
-      padding-inline: 8px;
-      gap: 5px;
-    }
-  }
-
-  /* Five jobs need more: the tight insets hold up to 999 px, and the icons go first. */
+  /* Five jobs beside the brand: the tight insets hold up to 999 px, and the icons go first. */
   @media (min-width: 761px) and (max-width: 999px) {
     .five {
       gap: 0;
@@ -118,6 +104,13 @@
   @media (min-width: 761px) and (max-width: 899px) {
     .five :global(svg) {
       display: none;
+    }
+  }
+
+  @media (min-width: 761px) and (pointer: coarse) {
+    a {
+      min-width: var(--thumb);
+      justify-content: center;
     }
   }
 
@@ -200,11 +193,12 @@
 
   /* The line is the only mark of the current job, so forced colors name it. */
   @media (forced-colors: active) {
-    a {
+    /* These outweigh the bar's own `.bar a` and `.bar a.on`. */
+    .tabs a {
       border-block-color: Canvas;
     }
 
-    a.on {
+    .tabs a.on {
       border-block-color: Highlight;
     }
   }

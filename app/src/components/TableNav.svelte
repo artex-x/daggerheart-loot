@@ -43,7 +43,7 @@
   const { app, table, sources, source, filter, part = 'groups' }: Props = $props();
 
   const t = $derived(app.t);
-  const groups = $derived(TABLE_NAV.filter((g) => g.id !== 'hb' || !!app.user));
+  const groups = $derived(TABLE_NAV.filter((g) => g.id !== 'hb' || !!app.env.cloud));
   const group = $derived(navGroupOf(table));
 
   /* The source tabs' fold: page memory, closed when the page mounts (rule 12). */

@@ -129,7 +129,7 @@
     </Field>
 
     <Field label={t.source}>
-      <ChipRow>
+      <ChipRow fill={app.band !== 'mid'}>
         {#each SOURCES as src (src)}
           <Chip
             label={t[SOURCE_LABEL[src]]}
@@ -146,7 +146,7 @@
     </Field>
 
     <Field label={t.filter}>
-      <ChipRow>
+      <ChipRow fill={app.band !== 'mid'}>
         {#each LOOT_KINDS as kind (kind)}
           <Chip
             label={t[KIND_LABEL[kind]]}

@@ -173,6 +173,13 @@
     }
   }
 
+  /* The placeholder is whole at 320 px in RU. */
+  @media (max-width: 340px) {
+    .lfind :global(input[type='search']) {
+      padding: 0 5px;
+    }
+  }
+
   @media print {
     .lfind {
       display: none;

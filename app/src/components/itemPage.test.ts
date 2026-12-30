@@ -159,7 +159,6 @@ describe('the item page', () => {
     expect(screen.queryByRole('link', { name: t.showInTable })).toBeNull();
     await userEvent.click(await screen.findByRole('button', { name: t.moreMenu }));
     expect(await screen.findByRole('menuitem', { name: t.saveItem })).toBeInTheDocument();
-    expect(screen.getByText(t.saveItemSignIn)).toBeInTheDocument();
     await expectNoA11yViolations(container);
   });
 

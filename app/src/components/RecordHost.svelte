@@ -122,7 +122,9 @@
   }
 
   const firstControl = (): HTMLElement | null | undefined =>
-    paneEl?.querySelector<HTMLElement>('button:not(:disabled), a');
+    (paneOn ? paneEl : document.querySelector('dialog[open]'))?.querySelector<HTMLElement>(
+      'button:not(:disabled), a'
+    );
 
   /* A mouse press leaves the focus on the row, so the next rows are one press away. */
   function openRecord(r: Record_, e?: MouseEvent): void {
@@ -134,7 +136,6 @@
   /* A rung of the ladder leaves the page once it is the shown one, and its focus with it. */
   function swap(r: Record_): void {
     show(r);
-    if (!paneOn) return;
     void tick().then(() => {
       if (document.activeElement === document.body) firstControl()?.focus();
     });
@@ -144,7 +145,7 @@
     const row = rowControl(last);
     if (!row) return;
     if (focus) row.focus({ preventScroll: true });
-    app.env.scroll.into(row.closest('[data-row]') ?? row, { block: 'nearest' });
+    app.env.scroll.into(row.closest('[data-row], [data-entry]') ?? row, { block: 'nearest' });
   }
 
   const at = $derived(walk ? walk.indexOf(last) : -1);

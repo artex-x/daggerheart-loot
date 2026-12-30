@@ -88,8 +88,8 @@ daggerheart.com
 Снять выделение
 Списки
 Таблицы
+Убрать (1)
 Убрать цену (1)
-Удалить (1)
 Условия использования
 Установить как приложение
 Факел Алистера
@@ -134,7 +134,6 @@ Clear price (1)
 Clear selection
 Close
 Copy text
-Delete (1)
 Discount
 EN
 Edit
@@ -190,6 +189,7 @@ Qty: Piper Whistle
 Qty: Premium Bedroll
 Qty: Speaking Orbs
 RU
+Remove (1)
 Roll
 Roll on this list
 Search

@@ -428,7 +428,7 @@
               pubOpen = !pubOpen;
             }}
           />{/if}{#if shared?.hnote}&#32;·&#32;<MetaToggle
-            label={t.noteGmLink}
+            label={t.noteHid}
             expanded={gmOpen}
             onclick={() => {
               gmOpen = !gmOpen;
@@ -578,8 +578,8 @@
         </CompactRow>
       {/snippet}
       {#if items.length > 0 && entries.length === 0}
-        <Empty title={t.nothing}>
-          <Button size="sm" onclick={() => void resetFromEmpty()}>{t.resetAll}</Button>
+        <Empty title={t.nothing} glyph="kindItem">
+          <Button variant="primary" onclick={() => void resetFromEmpty()}>{t.resetAll}</Button>
         </Empty>
       {:else}
         <TableRows
@@ -720,6 +720,13 @@
     min-height: 24px;
     padding: 0;
     vertical-align: baseline;
+  }
+
+  /* «Открыть для правки»: a 44 px press area on touch; an inline link moves no line. */
+  @media screen and (max-width: 600px), screen and (pointer: coarse) {
+    .ownline a {
+      padding-block: 12px;
+    }
   }
 
   /* The thumb target by its padded box; the lead line keeps its height. */

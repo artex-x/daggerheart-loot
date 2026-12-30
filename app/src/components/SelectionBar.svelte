@@ -12,6 +12,7 @@
   import MoreMenu from './MoreMenu.svelte';
   import SelAll from './SelAll.svelte';
   import { watchBarHeight } from './barHeight.js';
+  import { restAfter } from './selFocus.js';
   import type { totalParts } from '../lib/money.js';
   import type { AppState } from '../state/app.svelte.js';
 
@@ -86,8 +87,10 @@
       if (at.matches(TEXT) && at.value !== '') return;
     }
     e.preventDefault();
-    if (picked > 0) onuntick();
-    else onclear();
+    if (picked > 0) {
+      onuntick();
+      void restAfter(at);
+    } else onclear();
   }
 
   /* The page's scroll padding follows the bar's height, so a tab stop under it scrolls

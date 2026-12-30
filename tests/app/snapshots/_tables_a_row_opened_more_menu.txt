@@ -24,7 +24,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       menuitem "Скопировать название"
       menuitem "Скопировать изображение"
       menuitem "Скопировать ссылку"
-      menuitem "Сохранить себе" [description=Сначала вход в аккаунт]
+      menuitem "Сохранить себе"
     status ""
     status ""
 
@@ -132,6 +132,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
@@ -155,7 +156,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
       menuitem "Copy name"
       menuitem "Copy image"
       menuitem "Copy link"
-      menuitem "Save to Homebrew" [description=Signs you in first]
+      menuitem "Save to Homebrew"
     status ""
     status ""
 
@@ -235,6 +236,7 @@ Core
 EN
 Equipment
 Grid
+Homebrew
 Hope & Fear
 Install as an app
 Items

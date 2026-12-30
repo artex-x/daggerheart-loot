@@ -18,6 +18,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -27,6 +28,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
+      link "Хоумбрю" [url=/tables/homebrew]
     button "Об этих данных" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     link "Стартовые" [url=/tables/other_starting]
@@ -158,6 +160,7 @@ daggerheart.com
 Установить как приложение
 Установка для ФейерверковОсновное оружиеУникальноеРанг 1 · Физич... [namelen=148 namehash=24369115]
 Фестивальный КнутВторичное оружиеУникальноеРанг 1 · Физическое ·... [namelen=243 namehash=d21e1007]
+Хоумбрю
 Щит из СтолаВторичное оружиеУникальноеРанг 1 · Физическое · Сила... [namelen=142 namehash=7f8a9ec6]
 Щиток Крышки БочкиВторичное оружиеУникальноеРанг 1 · Физическое ... [namelen=134 namehash=19315a22]
 
@@ -177,6 +180,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/other_frames/f
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -186,6 +190,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/other_frames/f
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
+      link "Homebrew" [url=/en/tables/homebrew]
     button "About this data" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     link "Starting" [url=/en/tables/other_starting]
@@ -262,6 +267,7 @@ Flare LauncherSecondary weaponUniqueTier 1 · Physical · Finesse ... [namelen=1
 Forge PokerPrimary weaponUniqueTier 1 · Physical · Strength · Ve... [namelen=96 namehash=c4147453]
 Frames
 Grid
+Homebrew
 Hope & Fear
 Improved LassoSecondary weaponTier 2 · Physical · Agility · Very... [namelen=416 namehash=2fa750c0]
 Improved RevolverPrimary weaponTier 2 · Physical · Finesse · Far... [namelen=231 namehash=f12108ab]

@@ -156,12 +156,12 @@ describe('the action row', () => {
     app.stop();
   });
 
-  it('says «Сначала вход в аккаунт» signed out, tied to the item, and opens the prompt only at the press', async () => {
+  it('draws no sign-in note signed out, and opens the prompt only at the press', async () => {
     const app = await started(fakeCloud(SEED));
     render(PickRow, { app, index: app.index!, it: rope(app) });
     const save = await saveButton();
     expect(save).toHaveAccessibleName(t.saveItem);
-    expect(save).toHaveAccessibleDescription(t.saveItemSignIn);
+    expect(save).not.toHaveAttribute('aria-describedby');
     expect(screen.queryByText(t.signInToSaveItem)).toBeNull();
     await userEvent.click(save);
     expect(screen.getByText(t.signInToSaveItem)).toBeInTheDocument();
@@ -753,24 +753,27 @@ describe('«Печать»', () => {
     app.stop();
   });
 
-  it('leads «Ещё» up to 760 px, and its prompt gives the focus back to «Ещё»', async () => {
-    const app = await started(fakeCloud(SEED));
-    app.band = 'narrow';
-    const { container } = render(PickRow, { app, index: app.index!, it: record(app) });
-    expect(printButton()).toBeNull();
-    const more = screen.getByRole('button', { name: t.moreMenu });
-    await userEvent.click(more);
-    const [first] = await screen.findAllByRole('menuitem');
-    expect(first).toHaveAccessibleName(t.print);
-    expect(first?.querySelector('svg')).not.toBeNull();
-    await expectNoA11yViolations(container);
-    await userEvent.click(first as HTMLElement);
-    expect(screen.getByText(t.signInToPrint)).toBeInTheDocument();
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: t.signIn }));
-    await userEvent.click(screen.getByRole('button', { name: t.cancel }));
-    expect(document.activeElement).toBe(more);
-    app.stop();
-  });
+  it.each(['narrow', 'mid'] as const)(
+    'leads «Ещё» up to 999 px (%s), and its prompt gives the focus back to «Ещё»',
+    async (band) => {
+      const app = await started(fakeCloud(SEED));
+      app.band = band;
+      const { container } = render(PickRow, { app, index: app.index!, it: record(app) });
+      expect(printButton()).toBeNull();
+      const more = screen.getByRole('button', { name: t.moreMenu });
+      await userEvent.click(more);
+      const [first] = await screen.findAllByRole('menuitem');
+      expect(first).toHaveAccessibleName(t.print);
+      expect(first?.querySelector('svg')).not.toBeNull();
+      await expectNoA11yViolations(container);
+      await userEvent.click(first as HTMLElement);
+      expect(screen.getByText(t.signInToPrint)).toBeInTheDocument();
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: t.signIn }));
+      await userEvent.click(screen.getByRole('button', { name: t.cancel }));
+      expect(document.activeElement).toBe(more);
+      app.stop();
+    }
+  );
 
   it('is disabled in «Ещё» while a set is made', async () => {
     const app = await started(fakeCloud(SEED, 'gm2'));
@@ -782,7 +785,7 @@ describe('«Печать»', () => {
     app.stop();
   });
 
-  it('is followed by «Изменить» on an own item up to 760 px', async () => {
+  it('is followed by «Изменить» on an own item up to 999 px', async () => {
     const app = await started(fakeCloud(SEED, 'gm1'));
     await waitFor(() => {
       expect(app.recordFor(AXE_KEY)).toBeTruthy();

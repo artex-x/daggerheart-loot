@@ -1,6 +1,6 @@
 # #/lists/00000000-0000-4000-8000-000000000101 ~ gm only ticked as gm1
 # route: #/lists/00000000-0000-4000-8000-000000000101
-# why: one GM-only row and one shown row ticked: «Скрыть от игроков (2)» before «Удалить (2)» in the bar
+# why: one GM-only row and one shown row ticked: «Скрыть от игроков (2)» before «Убрать (2)» in the bar
 # as: gm1
 
 ## ru :: tree
@@ -104,9 +104,10 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
       StaticText " "
       StaticText "(без цены: 1)"
     button "Цены" [expanded=false]
+    button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     button "Скопировать текст"
     button "Скрыть от игроков (2)"
-    button "Удалить (2)"
+    button "Убрать (2)"
     button "Снять выделение"
   contentinfo ""
     navigation "Страницы сайта"
@@ -194,7 +195,7 @@ daggerheart.com
 Стеганый Доспех
 Таблицы
 Топор Тлеющих Углей
-Удалить (2)
+Убрать (2)
 Условия использования
 Установить как приложение
 Фильтры
@@ -312,9 +313,10 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
       StaticText " "
       StaticText "(no price: 1)"
     button "Prices" [expanded=false]
+    button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     button "Copy text"
     button "Hide from players (2)"
-    button "Delete (2)"
+    button "Remove (2)"
     button "Clear selection"
   contentinfo ""
     navigation "Site pages"
@@ -337,7 +339,6 @@ Broadsword
 Casting Dagger
 Clear selection
 Copy text
-Delete (2)
 EN
 Edit
 Ember Axe
@@ -404,6 +405,7 @@ Qty: Scepter
 Qty: Stride Potion
 Qty: Twilight Deck
 RU
+Remove (2)
 Roll
 Roll on this list
 Scepter

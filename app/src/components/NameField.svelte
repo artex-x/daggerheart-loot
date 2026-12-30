@@ -53,7 +53,7 @@
   }
 
   function onkeydown(e: KeyboardEvent): void {
-    if (e.key === 'Enter') {
+    if (e.key === 'Enter' && e.target === el) {
       e.preventDefault();
       void send();
     } else if (e.key === 'Escape') {
@@ -108,6 +108,13 @@
     flex: 1 1 200px;
     width: auto;
     height: max(38px, var(--thumb));
+  }
+
+  /* The buttons take the line under the field, so none stands alone. */
+  @media (max-width: 600px) {
+    .row :global(input) {
+      flex-basis: 100%;
+    }
   }
 
   .err {

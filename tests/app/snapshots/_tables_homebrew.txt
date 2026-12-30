@@ -18,6 +18,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -27,8 +28,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
+      link "Хоумбрю" [url=/tables/homebrew]
     button "Об этих данных" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
     status ""
     StaticText "Войдите, чтобы видеть свои предметы в таблицах."
     button "Войти"
@@ -54,7 +55,6 @@ daggerheart.com
 Бросок
 Войти
 Дополнения
-Ещё
 ИИ-ассистенты
 К результатам
 К содержимому
@@ -67,6 +67,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew]
@@ -84,6 +85,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -93,8 +95,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew]
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
+      link "Homebrew" [url=/en/tables/homebrew]
     button "About this data" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
     status ""
     StaticText "Sign in to see your own items in the tables."
     button "Sign in"
@@ -116,11 +118,11 @@ Alt. tables
 Core
 EN
 Equipment
+Homebrew
 Hope & Fear
 Install as an app
 Lists
 LootDaggerheart
-More
 Other
 Privacy
 RU

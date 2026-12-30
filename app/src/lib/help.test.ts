@@ -234,8 +234,8 @@ describe('the help for a section', () => {
     expect(en).toContain('25 entries - 23 consumables and 2 weapons');
     expect(ru).toContain('21-25 - ещё пять находок из книги');
     expect(en).toContain('21-25 are five more finds from the book');
-    expect(textOf(helpFor('bw', 'ru'), 2)).toContain('карточек правил у книги нет');
-    expect(textOf(helpFor('bw', 'en'), 2)).toContain('the book has no rule cards');
+    expect(textOf(helpFor('bw', 'ru'), 2)).toContain('вынесены в карточки правил');
+    expect(textOf(helpFor('bw', 'en'), 2)).toContain('the two adversaries are on rule cards');
   });
 
   it('counts the roll pool of Arazo and Pistolheart and sends the other tiers to the card', () => {

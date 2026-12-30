@@ -109,7 +109,7 @@ const ru = {
   imgCopied: 'Картинка скопирована',
   textCopied: 'Текст скопирован',
   linkCopied: 'Ссылка скопирована',
-  copyFailed: 'Не удалось скопировать',
+  copyFailed: 'Не получилось скопировать',
   /* The copy-all-options button gets its own toast. */
   rollCopied: 'Варианты скопированы',
   /* A cross-origin picture taints the
@@ -118,9 +118,9 @@ const ru = {
    *  from a clipboard that simply refuses the picture, which offers a
    *  download instead (`imgSaved`/`imgFailed`), and from `copyFailed`, the
    *  generic every-other-copy-button wording. */
-  imgTainted: 'Не удалось скопировать картинку - скопирован текст',
+  imgTainted: 'Не получилось скопировать картинку - скопирован текст',
   imgSaved: 'Картинка сохранена',
-  imgFailed: 'Не удалось сохранить картинку',
+  imgFailed: 'Не получилось сохранить картинку',
 
   /* Rolling */
   roll: 'Бросить',
@@ -389,7 +389,6 @@ const ru = {
   toList: 'В список',
   /* Read after «В список» while a list holds the record. */
   toListHeld: ', уже в списке',
-  needsSignIn: 'нужен вход',
   listsHead: 'Списки',
   newList: 'Новый список',
   listNameLabel: 'Название списка',
@@ -404,7 +403,7 @@ const ru = {
   removedFrom: 'Убрано из «%s»',
   nameFirst: 'Сначала назовите список',
   untitled: 'Без названия',
-  gmLinkLine: 'Ссылка мастера: видны заметки мастера',
+  gmLinkLine: 'Ссылка для мастера: видны заметки мастера',
   saveFailed: 'Не сохранено: браузер запретил сайту хранить настройки или память переполнена.',
   /* The shared page - `git show 23c00a6^:app.js`: a list from another player, and the
      button that saves the shared list as a new own list. */
@@ -529,7 +528,6 @@ const ru = {
   moneyTo_bag: 'Цены: горстями и мешками',
   moneyTo_coin: 'Цены: монетами',
   priceSelTitle: 'Цены выбранных',
-  noteGmLink: 'Заметка мастера',
   rowHide: 'Скрыть от игроков',
   rowShow: 'Показать игрокам',
   batchNoPrice: 'Убрать цену',
@@ -704,7 +702,7 @@ const ru = {
   quickOwn: 'Добавить свой предмет',
   quickHead: 'Свой предмет в этот список',
   quickNote:
-    'Предмет сохранится на странице «Хоумбрю» без источника. Вид, источник и остальное можно задать потом в редакторе.',
+    'Предмет сохранится на странице «Хоумбрю» без источника. Тип, источник и остальное можно задать потом в редакторе.',
   quickAdded: 'Предмет «%s» создан и добавлен в список',
   quickFailed: 'Не получилось создать предмет. Проверьте соединение - текст остался в форме.',
   hbErrBookGone: 'Этот источник удалили - выберите другой.',
@@ -731,7 +729,7 @@ const ru = {
     'Карта правил - правило, на которое ссылается предмет: заклинание, черта, противник.',
   cropLess: 'Меньше',
   cropMore: 'Больше',
-  hbKind: 'Вид',
+  hbKind: 'Тип',
   hbType: 'Тип снаряжения',
   hbSource: 'Источник',
   hbSourceNew: '+ Новый источник...',
@@ -792,7 +790,6 @@ const ru = {
   hbShowNew: 'Показать новую версию',
   hbGone: 'Этот предмет удалили на другом устройстве.',
   hbSaveAsNew: 'Сохранить как новый',
-  hbToMyItems: 'К моим предметам',
   hbDropEdits: 'Ваши правки пропадут. Показать новую версию?',
   hbInListsN:
     'Предмет есть в %n списке: изменения появятся в нём сразу, в том числе у игроков по ссылке.|Предмет есть в %n списках: изменения появятся в них сразу, в том числе у игроков по ссылке.|Предмет есть в %n списках: изменения появятся в них сразу, в том числе у игроков по ссылке.',
@@ -1096,8 +1093,8 @@ const ru = {
   importTooSlow: 'Файл слишком большой для одного импорта: разделите его на несколько.',
   importNotJson: 'Это не файл JSON.',
   importNotBundle: 'Это не файл списков: нет поля format со значением daggerheart-loot/lists.',
-  importVersion: 'Неизвестная версия формата: %s. Приложение читает версии 1, 2 и 3.',
-  importNoVersion: 'В файле нет поля version. Приложение читает версии 1, 2 и 3.',
+  importVersion: 'Неизвестная версия формата: %s. Сайт читает версии 1, 2 и 3.',
+  importNoVersion: 'В файле нет поля version. Сайт читает версии 1, 2 и 3.',
   importEmpty: 'В файле нет списков.',
   importZipNoLists: 'В архиве нет файла lists.json.',
   importZipManyLists: 'В архиве несколько файлов lists.json: распакуйте его и выберите нужный.',
@@ -1271,7 +1268,6 @@ const ru = {
   findItem: 'Найти предмет',
   openTables: 'Открыть таблицы',
   saveItem: 'Сохранить себе',
-  saveItemSignIn: 'Сначала вход в аккаунт',
   saveItemNoteList:
     'Копия попадёт в «Хоумбрю», а строки ваших списков с этим предметом будут вести на неё.',
   signInToSaveItem: 'Войдите, и копия предмета сохранится в «Хоумбрю».',
@@ -1584,7 +1580,6 @@ const en: Dict = {
   addToList: 'Add to list',
   toList: 'Add to list',
   toListHeld: ', already in a list',
-  needsSignIn: 'sign-in required',
   listsHead: 'Lists',
   newList: 'New list',
   listNameLabel: 'List name',
@@ -1599,7 +1594,7 @@ const en: Dict = {
   removedFrom: 'Removed from "%s"',
   nameFirst: 'Give the list a name first',
   untitled: 'Untitled',
-  gmLinkLine: 'GM link: GM notes are visible',
+  gmLinkLine: "GM's link: GM notes are visible",
   saveFailed: 'Not saved: the browser blocks site storage, or it is full.',
   saveShared: 'Save to my lists',
   takeItems: 'Take items',
@@ -1659,7 +1654,7 @@ const en: Dict = {
   gmOnlyHidden: 'Hidden from players: %n',
   gmOnlyShown: 'Shown to players: %n',
   listNotePhPub: 'e.g. the shop is shut until morning',
-  listNotePhHid: 'e.g. entries 9-10 are kept under the counter',
+  listNotePhHid: 'e.g. items 9-10 are kept under the counter',
   notePhPub: 'What it looks like, what is known about it',
   notePhHid: 'Homebrew, the catch, what only the GM knows',
   noteClear: 'Clear',
@@ -1706,7 +1701,6 @@ const en: Dict = {
   moneyTo_bag: 'Prices: in handfuls and bags',
   moneyTo_coin: 'Prices: in coins',
   priceSelTitle: 'Prices of the selected',
-  noteGmLink: "GM's note",
   rowHide: 'Hide from players',
   rowShow: 'Show to players',
   batchNoPrice: 'Clear price',
@@ -1783,7 +1777,7 @@ const en: Dict = {
   connectAccount: 'Account',
   connectCan: 'The app can',
   connectCanLists:
-    "read, change and delete your lists, their entries and share links, and answer players' requests;",
+    "read, change and delete your lists, their items and share links, and answer players' requests;",
   connectCanItems:
     'read, change and delete your items, sources, sets and rule cards, and upload or remove their pictures;',
   connectCanShared: 'save copies of shared lists and send requests to their owners;',
@@ -1829,7 +1823,7 @@ const en: Dict = {
   limitLists:
     'You have reached the limit of %n lists. Need more? Write to daggerheart.loot@gmail.com.',
   limitEntries:
-    'This list has reached its limit of %n entries. Need more? Write to daggerheart.loot@gmail.com.',
+    'This list has reached its limit of %n items. Need more? Write to daggerheart.loot@gmail.com.',
   limitOther: 'A limit has been reached: %n. Need more? Write to daggerheart.loot@gmail.com.',
   printSetLimit:
     'You have reached the limit of %n print sets. Need more? Write to daggerheart.loot@gmail.com.',
@@ -1871,7 +1865,7 @@ const en: Dict = {
   quickOwn: 'Add your own item',
   quickHead: 'An own item for this list',
   quickNote:
-    'The item is saved on the Homebrew page with no source. Its kind, source and the rest can be set later in the editor.',
+    'The item is saved on the Homebrew page with no source. Its type, source and the rest can be set later in the editor.',
   quickAdded: 'Item "%s" created and added to the list',
   quickFailed: 'Could not create the item. Check the connection - the text stays in the form.',
   hbErrBookGone: 'This source was deleted - choose another one.',
@@ -1898,7 +1892,7 @@ const en: Dict = {
   hbNoRefsSub: 'A rule card is a rule an item points to: a spell, a feature, an adversary.',
   cropLess: 'Zoom out',
   cropMore: 'Zoom in',
-  hbKind: 'Kind',
+  hbKind: 'Type',
   hbType: 'Equipment type',
   hbSource: 'Source',
   hbSourceNew: '+ New source...',
@@ -1958,7 +1952,6 @@ const en: Dict = {
   hbShowNew: 'Show the new version',
   hbGone: 'This item was deleted on another device.',
   hbSaveAsNew: 'Save as new',
-  hbToMyItems: 'To my items',
   hbDropEdits: 'Your edits will be lost. Show the new version?',
   hbInListsN:
     'The item is in %n list: changes appear there at once, for players with a link too.|The item is in %n lists: changes appear there at once, for players with a link too.',
@@ -2253,8 +2246,8 @@ const en: Dict = {
   importNotJson: 'This is not a JSON file.',
   importNotBundle:
     'This is not a lists file: it has no "format" field with the value daggerheart-loot/lists.',
-  importVersion: 'Unknown format version: %s. The app reads versions 1, 2 and 3.',
-  importNoVersion: 'The file has no "version" field. The app reads versions 1, 2 and 3.',
+  importVersion: 'Unknown format version: %s. The site reads versions 1, 2 and 3.',
+  importNoVersion: 'The file has no "version" field. The site reads versions 1, 2 and 3.',
   importEmpty: 'The file holds no lists.',
   importZipNoLists: 'The archive has no lists.json.',
   importZipManyLists:
@@ -2296,7 +2289,7 @@ const en: Dict = {
   shareDeleteConfirm:
     'Delete the link? Anyone who has it can no longer open the list. This cannot be undone.',
   shareStopped: 'Link deleted',
-  shareNoGm: 'Without GM notes and hidden entries',
+  shareNoGm: 'Without GM notes and hidden items',
   shareWithGm: 'With the GM-only notes',
   shareLoadFailed: 'Could not load the links.',
   requestsLoadFailed: 'Could not load the requests.',
@@ -2344,7 +2337,7 @@ const en: Dict = {
   inboxHead: 'New in this list (%n)',
   inboxHeadNone: 'New in this list',
   requestByPlayers: "Through the players' link",
-  requestByGm: 'Through the GM link',
+  requestByGm: "Through the GM's link",
   requestJustNow: 'just now',
   requestExpires: 'expires %s',
   reqItem: 'Item',
@@ -2354,9 +2347,9 @@ const en: Dict = {
   reqPrice: 'Price',
   reqShortLine: 'Asked %w, the list has %h: %t taken',
   reqNoPrice: 'no price',
-  reqUnpricedN: '%n entry without a price|%n entries without a price',
+  reqUnpricedN: '%n item without a price|%n items without a price',
   requestsOpen: 'Open',
-  requestsFold: 'Show less',
+  requestsFold: 'Close',
   requestNotInList: 'not in the list',
   addSheetLeadSel: 'Adding the selection: %s',
   addSheetLeadTaken: 'The owner accepted the request: %s',
@@ -2417,13 +2410,12 @@ const en: Dict = {
   findItem: 'Find the item',
   openTables: 'Open the tables',
   saveItem: 'Save to Homebrew',
-  saveItemSignIn: 'Signs you in first',
   saveItemNoteList:
     'The copy goes to "Homebrew", and the rows of your lists that hold this item will point to it.',
   signInToSaveItem: 'Sign in and a copy of the item is saved to Homebrew.',
   saveItemSaved: 'Item "%s" saved to Homebrew',
   saveItemRelinked: 'Item "%s" saved to Homebrew; the rows of your lists now point to the copy',
-  saveItemFailed: 'Could not save the item to your items. Check the connection and try again.',
+  saveItemFailed: 'Could not save the item to Homebrew. Check the connection and try again.',
   saveItemRefused:
     'The server did not accept the copy: the data in your account changed. Press "Save to Homebrew" again.',
   copyArtFailed: 'Could not copy the picture - the copy was saved without it.',
