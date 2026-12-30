@@ -3,10 +3,11 @@
 
 ## Status
 - Task status: in_progress
-- Last agent: planner (B3 refresh, 2026-12-30)
+- Last agent: planner (B3 plan review findings applied, 2026-12-30)
 - NEEDS_HUMAN_CONFIRMATION: no
 - Branch: `claude/ux-review`, with `origin/main` 161a8947 (the Bog Witch source) merged in
 - Base / starting commit of B3: 0c8343a1
+- Pushed: yes at 196a1eda (161a8947, 0c8343a1 and 9711bac3 are not on the remote task branch yet)
 - Released: release 1 = main 11a8264e (B1), release 2 = main 16739b8c (B2), gap fix f08153a4
 
 ## Completed
@@ -28,8 +29,12 @@
 
 ## Next batch (implement-ready)
 - Name: B3 - Roll, lists, tables and the standards (`plan.md`, "B3")
-- **Before the implementer**: the plan review, `Scope: plan before B3`, report `reviews/plan-B3.md`
-  (trigger: a public contract change). `agent-guard.mjs` blocks the dispatch until then.
+- Plan review: done, report `reviews/plan-B3.md` (fix-then-continue). Each finding is in `plan.md`, "Status".
+  No second look.
+- **Dispatch**: one implementer for each part, in this order: part a (steps 1-8), part b (9-13), part c with
+  the end (14-23). Runs 1 and 2 leave their work uncommitted in this tree and write the partial progress
+  line in "Notes". Run 3 runs the one set of gates and makes the one commit; then one review. What each run
+  leaves: `plan.md`, "Dispatch order".
 - Objective: one visible main action on each page; the fifth job «Хоумбрю» after sign-in; the owner's
   list and the long tables quick to read; the last usability checks.
 - In scope: Q14-Q19, the fifth job and the source name «Без источника», B2-r3, B2-r4, B1-n6 and each item
@@ -41,7 +46,8 @@
   - the default source has no stored name: the rename changes screen words, no file and no address;
   - the configured bundle ceiling rises from 370 to 390 kB in the batch, with a decision file;
   - the dock and the record sheet hold up to 760 px or at 480 px of height or less;
-  - B3 stays one batch. The fallback cut is before steps 15 and 16 (the pane and the walk).
+  - B3 stays one batch. The fallback cut takes steps 15 and 16 (the pane and the walk) with their tests,
+    states, acceptance lines, decision and rule; steps 17-19 stay.
 - Verification commands: `plan.md`, "Verification". CI writes the goldens.
 - Then (owner, 2026-12-30): the B3 batch review, a green CI run and the B3 release; after it the second
   review with three agents (headless browsers, `plan.md` step 23; one flow starts at `/i/<id>` signed
@@ -60,5 +66,6 @@
 - `issues/homebrew-links/` is untracked and belongs to another task. Do not stage it.
 - `plan.md` holds no full text of B1 and B2 any more: `git show 196a1eda:issues/ux-review/plan.md`.
 - Release rule: each batch is one release: the review, a green CI run, then the squash.
+- Session end partial progress (if any): none
 - Closeout (after B3): move durable items, delete `issues/ux-review/`, delete the task branch, restore the
   sleep timer (`context.md`).

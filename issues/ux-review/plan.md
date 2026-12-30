@@ -11,6 +11,26 @@ batches. It holds no production code. Items keep the report's numbers.
 - Plan review findings applied: reviews/plan-B2.md
   - all 15 findings are in the shipped batch; the list: `git show 196a1eda:issues/ux-review/plan.md`.
 - Plan review: required before B3 (trigger: a public contract change)
+- Plan review findings applied: reviews/plan-B3.md
+  - blocker 1: step 10, step 20 (case 129), scale row of the bar, acceptance 13 - up to 340 px the cell
+    draws the count only, and the total is the first, inert line of «Ещё».
+  - blocker 2: step 20 (case 153), acceptance 3 - 768x1024, 1024x768 and 1440x900 on touch, and the
+    states with «Все» beside «Фильтры».
+  - risk 1: steps 2, 20 and 21, error scenarios, acceptance 5 - an import renames a source that has the
+    reserved name; one new assertion; `CONTRACTS.md` names the import.
+  - risk 2: step 2, acceptance 4 - the search folds white space, and it covers the fixture `README.md`.
+  - risk 3: steps 15 and 20, acceptance 18 - Escape in the pane keeps the ticks; an open menu closes first.
+  - risk 4: files, steps 7 and 17, verification 1 - `REVIEW_ART_SIZES` gets 80 px and 300 px.
+  - risk 5: "Dispatch order" (new), verification 1, "Risks and do-nots" - one implementer for each part,
+    one commit; the fallback cut is complete.
+  - nit 1: step 3 - the height condition holds on the page and the dialog only; the grid excludes `slim`.
+  - nit 2: step 2 - the refusal text for a source typed as «Хоумбрю» is accepted.
+  - nit 3: step 20 - the signed-out contract walk waits until `data-lists` is not `pending`.
+  - nit 4: step 20 - `tests/e2e/flows.mjs` gets the new label.
+  - nit 5: steps 14 and 18 - the scroll rule after a restart holds at each width.
+  - nit 6: step 1, "Risks and do-nots" - the bar does not wrap in EN at 320 px; no check asks for equal
+    columns.
+  - nit 7: `handoff.md` - the `Pushed` line.
 - NEEDS_HUMAN_CONFIRMATION: no. The owner approved Q1-Q20 (2026-12-24) and the fifth job (2026-12-25).
 - The contract change of B3: `docs/fixtures/urls/routes.json` pins the lit job of each route, and the
   nine `#/homebrew...` rows light `homebrew` in place of `lists`. The account API reserves one more
@@ -30,7 +50,7 @@ batches. It holds no production code. Items keep the report's numbers.
 |---|---|---|---|---|
 | B1 Defects, Back, continuity and copy | 1-10, P3 set | Q1-Q6, Q20 | first | done |
 | B2 Foundation, navigation, record and docks | 11, 12, 13, 16, 17, 19, 23, 20 (tokens, face, record) | Q7-Q13 | second | done |
-| B3 Roll, lists, tables and the standards | 14, 15, 18, 21, 22, 20 (roll, rows), the fifth job | Q14-Q19 | third | implement-ready; plan review due |
+| B3 Roll, lists, tables and the standards | 14, 15, 18, 21, 22, 20 (roll, rows), the fifth job | Q14-Q19 | third | implement-ready; plan review applied |
 
 ## Current state and objective
 
@@ -323,6 +343,26 @@ the end is steps 20-23. One batch and one release: the parts share the rows, the
 goldens and `FIRST_SCREEN`, and no `CLAUDE.md` criterion forces a split. The contract change has its
 plan review before the batch.
 
+### Dispatch order
+
+Three implementer runs, one after the other, in one working tree: part a, then part b, then part c with
+the end. One set of gates, one commit and one review, all after the third run. The split only protects the
+work from a lost run.
+
+| Run | Steps | What it leaves uncommitted for the next run |
+|---|---|---|
+| 1, part a | 1-8 | the code and component tests of its steps; the contract set of step 21 (`routes.json`, `tests/contracts.js`, `CONTRACTS.md`, `ROUTES.md`, `llms.txt`), which its `contracts` check needs; the generated `pages/`; the ceiling of 390 kB with the limits not yet set; the 300 px entry of `REVIEW_ART_SIZES` |
+| 2, part b | 9-13 | the code and component tests of its steps: the new `SelectionBar`, `SelAll` in each page, `picked`, `addToListAction`, the icon form of `MoreMenu`; the drop mark on the divider, which is right only after step 17 |
+| 3, part c and the end | 14-23 | nothing: it sets the bundle limits, writes the browser cases, goldens, specs and decisions of the whole batch, runs the gates and makes the one commit |
+
+- Runs 1 and 2 end with their focused checks green (Verification 1) and with the handoff line
+  `Session end partial progress`: the last step done, the next step, each measured number and each
+  deviation that the specs need. They do not commit, push, stash or run `check:fast`.
+- The browser cases, the goldens and the other specs are stale until run 3. That is expected.
+- Runs 2 and 3 read that line and `git status` first, keep every change they find, and continue at the
+  named step. A lost run is dispatched again in the same way.
+- Between the runs nothing else commits, stashes or edits code in this tree.
+
 ### Out of scope
 
 - A sender name on a request, a count +1 on a second add, an own confirm dialog, keyboard shortcuts.
@@ -346,6 +386,8 @@ plan review before the batch.
 | `DiceBar`, `RollPage`, `ModeRow`, `Chip`, `RollResult`, `OrGrid`, `RollPanel`, `StdPanel`, `AltPanel`, `CatalogPanel`, `AddSheet`, `PageHead`, `PinItem` (`.svelte`), `state/app.svelte.ts` | part a |
 | `SharedListPage`, `SelectionBar`, `SelBar`, `SelMode`, `SelAll` (new), `HomebrewBulk`, `ListsPage`, `ListPage`, `ListFind`, `CompactRow`, `AddToList`, `MoreMenu`, `HomebrewCards` (`.svelte`), `lib/pending.ts` | part b |
 | `RecordPane.svelte` (new), `recordPane.test.ts` (new), `RecordHost`, `DrawShare`, `TableRows`, `RowMain`, `TablesPage`, `SearchPage`, `SectionHead`, `TableNav` (`.svelte`), `styles/tokens.css` | part c |
+| `tools/artwork/lib.mjs`, `lib.test.mjs`, `docs/artwork.md` | the art sizes of the image review page (steps 7 and 17) |
+| `docs/fixtures/homebrew-file/README.md`, `lib/homebrewFile.test.ts` | the page's name; one assertion (step 2) |
 | the tests of each touched component | changed on purpose where they pin the old behavior |
 | `tests/app/states.js`, `inventory.js`, `sweep.js`, `typo.js`, `snapshots/*`, `tests/run-all.js`, `tests/e2e/flows.mjs` | step 20 |
 | `docs/specs/FEATURES.md`, `STATE.md`, `COVERAGE.md`, `META.md`, `I18N.md`, `DESIGN.md`, `PRODUCT.md`, `docs/decisions/`, `.impeccable/design.json`, `.claude/prompts/review.prompt.md` | step 21 |
@@ -364,8 +406,8 @@ A path with no directory is in `app/src/`; a component name is in `app/src/compo
    - New icon `build`, Material Icons build (Apache 2.0), size 18:
      `M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z`.
    - Phone bar: `.bar` gets `flex-wrap: wrap` and `.bar a` gets `min-width: max-content` in place of
-     `min-width: 0`; the 300 px media block goes. The columns stay equal while the labels fit. A label
-     that does not fit moves to a second row and is never cut (a large text size, 200% zoom).
+     `min-width: 0`; the 300 px media block goes. The columns are almost equal while the labels fit (a
+     long label takes a little more), so no check asks for equal columns. A label that does not fit moves to a second row and is never cut (a large text size, 200% zoom).
    - Header from 761 px with five jobs (class `five`): up to 999 px the tight insets of today's
      761-899 px block; up to 899 px the job icons are not drawn, the labels stay (as the dock at
      340 px). Measure at 761, 899, 900 and 999 px in RU with «99+».
@@ -408,8 +450,19 @@ A path with no directory is in `app/src/`; a component name is in `app/src/compo
      source, and the search of the Sources tab finds the row by either word. `HomebrewEditor` reads
      `HOME_NAMES` in place of its own copy. `preview/api/me-homebrew.mjs` imports the list, so the API
      refuses the new word with its present rule `duplicate`: name it in `CONTRACTS.md`.
+   - A source typed as «Хоумбрю» is refused with «Источник «Хоумбрю» уже есть.», and no list shows such a
+     source any more. This text is accepted: the word is the mark of an own record.
+   - **The import reads the same list.** `newName()` in `lib/homebrewFile.ts` gives a file source named
+     «Без источника» or "No source" that becomes a new source the name «Без источника 2» / "No source 2", in
+     the app and through `POST /api/v1/me/imports`. A custom name of that word in «Куда» is refused. No item
+     is lost, and «Хоумбрю» has this rule today. Name the import in `CONTRACTS.md` too, not only the rule of
+     the source save. Add one assertion for both languages beside the «Хоумбрю 2» one in
+     `homebrewFile.test.ts`.
    - Search for «Мои предметы», "My items" and «Хоумбрю» with `git grep` in `app/src`, `pages/src`,
      `preview/`, `llms.txt`, `docs/specs`, `DESIGN.md`, `tests/` (not `snapshots/`) and `docs/fixtures`.
+     Search also for a name that a line break splits: `git grep -nE '(«Мои|"My)$'` in the same paths. It
+     is in `llms.txt`, `CONTRACTS.md`, `FEATURES.md` (five places) and
+     `docs/fixtures/homebrew-file/README.md` (two places). The old decision files keep their words.
      Each hit is either the page (now «Хоумбрю»), the default source (now «Без источника») or the
      mark (stays). `openapi.json` has two hits, both the default source; its MCP fixture follows. Run
      `node tools/build.js` for the generated `pages/`.
@@ -418,9 +471,11 @@ A path with no directory is in `app/src/`; a component name is in `app/src/compo
    480 px of height or less at any width.
    - `RecordCard`: the three `max-width: 760px` dock blocks become one block with
      `(max-width: 760px), (max-height: 480px)`, scoped to `:global(:is(.itempage, .modal-card)) > .card.dossier`,
-     so the editor's preview and the pane of step 15 never draw a dock. The grid block becomes
-     `(min-width: 761px) and (min-height: 481px)`; under it the flex form of 560 px applies. The 50dvh
-     picture block drops its `max-width: 760px`. `.card.dossier` takes `max-width: var(--dossier-w)` and
+     so the editor's preview and the pane of step 15 never draw a dock. The grid block keeps
+     `(min-width: 761px)` and excludes `slim` (step 15). Only on the page and in the dialog (the same
+     `:is(...)` scope) a window of 480 px of height or less takes the flex form of 560 px in place of the
+     grid, and there the 50dvh picture rule holds at any width. The editor's preview reads no height
+     condition from 761 px: at 1440x450 nothing in it moves. `.card.dossier` takes `max-width: var(--dossier-w)` and
      `margin-inline: auto` in its base.
    - `RecordPage`, `ItemPage`: watch `--pdock-h` while `app.band === 'narrow' || app.short`.
    - `RecordModal`: the sheet block takes the same condition and `width: min(var(--dossier-w), 100%)`.
@@ -481,6 +536,8 @@ A path with no directory is in `app/src/`; a component name is in `app/src/compo
    - A lone result names its container `lone`, not `faces` (`OrGrid`, `RollPanel`, `CatalogPanel`): from
      a 641 px column it is the row face with a 300 px square picture, the name at `--t-section`, at most
      760 px wide. Two results keep the tall face. `ROLL_FIT`: its lone rows assert the new form.
+     Add an entry for 300 px to `REVIEW_ART_SIZES` (`tools/artwork/lib.mjs`; `docs/artwork.md`, "The card
+     follows the site's card").
 
 8. **Navigation marks and the pin (Q9, visual F9, ia P2.2).** `ModeRow` and the link form of `Chip` (the
    group chips of `TableNav`, `HomebrewTabs`) lose the pill, the fill and the hidden weight line: text at
@@ -517,6 +574,10 @@ A path with no directory is in `app/src/`; a component name is in `app/src/compo
     13 px, wrapped, never cut), `main`, then «Ещё» (`sel-more`) with the caller's items, a separator and
     «Снять выделение» last. The full count with its pieces stays in the polite region. `below` keeps its
     own line; the notify question and a sign-in prompt still take the place of the row.
+    - Up to 340 px the cell draws the count only: measured at 320 px it is 74 px wide in RU, and a long
+      total there makes the bar 124 px tall. The total, where the caller has one, stays in the polite
+      region and stands as the first line of «Ещё»: inert text, no menu item, no focus. From 341 px the
+      total wraps under the count.
 
     | Caller | `main` | `more` |
     |---|---|---|
@@ -575,6 +636,9 @@ A path with no directory is in `app/src/`; a component name is in `app/src/compo
     - Do **not** restart on a new `items` identity (the outline said so): an edit of a quantity or a live
       re-read makes a new array too, and a restart would take rows and the focus away. Those draw at once.
     - `whole` (an anchor, a return) keeps its meaning. «Все», the counts and the walk read every row.
+    - A restart makes the page shorter for a moment, so a reader deep in the rows can be moved. At each
+      width, after a restart with the first row above the header (or the sticky row of step 18), scroll
+      the rows' start under it, with no motion.
 
 15. **The detail pane (Q18, mock `f21-tables-1440`).** From 1440 px, in a window over 480 px of height, on
     `/tables/*` and `/search`, `RecordHost` draws the record in a pane in place of the dialog.
@@ -586,13 +650,15 @@ A path with no directory is in `app/src/`; a component name is in `app/src/compo
       scrolling inside. In the DOM it stands before the rows and after the filter column; `order` puts it
       at the right. Head: «N из M» / "N of M" (new `walkAt`), previous, next, «Открыть страницу».
       Body: `RecordCard` with `dossier` and the new `slim` (the picture over the text at 4:3 and at most
-      200 px, no grid, no dock) and `PickRow` with `inModal` (the address does not hold the record).
+      200 px, no grid, no dock: the grid block of step 3 gets `:not(.slim)`) and `PickRow` with `inModal` (the address does not hold the record).
     - With no record picked the pane shows one line: «Выберите строку - карточка откроется здесь.» /
       "Pick a row - its card opens here." No row opens by itself and no picture loads.
     - A press on a row fills the pane; the row gets `aria-current="true"`, `--surface2` and a lit
       `--muted2` border (`TableRows`, `current`). A mouse press leaves the focus on the row. A keyboard
       press (`event.detail === 0`) moves it to the pane's first control, and Escape in the pane returns
       it to the row. `StatusRegion` says the record's name after each change.
+    - Escape in the pane calls `preventDefault()`, because `SelectionBar` listens on the window and would
+      drop the ticks: the ticks stay. An open menu in the pane closes first, and that press does no more.
     - No history layer, no `app.dialogOpen`: the page's toast and Back work as on the plain page. A
       navigation empties the pane. A filter or a query keeps the record; «N из M» is not drawn while the
       walk does not hold it. A record that leaves the index closes, as today.
@@ -615,6 +681,9 @@ A path with no directory is in `app/src/`; a component name is in `app/src/compo
     one `--line` divider under each row and one over the first; hover draws `--surface`; a ticked row
     keeps `--surface2`, with a lit border; a GM-only row keeps its box. The override block of `CompactRow`
     goes where it then says the same. The row's picture is 80 px from 761 px (the thumbnail has 160 px).
+    - `.row-main .ra` keeps `width: 60px` as its base (up to 760 px), and the 80 px stand in a media block
+      with the same selector: the guard of `tools/artwork/lib.test.mjs` reads the base rule. Add an entry
+      for 80 px (thumb) to `REVIEW_ART_SIZES`, and correct `docs/artwork.md` where it names a size.
     - The record's name takes `var(--display)` and `--display-weight`: `.rname` (`RowMain`), `.cname`
       (`CompactRow`), the name of a tile, at `--t-small` there. The number, the tail, the tags and a list's
       own name on `/lists` keep the UI face.
@@ -625,8 +694,8 @@ A path with no directory is in `app/src/`; a component name is in `app/src/compo
     `.tsec-head` sticks under it, so the current tier is always named; no scroll listener.
     - `watchBarHeight(row, '--find-h')`; `scroll-padding-top` in `tokens.css` adds `var(--find-h, 0px)`, and a
       row in a section adds the height of its head to its `scroll-margin-top` (WCAG 2.4.11, cases 87, 122).
-    - After a query, a filter or a view change with the first row above the sticky row, scroll the rows'
-      start under it, with no motion.
+    - After a query, a filter or a view change the scroll rule of step 14 puts the rows' start under the
+      sticky row.
     - `/search` stays as it is: at most 300 ranked rows, and the reader refines the text at the top.
 
 19. **Small items.** «Искать везде» from a table calls `app.resetKinds()` before it opens `/search` (B1-n6).
@@ -636,7 +705,12 @@ A path with no directory is in `app/src/`; a component name is in `app/src/compo
 
 20. **Tests.**
     - Contract walk (`tests/app/contracts.js`): signed out, a row with `tab: 'homebrew'` lights no job; a
-      second walk of these nine rows as `gm1` lights `homebrew`.
+      second walk of these nine rows as `gm1` lights `homebrew`. The signed-out walk waits until
+      `data-lists` is not `pending`: `undefined` counts as signed in, so an early read lights `homebrew`.
+    - `tests/e2e/flows.mjs` presses «Отправить запрос владельцу»: change it to «Сообщить, что беру». The local
+      steps do not run this file.
+    - Case 129: the longest price in bags («Итого: 12 мешков 3 горсти (без цены: 2)») at 320 and 360 px, RU
+      and EN: the bar is at most 72 px; at 320 px the total is the first line of «Ещё».
     - Case 50, 63, 83, 85, 86, 88, 89, 90, 91, 96, 97, 99, 100, 102, 105, 106, 109, 112, 116, 117, 118, 123,
       125, 127, 129, 133, 134, 136, 138, 145, 146, 149, 150, 152 change where they pin what the steps
       change. Read each one before the change; a loosened number needs its cause in the handoff.
@@ -645,8 +719,13 @@ A path with no directory is in `app/src/`; a component name is in `app/src/compo
     - Case 152: 844x390 and 932x430, the page and the dialog.
     - Case 153: also `#/homebrew ~ select narrow as gm3`, `#/s/player-token-1`, its `~ ticked, compact`, the
       owner's list narrow and in selection, `#/tables/eq_weapon ~ selecting`, one table with the dialog
-      open; and each state of the list at 844x390 beside 390, 320 and 760.
-    - New: 154, the walk and the pane (360, 1180 and 1440 px); 155, a request in three presses at 360 px;
+      open; and each state of the list at 844x390 beside 390, 320 and 760. Also `#/search ~ selecting` and
+      `#/lists ~ selecting as gm1`, which hold «Все» beside «Фильтры».
+      - Also at 768x1024 and 1024x768, on touch: the owner's list at rest and in selection,
+        `#/s/player-token-1` and its `~ ticked`, `#/tables/eq_weapon ~ selecting`, and the table with the
+        dialog open. The pane, filled, at 1440x900 on touch.
+    - New: 154, the walk and the pane (360, 1180 and 1440 px), with Escape in the pane while rows are
+      ticked (the ticks stay) and with a menu open in it (the menu closes, the focus stays in the pane); 155, a request in three presses at 360 px;
       156, the sticky row; 157, one main action in the first screen; 158, the time of a view switch, a
       filter and a query on `/tables/eq_weapon` at 4x CPU (CDP), written to the log and never failing.
     - `FIRST_SCREEN`: also 320x640 and 640x360 for each row. There the check is that the primary content
@@ -663,7 +742,7 @@ A path with no directory is in `app/src/`; a component name is in `app/src/compo
     - Contract set: `routes.json` (`tab` `lists` becomes `homebrew` on the nine rows whose `resolves.hash`
       starts with `#/homebrew`; three `why` texts), `tests/contracts.js` (five jobs or null; `lists` only on
       `#/lists`, `homebrew` only on `#/homebrew...`; the two texts with the old page name), `CONTRACTS.md`
-      (the lit job, the reserved source names), `ROUTES.md` ("Sections", "Homebrew"), `llms.txt`.
+      (the lit job; the reserved source names in the source save and in the import), `ROUTES.md` ("Sections", "Homebrew"), `llms.txt`.
     - `FEATURES.md`: "Rolling", "Tables and search", "Lists", "Account and browser lists" (the send, the bar),
       "Records" (the dock, the walk, the pane), "Homebrew", "Chrome". `STATE.md`: `rolls.done`, the pane.
       `I18N.md`: the names. `META.md`: the budget. `COVERAGE.md`: the cases.
@@ -719,7 +798,7 @@ A path with no directory is in `app/src/`; a component name is in `app/src/compo
 | a table of 0, 1, 529 rows | the plate; one row, both walk controls off; first 60 rows, then steps | case 136, 154 |
 | `/s/` with 0, 1, 100 (the limit), 300 entries | 0: no «Взять»; the rest as now, numbers of three digits fit | component test, sweep |
 | one past the entry limit in a request | today's refusal, the ticks stay | unchanged |
-| the bar: 1, 100, 300 ticks, a long price in bags | one row up to 72 px; the total wraps in its cell | case 129, 320 and 360 px |
+| the bar: 1, 100, 300 ticks, a long price in bags | one row up to 72 px. Up to 340 px the count only, the total is the first line of «Ещё»; from 341 px the total wraps in its cell | case 129, the long price at 320 and 360 px |
 | lists 0, 50 (the limit), 150 in the add menu | unchanged; the record's name adds one line | case 27, 103 |
 | the owner's list with the longest name, both notes, 300 rows | the name wraps from 1000 px; two notes side by side; rows in steps | case 105, 132, golden |
 | 360 px and 1180 px | each step's narrow and wide form | sweep |
@@ -747,6 +826,7 @@ the visual viewport rule. The pane scrolls inside; nothing sticky can grow past 
 | A picture in the pane fails | the kind glyph |
 | A conflict in another tab | unchanged |
 | A reader already has a source named «Без источника» | it stays and works; a rename of it, or a new one with that name, is refused as a duplicate |
+| A file holds a source named «Без источника» or "No source", and it becomes a new source | the import names it «Без источника 2» / "No source 2", in the app and through the API; all its items arrive. That word as a custom name in «Куда» is refused |
 | A stale tab | shows the old words; the addresses and the file open in both builds |
 | A revert | nothing is stored by B3, so nothing is lost |
 
@@ -771,12 +851,15 @@ and the search only; `/roll/alt` has no «Свой бросок».
 3. **The 8px Gap Rule**: case 153 passes with the states and sizes of step 20, so no two boxed controls on
    touch stand closer than 8 px: the shared page's buttons, the one-row bar, «Все» beside «Фильтры», the
    dice, «Свой бросок» and «Настроить», the walk controls and «Закрыть», the owner's head and row icons.
-4. «Мои предметы» and "My items" have no hit in `app/src`, `pages/`, `llms.txt`, `preview/`, `docs/specs` and
-   `DESIGN.md`. An own item with no source stands under «Без источника» on `/homebrew`, in the editor, the
+   This holds on touch from 761 px too: 768x1024, 1024x768 and, for the filled pane, 1440x900.
+4. «Мои предметы» and "My items" have no hit in `app/src`, `pages/`, `llms.txt`, `preview/`, `docs/specs`,
+   `DESIGN.md` and `docs/fixtures/homebrew-file/README.md`, in a search that folds white space (each run of
+   spaces and line breaks reads as one space; a scratchpad script). An own item with no source stands under «Без источника» on `/homebrew`, in the editor, the
    filter, the move sheet, the import and `/tables/homebrew`; on a shared list, in a relation line and on
    paper its mark is still «Хоумбрю».
 5. `homebrewFile.test.ts` passes with no changed fixture: a file made before B3 imports the same, and an
-   export holds no name of the default source.
+   export holds no name of the default source. The one exception has its assertion: a file source named
+   «Без источника» / "No source" that becomes a new source gets the suffix « 2».
 6. At 844x390 and 932x430, RU and EN, scroll 0: the record page and the dialog show the name and
    «В список» in the window; the dock is one row; the picture stands beside the name; no focus lands under
    the dock; a toast ends above it. At 1180x720 and in the editor's preview nothing moves.
@@ -792,8 +875,9 @@ and the search only; `/roll/alt` has no «Свой бросок».
     pin it is not offered.
 12. From an open `/s/player-token-1` at 360 px a request takes three presses (case 155): «Взять предметы», a
     row, «Сообщить, что беру». A GM link and the owner's own view keep their set.
-13. At 360x640, 320x568 and 640x360 the selection bar is one row, at most 72 px, on each of its pages; no
-    control is cut in RU or EN; «Все» above the rows ticks the drawn rows; «Снять выделение» is the last
+13. At 360x640, 320x568 and 640x360 the selection bar is one row, at most 72 px, on each of its pages, also
+    with a long price in bags; at 320 px the cell shows the count only and the total is the first, inert
+    line of «Ещё»; from 341 px the total is in the cell, whole. No control is cut in RU or EN; «Все» above the rows ticks the drawn rows; «Снять выделение» is the last
     item of «Ещё» and returns the focus as today.
 14. Signed out on a phone, «В список» in the bar's «Ещё» leads through the sign-in to the add sheet with the
     same ticks and counts.
@@ -807,6 +891,7 @@ and the search only; `/roll/alt` has no «Свой бросок».
 18. Case 154, 1440x900: no row is open on arrival and no large picture loads; a press on row 1 fills the
     pane, the address does not change, Back leaves the table; next opens the next filtered row; the first
     and the last disable one control; a keyboard press moves the focus to the pane and Escape returns it.
+    With rows ticked that Escape keeps every tick; with a menu open in the pane it closes the menu only.
 19. Case 154, 360 and 1180 px: the same walk in the dialog; Back closes it in one press; the focus is then
     on the last record's row.
 20. Case 156, 360x640: after a scroll of 3000 px on `/tables/eq_weapon` the search box, «Фильтры» and the
@@ -822,8 +907,9 @@ and the search only; `/roll/alt` has no «Свой бросок».
 
 ### Verification (targeted; one heavy command at a time)
 
-1. After each part: `npx vitest run <the tests of the touched files>` with `VITEST_MAX_WORKERS=4`, then
-   `npm run typecheck`. After step 2 also `node tests/run-all.js contracts,dataint` and the tests of
+1. At the end of each run ("Dispatch order"): `npx vitest run <the tests of the touched files>` with
+   `VITEST_MAX_WORKERS=4`, then `npm run typecheck`. In parts a and c also
+   `node --test tools/artwork/lib.test.mjs` (the art sizes). After step 2 also `node tests/run-all.js contracts,dataint` and the tests of
    `preview/api`. No full `check`, `check:built`, sweep, states or golden run on this host.
 2. After part c one `npm run build:test`, then one call at a time: `node tests/app/states.js "--only=<n> ("`
    for 83, 97, 105, 129, 150, 152, 153, 154, 155, 156, 157, 158; `node tests/run-all.js app/contracts`;
@@ -846,8 +932,9 @@ one more remediation cycle and release (0.75-1 h) if it finds a defect. No `chec
 - Do not store the pane, the walk, the rolls or a pressed offer. Do not put a record into the address.
 - Do not change the key `hb`, a `book` field, `tools/share-card.mjs` or a file fixture for the rename.
 - Do not restart `DrawShare` on a new array.
-- The five labels at 320 px in EN are the tightest line ("Homebrew" is about 60 of 64 px). If the bar wraps
-  there, take the side padding (2 px a side). If it still wraps, report it.
+- The five labels at 320 px in EN take one row in a measured model with 2 px of side padding: "Homebrew" is
+  65.4 px, the others 63.7 px. The columns are not exactly equal, so no check may ask for that. If the
+  built bar wraps there, report it.
 - `position: sticky` on `.searchrow` needs its parent to be `main`: a wrapper around it breaks it.
 - The dock rule must not reach the editor's preview: check 1440x450 once.
 - `CompactRow` and `TableRows` share the global flat-row rules: change both in one step, or case 98 fails.
@@ -856,7 +943,9 @@ one more remediation cycle and release (0.75-1 h) if it finds a defect. No `chec
 - Fallback, only if the implementer reports that one pass cannot hold the batch: cut before steps 15 and
   16 (the pane and the walk), which then follow as B4 with their own review and release. The criterion is
   a review that cannot be held in one pass. The cost is one more gate set, about 2 h. The stat columns
-  and case 128 then stay until B4.
+  and case 128 then stay until B4. Case 154, acceptance 18 and 19, the pane and walk states, decision 7,
+  The Detail Pane Rule and the walk and pane part of acceptance 3 (with their sizes in case 153) and 25
+  move to B4 too. Steps 17-19 stay in B3.
 
 ## Items not planned
 
