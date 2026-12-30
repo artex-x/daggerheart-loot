@@ -742,7 +742,7 @@ describe('the selection bar', () => {
     render(App, { env: at({ clipboard: fakeClipboard({ fail: true }) }) });
     await userEvent.click(rowCheckboxes()[0] as HTMLElement);
     await userEvent.click(screen.getByRole('button', { name: 'Скопировать текст' }));
-    expect(screen.getByRole('alert')).toHaveTextContent('Не удалось скопировать');
+    expect(screen.getByRole('alert')).toHaveTextContent('Не получилось скопировать');
   });
 
   it('copies nothing and says nothing when a selection outlives the row it named', async () => {
@@ -799,7 +799,7 @@ describe('the table link', () => {
   it('says so when the clipboard refuses', async () => {
     render(App, { env: at({ clipboard: fakeClipboard({ fail: true }) }) });
     await userEvent.click(screen.getByRole('button', { name: 'Ссылка на таблицу' }));
-    expect(screen.getByText('Не удалось скопировать')).toBeInTheDocument();
+    expect(screen.getByText('Не получилось скопировать')).toBeInTheDocument();
   });
 
   it('copies the preview link of the table, the filter and a block, with no v', async () => {

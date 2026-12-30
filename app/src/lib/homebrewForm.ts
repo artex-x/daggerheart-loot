@@ -578,21 +578,6 @@ export function cardMatches(card: CardContent, q: string): boolean {
   return namesMatch(card, q) || namesMatch({ en: card.ensub, ru: card.rusub }, q);
 }
 
-/* Here, not in homebrew.ts: homebrew.ts stays clear of search.ts, whose stemmers the
-   artwork review's transpiled copy of the label code cannot resolve. */
-/** Returns whether either language of the record's name holds `q`; `q` is already folded
- *  (`foldQuery`). */
-export function recordMatches(r: Record_, q: string): boolean {
-  return foldQuery(r.ru).includes(q) || foldQuery(r.en).includes(q);
-}
-
-/** Returns the records whose name holds `query` as search folds it, in order; a blank
- *  query keeps every record (the rule of `matchLists`). */
-export function matchRecords<T extends Record_>(records: readonly T[], query: string): T[] {
-  const q = foldQuery(query.trim());
-  return q ? records.filter((r) => recordMatches(r, q)) : [...records];
-}
-
 /** What the set or rule card form holds: the name, the subtitle and the text in each
  *  language, as the boxes show them. */
 export interface CardDraft {

@@ -51,11 +51,10 @@
     type HomebrewTab
   } from '../lib/hash.js';
   import { groupsOf } from '../lib/homebrew.js';
-  import { matchRecords } from '../lib/homebrewForm.js';
   import { LIST_SEARCH_AT } from '../lib/lists.js';
   import { countOf } from '../lib/plural.js';
   import { hiddenTags } from '../lib/rowTags.js';
-  import { parseQuery } from '../lib/search.js';
+  import { matches, parseQuery, statLineFor } from '../lib/search.js';
   import type { Record_ } from '../lib/types.js';
   import type { Band } from '../ports/index.js';
   import type { AppState } from '../state/app.svelte.js';
@@ -103,7 +102,14 @@
       seenSeg = seg;
     });
   });
-  const found = $derived(finding ? matchRecords(store.records, findQ) : store.records);
+  /* The words of `/search` and of the tables, over names, descriptions and stat lines. */
+  const terms = $derived(parseQuery(findQ));
+  const statLine = $derived(statLineFor(app.lang, t));
+  const found = $derived(
+    finding && terms.length
+      ? store.records.filter((it) => matches(it, terms, statLine))
+      : store.records
+  );
   const facetOf = (it: Record_, g: string): string => plainFacets(it)[g] ?? '';
   const facRows = $derived(
     narrowRows(
@@ -240,7 +246,6 @@
   });
 
   /* The count line while a filter or a query narrows the list, and the empty state's cause. */
-  const terms = $derived(parseQuery(findQ));
   const chosen = $derived(chosenLabels(facRows, inForce));
   const narrowed = $derived(chosen.length > 0 || terms.length > 0);
   const values = $derived(chosen.map((c) => c.label).join(', '));
@@ -251,7 +256,7 @@
     const fill = (s: string): string =>
       s.replace(/%[qv]/g, (m) => (m === '%q' ? findQ.trim() : values));
     if (chosen.length) return fill(terms.length ? t.emptyBoth : t.emptyFilters);
-    return terms.length ? fill(t.emptyQuery) : '';
+    return terms.length ? fill(t.emptySearch) : '';
   });
   const hide = $derived(hiddenTags('homebrew', inForce, false));
 
@@ -378,7 +383,12 @@
 <ResultSaid text={said} />
 
 {#if app.user === null}
-  <SignInPrompt {app} lead={t.hbSignIn} after={{ hash: app.hash }} />
+  <!-- Up to 760 px no line under the heading says what the page is for. -->
+  <SignInPrompt
+    {app}
+    lead={band === 'narrow' ? `${t.hbEmpty} ${t.hbSignIn}` : t.hbSignIn}
+    after={{ hash: app.hash }}
+  />
 {:else if app.user}
   {#if store.status === 'error'}
     <LoadState {t} failed text={t.hbLoadFailed} onretry={() => void store.load()} />
@@ -432,7 +442,7 @@
                 <div class="grow">
                   <SearchBox
                     value={findQ}
-                    placeholder={t.searchShort}
+                    placeholder={t.hbFindOwn}
                     label={t.hbFindOwn}
                     oninput={(v: string) => {
                       app.keepAsked('homebrew/items', v);

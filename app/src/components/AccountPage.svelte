@@ -58,10 +58,18 @@
   /* «Скачать мои данные (ZIP)» while its zip is built. */
   let exporting = $state(false);
 
+  /* Rule 20: a button turns off while its action runs, and the browser drops its focus. */
+  async function giveBack(at: Element | null): Promise<void> {
+    await tick();
+    if (document.activeElement === document.body) (at as HTMLElement | null)?.focus();
+  }
+
   async function exportData(): Promise<void> {
+    const at = document.activeElement;
     exporting = true;
     await app.exportData();
     exporting = false;
+    await giveBack(at);
   }
 
   const typedOk = $derived(typed.trim().toLowerCase() === t.deleteWord);
@@ -158,6 +166,13 @@
       if (!live) return;
       ids = list;
       idsFailed = list === null;
+      const row = refocus;
+      refocus = null;
+      if (row) {
+        void tick().then(() => {
+          row.querySelector('button')?.focus();
+        });
+      }
     });
     return () => {
       live = false;
@@ -169,6 +184,7 @@
     done?: (r: AuthResult) => void
   ): Promise<void> {
     if (busy) return;
+    const at = document.activeElement;
     busy = true;
     app.alreadyLinked = null;
     try {
@@ -178,6 +194,7 @@
     } finally {
       busy = false;
       going = null;
+      void giveBack(at);
     }
   }
 
@@ -193,12 +210,18 @@
     });
   }
 
+  /* The row of a disconnected identity: its «Подключить» takes the focus once read. */
+  let refocus: Element | null = null;
+
   function disconnect(id: string): void {
+    const row = document.activeElement?.closest('li') ?? null;
     void act(
       () => cloud?.auth.unlink(id) ?? Promise.resolve({ ok: false, error: 'failed' }),
       (r) => {
-        if (r.ok) reread++;
-        else app.say((t) => t.accountFailed, { error: true });
+        if (r.ok) {
+          refocus = row;
+          reread++;
+        } else app.say((t) => t.accountFailed, { error: true });
       }
     );
   }

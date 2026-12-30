@@ -15,17 +15,30 @@ export function keepRowsStart(app: () => AppState, fresh: () => string): void {
   let nav = untrack(() => app().navigations);
   $effect(() => {
     const now = fresh();
+    /* Read outside `untrack`: a navigation alone moves the stamp too. */
+    const navigations = app().navigations;
     untrack(() => {
-      const { navigations, env } = app();
+      const { env } = app();
       const moved = navigations !== nav;
       const asked = now !== seen;
       nav = navigations;
       seen = now;
       const rows = asked && !moved ? document.querySelector('[data-primary]') : null;
       if (!rows) return;
-      const edge = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-      if (rows.getBoundingClientRect().top < edge)
-        env.scroll.into(rows, { block: 'start', behavior: 'instant' });
+      const place = (): void => {
+        const edge = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+        if (rows.getBoundingClientRect().top < edge)
+          env.scroll.into(rows, { block: 'start', behavior: 'instant' });
+      };
+      place();
+      /* A pick in a sheet: its close goes Back, and the browser restores the offset. */
+      if (!document.querySelector('dialog[open]')) return;
+      const again = (): void => {
+        requestAnimationFrame(() => {
+          if (app().navigations === navigations) place();
+        });
+      };
+      window.addEventListener('popstate', again, { once: true });
     });
   });
 }

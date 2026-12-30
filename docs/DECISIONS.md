@@ -18,7 +18,7 @@ deleted.
 - 2026-12-30 - [A new question redraws a long table in steps too](decisions/2026-12-30-a-new-question-redraws-a-long-table-in-steps.md)
 - 2026-12-30 - [A shared list leads with the request to its owner](decisions/2026-12-30-a-shared-list-leads-with-the-request-to-its-owner.md)
 - 2026-12-30 - [From 1440 px a table shows the record in a pane beside its rows](decisions/2026-12-30-from-1440-px-a-table-shows-the-record-in-a-pane.md)
-- 2026-12-30 - [Own items are the fifth job, Homebrew, after the sign-in](decisions/2026-12-30-own-items-are-the-fifth-job-homebrew.md)
+- 2026-12-30 - [Own items are the fifth job, Homebrew](decisions/2026-12-30-own-items-are-the-fifth-job-homebrew.md)
 - 2026-12-30 - [The configured bundle ceiling rises to 390 kB](decisions/2026-12-30-the-configured-bundle-ceiling-rises-to-390-kb.md)
 - 2026-12-30 - [The default source is named No source](decisions/2026-12-30-the-default-source-is-named-no-source.md)
 - 2026-12-29 - [Bog Witch is source bw, one flat list of 25](decisions/2026-12-29-bog-witch-is-source-bw-one-flat-list-of-25.md)

@@ -94,6 +94,69 @@ State whether the project's usability standards must be raised.
   «Хоумбрю» stays the mark of an own record on shared lists, badges and paper; the configured bundle
   ceiling rises from 370 to 390 kB; the record dock holds in each window of 480 px of height or less;
   the request button is "Tell the owner" in English; a press on a row ticks it on the shared page only.
+- Owner, 2026-12-30, phone screenshots of the item editor (follow-up release). Later: "I am not
+  enforcing, just asking, you decide", also for the header. (O1) Decided: `Crumb.svelte` stays as is; a
+  short heading stays beside the way back, to keep the first card high. O4 removes the clutter. (O2) The language control and the tier control each stay on one line on a phone.
+  (O3) Find the other controls that wrap the same way and fix them too. Home: `FEATURES.md`, `DESIGN.md`.
+  (O4, orchestrator's decision on the owner's "you decide") In the item editor, the line under the
+  heading is not drawn while it would only say «Хоумбрю» (no source and no tier). Home: `FEATURES.md`.
+- Owner, 2026-12-30 (O7), phone screenshot: the editor's trait control (8 options, ragged rows in one
+  pill track) "also looks strange"; the range control below it has the same form. Recommended fix: a
+  Seg that cannot fit one row draws its options as an even grid of bordered options, not a pill track.
+- Owner, 2026-12-30 (O8): when the second review ends, make an HTML page with three parts per item:
+  the problem, the current state (screenshot), and the proposal (the "after" mock screenshot). Orchestrator's default, told to the
+  owner: clear defects with no visible design change may be fixed meanwhile; visual changes and product
+  choices wait for the owner's answer to the page.
+- Owner, 2026-12-30 (O9): "yes to all including P18" - P1-P17 of `mocks/second-review.html` as
+  recommended, P18 now (not later), P19 keep as is. This is batch B5, after B4 (the plain defects).
+  The page's departures from the reports (P4, P7, P9h, P9i, P16) win. Homes as the reports name them.
+- Owner, 2026-12-30 (O10): "plan, prefer less batches, start implementing assuming i am afk". B5 is
+  one batch. B4 and B5 ship in one release, after one review of both (orchestrator's default). Take the
+  recommended option at each choice and log it in chat.
+- Owner, 2026-12-30 (O11): after the B4+B5 release, one more review round, the same four reviews again
+  (sizes, flows, states and wraps, consistency), two heavy agents at a time. Closeout comes after it.
+  Default for its result (owner AFK): fix plain defects and ship; put visual changes and product choices
+  on a page as in O8 and wait.
+- Owner, 2026-12-30 (O12): "maybe some additional checks make sense for final review". Added to the
+  third round (orchestrator's choice): (a) a by-eye pass over phone screenshots of every page and state
+  for anything that looks broken, since the owner's finds passed the measured checks; (b) a signed-out,
+  read-only pass on the live site after the release; (c) a regression check of the B4+B5 diff against
+  the behavior before it; (d) WebKit and Firefox only if an engine is already on this computer, with
+  no download. Both engines are installed now (the owner asked, 2026-12-30): Firefox 158 for Puppeteer
+  (`browser: 'firefox'`, checked headless on the live site); WebKit 27.2 in
+  `C:\Users\Ignat\.dhloot\webkit` (set `PLAYWRIGHT_BROWSERS_PATH` to its `browsers` folder; its
+  `node_modules/playwright`).
+- Owner, 2026-12-30 (O14), two 1920 px screenshots of `/search`: the start plate (720 px) must match the
+  «Ничего не найдено» plate (full content width); "maybe there are other views like this". Part of B5,
+  with P8. Reverses B3 step 19 (visual F18) by the owner's choice. Check each narrowed plate:
+  `SearchPage.svelte`, `TablesPage.svelte`, `HomebrewPage.svelte`, `ListsPage.svelte`,
+  `ListFind.svelte` (some 720px rules there narrow other things than a plate), and each other `Empty`.
+  One rule: two plates of one page have one width. Home: `DESIGN.md`.
+- Owner, 2026-12-30 (O15), 1920 px screenshot of `/roll/std` with two results: "looks skewed here". Cause:
+  `RollResult.svelte` caps `.dealt` at 380 px in a `1fr auto 1fr` grid of `OrGrid.svelte` and does not
+  center it, so both cards sit at the left of their columns. Fix (part of B5): the pair is symmetric in
+  the results column, each card centered in its half (`margin-inline: auto`). Check the lone 760 px
+  result and the 2x2 roll the same way.
+- Owner, 2026-12-30 (O16), same page with one result: "should it take full screen or be rendered
+  somehow differently?" Decided by the owner ("Full width"): the lone card fills the
+  results column (no 760 px cap), picture 300 px at the left, text measure capped near 70 characters,
+  the actions at their natural width at the card's foot (no stretched «В список»). Part of B5; this
+  replaces the 760 px of `DESIGN.md`, "The Roll Page Rule", and replaces O15 for the lone case.
+- Owner, 2026-12-30 (O17), screenshot of the desktop filter column of a homebrew table: "maybe we can
+  also do smth about filter chips when there is 1 chip per line". Recommended default, unless the owner
+  answers otherwise: in the filter column (and the filter sheet) the chips of a row grow to fill it
+  (`flex: 1 1 auto`, label centered), so a lone chip is a full-width bar and no row is ragged; «и ещё N»
+  keeps its own width. CSS only. Part of B5.
+- Owner, 2026-12-30 (O13): phone check over adb approved, in the final review round. The owner connects
+  the phone (USB debugging, Brave open) then: tell them when the round starts and wait for them, but do
+  not block the other reviews. Download Google's Android platform-tools at that time (approved), outside
+  the checkout (`C:\Users\Ignat\.dhloot\`). Open only a new tab on the loot site; touch no other tab.
+  Remind them to turn USB debugging off afterwards.
+- Owner, 2026-12-30 (O5): "let's show it always" - the «Хоумбрю» job is in the bar for signed-out
+  readers too; `/homebrew` keeps its sign-in plate. Replaces "signed in only" of 2026-12-25. Home:
+  `docs/decisions/`, `FEATURES.md`, `ROUTES.md`, `DESIGN.md`. Follow-up release.
+- Owner, 2026-12-30 (O6): the second review also covers consistency; a separate consistency reviewer is
+  acceptable. The orchestrator dispatches one (report `reviews/second-consistency.md`) when a slot is free.
 - The mocks directory is untracked scratch: never `git add` it.
 - Task id `ux-review` (chosen by the orchestrator).
 

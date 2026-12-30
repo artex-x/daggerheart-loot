@@ -15,7 +15,7 @@
   import Icon from './Icon.svelte';
   import SelectionBar from './SelectionBar.svelte';
   import SignInPrompt from './SignInPrompt.svelte';
-  import { barAdd, selStart } from './selFocus.js';
+  import { barAdd, barRest, restAfter, selStart } from './selFocus.js';
   import type { IconName } from '../lib/icons.js';
   import type { ListEntryMeta } from '../lib/lists.js';
   import { selCountText } from '../lib/i18n.js';
@@ -98,7 +98,10 @@
   const printOff = $derived(!n || app.printing || app.printTarget === 'wait');
 
   function send(): void {
-    if (token !== null) void sender?.send(token, lines, undefined, takenMeta);
+    if (token === null) return;
+    const at = document.activeElement;
+    void sender?.send(token, lines, undefined, takenMeta);
+    void restAfter(at);
   }
 
   let remember = $state(false);
@@ -133,7 +136,7 @@
   function cancelPrompt(): void {
     asked = null;
     void tick().then(() => {
-      (printButton?.isConnected ? printButton : barAdd())?.focus();
+      (printButton?.isConnected ? printButton : barRest())?.focus();
     });
   }
 

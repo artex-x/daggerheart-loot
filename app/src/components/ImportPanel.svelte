@@ -281,7 +281,7 @@
       void app.homebrew?.read();
       app.say((t) => t.importRefused, { error: true });
     } else {
-      app.say((t) => t.accountFailed, { error: true });
+      app.say((t) => t.hbImportFailed, { error: true });
     }
   }
 </script>

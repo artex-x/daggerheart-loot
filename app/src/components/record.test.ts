@@ -835,7 +835,7 @@ describe('taking a record somewhere else', () => {
        it leaves somebody pasting nothing into a chat. */
     render(App, { env: at('cc1', { clipboard: fakeClipboard({ fail: true }) }) });
     await pressMore('Скопировать название');
-    expect(screen.getByText('Не удалось скопировать')).toBeInTheDocument();
+    expect(screen.getByText('Не получилось скопировать')).toBeInTheDocument();
   });
 
   it('offers the share sheet whether or not the browser has one', async () => {
@@ -922,7 +922,7 @@ describe('taking a record somewhere else', () => {
     expect(clip.last.image).toBeUndefined();
     expect(clip.last.rich?.plain).toContain('Спальный мешок');
     expect(
-      screen.getByText('Не удалось скопировать картинку - скопирован текст')
+      screen.getByText('Не получилось скопировать картинку - скопирован текст')
     ).toBeInTheDocument();
   });
 
@@ -941,15 +941,15 @@ describe('taking a record somewhere else', () => {
     const image = fakeImage({ failDownload: true });
     render(App, { env: at('ci1', { clipboard: clip, image }) });
     await pressMore('Скопировать изображение');
-    expect(screen.getByText('Не удалось сохранить картинку')).toBeInTheDocument();
-    expect(screen.queryByText('Не удалось скопировать')).not.toBeInTheDocument();
+    expect(screen.getByText('Не получилось сохранить картинку')).toBeInTheDocument();
+    expect(screen.queryByText('Не получилось скопировать')).not.toBeInTheDocument();
   });
 
   it('says nothing when somebody dismisses their own share sheet', async () => {
     /* Changing your mind is not an error, and reporting it would be nagging. */
     render(App, { env: at('cc1', { share: fakeShare({ result: 'dismissed' }) }) });
     await userEvent.click(screen.getByRole('button', { name: 'Поделиться' }));
-    expect(screen.queryByText('Не удалось скопировать')).not.toBeInTheDocument();
+    expect(screen.queryByText('Не получилось скопировать')).not.toBeInTheDocument();
     expect(screen.queryByText('Ссылка скопирована')).not.toBeInTheDocument();
   });
 
@@ -1013,6 +1013,10 @@ describe('the tier ladder', () => {
     expect(
       within(screen.getByRole('dialog')).getByText('Продвинутый Палаш')
     ).toBeInTheDocument();
+    /* The pressed rung left the card: the focus stays in the dialog. */
+    await waitFor(() => {
+      expect(screen.getByRole('dialog').contains(document.activeElement)).toBe(true);
+    });
   });
 
   it('draws no ladder for a piece that stands alone', () => {
@@ -1093,6 +1097,16 @@ describe('the tier ladder', () => {
     router.navigate('#/i/ci1');
     await tick();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('returns the focus to «Новый список» after «Отмена» of the sign-in prompt in the menu', async () => {
+    render(App, { env: at('q1', { cloud: fakeCloud(SEED) }) });
+    await userEvent.click(screen.getByRole('button', { name: 'В список' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Новый список' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Отмена' }));
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Новый список' })).toHaveFocus();
+    });
   });
 
   it('closes the add-to-list menu on Escape and returns focus to its toggle, leaving the modal open', async () => {

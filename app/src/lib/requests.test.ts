@@ -224,7 +224,7 @@ describe('whoText and ageText', () => {
       'По ссылке для игроков · 10 минут назад · истечёт через 50 минут'
     );
     expect(whoText(req({ audience: 'gm' }), NOW, 'en', en)).toBe(
-      'Through the GM link · 10 minutes ago · expires in 50 minutes'
+      "Through the GM's link · 10 minutes ago · expires in 50 minutes"
     );
   });
 

@@ -428,7 +428,7 @@
               pubOpen = !pubOpen;
             }}
           />{/if}{#if shared?.hnote}&#32;·&#32;<MetaToggle
-            label={t.noteGmLink}
+            label={t.noteHid}
             expanded={gmOpen}
             onclick={() => {
               gmOpen = !gmOpen;

@@ -155,7 +155,20 @@ describe('#/homebrew', () => {
       ['SPAN', 'Без источника']
     ]);
     expect(within(panel).queryByRole('link')).toBeNull();
+    /* No item, so no file to download. */
+    expect(within(panel).queryByRole('button', { name: t.exportJson })).toBeNull();
     await expectNoA11yViolations(container);
+  });
+
+  it('makes nothing on Enter while the focus is on «Отмена», and closes the field', async () => {
+    page('gm2');
+    const panel = await sources();
+    await userEvent.click(within(panel).getByRole('button', { name: t.hbNewSource }));
+    await typeInto(t.hbNewSource, 'Абв');
+    within(panel).getByRole('button', { name: t.cancel }).focus();
+    await userEvent.keyboard('{Enter}');
+    expect(screen.queryByLabelText(t.hbNewSource)).not.toBeInTheDocument();
+    expect(within(panel).queryByText('Абв')).not.toBeInTheDocument();
   });
 
   it('counts twenty sources against the limit', async () => {
@@ -1811,7 +1824,6 @@ describe('the Items tab search', () => {
     const { container } = page('gm1', { fake: { fillItems: 8 } });
     expect(await screen.findByText('8 предметов из 8')).toBeInTheDocument();
     const box = screen.getByRole('searchbox');
-    expect(box).toHaveAttribute('placeholder', t.searchShort);
     expect(box).toHaveAccessibleName(t.hbFindOwn);
     /* The box, then the count. */
     const count = screen.getByText('8 предметов из 8');
@@ -1858,6 +1870,17 @@ describe('the Items tab search', () => {
     await sources();
     await items();
     expect(screen.queryByRole('searchbox')).toBeNull();
+  });
+
+  it('finds an own item by a word of its description, as the tables and `/search` do', async () => {
+    page('gm1', { fake: { fillItems: 8 } });
+    const box = await screen.findByRole('searchbox');
+    expect(box).toHaveAttribute('placeholder', t.hbFindOwn);
+    await userEvent.type(box, 'тлеет');
+    expect(screen.getByText('Топор Тлеющих Углей')).toBeInTheDocument();
+    await userEvent.clear(box);
+    await userEvent.type(box, 'zzz');
+    expect(screen.getByText(t.emptySearch.replace('%q', 'zzz'))).toBeInTheDocument();
   });
 
   it('keeps the query across a tab press', async () => {
@@ -2482,7 +2505,8 @@ describe('the page head', () => {
         expect(document.querySelector('.page-head .morewrap, .pickrow .morewrap')).toBeNull();
       };
       const out = page(null, { env });
-      await screen.findByText(t.hbSignIn);
+      /* Up to 760 px the plate also says what the page is for. */
+      await screen.findByText(viewport ? `${t.hbEmpty} ${t.hbSignIn}` : t.hbSignIn);
       pinNone();
       await expectNoA11yViolations(out.container);
       cleanup();

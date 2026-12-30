@@ -164,6 +164,9 @@ describe('signed in as gm1', () => {
     expect(
       await screen.findByRole('button', { name: 'Подключить Discord' })
     ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Подключить Discord' })).toHaveFocus();
+    });
     expect(screen.queryByRole('button', { name: /Отключить (Google|Discord)/ })).toBeNull();
     expect(
       screen.getByText(

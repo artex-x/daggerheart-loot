@@ -13,6 +13,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
 import '../test/pages.js';
 import { fakeEnv, fakeData, fakeViewport, memoryRouter, noData } from '../ports/index.js';
+import { fakeCloud } from '../ports/fake-cloud.js';
+import { SEED } from '../ports/fake-cloud-seed.js';
 import type { Env } from '../ports/index.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
 import { pinItem } from '../test/pageHead.js';
@@ -127,6 +129,22 @@ const count = (): string | null | undefined =>
   document.querySelector('main .count')?.textContent.replace(/\s+/g, ' ').trim();
 
 describe('the head', () => {
+  it('leaves the focus out of the box on a Back or Forward', async () => {
+    const router = memoryRouter('#/tables');
+    render(App, { env: at({ router }) });
+    router.navigate('#/search');
+    await tick();
+    expect(box()).not.toHaveFocus();
+  });
+
+  it('says that the own items did not load, with «Повторить», over the catalog matches', async () => {
+    const cloud = fakeCloud(SEED, 'gm1', { hold: { own: 'fail' } });
+    render(App, { env: at({ cloud }) });
+    expect(await screen.findByText(ru.hbLoadFailed)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: ru.retry }));
+    expect(await screen.findByText(ru.hbLoadFailed)).toBeInTheDocument();
+  });
+
   it('draws the page head from 761 px with the lead and the pin in «Ещё», the box focused', async () => {
     render(App, { env: at() });
     expect(screen.getByRole('heading', { level: 1, name: 'Поиск' })).toBeVisible();

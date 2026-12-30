@@ -643,7 +643,7 @@ bar fixed to the window's bottom. Named exceptions, measured 2026-12-30: `/roll/
 that says what to do; with a 120-character list
 name, which takes three lines at every width, it starts at 357px at 360x640, at 312px at
 1180x720 (owner accepted the cost) and at 339px at 640x360, under the job bar's top edge; a GM link, which
-says «Ссылка мастера» under the name, starts at 316px at 360x640 and at 300px at 1180x720;
+says «Ссылка для мастера» under the name, starts at 316px at 360x640 and at 300px at 1180x720;
 the owner's list with a 120-character name starts at 347px at 1180x720, because its
 full-width head shows the whole name on three lines; and
 the owner's list with its folded requests strip and its search row
@@ -914,7 +914,7 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 ### Navigation
 
 - **Jobs:** four real links, «Бросок» / "Roll", «Таблицы» / "Tables",
-  «Поиск» / "Search" and «Списки» / "Lists", and signed in a fifth, «Хоумбрю» / "Homebrew",
+  «Поиск» / "Search", «Списки» / "Lists" and «Хоумбрю» / "Homebrew",
   each with its icon before the label (the die, the
   table, the magnifier, the list, the wrench), at 14px weight 560 in Ash Violet with a 2px transparent bottom
   border. The lit job turns that border gold and the label Seal Gold Soft. Forced colors keep

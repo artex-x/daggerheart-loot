@@ -497,13 +497,15 @@
               <span class="name">{t.noSource}</span>
             {/if}
             <span class="count">{itemsN(defaultCount)}</span>
-            <span class="acts">
-              <Button
-                size="sm"
-                onclick={() => void app.exportHomebrew({ book: null }, t.noSource)}
-                >{t.exportJson}</Button
-              >
-            </span>
+            {#if defaultCount}
+              <span class="acts">
+                <Button
+                  size="sm"
+                  onclick={() => void app.exportHomebrew({ book: null }, t.noSource)}
+                  >{t.exportJson}</Button
+                >
+              </span>
+            {/if}
           </div>
         </li>
       {/if}

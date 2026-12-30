@@ -34,9 +34,32 @@ Reports: `reviews/<batch>.md`.
 | B3-b1 detail pane action row draws as four lines | blocker | local | fixed B3 |
 | B3-r1 dialog previous/next announce nothing | risk | local | fixed B3 |
 | B3-r2 image review has no 80 px row (plan step 17) | risk | local | fixed B3 |
-| B3-r3 pane's gold action under the fold at 1440x789 | risk | deferred-scope | open (second review) |
-| B3-r4 owner sees the player's offer for a moment | risk | deferred-scope | open (second review) |
+| B3-r3 pane's gold action under the fold at 1440x789 | risk | deferred-scope | owner answered (O9): `plan.md`, "B5" (O8) |
+| B3-r4 owner sees the player's offer for a moment | risk | deferred-scope | accepted B4 (`FEATURES.md`, shared page) |
 | B3-n1..n6 local nits of the report | nit | local | fixed B3 |
-| B3-n7 rows scroll skipped after a same-table row link | nit | deferred-scope | open (second review) |
+| B3-n7 rows scroll skipped after a same-table row link | nit | deferred-scope | fixed B4 |
+| S2-1 Back past the first 60 rows shows the wrong place | blocker | local | fixed B4 (a return with no left row: D167) |
+| S2-2 Back to `/search` goes to the top and the search box | blocker | local | fixed B4 |
+| S2-3 sticky search row cuts the count line | nit | local | fixed B4 |
+| S2-4 short request shows the price of the asked count | risk | local | owner answered (O9): `plan.md`, "B5" |
+| S2-5 tier rung in the record dialog drops the focus | risk | local | fixed B4 |
+| S2-6 add menu Cancel and Create drop the focus | risk | local | fixed B4 |
+| S2-7, S2-8, S2-10 nits of `reviews/second-flows.md` | nit | local | fixed B4 |
+| S2-9 the owner's bar with no tick | nit | local | owner answered (O9): `plan.md`, "B5" |
+| S1-1 filter sheet close returns the reader deep in the rows | risk | local | fixed B4 |
+| S1-2 forced colors mark no current job in the phone bar | risk | local | fixed B4 |
+| S1-3 150% text cuts the signed-out header on phones | risk | local | owner answered (O9): `plan.md`, "B5" |
+| S1-4..S1-9 nits of `reviews/second-sizes.md` | nit | local | owner answered (O9): `plan.md`, "B5" |
+| S4-1..S4-3 of `reviews/second-consistency.md` (O5, homebrew plate and search) | risk | local | fixed B4 |
+| S4-4 «Удалить» for a removal with undo | risk | local | owner answered (O9): `plan.md`, "B5" |
+| S4-9..S4-11, S4-14, S4-15, S4-18 nits of the consistency report | nit | local | fixed B4 |
+| S4-6, S4-12, S4-13 | nit | local | owner answered (O9): `plan.md`, "B5" |
+| S4-5, S4-7, S4-8, S4-16, S4-17 product choices for the owner | nit | local | owner answered (O9): `plan.md`, "B5" |
+| S3-1 Enter on Cancel in a name field does the action | blocker | local | fixed B4 |
+| S3-2 save failure message out of the window | blocker | local | fixed B4 |
+| S3-3, S3-4, S3-7 of `reviews/second-states.md` | risk | local | fixed B4 |
+| S3-5, S3-6 and the wrap table | risk | local | owner answered (O9): `plan.md`, "B5" |
+| S3-9..S3-11 nits of the states report | nit | local | fixed B4 |
+| S3-8 three text links about 20 px high | nit | local | owner answered (O9): `plan.md`, "B5" |
 
 B1: no second review look (one remediation cycle, orchestrator's default).

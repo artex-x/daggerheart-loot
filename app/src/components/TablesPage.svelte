@@ -1171,6 +1171,11 @@
       transition: top 0.2s ease-out;
     }
 
+    /* The row sticks over the line that follows it, so the line is not pulled up. */
+    .count.line {
+      margin-top: 0;
+    }
+
     .tsection > :global(.tsec-head) {
       position: sticky;
       top: calc(var(--sticky-h) + var(--find-h, 0px));

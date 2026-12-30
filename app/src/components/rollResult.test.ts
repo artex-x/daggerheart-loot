@@ -146,7 +146,7 @@ describe('the row of a result', () => {
     render(App, { env: at(record(), { clipboard: fakeClipboard({ fail: true }) }) });
     await openMore();
     await userEvent.click(screen.getByRole('menuitem', { name: 'Скопировать название' }));
-    expect(screen.getByText('Не удалось скопировать')).toBeInTheDocument();
+    expect(screen.getByText('Не получилось скопировать')).toBeInTheDocument();
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
   });
 

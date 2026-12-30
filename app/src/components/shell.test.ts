@@ -1528,9 +1528,9 @@ describe('the jobs and the lists in every build', () => {
       (a) => a.getAttribute('href') ?? ''
     );
 
-  it('draws four jobs signed out, five signed in, and three with no sign-in', async () => {
+  it('draws five jobs signed out and in, and three with no sign-in', async () => {
     const rows = [
-      [fakeCloud(SEED), ['/lists']],
+      [fakeCloud(SEED), ['/lists', '/homebrew']],
       [fakeCloud(SEED, 'gm1'), ['/lists', '/homebrew']],
       [null, []]
     ] as const;

@@ -273,7 +273,7 @@ describe('handing the roll over', () => {
   it('says so when the clipboard refuses', async () => {
     render(App, { env: at({ clipboard: fakeClipboard({ fail: true }) }) });
     await press('Скопировать все варианты');
-    expect(screen.getByText('Не удалось скопировать')).toBeInTheDocument();
+    expect(screen.getByText('Не получилось скопировать')).toBeInTheDocument();
   });
 });
 

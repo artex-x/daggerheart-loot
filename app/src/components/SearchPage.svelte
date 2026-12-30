@@ -13,6 +13,7 @@
   import Chip from './Chip.svelte';
   import ChipRow from './ChipRow.svelte';
   import Empty from './Empty.svelte';
+  import LoadState from './LoadState.svelte';
   import FilterPanel from './FilterPanel.svelte';
   import MoreMenu from './MoreMenu.svelte';
   import NoData from './NoData.svelte';
@@ -251,7 +252,7 @@
             value={q}
             placeholder={t.searchShort}
             label={t.searchPh}
-            focus
+            focus={app.arrival === 'go'}
             oninput={(v: string) => {
               app.keepAsked('search', v);
             }}
@@ -339,6 +340,10 @@
             : undefined}
         />
         {@render countLine()}
+      {/if}
+
+      {#if app.user && app.homebrew?.status === 'error'}
+        <LoadState {t} failed text={t.hbLoadFailed} onretry={() => void app.homebrew?.load()} />
       {/if}
 
       {#if !terms.length}

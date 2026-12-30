@@ -196,7 +196,7 @@ describe('the share panel', () => {
     await expectNoA11yViolations(container);
 
     await userEvent.click(screen.getByRole('button', { name: 'EN' }));
-    expect(await screen.findByText('Without GM notes and hidden entries')).toBeInTheDocument();
+    expect(await screen.findByText('Without GM notes and hidden items')).toBeInTheDocument();
     await userEvent.click(
       within(await row("Players' link")).getByRole('button', { name: 'Copy' })
     );

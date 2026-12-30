@@ -9897,7 +9897,7 @@ async function noteGroup() {
             );
             return (
               label.filter((x) => x === 'Заметка' || x === 'Note').length === p &&
-              label.filter((x) => x === 'Заметка мастера' || x === "GM's note").length === g &&
+              label.filter((x) => x === 'Только для мастера' || x === 'GM only').length === g &&
               document.querySelectorAll('main [data-row="ci1"] > .rnotes .hitnote').length === k
             );
           },
@@ -12204,7 +12204,10 @@ async function escapeInASelection() {
 /** 126. A page a link opens starts at the top, and Back returns to the row (docs/specs/FEATURES.md,
  *  "Chrome"): `/tables/core_item` scrolled to 1139 px at 360x720 and 929 px at 1180x720; the
  *  record page link in ci13's dialog and a header job each land at `scrollY` 0; Back restores the
- *  offset and puts the focus on the row of ci13; a filter pick starts its rows under the header. */
+ *  offset and puts the focus on the row of ci13; a filter pick starts its rows under the header,
+ *  also one made in the sheet at 360x640 and closed after it. A Back to a row past the first
+ *  share, on a table (360 and 1440 px) and on `/search` (390 px), leaves that row in the window
+ *  with the focus, and `/search` takes no focus in its box. */
 async function newPageOpensAtTheTop() {
   const at = '126 (the new page opens at the top): ';
   const scrollTo = (page, y) =>
@@ -12290,6 +12293,106 @@ async function newPageOpensAtTheTop() {
       ok(
         from === 400 && after.rows >= after.head - 1 && after.rows <= after.head + 24,
         where + 'the rows do not start under the header - ' + JSON.stringify({ from, ...after })
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
+    const where = at + 'filter sheet 360: ';
+    const { ctx, page, d } = await fresh({ width: 360, height: 640 });
+    try {
+      await d.open('#/tables/eq_weapon');
+      await d.settled(where);
+      await waitIn(page, () => !document.querySelector('[data-drawing]'));
+      await scrollTo(page, 12000);
+      await page.evaluate(() =>
+        [...document.querySelectorAll('.searchrow button')]
+          .find((b) => b.textContent.trim() === 'Фильтры')
+          .click()
+      );
+      await page.waitForSelector('dialog[open] button[data-fval]', { timeout: 5000 });
+      await page.evaluate(() =>
+        document.querySelector('dialog[open] button[data-fval][aria-pressed="false"]').click()
+      );
+      await d.settle();
+      await page.keyboard.press('Escape');
+      await d.settle();
+      await new Promise((r) => setTimeout(r, 300));
+      const m = await page.evaluate(() => ({
+        rows: document.querySelector('[data-primary]').getBoundingClientRect().top,
+        y: scrollY
+      }));
+      ok(
+        m.y < 1000 && m.rows >= -1,
+        where + 'the close went back into the rows - ' + JSON.stringify(m)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  for (const [route, width, height, nth] of [
+    ['/tables/eq_weapon', 360, 640, 300],
+    ['/tables/eq_weapon', 1440, 900, 300],
+    ['/search', 390, 844, 40]
+  ]) {
+    const where = at + 'a far row, ' + route + ' ' + width + ': ';
+    const { ctx, page, d } = await fresh({ width, height });
+    try {
+      await d.open('#' + route);
+      await d.settled(where);
+      if (route === '/search') await d.type('Поиск по названию или описанию...', 'зелье');
+      await waitIn(page, () => !document.querySelector('[data-drawing]'));
+      const id = await page.evaluate((n) => {
+        const row = document.querySelectorAll('[data-primary] [data-row], .rowscol [data-row]')[
+          n
+        ];
+        row.scrollIntoView({ block: 'center' });
+        return row.getAttribute('data-row');
+      }, nth);
+      await d.settle();
+      await page.evaluate((i) => {
+        const row = document.querySelector(`[data-row="${i}"]`);
+        (row.querySelector('.row-main') ?? row.querySelector('button')).click();
+      }, id);
+      await page.waitForSelector(':is(dialog[open], aside) a[href^="/i/"]', { timeout: 5000 });
+      await page.evaluate(() =>
+        document.querySelector(':is(dialog[open], aside) a[href^="/i/"]').click()
+      );
+      ok(
+        await waitIn(page, () => location.pathname.startsWith('/i/')),
+        where + 'the page link did not open the record'
+      );
+      await d.settle();
+      await page.goBack();
+      ok(
+        await waitIn(
+          page,
+          (i) => {
+            const row = document.activeElement?.closest('[data-row]');
+            const box = row?.getBoundingClientRect();
+            return (
+              row?.getAttribute('data-row') === i && box.bottom > 0 && box.top < innerHeight
+            );
+          },
+          id
+        ),
+        where +
+          'the row is not in the window with the focus - ' +
+          JSON.stringify(
+            await page.evaluate(() => {
+              const row = document.activeElement?.closest('[data-row]');
+              const box = row?.getBoundingClientRect();
+              return {
+                y: scrollY,
+                on: row?.getAttribute('data-row'),
+                top: box?.top,
+                h: innerHeight
+              };
+            })
+          ) +
+          ' wanted ' +
+          id
       );
     } finally {
       await ctx.close();
@@ -13152,7 +13255,7 @@ async function sharedHeadAndIdleRegion() {
         width === 360 ? m.lines > 2.5 && m.lines < 3.5 && m.cut : m.lines < 3.5,
         at + 'the name does not take its lines - ' + json
       );
-      ok(m.gm === 'Ссылка мастера: видны заметки мастера', at + 'no GM line - ' + json);
+      ok(m.gm === 'Ссылка для мастера: видны заметки мастера', at + 'no GM line - ' + json);
       ok(
         m.role === 'status' && m.display !== 'none' && m.w <= 1 && m.h <= 1,
         at + 'the idle toast is out of the tree or draws - ' + json
@@ -13342,7 +13445,7 @@ async function addSheetWithMotion() {
 }
 
 /** 142. The header at 200 % zoom on a 360 px phone, a 180 px window (docs/specs/FEATURES.md,
- *  "Chrome"): every control is inside the window; at 360 and 320 the four jobs share one row and
+ *  "Chrome"): every control is inside the window; at 360 and 320 the five jobs share one row and
  *  the header is one row of at most 64 px. */
 async function headerAtZoom() {
   for (const lang of ['ru', 'en']) {
@@ -13744,6 +13847,13 @@ async function forcedColorsKeepState() {
       ].filter((c) => c === 'rgba(0, 0, 0, 0)').length;
     });
     ok(sides === 3, at + 'the caret has ' + sides + ' transparent sides, not 3');
+    await page.setViewport({ width: 360, height: 640 });
+    await d.open('#/tables/eq_weapon');
+    await waitIn(page, () => !!document.querySelector('nav.tabs.bar a.on'));
+    ok(
+      (await differs('.bar a.on', '.bar a', 'borderTopColor')) === true,
+      at + 'the current job of the bar looks like the others'
+    );
   } finally {
     await ctx.close();
   }
@@ -13916,7 +14026,7 @@ async function sharedNumbers() {
 }
 
 /** 150. The job bar up to 760 px (docs/specs/FEATURES.md, "Chrome"; DESIGN.md, "Navigation"):
- *  four jobs signed out and five signed in, on one row with whole labels and targets of 44 px
+ *  five jobs signed out and signed in, on one row with whole labels and targets of 44 px
  *  that do not overlap, at 320x640, 360x640 and 640x360, RU and EN; in the header at 761, 899,
  *  900 and 999 px the five jobs with «99+» end 8 px or more before the language switch; it
  *  gives its place to a selection bar, a record's dock, the print dock and the editor's bar and
@@ -13996,7 +14106,7 @@ async function jobBar() {
         await d.settled(where);
         const out = await bar(page);
         ok(
-          out.jobs === 4 && out.rows === 1 && !out.cut.length,
+          out.jobs === 5 && out.rows === 1 && !out.cut.length,
           where + 'signed out - ' + JSON.stringify(out)
         );
       } finally {
@@ -14871,6 +14981,54 @@ async function mainActionInFirstScreen() {
   }
 }
 
+/** 159. A refused save of an item says it inside the window, over the bar's buttons, at 390 and
+ *  1180 px; at 320 px the add-to-list menu draws the check of a list that holds the record. */
+async function refusalAndMark() {
+  const at = '159 (a refusal and a held mark in the window): ';
+  for (const width of [390, 1180]) {
+    const { ctx, page, d } = await fresh({ width, height: 800 });
+    try {
+      await d.open('#/homebrew/new', { as: 'gm1' });
+      await d.settled(at + width);
+      await d.type('Название', 'Проба');
+      await d.fake('setOffline', true);
+      await d.press('Сохранить');
+      ok(
+        await waitIn(page, () => !!document.querySelector('.ebar [role="alert"]')),
+        at + width + ': no refusal in the bar'
+      );
+      const box = await page.evaluate(() => {
+        const r = document.querySelector('.ebar [role="alert"]').getBoundingClientRect();
+        return { top: r.top, bottom: r.bottom, vh: innerHeight };
+      });
+      ok(
+        box.top >= 0 && box.bottom <= box.vh,
+        at + width + ': the refusal is out of the window - ' + JSON.stringify(box)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  const { ctx, page, d } = await fresh({ width: 320, height: 640 });
+  try {
+    await d.open('#/i/ci1', { as: 'gm1' });
+    await d.settled(at + 320);
+    await d.press('В список');
+    ok(
+      await waitIn(page, () => !!document.querySelector('.lrow[aria-pressed="true"]')),
+      at + 'no list holds ci1'
+    );
+    const drawn = await page.evaluate(
+      () =>
+        document.querySelector('.lrow[aria-pressed="true"] svg')?.getBoundingClientRect()
+          .width ?? 0
+    );
+    ok(drawn > 0, at + 'the check of the list that holds ci1 is not drawn');
+  } finally {
+    await ctx.close();
+  }
+}
+
 /** 158. The time of a view switch, a filter pick and a query on the longest table at a 4x CPU
  *  throttle, from the press to the second frame after it (PRODUCT.md, "Accessibility &
  *  Inclusion"; the target is 500 ms). Logged, never failed. */
@@ -15064,7 +15222,8 @@ const CASES = [
   ['155 (a request in three presses)', requestInThreePresses],
   ['156 (the sticky search row)', stickySearchRow],
   ['157 (the main action)', mainActionInFirstScreen],
-  ['158 (press times)', pressTimes]
+  ['158 (press times)', pressTimes],
+  ['159 (a refusal and a held mark in the window)', refusalAndMark]
 ];
 
 /* `--only=<text>` keeps the cases whose label holds the text, as `golden.js` narrows its states. */

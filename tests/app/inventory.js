@@ -3121,7 +3121,7 @@ const STATES = [
     id: '#/s/gm-token-1 ~ compact',
     route: '#/s/gm-token-1',
     width: 360,
-    why: 'the GM link up to 760 px: «Заметка» and «Заметка мастера» on the lead line, the note marks on the noted rows'
+    why: 'the GM link up to 760 px: «Заметка» and «Только для мастера» on the lead line, the note marks on the noted rows'
   },
   {
     id: '#/s/gm-token-1 ~ compact, long notes',
@@ -3137,7 +3137,7 @@ const STATES = [
       });
       await d.settle();
       await d.click('Заметка');
-      await d.click('Заметка мастера');
+      await d.click('Только для мастера');
     }
   },
   {
@@ -3154,7 +3154,7 @@ const STATES = [
       });
       await d.settle();
       await d.click('Заметка');
-      await d.click('Заметка мастера');
+      await d.click('Только для мастера');
       await d.click('Показать полностью');
     }
   },
@@ -3171,7 +3171,7 @@ const STATES = [
       enter: async (d) => {
         await wideNotes(d, { list: { pub, gm } });
         if (pub) await d.click('Заметка');
-        if (gm) await d.click('Заметка мастера');
+        if (gm) await d.click('Только для мастера');
       }
     },
     {
@@ -4614,7 +4614,7 @@ const STATES = [
     id: '#/homebrew/new as gm1',
     route: '#/homebrew/new',
     as: 'gm1',
-    why: 'a new item: the way back and «Новый предмет» on one row, the groups «Предмет» («Вид» on «Предмет», «Название», «Описание», «Картинка», «Ранг» on «Без ранга» then 1-4, the optional ones marked) and «Где лежит» («Источник» on «Хоумбрю» with its caption), «Связи», «Сохранить», the preview card'
+    why: 'a new item: the way back and «Новый предмет» on one row, the groups «Предмет» («Тип» on «Предмет», «Название», «Описание», «Картинка», «Ранг» on «Без ранга» then 1-4, the optional ones marked) and «Где лежит» («Источник» on «Хоумбрю» with its caption), «Связи», «Сохранить», the preview card'
   },
   {
     id: '#/homebrew/new ~ picture refused as gm1',
@@ -4930,6 +4930,16 @@ const STATES = [
     route: '#/search',
     as: 'gm1',
     why: '«топор» typed: the axe ranked with the 13 catalog matches; the intro ends «И 4 ваших предмета.»; «Все» and the three kinds in the kind row and the switch «Свои предметы» on after them',
+    enter: async (d) => {
+      await d.type('Поиск по названию или описанию...', 'топор');
+    }
+  },
+  {
+    id: '#/search ~ own items read failed as gm1',
+    route: '#/search',
+    as: 'gm1',
+    hold: 'own:fail',
+    why: '«топор» typed and the own items did not load: the alert and «Повторить» over the catalog matches',
     enter: async (d) => {
       await d.type('Поиск по названию или описанию...', 'топор');
     }

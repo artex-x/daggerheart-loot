@@ -256,3 +256,14 @@ the task that owes them".
   Bog Witch, Grandam's Bags and Mighty Treasures).
 - **Why deferred**: the head is shared by all supplement tables; `ux-review` B3 redraws it.
 - **How to verify the fix**: the first control of a supplement table is at 288 px or less.
+
+### D167 - a Back with no left row can land short on a long table
+
+- **Where**: `DrawShare` (long tables, lists and homebrew pages); `place()` in `Shell.svelte`.
+- **What**: the browser restores the scroll while the page holds its first 60 rows and clamps it.
+  A Back to the row of a record waits for the rows and brings the row into the window; a return
+  with no left row (from another job) stays where the clamp put it.
+- **Why deferred**: the cure draws every row in one task on a `history` arrival, which costs a long
+  task on a slow phone.
+- **How to verify the fix**: scroll `/tables/eq_weapon` to 20000 px, open another job, press Back,
+  and read the same offset.

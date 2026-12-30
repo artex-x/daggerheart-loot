@@ -881,7 +881,7 @@ const BW: Record<Lang, Help> = {
         'Оружие - с рангом и характеристиками из книги; оно есть и в таблице оружия - там его отбирает фильтр «Источник».'
       ),
       p(
-        'Состояния, которые вводят зелья, описаны прямо в их тексте, поэтому карточек правил у книги нет.'
+        'Состояния, которые вводят зелья, описаны прямо в их тексте; трансформация и два противника вынесены в карточки правил.'
       ),
       { parts: ['Источник: ', BW_BOOK, ' (Rise Press).'] }
     ]
@@ -896,7 +896,7 @@ const BW: Record<Lang, Help> = {
         'The weapons keep their printed tier and stats, and they are in the weapon table too - the "Source" filter picks them out there.'
       ),
       p(
-        'The conditions the potions bring are defined in their own text, so the book has no rule cards.'
+        'The conditions the potions bring are defined in their own text; the transformation and the two adversaries are on rule cards.'
       ),
       { parts: ['Source: ', BW_BOOK, ' (Rise Press).'] }
     ]

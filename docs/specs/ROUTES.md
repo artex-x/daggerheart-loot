@@ -94,7 +94,7 @@ address is not rewritten. Filter values (`f_src-dread`) keep the internal keys.
 
 The navigation draws up to five jobs over them: «Бросок» / "Roll" for the
 eighteen roll sections, «Таблицы» / "Tables", «Поиск» / "Search",
-«Списки» / "Lists" and, after sign-in only, «Хоумбрю» / "Homebrew" (`app/src/lib/nav.ts`). «Бросок» opens the last roll section of the tab, else the
+«Списки» / "Lists" and «Хоумбрю» / "Homebrew" (`app/src/lib/nav.ts`). «Бросок» opens the last roll section of the tab, else the
 pinned start section when it is a roll section, else `#/roll/std`. The eighteen roll
 sections draw the mode picker in the picker row up to 760 px and the same controls in the page
 head from 761 px: Core rules, the alternate tables, the whole catalog (`roll/catalog`, no
@@ -103,8 +103,8 @@ one «Дополнения» / "Supplements" group of the fifteen supplement sec
 (`roll/wondrous_environments` to `roll/bog_witch`); every supplement
 address stays its own section (`FEATURES.md`, "Chrome"). «Списки» opens
 `#/lists` and lights on it and on `#/lists/<uuid>`. «Хоумбрю» opens `#/homebrew` and lights
-on every `#/homebrew` address; while a stored session is being read it is drawn, and signed
-out those addresses light nothing. A build
+on every `#/homebrew` address, signed in or out; signed out those addresses draw the sign-in
+prompt. A build
 with no sign-in configured draws three jobs, and the not-found page at `#/lists`, the
 address kept.
 

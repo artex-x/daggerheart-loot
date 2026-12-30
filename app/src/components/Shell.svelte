@@ -261,16 +261,28 @@
       seenNavigations = now;
       if (!moved) return;
       const back = app.arrival === 'history' ? rowOf.get(app.hash) : undefined;
-      /* Rows past the first draw later, so Back looks for its row a few times. */
+      /* Rows past the first draw later, so Back waits for them, then looks for its row a few
+         times. */
       const place = (tries: number): void => {
         if (app.navigations !== now) return;
         const active = document.activeElement;
         /* Back from a page that took the focus to `#main`: the row still comes first. */
         const parked = active === document.getElementById('main');
         if (active && active !== document.body && !(back && parked)) return;
+        if (back && document.querySelector('[data-drawing]')) {
+          setTimeout(() => {
+            place(tries);
+          }, 50);
+          return;
+        }
         const row = back ? rowControl(back) : null;
         if (row) {
           row.focus({ preventScroll: true });
+          /* The browser restored the offset against the first rows, and clamped it. */
+          const { top, bottom } = row.getBoundingClientRect();
+          if (bottom < 0 || top > window.innerHeight) {
+            app.env.scroll.into(row.closest('[data-row]') ?? row, { block: 'center' });
+          }
           return;
         }
         if (lastFocus && !lastFocus.isConnected) {

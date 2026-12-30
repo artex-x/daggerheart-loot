@@ -53,7 +53,7 @@
   }
 
   function onkeydown(e: KeyboardEvent): void {
-    if (e.key === 'Enter') {
+    if (e.key === 'Enter' && e.target === el) {
       e.preventDefault();
       void send();
     } else if (e.key === 'Escape') {

@@ -1304,7 +1304,6 @@
 
   /* The labels stay whole at 320 px, so the icons go (DESIGN.md, "The Same Label Rule"). */
   @media (max-width: 340px) {
-    .card.dossier .cardpick > :global(:is(.btn, .seldrop, .morewrap) svg),
     .card.dossier .cardpick > :global(:is(.seldrop, .morewrap) > .btn svg),
     .card.dossier .cardpick > :global(.btn svg) {
       display: none;

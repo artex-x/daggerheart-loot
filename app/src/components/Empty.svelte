@@ -37,6 +37,12 @@
     background: var(--bg2);
     border-radius: var(--r);
     margin-top: var(--gap-plate);
+    /* A long word of a query breaks inside the plate. */
+    overflow-wrap: anywhere;
+  }
+
+  .empty > :global(*) {
+    max-width: 100%;
   }
 
   .glyph {
