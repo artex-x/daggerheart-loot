@@ -27,8 +27,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Оружие" [url=/tables/eq_weapon]
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
@@ -305,6 +305,7 @@ daggerheart.com
 Древний ЛукУникальноеМагическое · Инстинкт · Далеко · d6+4 маг ·... [namelen=181 namehash=6d57cadc]
 ДробовикКолоссы СухоземьяФизическое · Сила · Близко · d6+2 физ ·... [namelen=180 namehash=aa9df98e]
 Есть улучшение
+Ещё
 Железная СковородаУникальноеПир зверейФизическое · Сила · Вплотн... [namelen=90 namehash=b25918fc]
 Заколдованные БраслетыУникальноеHope & FearМагическое · Знание ·... [namelen=97 namehash=54bc7a23]
 Заточенные ГраблиУникальноеПир зверейФизическое · Проворность · ... [namelen=95 namehash=21f76992]
@@ -447,7 +448,6 @@ daggerheart.com
 Обоюдоострый МечУникальноеФизическое · Проворность · Вплотную · ... [namelen=207 namehash=cecad2c1]
 Одноручное
 Оружие
-Открывать при запуске
 Очень далеко
 Палаш УрокаУникальноеФизическое · Искусность · Вплотную · d8+3 ф... [namelen=170 namehash=b94a9b3c]
 ПалашФизическое · Проворность · Вплотную · d8 физ · ОдноручноеНа... [namelen=90 namehash=c9de5a1e]
@@ -697,8 +697,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     link "Weapons" [url=/en/tables/eq_weapon]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
@@ -1251,8 +1251,8 @@ Many Worlds Tavern
 Melee
 Meridian CutlassUniquePhysical · Presence · Melee · d10+5 phy · ... [namelen=199 namehash=d192a958]
 Midas ScytheUniqueMagic · Knowledge · Melee · d10+9 mag · Two-Ha... [namelen=156 namehash=9c887ffe]
+More
 One-Handed
-Open on start
 Other
 Physical
 Pistolheart

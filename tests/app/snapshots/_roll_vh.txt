@@ -24,19 +24,19 @@ RootWebArea "Escape the Veiled Halls - Генератор лута Daggerheart" 
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Escape the Veiled Halls" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Бросить 1-15"
     StaticText "РЕЗУЛЬТАТ БРОСКА (1-15)"
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Оберег Стойкости"
     button "Открыть карточку: Оберег Стойкости"
-    StaticText "1"
-    ... StaticText x3 of 7 same-shape siblings elided
+    StaticText "ПРЕДМЕТ"
+    ... StaticText x2 of 6 same-shape siblings elided
     link "Оберег Стойкости" [description=Открыть страницу url=/i/vh1]
     StaticText "отметить Стресс"
     StaticText "."
@@ -66,6 +66,7 @@ daggerheart.com
 В список: Оберег Стойкости
 Войти
 Вся база
+Ещё
 Ещё: Оберег Стойкости
 ИИ-ассистенты
 К содержимому
@@ -75,7 +76,6 @@ daggerheart.com
 На единицу меньше
 Оберег Стойкости
 Обычные правила
-Открывать при запуске
 Открыть карточку: Оберег Стойкости
 Поделиться: Оберег Стойкости
 Поиск
@@ -107,19 +107,19 @@ RootWebArea "Escape the Veiled Halls - Daggerheart Loot Generator" [url=/en/roll
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Escape the Veiled Halls" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     button "Roll 1-15"
     StaticText "ROLL RESULT (1-15)"
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Resilience Charm"
     button "Open card: Resilience Charm"
-    StaticText "1"
-    ... StaticText x3 of 7 same-shape siblings elided
+    StaticText "ITEM"
+    ... StaticText x2 of 6 same-shape siblings elided
     link "Resilience Charm" [description=Open page url=/i/en/vh1]
     StaticText "mark a Stress"
     StaticText "."
@@ -147,11 +147,11 @@ Escape the Veiled Halls
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Resilience Charm
 One higher
 One lower
 Open card: Resilience Charm
-Open on start
 Privacy
 RU
 Resilience Charm

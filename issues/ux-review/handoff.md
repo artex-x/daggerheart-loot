@@ -5,8 +5,9 @@
 - Task status: in_progress
 - Last agent: implementer (B3 part c and the end, 2026-12-30)
 - NEEDS_HUMAN_CONFIRMATION: no
-- Branch: `claude/ux-review`, with `origin/main` 161a8947 (the Bog Witch source) merged in
-- Previous sha (before the B3 commit): 8278ad6b
+- Branch: `claude/ux-review`, with `origin/main` d8433b80 (the Bog Witch rule cards) merged in
+- Previous sha (before the B3 commit): 8278ad6b. B3 = a8cce237, the merge a64d9a9e, and the commit after
+  it with the goldens and the fixes from the first CI run
 - Pushed: yes, with the B3 commit
 - Released: release 1 = main 11a8264e (B1), release 2 = main 16739b8c (B2), gap fix f08153a4
 
@@ -20,13 +21,18 @@
 ## Verification
 - B3 on this host: the cases of `app/states` that B3 edited or put at risk, each run alone on the built app;
   `app/contracts` and `app/typo` whole; `check:fast`. The full gate is the CI run of the pushed commit.
+- First CI run 52704519811 (a64d9a9e), red on purpose: `check`, `db` and `e2e` green; 443 goldens taken from
+  it. A script grouped their changed lines by pattern; the control, heading and text patterns were read and
+  each has a B3 cause, the bare text dump was read only in part. Its other failures: a 112 px sticky search
+  row at 320 px (fixed in code), and stale checks in `sweep`, `hues` and cases 111 and 133.
 - Budget (2026-12-30, gzip kB, limit in brackets): unconfigured first load 208.8 (209), total 312.4 (313);
   configured with placeholder values 212.8 (213), 372.4 (373, ceiling 390). `data.js` 285.2.
 - Not checked by anyone: real phones, iOS Safari, screen readers, real sign-in, paper print. The owner's
   phone test gave no finding.
 
 ## B3 for the review
-- All 25 acceptance lines have code and a check. Each inherited item (B2-r3 step 4, B2-r4 step 3, B1-n6
+- Acceptance: line 4 was searched with a script and line 7 measured in this run; the other lines rest on the
+  cases and component tests that the plan names, not on a separate walk of the list. Each inherited item (B2-r3 step 4, B2-r4 step 3, B1-n6
   step 19) is built.
 - First-screen exceptions changed by B3 (`DESIGN.md`, "The First-Screen Rule"): `/roll/std` 312 at 360 px
   and 304 at 900x720; `/s/` 283, its long name 357 at 360 px and 339 at 640x360; the owner's list long
@@ -47,7 +53,10 @@
   - from 761 to 999 px the owner's selection bar takes two lines.
 - Defects found by the browser cases and fixed in code: the dialog head cut «Закрыть» and the walk at the
   card's top; a focus in the header scrolled a table on a phone; a drop just past the last row of a flat
-  list was refused; the position fields of two rows and the chips of `/search` stood under 8 px on touch.
+  list was refused; the position fields of two rows and the chips of `/search` stood under 8 px on touch;
+  the sticky search row of a table took two lines at 320 px.
+- Open nit: a control with a `title` equal to its name («Заметка», «Ещё», previous, next) has the same words as
+  its description, so a screen reader can say them twice.
 
 ## Next batch
 - None to build. The B3 batch review, a green CI run and the B3 release.

@@ -27,8 +27,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Оружие" [url=/tables/eq_weapon]
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
@@ -150,6 +150,7 @@ daggerheart.com
 Деревянный КолТёмное сердце АндалурииФизическое · Сила · Вплотну... [namelen=185 namehash=f08a5664]
 Дополнения
 Есть улучшение
+Ещё
 Жуткий НаручУникальноеHope & FearМагическое · Инстинкт · Вплотну... [namelen=228 namehash=4e457316]
 Знание
 ИИ-ассистенты
@@ -199,7 +200,6 @@ daggerheart.com
 Оружие
 Осколок ВорпалаУникальноеHope & FearМагическое · Знание · Вплотн... [namelen=195 namehash=22478e83]
 Осколок ОснованияУникальноеФизическое · Инстинкт · Близко · d4 ф... [namelen=212 namehash=cb2c2325]
-Открывать при запуске
 Очень далеко
 Парирующий КинжалУникальноеФизическое · Искусность · Вплотную · ... [namelen=338 namehash=79dc25ff]
 Плеть ДушУникальноеHope & FearМагическое · Влияние · Близко · d6... [namelen=214 namehash=0adcf1ba]
@@ -310,8 +310,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_secondary]
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     link "Weapons" [url=/en/tables/eq_weapon]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
@@ -511,9 +511,9 @@ LootDaggerheart
 Magic
 Many Worlds Tavern
 Melee
+More
 Möbius OrbUniqueHope & FearMagic · Knowledge · Melee · d8+6 mag ... [namelen=242 namehash=2551bc27]
 Offhand Brass KnucklesHope & FearPhysical · Strength · Melee · d... [namelen=147 namehash=be97e895]
-Open on start
 Other
 Paring KnifeUniqueBeast FeastPhysical · Finesse · Melee · d8 phy... [namelen=142 namehash=ae1456a3]
 Parrying DaggerUniquePhysical · Finesse · Melee · d6+2 phy · One... [namelen=311 namehash=a58341ec]

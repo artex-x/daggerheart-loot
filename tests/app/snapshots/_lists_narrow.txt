@@ -13,9 +13,6 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
     button "EN" [pressed=false]
     link "Войти" [url=/account]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
     heading "Списки" [level=1]
     button "Ещё" [expanded=false haspopup=menu]
     StaticText "Соберите находки в список и отправьте игрокам ссылкой. Список хр..." [namelen=126 namehash=7fc51380]
@@ -47,7 +44,6 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Мои предметы
 Поиск
 Списки
 Таблицы
@@ -65,9 +61,6 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists]
     button "EN" [pressed=true]
     link "Sign in" [url=/en/account]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
     heading "Lists" [level=1]
     button "More" [expanded=false haspopup=menu]
     StaticText "Collect finds in a list and send it to your players as one link...." [namelen=145 namehash=35ace91e]
@@ -95,7 +88,6 @@ Install as an app
 Lists
 LootDaggerheart
 More
-My items
 Privacy
 RU
 Roll

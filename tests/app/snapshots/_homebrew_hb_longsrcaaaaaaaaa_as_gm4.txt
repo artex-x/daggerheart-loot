@@ -18,8 +18,9 @@ RootWebArea "Фляга туманов - Генератор лута Daggerheart
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    link "Мои предметы" [url=/homebrew]
+    link "Хоумбрю" [url=/homebrew]
     heading "Фляга туманов" [level=1]
     StaticText "Хоумбрю · Мастерская старого оружейника из долины туманов за пер..." [namelen=90 namehash=d1066ea3]
     form ""
@@ -55,11 +56,10 @@ RootWebArea "Фляга туманов - Генератор лута Daggerheart
       region "Где лежит"
         heading "Где лежит" [level=2]
         StaticText "Источник"
-        combobox "Источник" [value=Мастерская старого оружейника из долины туманов за перевалом у Северной реки, II description=Без источника предмет лежит в «Хоумбрю». expanded=false haspopup=menu]
-          option "Хоумбрю" [selected=false]
+        combobox "Источник" [value=Мастерская старого оружейника из долины туманов за перевалом у Северной реки, II expanded=false haspopup=menu]
+          option "Без источника" [selected=false]
           option "Мастерская старого оружейника из долины туманов за перевалом у С..." [selected=true namelen=80 namehash=9bd5cf26]
           option "+ Новый источник..." [selected=false]
-        StaticText "Без источника предмет лежит в «Хоумбрю»."
         StaticText "Раздел"
         StaticText "необязательно"
         combobox "Раздел" [value=Без раздела expanded=false haspopup=menu]
@@ -99,6 +99,7 @@ EN
 RU
 daggerheart.com
 Аккаунт: gm4@example.test
+Без источникаМастерская старого оружейника из долины туманов за ... [namelen=112 namehash=143cc603]
 Без раздела+ Новый раздел...
 Без ранга
 Бросок
@@ -112,7 +113,6 @@ daggerheart.com
 Конфиденциальность
 Курсив
 ЛутDaggerheart
-Мои предметы
 На печати
 На экране
 НетПылающие близнецыУбранство Святого+ Новый комплект...
@@ -134,7 +134,7 @@ daggerheart.com
 Улучшается до
 Условия использования
 Установить как приложение
-ХоумбрюМастерская старого оружейника из долины туманов за перева... [namelen=106 namehash=63c53261]
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Mist Flask - Daggerheart Loot Generator" [url=/en/homebrew/hb_longsrcaaaaaaaaa?as=gm4]
@@ -151,8 +151,9 @@ RootWebArea "Mist Flask - Daggerheart Loot Generator" [url=/en/homebrew/hb_longs
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    link "My items" [url=/en/homebrew]
+    link "Homebrew" [url=/en/homebrew]
     heading "Mist Flask" [level=1]
     StaticText "Homebrew · Workshop of the old armourer from the valley of mists..." [namelen=91 namehash=a494624f]
     form ""
@@ -188,11 +189,10 @@ RootWebArea "Mist Flask - Daggerheart Loot Generator" [url=/en/homebrew/hb_longs
       region "Where it goes"
         heading "Where it goes" [level=2]
         StaticText "Source"
-        combobox "Source" [value=Workshop of the old armourer from the valley of mists past the Northern River II description=With no source the item goes to Homebrew. expanded=false haspopup=menu]
-          option "Homebrew" [selected=false]
+        combobox "Source" [value=Workshop of the old armourer from the valley of mists past the Northern River II expanded=false haspopup=menu]
+          option "No source" [selected=false]
           option "Workshop of the old armourer from the valley of mists past the N..." [selected=true namelen=80 namehash=a1da31ad]
           option "+ New source..." [selected=false]
-        StaticText "With no source the item goes to Homebrew."
         StaticText "Section"
         StaticText "optional"
         combobox "Section" [value=No section expanded=false haspopup=menu]
@@ -240,7 +240,7 @@ Copy link
 Delete
 EN
 Equipment
-HomebrewWorkshop of the old armourer from the valley of mists pa... [namelen=103 namehash=dcdc6b01]
+Homebrew
 In print
 Install as an app
 Italic
@@ -248,9 +248,9 @@ Item
 Lists
 LootDaggerheart
 Made from
-My items
 New rule card
 No section+ New section...
+No sourceWorkshop of the old armourer from the valley of mists p... [namelen=104 namehash=8e6fc257]
 No tier
 NoneBlazing TwinsSaint's Ensemble+ New set...
 Numbered list

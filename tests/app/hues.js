@@ -140,7 +140,7 @@ const gap = (a, b) => {
       };
     })
   );
-  const plainFill = await page.$eval('.resacts .morewrap > .btn', (x) => {
+  const plainFill = await page.$eval('.resacts .seldrop > .btn', (x) => {
     const s = getComputedStyle(x);
     return s.backgroundImage + '|' + s.backgroundColor;
   });

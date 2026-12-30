@@ -20,7 +20,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
       link "Списки" [url=/lists]
   main ""
     heading "Поиск" [level=1]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Поиск сразу по 1748 позициям - добыча, расходники и снаряжение."
     status ""
     searchbox "Поиск по названию или описанию..." [value=меч]
@@ -96,6 +96,7 @@ daggerheart.com
 Доспех из Гробового Дерева
 Доспех из Гробового ДереваБроняТёмное сердце АндалурииРанг 1 · П... [namelen=172 namehash=805186ca]
 Дочь Зелени
+Ещё
 Зелье Мазохизма
 Зелье Судного Дня
 ИИ-ассистенты
@@ -183,7 +184,6 @@ daggerheart.com
 Обоюдоострый МечОсновное оружиеУникальноеРанг 4 · Физическое · П... [namelen=231 namehash=bfc2c94b]
 Омела
 Осколок Эмберита
-Открывать при запуске
 Панцирь Тарана
 Перчатка Ползучего Короля
 Перчатка Скорпиона
@@ -426,7 +426,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
       link "Lists" [url=/en/lists]
   main ""
     heading "Search" [level=1]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "Search all 1748 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=fba86e9c]
     status ""
     searchbox "Search by name or description..." [value=меч]
@@ -640,6 +640,7 @@ Mistletoe
 Molten Blade
 Monett's Cloak
 Monett's CloakArmorUniqueTier 3 · Thresholds 16/39 · Armor 6Magi... [namelen=122 namehash=728d03d1]
+More
 Murderer's Gauntlets
 Nightshroud
 No. 102Frostwyrd (Awakened)Primary weaponUniqueThe Dragon's Vaul... [namelen=489 namehash=fe033a53]
@@ -749,7 +750,6 @@ No. 9Silver BellsItemGrandam's BagsThey attune to the wearer, ma... [namelen=511
 No. 9Timekeeper's WatchItemVault of AgesRecall Cost: 2If you hav... [namelen=267 namehash=c4da6931]
 Oath of Balance
 Oiled Longcoat
-Open on start
 Opulent Barding
 Phaibos Mask
 Pickpocket's Pinch

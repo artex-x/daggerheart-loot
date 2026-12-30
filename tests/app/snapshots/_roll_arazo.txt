@@ -24,19 +24,19 @@ RootWebArea "Arazo's Artifacts - Генератор лута Daggerheart" [url=/
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Arazo's Artifacts" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Бросить 1-27"
     StaticText "РЕЗУЛЬТАТ БРОСКА (1-27)"
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Нестареющее Око Зверя"
     button "Открыть карточку: Нестареющее Око Зверя"
-    StaticText "1"
-    ... StaticText x12 of 16 same-shape siblings elided
+    StaticText "ОСНОВНОЕ ОРУЖИЕ"
+    ... StaticText x11 of 15 same-shape siblings elided
     link "Нестареющее Око Зверя" [description=Открыть страницу url=/i/aa1]
     StaticText "потратить Надежду"
     StaticText ", чтобы цель отметила дополнительную Рану. Если вы это делаете, ..." [namelen=130 namehash=5ae96141]
@@ -66,6 +66,7 @@ daggerheart.com
 В список: Нестареющее Око Зверя
 Войти
 Вся база
+Ещё
 Ещё: Нестареющее Око Зверя
 ИИ-ассистенты
 К содержимому
@@ -75,7 +76,6 @@ daggerheart.com
 На единицу меньше
 Нестареющее Око Зверя
 Обычные правила
-Открывать при запуске
 Открыть карточку: Нестареющее Око Зверя
 Поделиться: Нестареющее Око Зверя
 Поиск
@@ -107,19 +107,19 @@ RootWebArea "Arazo's Artifacts - Daggerheart Loot Generator" [url=/en/roll/arazo
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Arazo's Artifacts" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     button "Roll 1-27"
     StaticText "ROLL RESULT (1-27)"
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "The Ageless Eye of the Beast"
     button "Open card: The Ageless Eye of the Beast"
-    StaticText "1"
-    ... StaticText x12 of 16 same-shape siblings elided
+    StaticText "PRIMARY WEAPON"
+    ... StaticText x11 of 15 same-shape siblings elided
     link "The Ageless Eye of the Beast" [description=Open page url=/i/en/aa1]
     StaticText "spend a Hope"
     StaticText " to cause the target to mark an additional HP. If you do so, unt..." [namelen=135 namehash=f28e27a4]
@@ -147,11 +147,11 @@ EN
 Install as an app
 Lists
 LootDaggerheart
+More
 More: The Ageless Eye of the Beast
 One higher
 One lower
 Open card: The Ageless Eye of the Beast
-Open on start
 Privacy
 RU
 Roll

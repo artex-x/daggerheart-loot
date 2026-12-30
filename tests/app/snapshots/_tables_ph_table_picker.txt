@@ -106,6 +106,7 @@ daggerheart.com
 Все
 Выбрать
 Дополнения
+Ещё
 Закрыть
 ИИ-ассистенты
 К результатам
@@ -128,7 +129,6 @@ daggerheart.com
 Легендарный Револьвер Жеребёнок .44Основное оружиеРанг 4 · Физич... [namelen=186 namehash=65969f30]
 Легендарный Топорик на ВерёвкеОсновное оружиеРанг 4 · Физическое... [namelen=248 namehash=06a440d4]
 ЛутDaggerheart
-Открывать при запуске
 Поиск
 Поиск по названию или описанию...
 Предметы
@@ -332,7 +332,7 @@ Lists
 LootDaggerheart
 Many Worlds Tavern
 Mighty Treasures
-Open on start
+More
 Other
 Pistolheart
 Privacy

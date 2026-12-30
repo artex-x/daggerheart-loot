@@ -24,8 +24,8 @@ RootWebArea "Many Worlds Tavern - Генератор лута Daggerheart" [url=
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Many Worlds Tavern" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     combobox "Мир" [value=Лес Пари expanded=false haspopup=menu]
       option "Спорополис" [selected=false]
       option "Лес Пари" [selected=true]
@@ -38,12 +38,12 @@ RootWebArea "Many Worlds Tavern - Генератор лута Daggerheart" [url=
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Верная Мотыга"
     button "Открыть карточку: Верная Мотыга"
-    StaticText "1"
-    ... StaticText x9 of 13 same-shape siblings elided
+    StaticText "ОСНОВНОЕ ОРУЖИЕ"
+    ... StaticText x8 of 12 same-shape siblings elided
     link "Верная Мотыга" [description=Открыть страницу url=/i/mw21]
     StaticText "Мудрое:"
     StaticText " Вы получаете бонус к Мастерству, равный числу карт домена Мудро..." [namelen=135 namehash=7e6234e8]
@@ -74,6 +74,7 @@ daggerheart.com
 Верная Мотыга
 Войти
 Вся база
+Ещё
 Ещё: Верная Мотыга
 ИИ-ассистенты
 К содержимому
@@ -83,7 +84,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывать при запуске
 Открыть карточку: Верная Мотыга
 Поделиться: Верная Мотыга
 Поиск
@@ -115,8 +115,8 @@ RootWebArea "Many Worlds Tavern - Daggerheart Loot Generator" [url=/en/roll/many
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Many Worlds Tavern" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     combobox "Realm" [value=Wagerwood expanded=false haspopup=menu]
       option "Sporopolis" [selected=false]
       option "Wagerwood" [selected=true]
@@ -129,12 +129,12 @@ RootWebArea "Many Worlds Tavern - Daggerheart Loot Generator" [url=/en/roll/many
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Trusty Cultivator"
     button "Open card: Trusty Cultivator"
-    StaticText "1"
-    ... StaticText x9 of 13 same-shape siblings elided
+    StaticText "PRIMARY WEAPON"
+    ... StaticText x8 of 12 same-shape siblings elided
     link "Trusty Cultivator" [description=Open page url=/i/en/mw21]
     StaticText "Sagelike:"
     StaticText " Gain proficiency equal to the number of Sage cards in your load..." [namelen=112 namehash=a3910f12]
@@ -162,11 +162,11 @@ Install as an app
 Lists
 LootDaggerheart
 Many Worlds Tavern
+More
 More: Trusty Cultivator
 One higher
 One lower
 Open card: Trusty Cultivator
-Open on start
 Privacy
 RU
 Realm

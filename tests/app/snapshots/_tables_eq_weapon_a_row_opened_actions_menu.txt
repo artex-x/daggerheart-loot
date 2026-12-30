@@ -5,6 +5,8 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/eq_weapon]
   dialog "Палаш" [modal=true]
+    button "Предыдущий предмет" [description=Предыдущий предмет disabled=true]
+    button "Следующий предмет" [description=Следующий предмет]
     button "Закрыть"
     link "Открыть страницу" [url=/i/q1]
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
@@ -396,6 +398,7 @@ daggerheart.com
 Посох ХранителяУникальноеМагическое · Знание · Далеко · d6+4 маг... [namelen=104 namehash=551a6ee2]
 Походная ПалкаУникальноеПир зверейФизическое · Инстинкт · Вплотн... [namelen=90 namehash=379d1411]
 Поющий МечУникальноеHope & FearФизическое · Влияние · Близко · d... [namelen=218 namehash=04f0c4b5]
+Предыдущий предмет
 Призрачный КлинокУникальноеМагическое · Влияние · Вплотную · d10... [namelen=162 namehash=4111c5d8]
 Продвинутая Алебарда УрзоArazo's ArtifactsФизическое · Влияние ·... [namelen=193 namehash=add1a69b]
 Продвинутая АлебардаФизическое · Сила · Близко · d10+8 физ · Дву... [namelen=97 namehash=f143dddf]
@@ -500,6 +503,7 @@ daggerheart.com
 Скопировать название
 Скопировать ссылку
 Скопировать текст
+Следующий предмет
 Солдатская ПикаУникальноеHope & FearФизическое · Проворность · Б... [namelen=212 namehash=5db8fc70]
 Сохранить себе
 Списки
@@ -601,6 +605,8 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
   dialog "Broadsword" [modal=true]
+    button "Previous item" [description=Previous item disabled=true]
+    button "Next item" [description=Next item]
     button "Close"
     link "Open page" [url=/i/en/q1]
     StaticText "PRIMARY WEAPON"
@@ -621,7 +627,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
       menuitem "Copy name"
       menuitem "Copy image"
       menuitem "Copy link"
-      menuitem "Save to My items" [description=Signs you in first]
+      menuitem "Save to Homebrew" [description=Signs you in first]
     status ""
 
 ## en :: controls
@@ -1118,9 +1124,11 @@ Magus RevolverUniqueMagic · Finesse · Very Far · d6+13 mag · One... [namelen
 Meridian CutlassUniquePhysical · Presence · Melee · d10+5 phy · ... [namelen=199 namehash=d192a958]
 Midas ScytheUniqueMagic · Knowledge · Melee · d10+9 mag · Two-Ha... [namelen=156 namehash=9c887ffe]
 More
+Next item
 Open page
 PitchforkUniqueBeast FeastPhysical · Strength · Melee · d10+3 ph... [namelen=78 namehash=d6e51167]
 Platinum EstocUniqueHope & FearPhysical · Finesse · Melee · d8+7... [namelen=180 namehash=add647b5]
+Previous item
 Print
 Privacy
 QuarterstaffPhysical · Instinct · Melee · d10+3 phy · Two-Handed
@@ -1139,7 +1147,7 @@ Rolling PinUniqueBeast FeastPhysical · Presence · Melee · d8+1 p... [namelen=
 Rope DartHope & FearPhysical · Instinct · Close · d6+1 phy · Two... [namelen=71 namehash=eea50bb5]
 Runelock PistolHope & FearMagic · Knowledge · Far · d6+3 mag · O... [namelen=213 namehash=5de64a37]
 Runes of RuinationUniqueMagic · Knowledge · Very Close · d20+4 m... [namelen=151 namehash=12ae1ead]
-Save to My items
+Save to Homebrew
 Scepter of EliasUniqueMagic · Presence · Far · d6+3 mag · One-Ha... [namelen=150 namehash=727cb6a9]
 ScepterMagic · Presence · Far · d6 mag · Two-HandedVersatile: Th... [namelen=133 namehash=0da61a4c]
 ScimitarHope & FearPhysical · Presence · Melee · d8+1 phy · One-... [namelen=70 namehash=d0d46799]

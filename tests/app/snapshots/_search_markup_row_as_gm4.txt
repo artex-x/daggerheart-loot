@@ -19,9 +19,10 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Поиск" [level=1]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Поиск сразу по 1748 позициям - добыча, расходники и снаряжение. ..." [namelen=83 namehash=98e7c7ad]
     status ""
     searchbox "Поиск по названию или описанию..." [value=узоролист focused=true]
@@ -52,12 +53,12 @@ daggerheart.com
 Бросок
 Все
 Выбрать
+Ещё
 ИИ-ассистенты
 К результатам
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Открывать при запуске
 Поиск
 Поиск по названию или описанию...
 Предметы
@@ -68,6 +69,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm4]
@@ -85,9 +87,10 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm4]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Search" [level=1]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "Search all 1748 entries at once - loot, consumables and equipmen..." [namelen=91 namehash=bc5fdbd5]
     status ""
     searchbox "Search by name or description..." [value=узоролист focused=true]
@@ -117,11 +120,12 @@ All
 Consumables
 EN
 Equipment
+Homebrew
 Install as an app
 Items
 Lists
 LootDaggerheart
-Open on start
+More
 Patternleaf ScrollConsumableHomebrewOnce per rest: unroll the sc... [namelen=218 namehash=33b12bea]
 Privacy
 RU

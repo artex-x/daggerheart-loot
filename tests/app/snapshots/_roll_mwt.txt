@@ -24,8 +24,8 @@ RootWebArea "Many Worlds Tavern - Генератор лута Daggerheart" [url=
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Many Worlds Tavern" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     combobox "Мир" [value=Спорополис expanded=false haspopup=menu]
       option "Спорополис" [selected=true]
       option "Лес Пари" [selected=false]
@@ -38,12 +38,12 @@ RootWebArea "Many Worlds Tavern - Генератор лута Daggerheart" [url=
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Порхающие Бесы"
     button "Открыть карточку: Порхающие Бесы"
-    StaticText "1"
-    ... StaticText x10 of 14 same-shape siblings elided
+    StaticText "ВТОРИЧНОЕ ОРУЖИЕ"
+    ... StaticText x9 of 13 same-shape siblings elided
     link "Порхающие Бесы" [description=Открыть страницу url=/i/mw1]
     StaticText "Уязвимой"
     StaticText " вместо нанесения урона."
@@ -73,6 +73,7 @@ daggerheart.com
 В список: Порхающие Бесы
 Войти
 Вся база
+Ещё
 Ещё: Порхающие Бесы
 ИИ-ассистенты
 К содержимому
@@ -82,7 +83,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывать при запуске
 Открыть карточку: Порхающие Бесы
 Поделиться: Порхающие Бесы
 Поиск
@@ -115,8 +115,8 @@ RootWebArea "Many Worlds Tavern - Daggerheart Loot Generator" [url=/en/roll/many
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Many Worlds Tavern" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     combobox "Realm" [value=Sporopolis expanded=false haspopup=menu]
       option "Sporopolis" [selected=true]
       option "Wagerwood" [selected=false]
@@ -129,12 +129,12 @@ RootWebArea "Many Worlds Tavern - Daggerheart Loot Generator" [url=/en/roll/many
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Flutterfiends"
     button "Open card: Flutterfiends"
-    StaticText "1"
-    ... StaticText x10 of 14 same-shape siblings elided
+    StaticText "SECONDARY WEAPON"
+    ... StaticText x9 of 13 same-shape siblings elided
     link "Flutterfiends" [description=Open page url=/i/en/mw1]
     StaticText "Vulnerable"
     StaticText " instead of dealing damage."
@@ -163,11 +163,11 @@ Install as an app
 Lists
 LootDaggerheart
 Many Worlds Tavern
+More
 More: Flutterfiends
 One higher
 One lower
 Open card: Flutterfiends
-Open on start
 Privacy
 RU
 Realm

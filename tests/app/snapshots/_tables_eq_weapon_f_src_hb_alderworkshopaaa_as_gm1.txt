@@ -19,6 +19,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -29,8 +30,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
       link "Хоумбрю" [url=/tables/homebrew]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Оружие" [url=/tables/eq_weapon]
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
@@ -111,6 +112,7 @@ daggerheart.com
 Двуручное
 Дополнения
 Есть улучшение
+Ещё
 Знание
 ИИ-ассистенты
 Инстинкт
@@ -123,7 +125,6 @@ daggerheart.com
 Мастерская Ольхи
 Одноручное
 Оружие
-Открывать при запуске
 Очень далеко
 Поиск
 Поиск по названию или описанию...
@@ -164,6 +165,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_sr
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -174,8 +176,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_sr
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
       link "Homebrew" [url=/en/tables/homebrew]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     link "Weapons" [url=/en/tables/eq_weapon]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
@@ -260,8 +262,8 @@ LootDaggerheart
 Magic
 Many Worlds Tavern
 Melee
+More
 One-Handed
-Open on start
 Other
 Physical
 Pistolheart

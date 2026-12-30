@@ -24,18 +24,17 @@ RootWebArea "Fitzgibbon's Antiques & Oddities - Генератор лута Dagg
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Fitzgibbon's Antiques & Oddities" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Бросить 1-36"
     StaticText "РЕЗУЛЬТАТ БРОСКА (1-36)"
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Напёрсток Ткача Эфира"
     button "Открыть карточку: Напёрсток Ткача Эфира"
-    StaticText "1"
     StaticText "ПРЕДМЕТ"
     StaticText "FITZGIBBON'S ANTIQUES & ODDITIES"
     link "Напёрсток Ткача Эфира" [description=Открыть страницу url=/i/fa1]
@@ -66,6 +65,7 @@ daggerheart.com
 В список: Напёрсток Ткача Эфира
 Войти
 Вся база
+Ещё
 Ещё: Напёрсток Ткача Эфира
 ИИ-ассистенты
 К содержимому
@@ -75,7 +75,6 @@ daggerheart.com
 На единицу меньше
 Напёрсток Ткача Эфира
 Обычные правила
-Открывать при запуске
 Открыть карточку: Напёрсток Ткача Эфира
 Поделиться: Напёрсток Ткача Эфира
 Поиск
@@ -107,18 +106,17 @@ RootWebArea "Fitzgibbon's Antiques & Oddities - Daggerheart Loot Generator" [url
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Fitzgibbon's Antiques & Oddities" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     button "Roll 1-36"
     StaticText "ROLL RESULT (1-36)"
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Aetherweaver's Thimble"
     button "Open card: Aetherweaver's Thimble"
-    StaticText "1"
     StaticText "ITEM"
     StaticText "FITZGIBBON'S ANTIQUES & ODDITIES"
     link "Aetherweaver's Thimble" [description=Open page url=/i/en/fa1]
@@ -148,11 +146,11 @@ Fitzgibbon's Antiques & Oddities
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Aetherweaver's Thimble
 One higher
 One lower
 Open card: Aetherweaver's Thimble
-Open on start
 Privacy
 RU
 Roll

@@ -27,8 +27,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Оружие" [url=/tables/eq_weapon]
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
@@ -137,6 +137,7 @@ daggerheart.com
 Доспех из Драконей ЧешуиУникальноеПороги 11/27 · Броня 5Непробив... [namelen=197 namehash=fcbf1aef]
 Доспехи из Коры ДереваУникальноеПир зверейПороги 7/15 · Броня 4Т... [namelen=86 namehash=d470d66e]
 Есть улучшение
+Ещё
 ИИ-ассистенты
 К результатам
 К содержимому
@@ -174,7 +175,6 @@ daggerheart.com
 Опаловый Доспех ВеритасаУникальноеПороги 13/36 · Броня 6Ищущее И... [namelen=147 namehash=2688bd14]
 Опоясанный ДоспехHope & FearПороги 8/16 · Броня 4Неуклюжее: −1 к... [namelen=131 namehash=d5d4966b]
 Оружие
-Открывать при запуске
 Парадный Доспех БелламуаУникальноеПороги 11/27 · Броня 5Позолоче... [namelen=82 namehash=6822aaed]
 Пир зверей
 Пластинчатый Доспех Стража НебаУникальноеHope & FearПороги 11/27... [namelen=100 namehash=9237767e]
@@ -265,8 +265,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_armor]
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     link "Weapons" [url=/en/tables/eq_weapon]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
@@ -437,7 +437,7 @@ Mage RobesHope & FearThresholds 4/10 · Armor 2Enchanted: Gain a ... [namelen=12
 Many Worlds Tavern
 Mighty Treasures
 Monett's CloakUniqueThresholds 16/39 · Armor 6Magic: You can't m... [namelen=108 namehash=a2afdb8a]
-Open on start
+More
 Other
 Pistolheart
 Privacy

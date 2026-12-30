@@ -38,13 +38,14 @@ EN
 RU
 Wondrous Environments
 daggerheart.com
+Без источника
 Броня
 Бросок
+Взять предметы
 Влияние
 Войти
 Вплотную
 Все
-Выбрать
 Далеко
 Двуручное
 Есть улучшение
@@ -74,7 +75,6 @@ daggerheart.com
 Установить как приложение
 Физическое
 Фильтры · 1
-Хоумбрю
 
 ## en :: tree
 RootWebArea "Склад - Daggerheart Loot Generator" [url=/en/s/player-token-3/f_src-hb_longsourceaaaaaa?v=<v>]
@@ -119,13 +119,13 @@ Far
 Filter link
 Filters · 1
 Finesse
-Homebrew
 Install as an app
 Items
 Lists
 LootDaggerheart
 Magic
 Melee
+No source
 One-Handed
 Physical
 Presence
@@ -136,11 +136,11 @@ Roll
 Save to my lists
 Search
 Search by name or description...
-Select
 Show 1
 Sign in
 Skip to content
 Tables
+Take items
 Terms of use
 Two-Handed
 Unique

@@ -24,18 +24,17 @@ RootWebArea "The Last Round Table - Генератор лута Daggerheart" [ur
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "The Last Round Table" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Бросить 1-26"
     StaticText "РЕЗУЛЬТАТ БРОСКА (1-26)"
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Лодыжкогрыз"
     button "Открыть карточку: Лодыжкогрыз"
-    StaticText "1"
     StaticText "ПРЕДМЕТ"
     StaticText "THE LAST ROUND TABLE"
     link "Лодыжкогрыз" [description=Открыть страницу url=/i/lr1]
@@ -66,6 +65,7 @@ daggerheart.com
 В список: Лодыжкогрыз
 Войти
 Вся база
+Ещё
 Ещё: Лодыжкогрыз
 ИИ-ассистенты
 К содержимому
@@ -75,7 +75,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывать при запуске
 Открыть карточку: Лодыжкогрыз
 Поделиться: Лодыжкогрыз
 Поиск
@@ -107,18 +106,17 @@ RootWebArea "The Last Round Table - Daggerheart Loot Generator" [url=/en/roll/la
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "The Last Round Table" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     button "Roll 1-26"
     StaticText "ROLL RESULT (1-26)"
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Anklebiter"
     button "Open card: Anklebiter"
-    StaticText "1"
     StaticText "ITEM"
     StaticText "THE LAST ROUND TABLE"
     link "Anklebiter" [description=Open page url=/i/en/lr1]
@@ -147,11 +145,11 @@ EN
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Anklebiter
 One higher
 One lower
 Open card: Anklebiter
-Open on start
 Privacy
 RU
 Roll

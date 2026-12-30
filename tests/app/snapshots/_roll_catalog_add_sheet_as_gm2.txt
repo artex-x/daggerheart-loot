@@ -39,6 +39,7 @@ daggerheart.com
 Вся база
 Добавить
 Дополнения
+Ещё
 Ещё: Банка Статики
 Ещё: Седло Благословения Ветра
 Закрыть
@@ -50,7 +51,6 @@ daggerheart.com
 Любые
 Новый список
 Обычные правила
-Открывать при запуске
 Открыть карточку: Банка Статики
 Открыть карточку: Седло Благословения Ветра
 Отмена
@@ -69,6 +69,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog?as=gm2]
@@ -106,18 +107,19 @@ Close
 Copy all
 Cursed objects
 EN
+Homebrew
 How many items
 How many items: One higher
 How many items: One lower
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Static Jar
 More: Windblessed Saddle
 New list
 Open card: Static Jar
 Open card: Windblessed Saddle
-Open on start
 Privacy
 RU
 Reroll: Static Jar

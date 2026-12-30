@@ -24,17 +24,17 @@ RootWebArea "Grandam's Bags - Генератор лута Daggerheart" [url=/rol
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Grandam's Bags" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=true]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Бросок выбирает из 24 позиций книги - 18 предметов, 4 расходника..." [namelen=144 namehash=1b424d2f]
     StaticText "Оружие - с рангом и характеристиками из книги; оно есть и в табл..." [namelen=112 namehash=e632c42e]
-    ... StaticText x20 of 24 same-shape siblings elided
+    ... StaticText x19 of 23 same-shape siblings elided
     link "Grandam's Bags of Magic, Mischief and Merriment" [url=https://heartofdaggers.com/products/grandams-bags-of-magic-mischief-and-merriment/]
     button "Бросить 1-24"
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Омела"
     button "Открыть карточку: Омела"
@@ -68,6 +68,7 @@ daggerheart.com
 В список: Омела
 Войти
 Вся база
+Ещё
 Ещё: Омела
 ИИ-ассистенты
 К содержимому
@@ -77,7 +78,6 @@ daggerheart.com
 На единицу меньше
 Обычные правила
 Омела
-Открывать при запуске
 Открыть карточку: Омела
 Поделиться: Омела
 Поиск
@@ -109,17 +109,17 @@ RootWebArea "Grandam's Bags - Daggerheart Loot Generator" [url=/en/roll/grandams
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Grandam's Bags" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=true]
+    button "More" [expanded=false haspopup=menu]
     StaticText "A roll picks from the book's 24 entries - 18 items, 4 consumable..." [namelen=148 namehash=154b1232]
     StaticText "The weapons keep their printed tier and stats, and they are in t..." [namelen=127 namehash=8aeae64a]
-    ... StaticText x20 of 24 same-shape siblings elided
+    ... StaticText x19 of 23 same-shape siblings elided
     link "Grandam's Bags of Magic, Mischief and Merriment" [url=https://heartofdaggers.com/products/grandams-bags-of-magic-mischief-and-merriment/]
     button "Roll 1-24"
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Mistletoe"
     button "Open card: Mistletoe"
@@ -152,11 +152,11 @@ Install as an app
 Lists
 LootDaggerheart
 Mistletoe
+More
 More: Mistletoe
 One higher
 One lower
 Open card: Mistletoe
-Open on start
 Privacy
 RU
 Roll

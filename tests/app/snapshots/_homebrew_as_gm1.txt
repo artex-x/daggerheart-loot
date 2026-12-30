@@ -1,10 +1,10 @@
 # #/homebrew as gm1
 # route: #/homebrew
-# why: the Items tab: the head with the tab pills with their counts, the pin and «Новый предмет», then «4 предмета из 100», «Импорт из файла» and «Выбрать» (no search under eight items), the axe under «Мастерская Ольхи · Холодное оружие» and the other three under «Хоумбрю»
+# why: the Items tab: the job «Хоумбрю» lit, the head with the tab links with their counts, «Ещё» and «Новый предмет», then «4 предмета из 100», «Импорт из файла» and «Выбрать» (no search under eight items), the axe under «Мастерская Ольхи · Холодное оружие» and the other three under «Без источника»
 # as: gm1
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew?as=gm1]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew?as=gm1]
   link "К содержимому" [url=/homebrew?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -18,12 +18,10 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
-    heading "Мои предметы" [level=1]
-    navigation "Мои предметы"
+    heading "Хоумбрю" [level=1]
+    navigation "Хоумбрю"
       link "Предметы 4" [url=/homebrew]
         StaticText "Предметы"
         StaticText "4"
@@ -36,7 +34,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Карты правил 1" [url=/homebrew/rules]
         StaticText "Карты правил"
         StaticText "1"
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Новый предмет" [url=/homebrew/new]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
     status ""
@@ -45,7 +43,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     button "Выбрать"
     heading "Мастерская Ольхи · Холодное оружие 1" [level=2]
     button "Топор Тлеющих Углей ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ Ранг 2 · Магическ..." [namelen=167 namehash=8141e190]
-    heading "Хоумбрю 3" [level=2]
+    heading "Без источника 3" [level=2]
     button "Кольцо с гравировкой ПРЕДМЕТ Надпись на неизвестном языке. Тёпло..." [namelen=75 namehash=007b5410]
     button "Настой кузнеца РАСХОДНИК Выпейте перед работой у горна: до конца..." [namelen=102 namehash=89c3700d]
     button "Whispering Cap ПРЕДМЕТ EN Once per rest, hear one sentence spoke..." [namelen=83 namehash=7f2993e0]
@@ -68,6 +66,7 @@ daggerheart.com
 Аккаунт: gm1@example.test
 Бросок
 Выбрать
+Ещё
 ИИ-ассистенты
 Импорт из файла
 Источники 1
@@ -77,10 +76,8 @@ daggerheart.com
 Комплекты 1
 Конфиденциальность
 ЛутDaggerheart
-Мои предметы
 Настой кузнецаРасходникВыпейте перед работой у горна: до конца с... [namelen=100 namehash=a6f81fe6]
 Новый предмет
-Открывать при запуске
 Поиск
 Предметы 4
 Списки
@@ -88,9 +85,10 @@ daggerheart.com
 Топор Тлеющих УглейОсновное оружиеУникальноеРанг 2 · Магическое ... [namelen=163 namehash=a5051659]
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
   link "Skip to content" [url=/en/homebrew?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -104,12 +102,10 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
-    heading "My items" [level=1]
-    navigation "My items"
+    heading "Homebrew" [level=1]
+    navigation "Homebrew"
       link "Items 4" [url=/en/homebrew]
         StaticText "Items"
         StaticText "4"
@@ -122,7 +118,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
       link "Rule cards 1" [url=/en/homebrew/rules]
         StaticText "Rule cards"
         StaticText "1"
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     link "New item" [url=/en/homebrew/new]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
     status ""
@@ -131,7 +127,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
     button "Select"
     heading "Alder Workshop · Blades 1" [level=2]
     button "Ember Axe PRIMARY WEAPON UNIQUE Tier 2 · Magic · Spellcast · Mel..." [namelen=144 namehash=daba03d4]
-    heading "Homebrew 3" [level=2]
+    heading "No source 3" [level=2]
     button "Whispering Cap ITEM Once per rest, hear one sentence spoken with..." [namelen=77 namehash=5b7b8662]
     button "Кольцо с гравировкой ITEM RU Надпись на неизвестном языке. Тёпло..." [namelen=75 namehash=577a9a41]
     button "Настой кузнеца CONSUMABLE RU Выпейте перед работой у горна: до к..." [namelen=106 namehash=5da704eb]
@@ -151,14 +147,14 @@ API
 Account: gm1@example.test
 EN
 Ember AxePrimary weaponUniqueTier 2 · Magic · Spellcast · Melee ... [namelen=140 namehash=269142bb]
+Homebrew
 Import from file
 Install as an app
 Items 4
 Lists
 LootDaggerheart
-My items
+More
 New item
-Open on start
 Privacy
 RU
 Roll

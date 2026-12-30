@@ -1,6 +1,6 @@
 # #/lists
 # route: #/lists
-# why: signed out: the two tabs, the head with the pin and no primary, the plate with the kind glyph, what a list is for and «Войти»
+# why: signed out: the head with «Ещё» and no primary, the plate with the kind glyph, what a list is for and «Войти»
 
 ## ru :: tree
 RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists]
@@ -18,11 +18,8 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
     heading "Списки" [level=1]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Соберите находки в список и отправьте игрокам ссылкой. Список хр..." [namelen=126 namehash=7fc51380]
     button "Войти"
   contentinfo ""
@@ -42,12 +39,11 @@ RU
 daggerheart.com
 Бросок
 Войти
+Ещё
 ИИ-ассистенты
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Мои предметы
-Открывать при запуске
 Поиск
 Списки
 Таблицы
@@ -70,11 +66,8 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
     heading "Lists" [level=1]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "Collect finds in a list and send it to your players as one link...." [namelen=145 namehash=35ace91e]
     button "Sign in"
   contentinfo ""
@@ -94,8 +87,7 @@ EN
 Install as an app
 Lists
 LootDaggerheart
-My items
-Open on start
+More
 Privacy
 RU
 Roll

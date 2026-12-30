@@ -27,8 +27,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Стартовые" [url=/tables/other_starting]
     link "Сеттинги" [url=/tables/other_frames]
     status ""
@@ -87,6 +87,7 @@ daggerheart.com
 Доспех из Гробового ДереваБроняРанг 1 · Пороги 4/10 · Броня 3Рас... [namelen=149 namehash=2721120d]
 Доспехи из Коры ДереваБроняУникальноеРанг 1 · Пороги 7/15 · Брон... [namelen=90 namehash=c5622adf]
 ДробовикОсновное оружиеРанг 1 · Физическое · Сила · Близко · d6+... [namelen=187 namehash=b52b30f6]
+Ещё
 Железная СковородаОсновное оружиеУникальноеРанг 1 · Физическое ·... [namelen=104 namehash=a22fc489]
 Заточенные ГраблиОсновное оружиеУникальноеРанг 1 · Физическое · ... [namelen=109 namehash=aa783b2e]
 Зачарованная Кузнечная ЗажигалкаОсновное оружиеУникальноеРанг 1 ... [namelen=118 namehash=68dee29e]
@@ -130,7 +131,6 @@ daggerheart.com
 Мясницкий ТопорОсновное оружиеУникальноеРанг 1 · Физическое · Си... [namelen=124 namehash=10509d5f]
 Нагрудник из ПротивняБроняУникальноеРанг 1 · Пороги 8/17 · Броня... [namelen=113 namehash=a1e3da4c]
 Нож для ОвощейВторичное оружиеУникальноеРанг 1 · Физическое · Ис... [namelen=164 namehash=b39f01a5]
-Открывать при запуске
 Пир зверей
 Поиск
 Поиск по названию или описанию...
@@ -221,8 +221,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/other_frames/d
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     link "Starting" [url=/en/tables/other_starting]
     link "Frames" [url=/en/tables/other_frames]
     status ""
@@ -350,9 +350,9 @@ Link to this table
 List
 Lists
 LootDaggerheart
+More
 Motherboard
 Network tetherItemEach PC adds a Network tether to their invento... [namelen=226 namehash=4f21b5d0]
-Open on start
 Other
 Paring KnifeSecondary weaponUniqueTier 1 · Physical · Finesse · ... [namelen=156 namehash=6ae52009]
 PitchforkPrimary weaponUniqueTier 1 · Physical · Strength · Mele... [namelen=90 namehash=e85e31e9]

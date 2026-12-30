@@ -20,12 +20,12 @@ RootWebArea "Сокровищница Сокровищница Сокровищ�
     StaticText "Сохранено"
     StaticText " · "
     button "Заметки" [expanded=false]
-    button "Выбрать"
+    button "Поделиться" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
+    button "Выбрать"
     status ""
-    button "1 Первоклассный Спальный Мешок ПРЕДМЕТ Во время отдыха вы автома..." [expanded=false namelen=88 namehash=6018a4b1]
+    ... button x6 of 10 same-shape siblings elided
     spinbutton "Кол-во: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=1 valuemax=99]
-    ... button x5 of 9 same-shape siblings elided
     spinbutton "Кол-во: Пронзительная Свирель" [valuetext= required=false valuemin=1 valuemax=99]
     ... spinbutton x3 of 7 same-shape siblings elided
     spinbutton "Кол-во: Наручники" [valuetext= required=false valuemin=1 valuemax=99]
@@ -39,6 +39,7 @@ RootWebArea "Сокровищница Сокровищница Сокровищ�
     link "Таблицы" [url=/tables]
     link "Поиск" [url=/search]
     link "Списки" [url=/lists]
+    link "Хоумбрю" [url=/homebrew]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -79,11 +80,13 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Название списка
+Поделиться
 Поиск
 Списки
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Сокровищница Сокровищница Сокровищница Сокровищница Сокровищница..." [url=/en/lists/00000000-0000-4000-8000-000000008001?as=gm4 namelen=149 namehash=0059ca1f]
@@ -102,12 +105,12 @@ RootWebArea "Сокровищница Сокровищница Сокровищ�
     StaticText "Saved"
     StaticText " · "
     button "Notes" [expanded=false]
-    button "Select"
+    button "Share" [expanded=false]
     button "More" [expanded=false haspopup=menu]
+    button "Select"
     status ""
-    button "1 Premium Bedroll ITEM During downtime, you automatically clear ..." [expanded=false namelen=73 namehash=8d67c367]
+    ... button x6 of 10 same-shape siblings elided
     spinbutton "Qty: Premium Bedroll" [valuetext= required=false valuemin=1 valuemax=99]
-    ... button x5 of 9 same-shape siblings elided
     spinbutton "Qty: Piper Whistle" [valuetext= required=false valuemin=1 valuemax=99]
     ... spinbutton x3 of 7 same-shape siblings elided
     spinbutton "Qty: Manacles" [valuetext= required=false valuemin=1 valuemax=99]
@@ -121,6 +124,7 @@ RootWebArea "Сокровищница Сокровищница Сокровищ�
     link "Tables" [url=/en/tables]
     link "Search" [url=/en/search]
     link "Lists" [url=/en/lists]
+    link "Homebrew" [url=/en/homebrew]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -144,6 +148,7 @@ API
 Account: gm4@example.test
 Add your own item
 EN
+Homebrew
 Install as an app
 List name
 Lists
@@ -162,6 +167,7 @@ RU
 Roll
 Search
 Select
+Share
 Skip to content
 Tables
 Terms of use

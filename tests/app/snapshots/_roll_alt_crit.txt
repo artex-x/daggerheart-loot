@@ -24,8 +24,8 @@ RootWebArea "Альтернативные таблицы - Генератор л
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Дополнения" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих таблицах" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Бросок Костей Дуальности по объединённым таблицам обеих книг."
     StaticText "РЕДКОСТЬ"
     button "Обычная" [pressed=true]
@@ -88,6 +88,7 @@ daggerheart.com
 Войти
 Вся база
 Дополнения
+Ещё
 Ещё: Зелье Усиления
 Ещё: Металлические Шарики
 Ещё: Первоклассный Спальный Мешок
@@ -108,7 +109,6 @@ daggerheart.com
 Необычная
 Обычная
 Обычные правила
-Открывать при запуске
 Открыть карточку: Зелье Усиления
 Открыть карточку: Металлические Шарики
 Открыть карточку: Первоклассный Спальный Мешок
@@ -155,8 +155,8 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Supplements" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About these tables" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "A Duality Dice roll over both books merged into one set of table..." [namelen=66 namehash=f9462005]
     StaticText "RARITY"
     button "Common" [pressed=true]
@@ -232,6 +232,7 @@ Items table
 Legendary
 Lists
 LootDaggerheart
+More
 More: Ball Bearings
 More: Bolster Potion
 More: Premium Bedroll
@@ -240,7 +241,6 @@ Open card: Ball Bearings
 Open card: Bolster Potion
 Open card: Premium Bedroll
 Open card: Verglasian Seed
-Open on start
 Premium Bedroll
 Privacy
 RU

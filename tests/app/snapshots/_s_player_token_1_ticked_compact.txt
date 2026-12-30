@@ -1,6 +1,6 @@
 # #/s/player-token-1 ~ ticked, compact
 # route: #/s/player-token-1
-# why: signed out, ci1 and cc1 ticked up to 760 px: the bar is one action row, «В список», «Печать» and «Ещё», with «Скопировать текст» and «Отправить запрос владельцу» folded into «Ещё»
+# why: signed out, ci1 and cc1 ticked up to 760 px: the bar is one row, the count with the total, «Сообщить, что беру» and «Ещё»; «Все» above the rows
 
 ## ru :: tree
 RootWebArea "Лавка кузнеца - Генератор лута Daggerheart" [url=/s/player-token-1?v=<v>]
@@ -16,22 +16,26 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     heading "Лавка кузнеца" [level=1]
     StaticText "10 позиций"
     StaticText " · Обновлено 3 дня назад"
-    ... StaticText x7 of 11 same-shape siblings elided
+    ... StaticText x8 of 12 same-shape siblings elided
     button "Заметка" [expanded=false]
     button "Сохранить в мои списки"
     status ""
     searchbox "Поиск по названию или описанию..."
     button "Фильтры" [expanded=false]
+    checkbox "Выбрать все" [focused=true checked=mixed]
     checkbox "Первоклассный Спальный Мешок" [checked=true]
-    ... button x8 of 12 same-shape siblings elided
+    button "1 Первоклассный Спальный Мешок ПРЕДМЕТ 150 зол. Во время отдыха ..." [pressed=true namelen=97 namehash=4a7407cc]
     button "Мин, взять 1: Первоклассный Спальный Мешок"
     button "На единицу меньше: Первоклассный Спальный Мешок"
     spinbutton "Взять: Первоклассный Спальный Мешок" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
     button "На единицу больше: Первоклассный Спальный Мешок" [disabled=true]
     button "Макс, взять все: Первоклассный Спальный Мешок" [disabled=true]
     checkbox "Палаш" [checked=false]
+    button "2 Палаш ОСНОВНОЕ ОРУЖИЕ , Заметка d8 физ · Вплотную · Одноручное..." [pressed=false namelen=78 namehash=55cfce12]
     checkbox "Стеганый Доспех" [checked=false]
+    button "3 Стеганый Доспех БРОНЯ Пороги 5/11 · Броня 3" [pressed=false]
     checkbox "Зелье Быстрого Шага" [checked=true]
+    button "4 Зелье Быстрого Шага РАСХОДНИК 20 зол. Вы получаете бонус +1 к ..." [pressed=true namelen=94 namehash=831eb57d]
     button "Мин, взять 1: Зелье Быстрого Шага"
     button "На единицу меньше: Зелье Быстрого Шага"
     spinbutton "Взять: Зелье Быстрого Шага" [value=5 valuetext=5 required=false valuemin=1 valuemax=5]
@@ -40,21 +44,19 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     StaticText "из 5"
     StaticText "= 100 зол."
     ... checkbox x4 of 8 same-shape siblings elided
+    ... button x4 of 8 same-shape siblings elided
     checkbox "Брошюра по Истории Искусства" [checked=false]
-    button "9 Брошюра по Истории Искусства ПРЕДМЕТ Dread GM Toolbox Это прек..." [expanded=false namelen=626 namehash=d3117f88]
+    button "9 Брошюра по Истории Искусства ПРЕДМЕТ Dread GM Toolbox Это прек..." [pressed=false namelen=626 namehash=d3117f88]
     checkbox "Топор Тлеющих Углей" [checked=false]
-    button "10 Топор Тлеющих Углей ОСНОВНОЕ ОРУЖИЕ 800 зол. d10+2 маг · Впло..." [expanded=false namelen=109 namehash=08cc2c3b]
+    button "10 Топор Тлеющих Углей ОСНОВНОЕ ОРУЖИЕ 800 зол. d10+2 маг · Впло..." [pressed=false namelen=109 namehash=08cc2c3b]
     status ""
   region "Выбранные записи"
-    checkbox "Выбрать все" [focused=true checked=mixed]
     generic ""
       StaticText "Выбрано 2 позиции · 7 шт."
       StaticText "Итого: "
       StaticText "400 зол."
-    button "В список" [expanded=false]
-    button "Печать" [description=Собрать карточки для печати: девять на лист A4]
+    button "Сообщить, что беру"
     button "Ещё" [expanded=false haspopup=menu]
-    button "Снять выделение"
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -81,7 +83,6 @@ EN
 RU
 daggerheart.com
 Брошюра по Истории Искусства
-В список
 Взять: Зелье Быстрого Шага
 Взять: Первоклассный Спальный Мешок
 Войти
@@ -106,10 +107,9 @@ daggerheart.com
 На единицу меньше: Первоклассный Спальный Мешок
 Палаш
 Первоклассный Спальный Мешок
-Печать
 Поиск по названию или описанию...
 Скипетр
-Снять выделение
+Сообщить, что беру
 Сохранить в мои списки
 Стеганый Доспех
 Топор Тлеющих Углей
@@ -131,22 +131,26 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     heading "Лавка кузнеца" [level=1]
     StaticText "10 items"
     StaticText " · Updated 3 days ago"
-    ... StaticText x7 of 11 same-shape siblings elided
+    ... StaticText x8 of 12 same-shape siblings elided
     button "Note" [expanded=false]
     button "Save to my lists"
     status ""
     searchbox "Search by name or description..."
     button "Filters" [expanded=false]
+    checkbox "Select all" [focused=true checked=mixed]
     checkbox "Premium Bedroll" [checked=true]
-    ... button x8 of 12 same-shape siblings elided
+    button "1 Premium Bedroll ITEM 150 gp During downtime, you automatically..." [pressed=true namelen=80 namehash=45623550]
     button "Min, take 1: Premium Bedroll"
     button "One lower: Premium Bedroll"
     spinbutton "Take: Premium Bedroll" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
     button "One higher: Premium Bedroll" [disabled=true]
     button "Max, take all: Premium Bedroll" [disabled=true]
     checkbox "Broadsword" [checked=false]
+    button "2 Broadsword PRIMARY WEAPON , Note d8 phy · Melee · One-Handed ·..." [pressed=false namelen=72 namehash=cd384eb5]
     checkbox "Gambeson Armor" [checked=false]
+    button "3 Gambeson Armor ARMOR Thresholds 5/11 · Armor 3" [pressed=false]
     checkbox "Stride Potion" [checked=true]
+    button "4 Stride Potion CONSUMABLE 20 gp You gain a +1 bonus to your nex..." [pressed=true namelen=79 namehash=cbaff93e]
     button "Min, take 1: Stride Potion"
     button "One lower: Stride Potion"
     spinbutton "Take: Stride Potion" [value=5 valuetext=5 required=false valuemin=1 valuemax=5]
@@ -155,21 +159,19 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     StaticText "of 5"
     StaticText "= 100 gp"
     ... checkbox x4 of 8 same-shape siblings elided
+    ... button x4 of 8 same-shape siblings elided
     checkbox "Art History Booklet" [checked=false]
-    button "9 Art History Booklet ITEM Dread GM Toolbox This is a finely ill..." [expanded=false namelen=548 namehash=ca59896b]
+    button "9 Art History Booklet ITEM Dread GM Toolbox This is a finely ill..." [pressed=false namelen=548 namehash=ca59896b]
     checkbox "Ember Axe" [checked=false]
-    button "10 Ember Axe PRIMARY WEAPON 800 gp d10+2 mag · Melee · Two-Hande..." [expanded=false namelen=77 namehash=4cdd0941]
+    button "10 Ember Axe PRIMARY WEAPON 800 gp d10+2 mag · Melee · Two-Hande..." [pressed=false namelen=77 namehash=4cdd0941]
     status ""
   region "Selected records"
-    checkbox "Select all" [focused=true checked=mixed]
     generic ""
       StaticText "Selected 2 items · 7 pcs"
       StaticText "Total: "
       StaticText "400 gp"
-    button "Add to list" [expanded=false]
-    button "Print" [description=Lay these out for printing: nine to an A4 sheet]
+    button "Tell the owner"
     button "More" [expanded=false haspopup=menu]
-    button "Clear selection"
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -193,11 +195,9 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
 9 Art History BookletItemDread GM Toolbox This is a finely illus... [namelen=546 namehash=e313a64c]
 AI assistants
 API
-Add to list
 Art History Booklet
 Broadsword
 Casting Dagger
-Clear selection
 EN
 Ember Axe
 Filters
@@ -216,7 +216,6 @@ One higher: Stride Potion
 One lower: Premium Bedroll
 One lower: Stride Potion
 Premium Bedroll
-Print
 Privacy
 RU
 Save to my lists
@@ -228,6 +227,7 @@ Skip to content
 Stride Potion
 Take: Premium Bedroll
 Take: Stride Potion
+Tell the owner
 Terms of use
 Twilight Deck
 daggerheart.com

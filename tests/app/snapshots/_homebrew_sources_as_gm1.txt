@@ -4,7 +4,7 @@
 # as: gm1
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew/sources?as=gm1]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew/sources?as=gm1]
   link "К содержимому" [url=/homebrew/sources?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -18,12 +18,10 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
-    heading "Мои предметы" [level=1]
-    navigation "Мои предметы"
+    heading "Хоумбрю" [level=1]
+    navigation "Хоумбрю"
       link "Предметы 4" [url=/homebrew]
         StaticText "Предметы"
         StaticText "4"
@@ -36,7 +34,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Карты правил 1" [url=/homebrew/rules]
         StaticText "Карты правил"
         StaticText "1"
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
     status ""
     button "Новый источник"
@@ -48,7 +46,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     StaticText " · 2 раздела из 30"
     button "Разделы" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
-    link "Хоумбрю" [url=/tables/homebrew/f_src-hb]
+    link "Без источника" [url=/tables/homebrew/f_src-hb]
     StaticText "3 предмета"
     button "Скачать JSON"
   contentinfo ""
@@ -67,6 +65,7 @@ EN
 RU
 daggerheart.com
 Аккаунт: gm1@example.test
+Без источника
 Бросок
 Ещё
 ИИ-ассистенты
@@ -78,10 +77,8 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Мастерская Ольхи
-Мои предметы
 Новый источник
 Новый предмет
-Открывать при запуске
 Поиск
 Предметы 4
 Разделы
@@ -93,7 +90,7 @@ daggerheart.com
 Хоумбрю
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sources?as=gm1]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew/sources?as=gm1]
   link "Skip to content" [url=/en/homebrew/sources?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -107,12 +104,10 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sources?as
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
-    heading "My items" [level=1]
-    navigation "My items"
+    heading "Homebrew" [level=1]
+    navigation "Homebrew"
       link "Items 4" [url=/en/homebrew]
         StaticText "Items"
         StaticText "4"
@@ -125,7 +120,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sources?as
       link "Rule cards 1" [url=/en/homebrew/rules]
         StaticText "Rule cards"
         StaticText "1"
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
     status ""
     button "New source"
@@ -137,7 +132,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sources?as
     StaticText " · 2 sections of 30"
     button "Sections" [expanded=false]
     button "More" [expanded=false haspopup=menu]
-    link "Homebrew" [url=/en/tables/homebrew/f_src-hb]
+    link "No source" [url=/en/tables/homebrew/f_src-hb]
     StaticText "3 items"
     button "Download JSON"
   contentinfo ""
@@ -164,10 +159,9 @@ Items 4
 Lists
 LootDaggerheart
 More
-My items
 New item
 New source
-Open on start
+No source
 Privacy
 RU
 Roll

@@ -1142,6 +1142,20 @@
     }
   }
 
+  /* One line at 320 px too, with the insets and the box of `/search`: a second line would
+     stick with the first and take 52 px more of the window. */
+  @media (max-width: 380px) {
+    .searchrow :global(.btn.sm),
+    .searchrow :global(button.selmode) {
+      padding: 0 5px;
+    }
+
+    .searchrow .grow {
+      flex-basis: 112px;
+      min-width: 112px;
+    }
+  }
+
   /* On a phone the search row stays under the header, and the current section's head under
      it, so a reader deep in the rows can search and sees the tier. Not in a short window. The
      row needs `main` as its parent: a wrapper would end the stick. */

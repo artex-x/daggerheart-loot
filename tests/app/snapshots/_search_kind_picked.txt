@@ -20,7 +20,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
       link "Списки" [url=/lists]
   main ""
     heading "Поиск" [level=1]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Поиск сразу по 1748 позициям - добыча, расходники и снаряжение."
     status ""
     searchbox "Поиск по названию или описанию..." [value=меч focused=true]
@@ -61,6 +61,7 @@ daggerheart.com
 Доспех ДуэлянтаБроняУникальноеРанг 3 · Пороги 16/39 · Броня 6Физ... [namelen=141 namehash=7e0ce4cc]
 Доспех Железного ДереваБроняУникальноеРанг 2 · Пороги 9/20 · Бро... [namelen=196 namehash=788381e5]
 Доспех из Гробового ДереваБроняТёмное сердце АндалурииРанг 1 · П... [namelen=172 namehash=805186ca]
+Ещё
 ИИ-ассистенты
 К результатам
 К содержимому
@@ -85,7 +86,6 @@ daggerheart.com
 Меч-ТростьОсновное оружиеУникальноеHope & FearРанг 2 · Физическо... [namelen=176 namehash=4ef95a72]
 Меч-ХлыстОсновное оружиеHope & FearРанг 1 · Физическое · Искусно... [namelen=211 namehash=8c6670af]
 Обоюдоострый МечОсновное оружиеУникальноеРанг 4 · Физическое · П... [namelen=231 namehash=bfc2c94b]
-Открывать при запуске
 Плащ МонэттаБроняУникальноеРанг 3 · Пороги 16/39 · Броня 6Магиче... [namelen=138 namehash=7746857a]
 Плетённый Углями ДоспехБроняУникальноеРанг 4 · Пороги 13/36 · Бр... [namelen=140 namehash=6e1a5c7f]
 Поиск
@@ -186,7 +186,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
       link "Lists" [url=/en/lists]
   main ""
     heading "Search" [level=1]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "Search all 1748 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=fba86e9c]
     status ""
     searchbox "Search by name or description..." [value=меч focused=true]
@@ -272,6 +272,7 @@ Lists
 LongswordPrimary weaponTier 1 · Physical · Agility · Melee · d10... [namelen=83 namehash=86d04352]
 LootDaggerheart
 Monett's CloakArmorUniqueTier 3 · Thresholds 16/39 · Armor 6Magi... [namelen=122 namehash=728d03d1]
+More
 No. 102Frostwyrd (Awakened)Primary weaponUniqueThe Dragon's Vaul... [namelen=489 namehash=fe033a53]
 No. 103Frostwyrd (Exalted)Primary weaponUniqueThe Dragon's Vault... [namelen=565 namehash=59e44c93]
 No. 104Gelatinous HammerPrimary weaponUniqueThe Dragon's VaultTi... [namelen=306 namehash=cbb4cda7]
@@ -314,7 +315,6 @@ No. 94Dusk WingPrimary weaponUniqueThe Dragon's VaultTier 2 · Ph... [namelen=24
 No. 95Elemental LongbowPrimary weaponUniqueThe Dragon's VaultTie... [namelen=433 namehash=433e49ab]
 No. 9Dominion ArmorArmorUniqueMighty TreasuresTier 2 · Threshold... [namelen=546 namehash=9e7958ef]
 No. 9Oath of BalancePrimary weaponUniqueArtifactVault of AgesArt... [namelen=777 namehash=217ebe3d]
-Open on start
 Privacy
 RU
 Rime ScepterPrimary weaponUniqueHope & FearTier 3 · Magic · Know... [namelen=216 namehash=295ea8d4]

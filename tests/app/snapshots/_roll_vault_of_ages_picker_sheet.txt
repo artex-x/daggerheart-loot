@@ -60,14 +60,13 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Настроить
 Обычные правила
 Открыть карточку: Благословенный Нож Шеф-Повара
-Поделиться: Благословенный Нож Шеф-Повара
 Поиск
 Предметы сообществ
 Раздел книги
 Режим броска: Vault of Ages
+Свой бросок
 Списки
 Таблицы
 Условия использования
@@ -121,6 +120,7 @@ Many Worlds Tavern
 Mighty Treasures
 More
 More: Blessed Chef's Knife
+My roll
 Open card: Blessed Chef's Knife
 Pistolheart
 Privacy
@@ -130,8 +130,6 @@ Roll 1-30
 Roll mode: Vault of Ages
 Search
 Section
-Set up
-Share: Blessed Chef's Knife
 Sign in
 Skip to content
 Standard rules

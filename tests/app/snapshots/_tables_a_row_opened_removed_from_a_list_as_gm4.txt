@@ -6,15 +6,17 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables?as=gm4]
   dialog "Кольцо Тишины" [modal=true]
+    button "Предыдущий предмет" [description=Предыдущий предмет]
+    button "Следующий предмет" [description=Следующий предмет]
     button "Закрыть"
     link "Открыть страницу" [url=/i/ci28]
     StaticText "28"
     StaticText "ПРЕДМЕТ"
-    ... StaticText x2 of 6 same-shape siblings elided
+    ... StaticText x3 of 7 same-shape siblings elided
     heading "Кольцо Тишины" [level=2]
-    StaticText ", чтобы активировать это кольцо. Ваши шаги будут бесшумными до с..." [namelen=81 namehash=29328dad]
     button "В список" [expanded=true]
     StaticText "СПИСКИ"
+    StaticText "Кольцо Тишины"
     button "Клад дракона" [description=0 позиций pressed=false]
     button "Лавка в порту" [description=0 позиций pressed=false]
     button "Новый список"
@@ -110,16 +112,17 @@ daggerheart.com
 Лавка в порту
 ЛутDaggerheart
 Новый список
-Открывать при запуске
 Открыть страницу
 Печать
 Поделиться
 Поиск
 Поиск по названию или описанию...
 Предметы
+Предыдущий предмет
 Прочее
 Расходники
 Сетка
+Следующий предмет
 Снаряжение
 Списки
 Список
@@ -132,6 +135,8 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables?as=gm4]
   dialog "Ring of Silence" [modal=true]
+    button "Previous item" [description=Previous item]
+    button "Next item" [description=Next item]
     button "Close"
     link "Open page" [url=/i/en/ci28]
     StaticText "28"
@@ -230,9 +235,10 @@ List
 Lists
 LootDaggerheart
 More
-Open on start
+Next item
 Open page
 Other
+Previous item
 Print
 Privacy
 RU

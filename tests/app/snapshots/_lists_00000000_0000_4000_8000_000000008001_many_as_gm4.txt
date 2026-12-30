@@ -18,34 +18,40 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     StaticText "Клад дракона"
     textbox "Название списка" [value=Клад дракона multiline=true readonly=false required=false]
     StaticText "14 позиций из 100 · "
-    ... StaticText x27 of 31 same-shape siblings elided
+    StaticText "Сохранено"
     button "Поделиться" [expanded=false]
     button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     button "Бросить по списку" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
-    ... button x15 of 19 same-shape siblings elided
+    button "Заметки" [expanded=false]
     status ""
     status ""
     searchbox "Поиск по названию или описанию..."
+    button "Фильтры" [expanded=false]
     button "Выбрать"
     spinbutton "Позиция в списке: Первоклассный Спальный Мешок" [value=1 valuetext=1 required=false valuemin=1 valuemax=14]
     button "Первоклассный Спальный Мешок" [description=ПРЕДМЕТ]
     spinbutton "Кол-во: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Ещё: Первоклассный Спальный Мешок" [expanded=false haspopup=menu]
+    button "Заметка" [description=Заметка expanded=false]
+    button "Ещё: Первоклассный Спальный Мешок" [description=Ещё expanded=false haspopup=menu]
     spinbutton "Позиция в списке: Пронзительная Свирель" [value=2 valuetext=2 required=false valuemin=1 valuemax=14]
     button "Пронзительная Свирель" [description=ПРЕДМЕТ]
     spinbutton "Кол-во: Пронзительная Свирель" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Пронзительная Свирель" [valuetext= required=false valuemin=0 valuemax=99999]
-    ... button x11 of 15 same-shape siblings elided
+    button "Заметка" [description=Заметка expanded=false]
+    button "Ещё: Пронзительная Свирель" [description=Ещё expanded=false haspopup=menu]
     spinbutton "Позиция в списке: Заряжающий Колчан" [value=3 valuetext=3 required=false valuemin=1 valuemax=14]
     ... button x4 of 8 same-shape siblings elided
     ... spinbutton x10 of 14 same-shape siblings elided
     ... spinbutton x10 of 14 same-shape siblings elided
+    ... button x10 of 14 same-shape siblings elided
+    ... button x10 of 14 same-shape siblings elided
     spinbutton "Позиция в списке: Факел Алистера" [value=4 valuetext=4 required=false valuemin=1 valuemax=14]
     spinbutton "Позиция в списке: Разговаривающие Сферы" [value=5 valuetext=5 required=false valuemin=1 valuemax=14]
     spinbutton "Позиция в списке: Наручники" [value=6 valuetext=6 required=false valuemin=1 valuemax=14]
@@ -65,15 +71,14 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "Длинный Меч" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Физическое · Проворность · Вплотную · d10+3 физ · Двуручное]
     spinbutton "Кол-во: Длинный Меч" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Длинный Меч" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Ещё: Длинный Меч" [expanded=false haspopup=menu]
+    button "Заметка" [description=Заметка expanded=false]
+    button "Ещё: Длинный Меч" [description=Ещё expanded=false haspopup=menu]
     spinbutton "Позиция в списке: Секира" [value=14 valuetext=14 required=false valuemin=1 valuemax=14]
     button "Секира" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Физическое · Сила · Вплотную · d10+3 физ · Двуручное]
-    StaticText "КОЛ-ВО"
     spinbutton "Кол-во: Секира" [valuetext= required=false valuemin=1 valuemax=99]
-    StaticText "ЦЕНА"
     spinbutton "Цена: Секира" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Заметка" [expanded=false]
-    button "Ещё: Секира" [expanded=false haspopup=menu]
+    button "Заметка" [description=Заметка expanded=false]
+    button "Ещё: Секира" [description=Ещё expanded=false haspopup=menu]
     button "Добавить свой предмет" [expanded=false]
     status ""
     status ""
@@ -170,6 +175,7 @@ daggerheart.com
 Установить как приложение
 Факел Алистера
 Фильтры
+Хоумбрю
 Цена: Длинный Меч
 Цена: Заряжающий Колчан
 Цена: Зелье Быстрого Шага
@@ -200,34 +206,40 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     StaticText "Клад дракона"
     textbox "List name" [value=Клад дракона multiline=true readonly=false required=false]
     StaticText "14 items of 100 · "
-    ... StaticText x27 of 31 same-shape siblings elided
+    StaticText "Saved"
     button "Share" [expanded=false]
     button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     button "Roll on this list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
-    ... button x15 of 19 same-shape siblings elided
+    button "Notes" [expanded=false]
     status ""
     status ""
     searchbox "Search by name or description..."
+    button "Filters" [expanded=false]
     button "Select"
     spinbutton "Position in the list: Premium Bedroll" [value=1 valuetext=1 required=false valuemin=1 valuemax=14]
     button "Premium Bedroll" [description=ITEM]
     spinbutton "Qty: Premium Bedroll" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Price: Premium Bedroll" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "More: Premium Bedroll" [expanded=false haspopup=menu]
+    button "Note" [description=Note expanded=false]
+    button "More: Premium Bedroll" [description=More expanded=false haspopup=menu]
     spinbutton "Position in the list: Piper Whistle" [value=2 valuetext=2 required=false valuemin=1 valuemax=14]
     button "Piper Whistle" [description=ITEM]
     spinbutton "Qty: Piper Whistle" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Price: Piper Whistle" [valuetext= required=false valuemin=0 valuemax=99999]
-    ... button x11 of 15 same-shape siblings elided
+    button "Note" [description=Note expanded=false]
+    button "More: Piper Whistle" [description=More expanded=false haspopup=menu]
     spinbutton "Position in the list: Charging Quiver" [value=3 valuetext=3 required=false valuemin=1 valuemax=14]
     ... button x4 of 8 same-shape siblings elided
     ... spinbutton x10 of 14 same-shape siblings elided
     ... spinbutton x10 of 14 same-shape siblings elided
+    ... button x10 of 14 same-shape siblings elided
+    ... button x10 of 14 same-shape siblings elided
     spinbutton "Position in the list: Alistair's Torch" [value=4 valuetext=4 required=false valuemin=1 valuemax=14]
     spinbutton "Position in the list: Speaking Orbs" [value=5 valuetext=5 required=false valuemin=1 valuemax=14]
     spinbutton "Position in the list: Manacles" [value=6 valuetext=6 required=false valuemin=1 valuemax=14]
@@ -247,15 +259,14 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "Longsword" [description=PRIMARY WEAPON Tier 1 · Physical · Agility · Melee · d10+3 phy · Two-Handed]
     spinbutton "Qty: Longsword" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Price: Longsword" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "More: Longsword" [expanded=false haspopup=menu]
+    button "Note" [description=Note expanded=false]
+    button "More: Longsword" [description=More expanded=false haspopup=menu]
     spinbutton "Position in the list: Battleaxe" [value=14 valuetext=14 required=false valuemin=1 valuemax=14]
     button "Battleaxe" [description=PRIMARY WEAPON Tier 1 · Physical · Strength · Melee · d10+3 phy · Two-Handed]
-    StaticText "QTY"
     spinbutton "Qty: Battleaxe" [valuetext= required=false valuemin=1 valuemax=99]
-    StaticText "PRICE"
     spinbutton "Price: Battleaxe" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Note" [expanded=false]
-    button "More: Battleaxe" [expanded=false haspopup=menu]
+    button "Note" [description=Note expanded=false]
+    button "More: Battleaxe" [description=More expanded=false haspopup=menu]
     button "Add your own item" [expanded=false]
     status ""
     status ""
@@ -283,6 +294,7 @@ Charging Quiver
 Control Potion
 EN
 Filters
+Homebrew
 Install as an app
 List name
 Lists

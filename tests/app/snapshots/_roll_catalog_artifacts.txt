@@ -24,7 +24,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Дополнения" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Сколько предметов: На единицу меньше"
     textbox "Сколько предметов" [value=3 multiline=false readonly=false required=false]
     button "Сколько предметов: На единицу больше"
@@ -34,7 +34,8 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "По типам" [pressed=false]
     StaticText "из 9"
     ... StaticText x31 of 35 same-shape siblings elided
-    ... button x4 of 8 same-shape siblings elided
+    button "Все" [pressed=false]
+    ... button x3 of 7 same-shape siblings elided
     button "4" [pressed=false]
     button "Артефакты" [pressed=true]
     button "Проклятые предметы" [pressed=false]
@@ -87,6 +88,7 @@ daggerheart.com
 Все в список
 Вся база
 Дополнения
+Ещё
 Ещё: Контракт Нарвиков
 Ещё: Пылающие Кулаки Сатурака
 Ещё: Таинство Мудрецов
@@ -99,7 +101,6 @@ daggerheart.com
 Любые
 Нечего перебросить: при этом выборе других нет
 Обычные правила
-Открывать при запуске
 Открыть карточку: Контракт Нарвиков
 Открыть карточку: Пылающие Кулаки Сатурака
 Открыть карточку: Таинство Мудрецов
@@ -141,7 +142,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Supplements" [haspopup=dialog]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     button "How many items: One lower"
     textbox "How many items" [value=3 multiline=false readonly=false required=false]
     button "How many items: One higher"
@@ -151,7 +152,8 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "By type" [pressed=false]
     StaticText "of 9"
     ... StaticText x31 of 35 same-shape siblings elided
-    ... button x4 of 8 same-shape siblings elided
+    button "All" [pressed=false]
+    ... button x3 of 7 same-shape siblings elided
     button "4" [pressed=false]
     button "Artifacts" [pressed=true]
     button "Cursed objects" [pressed=false]
@@ -208,6 +210,7 @@ How many items: One lower
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Narvik Contract
 More: Sacrament of Sages
 More: Saturak's Flaming Fists
@@ -216,7 +219,6 @@ Nothing to reroll: no other record matches
 Open card: Narvik Contract
 Open card: Sacrament of Sages
 Open card: Saturak's Flaming Fists
-Open on start
 Privacy
 RU
 Reroll: Sacrament of Sages

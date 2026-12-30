@@ -24,8 +24,8 @@ RootWebArea "Wondrous Environments - Генератор лута Daggerheart" [u
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Wondrous Environments" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой таблице" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Бросить 1-119"
     StaticText "РЕЗУЛЬТАТ БРОСКА (1-119)"
     button "На единицу меньше"
@@ -35,7 +35,6 @@ RootWebArea "Wondrous Environments - Генератор лута Daggerheart" [u
     status ""
       StaticText "Эфироцвет"
     button "Открыть карточку: Эфироцвет"
-    StaticText "3"
     StaticText "ПРЕДМЕТ"
     StaticText "WONDROUS ENVIRONMENTS"
     link "Эфироцвет" [description=Открыть страницу url=/i/w3]
@@ -66,6 +65,7 @@ daggerheart.com
 В список: Эфироцвет
 Войти
 Вся база
+Ещё
 Ещё: Эфироцвет
 ИИ-ассистенты
 К содержимому
@@ -74,7 +74,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывать при запуске
 Открыть карточку: Эфироцвет
 Поделиться: Эфироцвет
 Поиск
@@ -107,8 +106,8 @@ RootWebArea "Wondrous Environments - Daggerheart Loot Generator" [url=/en/roll/w
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Wondrous Environments" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this table" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     button "Roll 1-119"
     StaticText "ROLL RESULT (1-119)"
     button "One lower"
@@ -118,7 +117,6 @@ RootWebArea "Wondrous Environments - Daggerheart Loot Generator" [url=/en/roll/w
     status ""
       StaticText "Aetherflower"
     button "Open card: Aetherflower"
-    StaticText "3"
     StaticText "ITEM"
     StaticText "WONDROUS ENVIRONMENTS"
     link "Aetherflower" [description=Open page url=/i/en/w3]
@@ -147,11 +145,11 @@ EN
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Aetherflower
 One higher
 One lower
 Open card: Aetherflower
-Open on start
 Privacy
 RU
 Roll

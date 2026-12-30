@@ -19,6 +19,7 @@ RootWebArea "Печать карточек - Генератор лута Daggerh
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Набор не загрузился" [level=1]
     StaticText "Не получилось загрузить карточки."
@@ -52,6 +53,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Printing cards - Daggerheart Loot Generator" [url=/en/p/set-twocards?as=gm2&hold=print%3Afail]
@@ -68,6 +70,7 @@ RootWebArea "Printing cards - Daggerheart Loot Generator" [url=/en/p/set-twocard
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "The set did not load" [level=1]
     StaticText "Could not load the cards."
@@ -89,6 +92,7 @@ AI assistants
 API
 Account: gm2@example.test
 EN
+Homebrew
 Install as an app
 Lists
 LootDaggerheart

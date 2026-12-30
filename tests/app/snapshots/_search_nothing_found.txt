@@ -20,7 +20,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
       link "Списки" [url=/lists]
   main ""
     heading "Поиск" [level=1]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Поиск сразу по 1748 позициям - добыча, расходники и снаряжение."
     status ""
     searchbox "Поиск по названию или описанию..." [value=zzzqqqxx123 focused=true]
@@ -49,12 +49,12 @@ daggerheart.com
 Бросок
 Войти
 Все
+Ещё
 ИИ-ассистенты
 К результатам
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Открывать при запуске
 Очистить поиск
 Поиск
 Поиск по названию или описанию...
@@ -84,7 +84,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
       link "Lists" [url=/en/lists]
   main ""
     heading "Search" [level=1]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "Search all 1748 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=fba86e9c]
     status ""
     searchbox "Search by name or description..." [value=zzzqqqxx123 focused=true]
@@ -117,7 +117,7 @@ Install as an app
 Items
 Lists
 LootDaggerheart
-Open on start
+More
 Privacy
 RU
 Roll

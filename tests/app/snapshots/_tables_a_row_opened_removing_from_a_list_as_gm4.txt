@@ -7,15 +7,17 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables?as=gm4&hold=rows%3Astall]
   dialog "Кольцо Тишины" [modal=true]
+    button "Предыдущий предмет" [description=Предыдущий предмет]
+    button "Следующий предмет" [description=Следующий предмет]
     button "Закрыть" [focused=true]
     link "Открыть страницу" [url=/i/ci28]
     StaticText "28"
     StaticText "ПРЕДМЕТ"
-    ... StaticText x2 of 6 same-shape siblings elided
+    ... StaticText x3 of 7 same-shape siblings elided
     heading "Кольцо Тишины" [level=2]
-    StaticText ", чтобы активировать это кольцо. Ваши шаги будут бесшумными до с..." [namelen=81 namehash=29328dad]
-    button "В список" [expanded=true]
+    button "В список , уже в списке" [expanded=true]
     StaticText "СПИСКИ"
+    StaticText "Кольцо Тишины"
     button "Клад дракона" [description=1 позиция disabled=true pressed=true]
     button "Лавка в порту" [description=0 позиций pressed=false]
     button "Новый список"
@@ -95,7 +97,7 @@ daggerheart.com
 Аккаунт: gm4@example.test
 Альт. таблицы
 Бросок
-В список
+В список, уже в списке
 Выбрать
 Дополнения
 Ещё
@@ -108,16 +110,17 @@ daggerheart.com
 Лавка в порту
 ЛутDaggerheart
 Новый список
-Открывать при запуске
 Открыть страницу
 Печать
 Поделиться
 Поиск
 Поиск по названию или описанию...
 Предметы
+Предыдущий предмет
 Прочее
 Расходники
 Сетка
+Следующий предмет
 Снаряжение
 Списки
 Список
@@ -130,6 +133,8 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables?as=gm4&hold=rows%3Astall]
   dialog "Ring of Silence" [modal=true]
+    button "Previous item" [description=Previous item]
+    button "Next item" [description=Next item]
     button "Close" [focused=true]
     link "Open page" [url=/i/en/ci28]
     StaticText "28"
@@ -138,7 +143,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables?as=gm4&hold=ro
     heading "Ring of Silence" [level=2]
     StaticText "Spend a Hope"
     StaticText " to activate this ring. Your footsteps are silent until your nex..." [namelen=71 namehash=01eb3998]
-    button "Add to list" [expanded=false]
+    button "Add to list , already in a list" [expanded=false]
     button "Share"
     button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     button "More" [expanded=false haspopup=menu]
@@ -209,7 +214,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables?as=gm4&hold=ro
 AI assistants
 API
 Account: gm4@example.test
-Add to list
+Add to list, already in a list
 Alt. tables
 Close
 Consumables
@@ -226,9 +231,10 @@ List
 Lists
 LootDaggerheart
 More
-Open on start
+Next item
 Open page
 Other
+Previous item
 Print
 Privacy
 RU

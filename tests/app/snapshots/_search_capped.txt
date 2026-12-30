@@ -20,7 +20,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
       link "Списки" [url=/lists]
   main ""
     heading "Поиск" [level=1]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Поиск сразу по 1748 позициям - добыча, расходники и снаряжение."
     status ""
     searchbox "Поиск по названию или описанию..." [value=а focused=true]
@@ -58,6 +58,7 @@ daggerheart.com
 Войти
 Все
 Выбрать
+Ещё
 ИИ-ассистенты
 К результатам
 К содержимому
@@ -72,7 +73,6 @@ daggerheart.com
 Лук АантариОсновное оружиеУникальноеРанг 4 · Физическое · Искусн... [namelen=129 namehash=a3007653]
 ЛутDaggerheart
 Многозарядный АрбалетОсновное оружиеТёмное сердце АндалурииРанг ... [namelen=245 namehash=ab822030]
-Открывать при запуске
 Поиск
 Поиск по названию или описанию...
 Посох АугмыОсновное оружиеУникальноеHope & FearРанг 3 · Магическ... [namelen=245 namehash=e4ebc4a2]
@@ -387,7 +387,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
       link "Lists" [url=/en/lists]
   main ""
     heading "Search" [level=1]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "Search all 1748 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=fba86e9c]
     status ""
     searchbox "Search by name or description..." [value=а focused=true]
@@ -451,6 +451,7 @@ Legendary Shield of ArcturusSecondary weaponArazo's ArtifactsTie... [namelen=260
 Legendary Urzo's HalberdPrimary weaponArazo's ArtifactsTier 4 · ... [namelen=218 namehash=6a4dd082]
 Lists
 LootDaggerheart
+More
 No. 108Hellfire SwordPrimary weaponUniqueThe Dragon's VaultTier ... [namelen=416 namehash=4c453a83]
 No. 10Astral Termite JawsConsumableWondrous EnvironmentsUsing th... [namelen=153 namehash=5a42efde]
 No. 10Bloody Angel MantleItemThe Dragon's VaultWhen you take fal... [namelen=353 namehash=b7b04dfb]
@@ -719,7 +720,6 @@ No. 9Fire JarItemYou can pour out the strange liquid contents of... [namelen=151
 No. 9Grindletooth VenomConsumableYou can apply this venom to a w... [namelen=151 namehash=b91b4cd9]
 No. 9Mantle of Crimson VelvetItemHighborneOnce per session, when... [namelen=229 namehash=dcb708a3]
 No. 9Packet of Space DustConsumableHope & FearThis dust causes a... [namelen=217 namehash=d0032df1]
-Open on start
 Privacy
 RU
 Repeating CrossbowPrimary weaponDark Heart of AndaluriaTier 1 · ... [namelen=206 namehash=faeeb263]

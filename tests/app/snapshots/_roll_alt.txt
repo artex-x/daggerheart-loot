@@ -24,8 +24,8 @@ RootWebArea "Альтернативные таблицы - Генератор л
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Дополнения" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих таблицах" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Бросок Костей Дуальности по объединённым таблицам обеих книг."
     StaticText "РЕДКОСТЬ"
     button "Обычная" [pressed=true]
@@ -42,7 +42,7 @@ RootWebArea "Альтернативные таблицы - Генератор л
     textbox "Кость Страха: Результат броска" [value=2 multiline=false readonly=false required=false]
     button "Предметы" [pressed=true]
     button "Расходники" [pressed=true]
-    heading "Бросок 1 и 2" [level=2]
+    heading "Строки 1 и 2" [level=2]
     status ""
       StaticText "Крюк-Кошка, Металлические Шарики, Зелье Быстрого Шага, Семя Верг..." [namelen=68 namehash=3f6f8db6]
     link "Крюк-Кошка" [description=Открыть страницу url=/i/hi2]
@@ -87,6 +87,7 @@ daggerheart.com
 Войти
 Вся база
 Дополнения
+Ещё
 Ещё: Зелье Быстрого Шага
 Ещё: Крюк-Кошка
 Ещё: Металлические Шарики
@@ -108,7 +109,6 @@ daggerheart.com
 Необычная
 Обычная
 Обычные правила
-Открывать при запуске
 Открыть карточку: Зелье Быстрого Шага
 Открыть карточку: Крюк-Кошка
 Открыть карточку: Металлические Шарики
@@ -151,8 +151,8 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Supplements" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About these tables" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "A Duality Dice roll over both books merged into one set of table..." [namelen=66 namehash=f9462005]
     StaticText "RARITY"
     button "Common" [pressed=true]
@@ -169,7 +169,7 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
     textbox "Fear Die: Roll result" [value=2 multiline=false readonly=false required=false]
     button "Items" [pressed=true]
     button "Consumables" [pressed=true]
-    heading "Roll 1 and 2" [level=2]
+    heading "Rows 1 and 2" [level=2]
     status ""
       StaticText "Grapnel, Ball Bearings, Stride Potion, Verglasian Seed"
     link "Grapnel" [description=Open page url=/i/en/hi2]
@@ -224,6 +224,7 @@ Items
 Legendary
 Lists
 LootDaggerheart
+More
 More: Ball Bearings
 More: Grapnel
 More: Stride Potion
@@ -232,7 +233,6 @@ Open card: Ball Bearings
 Open card: Grapnel
 Open card: Stride Potion
 Open card: Verglasian Seed
-Open on start
 Privacy
 RU
 Rare

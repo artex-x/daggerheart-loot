@@ -25,7 +25,7 @@ RootWebArea "Альтернативные таблицы - Генератор л
       option "Очень редкая" [selected=false]
       option "Легендарная" [selected=false]
     button "Бросить кости"
-    heading "Бросок 1 и 2" [level=2]
+    heading "Строки 1 и 2" [level=2]
     button "Настроить" [expanded=false]
     status ""
       StaticText "Крюк-Кошка, Металлические Шарики, Зелье Быстрого Шага, Семя Верг..." [namelen=68 namehash=3f6f8db6]
@@ -34,11 +34,12 @@ RootWebArea "Альтернативные таблицы - Генератор л
     ... StaticText x15 of 19 same-shape siblings elided
     link "Крюк-Кошка" [description=Открыть страницу url=/i/hi2]
     button "В список: Крюк-Кошка" [expanded=false]
-    ... button x5 of 9 same-shape siblings elided
     button "Ещё: Крюк-Кошка" [expanded=false haspopup=menu]
+    button "Открыть карточку: Металлические Шарики"
     link "Металлические Шарики" [description=Открыть страницу url=/i/hi3]
     button "В список: Металлические Шарики" [expanded=false]
     button "Ещё: Металлические Шарики" [expanded=false haspopup=menu]
+    button "Открыть карточку: Зелье Быстрого Шага"
     link "Зелье Быстрого Шага" [description=Открыть страницу url=/i/cc1]
     button "В список: Зелье Быстрого Шага" [expanded=false]
     button "Ещё: Зелье Быстрого Шага" [expanded=false haspopup=menu]
@@ -47,7 +48,6 @@ RootWebArea "Альтернативные таблицы - Генератор л
     link "Семя Вергласа" [description=Открыть страницу url=/i/hc3]
     StaticText "Этим осколком льда можно мгновенно заморозить участок воды в пре..." [namelen=88 namehash=0c7b50a5]
     button "В список: Семя Вергласа" [expanded=false]
-    button "Поделиться: Семя Вергласа"
     button "Ещё: Семя Вергласа" [expanded=false haspopup=menu]
   navigation "Разделы"
     link "Бросок" [url=/roll/alt]
@@ -93,10 +93,6 @@ daggerheart.com
 Открыть карточку: Крюк-Кошка
 Открыть карточку: Металлические Шарики
 Открыть карточку: Семя Вергласа
-Поделиться: Зелье Быстрого Шага
-Поделиться: Крюк-Кошка
-Поделиться: Металлические Шарики
-Поделиться: Семя Вергласа
 Поиск
 Редкость
 Режим броска: Альтернативные таблицы
@@ -129,7 +125,7 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
       option "Very rare" [selected=false]
       option "Legendary" [selected=false]
     button "Roll the dice"
-    heading "Roll 1 and 2" [level=2]
+    heading "Rows 1 and 2" [level=2]
     button "Set up" [expanded=false]
     status ""
       StaticText "Grapnel, Ball Bearings, Stride Potion, Verglasian Seed"
@@ -138,11 +134,12 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
     ... StaticText x15 of 19 same-shape siblings elided
     link "Grapnel" [description=Open page url=/i/en/hi2]
     button "Add to list: Grapnel" [expanded=false]
-    ... button x5 of 9 same-shape siblings elided
     button "More: Grapnel" [expanded=false haspopup=menu]
+    button "Open card: Ball Bearings"
     link "Ball Bearings" [description=Open page url=/i/en/hi3]
     button "Add to list: Ball Bearings" [expanded=false]
     button "More: Ball Bearings" [expanded=false haspopup=menu]
+    button "Open card: Stride Potion"
     link "Stride Potion" [description=Open page url=/i/en/cc1]
     button "Add to list: Stride Potion" [expanded=false]
     button "More: Stride Potion" [expanded=false haspopup=menu]
@@ -151,7 +148,6 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
     link "Verglasian Seed" [description=Open page url=/i/en/hc3]
     StaticText "You can use this ice shard to instantly freeze an area of water ..." [namelen=82 namehash=7b271c85]
     button "Add to list: Verglasian Seed" [expanded=false]
-    button "Share: Verglasian Seed"
     button "More: Verglasian Seed" [expanded=false haspopup=menu]
   navigation "Sections"
     link "Roll" [url=/en/roll/alt]
@@ -198,10 +194,6 @@ Roll mode: Alternate tables
 Roll the dice
 Search
 Set up
-Share: Ball Bearings
-Share: Grapnel
-Share: Stride Potion
-Share: Verglasian Seed
 Sign in
 Skip to content
 Stride Potion

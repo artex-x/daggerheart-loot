@@ -4,7 +4,7 @@
 # as: gm3
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew?as=gm3]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew?as=gm3]
   link "К содержимому" [url=/homebrew?as=gm3#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -18,12 +18,10 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
-    heading "Мои предметы" [level=1]
-    navigation "Мои предметы"
+    heading "Хоумбрю" [level=1]
+    navigation "Хоумбрю"
       link "Предметы 39" [url=/homebrew]
         StaticText "Предметы"
         StaticText "39"
@@ -36,7 +34,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Карты правил 0" [url=/homebrew/rules]
         StaticText "Карты правил"
         StaticText "0"
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Новый предмет" [url=/homebrew/new]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
     status ""
@@ -49,7 +47,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       button "Все" [pressed=true]
       button "Предметы" [pressed=false]
       button "Снаряжение" [pressed=false]
-    heading "Хоумбрю 39" [level=2]
+    heading "Без источника 39" [level=2]
     checkbox "Мешок спокойных снов" [checked=true]
     button "Мешок спокойных снов ПРЕДМЕТ Спальный мешок для долгой дороги."
     checkbox "Подушка из мха" [checked=true]
@@ -69,11 +67,11 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     button "В список" [expanded=false]
     button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     button "Скопировать текст"
-    status ""
     button "Переместить (2)" [expanded=false]
     button "Скачать JSON (2)"
     button "Удалить (2)"
     button "Снять выделение"
+  status ""
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -94,6 +92,7 @@ daggerheart.com
 В список
 Все
 Выбрать все
+Ещё
 ИИ-ассистенты
 Импорт из файла
 Источники 0
@@ -104,10 +103,8 @@ daggerheart.com
 ЛутDaggerheart
 Мешок спокойных снов
 Мешок спокойных сновПредметСпальный мешок для долгой дороги.
-Мои предметы
 Найти предмет
 Новый предмет
-Открывать при запуске
 Переместить (2)
 Печать
 Подушка из мха
@@ -198,9 +195,10 @@ daggerheart.com
 Учебный палаш 8Основное оружиеРанг 2 · Физическое · Проворность ... [namelen=129 namehash=bf15a568]
 Учебный палаш 9
 Учебный палаш 9Основное оружиеРанг 3 · Физическое · Проворность ... [namelen=129 namehash=c10ea06a]
+Хоумбрю
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
   link "Skip to content" [url=/en/homebrew?as=gm3#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -214,12 +212,10 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
-    heading "My items" [level=1]
-    navigation "My items"
+    heading "Homebrew" [level=1]
+    navigation "Homebrew"
       link "Items 39" [url=/en/homebrew]
         StaticText "Items"
         StaticText "39"
@@ -232,7 +228,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
       link "Rule cards 0" [url=/en/homebrew/rules]
         StaticText "Rule cards"
         StaticText "0"
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     link "New item" [url=/en/homebrew/new]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
     status ""
@@ -245,7 +241,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
       button "All" [pressed=true]
       button "Items" [pressed=false]
       button "Equipment" [pressed=false]
-    heading "Homebrew 39" [level=2]
+    heading "No source 39" [level=2]
     checkbox "Ash Bedroll" [checked=false]
     button "Ash Bedroll ITEM A bedroll for a long road."
     checkbox "Bedroll of Silence" [checked=false]
@@ -265,11 +261,11 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
     button "Add to list" [expanded=false]
     button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     button "Copy text"
-    status ""
     button "Move (2)" [expanded=false]
     button "Download JSON (2)"
     button "Delete (2)"
     button "Clear selection"
+  status ""
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -309,20 +305,20 @@ Healer's Bedroll
 Healer's BedrollItemA bedroll for a long road.
 Hermit's Bedroll
 Hermit's BedrollItemA bedroll for a long road.
+Homebrew
 Import from file
 Install as an app
 Items
 Items 39
 Lists
 LootDaggerheart
+More
 Moss Pillow
 Moss PillowItemA rolled bed for a night on the road.
 Move (2)
-My items
 New item
 Nomad's Bedroll
 Nomad's BedrollItemA bedroll for a long road.
-Open on start
 Pilgrim's Bedroll
 Pilgrim's BedrollItemA bedroll for a long road.
 Practice Broadsword 1

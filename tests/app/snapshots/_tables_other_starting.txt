@@ -27,8 +27,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Стартовые" [url=/tables/other_starting]
     link "Сеттинги" [url=/tables/other_frames]
     status ""
@@ -67,6 +67,7 @@ daggerheart.com
 Выбрать
 Вырезанный символ вашего покровителяHope & FearСтартовый предмет... [namelen=146 namehash=129d87ab]
 Дополнения
+Ещё
 ИИ-ассистенты
 К результатам
 К содержимому
@@ -84,7 +85,6 @@ daggerheart.com
 На вид сломанный компасСтартовый предмет Следопыта. При создании... [namelen=124 namehash=6d50b74c]
 Набор инструментов для подделкиСтартовый предмет Плута. При созд... [namelen=128 namehash=ec0a1fae]
 Неоткрытое письмоСтартовый предмет Барда. При создании персонажа... [namelen=114 namehash=12caa477]
-Открывать при запуске
 Поиск
 Поиск по названию или описанию...
 Прочее
@@ -137,8 +137,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/other_starting
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     link "Starting" [url=/en/tables/other_starting]
     link "Frames" [url=/en/tables/other_frames]
     status ""
@@ -203,7 +203,7 @@ Link to this table
 List
 Lists
 LootDaggerheart
-Open on start
+More
 Other
 Privacy
 RU

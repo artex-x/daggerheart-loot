@@ -1,10 +1,12 @@
 # #/tables ~ a row opened
 # route: #/tables
-# why: the record modal over a table
+# why: the record modal over a table: previous and next, then «Закрыть»
 
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables]
   dialog "Кольцо Тишины" [modal=true]
+    button "Предыдущий предмет" [description=Предыдущий предмет]
+    button "Следующий предмет" [description=Следующий предмет]
     button "Закрыть" [focused=true]
     link "Открыть страницу" [url=/i/ci28]
     StaticText "28"
@@ -100,16 +102,17 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Открывать при запуске
 Открыть страницу
 Печать
 Поделиться
 Поиск
 Поиск по названию или описанию...
 Предметы
+Предыдущий предмет
 Прочее
 Расходники
 Сетка
+Следующий предмет
 Снаряжение
 Списки
 Список
@@ -121,6 +124,8 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
   dialog "Ring of Silence" [modal=true]
+    button "Previous item" [description=Previous item]
+    button "Next item" [description=Next item]
     button "Close" [focused=true]
     link "Open page" [url=/i/en/ci28]
     StaticText "28"
@@ -215,9 +220,10 @@ List
 Lists
 LootDaggerheart
 More
-Open on start
+Next item
 Open page
 Other
+Previous item
 Print
 Privacy
 RU

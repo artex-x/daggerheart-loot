@@ -1,6 +1,6 @@
 # #/lists ~ import preview v2 as gm2
 # route: #/lists
-# why: example-v2.json chosen in an account with no homebrew: «Списков: 1, позиций: 3.» and «Своих предметов, которых нет в аккаунте: 2 - они станут вашими копиями в «Мои предметы».», then «Импортировать (1)» and «Отмена»
+# why: example-v2.json chosen in an account with no homebrew: «Списков: 1, позиций: 3.» and «Своих предметов, которых нет в аккаунте: 2 - они станут вашими копиями в «Хоумбрю».», then «Импортировать (1)» and «Отмена»
 # as: gm2
 
 ## ru :: tree
@@ -18,12 +18,10 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
     heading "Списки" [level=1]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Новый список" [expanded=false]
     status ""
     StaticText "ИМПОРТ ИЗ ФАЙЛА JSON"
@@ -62,6 +60,7 @@ daggerheart.com
 Бросок
 Выбрать
 Выбрать файл...
+Ещё
 Ещё: Список второго ГМа
 ИИ-ассистенты
 Импорт из файла
@@ -69,9 +68,7 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Мои предметы
 Новый список
-Открывать при запуске
 Отмена
 Поиск
 Списки
@@ -80,6 +77,7 @@ daggerheart.com
 Условия использования
 Установить как приложение
 Формат файла
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm2]
@@ -96,12 +94,10 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm2]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
     heading "Lists" [level=1]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     button "New list" [expanded=false]
     status ""
     StaticText "IMPORT FROM A JSON FILE"
@@ -139,15 +135,15 @@ Cancel
 Choose a file...
 EN
 File format
+Homebrew
 Import (1)
 Import from file
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Список второго ГМа
-My items
 New list
-Open on start
 Privacy
 RU
 Roll

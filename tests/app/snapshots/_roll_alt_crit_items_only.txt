@@ -24,13 +24,14 @@ RootWebArea "Альтернативные таблицы - Генератор л
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Дополнения" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих таблицах" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Бросок Костей Дуальности по объединённым таблицам обеих книг."
     StaticText "РЕДКОСТЬ"
     button "Обычная" [pressed=true]
     button "Необычная" [pressed=false]
-    ... button x2 of 6 same-shape siblings elided
+    button "Редкая" [pressed=false]
+    button "Очень редкая" [pressed=false]
     button "Легендарная" [pressed=false]
     button "Бросить кости"
     ... StaticText x14 of 18 same-shape siblings elided
@@ -78,6 +79,7 @@ daggerheart.com
 Войти
 Вся база
 Дополнения
+Ещё
 Ещё: Металлические Шарики
 Ещё: Первоклассный Спальный Мешок
 ИИ-ассистенты
@@ -95,7 +97,6 @@ daggerheart.com
 Необычная
 Обычная
 Обычные правила
-Открывать при запуске
 Открыть карточку: Металлические Шарики
 Открыть карточку: Первоклассный Спальный Мешок
 Открыть таблицу
@@ -136,13 +137,14 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Supplements" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About these tables" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "A Duality Dice roll over both books merged into one set of table..." [namelen=66 namehash=f9462005]
     StaticText "RARITY"
     button "Common" [pressed=true]
     button "Uncommon" [pressed=false]
-    ... button x2 of 6 same-shape siblings elided
+    button "Rare" [pressed=false]
+    button "Very rare" [pressed=false]
     button "Legendary" [pressed=false]
     button "Roll the dice"
     ... StaticText x14 of 18 same-shape siblings elided
@@ -200,11 +202,11 @@ Items
 Legendary
 Lists
 LootDaggerheart
+More
 More: Ball Bearings
 More: Premium Bedroll
 Open card: Ball Bearings
 Open card: Premium Bedroll
-Open on start
 Open table
 Premium Bedroll
 Privacy

@@ -28,6 +28,7 @@ RU
 RU (не заполнен)
 daggerheart.com
 Аккаунт: gm1@example.test
+Без источникаМастерская Ольхи+ Новый источник...
 Без ранга
 Больше
 Бросок
@@ -42,7 +43,6 @@ daggerheart.com
 Курсив
 ЛутDaggerheart
 Меньше
-Мои предметы
 На печати
 На экране
 НетПылающие близнецыУбранство СвятогоКомплект Ольхи (HB)+ Новый ... [namelen=75 namehash=aca7e35f]
@@ -62,7 +62,7 @@ daggerheart.com
 Улучшается до
 Условия использования
 Установить как приложение
-ХоумбрюМастерская Ольхи+ Новый источник...
+Хоумбрю
 
 ## en :: tree
 RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1]
@@ -95,7 +95,7 @@ Done
 EN
 EN (empty)
 Equipment
-HomebrewAlder Workshop+ New source...
+Homebrew
 In print
 Install as an app
 Italic
@@ -103,8 +103,8 @@ Item
 Lists
 LootDaggerheart
 Made from
-My items
 New rule card
+No sourceAlder Workshop+ New source...
 No tier
 NoneBlazing TwinsSaint's EnsembleAlder Set (HB)+ New set...
 Numbered list

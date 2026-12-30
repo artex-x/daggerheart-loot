@@ -4,7 +4,7 @@
 # as: gm3
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew?as=gm3]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew?as=gm3]
   link "К содержимому" [url=/homebrew?as=gm3#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -14,20 +14,17 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     button "EN" [pressed=false]
     button "Аккаунт: gm3@example.test" [expanded=false haspopup=menu]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
-    heading "Мои предметы" [level=1]
+    heading "Хоумбрю" [level=1]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
-    navigation "Мои предметы"
-      button "Мои предметы: Предметы" [haspopup=dialog]
+    navigation "Хоумбрю"
+      button "Хоумбрю: Предметы" [haspopup=dialog]
     link "Новый предмет" [url=/homebrew/new]
     button "Ещё" [expanded=false haspopup=menu]
     status ""
     searchbox "Найти предмет"
     button "Фильтры" [expanded=false]
     button "Выбрать"
-    heading "Хоумбрю 39" [level=2]
+    heading "Без источника 39" [level=2]
     button "Мешок спокойных снов ПРЕДМЕТ Спальный мешок для долгой дороги."
     ... button x36 of 40 same-shape siblings elided
     button "Учебный палаш 8 ОСНОВНОЕ ОРУЖИЕ Ранг 2 · Физическое · Проворност..." [namelen=132 namehash=d1ab0fbe]
@@ -37,6 +34,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     link "Таблицы" [url=/tables]
     link "Поиск" [url=/search]
     link "Списки" [url=/lists]
+    link "Хоумбрю" [url=/homebrew]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -61,8 +59,6 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Мешок спокойных сновПредметСпальный мешок для долгой дороги.
-Мои предметы
-Мои предметы: Предметы
 Найти предмет
 Новый предмет
 Подушка из мхаПредметСвёрнутая постель для ночёвки в пути.
@@ -109,9 +105,11 @@ daggerheart.com
 Учебный палаш 8Основное оружиеРанг 2 · Физическое · Проворность ... [namelen=129 namehash=bf15a568]
 Учебный палаш 9Основное оружиеРанг 3 · Физическое · Проворность ... [namelen=129 namehash=c10ea06a]
 Фильтры
+Хоумбрю
+Хоумбрю: Предметы
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
   link "Skip to content" [url=/en/homebrew?as=gm3#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -121,20 +119,17 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
     button "EN" [pressed=true]
     button "Account: gm3@example.test" [expanded=false haspopup=menu]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
-    heading "My items" [level=1]
+    heading "Homebrew" [level=1]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
-    navigation "My items"
-      button "My items: Items" [haspopup=dialog]
+    navigation "Homebrew"
+      button "Homebrew: Items" [haspopup=dialog]
     link "New item" [url=/en/homebrew/new]
     button "More" [expanded=false haspopup=menu]
     status ""
     searchbox "Find an item"
     button "Filters" [expanded=false]
     button "Select"
-    heading "Homebrew 39" [level=2]
+    heading "No source 39" [level=2]
     button "Ash Bedroll ITEM A bedroll for a long road."
     ... button x36 of 40 same-shape siblings elided
     button "Warden's Bedroll ITEM A bedroll for a long road."
@@ -144,6 +139,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
     link "Tables" [url=/en/tables]
     link "Search" [url=/en/search]
     link "Lists" [url=/en/lists]
+    link "Homebrew" [url=/en/homebrew]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -169,13 +165,13 @@ Filters
 Find an item
 Healer's BedrollItemA bedroll for a long road.
 Hermit's BedrollItemA bedroll for a long road.
+Homebrew
+Homebrew: Items
 Install as an app
 Lists
 LootDaggerheart
 More
 Moss PillowItemA rolled bed for a night on the road.
-My items
-My items: Items
 New item
 Nomad's BedrollItemA bedroll for a long road.
 Pilgrim's BedrollItemA bedroll for a long road.

@@ -24,8 +24,8 @@ RootWebArea "Vault of Ages - Генератор лута Daggerheart" [url=/roll
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Vault of Ages" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     combobox "Раздел книги" [value=Ранг 1 expanded=false haspopup=menu]
       option "Ранг 1" [selected=true]
       option "Ранг 2" [selected=false]
@@ -38,12 +38,12 @@ RootWebArea "Vault of Ages - Генератор лута Daggerheart" [url=/roll
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Благословенный Нож Шеф-Повара"
     button "Открыть карточку: Благословенный Нож Шеф-Повара"
-    StaticText "1"
-    ... StaticText x10 of 14 same-shape siblings elided
+    StaticText "ОСНОВНОЕ ОРУЖИЕ"
+    ... StaticText x9 of 13 same-shape siblings elided
     link "Благословенный Нож Шеф-Повара" [description=Открыть страницу url=/i/voa1_t1a]
     StaticText " 0"
     StaticText "Еда, приготовленная этим ножом, всегда вкусна и готовится вдвое ..." [namelen=199 namehash=ce51a101]
@@ -74,6 +74,7 @@ daggerheart.com
 В список: Благословенный Нож Шеф-Повара
 Войти
 Вся база
+Ещё
 Ещё: Благословенный Нож Шеф-Повара
 ИИ-ассистенты
 К содержимому
@@ -82,7 +83,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывать при запуске
 Открыть карточку: Благословенный Нож Шеф-Повара
 Поделиться: Благословенный Нож Шеф-Повара
 Поиск
@@ -115,8 +115,8 @@ RootWebArea "Vault of Ages - Daggerheart Loot Generator" [url=/en/roll/vault_of_
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Vault of Ages" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     combobox "Section" [value=Tier 1 expanded=false haspopup=menu]
       option "Tier 1" [selected=true]
       option "Tier 2" [selected=false]
@@ -129,12 +129,12 @@ RootWebArea "Vault of Ages - Daggerheart Loot Generator" [url=/en/roll/vault_of_
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Blessed Chef's Knife"
     button "Open card: Blessed Chef's Knife"
-    StaticText "1"
-    ... StaticText x10 of 14 same-shape siblings elided
+    StaticText "PRIMARY WEAPON"
+    ... StaticText x9 of 13 same-shape siblings elided
     link "Blessed Chef's Knife" [description=Open page url=/i/en/voa1_t1a]
     StaticText " 0"
     StaticText "Food prepared by this knife is always delicious and prepared at ..." [namelen=178 namehash=fceb0968]
@@ -162,11 +162,11 @@ EN
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Blessed Chef's Knife
 One higher
 One lower
 Open card: Blessed Chef's Knife
-Open on start
 Privacy
 RU
 Roll

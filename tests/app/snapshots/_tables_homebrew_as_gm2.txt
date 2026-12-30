@@ -19,6 +19,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -29,8 +30,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
       link "Хоумбрю" [url=/tables/homebrew]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     status ""
     StaticText "Своих предметов пока нет"
     link "Новый предмет" [url=/homebrew/new]
@@ -56,13 +57,13 @@ daggerheart.com
 Альт. таблицы
 Бросок
 Дополнения
+Ещё
 ИИ-ассистенты
 К результатам
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
 Новый предмет
-Открывать при запуске
 Поиск
 Прочее
 Снаряжение
@@ -88,6 +89,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew?as=gm
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -98,8 +100,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew?as=gm
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
       link "Homebrew" [url=/en/tables/homebrew]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     status ""
     StaticText "No items of your own yet"
     link "New item" [url=/en/homebrew/new]
@@ -127,8 +129,8 @@ Hope & Fear
 Install as an app
 Lists
 LootDaggerheart
+More
 New item
-Open on start
 Other
 Privacy
 RU

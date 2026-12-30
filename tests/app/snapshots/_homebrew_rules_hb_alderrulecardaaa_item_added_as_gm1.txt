@@ -4,7 +4,7 @@
 # as: gm1
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew/rules/hb_alderrulecardaaa?as=gm1]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew/rules/hb_alderrulecardaaa?as=gm1]
   link "К содержимому" [url=/homebrew/rules/hb_alderrulecardaaa?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -18,12 +18,10 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
-    heading "Мои предметы" [level=1]
-    navigation "Мои предметы"
+    heading "Хоумбрю" [level=1]
+    navigation "Хоумбрю"
       link "Предметы 4" [url=/homebrew]
         StaticText "Предметы"
         StaticText "4"
@@ -36,7 +34,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Карты правил 1" [url=/homebrew/rules]
         StaticText "Карты правил"
         StaticText "1"
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
     status ""
     button "Новая карта правил"
@@ -46,7 +44,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     button "Клеймо Ольхи" [expanded=true]
     StaticText "1 предмет"
     button "Изменить"
-    button "Удалить"
+    button "Ещё: Клеймо Ольхи" [expanded=false haspopup=menu]
     StaticText "Свойство оружия"
     StaticText "Раз за отдых: перебросьте одну кость урона."
     link "https://example.test/alder-brand" [url=https://example.test/alder-brand]
@@ -74,6 +72,8 @@ https://example.test/alder-brand
 Аккаунт: gm1@example.test
 Бросок
 Добавить предмет
+Ещё
+Ещё: Клеймо Ольхи
 ИИ-ассистенты
 Изменить
 Импорт из файла
@@ -84,22 +84,20 @@ https://example.test/alder-brand
 Комплекты 1
 Конфиденциальность
 ЛутDaggerheart
-Мои предметы
 Новая карта правил
 Новый предмет
-Открывать при запуске
 Поиск
 Предметы 4
 Списки
 Таблицы
 Топор Тлеющих Углей
 Убрать: Топор Тлеющих Углей
-Удалить
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/rules/hb_alderrulecardaaa?as=gm1]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew/rules/hb_alderrulecardaaa?as=gm1]
   link "Skip to content" [url=/en/homebrew/rules/hb_alderrulecardaaa?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -113,12 +111,10 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/rules/hb_a
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
-    heading "My items" [level=1]
-    navigation "My items"
+    heading "Homebrew" [level=1]
+    navigation "Homebrew"
       link "Items 4" [url=/en/homebrew]
         StaticText "Items"
         StaticText "4"
@@ -131,7 +127,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/rules/hb_a
       link "Rule cards 1" [url=/en/homebrew/rules]
         StaticText "Rule cards"
         StaticText "1"
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
     status ""
     button "New rule card"
@@ -141,7 +137,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/rules/hb_a
     button "Alder Brand" [expanded=true]
     StaticText "1 item"
     button "Edit"
-    button "Delete"
+    button "More: Alder Brand" [expanded=false haspopup=menu]
     StaticText "Weapon feature"
     StaticText "Once per rest: reroll one damage die."
     link "https://example.test/alder-brand" [url=https://example.test/alder-brand]
@@ -166,19 +162,19 @@ API
 Account: gm1@example.test
 Add an item
 Alder Brand
-Delete
 EN
 Edit
 Ember Axe
+Homebrew
 Import from file
 Install as an app
 Items 4
 Lists
 LootDaggerheart
-My items
+More
+More: Alder Brand
 New item
 New rule card
-Open on start
 Privacy
 RU
 Remove: Ember Axe

@@ -18,6 +18,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     StaticText "Это ваш список. "
     link "Открыть для правки" [url=/lists/00000000-0000-4000-8000-000000000101]
@@ -87,6 +88,7 @@ daggerheart.com
 Условия использования
 Установить как приложение
 Фильтры
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/player-token-1?as=gm1&v=<v>]
@@ -103,6 +105,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     StaticText "This is your list. "
     link "Open to edit" [url=/en/lists/00000000-0000-4000-8000-000000000101]
@@ -156,6 +159,7 @@ API
 Account: gm1@example.test
 EN
 Filters
+Homebrew
 Install as an app
 Lists
 LootDaggerheart

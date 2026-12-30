@@ -19,6 +19,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -29,8 +30,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
       link "Хоумбрю" [url=/tables/homebrew]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Предметы" [url=/tables/core_item]
     link "Расходники" [url=/tables/core_consumable]
     status ""
@@ -152,6 +153,7 @@ daggerheart.com
 Глиняный Спутник
 Двойная Фляга
 Дополнения
+Ещё
 Заряжающий Колчан
 ИИ-ассистенты
 Исправляющий Дух
@@ -177,7 +179,6 @@ daggerheart.com
 Наручники
 Новый список
 Осколок Памяти
-Открывать при запуске
 Парашют
 Первоклассный Спальный Мешок
 Перо Феникса
@@ -248,6 +249,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables?as=gm4]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -258,8 +260,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables?as=gm4]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
       link "Homebrew" [url=/en/tables/homebrew]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     link "Items" [url=/en/tables/core_item]
     link "Consumables" [url=/en/tables/core_consumable]
     status ""
@@ -424,9 +426,9 @@ Lorekeeper
 Manacles
 Minor Health Potion Recipe
 Minor Stamina Potion Recipe
+More
 Mythic Dust Recipe
 New list
-Open on start
 Other
 Paragon's Chain
 Phoenix Feather

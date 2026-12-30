@@ -22,9 +22,9 @@ RootWebArea "Первоклассный Спальный Мешок - Генер
     heading "Первоклассный Спальный Мешок" [level=1]
     StaticText "Core · Предметы · № 1 "
     link "показать в таблице" [url=/tables/core_item/ci1]
-    StaticText "Во время отдыха вы автоматически очищаете Стресс."
+    ... StaticText x2 of 6 same-shape siblings elided
     button "В список" [expanded=true]
-    StaticText "СПИСКИ"
+    StaticText "Первоклассный Спальный Мешок"
     StaticText "Войдите, чтобы создать список."
     button "Войти" [focused=true]
     button "Отмена"
@@ -84,9 +84,9 @@ RootWebArea "Premium Bedroll - Daggerheart Loot Generator" [url=/i/en/ci1?v=<v>]
     heading "Premium Bedroll" [level=1]
     StaticText "Core · Items · No. 1 "
     link "show in the table" [url=/en/tables/core_item/ci1]
-    StaticText "During downtime, you automatically clear a Stress."
+    ... StaticText x2 of 6 same-shape siblings elided
     button "Add to list" [expanded=true]
-    StaticText "LISTS"
+    StaticText "Premium Bedroll"
     StaticText "Sign in to create a list."
     button "Sign in" [focused=true]
     button "Cancel"

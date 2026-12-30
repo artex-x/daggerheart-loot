@@ -24,7 +24,6 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Дополнения" [haspopup=dialog]
-    button "Открывается при запуске" [pressed=true]
     button "Где какая редкость" [expanded=false]
     StaticText "Бросок по таблицам Core и дополнения Hope & Fear."
     StaticText "БРОСИТЬ"
@@ -41,7 +40,7 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
     button "Hope & Fear" [pressed=true]
     button "Предметы" [pressed=true]
     button "Расходники" [pressed=true]
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     button "Скопировать все варианты"
     status ""
       StaticText "Первоклассный Спальный Мешок, Зелье Быстрого Шага, Шипы, Оберега..." [namelen=74 namehash=92c425c9]
@@ -107,7 +106,6 @@ daggerheart.com
 На единицу меньше
 Оберегающая Свеча
 Обычные правила
-Открывается при запуске
 Открыть карточку: Зелье Быстрого Шага
 Открыть карточку: Оберегающая Свеча
 Открыть карточку: Первоклассный Спальный Мешок
@@ -150,7 +148,6 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Supplements" [haspopup=dialog]
-    button "Opens on start" [pressed=true]
     button "Where each rarity is" [expanded=false]
     StaticText "A roll over the Core and Hope & Fear tables."
     StaticText "ROLL"
@@ -167,7 +164,7 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
     button "Hope & Fear" [pressed=true]
     button "Items" [pressed=true]
     button "Consumables" [pressed=true]
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     button "Copy every option"
     status ""
       StaticText "Premium Bedroll, Stride Potion, Caltrops, Warding Candle"
@@ -232,7 +229,6 @@ Open card: Caltrops
 Open card: Premium Bedroll
 Open card: Stride Potion
 Open card: Warding Candle
-Opens on start
 Premium Bedroll
 Privacy
 RU

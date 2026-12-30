@@ -25,6 +25,7 @@ RootWebArea "Первоклассный Спальный Мешок - Генер
     StaticText "Во время отдыха вы автоматически очищаете Стресс."
     button "В список" [expanded=true]
     StaticText "СПИСКИ"
+    StaticText "Первоклассный Спальный Мешок"
     button "Новый список" [description=нужен вход]
     button "Поделиться"
     button "Печать" [description=Собрать карточки для печати: девять на лист A4 expanded=false]

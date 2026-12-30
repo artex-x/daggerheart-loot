@@ -20,12 +20,10 @@ RootWebArea "(2) Списки - Генератор лута Daggerheart" [url=/l
       link "Списки , новых запросов: 2" [url=/lists]
         StaticText "Списки"
         StaticText ", новых запросов: 2"
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
     heading "Списки" [level=1]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Новый список" [expanded=false]
     status ""
     StaticText "3 списка из 50"
@@ -65,6 +63,7 @@ daggerheart.com
 Аккаунт: gm1@example.test
 Бросок
 Выбрать
+Ещё
 Ещё: Лавка кузнеца
 Ещё: Пустой список
 Ещё: Трофеи
@@ -74,18 +73,16 @@ daggerheart.com
 Конфиденциальность
 Лавка кузнеца, 10 позиций, изменён 3 дня назад, Новое в списке (... [namelen=66 namehash=39dc80a0]
 ЛутDaggerheart
-Мои предметы
 Новый список
-Открывать при запуске
 Открыть
 Поиск
 Пустой список, 0 позиций, изменён 1 час назад
-Списки
 Списки2, новых запросов: 2
 Таблицы
 Трофеи, 2 позиции, изменён в прошлом месяце
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "(2) Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
@@ -104,12 +101,10 @@ RootWebArea "(2) Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
       link "Lists , new requests: 2" [url=/en/lists]
         StaticText "Lists"
         StaticText ", new requests: 2"
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
     heading "Lists" [level=1]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     button "New list" [expanded=false]
     status ""
     StaticText "3 lists of 50"
@@ -146,18 +141,17 @@ AI assistants
 API
 Account: gm1@example.test
 EN
+Homebrew
 Import from file
 Install as an app
-Lists
 Lists2, new requests: 2
 LootDaggerheart
+More
 More: Лавка кузнеца
 More: Пустой список
 More: Трофеи
-My items
 New list
 Open
-Open on start
 Privacy
 RU
 Roll

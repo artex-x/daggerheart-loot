@@ -24,8 +24,8 @@ RootWebArea "Many Worlds Tavern - Генератор лута Daggerheart" [url=
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Many Worlds Tavern" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     combobox "Мир" [value=Оплот Шершней expanded=false haspopup=menu]
       option "Спорополис" [selected=false]
       option "Лес Пари" [selected=false]
@@ -38,12 +38,12 @@ RootWebArea "Many Worlds Tavern - Генератор лута Daggerheart" [url=
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Одолженная Лапа"
     button "Открыть карточку: Одолженная Лапа"
-    StaticText "1"
-    ... StaticText x9 of 13 same-shape siblings elided
+    StaticText "ОСНОВНОЕ ОРУЖИЕ"
+    ... StaticText x8 of 12 same-shape siblings elided
     link "Одолженная Лапа" [description=Открыть страницу url=/i/mw82]
     StaticText "Полезное:"
     StaticText " Когда вы участвуете в Командном Броске, бросайте d20 в качестве..." [namelen=79 namehash=5ea860d6]
@@ -73,6 +73,7 @@ daggerheart.com
 В список: Одолженная Лапа
 Войти
 Вся база
+Ещё
 Ещё: Одолженная Лапа
 ИИ-ассистенты
 К содержимому
@@ -83,7 +84,6 @@ daggerheart.com
 На единицу меньше
 Обычные правила
 Одолженная Лапа
-Открывать при запуске
 Открыть карточку: Одолженная Лапа
 Поделиться: Одолженная Лапа
 Поиск
@@ -115,8 +115,8 @@ RootWebArea "Many Worlds Tavern - Daggerheart Loot Generator" [url=/en/roll/many
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Many Worlds Tavern" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     combobox "Realm" [value=Hornet Hold expanded=false haspopup=menu]
       option "Sporopolis" [selected=false]
       option "Wagerwood" [selected=false]
@@ -129,12 +129,12 @@ RootWebArea "Many Worlds Tavern - Daggerheart Loot Generator" [url=/en/roll/many
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Lent Leg"
     button "Open card: Lent Leg"
-    StaticText "1"
-    ... StaticText x9 of 13 same-shape siblings elided
+    StaticText "PRIMARY WEAPON"
+    ... StaticText x8 of 12 same-shape siblings elided
     link "Lent Leg" [description=Open page url=/i/en/mw82]
     StaticText "Helpful:"
     StaticText " When you're part of a Tag Team roll, roll a d20 as your Hope di..." [namelen=66 namehash=1ac3f27a]
@@ -163,11 +163,11 @@ Lent Leg
 Lists
 LootDaggerheart
 Many Worlds Tavern
+More
 More: Lent Leg
 One higher
 One lower
 Open card: Lent Leg
-Open on start
 Privacy
 RU
 Realm

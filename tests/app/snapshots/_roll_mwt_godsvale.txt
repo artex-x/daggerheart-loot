@@ -24,8 +24,8 @@ RootWebArea "Many Worlds Tavern - Генератор лута Daggerheart" [url=
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Many Worlds Tavern" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     combobox "Мир" [value=Долина Богов expanded=false haspopup=menu]
       option "Спорополис" [selected=false]
       option "Лес Пари" [selected=false]
@@ -38,12 +38,12 @@ RootWebArea "Many Worlds Tavern - Генератор лута Daggerheart" [url=
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Искатель Врагов"
     button "Открыть карточку: Искатель Врагов"
-    StaticText "1"
-    ... StaticText x11 of 15 same-shape siblings elided
+    StaticText "ОСНОВНОЕ ОРУЖИЕ"
+    ... StaticText x10 of 14 same-shape siblings elided
     link "Искатель Врагов" [description=Открыть страницу url=/i/mw62]
     StaticText "отметьте Стресс"
     StaticText ", чтобы уменьшить урон вдвое и нанести этот уменьшенный урон так..." [namelen=119 namehash=c156b491]
@@ -73,6 +73,7 @@ daggerheart.com
 В список: Искатель Врагов
 Войти
 Вся база
+Ещё
 Ещё: Искатель Врагов
 ИИ-ассистенты
 Искатель Врагов
@@ -83,7 +84,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывать при запуске
 Открыть карточку: Искатель Врагов
 Поделиться: Искатель Врагов
 Поиск
@@ -115,8 +115,8 @@ RootWebArea "Many Worlds Tavern - Daggerheart Loot Generator" [url=/en/roll/many
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Many Worlds Tavern" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     combobox "Realm" [value=Godsvale expanded=false haspopup=menu]
       option "Sporopolis" [selected=false]
       option "Wagerwood" [selected=false]
@@ -129,12 +129,12 @@ RootWebArea "Many Worlds Tavern - Daggerheart Loot Generator" [url=/en/roll/many
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Foeseeker"
     button "Open card: Foeseeker"
-    StaticText "1"
-    ... StaticText x11 of 15 same-shape siblings elided
+    StaticText "PRIMARY WEAPON"
+    ... StaticText x10 of 14 same-shape siblings elided
     link "Foeseeker" [description=Open page url=/i/en/mw62]
     StaticText "Mark a Stress"
     StaticText " to reduce the damage by half and also deal the reduced damage t..." [namelen=101 namehash=370eb9ac]
@@ -163,11 +163,11 @@ Install as an app
 Lists
 LootDaggerheart
 Many Worlds Tavern
+More
 More: Foeseeker
 One higher
 One lower
 Open card: Foeseeker
-Open on start
 Privacy
 RU
 Realm

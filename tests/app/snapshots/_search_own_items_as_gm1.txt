@@ -19,9 +19,10 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Поиск" [level=1]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Поиск сразу по 1748 позициям - добыча, расходники и снаряжение. ..." [namelen=83 namehash=dc90b87e]
     status ""
     searchbox "Поиск по названию или описанию..." [value=топор focused=true]
@@ -56,6 +57,7 @@ daggerheart.com
 Возвращающийся ТопорВторичное оружиеУникальноеРанг 2 · Физическо... [namelen=221 namehash=f420b829]
 Все
 Выбрать
+Ещё
 ИИ-ассистенты
 К результатам
 К содержимому
@@ -66,7 +68,6 @@ daggerheart.com
 Легендарный Топорик на ВерёвкеОсновное оружиеPistolheartРанг 4 ·... [namelen=259 namehash=7a871241]
 ЛутDaggerheart
 Мясницкий ТопорОсновное оружиеУникальноеПир зверейРанг 1 · Физич... [namelen=134 namehash=30faa1f8]
-Открывать при запуске
 Поиск
 Поиск по названию или описанию...
 Предметы
@@ -88,6 +89,7 @@ daggerheart.com
 Улучшенный Топорик на ВерёвкеОсновное оружиеPistolheartРанг 2 · ... [namelen=258 namehash=a1232b06]
 Условия использования
 Установить как приложение
+Хоумбрю
 № 10Топор-Пила ЛесорубаПредметГорноеЭтот массивный гибридный инс... [namelen=229 namehash=5452ed42]
 № 116Неугомонное ВозмездиеОсновное оружиеУникальноеThe Dragon's ... [namelen=460 namehash=c9b67a02]
 № 11Топорик на ВерёвкеОсновное оружиеPistolheartРанг 1 · Физичес... [namelen=249 namehash=4bfe8df7]
@@ -113,9 +115,10 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm1]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Search" [level=1]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "Search all 1748 entries at once - loot, consumables and equipmen..." [namelen=91 namehash=f980fc04]
     status ""
     searchbox "Search by name or description..." [value=топор focused=true]
@@ -155,6 +158,7 @@ EN
 Ember AxePrimary weaponUniqueAlder Workshop (HB)Tier 2 · Magic ·... [namelen=159 namehash=ea056220]
 Equipment
 Hallowed AxePrimary weaponTier 1 · Magic · Strength · Melee · d8... [namelen=83 namehash=5552f048]
+Homebrew
 Improved Axe of the DawnPrimary weaponArazo's ArtifactsTier 2 · ... [namelen=274 namehash=9dc04428]
 Improved Hallowed AxePrimary weaponTier 2 · Magic · Strength · M... [namelen=92 namehash=28205671]
 Improved Rope HatchetPrimary weaponPistolheartTier 2 · Physical ... [namelen=237 namehash=d42f3e60]
@@ -168,6 +172,7 @@ Legendary Rope HatchetPrimary weaponPistolheartTier 4 · Physical... [namelen=23
 Legendary Wood AxeSecondary weaponPistolheartTier 4 · Physical ·... [namelen=268 namehash=57cf00dc]
 Lists
 LootDaggerheart
+More
 No. 10Felling Axe-SawItemRidgeborneThis massive hybrid tool cuts... [namelen=234 namehash=ac3afa6c]
 No. 116Restless VengeancePrimary weaponUniqueThe Dragon's VaultT... [namelen=470 namehash=3605c1f4]
 No. 11Rope HatchetPrimary weaponPistolheartTier 1 · Physical · I... [namelen=232 namehash=09311b38]
@@ -176,7 +181,6 @@ No. 2Axe of the DawnPrimary weaponArazo's ArtifactsTier 1 · Phys... [namelen=27
 No. 49Jamming SpannerItemWondrous EnvironmentsMake a successful ... [namelen=352 namehash=5bd388b3]
 No. 4Forestwarden's AxeItemWildborneThis seemingly ordinary axe ... [namelen=200 namehash=317c298c]
 No. 84Black Corruption AxePrimary weaponUniqueThe Dragon's Vault... [namelen=460 namehash=18ffe1d4]
-Open on start
 Privacy
 RU
 Returning AxeSecondary weaponUniqueTier 2 · Physical · Agility ·... [namelen=203 namehash=cbf1e344]

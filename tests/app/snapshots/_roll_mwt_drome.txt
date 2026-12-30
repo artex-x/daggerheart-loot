@@ -24,8 +24,8 @@ RootWebArea "Many Worlds Tavern - Генератор лута Daggerheart" [url=
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Many Worlds Tavern" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     combobox "Мир" [value=Дром expanded=false haspopup=menu]
       option "Спорополис" [selected=false]
       option "Лес Пари" [selected=false]
@@ -38,12 +38,12 @@ RootWebArea "Many Worlds Tavern - Генератор лута Daggerheart" [url=
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Чакка"
     button "Открыть карточку: Чакка"
-    StaticText "1"
-    ... StaticText x9 of 13 same-shape siblings elided
+    StaticText "ОСНОВНОЕ ОРУЖИЕ"
+    ... StaticText x8 of 12 same-shape siblings elided
     link "Чакка" [description=Открыть страницу url=/i/mw93]
     StaticText "Возвращающееся:"
     StaticText " Когда это оружие брошено в пределах дистанции, оно появляется в..." [namelen=94 namehash=aa87bd9a]
@@ -73,6 +73,7 @@ daggerheart.com
 В список: Чакка
 Войти
 Вся база
+Ещё
 Ещё: Чакка
 ИИ-ассистенты
 К содержимому
@@ -82,7 +83,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывать при запуске
 Открыть карточку: Чакка
 Поделиться: Чакка
 Поиск
@@ -115,8 +115,8 @@ RootWebArea "Many Worlds Tavern - Daggerheart Loot Generator" [url=/en/roll/many
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Many Worlds Tavern" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     combobox "Realm" [value=The Drome expanded=false haspopup=menu]
       option "Sporopolis" [selected=false]
       option "Wagerwood" [selected=false]
@@ -129,12 +129,12 @@ RootWebArea "Many Worlds Tavern - Daggerheart Loot Generator" [url=/en/roll/many
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Chukka"
     button "Open card: Chukka"
-    StaticText "1"
-    ... StaticText x9 of 13 same-shape siblings elided
+    StaticText "PRIMARY WEAPON"
+    ... StaticText x8 of 12 same-shape siblings elided
     link "Chukka" [description=Open page url=/i/en/mw93]
     StaticText "Returning:"
     StaticText " When this weapon is thrown within its range, it appears in your..." [namelen=99 namehash=7730571f]
@@ -163,11 +163,11 @@ Install as an app
 Lists
 LootDaggerheart
 Many Worlds Tavern
+More
 More: Chukka
 One higher
 One lower
 Open card: Chukka
-Open on start
 Privacy
 RU
 Realm

@@ -4,7 +4,7 @@
 # as: gm1
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew?as=gm1]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew?as=gm1]
   link "К содержимому" [url=/homebrew?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -18,12 +18,10 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
-    heading "Мои предметы" [level=1]
-    navigation "Мои предметы"
+    heading "Хоумбрю" [level=1]
+    navigation "Хоумбрю"
       link "Предметы 4" [url=/homebrew]
         StaticText "Предметы"
         StaticText "4"
@@ -36,7 +34,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Карты правил 1" [url=/homebrew/rules]
         StaticText "Карты правил"
         StaticText "1"
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Новый предмет" [url=/homebrew/new]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
     status ""
@@ -47,7 +45,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     link "ИИ-ассистенты" [url=/pages/ai.html]
     StaticText "1 предмет"
     combobox "МастерскаяМастерскаяМастерскаяМастерскаяМастерскаяМастерскаяМаст..." [value=Новый источник «МастерскаяМастерскаяМастерскаяМастерскаяМастерскаяМастерскаяМастерскаяМастерская» expanded=false haspopup=menu namelen=90 namehash=b3b3ddc7]
-      option "В «Хоумбрю»" [selected=false]
+      option "Без источника" [selected=false]
       option "В «Мастерская Ольхи»" [selected=false]
       option "Новый источник «МастерскаяМастерскаяМастерскаяМастерскаяМастерск..." [selected=true namelen=97 namehash=725be220]
       option "+ Новый источник..." [selected=false]
@@ -56,7 +54,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     StaticText "4 предмета из 100"
     button "Импорт из файла" [expanded=true]
     heading "Мастерская Ольхи · Холодное оружие 1" [level=2]
-    heading "Хоумбрю 3" [level=2]
+    heading "Без источника 3" [level=2]
     button "Настой кузнеца РАСХОДНИК Выпейте перед работой у горна: до конца..." [namelen=102 namehash=89c3700d]
     button "Whispering Cap ПРЕДМЕТ EN Once per rest, hear one sentence spoke..." [namelen=83 namehash=7f2993e0]
   contentinfo ""
@@ -76,10 +74,11 @@ RU
 Whispering CapПредметENOnce per rest, hear one sentence spoken w... [namelen=80 namehash=dcd56acc]
 daggerheart.com
 Аккаунт: gm1@example.test
+Без источникаВ «Мастерская Ольхи»Новый источник «МастерскаяМасте... [namelen=149 namehash=3948ffc5]
 Бросок
-В «Хоумбрю»В «Мастерская Ольхи»Новый источник «МастерскаяМастерс... [namelen=147 namehash=68b6113d]
 Выбрать
 Выбрать файл...
+Ещё
 ИИ-ассистенты
 Импорт из файла
 Импортировать (1)
@@ -90,10 +89,8 @@ daggerheart.com
 Комплекты 1
 Конфиденциальность
 ЛутDaggerheart
-Мои предметы
 Настой кузнецаРасходникВыпейте перед работой у горна: до конца с... [namelen=100 namehash=a6f81fe6]
 Новый предмет
-Открывать при запуске
 Отмена
 Поиск
 Предметы 4
@@ -103,9 +100,10 @@ daggerheart.com
 Условия использования
 Установить как приложение
 Формат файла
+Хоумбрю
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
   link "Skip to content" [url=/en/homebrew?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -119,12 +117,10 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
-    heading "My items" [level=1]
-    navigation "My items"
+    heading "Homebrew" [level=1]
+    navigation "Homebrew"
       link "Items 4" [url=/en/homebrew]
         StaticText "Items"
         StaticText "4"
@@ -137,7 +133,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
       link "Rule cards 1" [url=/en/homebrew/rules]
         StaticText "Rule cards"
         StaticText "1"
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     link "New item" [url=/en/homebrew/new]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
     status ""
@@ -148,7 +144,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
     link "AI assistants" [url=/pages/en/ai.html]
     StaticText "1 item"
     combobox "МастерскаяМастерскаяМастерскаяМастерскаяМастерскаяМастерскаяМаст..." [value=New source "МастерскаяМастерскаяМастерскаяМастерскаяМастерскаяМастерскаяМастерскаяМастерская" expanded=false haspopup=menu namelen=87 namehash=04e68653]
-      option "Into "Homebrew"" [selected=false]
+      option "No source" [selected=false]
       option "Into "Alder Workshop"" [selected=false]
       option "New source "МастерскаяМастерскаяМастерскаяМастерскаяМастерскаяМа..." [selected=true namelen=93 namehash=580912d3]
       option "+ New source..." [selected=false]
@@ -157,7 +153,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
     StaticText "4 items of 100"
     button "Import from file" [expanded=true]
     heading "Alder Workshop · Blades 1" [level=2]
-    heading "Homebrew 3" [level=2]
+    heading "No source 3" [level=2]
     button "Кольцо с гравировкой ITEM RU Надпись на неизвестном языке. Тёпло..." [namelen=75 namehash=577a9a41]
     button "Настой кузнеца CONSUMABLE RU Выпейте перед работой у горна: до к..." [namelen=106 namehash=5da704eb]
   contentinfo ""
@@ -179,16 +175,16 @@ Choose a file...
 EN
 Ember AxePrimary weaponUniqueTier 2 · Magic · Spellcast · Melee ... [namelen=140 namehash=269142bb]
 File format
+Homebrew
 Import (1)
 Import from file
 Install as an app
-Into "Homebrew"Into "Alder Workshop"New source "МастерскаяМастер... [namelen=144 namehash=d4476e02]
 Items 4
 Lists
 LootDaggerheart
-My items
+More
 New item
-Open on start
+No sourceInto "Alder Workshop"New source "МастерскаяМастерскаяМа... [namelen=138 namehash=9c3ac342]
 Privacy
 RU
 Roll

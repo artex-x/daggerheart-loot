@@ -24,19 +24,19 @@ RootWebArea "Grandam's Bags - Генератор лута Daggerheart" [url=/rol
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Grandam's Bags" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Бросить 1-24"
     StaticText "РЕЗУЛЬТАТ БРОСКА (1-24)"
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Омела"
     button "Открыть карточку: Омела"
-    StaticText "1"
-    ... StaticText x15 of 19 same-shape siblings elided
+    StaticText "ОСНОВНОЕ ОРУЖИЕ"
+    ... StaticText x14 of 18 same-shape siblings elided
     link "Омела" [description=Открыть страницу url=/i/gb1]
     StaticText "Обморожена"
     StaticText ", она должна отмечать Стресс каждый раз, когда совершает Бросок ..." [namelen=73 namehash=39f06351]
@@ -66,6 +66,7 @@ daggerheart.com
 В список: Омела
 Войти
 Вся база
+Ещё
 Ещё: Омела
 ИИ-ассистенты
 К содержимому
@@ -75,7 +76,6 @@ daggerheart.com
 На единицу меньше
 Обычные правила
 Омела
-Открывать при запуске
 Открыть карточку: Омела
 Поделиться: Омела
 Поиск
@@ -107,19 +107,19 @@ RootWebArea "Grandam's Bags - Daggerheart Loot Generator" [url=/en/roll/grandams
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Grandam's Bags" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     button "Roll 1-24"
     StaticText "ROLL RESULT (1-24)"
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Mistletoe"
     button "Open card: Mistletoe"
-    StaticText "1"
-    ... StaticText x15 of 19 same-shape siblings elided
+    StaticText "PRIMARY WEAPON"
+    ... StaticText x14 of 18 same-shape siblings elided
     link "Mistletoe" [description=Open page url=/i/en/gb1]
     StaticText "Frostbitten"
     StaticText ", they must mark a Stress whenever they make an action roll."
@@ -148,11 +148,11 @@ Install as an app
 Lists
 LootDaggerheart
 Mistletoe
+More
 More: Mistletoe
 One higher
 One lower
 Open card: Mistletoe
-Open on start
 Privacy
 RU
 Roll

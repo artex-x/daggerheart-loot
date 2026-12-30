@@ -18,6 +18,7 @@ RootWebArea "Аккаунт - Генератор лута Daggerheart" [url=/acc
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Аккаунт" [level=1]
     heading "ОТОБРАЖЕНИЕ НА ВСЕХ УСТРОЙСТВАХ" [level=2]
@@ -31,7 +32,7 @@ RootWebArea "Аккаунт - Генератор лута Daggerheart" [url=/acc
       option "Вся база" [selected=false]
       ... option x17 of 21 same-shape siblings elided
       option "Поиск" [selected=false]
-      option "Мои предметы" [selected=false]
+      option "Хоумбрю" [selected=false]
     ... StaticText x11 of 15 same-shape siblings elided
     button "Список" [pressed=true]
     button "Сетка" [pressed=false]
@@ -80,7 +81,7 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Обычные правилаАльтернативные таблицыВся базаWondrous Environmen... [namelen=338 namehash=de803316]
+Обычные правилаАльтернативные таблицыВся базаWondrous Environmen... [namelen=333 namehash=e2cbdce2]
 Подключить Discord
 Поиск
 Сетка
@@ -92,6 +93,7 @@ daggerheart.com
 Удалить аккаунт...
 Условия использования
 Установить как приложение
+Хоумбрю
 Цвет
 Ч/б
 Читать эти данные через ИИ-ассистента или API
@@ -111,6 +113,7 @@ RootWebArea "Account - Daggerheart Loot Generator" [url=/en/account?as=gm2]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Account" [level=1]
     heading "DISPLAY ON ALL YOUR DEVICES" [level=2]
@@ -124,7 +127,7 @@ RootWebArea "Account - Daggerheart Loot Generator" [url=/en/account?as=gm2]
       option "Whole catalog" [selected=false]
       ... option x17 of 21 same-shape siblings elided
       option "Search" [selected=false]
-      option "My items" [selected=false]
+      option "Homebrew" [selected=false]
     ... StaticText x11 of 15 same-shape siblings elided
     button "List" [pressed=true]
     button "Grid" [pressed=false]
@@ -172,6 +175,7 @@ Delete account...
 Download my data (ZIP)
 EN
 Grid
+Homebrew
 Install as an app
 List
 Lists
@@ -184,7 +188,7 @@ Search
 Sign out
 Sign out everywhere
 Skip to content
-Standard rulesAlternate tablesWhole catalogWondrous Environments... [namelen=328 namehash=8b95c8da]
+Standard rulesAlternate tablesWhole catalogWondrous Environments... [namelen=328 namehash=e6c206a9]
 Tables
 Terms of use
 daggerheart.com

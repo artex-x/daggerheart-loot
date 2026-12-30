@@ -16,13 +16,13 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     heading "Лавка кузнеца" [level=1]
     StaticText "10 позиций"
     StaticText " · Обновлено 3 дня назад"
-    StaticText " · "
+    ... StaticText x2 of 6 same-shape siblings elided
     button "Заметка" [expanded=false]
+    button "Взять предметы"
     button "Сохранить в мои списки"
     status ""
     searchbox "Поиск по названию или описанию..."
     button "Фильтры" [expanded=false]
-    button "Выбрать"
     ... button x8 of 12 same-shape siblings elided
     StaticText "×2"
     StaticText "×5"
@@ -62,8 +62,8 @@ EN
 RU
 daggerheart.com
 Бросок
+Взять предметы
 Войти
-Выбрать
 Заметка
 ИИ-ассистенты
 К содержимому
@@ -92,13 +92,13 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     heading "Лавка кузнеца" [level=1]
     StaticText "10 items"
     StaticText " · Updated 3 days ago"
-    StaticText " · "
+    ... StaticText x2 of 6 same-shape siblings elided
     button "Note" [expanded=false]
+    button "Take items"
     button "Save to my lists"
     status ""
     searchbox "Search by name or description..."
     button "Filters" [expanded=false]
-    button "Select"
     ... button x8 of 12 same-shape siblings elided
     StaticText "×2"
     StaticText "×5"
@@ -147,9 +147,9 @@ Roll
 Save to my lists
 Search
 Search by name or description...
-Select
 Sign in
 Skip to content
 Tables
+Take items
 Terms of use
 daggerheart.com

@@ -1,6 +1,6 @@
 # #/roll/alt ~ mid band
 # route: #/roll/alt
-# why: from 761 to 999 px: the head «Бросок», the pin and «Об этих таблицах», then the three mode pills on the row under them (DESIGN.md, "The Head Order Rule")
+# why: from 761 to 999 px: the head «Бросок», «Об этих таблицах» and «Ещё», then the mode links on the row under them, and one column with the settings folded (DESIGN.md, "The Head Order Rule")
 
 ## ru :: tree
 RootWebArea "Альтернативные таблицы - Генератор лута Daggerheart" [url=/roll/alt]
@@ -19,37 +19,33 @@ RootWebArea "Альтернативные таблицы - Генератор л
       link "Списки" [url=/lists]
   main ""
     heading "Бросок" [level=1]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих таблицах" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     navigation "Режим броска"
       link "Обычные правила" [url=/roll/std]
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Дополнения" [haspopup=dialog]
     StaticText "Бросок Костей Дуальности по объединённым таблицам обеих книг."
-    StaticText "РЕДКОСТЬ"
-    button "Обычная" [pressed=true]
-    button "Необычная" [pressed=false]
-    button "Редкая" [pressed=false]
-    button "Очень редкая" [pressed=false]
-    button "Легендарная" [pressed=false]
+    combobox "Редкость" [value=Обычная expanded=false haspopup=menu]
+      option "Обычная" [selected=true]
+      option "Необычная" [selected=false]
+      option "Редкая" [selected=false]
+      option "Очень редкая" [selected=false]
+      option "Легендарная" [selected=false]
     button "Бросить кости"
-    ... StaticText x20 of 24 same-shape siblings elided
-    button "Кость Надежды: На единицу меньше" [disabled=true]
-    textbox "Кость Надежды: Результат броска" [value=1 multiline=false readonly=false required=false]
-    button "Кость Надежды: На единицу больше"
-    ... button x9 of 13 same-shape siblings elided
-    textbox "Кость Страха: Результат броска" [value=2 multiline=false readonly=false required=false]
-    button "Предметы" [pressed=true]
-    button "Расходники" [pressed=true]
-    heading "Бросок 1 и 2" [level=2]
+    heading "Строки 1 и 2" [level=2]
+    button "Скопировать все варианты"
+    button "Настроить" [expanded=false]
     status ""
       StaticText "Крюк-Кошка, Металлические Шарики, Зелье Быстрого Шага, Семя Верг..." [namelen=68 namehash=3f6f8db6]
+    ... button x6 of 10 same-shape siblings elided
+    StaticText "НАДЕЖДА"
+    ... StaticText x15 of 19 same-shape siblings elided
     link "Крюк-Кошка" [description=Открыть страницу url=/i/hi2]
-    button "В список: Крюк-Кошка" [expanded=false]
+    ... button x2 of 6 same-shape siblings elided
     button "Ещё: Крюк-Кошка" [expanded=false haspopup=menu]
     link "Металлические Шарики" [description=Открыть страницу url=/i/hi3]
-    button "В список: Металлические Шарики" [expanded=false]
     button "Ещё: Металлические Шарики" [expanded=false haspopup=menu]
     link "Зелье Быстрого Шага" [description=Открыть страницу url=/i/cc1]
     button "В список: Зелье Быстрого Шага" [expanded=false]
@@ -87,6 +83,7 @@ daggerheart.com
 Войти
 Вся база
 Дополнения
+Ещё
 Ещё: Зелье Быстрого Шага
 Ещё: Крюк-Кошка
 Ещё: Металлические Шарики
@@ -95,33 +92,21 @@ daggerheart.com
 ИИ-ассистенты
 К содержимому
 Конфиденциальность
-Кость Надежды: На единицу больше
-Кость Надежды: На единицу меньше
-Кость Надежды: Результат броска
-Кость Страха: На единицу больше
-Кость Страха: На единицу меньше
-Кость Страха: Результат броска
 Крюк-Кошка
-Легендарная
 ЛутDaggerheart
 Металлические Шарики
-Необычная
-Обычная
+Настроить
 Обычные правила
-Открывать при запуске
 Открыть карточку: Зелье Быстрого Шага
 Открыть карточку: Крюк-Кошка
 Открыть карточку: Металлические Шарики
 Открыть карточку: Семя Вергласа
-Очень редкая
 Поделиться: Зелье Быстрого Шага
 Поделиться: Крюк-Кошка
 Поделиться: Металлические Шарики
 Поделиться: Семя Вергласа
 Поиск
-Предметы
-Расходники
-Редкая
+Редкость
 Семя Вергласа
 Скопировать все варианты
 Списки
@@ -146,37 +131,33 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
       link "Lists" [url=/en/lists]
   main ""
     heading "Roll" [level=1]
-    button "Open on start" [pressed=false]
     button "About these tables" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     navigation "Roll mode"
       link "Standard rules" [url=/en/roll/std]
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Supplements" [haspopup=dialog]
     StaticText "A Duality Dice roll over both books merged into one set of table..." [namelen=66 namehash=f9462005]
-    StaticText "RARITY"
-    button "Common" [pressed=true]
-    button "Uncommon" [pressed=false]
-    button "Rare" [pressed=false]
-    button "Very rare" [pressed=false]
-    button "Legendary" [pressed=false]
+    combobox "Rarity" [value=Common expanded=false haspopup=menu]
+      option "Common" [selected=true]
+      option "Uncommon" [selected=false]
+      option "Rare" [selected=false]
+      option "Very rare" [selected=false]
+      option "Legendary" [selected=false]
     button "Roll the dice"
-    ... StaticText x20 of 24 same-shape siblings elided
-    button "Hope Die: One lower" [disabled=true]
-    textbox "Hope Die: Roll result" [value=1 multiline=false readonly=false required=false]
-    button "Hope Die: One higher"
-    ... button x9 of 13 same-shape siblings elided
-    textbox "Fear Die: Roll result" [value=2 multiline=false readonly=false required=false]
-    button "Items" [pressed=true]
-    button "Consumables" [pressed=true]
-    heading "Roll 1 and 2" [level=2]
+    heading "Rows 1 and 2" [level=2]
+    button "Copy every option"
+    button "Set up" [expanded=false]
     status ""
       StaticText "Grapnel, Ball Bearings, Stride Potion, Verglasian Seed"
+    ... button x6 of 10 same-shape siblings elided
+    StaticText "HOPE"
+    ... StaticText x15 of 19 same-shape siblings elided
     link "Grapnel" [description=Open page url=/i/en/hi2]
-    button "Add to list: Grapnel" [expanded=false]
+    ... button x2 of 6 same-shape siblings elided
     button "More: Grapnel" [expanded=false haspopup=menu]
     link "Ball Bearings" [description=Open page url=/i/en/hi3]
-    button "Add to list: Ball Bearings" [expanded=false]
     button "More: Ball Bearings" [expanded=false haspopup=menu]
     link "Stride Potion" [description=Open page url=/i/en/cc1]
     button "Add to list: Stride Potion" [expanded=false]
@@ -208,22 +189,13 @@ Add to list: Stride Potion
 Add to list: Verglasian Seed
 Alternate tables
 Ball Bearings
-Common
-Consumables
 Copy every option
 EN
-Fear Die: One higher
-Fear Die: One lower
-Fear Die: Roll result
 Grapnel
-Hope Die: One higher
-Hope Die: One lower
-Hope Die: Roll result
 Install as an app
-Items
-Legendary
 Lists
 LootDaggerheart
+More
 More: Ball Bearings
 More: Grapnel
 More: Stride Potion
@@ -232,13 +204,13 @@ Open card: Ball Bearings
 Open card: Grapnel
 Open card: Stride Potion
 Open card: Verglasian Seed
-Open on start
 Privacy
 RU
-Rare
+Rarity
 Roll
 Roll the dice
 Search
+Set up
 Share: Ball Bearings
 Share: Grapnel
 Share: Stride Potion
@@ -250,8 +222,6 @@ Stride Potion
 Supplements
 Tables
 Terms of use
-Uncommon
 Verglasian Seed
-Very rare
 Whole catalog
 daggerheart.com

@@ -19,6 +19,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Таблицы" [level=1]
     navigation "Таблицы"
@@ -29,8 +30,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
       link "Хоумбрю" [url=/tables/homebrew]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Мастерская Ольхи" [url=/tables/homebrew/f_src-hb_alderworkshopaaa]
     link "Источник 01" [url=/tables/homebrew/f_src-hb_srcsaaaaaaaaaaaa]
     link "Источник 02" [url=/tables/homebrew/f_src-hb_srcsaaaaaaaaaaab]
@@ -88,6 +89,7 @@ daggerheart.com
 Все
 Выбрать
 Дополнения
+Ещё
 ИИ-ассистенты
 Источник 01
 Источник 02
@@ -103,7 +105,6 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Мастерская Ольхи
-Открывать при запуске
 Пистоли
 Поиск
 Поиск по названию или описанию...
@@ -179,6 +180,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew?as=gm
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Tables" [level=1]
     navigation "Tables"
@@ -189,8 +191,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew?as=gm
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
       link "Homebrew" [url=/en/tables/homebrew]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     link "Alder Workshop" [url=/en/tables/homebrew/f_src-hb_alderworkshopaaa]
     link "Source 01" [url=/en/tables/homebrew/f_src-hb_srcsaaaaaaaaaaaa]
     link "Source 02" [url=/en/tables/homebrew/f_src-hb_srcsaaaaaaaaaaab]
@@ -296,7 +298,7 @@ Items
 List
 Lists
 LootDaggerheart
-Open on start
+More
 Other
 Pistols
 Privacy

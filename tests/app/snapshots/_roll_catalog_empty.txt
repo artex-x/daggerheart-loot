@@ -24,7 +24,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Дополнения" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Сколько предметов: На единицу меньше" [disabled=true]
     textbox "Сколько предметов" [value=0 multiline=false readonly=false required=false]
     button "Сколько предметов: На единицу больше" [disabled=true]
@@ -34,7 +34,8 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "По типам" [pressed=false]
     StaticText "нет при этом выборе"
     ... StaticText x3 of 7 same-shape siblings elided
-    ... button x18 of 22 same-shape siblings elided
+    button "Все" [pressed=false]
+    ... button x17 of 21 same-shape siblings elided
     button "Проклятые предметы" [pressed=true]
     button "Источник Core" [expanded=true]
     button "Core" [pressed=true]
@@ -84,6 +85,7 @@ daggerheart.com
 Все
 Вся база
 Дополнения
+Ещё
 ИИ-ассистенты
 Изменить, что бросить
 ИсточникCore
@@ -94,7 +96,6 @@ daggerheart.com
 Любые
 Материнская Плата
 Обычные правила
-Открывать при запуске
 Пир зверей
 По типам
 Поиск
@@ -131,7 +132,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Supplements" [haspopup=dialog]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     button "How many items: One lower" [disabled=true]
     textbox "How many items" [value=0 multiline=false readonly=false required=false]
     button "How many items: One higher" [disabled=true]
@@ -141,7 +142,8 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "By type" [pressed=false]
     StaticText "none for this choice"
     ... StaticText x3 of 7 same-shape siblings elided
-    ... button x18 of 22 same-shape siblings elided
+    button "All" [pressed=false]
+    ... button x17 of 21 same-shape siblings elided
     button "Cursed objects" [pressed=true]
     button "Source Core" [expanded=true]
     button "Core" [pressed=true]
@@ -193,8 +195,8 @@ Install as an app
 Lists
 LootDaggerheart
 Many Worlds Tavern
+More
 Motherboard
-Open on start
 Pistolheart
 Privacy
 RU

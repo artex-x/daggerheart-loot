@@ -4,7 +4,7 @@
 # as: gm1
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew/rules?as=gm1]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew/rules?as=gm1]
   link "К содержимому" [url=/homebrew/rules?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -18,12 +18,10 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
-    heading "Мои предметы" [level=1]
-    navigation "Мои предметы"
+    heading "Хоумбрю" [level=1]
+    navigation "Хоумбрю"
       link "Предметы 4" [url=/homebrew]
         StaticText "Предметы"
         StaticText "4"
@@ -36,7 +34,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Карты правил 1" [url=/homebrew/rules]
         StaticText "Карты правил"
         StaticText "1"
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
     status ""
     button "Новая карта правил"
@@ -45,7 +43,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     status ""
     button "RU" [pressed=true]
     button "EN" [pressed=false]
-    ... StaticText x8 of 12 same-shape siblings elided
+    ... StaticText x7 of 11 same-shape siblings elided
     textbox "Название карты" [value=Клеймо Ольхи focused=true multiline=false readonly=false required=true]
     textbox "Подзаголовок" [value=Свойство оружия description=Например: Мудрость · Уровень 1 · Заклинание. multiline=false readonly=false required=false]
     toolbar "Оформление: Текст карты" [orientation=horizontal]
@@ -57,11 +55,11 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       button "Просмотр" [pressed=false]
     textbox "Текст карты" [value=Раз за отдых: перебросьте одну кость урона. multiline=true readonly=false required=false]
     textbox "Ссылка" [value=https://example.test/alder-brand description=Страница с полным текстом правила. multiline=false readonly=false required=false]
+    StaticText "Страница с полным текстом правила."
     StaticText "Источник"
-    combobox "Источник" [value=Хоумбрю description=Без источника карта лежит в «Хоумбрю». expanded=false haspopup=menu]
-      option "Хоумбрю" [selected=true]
+    combobox "Источник" [value=Без источника expanded=false haspopup=menu]
+      option "Без источника" [selected=true]
       option "Мастерская Ольхи" [selected=false]
-    StaticText "Без источника карта лежит в «Хоумбрю»."
     button "Сохранить"
     button "Отмена"
   contentinfo ""
@@ -80,7 +78,9 @@ EN
 RU
 daggerheart.com
 Аккаунт: gm1@example.test
+Без источникаМастерская Ольхи
 Бросок
+Ещё
 Жирный
 ИИ-ассистенты
 Импорт из файла
@@ -91,11 +91,9 @@ daggerheart.com
 Конфиденциальность
 Курсив
 ЛутDaggerheart
-Мои предметы
 Новая карта правил
 Новый предмет
 Нумерованный список
-Открывать при запуске
 Отмена
 Поиск
 Предметы 4
@@ -107,10 +105,10 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
-ХоумбрюМастерская Ольхи
+Хоумбрю
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/rules?as=gm1]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew/rules?as=gm1]
   link "Skip to content" [url=/en/homebrew/rules?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -124,12 +122,10 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/rules?as=g
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
-    heading "My items" [level=1]
-    navigation "My items"
+    heading "Homebrew" [level=1]
+    navigation "Homebrew"
       link "Items 4" [url=/en/homebrew]
         StaticText "Items"
         StaticText "4"
@@ -142,7 +138,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/rules?as=g
       link "Rule cards 1" [url=/en/homebrew/rules]
         StaticText "Rule cards"
         StaticText "1"
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
     status ""
     button "New rule card"
@@ -151,7 +147,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/rules?as=g
     status ""
     button "RU" [pressed=true]
     button "EN" [pressed=false]
-    ... StaticText x8 of 12 same-shape siblings elided
+    ... StaticText x7 of 11 same-shape siblings elided
     textbox "Card name" [value=Клеймо Ольхи focused=true multiline=false readonly=false required=true]
     textbox "Subtitle" [value=Свойство оружия description=For example: Sage · Level 1 · Spell. multiline=false readonly=false required=false]
     toolbar "Formatting: Card text" [orientation=horizontal]
@@ -163,11 +159,11 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/rules?as=g
       button "Preview" [pressed=false]
     textbox "Card text" [value=Раз за отдых: перебросьте одну кость урона. multiline=true readonly=false required=false]
     textbox "Link" [value=https://example.test/alder-brand description=A page with the full text of the rule. multiline=false readonly=false required=false]
+    StaticText "A page with the full text of the rule."
     StaticText "Source"
-    combobox "Source" [value=Homebrew description=With no source the card goes to Homebrew. expanded=false haspopup=menu]
-      option "Homebrew" [selected=true]
+    combobox "Source" [value=No source expanded=false haspopup=menu]
+      option "No source" [selected=true]
       option "Alder Workshop" [selected=false]
-    StaticText "With no source the card goes to Homebrew."
     button "Save"
     button "Cancel"
   contentinfo ""
@@ -188,18 +184,18 @@ Bold
 Bulleted list
 Cancel
 EN
-HomebrewAlder Workshop
+Homebrew
 Import from file
 Install as an app
 Italic
 Items 4
 Lists
 LootDaggerheart
-My items
+More
 New item
 New rule card
+No sourceAlder Workshop
 Numbered list
-Open on start
 Preview
 Privacy
 RU

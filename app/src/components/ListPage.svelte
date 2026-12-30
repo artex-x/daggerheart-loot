@@ -2508,8 +2508,8 @@
 
   /* On touch 8 px part the fields of two rows (DESIGN.md, "The 8px Gap Rule"). */
   @media (pointer: coarse) {
-    .lrow-ncell {
-      padding-block: 4px;
+    .lrow-ncell > .lrow-n {
+      margin-block: 4px;
     }
   }
 

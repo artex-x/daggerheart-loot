@@ -27,8 +27,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Таблица: Many Worlds Tavern" [haspopup=dialog]
     status ""
     searchbox "Поиск по названию или описанию..."
@@ -191,6 +191,7 @@ daggerheart.com
 Долина Богов
 Дополнения
 Дром
+Ещё
 ИИ-ассистенты
 К результатам
 К содержимому
@@ -198,7 +199,6 @@ daggerheart.com
 Лес Пари
 ЛутDaggerheart
 Оплот Шершней
-Открывать при запуске
 Поиск
 Поиск по названию или описанию...
 Предметы
@@ -241,8 +241,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/many_worlds_ta
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     button "Table: Many Worlds Tavern" [haspopup=dialog]
     status ""
     searchbox "Search by name or description..."
@@ -409,7 +409,7 @@ Link to this table
 List
 Lists
 LootDaggerheart
-Open on start
+More
 Other
 Privacy
 RU

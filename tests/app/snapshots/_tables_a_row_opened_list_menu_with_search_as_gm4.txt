@@ -6,15 +6,17 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables?as=gm4]
   dialog "Кольцо Тишины" [modal=true]
+    button "Предыдущий предмет" [description=Предыдущий предмет]
+    button "Следующий предмет" [description=Следующий предмет]
     button "Закрыть" [focused=true]
     link "Открыть страницу" [url=/i/ci28]
     StaticText "28"
     StaticText "ПРЕДМЕТ"
-    ... StaticText x2 of 6 same-shape siblings elided
+    ... StaticText x3 of 7 same-shape siblings elided
     heading "Кольцо Тишины" [level=2]
-    StaticText ", чтобы активировать это кольцо. Ваши шаги будут бесшумными до с..." [namelen=81 namehash=29328dad]
     button "В список" [expanded=true]
     StaticText "СПИСКИ"
+    StaticText "Кольцо Тишины"
     searchbox "Найти список"
     button "Ёлочная ярмарка" [description=0 позиций pressed=false]
     button "Сундук мага" [description=0 позиций pressed=false]
@@ -118,7 +120,6 @@ daggerheart.com
 ЛутDaggerheart
 Найти список
 Новый список
-Открывать при запуске
 Открыть страницу
 Печать
 Поделиться
@@ -126,12 +127,14 @@ daggerheart.com
 Поиск по названию или описанию...
 Порт Ветров
 Предметы
+Предыдущий предмет
 Прочее
 Расходники
 Рынок
 Сессия 3
 Сессия 4
 Сетка
+Следующий предмет
 Снаряжение
 Списки
 Список
@@ -147,15 +150,17 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables?as=gm4]
   dialog "Ring of Silence" [modal=true]
+    button "Previous item" [description=Previous item]
+    button "Next item" [description=Next item]
     button "Close" [focused=true]
     link "Open page" [url=/i/en/ci28]
     StaticText "28"
     StaticText "ITEM"
-    ... StaticText x2 of 6 same-shape siblings elided
+    ... StaticText x3 of 7 same-shape siblings elided
     heading "Ring of Silence" [level=2]
-    StaticText " to activate this ring. Your footsteps are silent until your nex..." [namelen=71 namehash=01eb3998]
     button "Add to list" [expanded=true]
     StaticText "LISTS"
+    StaticText "Ring of Silence"
     searchbox "Find a list"
     button "Ёлочная ярмарка" [description=0 items pressed=false]
     button "Сундук мага" [description=0 items pressed=false]
@@ -255,9 +260,10 @@ Lists
 LootDaggerheart
 More
 New list
-Open on start
+Next item
 Open page
 Other
+Previous item
 Print
 Privacy
 RU

@@ -24,7 +24,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Дополнения" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Сколько предметов: На единицу меньше"
     textbox "Сколько предметов" [value=6 multiline=false readonly=false required=false]
     button "Сколько предметов: На единицу больше"
@@ -35,7 +35,8 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     StaticText "из 1351"
     ... StaticText x31 of 35 same-shape siblings elided
     button "Все" [pressed=true]
-    ... button x4 of 8 same-shape siblings elided
+    button "1" [pressed=false]
+    ... button x3 of 7 same-shape siblings elided
     button "Артефакты" [pressed=false]
     button "Проклятые предметы" [pressed=false]
     button "Источник все 17 книг, без сеттингов" [expanded=false]
@@ -47,9 +48,8 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "Ещё: Фроствирд (Пробуждённый)" [expanded=false haspopup=menu]
     link "Седло Благословения Ветра" [description=Открыть страницу url=/i/voa1_t1i]
     ... button x3 of 7 same-shape siblings elided
-    button "Ещё: Седло Благословения Ветра" [expanded=false haspopup=menu]
+    ... button x3 of 7 same-shape siblings elided
     link "Рог Звериных Криков" [description=Открыть страницу url=/i/dv41]
-    ... button x2 of 6 same-shape siblings elided
     link "Ледяные Рукавицы" [description=Открыть страницу url=/i/w47]
     link "Рог Благородства" [description=Открыть страницу url=/i/cm10]
     button "В список: Рог Благородства" [expanded=false]
@@ -98,6 +98,7 @@ daggerheart.com
 Все в список
 Вся база
 Дополнения
+Ещё
 Ещё: Банка Статики
 Ещё: Ледяные Рукавицы
 Ещё: Рог Благородства
@@ -112,7 +113,6 @@ daggerheart.com
 ЛутDaggerheart
 Любые
 Обычные правила
-Открывать при запуске
 Открыть карточку: Банка Статики
 Открыть карточку: Ледяные Рукавицы
 Открыть карточку: Рог Благородства
@@ -163,7 +163,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Supplements" [haspopup=dialog]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     button "How many items: One lower"
     textbox "How many items" [value=6 multiline=false readonly=false required=false]
     button "How many items: One higher"
@@ -174,7 +174,8 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     StaticText "of 1351"
     ... StaticText x31 of 35 same-shape siblings elided
     button "All" [pressed=true]
-    ... button x4 of 8 same-shape siblings elided
+    button "1" [pressed=false]
+    ... button x3 of 7 same-shape siblings elided
     button "Artifacts" [pressed=false]
     button "Cursed objects" [pressed=false]
     button "Source all 17 books, no frames" [expanded=false]
@@ -186,9 +187,8 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "More: Frostwyrd (Awakened)" [expanded=false haspopup=menu]
     link "Windblessed Saddle" [description=Open page url=/i/en/voa1_t1i]
     ... button x3 of 7 same-shape siblings elided
-    button "More: Windblessed Saddle" [expanded=false haspopup=menu]
+    ... button x3 of 7 same-shape siblings elided
     link "Horn of Bestial Cries" [description=Open page url=/i/en/dv41]
-    ... button x2 of 6 same-shape siblings elided
     link "Ice Gloves" [description=Open page url=/i/en/w47]
     link "Horn of Nobility" [description=Open page url=/i/en/cm10]
     button "Add to list: Horn of Nobility" [expanded=false]
@@ -244,6 +244,7 @@ Ice Gloves
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Frostwyrd (Awakened)
 More: Horn of Bestial Cries
 More: Horn of Nobility
@@ -256,7 +257,6 @@ Open card: Horn of Nobility
 Open card: Ice Gloves
 Open card: Static Jar
 Open card: Windblessed Saddle
-Open on start
 Privacy
 RU
 Reroll: Frostwyrd (Awakened)

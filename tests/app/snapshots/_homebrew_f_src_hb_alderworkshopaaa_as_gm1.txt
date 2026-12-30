@@ -4,7 +4,7 @@
 # as: gm1
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew/f_src-hb_alderworkshopaaa?as=gm1&items=12]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew/f_src-hb_alderworkshopaaa?as=gm1&items=12]
   link "К содержимому" [url=/homebrew/f_src-hb_alderworkshopaaa?as=gm1&items=12#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -18,12 +18,10 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
-    heading "Мои предметы" [level=1]
-    navigation "Мои предметы"
+    heading "Хоумбрю" [level=1]
+    navigation "Хоумбрю"
       link "Предметы 12" [url=/homebrew]
         StaticText "Предметы"
         StaticText "12"
@@ -36,7 +34,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Карты правил 1" [url=/homebrew/rules]
         StaticText "Карты правил"
         StaticText "1"
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Новый предмет" [url=/homebrew/new]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
     status ""
@@ -82,9 +80,11 @@ EN
 RU
 daggerheart.com
 Аккаунт: gm1@example.test
+Без источника
 Бросок
 Все
 Выбрать
+Ещё
 ИИ-ассистенты
 Импорт из файла
 Источники 1
@@ -94,10 +94,8 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Мастерская Ольхи
-Мои предметы
 Найти предмет
 Новый предмет
-Открывать при запуске
 Пистоли
 Поиск
 Предмет 001ПредметСгенерированный предмет для замера.
@@ -120,7 +118,7 @@ daggerheart.com
 Хоумбрю
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/f_src-hb_alderworkshopaaa?as=gm1&items=12]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew/f_src-hb_alderworkshopaaa?as=gm1&items=12]
   link "Skip to content" [url=/en/homebrew/f_src-hb_alderworkshopaaa?as=gm1&items=12#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -134,12 +132,10 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/f_src-hb_a
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
-    heading "My items" [level=1]
-    navigation "My items"
+    heading "Homebrew" [level=1]
+    navigation "Homebrew"
       link "Items 12" [url=/en/homebrew]
         StaticText "Items"
         StaticText "12"
@@ -152,7 +148,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/f_src-hb_a
       link "Rule cards 1" [url=/en/homebrew/rules]
         StaticText "Rule cards"
         StaticText "1"
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     link "New item" [url=/en/homebrew/new]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
     status ""
@@ -217,9 +213,9 @@ Items
 Items 12
 Lists
 LootDaggerheart
-My items
+More
 New item
-Open on start
+No source
 Pistols
 Privacy
 RU

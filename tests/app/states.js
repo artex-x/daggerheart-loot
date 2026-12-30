@@ -10085,8 +10085,10 @@ async function ownerRowNotes() {
     ok(
       row.n !== null &&
         row.main !== null &&
-        near(row.n.top, row.main.top) &&
-        near(row.n.height, row.main.height),
+        /* On touch 4 px part the input from each divider. */
+        near(row.n.top + row.n.height / 2, row.main.top + row.main.height / 2) &&
+        row.n.height <= row.main.height + 1 &&
+        row.n.height >= row.main.height - 9,
       where +
         'the position input is not on the main line - ' +
         JSON.stringify([row.n, row.main])
@@ -10253,8 +10255,9 @@ async function textMeasure() {
                 .join('; ') +
               '\n'
           );
-          /* Up to 760 px a roll page and `/search` hide the lead. */
-          if (!got.length && width <= 760) continue;
+          /* Up to 760 px `/search` hides the lead, and a roll page up to 999 px. */
+          if (!got.length && (width <= 760 || (width < 1000 && id.startsWith('#/roll/'))))
+            continue;
           ok(got.length > 0, where + 'no block drawn');
           for (const g of got) {
             ok(

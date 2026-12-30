@@ -4,7 +4,7 @@
 # as: gm1
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew?as=gm1]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew?as=gm1]
   link "К содержимому" [url=/homebrew?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -18,12 +18,10 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
-    heading "Мои предметы" [level=1]
-    navigation "Мои предметы"
+    heading "Хоумбрю" [level=1]
+    navigation "Хоумбрю"
       link "Предметы 7" [url=/homebrew]
         StaticText "Предметы"
         StaticText "7"
@@ -36,7 +34,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Карты правил 2" [url=/homebrew/rules]
         StaticText "Карты правил"
         StaticText "2"
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Новый предмет" [url=/homebrew/new]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
     status ""
@@ -47,7 +45,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     button "Двуствольный пистоль ОСНОВНОЕ ОРУЖИЕ Ранг 2 · Физическое · Искус..." [namelen=178 namehash=af12353b]
     ... button x4 of 8 same-shape siblings elided
     heading "Мастерская Ольхи · Холодное оружие 1" [level=2]
-    heading "Хоумбрю 4" [level=2]
+    heading "Без источника 4" [level=2]
     button "Настой кузнеца РАСХОДНИК Выпейте перед работой у горна: до конца..." [namelen=102 namehash=89c3700d]
     button "Whispering Cap ПРЕДМЕТ EN Once per rest, hear one sentence spoke..." [namelen=83 namehash=7f2993e0]
   contentinfo ""
@@ -71,6 +69,7 @@ daggerheart.com
 Бросок
 Выбрать
 Двуствольный пистольОсновное оружиеРанг 2 · Физическое · Искусно... [namelen=175 namehash=4e79cd09]
+Ещё
 ИИ-ассистенты
 Импорт из файла
 Источники 1
@@ -82,10 +81,8 @@ daggerheart.com
 Кремнёвый пистольОсновное оружиеРанг 1 · Физическое · Искусность... [namelen=154 namehash=0ac80d0b]
 Лоскутный спальникПредметСшит из Первоклассного Спального Мешка ... [namelen=158 namehash=d51dd39e]
 ЛутDaggerheart
-Мои предметы
 Настой кузнецаРасходникВыпейте перед работой у горна: до конца с... [namelen=100 namehash=a6f81fe6]
 Новый предмет
-Открывать при запуске
 Поиск
 Предметы 7
 Списки
@@ -93,9 +90,10 @@ daggerheart.com
 Топор Тлеющих УглейОсновное оружиеУникальноеРанг 2 · Магическое ... [namelen=163 namehash=a5051659]
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
   link "Skip to content" [url=/en/homebrew?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -109,12 +107,10 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
-    heading "My items" [level=1]
-    navigation "My items"
+    heading "Homebrew" [level=1]
+    navigation "Homebrew"
       link "Items 7" [url=/en/homebrew]
         StaticText "Items"
         StaticText "7"
@@ -127,7 +123,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
       link "Rule cards 2" [url=/en/homebrew/rules]
         StaticText "Rule cards"
         StaticText "2"
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     link "New item" [url=/en/homebrew/new]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
     status ""
@@ -138,7 +134,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
     button "Double-Barrelled Pistol PRIMARY WEAPON Tier 2 · Physical · Fines..." [namelen=169 namehash=dffbc8a4]
     ... button x4 of 8 same-shape siblings elided
     heading "Alder Workshop · Blades 1" [level=2]
-    heading "Homebrew 4" [level=2]
+    heading "No source 4" [level=2]
     button "Кольцо с гравировкой ITEM RU Надпись на неизвестном языке. Тёпло..." [namelen=75 namehash=577a9a41]
     button "Настой кузнеца CONSUMABLE RU Выпейте перед работой у горна: до к..." [namelen=106 namehash=5da704eb]
   contentinfo ""
@@ -160,14 +156,14 @@ Double-Barrelled PistolPrimary weaponTier 2 · Physical · Finesse... [namelen=1
 EN
 Ember AxePrimary weaponUniqueTier 2 · Magic · Spellcast · Melee ... [namelen=140 namehash=269142bb]
 Flintlock PistolPrimary weaponTier 1 · Physical · Finesse · Far ... [namelen=134 namehash=89dfaca6]
+Homebrew
 Import from file
 Install as an app
 Items 7
 Lists
 LootDaggerheart
-My items
+More
 New item
-Open on start
 Patchwork BedrollItemSewn from a Premium Bedroll and a Ghostproo... [namelen=134 namehash=9bef99c8]
 Privacy
 RU

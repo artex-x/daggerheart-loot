@@ -4,7 +4,7 @@
 # as: gm3
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew/sets/hb_starsleepsetaaaa?as=gm3]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew/sets/hb_starsleepsetaaaa?as=gm3]
   link "К содержимому" [url=/homebrew/sets/hb_starsleepsetaaaa?as=gm3#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -18,12 +18,10 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
-    heading "Мои предметы" [level=1]
-    navigation "Мои предметы"
+    heading "Хоумбрю" [level=1]
+    navigation "Хоумбрю"
       link "Предметы 39" [url=/homebrew]
         StaticText "Предметы"
         StaticText "39"
@@ -36,7 +34,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Карты правил 0" [url=/homebrew/rules]
         StaticText "Карты правил"
         StaticText "0"
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
     status ""
     button "Новый комплект"
@@ -46,7 +44,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     button "Сон под звёздами" [expanded=true]
     StaticText "2 предмета"
     button "Изменить"
-    button "Удалить"
+    button "Ещё: Сон под звёздами" [expanded=false haspopup=menu]
     StaticText "Два предмета комплекта: вы просыпаетесь отдохнувшим даже на голо..." [namelen=72 namehash=2d752537]
     combobox "Добавить предмет" [expanded=false required=false autocomplete=list haspopup=listbox]
     link "Походный плед" [url=/h/00000000-0000-4000-8000-000000000665]
@@ -74,6 +72,8 @@ daggerheart.com
 Бросок
 Вернуть
 Добавить предмет
+Ещё
+Ещё: Сон под звёздами
 ИИ-ассистенты
 Изменить
 Импорт из файла
@@ -83,10 +83,8 @@ daggerheart.com
 Комплекты 1
 Конфиденциальность
 ЛутDaggerheart
-Мои предметы
 Новый комплект
 Новый предмет
-Открывать при запуске
 Поиск
 Походный плед
 Предметы 39
@@ -96,12 +94,12 @@ daggerheart.com
 Таблицы
 Убрать: Походный плед
 Убрать: Скатка следопыта
-Удалить
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets/hb_starsleepsetaaaa?as=gm3]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew/sets/hb_starsleepsetaaaa?as=gm3]
   link "Skip to content" [url=/en/homebrew/sets/hb_starsleepsetaaaa?as=gm3#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -115,12 +113,10 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets/hb_st
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
-    heading "My items" [level=1]
-    navigation "My items"
+    heading "Homebrew" [level=1]
+    navigation "Homebrew"
       link "Items 39" [url=/en/homebrew]
         StaticText "Items"
         StaticText "39"
@@ -133,7 +129,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets/hb_st
       link "Rule cards 0" [url=/en/homebrew/rules]
         StaticText "Rule cards"
         StaticText "0"
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
     status ""
     button "New set"
@@ -143,7 +139,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets/hb_st
     button "Sleep Under the Stars" [expanded=true]
     StaticText "2 items"
     button "Edit"
-    button "Delete"
+    button "More: Sleep Under the Stars" [expanded=false haspopup=menu]
     StaticText "Two pieces of the set: you wake rested even on bare ground."
     combobox "Add an item" [expanded=false required=false autocomplete=list haspopup=listbox]
     link "Camp Blanket" [url=/en/h/00000000-0000-4000-8000-000000000665]
@@ -168,18 +164,18 @@ API
 Account: gm3@example.test
 Add an item
 Camp Blanket
-Delete
 EN
 Edit
+Homebrew
 Import from file
 Install as an app
 Items 39
 Lists
 LootDaggerheart
-My items
+More
+More: Sleep Under the Stars
 New item
 New set
-Open on start
 Privacy
 RU
 Ranger's Roll

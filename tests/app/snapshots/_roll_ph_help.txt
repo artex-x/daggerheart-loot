@@ -24,11 +24,11 @@ RootWebArea "Pistolheart - Генератор лута Daggerheart" [url=/roll/p
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Pistolheart" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=true]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Бросок выбирает из 45 позиций трёх томов - 18 предметов, 7 расхо..." [namelen=200 namehash=a74b9068]
     StaticText "Шестнадцать видов оружия растут вместе с владельцем: у каждого ч..." [namelen=285 namehash=cebcae7a]
-    ... StaticText x15 of 19 same-shape siblings elided
+    ... StaticText x14 of 18 same-shape siblings elided
     link "Pistolheart Volume 1" [url=https://www.drivethrurpg.com/en/product/547537/pistolheart-volume-1]
     link "Volume 2" [url=https://www.drivethrurpg.com/en/product/564429/pistolheart-volume-2]
     link "Volume 3" [url=https://www.drivethrurpg.com/en/product/578612/pistolheart-volume-3]
@@ -36,7 +36,7 @@ RootWebArea "Pistolheart - Генератор лута Daggerheart" [url=/roll/p
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Короткоствольный Револьвер"
     button "Открыть карточку: Короткоствольный Револьвер"
@@ -72,6 +72,7 @@ daggerheart.com
 В список: Короткоствольный Револьвер
 Войти
 Вся база
+Ещё
 Ещё: Короткоствольный Револьвер
 ИИ-ассистенты
 К содержимому
@@ -81,7 +82,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывать при запуске
 Открыть карточку: Короткоствольный Револьвер
 Поделиться: Короткоствольный Револьвер
 Поиск
@@ -113,11 +113,11 @@ RootWebArea "Pistolheart - Daggerheart Loot Generator" [url=/en/roll/pistolheart
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Pistolheart" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=true]
+    button "More" [expanded=false haspopup=menu]
     StaticText "A roll picks from 45 entries over three volumes - 18 items, 7 co..." [namelen=196 namehash=ec0481ff]
     StaticText "Sixteen weapons grow with their bearer: each has four versions -..." [namelen=286 namehash=bdc5e4e2]
-    ... StaticText x15 of 19 same-shape siblings elided
+    ... StaticText x14 of 18 same-shape siblings elided
     link "Pistolheart Volume 1" [url=https://www.drivethrurpg.com/en/product/547537/pistolheart-volume-1]
     link "Volume 2" [url=https://www.drivethrurpg.com/en/product/564429/pistolheart-volume-2]
     link "Volume 3" [url=https://www.drivethrurpg.com/en/product/578612/pistolheart-volume-3]
@@ -125,7 +125,7 @@ RootWebArea "Pistolheart - Daggerheart Loot Generator" [url=/en/roll/pistolheart
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Snubnose Revolver"
     button "Open card: Snubnose Revolver"
@@ -155,11 +155,11 @@ EN
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Snubnose Revolver
 One higher
 One lower
 Open card: Snubnose Revolver
-Open on start
 Pistolheart
 Pistolheart Volume 1
 Privacy

@@ -20,6 +20,7 @@ RootWebArea "(2) Обычные правила - Генератор лута Dag
       link "Списки , новых запросов: 2" [url=/lists]
         StaticText "Списки"
         StaticText ", новых запросов: 2"
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Бросок" [level=1]
     navigation "Режим броска"
@@ -27,7 +28,6 @@ RootWebArea "(2) Обычные правила - Генератор лута Dag
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Дополнения" [haspopup=dialog]
-    button "Открывается при запуске" [pressed=true]
     button "Где какая редкость" [expanded=false]
     StaticText "Бросок по таблицам Core и дополнения Hope & Fear."
     StaticText "БРОСИТЬ"
@@ -44,16 +44,16 @@ RootWebArea "(2) Обычные правила - Генератор лута Dag
     button "Hope & Fear" [pressed=true]
     button "Предметы" [pressed=true]
     button "Расходники" [pressed=true]
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     button "Скопировать все варианты"
     status ""
       StaticText "Первоклассный Спальный Мешок, Зелье Быстрого Шага, Шипы, Оберега..." [namelen=74 namehash=92c425c9]
     ... button x6 of 10 same-shape siblings elided
     link "Первоклассный Спальный Мешок" [description=Открыть страницу url=/i/ci1]
-    button "В список: Первоклассный Спальный Мешок" [expanded=false]
+    button "В список: Первоклассный Спальный Мешок, уже в списке" [expanded=false]
     button "Ещё: Первоклассный Спальный Мешок" [expanded=false haspopup=menu]
     link "Зелье Быстрого Шага" [description=Открыть страницу url=/i/cc1]
-    button "В список: Зелье Быстрого Шага" [expanded=false]
+    button "В список: Зелье Быстрого Шага, уже в списке" [expanded=false]
     button "Ещё: Зелье Быстрого Шага" [expanded=false haspopup=menu]
     link "Шипы" [description=Открыть страницу url=/i/hi1]
     button "В список: Шипы" [expanded=false]
@@ -93,9 +93,9 @@ daggerheart.com
 Аккаунт: gm1@example.test
 Альтернативные таблицы
 Бросок
-В список: Зелье Быстрого Шага
+В список: Зелье Быстрого Шага, уже в списке
 В список: Оберегающая Свеча
-В список: Первоклассный Спальный Мешок
+В список: Первоклассный Спальный Мешок, уже в списке
 В список: Шипы
 Вся база
 Дополнения
@@ -112,7 +112,6 @@ daggerheart.com
 На единицу меньше
 Оберегающая Свеча
 Обычные правила
-Открывается при запуске
 Открыть
 Открыть карточку: Зелье Быстрого Шага
 Открыть карточку: Оберегающая Свеча
@@ -132,6 +131,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 Шипы
 
 ## en :: tree
@@ -151,6 +151,7 @@ RootWebArea "(2) Standard rules - Daggerheart Loot Generator" [url=/en/roll/std?
       link "Lists , new requests: 2" [url=/en/lists]
         StaticText "Lists"
         StaticText ", new requests: 2"
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Roll" [level=1]
     navigation "Roll mode"
@@ -158,7 +159,6 @@ RootWebArea "(2) Standard rules - Daggerheart Loot Generator" [url=/en/roll/std?
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Supplements" [haspopup=dialog]
-    button "Opens on start" [pressed=true]
     button "Where each rarity is" [expanded=false]
     StaticText "A roll over the Core and Hope & Fear tables."
     StaticText "ROLL"
@@ -175,16 +175,16 @@ RootWebArea "(2) Standard rules - Daggerheart Loot Generator" [url=/en/roll/std?
     button "Hope & Fear" [pressed=true]
     button "Items" [pressed=true]
     button "Consumables" [pressed=true]
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     button "Copy every option"
     status ""
       StaticText "Premium Bedroll, Stride Potion, Caltrops, Warding Candle"
     ... button x6 of 10 same-shape siblings elided
     link "Premium Bedroll" [description=Open page url=/i/en/ci1]
-    button "Add to list: Premium Bedroll" [expanded=false]
+    button "Add to list: Premium Bedroll, already in a list" [expanded=false]
     button "More: Premium Bedroll" [expanded=false haspopup=menu]
     link "Stride Potion" [description=Open page url=/i/en/cc1]
-    button "Add to list: Stride Potion" [expanded=false]
+    button "Add to list: Stride Potion, already in a list" [expanded=false]
     button "More: Stride Potion" [expanded=false haspopup=menu]
     link "Caltrops" [description=Open page url=/i/en/hi1]
     button "Add to list: Caltrops" [expanded=false]
@@ -219,8 +219,8 @@ AI assistants
 API
 Account: gm1@example.test
 Add to list: Caltrops
-Add to list: Premium Bedroll
-Add to list: Stride Potion
+Add to list: Premium Bedroll, already in a list
+Add to list: Stride Potion, already in a list
 Add to list: Warding Candle
 Alternate tables
 Caltrops
@@ -228,6 +228,7 @@ Consumables
 Copy every option
 Core
 EN
+Homebrew
 Hope & Fear
 Install as an app
 Items
@@ -244,7 +245,6 @@ Open card: Caltrops
 Open card: Premium Bedroll
 Open card: Stride Potion
 Open card: Warding Candle
-Opens on start
 Premium Bedroll
 Privacy
 RU
