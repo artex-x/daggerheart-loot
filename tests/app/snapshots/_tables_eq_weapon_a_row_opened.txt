@@ -5,8 +5,8 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/eq_weapon]
   dialog "Палаш" [modal=true]
-    button "Предыдущий предмет" [description=Предыдущий предмет disabled=true]
-    button "Следующий предмет" [description=Следующий предмет]
+    button "Предыдущий предмет" [disabled=true]
+    button "Следующий предмет"
     button "Закрыть" [focused=true]
     link "Открыть страницу" [url=/i/q1]
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
@@ -21,6 +21,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "В список" [expanded=false]
     button "Поделиться"
     button "Ещё" [expanded=false haspopup=menu]
+    status ""
     status ""
 
 ## ru :: controls
@@ -592,8 +593,8 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
   dialog "Broadsword" [modal=true]
-    button "Previous item" [description=Previous item disabled=true]
-    button "Next item" [description=Next item]
+    button "Previous item" [disabled=true]
+    button "Next item"
     button "Close" [focused=true]
     link "Open page" [url=/i/en/q1]
     StaticText "PRIMARY WEAPON"
@@ -608,6 +609,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     button "Add to list" [expanded=false]
     button "Share"
     button "More" [expanded=false haspopup=menu]
+    status ""
     status ""
 
 ## en :: controls

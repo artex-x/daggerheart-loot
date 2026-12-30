@@ -5,8 +5,8 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables]
   dialog "Кольцо Тишины" [modal=true]
-    button "Предыдущий предмет" [description=Предыдущий предмет]
-    button "Следующий предмет" [description=Следующий предмет]
+    button "Предыдущий предмет"
+    button "Следующий предмет"
     button "Закрыть"
     link "Открыть страницу" [url=/i/ci28]
     StaticText "28"
@@ -25,6 +25,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       menuitem "Скопировать изображение"
       menuitem "Скопировать ссылку"
       menuitem "Сохранить себе" [description=Сначала вход в аккаунт]
+    status ""
     status ""
 
 ## ru :: controls
@@ -135,8 +136,8 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
   dialog "Ring of Silence" [modal=true]
-    button "Previous item" [description=Previous item]
-    button "Next item" [description=Next item]
+    button "Previous item"
+    button "Next item"
     button "Close"
     link "Open page" [url=/i/en/ci28]
     StaticText "28"
@@ -155,6 +156,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
       menuitem "Copy image"
       menuitem "Copy link"
       menuitem "Save to Homebrew" [description=Signs you in first]
+    status ""
     status ""
 
 ## en :: controls

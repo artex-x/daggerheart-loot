@@ -41,13 +41,12 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     status ""
     status ""
     searchbox "Поиск по названию или описанию..."
-    button "Фильтры" [expanded=false]
+    ... button x8 of 12 same-shape siblings elided
     button "Выбрать"
     spinbutton "Позиция в списке: Первоклассный Спальный Мешок" [value=1 valuetext=1 required=false valuemin=1 valuemax=10]
     button "Первоклассный Спальный Мешок" [description=ПРЕДМЕТ]
     spinbutton "Кол-во: Первоклассный Спальный Мешок" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Первоклассный Спальный Мешок" [value=150 valuetext=150 required=false valuemin=0 valuemax=99999]
-    button "Заметка" [description=Заметка expanded=false]
     button "Ещё: Первоклассный Спальный Мешок" [description=Ещё expanded=false haspopup=menu]
     spinbutton "Позиция в списке: Палаш" [value=2 valuetext=2 required=false valuemin=1 valuemax=10]
     button "Палаш" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Физическое · Проворность · Вплотную · d8 физ · Одноручное]
@@ -60,7 +59,6 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     spinbutton "Кол-во: Стеганый Доспех" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Стеганый Доспех" [valuetext= required=false valuemin=0 valuemax=99999]
     ... button x6 of 10 same-shape siblings elided
-    ... button x6 of 10 same-shape siblings elided
     spinbutton "Позиция в списке: Зелье Быстрого Шага" [value=4 valuetext=4 required=false valuemin=1 valuemax=10]
     button "Зелье Быстрого Шага" [description=РАСХОДНИК]
     spinbutton "Кол-во: Зелье Быстрого Шага" [value=5 valuetext=5 required=false valuemin=1 valuemax=99]
@@ -69,6 +67,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     button "Колода Сумерек" [description=ПРЕДМЕТ АРТЕФАКТ VAULT OF AGES]
     ... spinbutton x4 of 8 same-shape siblings elided
     ... spinbutton x2 of 6 same-shape siblings elided
+    button "Заметка, заполнена" [description=Заметка expanded=false]
     StaticText "ТОЛЬКО ДЛЯ МАСТЕРА"
     StaticText "Проклят."
     spinbutton "Позиция в списке: Скипетр" [value=6 valuetext=6 required=false valuemin=1 valuemax=10]
@@ -83,13 +82,12 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     button "Брошюра по Истории Искусства" [description=ПРЕДМЕТ DREAD GM TOOLBOX]
     spinbutton "Кол-во: Брошюра по Истории Искусства" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Брошюра по Истории Искусства" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Заметка" [description=Заметка expanded=false]
     button "Ещё: Брошюра по Истории Искусства" [description=Ещё expanded=false haspopup=menu]
     spinbutton "Позиция в списке: Топор Тлеющих Углей" [value=10 valuetext=10 required=false valuemin=1 valuemax=10]
     button "Топор Тлеющих Углей" [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ МАСТЕРСКАЯ ОЛЬХИ (HB) Ранг 2 · Магическое · Характеристика Заклинателя · Вплотную · d10+2 маг · Двуручное]
     spinbutton "Кол-во: Топор Тлеющих Углей" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Топор Тлеющих Углей" [value=800 valuetext=800 required=false valuemin=0 valuemax=99999]
-    button "Заметка" [description=Заметка expanded=false]
+    button "Заметка" [expanded=false]
     button "Ещё: Топор Тлеющих Углей" [description=Ещё expanded=false haspopup=menu]
     button "Добавить свой предмет" [expanded=false]
     status ""
@@ -228,13 +226,12 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
     status ""
     status ""
     searchbox "Search by name or description..."
-    button "Filters" [expanded=false]
+    ... button x8 of 12 same-shape siblings elided
     button "Select"
     spinbutton "Position in the list: Premium Bedroll" [value=1 valuetext=1 required=false valuemin=1 valuemax=10]
     button "Premium Bedroll" [description=ITEM]
     spinbutton "Qty: Premium Bedroll" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
     spinbutton "Price: Premium Bedroll" [value=150 valuetext=150 required=false valuemin=0 valuemax=99999]
-    button "Note" [description=Note expanded=false]
     button "More: Premium Bedroll" [description=More expanded=false haspopup=menu]
     spinbutton "Position in the list: Broadsword" [value=2 valuetext=2 required=false valuemin=1 valuemax=10]
     button "Broadsword" [description=PRIMARY WEAPON Tier 1 · Physical · Agility · Melee · d8 phy · One-Handed]
@@ -247,7 +244,6 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
     spinbutton "Qty: Gambeson Armor" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Price: Gambeson Armor" [valuetext= required=false valuemin=0 valuemax=99999]
     ... button x6 of 10 same-shape siblings elided
-    ... button x6 of 10 same-shape siblings elided
     spinbutton "Position in the list: Stride Potion" [value=4 valuetext=4 required=false valuemin=1 valuemax=10]
     button "Stride Potion" [description=CONSUMABLE]
     spinbutton "Qty: Stride Potion" [value=5 valuetext=5 required=false valuemin=1 valuemax=99]
@@ -256,6 +252,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
     button "Twilight Deck" [description=ITEM ARTIFACT VAULT OF AGES]
     ... spinbutton x4 of 8 same-shape siblings elided
     ... spinbutton x2 of 6 same-shape siblings elided
+    button "Note, filled" [description=Note expanded=false]
     StaticText "GM ONLY"
     StaticText "Проклят."
     spinbutton "Position in the list: Scepter" [value=6 valuetext=6 required=false valuemin=1 valuemax=10]
@@ -270,13 +267,12 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
     button "Art History Booklet" [description=ITEM DREAD GM TOOLBOX]
     spinbutton "Qty: Art History Booklet" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Price: Art History Booklet" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Note" [description=Note expanded=false]
     button "More: Art History Booklet" [description=More expanded=false haspopup=menu]
     spinbutton "Position in the list: Ember Axe" [value=10 valuetext=10 required=false valuemin=1 valuemax=10]
     button "Ember Axe" [description=PRIMARY WEAPON UNIQUE ALDER WORKSHOP (HB) Tier 2 · Magic · Spellcast · Melee · d10+2 mag · Two-Handed]
     spinbutton "Qty: Ember Axe" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Price: Ember Axe" [value=800 valuetext=800 required=false valuemin=0 valuemax=99999]
-    button "Note" [description=Note expanded=false]
+    button "Note" [expanded=false]
     button "More: Ember Axe" [description=More expanded=false haspopup=menu]
     button "Add your own item" [expanded=false]
     status ""

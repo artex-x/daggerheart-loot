@@ -29,7 +29,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "Бросить по списку" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     button "Выбрать"
-    button "Изменить" [expanded=false]
+    ... button x6 of 10 same-shape siblings elided
     button "Горстями и мешками" [pressed=true]
     button "Монетами" [pressed=false]
     status ""
@@ -37,7 +37,6 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "Первоклассный Спальный Мешок" [description=ПРЕДМЕТ]
     spinbutton "Кол-во: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Заметка" [description=Заметка expanded=false]
     button "Ещё: Первоклассный Спальный Мешок" [description=Ещё expanded=false haspopup=menu]
     spinbutton "Позиция в списке: Пронзительная Свирель" [value=2 valuetext=2 required=false valuemin=1 valuemax=7]
     button "Пронзительная Свирель" [description=ПРЕДМЕТ]
@@ -52,7 +51,6 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     spinbutton "Кол-во: Заряжающий Колчан" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Заряжающий Колчан" [valuetext= required=false valuemin=0 valuemax=99999]
     ... button x3 of 7 same-shape siblings elided
-    ... button x3 of 7 same-shape siblings elided
     spinbutton "Позиция в списке: Факел Алистера" [value=4 valuetext=4 required=false valuemin=1 valuemax=7]
     ... spinbutton x2 of 6 same-shape siblings elided
     ... spinbutton x2 of 6 same-shape siblings elided
@@ -61,13 +59,12 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "Наручники" [description=ПРЕДМЕТ]
     spinbutton "Кол-во: Наручники" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Наручники" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Заметка" [description=Заметка expanded=false]
     button "Ещё: Наручники" [description=Ещё expanded=false haspopup=menu]
     spinbutton "Позиция в списке: Мистический Плащ" [value=7 valuetext=7 required=false valuemin=1 valuemax=7]
     button "Мистический Плащ" [description=ПРЕДМЕТ]
     spinbutton "Кол-во: Мистический Плащ" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Мистический Плащ" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Заметка" [description=Заметка expanded=false]
+    button "Заметка" [expanded=false]
     button "Ещё: Мистический Плащ" [description=Ещё expanded=false haspopup=menu]
     button "Добавить свой предмет" [expanded=false]
     status ""
@@ -173,7 +170,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "Roll on this list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     button "Select"
-    button "Edit" [expanded=false]
+    ... button x6 of 10 same-shape siblings elided
     button "Handfuls and bags" [pressed=true]
     button "In coins" [pressed=false]
     status ""
@@ -181,7 +178,6 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "Premium Bedroll" [description=ITEM]
     spinbutton "Qty: Premium Bedroll" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Price: Premium Bedroll" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Note" [description=Note expanded=false]
     button "More: Premium Bedroll" [description=More expanded=false haspopup=menu]
     spinbutton "Position in the list: Piper Whistle" [value=2 valuetext=2 required=false valuemin=1 valuemax=7]
     button "Piper Whistle" [description=ITEM]
@@ -196,7 +192,6 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     spinbutton "Qty: Charging Quiver" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Price: Charging Quiver" [valuetext= required=false valuemin=0 valuemax=99999]
     ... button x3 of 7 same-shape siblings elided
-    ... button x3 of 7 same-shape siblings elided
     spinbutton "Position in the list: Alistair's Torch" [value=4 valuetext=4 required=false valuemin=1 valuemax=7]
     ... spinbutton x2 of 6 same-shape siblings elided
     ... spinbutton x2 of 6 same-shape siblings elided
@@ -205,13 +200,12 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "Manacles" [description=ITEM]
     spinbutton "Qty: Manacles" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Price: Manacles" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Note" [description=Note expanded=false]
     button "More: Manacles" [description=More expanded=false haspopup=menu]
     spinbutton "Position in the list: Arcane Cloak" [value=7 valuetext=7 required=false valuemin=1 valuemax=7]
     button "Arcane Cloak" [description=ITEM]
     spinbutton "Qty: Arcane Cloak" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Price: Arcane Cloak" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Note" [description=Note expanded=false]
+    button "Note" [expanded=false]
     button "More: Arcane Cloak" [description=More expanded=false haspopup=menu]
     button "Add your own item" [expanded=false]
     status ""

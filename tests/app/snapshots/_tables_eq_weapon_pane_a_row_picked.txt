@@ -58,8 +58,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Уникальные" [pressed=false]
     complementary "Карточка"
       StaticText "1 из 531"
-      button "Предыдущий предмет" [description=Предыдущий предмет disabled=true]
-      button "Следующий предмет" [description=Следующий предмет focused=true]
+      button "Предыдущий предмет" [disabled=true]
+      button "Следующий предмет" [focused=true]
       link "Открыть страницу" [url=/i/q1]
       StaticText "ОСНОВНОЕ ОРУЖИЕ"
       ... StaticText x13 of 17 same-shape siblings elided
@@ -756,8 +756,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
       button "Unique" [pressed=false]
     complementary "Card"
       StaticText "1 of 531"
-      button "Previous item" [description=Previous item disabled=true]
-      button "Next item" [description=Next item focused=true]
+      button "Previous item" [disabled=true]
+      button "Next item" [focused=true]
       link "Open page" [url=/i/en/q1]
       StaticText "PRIMARY WEAPON"
       ... StaticText x13 of 17 same-shape siblings elided

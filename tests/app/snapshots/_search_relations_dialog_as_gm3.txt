@@ -6,8 +6,8 @@
 ## ru :: tree
 RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?as=gm3]
   dialog "Первоклассный Спальный Мешок" [modal=true]
-    button "Предыдущий предмет" [description=Предыдущий предмет disabled=true]
-    button "Следующий предмет" [description=Следующий предмет]
+    button "Предыдущий предмет" [disabled=true]
+    button "Следующий предмет"
     button "Закрыть" [focused=true]
     link "Открыть страницу" [url=/i/ci1]
     StaticText "1"
@@ -24,6 +24,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?
     button "Поделиться"
     button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     button "Ещё" [expanded=false haspopup=menu]
+    status ""
     status ""
 
 ## ru :: controls
@@ -83,8 +84,8 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm3]
   dialog "Premium Bedroll" [modal=true]
-    button "Previous item" [description=Previous item disabled=true]
-    button "Next item" [description=Next item]
+    button "Previous item" [disabled=true]
+    button "Next item"
     button "Close" [focused=true]
     link "Open page" [url=/i/en/ci1]
     StaticText "1"
@@ -101,6 +102,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm3]
     button "Share"
     button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     button "More" [expanded=false haspopup=menu]
+    status ""
     status ""
 
 ## en :: controls

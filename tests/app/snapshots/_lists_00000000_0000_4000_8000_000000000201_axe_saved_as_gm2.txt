@@ -29,7 +29,7 @@ RootWebArea "Список второго ГМа - Генератор лута Da
     button "Бросить по списку" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
     button "Выбрать"
-    button "Заметки" [expanded=false]
+    ... button x2 of 6 same-shape siblings elided
     region "Новое в списке (2)"
       heading "Новое в списке (2)" [level=2]
       button "Открыть" [expanded=false]
@@ -38,13 +38,12 @@ RootWebArea "Список второго ГМа - Генератор лута Da
     button "Скипетр" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Магическое · Влияние · Далеко · d6 маг · Двуручное]
     spinbutton "Кол-во: Скипетр" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Скипетр" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Заметка" [description=Заметка expanded=false]
     button "Ещё: Скипетр" [description=Ещё expanded=false haspopup=menu]
     spinbutton "Позиция в списке: Топор Тлеющих Углей" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
     button "Топор Тлеющих Углей" [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ ХОУМБРЮ Ранг 2 · Магическое · Характеристика Заклинателя · Вплотную · d10+2 маг · Двуручное]
     spinbutton "Кол-во: Топор Тлеющих Углей" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Топор Тлеющих Углей" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Заметка" [description=Заметка expanded=false]
+    button "Заметка" [expanded=false]
     button "Ещё: Топор Тлеющих Углей" [description=Ещё expanded=false haspopup=menu]
     button "Добавить свой предмет" [expanded=false]
     status ""
@@ -126,7 +125,7 @@ RootWebArea "Список второго ГМа - Daggerheart Loot Generator" [u
     button "Roll on this list" [expanded=false]
     button "More" [expanded=false haspopup=menu]
     button "Select"
-    button "Notes" [expanded=false]
+    ... button x2 of 6 same-shape siblings elided
     region "New in this list (2)"
       heading "New in this list (2)" [level=2]
       button "Open" [expanded=false]
@@ -135,13 +134,12 @@ RootWebArea "Список второго ГМа - Daggerheart Loot Generator" [u
     button "Scepter" [description=PRIMARY WEAPON Tier 1 · Magic · Presence · Far · d6 mag · Two-Handed]
     spinbutton "Qty: Scepter" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Price: Scepter" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Note" [description=Note expanded=false]
     button "More: Scepter" [description=More expanded=false haspopup=menu]
     spinbutton "Position in the list: Ember Axe" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
     button "Ember Axe" [description=PRIMARY WEAPON UNIQUE HOMEBREW Tier 2 · Magic · Spellcast · Melee · d10+2 mag · Two-Handed]
     spinbutton "Qty: Ember Axe" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Price: Ember Axe" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Note" [description=Note expanded=false]
+    button "Note" [expanded=false]
     button "More: Ember Axe" [description=More expanded=false haspopup=menu]
     button "Add your own item" [expanded=false]
     status ""
