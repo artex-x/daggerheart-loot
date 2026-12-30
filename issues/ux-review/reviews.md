@@ -20,8 +20,8 @@ Reports: `reviews/<batch>.md`.
 | B2-b1 keyboard focus under the dock in the record dialog | blocker | local | fixed B2 (1af668a9) |
 | B2-r1 signed-out RU lead on `/lists` wraps; case 111 no longer sees it | risk | local | fixed B2 |
 | B2-r2 two sign-in prompts open in one dock | risk | local | fixed B2 |
-| B2-r3 configured budget has 1.9 kB left for B3 | risk | deferred-scope | open (B3 refresh) |
-| B2-r4 dock in short windows wider than 760 px | risk | deferred-scope | open (B3 refresh) |
+| B2-r3 configured budget has 1.9 kB left for B3 | risk | deferred-scope | placed (B3 step 4) |
+| B2-r4 dock in short windows wider than 760 px | risk | deferred-scope | placed (B3 step 3) |
 | B2-n1..n4 local nits of the report | nit | local | fixed B2 |
 
 B1: no second review look (one remediation cycle, orchestrator's default).
