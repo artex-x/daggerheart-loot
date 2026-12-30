@@ -865,6 +865,44 @@ const GB: Record<Lang, Help> = {
   }
 };
 
+const BW_BOOK: HelpLink = {
+  href: 'https://heartofdaggers.com/products/bog-witch/',
+  label: 'Bog Witch'
+};
+
+const BW: Record<Lang, Help> = {
+  ru: {
+    button: 'Об этой книге',
+    paragraphs: [
+      p(
+        'Бросок выбирает из 25 позиций книги - 23 расходника и 2 единицы оружия: 1-20 - её таблица зелий с напечатанными номерами, 21-25 - ещё пять находок из книги. Кнопка выбирает позицию случайно.'
+      ),
+      p(
+        'Оружие - с рангом и характеристиками из книги; оно есть и в таблице оружия - там его отбирает фильтр «Источник».'
+      ),
+      p(
+        'Состояния, которые вводят зелья, описаны прямо в их тексте, поэтому карточек правил у книги нет.'
+      ),
+      { parts: ['Источник: ', BW_BOOK, ' (Rise Press).'] }
+    ]
+  },
+  en: {
+    button: 'About this book',
+    paragraphs: [
+      p(
+        "A roll picks from the book's 25 entries - 23 consumables and 2 weapons: 1-20 are its potion table with the printed numbers, 21-25 are five more finds from the book. The button picks an entry at random."
+      ),
+      p(
+        'The weapons keep their printed tier and stats, and they are in the weapon table too - the "Source" filter picks them out there.'
+      ),
+      p(
+        'The conditions the potions bring are defined in their own text, so the book has no rule cards.'
+      ),
+      { parts: ['Source: ', BW_BOOK, ' (Rise Press).'] }
+    ]
+  }
+};
+
 const HELP: Record<string, Record<Lang, Help>> = {
   std: STD,
   alt: ALT,
@@ -882,6 +920,7 @@ const HELP: Record<string, Record<Lang, Help>> = {
   ff: FF,
   mt: MT,
   gb: GB,
+  bw: BW,
   tables: TABLES
 };
 

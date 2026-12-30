@@ -40,6 +40,7 @@ describe('the table groups', () => {
       'ff',
       'mt',
       'gb',
+      'bw',
       'hb'
     ]);
   });
@@ -78,7 +79,7 @@ describe('the tables page groups', () => {
     expect([...all].sort()).toEqual([...TABLE_IDS].sort());
   });
 
-  it('put the fourteen supplement books under one chip, between the alternate tables and equipment', () => {
+  it('put the fifteen supplement books under one chip, between the alternate tables and equipment', () => {
     expect(TABLE_NAV.map((g) => g.id)).toEqual([
       'core',
       'hnf',
@@ -105,7 +106,8 @@ describe('the tables page groups', () => {
       'fa',
       'ff',
       'mt',
-      'gb'
+      'gb',
+      'bw'
     ]);
   });
 

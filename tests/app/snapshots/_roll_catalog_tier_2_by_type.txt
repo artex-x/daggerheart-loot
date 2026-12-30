@@ -30,7 +30,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "Любые" [pressed=false]
     button "По типам" [pressed=true]
     StaticText "Основное оружие"
-    ... StaticText x50 of 54 same-shape siblings elided
+    ... StaticText x54 of 58 same-shape siblings elided
     button "Основное оружие: На единицу меньше"
     textbox "Основное оружие" [value=1 multiline=false readonly=false required=false]
     ... button x19 of 23 same-shape siblings elided
@@ -42,13 +42,13 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "2" [pressed=true]
     button "Артефакты" [pressed=false]
     button "Проклятые предметы" [pressed=false]
-    button "Источник все 16 книг, без сеттингов" [expanded=false]
+    button "Источник все 17 книг, без сеттингов" [expanded=false]
     heading "Бросок: 5 предметов" [level=2]
     status ""
-      StaticText "Драконий Клык, Улучшенный Мешочек с Песком, Одеяние Посланника, ..." [namelen=102 namehash=f01e6e35]
-    link "Драконий Клык" [description=Открыть страницу url=/i/dve14]
-    button "В список: Драконий Клык" [expanded=false]
-    button "Ещё: Драконий Клык" [expanded=false haspopup=menu]
+      StaticText "Шип Дриады, Улучшенный Мешочек с Песком, Одеяние Посланника, Сед..." [namelen=95 namehash=f04049be]
+    link "Шип Дриады" [description=Открыть страницу url=/i/dve15]
+    button "В список: Шип Дриады" [expanded=false]
+    button "Ещё: Шип Дриады" [expanded=false haspopup=menu]
     link "Улучшенный Мешочек с Песком" [description=Открыть страницу url=/i/ph62]
     ... button x2 of 6 same-shape siblings elided
     button "Ещё: Улучшенный Мешочек с Песком" [expanded=false haspopup=menu]
@@ -57,13 +57,13 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     link "Седло Укротителя" [description=Открыть страницу url=/i/cm75]
     button "В список: Седло Укротителя" [expanded=false]
     button "Ещё: Седло Укротителя" [expanded=false haspopup=menu]
-    button "Открыть карточку: Оберег Мореплавателя"
-    StaticText "WONDROUS ENVIRONMENTS"
-    link "Оберег Мореплавателя" [description=Открыть страницу url=/i/w78]
-    StaticText "Этот символ переносится на корпус лодки при прикосновении к её б..." [namelen=156 namehash=77bf97d6]
-    button "Перебросить: Оберег Мореплавателя"
-    button "В список: Оберег Мореплавателя" [expanded=false]
-    button "Ещё: Оберег Мореплавателя" [expanded=false haspopup=menu]
+    button "Открыть карточку: Сумеречное Зелье"
+    link "Сумеречное Зелье" [description=Открыть страницу url=/i/w104]
+    StaticText "потратить Надежду"
+    StaticText ", чтобы погасить немагический или магический источник света в пр..." [namelen=89 namehash=12426e97]
+    button "Перебросить: Сумеречное Зелье"
+    button "В список: Сумеречное Зелье" [expanded=false]
+    button "Ещё: Сумеречное Зелье" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -90,11 +90,11 @@ daggerheart.com
 Броня: На единицу меньше
 Бросить
 Бросок
-В список: Драконий Клык
-В список: Оберег Мореплавателя
 В список: Одеяние Посланника
 В список: Седло Укротителя
+В список: Сумеречное Зелье
 В список: Улучшенный Мешочек с Песком
+В список: Шип Дриады
 Войти
 Все
 Все в список
@@ -103,35 +103,33 @@ daggerheart.com
 Вторичное оружие: На единицу больше
 Вторичное оружие: На единицу меньше
 Дополнения
-Драконий Клык
-Ещё: Драконий Клык
-Ещё: Оберег Мореплавателя
 Ещё: Одеяние Посланника
 Ещё: Седло Укротителя
+Ещё: Сумеречное Зелье
 Ещё: Улучшенный Мешочек с Песком
+Ещё: Шип Дриады
 ИИ-ассистенты
-Источниквсе 16 книг, без сеттингов
+Источниквсе 17 книг, без сеттингов
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
 Любые
-Оберег Мореплавателя
 Обычные правила
 Одеяние Посланника
 Основное оружие
 Основное оружие: На единицу больше
 Основное оружие: На единицу меньше
 Открывать при запуске
-Открыть карточку: Драконий Клык
-Открыть карточку: Оберег Мореплавателя
 Открыть карточку: Одеяние Посланника
 Открыть карточку: Седло Укротителя
+Открыть карточку: Сумеречное Зелье
 Открыть карточку: Улучшенный Мешочек с Песком
-Перебросить: Драконий Клык
-Перебросить: Оберег Мореплавателя
+Открыть карточку: Шип Дриады
 Перебросить: Одеяние Посланника
 Перебросить: Седло Укротителя
+Перебросить: Сумеречное Зелье
 Перебросить: Улучшенный Мешочек с Песком
+Перебросить: Шип Дриады
 По типам
 Поиск
 Предметы
@@ -144,10 +142,12 @@ daggerheart.com
 Седло Укротителя
 Скопировать все
 Списки
+Сумеречное Зелье
 Таблицы
 Улучшенный Мешочек с Песком
 Условия использования
 Установить как приложение
+Шип Дриады
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
@@ -177,7 +177,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "Any" [pressed=false]
     button "By type" [pressed=true]
     StaticText "Primary weapon"
-    ... StaticText x50 of 54 same-shape siblings elided
+    ... StaticText x54 of 58 same-shape siblings elided
     button "Primary weapon: One lower"
     textbox "Primary weapon" [value=1 multiline=false readonly=false required=false]
     ... button x19 of 23 same-shape siblings elided
@@ -189,13 +189,13 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "2" [pressed=true]
     button "Artifacts" [pressed=false]
     button "Cursed objects" [pressed=false]
-    button "Source all 16 books, no frames" [expanded=false]
+    button "Source all 17 books, no frames" [expanded=false]
     heading "Roll: 5 items" [level=2]
     status ""
-      StaticText "Draketooth, Improved Sand Pouch, Envoy's Attire, Waytamer Saddle..." [namelen=81 namehash=57fd48a3]
-    link "Draketooth" [description=Open page url=/i/en/dve14]
-    button "Add to list: Draketooth" [expanded=false]
-    button "More: Draketooth" [expanded=false haspopup=menu]
+      StaticText "Dryad's Thorn, Improved Sand Pouch, Envoy's Attire, Waytamer Sad..." [namelen=82 namehash=5f2df43e]
+    link "Dryad's Thorn" [description=Open page url=/i/en/dve15]
+    button "Add to list: Dryad's Thorn" [expanded=false]
+    button "More: Dryad's Thorn" [expanded=false haspopup=menu]
     link "Improved Sand Pouch" [description=Open page url=/i/en/ph62]
     ... button x2 of 6 same-shape siblings elided
     button "More: Improved Sand Pouch" [expanded=false haspopup=menu]
@@ -204,13 +204,13 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     link "Waytamer Saddle" [description=Open page url=/i/en/cm75]
     button "Add to list: Waytamer Saddle" [expanded=false]
     button "More: Waytamer Saddle" [expanded=false haspopup=menu]
-    button "Open card: Seaworthy Charm"
-    StaticText "WONDROUS ENVIRONMENTS"
-    link "Seaworthy Charm" [description=Open page url=/i/en/w78]
-    StaticText "This symbol will transfer itself onto the body of a boat when pr..." [namelen=163 namehash=320db1d3]
-    button "Reroll: Seaworthy Charm"
-    button "Add to list: Seaworthy Charm" [expanded=false]
-    button "More: Seaworthy Charm" [expanded=false haspopup=menu]
+    button "Open card: Umbral Potion"
+    link "Umbral Potion" [description=Open page url=/i/en/w104]
+    StaticText "spend a Hope"
+    StaticText " to snuff out a nonmagical or magical light within Far range."
+    button "Reroll: Umbral Potion"
+    button "Add to list: Umbral Potion" [expanded=false]
+    button "More: Umbral Potion" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -228,10 +228,10 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
 4
 AI assistants
 API
-Add to list: Draketooth
+Add to list: Dryad's Thorn
 Add to list: Envoy's Attire
 Add to list: Improved Sand Pouch
-Add to list: Seaworthy Charm
+Add to list: Umbral Potion
 Add to list: Waytamer Saddle
 All
 All to a list
@@ -247,7 +247,7 @@ Consumables: One higher
 Consumables: One lower
 Copy all
 Cursed objects
-Draketooth
+Dryad's Thorn
 EN
 Envoy's Attire
 Improved Sand Pouch
@@ -257,15 +257,15 @@ Items: One higher
 Items: One lower
 Lists
 LootDaggerheart
-More: Draketooth
+More: Dryad's Thorn
 More: Envoy's Attire
 More: Improved Sand Pouch
-More: Seaworthy Charm
+More: Umbral Potion
 More: Waytamer Saddle
-Open card: Draketooth
+Open card: Dryad's Thorn
 Open card: Envoy's Attire
 Open card: Improved Sand Pouch
-Open card: Seaworthy Charm
+Open card: Umbral Potion
 Open card: Waytamer Saddle
 Open on start
 Primary weapon
@@ -273,24 +273,24 @@ Primary weapon: One higher
 Primary weapon: One lower
 Privacy
 RU
-Reroll: Draketooth
+Reroll: Dryad's Thorn
 Reroll: Envoy's Attire
 Reroll: Improved Sand Pouch
-Reroll: Seaworthy Charm
+Reroll: Umbral Potion
 Reroll: Waytamer Saddle
 Roll
 Search
-Seaworthy Charm
 Secondary weapon
 Secondary weapon: One higher
 Secondary weapon: One lower
 Sign in
 Skip to content
-Sourceall 16 books, no frames
+Sourceall 17 books, no frames
 Standard rules
 Supplements
 Tables
 Terms of use
+Umbral Potion
 Waytamer Saddle
 Whole catalog
 daggerheart.com

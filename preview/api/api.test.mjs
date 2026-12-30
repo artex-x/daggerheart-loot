@@ -219,7 +219,7 @@ describe('reads', () => {
     assert.equal(res.headers.get('cache-control'), 'public, max-age=300');
     const body = await fixture('rolls', res);
     assert.equal(res.headers.get('etag'), projectionTag(body.data_version));
-    assert.equal(body.sections.length, 17);
+    assert.equal(body.sections.length, 18);
     await fixture('tables', await call('/api/v1/tables'));
   });
 
@@ -306,7 +306,7 @@ describe('reads', () => {
   it('names the API version in the ETag of a projection, so a release revalidates', async () => {
     const res = await call('/api/v1/tables');
     const { data_version: dv } = await res.json();
-    assert.equal(res.headers.get('etag'), `"${dv}-1.6.2"`);
+    assert.equal(res.headers.get('etag'), `"${dv}-1.7.0"`);
     const bare = await call('/api/v1/tables', { headers: { 'If-None-Match': `"${dv}"` } });
     assert.equal(bare.status, 200);
     const held = await call('/api/v1/tables', {

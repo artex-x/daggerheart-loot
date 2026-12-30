@@ -38,7 +38,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "4" [pressed=false]
     button "Артефакты" [pressed=true]
     button "Проклятые предметы" [pressed=false]
-    button "Источник все 16 книг, без сеттингов" [expanded=false]
+    button "Источник все 17 книг, без сеттингов" [expanded=false]
     heading "Бросок: 3 предмета" [level=2]
     status ""
       StaticText "Таинство Мудрецов, Пылающие Кулаки Сатурака, Контракт Нарвиков"
@@ -91,7 +91,7 @@ daggerheart.com
 Ещё: Пылающие Кулаки Сатурака
 Ещё: Таинство Мудрецов
 ИИ-ассистенты
-Источниквсе 16 книг, без сеттингов
+Источниквсе 17 книг, без сеттингов
 К содержимому
 Контракт Нарвиков
 Конфиденциальность
@@ -155,7 +155,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "4" [pressed=false]
     button "Artifacts" [pressed=true]
     button "Cursed objects" [pressed=false]
-    button "Source all 16 books, no frames" [expanded=false]
+    button "Source all 17 books, no frames" [expanded=false]
     heading "Roll: 3 items" [level=2]
     status ""
       StaticText "Sacrament of Sages, Saturak's Flaming Fists, Narvik Contract"
@@ -227,7 +227,7 @@ Saturak's Flaming Fists
 Search
 Sign in
 Skip to content
-Sourceall 16 books, no frames
+Sourceall 17 books, no frames
 Standard rules
 Supplements
 Tables

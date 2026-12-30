@@ -63,43 +63,44 @@ and the screen stays right.
 | `#/roll/formidable_flasks` | Formidable Flasks, family plus 1-6 |
 | `#/roll/mighty_treasures` | Mighty Treasures, 1-28 |
 | `#/roll/grandams_bags` | Grandam's Bags, 1-24 |
+| `#/roll/bog_witch` | Bog Witch, 1-25 |
 | `#/tables` | Tables index |
 | `#/lists` | Lists index |
 | `#/search` | Search |
 
-These twenty (`SECTIONS`) are what a person may pin as their starting
-section - eighteen pin as their own hash; `#/tables` pins as
+These twenty-one (`SECTIONS`) are what a person may pin as their starting
+section - twenty pin as their own hash; `#/tables` pins as
 whichever table is on screen (`#/tables/<table>`), never as the bare tab
 address itself. See `STATE.md`, `dhloot.home.v1`, for what a pin actually
 stores and reads back.
 
 ## URL ids and old ids
 
-The fourteen supplement sections and sixteen tables have a URL id from the name of
+The fifteen supplement sections and seventeen tables have a URL id from the name of
 their source product (owner, 2026-10-21;
 `docs/decisions/2026-10-21-source-names-follow-the-source-product.md`); the
 app writes it (`hash.ts` `SECTION_SLUG`, `TABLE_SLUG`). The internal id is the
 old address: `roll/wondrous`, `roll/dread`, `roll/voa`, `roll/dv`,
-`roll/arazo`, `roll/community`, `roll/mwt`, `roll/ph`, `roll/lr`, `roll/vh`, `roll/fa`, `roll/ff`, `roll/mt`, `roll/gb`, and the tables `hnf_item` ->
+`roll/arazo`, `roll/community`, `roll/mwt`, `roll/ph`, `roll/lr`, `roll/vh`, `roll/fa`, `roll/ff`, `roll/mt`, `roll/gb`, `roll/bw`, and the tables `hnf_item` ->
 `hope_and_fear_item`, `hnf_consumable` -> `hope_and_fear_consumable`,
 `wondrous` -> `wondrous_environments`, `dread` -> `dread_gm_toolbox`, `voa` ->
 `vault_of_ages`, `dv` -> `dragons_vault`, `arazo` -> `arazos_artifacts`,
 `community` -> `community_items`, `mwt` -> `many_worlds_tavern`, `ph` -> `pistolheart`,
 `lr` -> `last_round_table`, `vh` -> `escape_the_veiled_halls`, `fa` ->
 `fitzgibbons_antiques_and_oddities`, `ff` -> `formidable_flasks`, `mt` -> `mighty_treasures`,
-`gb` -> `grandams_bags`.
+`gb` -> `grandams_bags`, `bw` -> `bog_witch`.
 An old id still opens the same page, with its anchor or filter tail; the
 address is not rewritten. Filter values (`f_src-dread`) keep the internal keys.
 
 The navigation draws four jobs over them: «Бросок» / "Roll" for the
-seventeen roll sections, «Таблицы» / "Tables", «Поиск» / "Search" and
+eighteen roll sections, «Таблицы» / "Tables", «Поиск» / "Search" and
 «Списки» / "Lists" (`app/src/lib/nav.ts`). «Бросок» opens the last roll section of the tab, else the
-pinned start section when it is a roll section, else `#/roll/std`. The seventeen roll
+pinned start section when it is a roll section, else `#/roll/std`. The eighteen roll
 sections draw the mode picker in the picker row up to 760 px and the same controls in the page
 head from 761 px: Core rules, the alternate tables, the whole catalog (`roll/catalog`, no
 URL id of its own; `roll/all` stays a legacy name of Core rules) and
-one «Дополнения» / "Supplements" group of the fourteen supplement sections (the picker's sheet)
-(`roll/wondrous_environments` to `roll/grandams_bags`); every supplement
+one «Дополнения» / "Supplements" group of the fifteen supplement sections (the picker's sheet)
+(`roll/wondrous_environments` to `roll/bog_witch`); every supplement
 address stays its own section (`FEATURES.md`, "Chrome"). «Списки» opens
 `#/lists` and lights on it, on `#/lists/<uuid>` and on every `#/homebrew` address. A build
 with no sign-in configured draws three jobs, and the not-found page at `#/lists`, the
@@ -126,7 +127,7 @@ Table names in an address: `core_item`, `core_consumable`, `hope_and_fear_item`,
 `hope_and_fear_consumable`, `wondrous_environments`, `community_items`,
 `dread_gm_toolbox`, `vault_of_ages`, `dragons_vault`, `arazos_artifacts`,
 `many_worlds_tavern`, `pistolheart`, `last_round_table`, `escape_the_veiled_halls`,
-`fitzgibbons_antiques_and_oddities`, `formidable_flasks`, `mighty_treasures`, `grandams_bags`, `other_starting`, `other_frames`, `alt_item`,
+`fitzgibbons_antiques_and_oddities`, `formidable_flasks`, `mighty_treasures`, `grandams_bags`, `bog_witch`, `other_starting`, `other_frames`, `alt_item`,
 `alt_consumable`, `eq_weapon`, `eq_secondary`, `eq_armor`, `homebrew`. The
 internal ids (`TABLE_IDS`) still parse ("URL ids and old ids" above). The
 tables below name a table by its internal id.
@@ -191,6 +192,7 @@ Group keys, by table:
 | `ff` | `family` |
 | `mt` | `kind` |
 | `gb` | `kind` |
+| `bw` | `kind` |
 | `homebrew` | `kind`, `src` (one value: the source chip), `sect` |
 | `#/homebrew/f_` (the Items tab) | `kind`, `src` (any number of values, OR'd), `sect` |
 | `core_item` and the other loot tables | `kind` where the table holds more than one kind |

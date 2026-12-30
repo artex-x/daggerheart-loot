@@ -42,13 +42,13 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     ... button x4 of 8 same-shape siblings elided
     button "Артефакты" [pressed=false]
     button "Проклятые предметы" [pressed=false]
-    button "Источник все 16 книг, без сеттингов" [expanded=false]
+    button "Источник все 17 книг, без сеттингов" [expanded=false]
     heading "Бросок: 5 предметов" [level=2]
     status ""
-      StaticText "Клинок Браксуса, Улучшенный Дровяной Топор, Одеяние Посланника, ..." [namelen=99 namehash=13ebe5fb]
-    link "Клинок Браксуса" [description=Открыть страницу url=/i/voa3_t3b]
-    button "В список: Клинок Браксуса" [expanded=false]
-    button "Ещё: Клинок Браксуса" [expanded=false haspopup=menu]
+      StaticText "Мясницкий Тесак, Улучшенный Дровяной Топор, Одеяние Посланника, ..." [namelen=110 namehash=86558a7b]
+    link "Мясницкий Тесак" [description=Открыть страницу url=/i/voa3_t3d]
+    button "В список: Мясницкий Тесак" [expanded=false]
+    button "Ещё: Мясницкий Тесак" [expanded=false haspopup=menu]
     link "Улучшенный Дровяной Топор" [description=Открыть страницу url=/i/ph58]
     ... button x2 of 6 same-shape siblings elided
     button "Ещё: Улучшенный Дровяной Топор" [expanded=false haspopup=menu]
@@ -57,13 +57,13 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     link "Семя Фаункорня" [description=Открыть страницу url=/i/cm79]
     button "В список: Семя Фаункорня" [expanded=false]
     button "Ещё: Семя Фаункорня" [expanded=false haspopup=menu]
-    button "Открыть карточку: Порошок Печалекорня"
-    link "Порошок Печалекорня" [description=Открыть страницу url=/i/w42]
-    StaticText "Оглушены"
-    StaticText ", вы не можете использовать реакции и совершать другие действия,..." [namelen=95 namehash=a89fd2b9]
-    button "Перебросить: Порошок Печалекорня"
-    button "В список: Порошок Печалекорня" [expanded=false]
-    button "Ещё: Порошок Печалекорня" [expanded=false haspopup=menu]
+    button "Открыть карточку: Побеги Призрачного Папоротника"
+    StaticText "WONDROUS ENVIRONMENTS"
+    link "Побеги Призрачного Папоротника" [description=Открыть страницу url=/i/w65]
+    StaticText "Съеденные в сыром виде, эти побеги устраняют действие большинств..." [namelen=171 namehash=abb9e0e3]
+    button "Перебросить: Побеги Призрачного Папоротника"
+    button "В список: Побеги Призрачного Папоротника" [expanded=false]
+    button "Ещё: Побеги Призрачного Папоротника" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -90,9 +90,9 @@ daggerheart.com
 Броня: На единицу меньше
 Бросить
 Бросок
-В список: Клинок Браксуса
+В список: Мясницкий Тесак
 В список: Одеяние Посланника
-В список: Порошок Печалекорня
+В список: Побеги Призрачного Папоротника
 В список: Семя Фаункорня
 В список: Улучшенный Дровяной Топор
 Войти
@@ -103,37 +103,37 @@ daggerheart.com
 Вторичное оружие: На единицу больше
 Вторичное оружие: На единицу меньше
 Дополнения
-Ещё: Клинок Браксуса
+Ещё: Мясницкий Тесак
 Ещё: Одеяние Посланника
-Ещё: Порошок Печалекорня
+Ещё: Побеги Призрачного Папоротника
 Ещё: Семя Фаункорня
 Ещё: Улучшенный Дровяной Топор
 ИИ-ассистенты
-Источниквсе 16 книг, без сеттингов
+Источниквсе 17 книг, без сеттингов
 К содержимому
-Клинок Браксуса
 Конфиденциальность
 ЛутDaggerheart
 Любые
+Мясницкий Тесак
 Обычные правила
 Одеяние Посланника
 Основное оружие
 Основное оружие: На единицу больше
 Основное оружие: На единицу меньше
 Открывать при запуске
-Открыть карточку: Клинок Браксуса
+Открыть карточку: Мясницкий Тесак
 Открыть карточку: Одеяние Посланника
-Открыть карточку: Порошок Печалекорня
+Открыть карточку: Побеги Призрачного Папоротника
 Открыть карточку: Семя Фаункорня
 Открыть карточку: Улучшенный Дровяной Топор
-Перебросить: Клинок Браксуса
+Перебросить: Мясницкий Тесак
 Перебросить: Одеяние Посланника
-Перебросить: Порошок Печалекорня
+Перебросить: Побеги Призрачного Папоротника
 Перебросить: Семя Фаункорня
 Перебросить: Улучшенный Дровяной Топор
 По типам
+Побеги Призрачного Папоротника
 Поиск
-Порошок Печалекорня
 Предметы
 Предметы: На единицу больше
 Предметы: На единицу меньше
@@ -189,13 +189,13 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     ... button x4 of 8 same-shape siblings elided
     button "Artifacts" [pressed=false]
     button "Cursed objects" [pressed=false]
-    button "Source all 16 books, no frames" [expanded=false]
+    button "Source all 17 books, no frames" [expanded=false]
     heading "Roll: 5 items" [level=2]
     status ""
-      StaticText "Blade of Braxus, Improved Wood Axe, Envoy's Attire, Faunroot See..." [namelen=83 namehash=ad3afbbe]
-    link "Blade of Braxus" [description=Open page url=/i/en/voa3_t3b]
-    button "Add to list: Blade of Braxus" [expanded=false]
-    button "More: Blade of Braxus" [expanded=false haspopup=menu]
+      StaticText "Meat Cleaver, Improved Wood Axe, Envoy's Attire, Faunroot Seed, ..." [namelen=83 namehash=cd6ea0d5]
+    link "Meat Cleaver" [description=Open page url=/i/en/voa3_t3d]
+    button "Add to list: Meat Cleaver" [expanded=false]
+    button "More: Meat Cleaver" [expanded=false haspopup=menu]
     link "Improved Wood Axe" [description=Open page url=/i/en/ph58]
     ... button x2 of 6 same-shape siblings elided
     button "More: Improved Wood Axe" [expanded=false haspopup=menu]
@@ -204,13 +204,13 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     link "Faunroot Seed" [description=Open page url=/i/en/cm79]
     button "Add to list: Faunroot Seed" [expanded=false]
     button "More: Faunroot Seed" [expanded=false haspopup=menu]
-    button "Open card: Griefroot Powder"
-    link "Griefroot Powder" [description=Open page url=/i/en/w42]
-    StaticText "Stunned"
-    StaticText ", you can't use reactions and can't take any other actions until..." [namelen=90 namehash=993653a2]
-    button "Reroll: Griefroot Powder"
-    button "Add to list: Griefroot Powder" [expanded=false]
-    button "More: Griefroot Powder" [expanded=false haspopup=menu]
+    button "Open card: Phantom Fern Shoots"
+    StaticText "WONDROUS ENVIRONMENTS"
+    link "Phantom Fern Shoots" [description=Open page url=/i/en/w65]
+    StaticText "Eaten raw, these shoots remove the effect of most poisons, but l..." [namelen=151 namehash=f2b1edcf]
+    button "Reroll: Phantom Fern Shoots"
+    button "Add to list: Phantom Fern Shoots" [expanded=false]
+    button "More: Phantom Fern Shoots" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -228,11 +228,11 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
 4
 AI assistants
 API
-Add to list: Blade of Braxus
 Add to list: Envoy's Attire
 Add to list: Faunroot Seed
-Add to list: Griefroot Powder
 Add to list: Improved Wood Axe
+Add to list: Meat Cleaver
+Add to list: Phantom Fern Shoots
 All
 All to a list
 Alternate tables
@@ -241,7 +241,6 @@ Armor
 Armor: One higher
 Armor: One lower
 Artifacts
-Blade of Braxus
 By type
 Consumables
 Consumables: One higher
@@ -251,7 +250,6 @@ Cursed objects
 EN
 Envoy's Attire
 Faunroot Seed
-Griefroot Powder
 Improved Wood Axe
 Install as an app
 Items
@@ -259,27 +257,29 @@ Items: One higher
 Items: One lower
 Lists
 LootDaggerheart
-More: Blade of Braxus
+Meat Cleaver
 More: Envoy's Attire
 More: Faunroot Seed
-More: Griefroot Powder
 More: Improved Wood Axe
-Open card: Blade of Braxus
+More: Meat Cleaver
+More: Phantom Fern Shoots
 Open card: Envoy's Attire
 Open card: Faunroot Seed
-Open card: Griefroot Powder
 Open card: Improved Wood Axe
+Open card: Meat Cleaver
+Open card: Phantom Fern Shoots
 Open on start
+Phantom Fern Shoots
 Primary weapon
 Primary weapon: One higher
 Primary weapon: One lower
 Privacy
 RU
-Reroll: Blade of Braxus
 Reroll: Envoy's Attire
 Reroll: Faunroot Seed
-Reroll: Griefroot Powder
 Reroll: Improved Wood Axe
+Reroll: Meat Cleaver
+Reroll: Phantom Fern Shoots
 Roll
 Search
 Secondary weapon
@@ -287,7 +287,7 @@ Secondary weapon: One higher
 Secondary weapon: One lower
 Sign in
 Skip to content
-Sourceall 16 books, no frames
+Sourceall 17 books, no frames
 Standard rules
 Supplements
 Tables

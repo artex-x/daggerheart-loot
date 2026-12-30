@@ -53,20 +53,20 @@ const seq =
 describe('the pools of the shipped catalog', () => {
   it('counts every record once, frames off and on', () => {
     expect(sizes(catalogPools(entries, ALL))).toEqual({
-      weapon: 288,
+      weapon: 290,
       secondary: 70,
       armor: 76,
       item: 581,
-      consumable: 311,
-      total: 1326
+      consumable: 334,
+      total: 1351
     });
     expect(sizes(catalogPools(entries, FRAMES_ON))).toEqual({
-      weapon: 319,
+      weapon: 321,
       secondary: 82,
       armor: 83,
       item: 581,
-      consumable: 313,
-      total: 1378
+      consumable: 336,
+      total: 1403
     });
   });
 
@@ -82,23 +82,23 @@ describe('the pools of the shipped catalog', () => {
       t.consumable
     ];
     expect(DRAW_TIERS.map((t) => row(at([t], [])))).toEqual([
-      [74, 22, 12, 391, 220],
-      [146, 39, 35, 458, 248],
-      [144, 33, 30, 420, 233],
-      [115, 27, 29, 358, 199],
+      [74, 22, 12, 391, 243],
+      [148, 39, 35, 458, 271],
+      [144, 33, 30, 420, 256],
+      [115, 27, 29, 358, 222],
       [1, 0, 0, 7, 1],
       [0, 0, 0, 5, 0]
     ]);
     expect(DRAW_TIERS.map((t) => row(at([t], [...FRAME_ORDER])))).toEqual([
-      [105, 34, 19, 391, 222],
-      [152, 44, 38, 458, 250],
-      [150, 38, 33, 420, 235],
-      [121, 32, 32, 358, 201],
+      [105, 34, 19, 391, 245],
+      [154, 44, 38, 458, 273],
+      [150, 38, 33, 420, 258],
+      [121, 32, 32, 358, 224],
       [1, 0, 0, 7, 1],
       [0, 0, 0, 5, 0]
     ]);
-    expect(at(['1'], []).total).toBe(719);
-    expect(at(['1'], [...FRAME_ORDER]).total).toBe(771);
+    expect(at(['1'], []).total).toBe(742);
+    expect(at(['1'], [...FRAME_ORDER]).total).toBe(794);
     expect(at(['C'], [])).toEqual({
       weapon: 0,
       secondary: 0,
@@ -112,12 +112,12 @@ describe('the pools of the shipped catalog', () => {
 
   it('counts a line once at two tiers', () => {
     expect(sizes(catalogPools(entries, { tiers: ['1', '2'], books: [], frames: [] }))).toEqual({
-      weapon: 156,
+      weapon: 158,
       secondary: 44,
       armor: 37,
       item: 476,
-      consumable: 256,
-      total: 969
+      consumable: 279,
+      total: 994
     });
   });
 
@@ -131,7 +131,7 @@ describe('the pools of the shipped catalog', () => {
     expect(DRAW_TIERS.map(holds)).toEqual([true, true, true, true, false, false]);
     expect(
       sizes(catalogPools(entries, { tiers: ['1', '2', '3', '4'], books: [], frames: [] })).total
-    ).toBe(1312);
+    ).toBe(1337);
   });
 
   it('fills tier 4 with Formidable Flasks from its loot with no tier', () => {
@@ -158,7 +158,7 @@ describe('the pools of the shipped catalog', () => {
     );
     expect(core.total).toBeGreaterThan(0);
     expect(frames.total).toBeGreaterThan(core.total);
-    expect(DRAW_BOOKS).toHaveLength(16);
+    expect(DRAW_BOOKS).toHaveLength(17);
     expect(DRAW_BOOKS.at(-1)).toBe('community');
   });
 });
@@ -281,7 +281,7 @@ describe('own items', () => {
   it('keeps an own weapon out of the pools with the switch off', () => {
     const off = catalogPools(catalogEntries(signedIn), ALL);
     expect(off.byType.weapon.some((u) => u.ids.includes(weapon.id))).toBe(false);
-    expect(sizes(off).total).toBe(1326);
+    expect(sizes(off).total).toBe(1351);
   });
 
   it('puts an own weapon in the primary pool exactly once with the switch on', () => {

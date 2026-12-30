@@ -27,7 +27,7 @@ import { catalogEntries, catalogPools } from '../app/src/lib/catalogRoll.ts';
 import { FRAME_ORDER } from '../app/src/lib/frames.ts';
 import { DRAW_RECORDS } from '../preview/api/me-rolls.mjs';
 import { parseSearch, readCapOf } from '../preview/api/rest.mjs';
-import { createService, drawEntries } from '../preview/api/service.mjs';
+import { createService, drawEntries, facetOfRow } from '../preview/api/service.mjs';
 import {
   BUDGET,
   SITE,
@@ -535,7 +535,7 @@ describe('the facet values of a table row', () => {
           }
           const facets = facetsOf(table)(full.byId.get(row.id));
           assert.deepEqual(
-            row.f,
+            Object.fromEntries(groups.map((g) => [g, facetOfRow(row, g)])),
             Object.fromEntries(groups.map((g) => [g, facets[g] ?? ''])),
             `${table} ${row.id}`
           );
@@ -904,7 +904,7 @@ describe('every file keeps its schema and its budget', () => {
     t.diagnostic(
       `3x: cards.json ${String(Buffer.byteLength(big.get('apidata/cards.json')))} B`
     );
-    assert.equal(parsed(big, 'api/v1/catalog/index.json').records.length, 3 * 1723);
+    assert.equal(parsed(big, 'api/v1/catalog/index.json').records.length, 3 * 1748);
   });
 
   it('is read by the worker with a cap at least as large as the budget of each file', () => {

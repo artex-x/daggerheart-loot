@@ -1,4 +1,4 @@
-/* The modes of the seventeen roll sections: the picker and its sheet up to 760 px, the four
+/* The modes of the eighteen roll sections: the picker and its sheet up to 760 px, the four
  * pills from 761 px (docs/specs/FEATURES.md, "Chrome"). */
 import { cleanup, render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
@@ -139,7 +139,7 @@ describe('the mode picker up to 760 px', () => {
     return { ...r, picker, sheet, links: within(sheet).getAllByRole('link') };
   }
 
-  it('opens a sheet titled «Бросок» with the seventeen modes in order, the open one current', async () => {
+  it('opens a sheet titled «Бросок» with the eighteen modes in order, the open one current', async () => {
     const { sheet, links } = await open('#/roll/vault_of_ages');
     expect(within(sheet).getByRole('heading', { name: 'Бросок' })).toBeInTheDocument();
     expect(links.map((a) => a.textContent.trim())).toEqual(
@@ -200,12 +200,12 @@ describe('the mode picker up to 760 px', () => {
 });
 
 describe('the sheet from 761 px', () => {
-  it('opens from «Дополнения» with the same seventeen modes', async () => {
+  it('opens from «Дополнения» with the same eighteen modes', async () => {
     const { nav } = row('#/roll/std', 'wide');
     const button = within(nav).getByRole('button');
     await userEvent.click(button);
     const sheet = screen.getByRole('dialog', { name: 'Режим броска: Обычные правила' });
-    expect(within(sheet).getAllByRole('link')).toHaveLength(17);
+    expect(within(sheet).getAllByRole('link')).toHaveLength(18);
     await userEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).toBeNull();

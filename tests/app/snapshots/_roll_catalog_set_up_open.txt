@@ -26,25 +26,25 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     StaticText "СКОЛЬКО"
     button "Любые" [pressed=true]
     button "По типам" [pressed=false]
-    StaticText "из 1326"
+    StaticText "из 1351"
     ... StaticText x6 of 10 same-shape siblings elided
     button "Все" [pressed=true]
     button "1" [pressed=false]
     ... button x17 of 21 same-shape siblings elided
-    button "Источник все 16 книг, без сеттингов" [expanded=true]
+    button "Источник все 17 книг, без сеттингов" [expanded=true]
     button "Все" [pressed=true]
-    button "и ещё 6" [expanded=false]
+    button "и ещё 7" [expanded=false]
     button "Тёмное сердце Андалурии" [pressed=false]
     button "Материнская Плата" [pressed=false]
     status ""
-      StaticText "Ожерелье Мнимой Маскировки"
-    button "Открыть карточку: Ожерелье Мнимой Маскировки"
-    link "Ожерелье Мнимой Маскировки" [description=Открыть страницу url=/i/dv48]
+      StaticText "Мантия Презрения"
+    button "Открыть карточку: Мантия Презрения"
+    link "Мантия Презрения" [description=Открыть страницу url=/i/dv62]
     StaticText "потратить Надежду"
-    StaticText ", чтобы до конца сцены изменить маскировку на более высокий или ..." [namelen=78 namehash=44669c96]
-    button "Перебросить: Ожерелье Мнимой Маскировки"
-    button "В список: Ожерелье Мнимой Маскировки" [expanded=false]
-    button "Ещё: Ожерелье Мнимой Маскировки" [expanded=false haspopup=menu]
+    StaticText ", чтобы получить преимущество на бросок."
+    button "Перебросить: Мантия Презрения"
+    button "В список: Мантия Презрения" [expanded=false]
+    button "Ещё: Мантия Презрения" [expanded=false haspopup=menu]
   navigation "Разделы"
     link "Бросок" [url=/roll/catalog]
     link "Таблицы" [url=/tables]
@@ -82,23 +82,23 @@ daggerheart.com
 Артефакты
 Бросить
 Бросок
-В список: Ожерелье Мнимой Маскировки
+В список: Мантия Презрения
 Войти
 Все
 Ещё
-Ещё: Ожерелье Мнимой Маскировки
+Ещё: Мантия Презрения
 ИИ-ассистенты
-Источниквсе 16 книг, без сеттингов
+Источниквсе 17 книг, без сеттингов
 К содержимому
 Колоссы Сухоземья
 Конфиденциальность
 ЛутDaggerheart
 Любые
+Мантия Презрения
 Материнская Плата
 Настроить
-Ожерелье Мнимой Маскировки
-Открыть карточку: Ожерелье Мнимой Маскировки
-Перебросить: Ожерелье Мнимой Маскировки
+Открыть карточку: Мантия Презрения
+Перебросить: Мантия Презрения
 Пир зверей
 По типам
 Поиск
@@ -112,7 +112,7 @@ daggerheart.com
 Тёмное сердце Андалурии
 Условия использования
 Установить как приложение
-и ещё 6
+и ещё 7
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
@@ -138,25 +138,25 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     StaticText "HOW MANY"
     button "Any" [pressed=true]
     button "By type" [pressed=false]
-    StaticText "of 1326"
+    StaticText "of 1351"
     ... StaticText x6 of 10 same-shape siblings elided
     button "All" [pressed=true]
     button "1" [pressed=false]
     ... button x17 of 21 same-shape siblings elided
-    button "Source all 16 books, no frames" [expanded=true]
+    button "Source all 17 books, no frames" [expanded=true]
     button "All" [pressed=true]
-    button "and 6 more" [expanded=false]
+    button "and 7 more" [expanded=false]
     button "Dark Heart of Andaluria" [pressed=false]
     button "Motherboard" [pressed=false]
     status ""
-      StaticText "Necklace of Perceived Disguise"
-    button "Open card: Necklace of Perceived Disguise"
-    link "Necklace of Perceived Disguise" [description=Open page url=/i/en/dv48]
+      StaticText "Scorn Mantle"
+    button "Open card: Scorn Mantle"
+    link "Scorn Mantle" [description=Open page url=/i/en/dv62]
     StaticText "spend a Hope"
-    StaticText " to alter the disguise to higher or lower status for the scene."
-    button "Reroll: Necklace of Perceived Disguise"
-    button "Add to list: Necklace of Perceived Disguise" [expanded=false]
-    button "More: Necklace of Perceived Disguise" [expanded=false haspopup=menu]
+    StaticText " to gain advantage on the roll."
+    button "Reroll: Scorn Mantle"
+    button "Add to list: Scorn Mantle" [expanded=false]
+    button "More: Scorn Mantle" [expanded=false haspopup=menu]
   navigation "Sections"
     link "Roll" [url=/en/roll/catalog]
     link "Tables" [url=/en/tables]
@@ -179,7 +179,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
 4
 AI assistants
 API
-Add to list: Necklace of Perceived Disguise
+Add to list: Scorn Mantle
 All
 Any
 Arazo's Artifacts
@@ -201,26 +201,26 @@ Lists
 LootDaggerheart
 Many Worlds Tavern
 More
-More: Necklace of Perceived Disguise
+More: Scorn Mantle
 Motherboard
-Necklace of Perceived Disguise
-Open card: Necklace of Perceived Disguise
+Open card: Scorn Mantle
 Pistolheart
 Privacy
 RU
-Reroll: Necklace of Perceived Disguise
+Reroll: Scorn Mantle
 Roll
 Roll mode: Whole catalog
+Scorn Mantle
 Search
 Set up
 Sign in
 Skip to content
-Sourceall 16 books, no frames
+Sourceall 17 books, no frames
 Tables
 Terms of use
 The Dragon's Vault
 The Last Round Table
 Vault of Ages
 Wondrous Environments
-and 6 more
+and 7 more
 daggerheart.com

@@ -222,9 +222,11 @@ function tableEntries(index, table) {
   return (index.rows.get(table) ?? []).map((it) => ({ it }));
 }
 
-/** Returns the facet values of a row cut to the groups its table offers, a missing value as ''. */
+/** Returns the facet values of a row cut to the groups its table offers, a missing value as ''.
+ *  An equipment row leaves out `tier`, which the row holds itself: with it a part passes its
+ *  budget at three times today's size (`facetOfRow` in preview/api/service.mjs reads it). */
 function facetsFor(table, it) {
-  const groups = groupsFor(table);
+  const groups = groupsFor(table).filter((g) => !(g === 'tier' && table in EQ_TABLES));
   if (!groups.length) return null;
   const facets = facetsOf(table)(it);
   return Object.fromEntries(groups.map((g) => [g, facets[g] ?? '']));

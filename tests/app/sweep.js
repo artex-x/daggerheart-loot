@@ -52,6 +52,7 @@ const TABLES = [
   'formidable_flasks',
   'mighty_treasures',
   'grandams_bags',
+  'bog_witch',
   'frames',
   'community_items',
   'alt_item',
@@ -122,6 +123,7 @@ const PAGES = [
   ['#/roll/formidable_flasks', 'formidable flasks'],
   ['#/roll/mighty_treasures', 'mighty treasures'],
   ['#/roll/grandams_bags', "grandam's bags"],
+  ['#/roll/bog_witch', 'bog witch'],
   ['#/lists', 'списки без входа'],
   ['#/homebrew', 'мои предметы без входа'],
   ['#/homebrew/new', 'новый предмет без входа'],
@@ -645,7 +647,7 @@ function headCap(width) {
               .replace(/^\/en\//, '/')
               .slice(1);
             const known =
-              /^(roll\/(std|alt|catalog|wondrous_environments|dread_gm_toolbox|vault_of_ages|dragons_vault|arazos_artifacts|community_items|many_worlds_tavern|pistolheart|last_round_table|escape_the_veiled_halls|fitzgibbons_antiques_and_oddities|formidable_flasks|mighty_treasures|grandams_bags)|tables|lists|search|print\/|i\/|h\/|l\/|lists\/|account$|homebrew(\/|$))/.test(
+              /^(roll\/(std|alt|catalog|wondrous_environments|dread_gm_toolbox|vault_of_ages|dragons_vault|arazos_artifacts|community_items|many_worlds_tavern|pistolheart|last_round_table|escape_the_veiled_halls|fitzgibbons_antiques_and_oddities|formidable_flasks|mighty_treasures|grandams_bags|bog_witch)|tables|lists|search|print\/|i\/|h\/|l\/|lists\/|account$|homebrew(\/|$))/.test(
                 h
               );
             if (!known) out.badLinks.push(h);

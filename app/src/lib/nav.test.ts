@@ -21,7 +21,7 @@ describe('the jobs and the mode row', () => {
     }
   });
 
-  it('counts only the fourteen supplements as supplements', () => {
+  it('counts only the fifteen supplements as supplements', () => {
     for (const s of SUPPLEMENTS) expect(isSupplement(s), s).toBe(true);
     for (const s of [...ROLL_OWN, 'tables', 'lists', 'search'] as const) {
       expect(isSupplement(s), s).toBe(false);
@@ -56,6 +56,6 @@ describe('the jobs and the mode row', () => {
 
   it('lists the supplement books in the order of the tables page row', () => {
     expect(SUPPLEMENTS.map((s) => s.slice(5))).toEqual(navGroupOf('wondrous').subs);
-    expect(SUPPLEMENTS.at(-1)).toBe('roll/gb');
+    expect(SUPPLEMENTS.at(-1)).toBe('roll/bw');
   });
 });

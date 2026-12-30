@@ -37,9 +37,9 @@ ok(
   namesBytes <= NAMES_BUDGET,
   'names.json is ' + namesBytes + ' bytes, past its ' + NAMES_BUDGET + '-byte budget'
 );
-/* llms.txt promises an agent the index in one fetch, "under 200 KB"; past
+/* llms.txt promises an agent the index in one fetch, "under 210 KB"; past
    the budget, docs/specs/CONTRACTS.md section 4 names the breach path. */
-const INDEX_BUDGET = 200000;
+const INDEX_BUDGET = 210000;
 const indexCsv = D.catalogIndexCsv(L);
 const indexBytes = Buffer.byteLength(indexCsv);
 ok(
@@ -1069,8 +1069,8 @@ ok(
   'equipment grew a new kind: ' + Object.keys(BY_T).join()
 );
 ok(
-  EVERY_EQ.length === L.eq.length + 418,
-  'equipment outside the two base books is not 418, but ' + (EVERY_EQ.length - L.eq.length)
+  EVERY_EQ.length === L.eq.length + 420,
+  'equipment outside the two base books is not 420, but ' + (EVERY_EQ.length - L.eq.length)
 );
 /* Every piece of equipment must carry a tier. Wondrous's is derived from the
    book: the "Loot items by environment" table ties an item to a location,
@@ -1269,7 +1269,7 @@ ok(
 );
 /* A feature that swaps the weapon's stat set gets the same second strip
    (docs/DECISIONS.md, "A feature that swaps a weapon's stat set ..."). */
-const SWAP_ALT = ['dve19', 'dve54'].map((id) => ALL.find((x) => x.id === id));
+const SWAP_ALT = ['dve19', 'dve54', 'bw22'].map((id) => ALL.find((x) => x.id === id));
 ok(
   SWAP_ALT.every((x) => x && x.eq && x.eq.alt),
   'a stat-swapping weapon is missing its second stat set'
@@ -1839,6 +1839,7 @@ const OUTSIDE = [
   'Formidable Flasks',
   'Mighty Treasures',
   "Grandam's Bags of Magic, Mischief and Merriment",
+  'Bog Witch',
   'Community Magic Items',
   'Alternate Loot & Consumable Tables'
 ];
@@ -3392,6 +3393,53 @@ ok(
       ['gb21', 'weapon', 2, 'knowledge', 'far', 'd6+3', 'phy', 2]
     ]),
   'items.gb weapons do not carry their printed stats'
+);
+
+console.log('Bog Witch');
+/* One flat list of 25: 1-20 the printed numbers of the potion table, 21-25 more finds
+   from the book; the two weapons keep their printed stats, the Pestle a second set too; no
+   other tier, no rarity, no rule card (docs/decisions, 2026-12-29). */
+const bw = L.items.bw;
+ok(bw.length === 25, 'items.bw is not 25, but ' + bw.length);
+ok(
+  bw.every((x, i) => x.id === 'bw' + (i + 1) && x.roll === i + 1),
+  'items.bw is not bw1..bw25 with rolls 1..25'
+);
+ok(
+  bw.filter((x) => x.kind === 'consumable' && !x.eq).length === 23 &&
+    bw.filter((x) => x.kind === 'equip' && x.eq).length === 2,
+  'items.bw is not 23 consumables and 2 weapons'
+);
+ok(
+  bw.every((x) =>
+    ['tier_printed', 'tier', 'vol', 'rarity', 'print_rarity', 'refs', 'note', 'links'].every(
+      (k) => !(k in x)
+    )
+  ),
+  'items.bw ships a working field, a rarity, an item tier, a volume or a rule card'
+);
+ok(
+  JSON.stringify(
+    bw
+      .filter((x) => x.eq)
+      .map((x) => [x.id, x.eq.t, x.eq.tier, x.eq.tr, x.eq.rg, x.eq.dmg, x.eq.dt, x.eq.bu])
+  ) ===
+    JSON.stringify([
+      ['bw21', 'weapon', 2, 'agility', 'melee', 'd8+3', 'phy', 1],
+      ['bw22', 'weapon', 2, 'strength', 'melee', 'd10+3', 'phy', 2]
+    ]),
+  'items.bw weapons do not carry their printed stats'
+);
+ok(
+  JSON.stringify(bw[21].eq.alt) === '{"tr":"presence","rg":"close","dmg":"d8+3","dt":"mag"}' &&
+    bw.filter((x) => x.eq && x.eq.alt).length === 1,
+  'bw22 alone does not carry its Enchanted stats as eq.alt'
+);
+/* Only the print card and the read API draw `eq.alt`, so the text names the second set too. */
+ok(
+  /Enchanted:.*Presence, Close, d8\+3 mag/.test(bw[21].ende) &&
+    /Зачарованное:.*Влияние, Средне, d8\+3 маг/.test(bw[21].rud),
+  "bw22's text does not name its second stat set"
 );
 
 console.log('Vault of Ages Volume 4');

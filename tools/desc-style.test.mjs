@@ -53,6 +53,7 @@ describe('the label rule (S1)', () => {
     assert.equal(isLabelled({ src: 'mwt' }), true);
     assert.equal(isLabelled({ src: 'mt' }), true);
     assert.equal(isLabelled({ src: 'gb' }), true);
+    assert.equal(isLabelled({ src: 'bw' }), false);
     assert.equal(isLabelled({ src: 'wondrous' }), false);
     assert.equal(en('Sharp: very'), 'Sharp: very');
   });
@@ -232,6 +233,15 @@ describe('the condition rule (S4)', () => {
     assert.ok(CONDITIONS.en.includes('Roped') && CONDITIONS.ru.includes('Заарканенная'));
     assert.equal(en('While Frostbitten, they stop.'), 'While *Frostbitten*, they stop.');
     assert.equal(ru('Пока цель Обморожена, она стоит.'), 'Пока цель *Обморожена*, она стоит.');
+    assert.equal(
+      en('While Ignited, Corroded, Frozen or Haunted'),
+      'While *Ignited*, *Corroded*, *Frozen* or *Haunted*'
+    );
+    assert.equal(
+      ru('Пока существо Заморожено, оно Обездвижено и Уязвимо.'),
+      'Пока существо *Заморожено*, оно *Обездвижено* и *Уязвимо*.'
+    );
+    assert.equal(ru('Вы Преследуемы. Оно Подожжено.'), 'Вы *Преследуемы*. Оно *Подожжено*.');
   });
 
   it('formats a label, a cost and a condition on one line', () => {

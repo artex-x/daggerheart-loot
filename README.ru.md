@@ -19,7 +19,7 @@
 `pages/en/ai.html`), справочник по API - `pages/developers.html` (на английском
 `pages/en/developers.html`); обе страницы есть в подвале.
 
-Всего 1723 записи - 924 предмета и расходника плюс 799 единиц снаряжения
+Всего 1748 записей - 947 предметов и расходников плюс 801 единица снаряжения
 (оружие, второе оружие и броня), - у
 каждой название, описание, строка характеристик, если она есть, и картинка.
 Слежки нет; вход в аккаунт необязателен, и без него ничего о вас не попадает
@@ -60,6 +60,7 @@
 | Formidable Flasks | семейство + 1-6 | 1 предмет |
 | Mighty Treasures | 1-28 | 1 предмет |
 | Grandam's Bags | 1-24 | 1 предмет |
+| Bog Witch | 1-25 | 1 предмет |
 | Вся база | количество 1-10 или 0-10 по типам; ранг, книги, сеттинги, свои предметы | 0-50 результатов, без повторов записи и линейки |
 
 Core и Hope & Fear - это один и тот же бросок Nd12 по таблице 1-60, поэтому
@@ -80,7 +81,7 @@ Core и Hope & Fear - это один и тот же бросок Nd12 по та
 
 **Таблицы** - это все таблицы целиком, включая альтернативные и три таблицы
 снаряжения (оружие, вторичное оружие, броня), у каждой свой поиск и переключение
-списком или сеткой. **Поиск** идёт сразу по 1723 записям: названия,
+списком или сеткой. **Поиск** идёт сразу по 1748 записям: названия,
 описания и характеристики, на обоих языках.
 
 Разделы адресуются напрямую, и у каждого заголовка есть кнопка копирования
@@ -243,6 +244,7 @@ https://daggerheart-loot.pages.dev/i/ci15?v=<версия>
 | `ff` | Formidable Flasks | `ff13` |
 | `mt` | Mighty Treasures | `mt20` |
 | `gb` | Grandam's Bags | `gb8` |
+| `bw` | Bog Witch | `bw15` |
 | `cm` | Предметы сообществ | `cm81` |
 | `f` | Снаряжение сеттингов | `f7` |
 | `q` | Снаряжение Core и Hope & Fear | `q26` |
@@ -263,7 +265,9 @@ Formidable Flasks идёт `ff1`-`ff42` в порядке книг, по шес�
 Грозовые Варева, Варева Сновидений и Азартные Варева `ff37`-`ff42`; бросок - это
 напечатанный d6 внутри семейства. Mighty Treasures идёт `mt1`-`mt28` в порядке книг по
 двум томам (`mt1`-`mt15` - том 1), номер в id - это бросок. Grandam's Bags идёт
-`gb1`-`gb24` в порядке таблицы d24 из книги, номер в id - это бросок.
+`gb1`-`gb24` в порядке таблицы d24 из книги, номер в id - это бросок. Bog Witch идёт
+`bw1`-`bw20` по напечатанным номерам таблицы зелий, затем ещё пять находок из книги
+`bw21`-`bw25`, номер в id - это бросок.
 
 Ссылка на собственный предмет, ссылка для доступа к списку, ссылка на набор
 для печати и ссылка на таблицу - карточки на том же хосте
@@ -299,7 +303,7 @@ Formidable Flasks идёт `ff1`-`ff42` в порядке книг, по шес�
 
 Приложение открывается на «Обычных правилах». Кнопка «Открывать при запуске»
 назначает стартовым текущий раздел, повторное нажатие возвращает
-умолчание. Годится любой из двадцати разделов и любая таблица по имени. Карточку
+умолчание. Годится любой из двадцати одного раздела и любая таблица по имени. Карточку
 предмета или список назначить нельзя: это снимок, который со временем разойдётся
 с данными.
 
@@ -358,10 +362,10 @@ app/src/styles/       tokens.css и общие стили
 app/index.html        входной документ, собирается в dist/index.html
 data.js               данные: window.LOOT
 card/*.svg            36 векторов для печатных карточек, экспорт из Figma
-img/*.webp            1408 картинок, 640x640, ~42 МБ
+img/*.webp            1433 картинки, 640x640, ~42 МБ
 img/thumb/*.webp      по одной миниатюре 160x160 на картинку, для строк
-og/*.jpg              те же картинки в JPEG для превью ссылок, ~43 МБ
-i/*.html              1723 страницы-заглушки на каждом языке с Open Graph разметкой:
+og/*.jpg              те же картинки в JPEG для превью ссылок, ~44 МБ
+i/*.html              1748 страниц-заглушек на каждом языке с Open Graph разметкой:
                       i/ на русском, i/en/ на английском; их публикует зеркало старого
                       хоста, сайт публикует приложение с той же карточкой (dist/i/);
                       генерируются, не в репозитории
@@ -552,7 +556,7 @@ Wondrous Environments (12), два улучшения Фроствирда, дв
 | `bu` | хват: 1 - одноручное, 2 - двуручное, `'any'` - и так, и так |
 | `as` / `th` | Показатель Брони и стандартные пороги, только у брони |
 | `line` | `id` первой вещи в линейке улучшений; пусто у уникальных |
-| `alt` | необязательное: второй набор характеристик (`tr`, `rg`, `dmg`, `dt`): универсальное оружие, Уголёк и Паровые Рукавицы; карточка для печати рисует его второй полосой |
+| `alt` | необязательное: второй набор характеристик (`tr`, `rg`, `dmg`, `dt`): универсальное оружие, Уголёк, Паровые Рукавицы и Волшебный Пест Ведьмы; карточка для печати рисует его второй полосой |
 
 Записи идут в порядке книг, и `id` выдаются в том же порядке, поэтому таблица на
 экране совпадает с разворотом книги. `ende` / `rud` хранят только свойство в
@@ -568,10 +572,10 @@ Wondrous Environments (12), два улучшения Фроствирда, дв
 туда.
 
 Снаряжение лежит не только в `eq`. Одиннадцать записей Wondrous Environments, все 68
-единиц оружия и брони The Dragon's Vault, все 68 единиц Arazo's Artifacts, все 35 единиц Many Worlds Tavern, все 68 единиц Pistolheart, три единицы оружия The Last Round Table, четыре единицы оружия Fitzgibbon's Antiques & Oddities, все 15 единиц оружия и брони Mighty Treasures, две единицы оружия Grandam's Bags, всё снаряжение сеттингов, часть Vault
+единиц оружия и брони The Dragon's Vault, все 68 единиц Arazo's Artifacts, все 35 единиц Many Worlds Tavern, все 68 единиц Pistolheart, три единицы оружия The Last Round Table, четыре единицы оружия Fitzgibbon's Antiques & Oddities, все 15 единиц оружия и брони Mighty Treasures, две единицы оружия Grandam's Bags, две единицы оружия Bog Witch, всё снаряжение сеттингов, часть Vault
 of Ages и Dread GM Toolbox несут такой же блок `eq`,
 оставаясь в `items`; сеттинги кампаний не образуют таблицу бросков. Три таблицы снаряжения собирают их
-все: основного оружия там 529, вторичного 148, брони 122. До двух книг их сужает
+все: основного оружия там 531, вторичного 148, брони 122. До двух книг их сужает
 фильтр по источнику (239 / 73 / 69).
 
 ## Цвета категорий
@@ -606,6 +610,7 @@ of Ages и Dread GM Toolbox несут такой же блок `eq`,
 | Formidable Flasks | 42 | [Formidable Flasks](https://heartofdaggers.com/products/formidable-flasks/), [Formidable Flasks and How to Brew Them](https://heartofdaggers.com/products/formidable-flasks-and-how-to-brew-them/) | любительский перевод |
 | Mighty Treasures | 28 | [Mighty Treasures Volume 1](https://heartofdaggers.com/products/mighty-treasures-volume-1/), [2](https://heartofdaggers.com/products/mighty-treasures-volume-2/) | любительский перевод |
 | Grandam's Bags | 24 | [Grandam's Bags of Magic, Mischief and Merriment](https://heartofdaggers.com/products/grandams-bags-of-magic-mischief-and-merriment/) | любительский перевод |
+| Bog Witch | 25 | [Bog Witch](https://heartofdaggers.com/products/bog-witch/) | любительский перевод |
 | Предметы сообществ | 90 | [Community Magic Items](https://www.drivethrurpg.com/en/product/558159/community-magic-items-a-daggerheart-compatible-toolkit) | любительский перевод, названия сообществ по [daggerheart.su](https://ru.daggerheart.su/community) |
 | Стартовые предметы | 30 | Daggerheart SRD, Hope & Fear, Motherboard | Core - [daggerheart.su](https://ru.daggerheart.su/), остальное - любительский перевод |
 | Снаряжение сеттингов | 94 | Beast Feast, Colossus, Dark Heart, Motherboard | любительский перевод |
@@ -657,7 +662,7 @@ d119 совпадает со степенями свободы, перекос �
   **The Dragon's Vault**, **The Guide to Arazo's Artifacts**, наборы карточек **Many Worlds Tavern**,
   **Pistolheart**, **The Last Round Table**, **Escape the Veiled Halls**,
   **Fitzgibbon's Antiques & Oddities**, **Formidable Flasks**, **Mighty Treasures**,
-  **Grandam's Bags of Magic, Mischief and Merriment**,
+  **Grandam's Bags of Magic, Mischief and Merriment**, **Bog Witch**,
   **Community Magic Items**, **Alternate Loot &
   Consumable Tables** и любые записи Core, Hope & Fear и сеттингов кампаний,
   которых нет в SRD 2.0, под эту лицензию не подпадают: права на эти тексты

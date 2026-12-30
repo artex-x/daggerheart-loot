@@ -32,36 +32,37 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     StaticText "СКОЛЬКО"
     button "Любые" [pressed=true]
     button "По типам" [pressed=false]
-    StaticText "из 1326"
-    ... StaticText x36 of 40 same-shape siblings elided
+    StaticText "из 1351"
+    ... StaticText x31 of 35 same-shape siblings elided
     button "Все" [pressed=true]
     ... button x4 of 8 same-shape siblings elided
     button "Артефакты" [pressed=false]
     button "Проклятые предметы" [pressed=false]
-    button "Источник все 16 книг, без сеттингов" [expanded=false]
+    button "Источник все 17 книг, без сеттингов" [expanded=false]
     heading "Бросок: 6 предметов" [level=2]
     status ""
-      StaticText "Уголёк, Зеркало Фей, Хрустальная Чаша, Расстроитель, Шкура Йети,..." [namelen=80 namehash=ff797436]
-    link "Уголёк" [description=Открыть страницу url=/i/dve19]
-    button "В список: Уголёк" [expanded=false]
-    button "Ещё: Уголёк" [expanded=false haspopup=menu]
-    link "Зеркало Фей" [description=Открыть страницу url=/i/di15]
+      StaticText "Фроствирд (Пробуждённый), Седло Благословения Ветра, Рог Зверины..." [namelen=123 namehash=e949c121]
+    link "Фроствирд (Пробуждённый)" [description=Открыть страницу url=/i/dve25]
+    button "В список: Фроствирд (Пробуждённый)" [expanded=false]
+    button "Ещё: Фроствирд (Пробуждённый)" [expanded=false haspopup=menu]
+    link "Седло Благословения Ветра" [description=Открыть страницу url=/i/voa1_t1i]
     ... button x3 of 7 same-shape siblings elided
-    button "Ещё: Зеркало Фей" [expanded=false haspopup=menu]
-    link "Хрустальная Чаша" [description=Открыть страницу url=/i/dv24]
+    button "Ещё: Седло Благословения Ветра" [expanded=false haspopup=menu]
+    link "Рог Звериных Криков" [description=Открыть страницу url=/i/dv41]
     ... button x2 of 6 same-shape siblings elided
-    link "Расстроитель" [description=Открыть страницу url=/i/w30]
-    link "Шкура Йети" [description=Открыть страницу url=/i/w118]
-    DisclosureTriangle "Крупный зверь ЗВЕРИНАЯ ФОРМА · РАНГ 2" [expanded=false]
-    button "В список: Шкура Йети" [expanded=false]
-    button "Ещё: Шкура Йети" [expanded=false haspopup=menu]
-    button "Открыть карточку: Фляга Прозрения"
-    link "Фляга Прозрения" [description=Открыть страницу url=/i/ff5]
-    StaticText "5: Мастер раскрывает вам секрет о текущей или следующей сцене"
-    StaticText "6: Вы получаете преимущество на Броски Знания и Инстинкта до сле..." [namelen=78 namehash=527754b4]
-    button "Перебросить: Фляга Прозрения"
-    button "В список: Фляга Прозрения" [expanded=false]
-    button "Ещё: Фляга Прозрения" [expanded=false haspopup=menu]
+    link "Ледяные Рукавицы" [description=Открыть страницу url=/i/w47]
+    link "Рог Благородства" [description=Открыть страницу url=/i/cm10]
+    button "В список: Рог Благородства" [expanded=false]
+    button "Ещё: Рог Благородства" [expanded=false haspopup=menu]
+    button "Открыть карточку: Банка Статики"
+    StaticText "FORMIDABLE FLASKS"
+    link "Банка Статики" [description=Открыть страницу url=/i/ff27]
+    StaticText "Вы можете совершить Бросок Искусности, чтобы бросить эту банку в..." [namelen=221 namehash=a1683d4d]
+    DisclosureTriangle "Правила варки FORMIDABLE FLASKS AND HOW TO BREW THEM · С. 4 · ПР..." [expanded=false namelen=69 namehash=dd8bf4e7]
+    DisclosureTriangle "Варево, сваренное со Страхом, и побочные эффекты FORMIDABLE FLAS..." [expanded=false namelen=106 namehash=27a0ffe8]
+    button "Перебросить: Банка Статики"
+    button "В список: Банка Статики" [expanded=false]
+    button "Ещё: Банка Статики" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -83,62 +84,62 @@ RU
 daggerheart.com
 Альтернативные таблицы
 Артефакты
+Банка Статики
 Бросить
 Бросок
-В список: Зеркало Фей
-В список: Расстроитель
-В список: Уголёк
-В список: Фляга Прозрения
-В список: Хрустальная Чаша
-В список: Шкура Йети
+В список: Банка Статики
+В список: Ледяные Рукавицы
+В список: Рог Благородства
+В список: Рог Звериных Криков
+В список: Седло Благословения Ветра
+В список: Фроствирд (Пробуждённый)
 Войти
 Все
 Все в список
 Вся база
 Дополнения
-Ещё: Зеркало Фей
-Ещё: Расстроитель
-Ещё: Уголёк
-Ещё: Фляга Прозрения
-Ещё: Хрустальная Чаша
-Ещё: Шкура Йети
-Зеркало Фей
+Ещё: Банка Статики
+Ещё: Ледяные Рукавицы
+Ещё: Рог Благородства
+Ещё: Рог Звериных Криков
+Ещё: Седло Благословения Ветра
+Ещё: Фроствирд (Пробуждённый)
 ИИ-ассистенты
-Источниквсе 16 книг, без сеттингов
+Источниквсе 17 книг, без сеттингов
 К содержимому
 Конфиденциальность
+Ледяные Рукавицы
 ЛутDaggerheart
 Любые
 Обычные правила
 Открывать при запуске
-Открыть карточку: Зеркало Фей
-Открыть карточку: Расстроитель
-Открыть карточку: Уголёк
-Открыть карточку: Фляга Прозрения
-Открыть карточку: Хрустальная Чаша
-Открыть карточку: Шкура Йети
-Перебросить: Зеркало Фей
-Перебросить: Расстроитель
-Перебросить: Уголёк
-Перебросить: Фляга Прозрения
-Перебросить: Хрустальная Чаша
-Перебросить: Шкура Йети
+Открыть карточку: Банка Статики
+Открыть карточку: Ледяные Рукавицы
+Открыть карточку: Рог Благородства
+Открыть карточку: Рог Звериных Криков
+Открыть карточку: Седло Благословения Ветра
+Открыть карточку: Фроствирд (Пробуждённый)
+Перебросить: Банка Статики
+Перебросить: Ледяные Рукавицы
+Перебросить: Рог Благородства
+Перебросить: Рог Звериных Криков
+Перебросить: Седло Благословения Ветра
+Перебросить: Фроствирд (Пробуждённый)
 По типам
 Поиск
 Проклятые предметы
-Расстроитель
+Рог Благородства
+Рог Звериных Криков
+Седло Благословения Ветра
 Сколько предметов
 Сколько предметов: На единицу больше
 Сколько предметов: На единицу меньше
 Скопировать все
 Списки
 Таблицы
-Уголёк
 Условия использования
 Установить как приложение
-Фляга Прозрения
-Хрустальная Чаша
-Шкура Йети
+Фроствирд (Пробуждённый)
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
@@ -170,36 +171,37 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     StaticText "HOW MANY"
     button "Any" [pressed=true]
     button "By type" [pressed=false]
-    StaticText "of 1326"
-    ... StaticText x36 of 40 same-shape siblings elided
+    StaticText "of 1351"
+    ... StaticText x31 of 35 same-shape siblings elided
     button "All" [pressed=true]
     ... button x4 of 8 same-shape siblings elided
     button "Artifacts" [pressed=false]
     button "Cursed objects" [pressed=false]
-    button "Source all 16 books, no frames" [expanded=false]
+    button "Source all 17 books, no frames" [expanded=false]
     heading "Roll: 6 items" [level=2]
     status ""
-      StaticText "Ember, Fey Mirror, Crystal Chalice, Detuner, Yeti Coat, Flask of..." [namelen=70 namehash=f645305f]
-    link "Ember" [description=Open page url=/i/en/dve19]
-    button "Add to list: Ember" [expanded=false]
-    button "More: Ember" [expanded=false haspopup=menu]
-    link "Fey Mirror" [description=Open page url=/i/en/di15]
+      StaticText "Frostwyrd (Awakened), Windblessed Saddle, Horn of Bestial Cries,..." [namelen=105 namehash=f13c3a9e]
+    link "Frostwyrd (Awakened)" [description=Open page url=/i/en/dve25]
+    button "Add to list: Frostwyrd (Awakened)" [expanded=false]
+    button "More: Frostwyrd (Awakened)" [expanded=false haspopup=menu]
+    link "Windblessed Saddle" [description=Open page url=/i/en/voa1_t1i]
     ... button x3 of 7 same-shape siblings elided
-    button "More: Fey Mirror" [expanded=false haspopup=menu]
-    link "Crystal Chalice" [description=Open page url=/i/en/dv24]
+    button "More: Windblessed Saddle" [expanded=false haspopup=menu]
+    link "Horn of Bestial Cries" [description=Open page url=/i/en/dv41]
     ... button x2 of 6 same-shape siblings elided
-    link "Detuner" [description=Open page url=/i/en/w30]
-    link "Yeti Coat" [description=Open page url=/i/en/w118]
-    DisclosureTriangle "Powerful Beast BEASTFORM · TIER 2" [expanded=false]
-    button "Add to list: Yeti Coat" [expanded=false]
-    button "More: Yeti Coat" [expanded=false haspopup=menu]
-    button "Open card: Flask of Sight"
-    link "Flask of Sight" [description=Open page url=/i/en/ff5]
-    StaticText "5: The Game Master reveals to you a secret about the current sce..." [namelen=78 namehash=c427fcf0]
-    StaticText "6: You gain advantage on Knowledge and Instinct rolls until your..." [namelen=74 namehash=b8258620]
-    button "Reroll: Flask of Sight"
-    button "Add to list: Flask of Sight" [expanded=false]
-    button "More: Flask of Sight" [expanded=false haspopup=menu]
+    link "Ice Gloves" [description=Open page url=/i/en/w47]
+    link "Horn of Nobility" [description=Open page url=/i/en/cm10]
+    button "Add to list: Horn of Nobility" [expanded=false]
+    button "More: Horn of Nobility" [expanded=false haspopup=menu]
+    button "Open card: Static Jar"
+    StaticText "FORMIDABLE FLASKS"
+    link "Static Jar" [description=Open page url=/i/en/ff27]
+    StaticText "You can make a Finesse Roll to throw this jar at an adversary wi..." [namelen=175 namehash=c6525422]
+    DisclosureTriangle "Brewing a flask FORMIDABLE FLASKS AND HOW TO BREW THEM · P. 4 · ..." [expanded=false namelen=69 namehash=2803e404]
+    DisclosureTriangle "Fearbrewed flasks and side effects FORMIDABLE FLASKS AND HOW TO ..." [expanded=false namelen=91 namehash=e489a60e]
+    button "Reroll: Static Jar"
+    button "Add to list: Static Jar" [expanded=false]
+    button "More: Static Jar" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -217,12 +219,12 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
 4
 AI assistants
 API
-Add to list: Crystal Chalice
-Add to list: Detuner
-Add to list: Ember
-Add to list: Fey Mirror
-Add to list: Flask of Sight
-Add to list: Yeti Coat
+Add to list: Frostwyrd (Awakened)
+Add to list: Horn of Bestial Cries
+Add to list: Horn of Nobility
+Add to list: Ice Gloves
+Add to list: Static Jar
+Add to list: Windblessed Saddle
 All
 All to a list
 Alternate tables
@@ -230,49 +232,49 @@ Any
 Artifacts
 By type
 Copy all
-Crystal Chalice
 Cursed objects
-Detuner
 EN
-Ember
-Fey Mirror
-Flask of Sight
+Frostwyrd (Awakened)
+Horn of Bestial Cries
+Horn of Nobility
 How many items
 How many items: One higher
 How many items: One lower
+Ice Gloves
 Install as an app
 Lists
 LootDaggerheart
-More: Crystal Chalice
-More: Detuner
-More: Ember
-More: Fey Mirror
-More: Flask of Sight
-More: Yeti Coat
-Open card: Crystal Chalice
-Open card: Detuner
-Open card: Ember
-Open card: Fey Mirror
-Open card: Flask of Sight
-Open card: Yeti Coat
+More: Frostwyrd (Awakened)
+More: Horn of Bestial Cries
+More: Horn of Nobility
+More: Ice Gloves
+More: Static Jar
+More: Windblessed Saddle
+Open card: Frostwyrd (Awakened)
+Open card: Horn of Bestial Cries
+Open card: Horn of Nobility
+Open card: Ice Gloves
+Open card: Static Jar
+Open card: Windblessed Saddle
 Open on start
 Privacy
 RU
-Reroll: Crystal Chalice
-Reroll: Detuner
-Reroll: Ember
-Reroll: Fey Mirror
-Reroll: Flask of Sight
-Reroll: Yeti Coat
+Reroll: Frostwyrd (Awakened)
+Reroll: Horn of Bestial Cries
+Reroll: Horn of Nobility
+Reroll: Ice Gloves
+Reroll: Static Jar
+Reroll: Windblessed Saddle
 Roll
 Search
 Sign in
 Skip to content
-Sourceall 16 books, no frames
+Sourceall 17 books, no frames
 Standard rules
+Static Jar
 Supplements
 Tables
 Terms of use
 Whole catalog
-Yeti Coat
+Windblessed Saddle
 daggerheart.com

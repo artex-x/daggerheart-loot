@@ -14,6 +14,7 @@ deleted.
 
 ## Index
 
+- 2026-12-29 - [Bog Witch is source bw, one flat list of 25](decisions/2026-12-29-bog-witch-is-source-bw-one-flat-list-of-25.md)
 - 2026-12-25 - [Lists is the fourth job, and a phone has a bottom bar](decisions/2026-12-25-lists-is-the-fourth-job-and-a-phone-has-a-bottom-bar.md)
 - 2026-12-25 - [One rule serves a window of 480 px of height or less](decisions/2026-12-25-one-rule-serves-a-window-of-480-px-of-height-or-less.md)
 - 2026-12-25 - [The page is darker, and headings and record names draw in Source Serif 4](decisions/2026-12-25-the-page-is-darker-and-names-draw-in-source-serif-4.md)

@@ -94,7 +94,8 @@ export const TABLE_SLUG: Partial<Record<TableId, string>> = {
   fa: 'fitzgibbons_antiques_and_oddities',
   ff: 'formidable_flasks',
   mt: 'mighty_treasures',
-  gb: 'grandams_bags'
+  gb: 'grandams_bags',
+  bw: 'bog_witch'
 };
 export const SECTION_SLUG: Partial<Record<Section, string>> = {
   'roll/wondrous': 'roll/wondrous_environments',
@@ -110,7 +111,8 @@ export const SECTION_SLUG: Partial<Record<Section, string>> = {
   'roll/fa': 'roll/fitzgibbons_antiques_and_oddities',
   'roll/ff': 'roll/formidable_flasks',
   'roll/mt': 'roll/mighty_treasures',
-  'roll/gb': 'roll/grandams_bags'
+  'roll/gb': 'roll/grandams_bags',
+  'roll/bw': 'roll/bog_witch'
 };
 const TABLE_OF_SLUG = new Map(
   Object.entries(TABLE_SLUG).map(([id, slug]) => [slug, id as TableId])

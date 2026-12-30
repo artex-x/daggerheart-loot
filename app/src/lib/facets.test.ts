@@ -810,8 +810,8 @@ describe("a share link's facet rows", () => {
         for (const [g, most] of Object.entries(bound))
           expect(size(g), g).toBeLessThanOrEqual(most);
         const ownSources = new Set(records.filter((it) => it.src === 'homebrew').map(srcOf));
-        /* Fourteen books, the community items and four campaign frames. */
-        expect(size('src')).toBeLessThanOrEqual(19 + ownSources.size);
+        /* Sixteen books, the community items and four campaign frames. */
+        expect(size('src')).toBeLessThanOrEqual(21 + ownSources.size);
         const picked = { kind: ['weapon'], tier: ['2'] };
         const passed = records.filter((it) =>
           passes(picked, LIST_GROUPS, (g) => listFacets(it)[g] ?? '')

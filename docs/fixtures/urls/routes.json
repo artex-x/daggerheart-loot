@@ -224,6 +224,18 @@
     }
   },
   {
+    "hash": "#/roll/bog_witch",
+    "why": "Bog Witch, one pool of 25",
+    "resolves": {
+      "hash": "#/roll/bog_witch",
+      "tab": "roll",
+      "mode": "#/roll/bog_witch",
+      "rows": 0,
+      "printCards": 0,
+      "picked": []
+    }
+  },
+  {
     "hash": "#/roll/core",
     "why": "legacy: folds into roll/std with only Core picked",
     "resolves": {
@@ -290,10 +302,10 @@
       "hash": "#/tables/eq_weapon",
       "tab": "tables",
       "mode": null,
-      "rows": 529,
+      "rows": 531,
       "printCards": 0,
       "picked": [],
-      "count": "529"
+      "count": "531"
     }
   },
   {
@@ -561,6 +573,34 @@
     }
   },
   {
+    "hash": "#/tables/bog_witch",
+    "why": "one flat table, the fifteenth supplement",
+    "resolves": {
+      "hash": "#/tables/bog_witch",
+      "tab": "tables",
+      "mode": null,
+      "rows": 25,
+      "printCards": 0,
+      "picked": [],
+      "count": "25"
+    }
+  },
+  {
+    "hash": "#/tables/bog_witch/f_kind-equip",
+    "why": "a kind filter: the two weapons",
+    "resolves": {
+      "hash": "#/tables/bog_witch/f_kind-equip",
+      "tab": "tables",
+      "mode": null,
+      "rows": 2,
+      "printCards": 0,
+      "picked": [
+        "kind:equip"
+      ],
+      "count": "2 из 25"
+    }
+  },
+  {
     "hash": "#/tables/escape_the_veiled_halls/f_room-laboratory",
     "why": "a retired room filter: the group is unknown, so the table stays whole",
     "resolves": {
@@ -611,7 +651,7 @@
         "tier:2",
         "cls:mag"
       ],
-      "count": "52 из 529"
+      "count": "52 из 531"
     }
   },
   {
@@ -621,12 +661,12 @@
       "hash": "#/tables/eq_weapon/f_range-melee",
       "tab": "tables",
       "mode": null,
-      "rows": 219,
+      "rows": 221,
       "printCards": 0,
       "picked": [
         "range:melee"
       ],
-      "count": "219 из 529"
+      "count": "221 из 531"
     }
   },
   {
@@ -636,12 +676,12 @@
       "hash": "#/tables/eq_weapon/f_burden-2",
       "tab": "tables",
       "mode": null,
-      "rows": 284,
+      "rows": 285,
       "printCards": 0,
       "picked": [
         "burden:2"
       ],
-      "count": "284 из 529"
+      "count": "285 из 531"
     }
   },
   {
@@ -651,13 +691,13 @@
       "hash": "#/tables/eq_weapon/f_tier-1-2",
       "tab": "tables",
       "mode": null,
-      "rows": 257,
+      "rows": 259,
       "printCards": 0,
       "picked": [
         "tier:1",
         "tier:2"
       ],
-      "count": "257 из 529"
+      "count": "259 из 531"
     }
   },
   {
@@ -672,7 +712,7 @@
       "picked": [
         "tier:A"
       ],
-      "count": "1 из 529"
+      "count": "1 из 531"
     }
   },
   {
@@ -742,7 +782,7 @@
         "tier:1",
         "cls:phy"
       ],
-      "count": "70 из 529"
+      "count": "70 из 531"
     }
   },
   {
@@ -752,10 +792,10 @@
       "hash": "#/tables/eq_weapon/f_nosuch-1",
       "tab": "tables",
       "mode": null,
-      "rows": 529,
+      "rows": 531,
       "printCards": 0,
       "picked": [],
-      "count": "529"
+      "count": "531"
     }
   },
   {
@@ -1470,6 +1510,18 @@
     }
   },
   {
+    "hash": "#/roll/bw",
+    "why": "the old id of #/roll/bog_witch, read as it without rewriting the address",
+    "resolves": {
+      "hash": "#/roll/bw",
+      "tab": "roll",
+      "mode": "#/roll/bog_witch",
+      "rows": 0,
+      "printCards": 0,
+      "picked": []
+    }
+  },
+  {
     "hash": "#/roll/community",
     "why": "the old id of #/roll/community_items, read as it without rewriting the address",
     "resolves": {
@@ -1738,6 +1790,19 @@
       "printCards": 0,
       "picked": [],
       "count": "24"
+    }
+  },
+  {
+    "hash": "#/tables/bw",
+    "why": "the old id of #/tables/bog_witch, read as it without rewriting the address",
+    "resolves": {
+      "hash": "#/tables/bw",
+      "tab": "tables",
+      "mode": null,
+      "rows": 25,
+      "printCards": 0,
+      "picked": [],
+      "count": "25"
     }
   },
   {

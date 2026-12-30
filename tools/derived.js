@@ -35,7 +35,8 @@ const SRC = {
   fa: "Fitzgibbon's Antiques & Oddities",
   ff: 'Formidable Flasks',
   mt: 'Mighty Treasures',
-  gb: "Grandam's Bags"
+  gb: "Grandam's Bags",
+  bw: 'Bog Witch'
 };
 const RANGE = {
   melee: 'Melee',
@@ -220,6 +221,7 @@ const CARD_TABLES = [
   'ff',
   'mt',
   'gb',
+  'bw',
   'other_starting',
   'other_frames',
   'alt_item',

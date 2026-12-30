@@ -33,24 +33,24 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     StaticText "СКОЛЬКО"
     button "Любые" [pressed=true]
     button "По типам" [pressed=false]
-    StaticText "из 1330"
+    StaticText "из 1355"
     ... StaticText x6 of 10 same-shape siblings elided
     button "Все" [pressed=true]
     ... button x4 of 8 same-shape siblings elided
     button "Артефакты" [pressed=false]
     button "Проклятые предметы" [pressed=false]
-    button "Источник все 16 книг, без сеттингов" [expanded=false]
+    button "Источник все 17 книг, без сеттингов" [expanded=false]
     switch "Свои предметы (4)" [checked=true]
     heading "Бросок: 1 предмет" [level=2]
     status ""
-      StaticText "Ожерелье Мнимой Маскировки"
-    button "Открыть карточку: Ожерелье Мнимой Маскировки"
-    link "Ожерелье Мнимой Маскировки" [description=Открыть страницу url=/i/dv48]
+      StaticText "Мантия Презрения"
+    button "Открыть карточку: Мантия Презрения"
+    link "Мантия Презрения" [description=Открыть страницу url=/i/dv62]
     StaticText "потратить Надежду"
-    StaticText ", чтобы до конца сцены изменить маскировку на более высокий или ..." [namelen=78 namehash=44669c96]
-    button "Перебросить: Ожерелье Мнимой Маскировки"
-    button "В список: Ожерелье Мнимой Маскировки" [expanded=false]
-    button "Ещё: Ожерелье Мнимой Маскировки" [expanded=false haspopup=menu]
+    StaticText ", чтобы получить преимущество на бросок."
+    button "Перебросить: Мантия Презрения"
+    button "В список: Мантия Презрения" [expanded=false]
+    button "Ещё: Мантия Презрения" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -75,22 +75,22 @@ daggerheart.com
 Артефакты
 Бросить
 Бросок
-В список: Ожерелье Мнимой Маскировки
+В список: Мантия Презрения
 Все
 Вся база
 Дополнения
-Ещё: Ожерелье Мнимой Маскировки
+Ещё: Мантия Презрения
 ИИ-ассистенты
-Источниквсе 16 книг, без сеттингов
+Источниквсе 17 книг, без сеттингов
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
 Любые
+Мантия Презрения
 Обычные правила
-Ожерелье Мнимой Маскировки
 Открывать при запуске
-Открыть карточку: Ожерелье Мнимой Маскировки
-Перебросить: Ожерелье Мнимой Маскировки
+Открыть карточку: Мантия Презрения
+Перебросить: Мантия Презрения
 По типам
 Поиск
 Проклятые предметы
@@ -132,24 +132,24 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog?a
     StaticText "HOW MANY"
     button "Any" [pressed=true]
     button "By type" [pressed=false]
-    StaticText "of 1330"
+    StaticText "of 1355"
     ... StaticText x6 of 10 same-shape siblings elided
     button "All" [pressed=true]
     ... button x4 of 8 same-shape siblings elided
     button "Artifacts" [pressed=false]
     button "Cursed objects" [pressed=false]
-    button "Source all 16 books, no frames" [expanded=false]
+    button "Source all 17 books, no frames" [expanded=false]
     switch "Own items (4)" [checked=true]
     heading "Roll: 1 item" [level=2]
     status ""
-      StaticText "Necklace of Perceived Disguise"
-    button "Open card: Necklace of Perceived Disguise"
-    link "Necklace of Perceived Disguise" [description=Open page url=/i/en/dv48]
+      StaticText "Scorn Mantle"
+    button "Open card: Scorn Mantle"
+    link "Scorn Mantle" [description=Open page url=/i/en/dv62]
     StaticText "spend a Hope"
-    StaticText " to alter the disguise to higher or lower status for the scene."
-    button "Reroll: Necklace of Perceived Disguise"
-    button "Add to list: Necklace of Perceived Disguise" [expanded=false]
-    button "More: Necklace of Perceived Disguise" [expanded=false haspopup=menu]
+    StaticText " to gain advantage on the roll."
+    button "Reroll: Scorn Mantle"
+    button "Add to list: Scorn Mantle" [expanded=false]
+    button "More: Scorn Mantle" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -168,7 +168,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog?a
 AI assistants
 API
 Account: gm1@example.test
-Add to list: Necklace of Perceived Disguise
+Add to list: Scorn Mantle
 All
 Alternate tables
 Any
@@ -182,17 +182,17 @@ How many items: One lower
 Install as an app
 Lists
 LootDaggerheart
-More: Necklace of Perceived Disguise
-Necklace of Perceived Disguise
-Open card: Necklace of Perceived Disguise
+More: Scorn Mantle
+Open card: Scorn Mantle
 Open on start
 Privacy
 RU
-Reroll: Necklace of Perceived Disguise
+Reroll: Scorn Mantle
 Roll
+Scorn Mantle
 Search
 Skip to content
-Sourceall 16 books, no frames
+Sourceall 17 books, no frames
 Standard rules
 Supplements
 Tables

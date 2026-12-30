@@ -19,7 +19,7 @@ its public read API: the guide for people is `pages/en/ai.html` (Russian:
 `pages/ai.html`), the API reference `pages/en/developers.html` (Russian:
 `pages/developers.html`), and both are linked in the footer.
 
-1723 records in all - 924 items and consumables plus 799 pieces of equipment
+1748 records in all - 947 items and consumables plus 801 pieces of equipment
 (weapons, secondary weapons and armor) -
 each with a name, a description, a stat line where it has one, and an
 illustration. No tracking; signing in is optional, and without it nothing about
@@ -59,6 +59,7 @@ you reaches a server.
 | Formidable Flasks | family + 1-6 | 1 item |
 | Mighty Treasures | 1-28 | 1 item |
 | Grandam's Bags | 1-24 | 1 item |
+| Bog Witch | 1-25 | 1 item |
 | Whole catalog | a count 1-10, or 0-10 per type; tier, books, frames, own items | 0-50 results, no record or line twice |
 
 Core and Hope & Fear are the same Nd12 roll against the same 1-60 table, so they
@@ -78,7 +79,7 @@ an item of the "More" menu.
 
 **Tables** holds every table in full, including the alternate ones and the three
 equipment tables (weapons, secondary weapons, armor), each with its own search
-box and a list/grid switch. **Search** covers all 1723 records at once - names,
+box and a list/grid switch. **Search** covers all 1748 records at once - names,
 descriptions and stat lines, in both languages.
 
 Sections are addressable, and every heading has a copy-link button:
@@ -238,6 +239,7 @@ will not show WebP in `og:image`. Ids are stable and match `id` in `data.js`:
 | `ff` | Formidable Flasks | `ff13` |
 | `mt` | Mighty Treasures | `mt20` |
 | `gb` | Grandam's Bags | `gb8` |
+| `bw` | Bog Witch | `bw15` |
 | `cm` | Community items | `cm81` |
 | `f` | Campaign frame equipment | `f7` |
 | `q` | Core and Hope & Fear equipment | `q26` |
@@ -257,7 +259,9 @@ Formidable Flasks runs `ff1`-`ff42` in book order, six to a part: the six basic 
 Stormbrews, Dreambrews and Gambler's Brews `ff37`-`ff42`; the roll is the printed d6
 inside the family. Mighty Treasures runs `mt1`-`mt28` in book order over its two volumes
 (`mt1`-`mt15` Volume 1), the id number the roll. Grandam's Bags runs `gb1`-`gb24` in the
-order of the book's d24 table, the id number the roll.
+order of the book's d24 table, the id number the roll. Bog Witch runs `bw1`-`bw20` by the
+printed numbers of the book's potion table, then five more finds from the book `bw21`-`bw25`, the
+id number the roll.
 
 A homebrew item link, a share link, a print set link and a table link are
 link cards on the same host `daggerheart-loot.pages.dev`: each address answers
@@ -291,7 +295,7 @@ is ignored whole.
 
 The app opens on Core rules. The "Open on start" control pins the current
 section as the starting one; pressing it again restores the default. Any of the
-twenty sections works, as does any table by name. An item card or a list cannot be
+twenty-one sections works, as does any table by name. An item card or a list cannot be
 pinned - it is a snapshot that drifts away from the data.
 
 ## Running and developing
@@ -347,10 +351,10 @@ app/src/styles/       tokens.css and shared styles
 app/index.html        entry document, built into dist/index.html
 data.js               the data: window.LOOT
 card/*.svg            36 vectors for the print cards, exported from Figma
-img/*.webp            1408 pictures, 640x640, ~42 MB
+img/*.webp            1433 pictures, 640x640, ~42 MB
 img/thumb/*.webp      one 160x160 thumbnail per picture, drawn in rows
-og/*.jpg              the same pictures as JPEG for link previews, ~43 MB
-i/*.html              1723 stub pages per language with Open Graph markup: i/ Russian,
+og/*.jpg              the same pictures as JPEG for link previews, ~44 MB
+i/*.html              1748 stub pages per language with Open Graph markup: i/ Russian,
                       i/en/ English; the old host's mirror publishes them, the site
                       publishes the app with the same card (dist/i/); generated,
                       not committed
@@ -537,7 +541,7 @@ they sit in `window.LOOT.eq` and carry an `eq` block:
 | `bu` | burden: 1 one-handed, 2 two-handed, `'any'` either way |
 | `as` / `th` | Armor Score and base thresholds, armor only |
 | `line` | `id` of the first item in the upgrade line; empty on one-offs |
-| `alt` | optional: a second stat set (`tr`, `rg`, `dmg`, `dt`): Versatile weapons, Ember and the Steampowered Gauntlets; the print card draws it as a second strip |
+| `alt` | optional: a second stat set (`tr`, `rg`, `dmg`, `dt`): Versatile weapons, Ember, the Steampowered Gauntlets and The Witch's Magic Pestle; the print card draws it as a second strip |
 
 Records follow the order of the books, and ids are handed out in that order, so
 the table on screen matches the spread in the book. `ende` / `rud` hold only the
@@ -554,10 +558,10 @@ it deals. They usually agree, but the Shadowblade and the Ghostblade are
 Equipment is not only in `eq`. Eleven Wondrous Environments records, all 68 of The
 Dragon's Vault's weapons and armor, all 68 of Arazo's Artifacts', all 35 of Many Worlds
 Tavern's, all 68 of Pistolheart's, the three weapons of The Last Round Table, the four weapons of Fitzgibbon's Antiques &
-Oddities, all 15 of Mighty Treasures' weapons and armor, the two weapons of Grandam's Bags, and every campaign
+Oddities, all 15 of Mighty Treasures' weapons and armor, the two weapons of Grandam's Bags, the two of Bog Witch, and every campaign
 frame entry, plus some of Vault of Ages and Dread GM Toolbox, carry the same `eq` block
 while staying in `items`; campaign frames are not a roll table. The three equipment tables
-gather all of them: 529 weapons, 148 secondary weapons, 122 armor. The source
+gather all of them: 531 weapons, 148 secondary weapons, 122 armor. The source
 filter is what narrows those to the two books (239 / 73 / 69).
 
 ## Category colors
@@ -592,6 +596,7 @@ is a caption, not a category - and the stat line carries no color of its own.
 | Formidable Flasks | 42 | [Formidable Flasks](https://heartofdaggers.com/products/formidable-flasks/), [Formidable Flasks and How to Brew Them](https://heartofdaggers.com/products/formidable-flasks-and-how-to-brew-them/) | fan translation |
 | Mighty Treasures | 28 | [Mighty Treasures Volume 1](https://heartofdaggers.com/products/mighty-treasures-volume-1/), [2](https://heartofdaggers.com/products/mighty-treasures-volume-2/) | fan translation |
 | Grandam's Bags | 24 | [Grandam's Bags of Magic, Mischief and Merriment](https://heartofdaggers.com/products/grandams-bags-of-magic-mischief-and-merriment/) | fan translation |
+| Bog Witch | 25 | [Bog Witch](https://heartofdaggers.com/products/bog-witch/) | fan translation |
 | Community items | 90 | [Community Magic Items](https://www.drivethrurpg.com/en/product/558159/community-magic-items-a-daggerheart-compatible-toolkit) | fan translation, community names per [daggerheart.su](https://ru.daggerheart.su/community) |
 | Starting items | 30 | Daggerheart SRD, Hope & Fear, Motherboard | Core from [daggerheart.su](https://ru.daggerheart.su/), the rest a fan translation |
 | Campaign frames | 94 | Beast Feast, Colossus, Dark Heart, Motherboard | fan translation |
@@ -641,7 +646,7 @@ play at the table:
   **The Dragon's Vault**, **The Guide to Arazo's Artifacts**, the **Many Worlds Tavern** card sets,
   **Pistolheart**, **The Last Round Table**, **Escape the Veiled Halls**,
   **Fitzgibbon's Antiques & Oddities**, **Formidable Flasks**, **Mighty Treasures**,
-  **Grandam's Bags of Magic, Mischief and Merriment**,
+  **Grandam's Bags of Magic, Mischief and Merriment**, **Bog Witch**,
   **Community Magic Items**, the **Alternate Loot &
   Consumable Tables** and any Core, Hope & Fear or campaign frame record that
   the SRD 2.0 does not hold fall outside that license: their text belongs to its
