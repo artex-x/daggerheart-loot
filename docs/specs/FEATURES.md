@@ -195,8 +195,9 @@ starts with one random record, and a return shows the same draw and choices.
   potion table, 21-25 five more finds from the book; its table is one flat list. Its two weapons
   keep their printed tier and stats and stand in the weapon table too; The Witch's Magic
   Pestle (`bw22`) has a second stat set (`eq.alt`) that its text names too. The consumables
-  carry no tier, and it has no rule cards: Ignited, Frozen and Haunted are defined in the
-  text of `bw4`, `bw5` and `bw15` (owner, 2026-12-29;
+  carry no tier. `bw6` names the Werewolf card, `bw18` and `bw19` name the Tiny Red Ooze and
+  Tiny Green Ooze stat blocks; Ignited, Frozen and Haunted have no card and are defined in the
+  text of `bw4`, `bw5` and `bw15` (owner, 2026-12-29 and 2026-12-30;
   `docs/decisions/2026-12-29-bog-witch-is-source-bw-one-flat-list-of-25.md`).
   Escape the Veiled Halls is one flat list with no rooms (owner, 2026-11-07;
   `docs/decisions/2026-11-07-escape-the-veiled-halls-is-one-flat-list-with-no-rooms.md`).

@@ -3398,7 +3398,8 @@ ok(
 console.log('Bog Witch');
 /* One flat list of 25: 1-20 the printed numbers of the potion table, 21-25 more finds
    from the book; the two weapons keep their printed stats, the Pestle a second set too; no
-   other tier, no rarity, no rule card (docs/decisions, 2026-12-29). */
+   other tier, no rarity; only the Hairy Potion and the two ooze potions name a rule card (docs/decisions,
+   2026-12-29). */
 const bw = L.items.bw;
 ok(bw.length === 25, 'items.bw is not 25, but ' + bw.length);
 ok(
@@ -3412,11 +3413,26 @@ ok(
 );
 ok(
   bw.every((x) =>
-    ['tier_printed', 'tier', 'vol', 'rarity', 'print_rarity', 'refs', 'note', 'links'].every(
+    ['tier_printed', 'tier', 'vol', 'rarity', 'print_rarity', 'note', 'links'].every(
       (k) => !(k in x)
     )
   ),
-  'items.bw ships a working field, a rarity, an item tier, a volume or a rule card'
+  'items.bw ships a working field, a rarity, an item tier or a volume'
+);
+ok(
+  JSON.stringify(bw.filter((x) => x.refs).map((x) => [x.id, x.refs])) ===
+    JSON.stringify([
+      ['bw6', ['werewolf']],
+      ['bw18', ['tiny-red-ooze']],
+      ['bw19', ['tiny-green-ooze']]
+    ]),
+  'items.bw: only bw6 (werewolf), bw18 and bw19 (ooze stat blocks) carry a rule card'
+);
+['tiny-red-ooze', 'tiny-green-ooze'].forEach((k) =>
+  ok(
+    !!L.refs[k] && L.refs[k].url === 'https://ru.daggerheart.su/adversary/' + k,
+    k + ': expected its adversary page'
+  )
 );
 ok(
   JSON.stringify(
