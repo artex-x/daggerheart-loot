@@ -1,8 +1,9 @@
 <script lang="ts">
   /* The shell of the eighteen roll pages (DESIGN.md, "The Roll Page Rule"). The `h1` names the
      job, «Бросок»; up to 760 px it is read, not drawn, the picker row (the mode picker and
-     «Ещё») comes first, the controls follow and one line holds «Бросок N» and «Настроить».
-     From 761 px: the head with the mode pills, the control pane and the results. The DOM
+     «Ещё») comes first. Up to 999 px the controls follow and one line holds «Бросок N» and
+     «Настроить», which folds the rest. From 761 px: the head with the modes; from 1000 px the
+     control pane beside the results. The DOM
      differs by band: both at once would draw every field and id twice. */
   import { tick, untrack } from 'svelte';
   import type { Snippet } from 'svelte';
@@ -40,11 +41,13 @@
   interface Props {
     app: AppState;
     index: Index | null;
-    /** The line under the heading: drawn from 761 px, read below. */
+    /** The line under the heading: drawn from 1000 px, read below. */
     sub: string;
     help: Help | null;
     /** What came up, as «Бросок N» reads it. */
     rolled: string;
+    /** Whether a roll or a typed number set it: until then the line says «Строка N». */
+    rolledYet?: boolean;
     /** The results line in place of «Бросок N», where the roll has no row number. */
     heading?: string | undefined;
     /** The hidden status in place of the rolled names. */
@@ -56,6 +59,9 @@
     said: readonly Record_[];
     /** The closed «Настроить» while a row is narrowed: the value, lit. */
     lit?: string;
+    /** The way to type a number up to 999 px: a `button` beside «Настроить», or `only` where
+     *  the settings hold the number alone and the toggle itself says «Свой бросок». */
+    own?: 'button' | 'only' | undefined;
     /** Copies every option, where the roll offers a choice. */
     copy?: (() => void) | undefined;
     /** Why the page has nothing to roll. */
@@ -65,7 +71,7 @@
     /** The manual entry and the rows that narrow the roll. */
     settings: Snippet;
     /** The results block; receives `openRecord` and `openSettings`, which opens «Настроить»
-     *  up to 760 px and focuses its first control. */
+     *  up to 999 px and focuses its first control. */
     results: Snippet<[(r: Record_) => void, () => void]>;
   }
 
@@ -75,11 +81,13 @@
     sub,
     help,
     rolled,
+    rolledYet = true,
     heading,
     status,
     setActions = [],
     said,
     lit = '',
+    own,
     copy,
     empty,
     controls,
@@ -89,6 +97,8 @@
 
   const t = $derived(app.t);
   const narrow = $derived(app.band === 'narrow');
+  /* One column with the settings folded. */
+  const stacked = $derived(app.band !== 'wide');
 
   /* Page memory: neither is stored (docs/specs/STATE.md). */
   let cfgOpen = $state(false);
@@ -112,23 +122,29 @@
   /* Rule 20: the control that asked for «Настроить» leaves with its plate; the focus goes to
      the panel's first control. */
   async function openSettings(): Promise<void> {
-    if (narrow) cfgOpen = true;
+    if (stacked) cfgOpen = true;
     await tick();
-    const panel = narrow ? document.getElementById('rp-set') : root?.querySelector('.rp-set');
+    const panel = stacked ? document.getElementById('rp-set') : root?.querySelector('.rp-set');
     panel?.querySelector<HTMLElement>('button, input')?.focus();
   }
 
-  /* A band change draws the other layout. The panels keep the values; only these two flags
-     reset, and a focus lost with the old DOM goes to the results line. */
-  let wasNarrow: boolean | null = null;
+  async function typeOwn(): Promise<void> {
+    cfgOpen = true;
+    await tick();
+    document.querySelector<HTMLElement>('#rp-set .numbox input')?.focus();
+  }
+
+  /* A band change draws another layout. The panels keep the values; only the flag of a part
+     that goes resets, and a focus lost with the old DOM goes to the results line. */
+  let was: AppState['band'] | null = null;
   $effect.pre(() => {
-    const now = narrow;
+    const now = app.band;
     untrack(() => {
-      const moved = wasNarrow !== null && wasNarrow !== now;
-      wasNarrow = now;
-      if (!moved) return;
-      cfgOpen = false;
-      helpOpen = false;
+      const from = was;
+      was = now;
+      if (from === null || from === now) return;
+      if (from === 'wide' || now === 'wide') cfgOpen = false;
+      if (from === 'narrow' || now === 'narrow') helpOpen = false;
       const page = root;
       if (!page?.contains(document.activeElement)) return;
       void tick().then(() => {
@@ -153,45 +169,47 @@
   {#if sub}<p class="vh">{sub}</p>{/if}
   <PickerRow>
     <ModeRow {app} />
-    <MoreMenu {app} id="rp-more" size="sm">
-      {#snippet children(close: () => void)}
-        {#each setActions as a (a.label)}
-          <button
-            type="button"
-            role="menuitem"
-            tabindex="-1"
-            disabled={a.disabled}
-            onclick={() => {
-              close();
-              a.run();
-            }}><Icon name={a.icon} />{a.label}</button
-          >
-        {/each}
-        {#if copy}
-          {@const copyAll = copy}
-          <button
-            type="button"
-            role="menuitem"
-            tabindex="-1"
-            onclick={() => {
-              close();
-              copyAll();
-            }}><Icon name="copy" />{t.copyRoll}</button
-          >
-        {/if}
-        <PinItem {app} onpicked={close} />
-        {#if help}
-          <HelpItem
-            {help}
-            open={helpOpen}
-            onpicked={close}
-            ontoggle={() => {
-              helpOpen = !helpOpen;
-            }}
-          />
-        {/if}
-      {/snippet}
-    </MoreMenu>
+    {#if setActions.length || copy || help || app.pinOffered()}
+      <MoreMenu {app} id="rp-more" size="sm">
+        {#snippet children(close: () => void)}
+          {#each setActions as a (a.label)}
+            <button
+              type="button"
+              role="menuitem"
+              tabindex="-1"
+              disabled={a.disabled}
+              onclick={() => {
+                close();
+                a.run();
+              }}><Icon name={a.icon} />{a.label}</button
+            >
+          {/each}
+          {#if copy}
+            {@const copyAll = copy}
+            <button
+              type="button"
+              role="menuitem"
+              tabindex="-1"
+              onclick={() => {
+                close();
+                copyAll();
+              }}><Icon name="copy" />{t.copyRoll}</button
+            >
+          {/if}
+          <PinItem {app} onpicked={close} />
+          {#if help}
+            <HelpItem
+              {help}
+              open={helpOpen}
+              onpicked={close}
+              ontoggle={() => {
+                helpOpen = !helpOpen;
+              }}
+            />
+          {/if}
+        {/snippet}
+      </MoreMenu>
+    {/if}
   </PickerRow>
   {#if help && helpOpen}
     <!-- «Закрыть» returns the focus to «Ещё», which held the item (rule 20). -->
@@ -207,7 +225,17 @@
     />
   {/if}
 {:else}
-  <PageHead {app} title={t.jobRoll} {sub} {help} nav={modes} navBelow={app.band === 'mid'} />
+  <!-- In one column the line is read, not drawn, so the first result starts higher
+       (DESIGN.md, "The First-Screen Rule"). -->
+  <PageHead
+    {app}
+    title={t.jobRoll}
+    sub={stacked ? '' : sub}
+    {help}
+    nav={modes}
+    navBelow={stacked}
+  />
+  {#if stacked && sub}<p class="vh">{sub}</p>{/if}
 {/if}
 
 {#if empty}
@@ -215,8 +243,8 @@
 {:else}
   <RecordHost {app} {index}>
     {#snippet children(openRecord: (r: Record_) => void)}
-      <div class="rp" class:two={!narrow} bind:this={root}>
-        {#if narrow}
+      <div class="rp" class:two={!stacked} bind:this={root}>
+        {#if stacked}
           <div class="rp-ctrl">{@render controls()}</div>
         {:else}
           <Panel>
@@ -226,20 +254,8 @@
         {/if}
         <div class="rp-res">
           <div class="reshead">
-            <h2>{heading ?? t.rollHead.replace('%s', rolled)}</h2>
-            {#if narrow}
-              <Button
-                size="sm"
-                variant={lit ? 'toggle' : 'plain'}
-                expanded={cfgOpen}
-                controls={cfgOpen ? 'rp-set' : undefined}
-                bind:el={cfgBtn}
-                caret
-                onclick={() => {
-                  cfgOpen = !cfgOpen;
-                }}><Icon name="tune" />{lit || t.setUp}</Button
-              >
-            {:else}
+            <h2>{heading ?? (rolledYet ? t.rollHead : t.rowHead).replace('%s', rolled)}</h2>
+            {#if !narrow}
               {#each setActions as a (a.label)}
                 <Button
                   size="sm"
@@ -253,8 +269,28 @@
                 <Button size="sm" onclick={copy}><Icon name="copy" />{t.copyRoll}</Button>
               {/if}
             {/if}
+            {#if stacked}
+              {#if own === 'button'}
+                <Button variant="bare" size="sm" onclick={() => void typeOwn()}
+                  >{t.ownRoll}</Button
+                >
+              {/if}
+              <span class="setup">
+                <Button
+                  size="sm"
+                  variant={lit ? 'toggle' : 'plain'}
+                  expanded={cfgOpen}
+                  controls={cfgOpen ? 'rp-set' : undefined}
+                  bind:el={cfgBtn}
+                  caret
+                  onclick={() => {
+                    cfgOpen = !cfgOpen;
+                  }}><Icon name="tune" />{lit || (own === 'only' ? t.ownRoll : t.setUp)}</Button
+                >
+              </span>
+            {/if}
           </div>
-          {#if narrow && cfgOpen}
+          {#if stacked && cfgOpen}
             <div id="rp-set" class="rp-open"><Panel>{@render settings()}</Panel></div>
           {/if}
           <StatusRegion
@@ -282,18 +318,12 @@
     min-width: 0;
   }
 
-  /* From 761 px the roll button takes its own line when the picker's value and it do not fit
-     one. Up to 760 px the row stays one line and a long value is cut: a second line moves the
+  /* In the pane the roll button takes its own line when the picker's value and it do not fit
+     one. Up to 999 px the row stays one line and a long value is cut: a second line moves the
      first result past the first screen, and the select shows every name whole (DESIGN.md,
      "The Whole Message Rule" and "The First-Screen Rule"). */
   .rp.two .rp-ctrl {
     flex-wrap: wrap;
-  }
-
-  /* Up to 760 px the results line takes the thumb size up to 600 px and gives its growth
-     back from these margins (DESIGN.md, "The First-Screen Rule"). */
-  .rp:not(.two) .rp-ctrl {
-    margin-top: 0;
   }
 
   .rp-ctrl :global(.btn.primary) {
@@ -339,21 +369,39 @@
     line-height: 1.2;
   }
 
-  .reshead > :global(.btn) {
+  .reshead :global(.btn:not(.bare)) {
     height: max(28px, var(--thumb));
   }
 
-  .rp.two .reshead {
-    min-height: max(32px, var(--thumb));
-    margin: 0 0 12px;
+  .setup {
+    display: inline-flex;
   }
 
-  .rp.two .reshead h2 {
-    font-size: var(--t-title);
+  /* The heading, «Свой бросок» and «Настроить» on one line at 320 px. */
+  @media (max-width: 340px) {
+    .setup :global(svg) {
+      display: none;
+    }
   }
 
-  .rp.two .reshead > :global(.btn) {
-    height: max(32px, var(--thumb));
+  @media (min-width: 761px) {
+    /* The mode links end the head: 8 px more part their underline from the controls. */
+    .rp:not(.two) {
+      margin-top: 8px;
+    }
+
+    .reshead {
+      min-height: max(32px, var(--thumb));
+      margin-bottom: 12px;
+    }
+
+    .reshead h2 {
+      font-size: var(--t-title);
+    }
+
+    .reshead :global(.btn:not(.bare)) {
+      height: max(32px, var(--thumb));
+    }
   }
 
   .rp-open {

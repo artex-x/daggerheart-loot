@@ -882,7 +882,7 @@ describe('cardVersion', () => {
 describe('keepsTicks', () => {
   const at = (h: string) => parseHash(h);
 
-  it('keeps the ticks between two «Мои предметы» tabs', () => {
+  it('keeps the ticks between two «Хоумбрю» tabs', () => {
     expect(keepsTicks(at('#/homebrew'), at('#/homebrew/sources'))).toBe(true);
     expect(keepsTicks(at('#/homebrew'), at('#/homebrew/f_kind-item'))).toBe(true);
     expect(keepsTicks(at('#/homebrew/f_kind-item'), at('#/homebrew/sets'))).toBe(true);

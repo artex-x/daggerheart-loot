@@ -236,7 +236,7 @@ function pinOf(v: string): string | null {
      TABLE_IDS is not, because there is nothing specific behind it to reopen.
      `parseHash` cannot tell "no name" from "a name it did not recognize"
      (both come back `table: null`), so the bare case is read off the string
-     itself rather than off the route. «Мои предметы» is pinned by `#/homebrew` alone, one
+     itself rather than off the route. «Хоумбрю» is pinned by `#/homebrew` alone, one
      pin for every tab; like `#/tables/homebrew`, a build with no sign-in draws it as not
      found, address kept (docs/specs/FEATURES.md, "Homebrew"). */
   if (v === '#/tables/frames') return '#/tables/other_frames';
@@ -276,6 +276,9 @@ export interface Rolls {
   one: Partial<Record<string, { n: number; part: string }>>;
   /** Null before the first visit. */
   catalog: CatalogRoll | null;
+  /** Where a roll or a typed number set the result: `std`, `alt` or a section of `one`. Any
+   *  other page still shows the row it opens on. */
+  done: Partial<Record<string, boolean>>;
 }
 
 export class AppState {
@@ -289,7 +292,8 @@ export class AppState {
     std: 1,
     alt: { rarity: 'common', hope: 1, fear: 2 },
     one: {},
-    catalog: null
+    catalog: null,
+    done: {}
   });
 
   /**
@@ -542,6 +546,17 @@ export class AppState {
     this.selectable = ids;
   }
 
+  /** «Все»: ticks every drawn row, or unticks them with their taken counts. */
+  tickDrawn(on: boolean): void {
+    for (const id of this.selectable) {
+      if (on) this.sel.add(id);
+      else {
+        this.sel.delete(id);
+        this.picked.delete(id);
+      }
+    }
+  }
+
   /** The layout band: DESIGN.md, "The Two Breakpoints Rule". */
   band = $state<Band>('wide');
   /** From 1440 px: the editor's preview draws as the dossier. */
@@ -556,7 +571,7 @@ export class AppState {
    */
   pageBar = $state.raw<Snippet | null>(null);
 
-  /* The «Мои предметы» tabs and the source chips keep the ticks (`keepsTicks`). */
+  /* The «Хоумбрю» tabs and the source chips keep the ticks (`keepsTicks`). */
   #clearTicksOnLeave(from: Route): void {
     if (!keepsTicks(from, this.route)) this.#clearTicks();
   }
@@ -1365,6 +1380,17 @@ export class AppState {
     return this.recordFor(id);
   }
 
+  /** Returns whether `it` is one of the reader's own items as read. Not the opposite of
+   *  `isForeignItem`: that answers false while they load, which would draw the author's links
+   *  on another account's item for that moment. */
+  isOwnItem(it: Record_): boolean {
+    return (
+      isHomebrewRecord(it) &&
+      typeof it.hid === 'string' &&
+      !!this.homebrew?.items.some((r) => r.id === it.hid)
+    );
+  }
+
   /** Returns whether `it` is another account's homebrew item: a record with an id that is not
    *  one of the reader's own items. Signed in, only once the own items are read. */
   isForeignItem(it: Record_): boolean {
@@ -1719,6 +1745,14 @@ export class AppState {
       return null;
     }
     return view.token;
+  }
+
+  /**
+   * Whether the open page leads with the request to the list's owner: a players' link that
+   * is not the reader's own list. A GM link sends one too, from «Ещё».
+   */
+  get takeOffer(): boolean {
+    return this.requestToken !== null && this.sharedView?.shared?.audience === 'player';
   }
 
   /**
@@ -2738,7 +2772,13 @@ export class AppState {
     return true;
   }
 
-  /** Toggles the pin and says what happened: the pin button and the catalog's «Ещё» item. */
+  /** Returns whether the pin of an address would change anything: the default start page
+   *  offers none while nothing else is pinned. */
+  pinOffered(hash?: string): boolean {
+    return !(this.#home === DEFAULT_HOME && canonicalHash(hash ?? this.hash) === DEFAULT_HOME);
+  }
+
+  /** Toggles the pin and says what happened: the pin item of «Ещё». */
   pinHome(hash?: string): void {
     const wasHome = this.home === canonicalHash(hash ?? this.hash);
     if (!this.toggleHome(hash)) this.say((t) => t.saveFailed, { error: true });

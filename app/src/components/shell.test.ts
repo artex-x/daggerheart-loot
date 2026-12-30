@@ -12,6 +12,7 @@ import '../test/pages.js';
 import Shell from './Shell.svelte';
 import Toast from './Toast.svelte';
 import { expectNoA11yViolations } from '../test/a11y.js';
+import { pinItem } from '../test/pageHead.js';
 import { ICONS } from '../lib/icons.js';
 import { dict } from '../lib/dict.js';
 import {
@@ -752,8 +753,7 @@ describe('pinning the tables page', () => {
     router.navigate('#/tables');
     await tick();
 
-    const pin = screen.getByRole('button', { name: 'Открывать при запуске' });
-    await userEvent.click(pin);
+    await userEvent.click(await pinItem());
 
     expect(storage.get('dhloot.home.v1')).toBe('#/tables/eq_weapon');
     /* The address bar itself is still bare - the pin is real state, not a
@@ -764,12 +764,9 @@ describe('pinning the tables page', () => {
 
 describe('the toast, through what a real page raises it with', () => {
   it('is a status message, polite, for a plain notice', async () => {
-    /* Not #/roll/std - it is DEFAULT_HOME, so it starts pinned and the button
-       would already read "Открывается при запуске" before anything is
-       pressed. Wondrous is not the default, so this is the pin, not the
-       unpin, and it is the exact state #/roll/wondrous ~ pinned exercises. */
+    /* Not #/roll/std: the default start page offers no pin. */
     render(App, { env: at('#/roll/wondrous') });
-    await userEvent.click(screen.getByRole('button', { name: 'Открывать при запуске' }));
+    await userEvent.click(await pinItem());
     expect(screen.getByRole('status')).toHaveTextContent(
       'Приложение будет открываться на этом разделе'
     );
@@ -1439,7 +1436,7 @@ describe('the account control', () => {
     const cloud = fakeCloud(SEED, 'gm1');
     const { container } = render(App, { env: at('#/homebrew', { cloud }) });
     await screen.findByText('4 предмета из 100');
-    expect(document.title).toBe('Мои предметы - Генератор лута Daggerheart');
+    expect(document.title).toBe('Хоумбрю - Генератор лута Daggerheart');
     expect(container.querySelector('main')?.dataset['homebrew']).toBe('ready');
     cleanup();
     render(App, {
@@ -1465,27 +1462,27 @@ describe('the account control', () => {
     async (hash) => {
       const { container } = render(App, { env: at(hash, { cloud: fakeCloud(SEED) }) });
       expect(
-        await screen.findByRole('heading', { level: 1, name: 'Мои предметы' })
+        await screen.findByRole('heading', { level: 1, name: 'Хоумбрю' })
       ).toBeInTheDocument();
-      expect(document.title).toBe('Мои предметы - Генератор лута Daggerheart');
+      expect(document.title).toBe('Хоумбрю - Генератор лута Daggerheart');
       await expectNoA11yViolations(container);
     }
   );
 
   it.each([
-    '#/lists',
-    '#/lists/' + uuid(101),
-    '#/homebrew',
-    '#/homebrew/sets',
-    '#/homebrew/new',
-    '#/homebrew/hb_emberaxeaaaaaaaa'
-  ])('leaves the ring off on %s, where the lists job is lit', async (hash) => {
+    ['#/lists', 'lists'],
+    ['#/lists/' + uuid(101), 'lists'],
+    ['#/homebrew', 'homebrew'],
+    ['#/homebrew/sets', 'homebrew'],
+    ['#/homebrew/new', 'homebrew'],
+    ['#/homebrew/hb_emberaxeaaaaaaaa', 'homebrew']
+  ])('leaves the ring off on %s, where the %s job is lit', async (hash, job) => {
     render(App, { env: at(hash, { cloud: fakeCloud(SEED, 'gm1') }) });
     const button = await screen.findByRole('button', { name: 'Аккаунт: gm1@example.test' });
     expect(button).not.toHaveClass('on');
     expect(
       screen.getByRole('navigation', { name: 'Разделы' }).querySelector('[aria-current]')
-    ).toHaveAttribute('data-job', 'lists');
+    ).toHaveAttribute('data-job', job);
   });
 
   it.each(['#/i/ci1', '#/roll/std'])('leaves the ring off on %s', async (hash) => {
@@ -1531,16 +1528,16 @@ describe('the jobs and the lists in every build', () => {
       (a) => a.getAttribute('href') ?? ''
     );
 
-  it('draws the lists job signed out and signed in, and three jobs with no sign-in', async () => {
-    for (const cloud of [fakeCloud(SEED), fakeCloud(SEED, 'gm1'), null]) {
+  it('draws four jobs signed out, five signed in, and three with no sign-in', async () => {
+    const rows = [
+      [fakeCloud(SEED), ['/lists']],
+      [fakeCloud(SEED, 'gm1'), ['/lists', '/homebrew']],
+      [null, []]
+    ] as const;
+    for (const [cloud, own] of rows) {
       render(App, { env: at('#/roll/std', { cloud }) });
       await waitFor(() => {
-        expect(tabLinks()).toEqual([
-          '/roll/std',
-          '/tables',
-          '/search',
-          ...(cloud ? ['/lists'] : [])
-        ]);
+        expect(tabLinks()).toEqual(['/roll/std', '/tables', '/search', ...own]);
       });
       cleanup();
     }

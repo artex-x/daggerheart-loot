@@ -533,7 +533,10 @@ describe('the guard', () => {
     expect(row()).toEqual([t.save, t.del]);
     await userEvent.type(screen.getByLabelText(/Название/), '!');
     expect(row()).toEqual([t.save, t.del]);
-    expect(screen.getByRole('link', { name: t.myItems })).toHaveAttribute('href', '/homebrew');
+    expect(screen.getByRole('link', { name: t.srcHomebrew })).toHaveAttribute(
+      'href',
+      '/homebrew'
+    );
     expect(screen.queryByRole('link', { name: t.hbToMyItems })).toBeNull();
     /* The memory router sees no link press, so the test makes the link's navigation. */
     app.go('#/homebrew');
@@ -1377,14 +1380,13 @@ describe('the bar and the preview sheet up to 760 px', () => {
 });
 
 describe('no «?» on a field', () => {
-  it('draws none of the eight, and the three captions say what the site needs said', async () => {
+  it('draws none of the eight, and the two captions say what the site needs said', async () => {
     const { container } = await editor(AXE);
     await openRel();
     expect(container.querySelector('.hbform .helpbtn')).toBeNull();
     expect(screen.queryByRole('button', { name: /^Подсказка: / })).toBeNull();
-    expect(screen.getByText(t.hbSourceCap)).toBeInTheDocument();
     expect(screen.getByText(t.hbLineCap)).toBeInTheDocument();
-    expect(screen.getByLabelText(t.hbSource)).toHaveAccessibleDescription(t.hbSourceCap);
+    expect(screen.getByLabelText(t.hbSource)).not.toHaveAccessibleDescription();
     expect(screen.getByText(t.hbRefsUpTo)).toBeInTheDocument();
   });
 
@@ -1410,7 +1412,7 @@ describe('«В список» in the preview', () => {
 
   it('puts the saved item into a list as a link', async () => {
     const { cloud, page, container } = await editor(AXE);
-    await userEvent.click(screen.getByRole('button', { name: t.toList }));
+    await userEvent.click(screen.getByRole('button', { name: /^В список/ }));
     await expectNoA11yViolations(container);
     await userEvent.click(await screen.findByRole('button', { name: 'Пустой список' }));
     await toastSays(t.addedTo.replace('%s', 'Пустой список'));
@@ -2049,7 +2051,7 @@ describe('the link state and the actions', () => {
   it('copies the stored link of a clean item from the three actions of the card', async () => {
     const { app, container } = await editor(AXE);
     expect(line()).toBe(t.hbLinkSaved);
-    expect(actions()).toEqual([t.toList, t.copyLink, t.share]);
+    expect(actions()).toEqual([t.toList + t.toListHeld, t.copyLink, t.share]);
     expect(copyButton()).toHaveAccessibleDescription(t.hbLinkSaved);
     await userEvent.click(copyButton());
     expect(clipboard(app)).toBe(linkOf(app, AXE));
@@ -2224,7 +2226,7 @@ describe('the link state and the actions', () => {
       expect(foot()).not.toBeNull();
     });
     expect(line()).toBe(t.hbLinkSaved);
-    expect(actions()).toEqual([t.toList, t.copyLink, t.share]);
+    expect(actions()).toEqual([t.toList + t.toListHeld, t.copyLink, t.share]);
   });
 
   it('draws the preview as a dossier from 1440 px only', async () => {
@@ -2234,7 +2236,7 @@ describe('the link state and the actions', () => {
     cleanup();
     const { container } = await editor(AXE, { large: true });
     expect(card()).toHaveClass('dossier');
-    expect(actions()).toEqual([t.toList, t.copyLink, t.share]);
+    expect(actions()).toEqual([t.toList + t.toListHeld, t.copyLink, t.share]);
     await expectNoA11yViolations(container);
   });
 

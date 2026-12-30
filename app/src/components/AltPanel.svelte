@@ -41,6 +41,8 @@
 
   const t = $derived(app.t);
   const index = $derived(app.index);
+  /* The one-column page of `RollPage`. */
+  const stacked = $derived(app.band !== 'wide');
 
   /* Kept for the tab (docs/specs/STATE.md). */
   const rarity = $derived(app.rolls.alt.rarity);
@@ -68,6 +70,11 @@
     up: `${die}: ${t.stepUp}`
   });
 
+  function setDice(faces: { hope?: number; fear?: number }): void {
+    Object.assign(app.rolls.alt, faces);
+    app.rolls.done['alt'] = true;
+  }
+
   const hopeNames = $derived(names(t.hopeDie));
   const fearNames = $derived(names(t.fearDie));
 
@@ -88,6 +95,10 @@
   );
   const rolled = $derived(
     t.rollPair.replace('%a', String(roll.hope)).replace('%b', String(roll.fear))
+  );
+  /* The two dice name two rows until a roll or a typed number. */
+  const heading = $derived(
+    app.rolls.done['alt'] === true ? undefined : t.rowsHead.replace('%s', () => rolled)
   );
   const rarityOptions = $derived(RARITIES.map((r) => ({ id: r, label: t[rarityKey(r)] })));
 
@@ -113,13 +124,14 @@
   sub={t.subAlt}
   {help}
   {rolled}
+  {heading}
   {said}
   {lit}
   copy={choice ? () => void copyRoll(choice) : undefined}
 >
   {#snippet controls()}
-    <div class="altctrl" class:row={app.band === 'narrow'}>
-      {#if app.band === 'narrow'}
+    <div class="altctrl" class:row={stacked}>
+      {#if stacked}
         <RollSelect
           label={t.rarity}
           value={rarity}
@@ -147,7 +159,7 @@
       <Button
         variant="primary"
         onclick={() => {
-          Object.assign(app.rolls.alt, rollDuality(app.env.random));
+          setDice(rollDuality(app.env.random));
         }}
       >
         <Die faces={12} />{t.rollDuality}
@@ -173,7 +185,7 @@
             stepUpLabel={hopeNames.up}
             tone="hope"
             onchange={(n: number) => {
-              app.rolls.alt.hope = n;
+              setDice({ hope: n });
             }}
           />
         </div>
@@ -190,7 +202,7 @@
             stepUpLabel={fearNames.up}
             tone="fear"
             onchange={(n: number) => {
-              app.rolls.alt.fear = n;
+              setDice({ fear: n });
             }}
           />
         </div>
@@ -279,7 +291,7 @@
     justify-content: center;
   }
 
-  /* As `RollPage`'s control row up to 760 px: one line, a long chosen value is cut. The
+  /* As `RollPage`'s control row up to 999 px: one line, a long chosen value is cut. The
      4 px part it from the results line's 40 px buttons right under it. */
   .altctrl.row {
     flex-direction: row;

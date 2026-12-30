@@ -1,5 +1,5 @@
 <script lang="ts">
-  /* The Sources tab of «Мои предметы», `#/homebrew/sources` (m02, m19, m13 in the homebrew
+  /* The Sources tab of «Хоумбрю», `#/homebrew/sources` (m02, m19, m13 in the homebrew
      mocks): «Новый источник» first, the count of named sources, then each named source by
      creation with its count, «Разделы» and «Ещё» (rename, JSON, delete), and the default
      source last with its count and «Скачать JSON». A source's name links to its
@@ -491,16 +491,16 @@
               <a
                 class="name"
                 href={app.href(tablesHash('homebrew', { filter: { src: ['hb'] } }))}
-                >{t.srcHomebrew}</a
+                >{t.noSource}</a
               >
             {:else}
-              <span class="name">{t.srcHomebrew}</span>
+              <span class="name">{t.noSource}</span>
             {/if}
             <span class="count">{itemsN(defaultCount)}</span>
             <span class="acts">
               <Button
                 size="sm"
-                onclick={() => void app.exportHomebrew({ book: null }, t.srcHomebrew)}
+                onclick={() => void app.exportHomebrew({ book: null }, t.noSource)}
                 >{t.exportJson}</Button
               >
             </span>

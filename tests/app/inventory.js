@@ -332,7 +332,7 @@ async function hbTickTwo(d) {
   for (const name of names.slice(0, 2)) await d.tick(name);
 }
 
-/* «Импорт из файла» open on «Мои предметы», its lazy chunk loaded. The panel's caption is
+/* «Импорт из файла» open on «Хоумбрю», its lazy chunk loaded. The panel's caption is
    uppercase, and `innerText` reads it so. */
 async function hbImportOpen(d) {
   /* Up to 760 px the import is an item of the head's «Ещё». */
@@ -677,8 +677,9 @@ const STATES = [
   {
     id: '#/roll/wondrous ~ pinned',
     route: '#/roll/wondrous_environments',
-    why: 'the section pinned as the one to open on',
+    why: 'the section pinned as the one to open on, from «Ещё» of the head',
     enter: async (d) => {
+      await d.click('Ещё');
       await d.click('Открывать при запуске');
     },
     /* a 4000ms toast; arrived at afresh per language - see this file's header */
@@ -863,7 +864,7 @@ const STATES = [
     id: '#/roll/alt ~ mid band',
     route: '#/roll/alt',
     width: 768,
-    why: 'from 761 to 999 px: the head «Бросок», the pin and «Об этих таблицах», then the three mode pills on the row under them (DESIGN.md, "The Head Order Rule")'
+    why: 'from 761 to 999 px: the head «Бросок», «Об этих таблицах» and «Ещё», then the mode links on the row under them, and one column with the settings folded (DESIGN.md, "The Head Order Rule")'
   },
 
   /* The roll pages up to 760 px: the settings behind «Настроить» and the rest of the page's
@@ -872,7 +873,7 @@ const STATES = [
     id: '#/roll/std ~ set up',
     route: '#/roll/std',
     width: 360,
-    why: '«Настроить» open: the manual entry, the source and the type in a plate over the results',
+    why: '«Настроить» open: the manual entry, the source and the type in a plate over the results; «Строка 1» and «Свой бросок» in the results line',
     enter: async (d) => {
       await d.click('Настроить');
     }
@@ -881,7 +882,7 @@ const STATES = [
     id: '#/roll/std ~ more',
     route: '#/roll/std',
     width: 360,
-    why: '«Ещё» of the results line open: the copy of every option, the pin, the help',
+    why: '«Ещё» of the picker row open: the copy of every option and the help, no pin while nothing is pinned',
     enter: (d) => d.openMore(),
     again: (d) => d.openMore()
   },
@@ -921,11 +922,11 @@ const STATES = [
     route: '#/roll/alt',
     why: 'the two dice agreeing, which is the offer of a whole rarity',
     enter: async (d) => {
-      /* Up to 760 px the steppers are in «Настроить»: case 83 enters this state at 360. */
-      const narrow = (await d.count('.pickrow .morewrap')) > 0;
-      if (narrow) await d.click('Настроить');
+      /* Up to 999 px the steppers are in «Настроить»: case 83 enters this state at 360. */
+      const folded = (await d.count('.setup button')) > 0;
+      if (folded) await d.click('Настроить');
       await d.click('На единицу больше');
-      if (narrow) await d.click('Настроить');
+      if (folded) await d.click('Настроить');
     }
   },
 
@@ -1346,7 +1347,7 @@ const STATES = [
   {
     id: '#/tables ~ a row opened',
     route: '#/tables',
-    why: 'the record modal over a table',
+    why: 'the record modal over a table: previous and next, then «Закрыть»',
     enter: async (d) => {
       await d.click('Кольцо Тишины');
     }
@@ -1355,7 +1356,7 @@ const STATES = [
     id: '#/tables/eq_weapon ~ a row opened',
     route: '#/tables/eq_weapon',
     width: 360,
-    why: 'the record dialog as a bottom sheet at 360: «Закрыть» first, the dossier, then the dock of four controls',
+    why: 'the record dialog as a bottom sheet at 360: previous and next, «Закрыть», the dossier, then the dock',
     enter: async (d) => {
       await d.click('Палаш');
     }
@@ -1507,7 +1508,7 @@ const STATES = [
     id: '#/tables/eq_weapon ~ mid band',
     route: '#/tables/eq_weapon',
     width: 768,
-    why: 'the 761-999 px band: the wide head with the labeled pin and the tabs, the filters behind «Фильтры»'
+    why: 'the 761-999 px band: the wide head with «Ещё» and the tabs, the filters behind «Фильтры»'
   },
   {
     id: '#/tables/eq_weapon ~ filter sheet',
@@ -1604,16 +1605,28 @@ const STATES = [
     why: 'the third kind, three facet groups, the shortest'
   },
   {
-    id: '#/tables/eq_weapon ~ stat columns',
+    id: '#/tables/eq_weapon ~ pane',
     route: '#/tables/eq_weapon',
     width: 1440,
-    why: 'from 1440 px the weapon rows draw class, trait, range, damage and burden as five aligned columns at the right; the accessible name of a row is the same sentence as at 1100 px'
+    why: 'from 1440 px the empty detail pane beside the rows: «Выберите строку - карточка откроется здесь.»'
   },
   {
-    id: '#/tables/eq_armor ~ stat columns',
-    route: '#/tables/eq_armor',
+    id: '#/tables/eq_weapon ~ pane, a row picked',
+    route: '#/tables/eq_weapon',
     width: 1440,
-    why: 'from 1440 px the armor rows draw thresholds and score as two aligned columns at the right'
+    why: 'a pressed row in the pane: «1 из N», previous off and next, «Открыть страницу», the dossier and its action row; the row is the current one, and no dialog opens',
+    enter: async (d) => {
+      await d.click('Палаш');
+    }
+  },
+  {
+    id: '#/tables/eq_weapon ~ ticked, narrow',
+    route: '#/tables/eq_weapon',
+    width: 360,
+    why: 'the one-row bar of a table up to 760 px: «Выбрано: 1», «В список» and «Ещё», «Все» in the search row',
+    enter: async (d) => {
+      await d.tick('Палаш');
+    }
   },
   {
     id: '#/tables/eq_weapon ~ filtered',
@@ -1849,7 +1862,7 @@ const STATES = [
     id: '#/i/dve19 ~ saved twice as gm1',
     route: '#/i/dve19',
     as: 'gm1',
-    why: '«Сохранить себе» on a catalog record pressed twice in «Ещё»: the toast «Предмет «Уголёк (2)» сохранён в «Мои предметы»» with «Изменить»; the set line «Уголёк, Искра» names no copy',
+    why: '«Сохранить себе» on a catalog record pressed twice in «Ещё»: the toast «Предмет «Уголёк (2)» сохранён в «Хоумбрю»» with «Изменить»; the set line «Уголёк, Искра» names no copy',
     enter: async (d) => {
       await d.more('Сохранить себе');
       for (let i = 0; i < 40 && !(await d.text()).includes('«Уголёк» сохранён'); i++)
@@ -1933,7 +1946,7 @@ const STATES = [
   {
     id: '#/lists',
     route: '#/lists',
-    why: 'signed out: the two tabs, the head with the pin and no primary, the plate with the kind glyph, what a list is for and «Войти»'
+    why: 'signed out: the head with «Ещё» and no primary, the plate with the kind glyph, what a list is for and «Войти»'
   },
   {
     id: '#/lists ~ narrow',
@@ -1945,7 +1958,7 @@ const STATES = [
     id: '#/lists as gm1',
     route: '#/lists',
     as: 'gm1',
-    why: "the head with the pin, «Импорт из файла» and «Новый список»; «3 списка из 50» and «Выбрать»; gm1's three cards with «N позиций · изменён N назад» and a «Ещё: <name>» each; no group heading",
+    why: "the head with «Ещё» and «Новый список»; «3 списка из 50» and «Выбрать»; gm1's three cards with «N позиций · изменён N назад» and a «Ещё: <name>» each; no group heading",
     enter: async (d) => {
       await d.settled();
     }
@@ -2162,7 +2175,7 @@ const STATES = [
     id: '#/lists ~ import preview v2 as gm2',
     route: '#/lists',
     as: 'gm2',
-    why: 'example-v2.json chosen in an account with no homebrew: «Списков: 1, позиций: 3.» and «Своих предметов, которых нет в аккаунте: 2 - они станут вашими копиями в «Мои предметы».», then «Импортировать (1)» and «Отмена»',
+    why: 'example-v2.json chosen in an account with no homebrew: «Списков: 1, позиций: 3.» and «Своих предметов, которых нет в аккаунте: 2 - они станут вашими копиями в «Хоумбрю».», then «Импортировать (1)» and «Отмена»',
     enter: async (d) => {
       await importOpen(d);
       await d.upload(IMPORT('example-v2.json'));
@@ -2233,7 +2246,7 @@ const STATES = [
     id: SHOP + ' ~ own item as gm1',
     route: SHOP,
     as: 'gm1',
-    why: 'the row «Добавить свой предмет» after the entries pressed and expanded: the panel «Свой предмет в этот список» under it with «Название» *, «Описание», «В список», «Отмена» and the note on «Мои предметы»',
+    why: 'the row «Добавить свой предмет» after the entries pressed and expanded: the panel «Свой предмет в этот список» under it with «Название» *, «Описание», «В список», «Отмена» and the note on «Хоумбрю»',
     enter: async (d) => {
       await d.click('Добавить свой предмет');
     }
@@ -2346,7 +2359,7 @@ const STATES = [
     id: GM2_LIST + ' ~ axe saved as gm2',
     route: GM2_LIST,
     as: 'gm2',
-    why: "«Сохранить себе» pressed in the axe's modal: the row moves to the copy's new key, so the modal closes and the list page draws the row of the copy, with the toast «Предмет «Топор Тлеющих Углей» сохранён в «Мои предметы», строки ваших списков ведут на копию» and its «Изменить» (app/src/state/app.test.ts reads the relinked row)",
+    why: "«Сохранить себе» pressed in the axe's modal: the row moves to the copy's new key, so the modal closes and the list page draws the row of the copy, with the toast «Предмет «Топор Тлеющих Углей» сохранён в «Хоумбрю», строки ваших списков ведут на копию» and its «Изменить» (app/src/state/app.test.ts reads the relinked row)",
     enter: async (d) => {
       await d.click('Топор Тлеющих Углей');
       await d.more('Сохранить себе');
@@ -2383,7 +2396,7 @@ const STATES = [
   {
     id: ITEM_H + ' ~ sign-in prompt',
     route: ITEM_H,
-    why: 'signed out, «Сохранить себе» pressed: the boxed «Войдите, и копия предмета сохранится в «Мои предметы».» with «Войти»',
+    why: 'signed out, «Сохранить себе» pressed: the boxed «Войдите, и копия предмета сохранится в «Хоумбрю».» with «Войти»',
     enter: async (d) => {
       await d.more('Сохранить себе');
     }
@@ -2392,7 +2405,7 @@ const STATES = [
     id: ITEM_H + ' ~ saved as gm2',
     route: ITEM_H,
     as: 'gm2',
-    why: '«Сохранить себе» pressed in «Ещё»: the toast «Предмет «Скатка следопыта» сохранён в «Мои предметы»» with «Изменить»',
+    why: '«Сохранить себе» pressed in «Ещё»: the toast «Предмет «Скатка следопыта» сохранён в «Хоумбрю»» with «Изменить»',
     enter: async (d) => {
       await d.more('Сохранить себе');
       for (let i = 0; i < 40 && !(await d.text()).includes('сохранён в «Мои'); i++)
@@ -2654,7 +2667,7 @@ const STATES = [
     id: LIST_A + ' as gm4',
     route: '#/lists',
     as: 'gm4',
-    why: 'the account list page from 761 px: the side column first (the title input, «7 позиций из 100» with the save status, «Поделиться», «Печать», «Бросить по списку» and «Ещё», no price switch, «Заметки»), then «Выбрать» on its own row, seven rows with no tick, each with «Заметка» and «Ещё: <name>», and «Добавить свой предмет» after them',
+    why: 'the account list page from 1000 px: the head over the full column (the title input, «7 позиций из 100» with the save status, «Поделиться», «Печать», «Бросить по списку», «Ещё» and «Выбрать», no price switch, «Заметки»), then the caption row, seven rows with no tick, each with «Заметка» and «Ещё: <name>», and «Добавить свой предмет» after them',
     enter: async (d) => {
       await onAccount(d, SEVEN_SPECS);
     }
@@ -2782,7 +2795,7 @@ const STATES = [
     id: LIST_A + ' ~ list notes open as gm4',
     route: '#/lists',
     as: 'gm4',
-    why: "the side column's «Изменить» pressed: the list notes' area on the players' note «Лавка закрыта до утра», the GM option unmarked",
+    why: "the head's «Изменить» pressed: the list notes' area on the players' note «Лавка закрыта до утра», the GM option unmarked",
     enter: async (d) => {
       await onAccount(d, NOTED_SPECS);
       await d.click('Изменить');
@@ -2984,9 +2997,9 @@ const STATES = [
     why: 'the list «Ещё» from 761 px: «Скопировать текст», «Скачать JSON», «Удалить список»',
     enter: async (d) => {
       await onAccount(d, SEVEN_SPECS);
-      await d.openMore('.lacts .morewrap > [aria-haspopup="menu"]');
+      await d.openMore('.lhead-acts .morewrap > [aria-haspopup="menu"]');
     },
-    again: reopen('.lacts .morewrap > [aria-haspopup="menu"]')
+    again: reopen('.lhead-acts .morewrap > [aria-haspopup="menu"]')
   },
   {
     id: LIST_A + ' ~ many as gm4',
@@ -3086,9 +3099,9 @@ const STATES = [
   {
     id: '#/s/player-token-1 ~ selecting',
     route: '#/s/player-token-1',
-    why: 'the selection mode with no tick: the tick column, the bar with «Все» and «Снять выделение»',
+    why: '«Взять предметы» pressed: the tick column, each row a press that ticks it, the bar with «Все», «Сообщить, что беру» first and «Снять выделение»',
     enter: async (d) => {
-      await d.click('Выбрать');
+      await d.click('Взять предметы');
     }
   },
   {
@@ -3266,7 +3279,7 @@ const STATES = [
   {
     id: '#/s/player-token-1 ~ ticked',
     route: '#/s/player-token-1',
-    why: 'signed out, ci1 and cc1 ticked: the bar with «В список», «Печать», «Скопировать» and «Отправить запрос владельцу» last (its own line at 600 px or less)',
+    why: 'signed out, ci1 and cc1 ticked: the bar with «Сообщить, что беру» first, then «В список», «Печать» and «Скопировать текст»',
     enter: async (d) => {
       await d.tick('Первоклассный Спальный Мешок');
       await d.tick('Зелье Быстрого Шага');
@@ -3276,7 +3289,7 @@ const STATES = [
     id: '#/s/player-token-1 ~ ticked, compact',
     route: '#/s/player-token-1',
     width: 360,
-    why: 'signed out, ci1 and cc1 ticked up to 760 px: the bar is one action row, «В список», «Печать» and «Ещё», with «Скопировать текст» and «Отправить запрос владельцу» folded into «Ещё»',
+    why: 'signed out, ci1 and cc1 ticked up to 760 px: the bar is one row, the count with the total, «Сообщить, что беру» and «Ещё»; «Все» above the rows',
     enter: async (d) => {
       await d.tick('Первоклассный Спальный Мешок');
       await d.tick('Зелье Быстрого Шага');
@@ -3286,7 +3299,7 @@ const STATES = [
     id: '#/s/player-token-1 ~ ticked, compact, more open',
     route: '#/s/player-token-1',
     width: 360,
-    why: 'the same bar with «Ещё» open upward: «Скопировать текст» and «Отправить запрос владельцу», both enabled',
+    why: 'the same bar with «Ещё» open upward: «В список», «Печать», «Скопировать текст», a separator and «Снять выделение»',
     enter: async (d) => {
       await d.tick('Первоклассный Спальный Мешок');
       await d.tick('Зелье Быстрого Шага');
@@ -3364,11 +3377,11 @@ const STATES = [
   {
     id: '#/s/player-token-1 ~ sent',
     route: '#/s/player-token-1',
-    why: 'signed out, ci1 and cc1 ticked and «Отправить запрос владельцу» pressed: both ticks and both take lines kept, «Запрос отправлен» disabled last in the bar, the muted line under the actions «Отправлено: 2 позиции · 7 шт. Владелец подтвердит, и предметы уйдут из списка.», the toast «Запрос отправлен владельцу списка.»',
+    why: 'signed out, ci1 and cc1 ticked and «Сообщить, что беру» pressed: both ticks and both take lines kept, «Запрос отправлен» disabled first in the bar, the muted line under the actions «Отправлено: 2 позиции · 7 шт. Владелец подтвердит, и предметы уйдут из списка.», the toast «Запрос отправлен владельцу списка.»',
     enter: async (d) => {
       await d.tick('Первоклассный Спальный Мешок');
       await d.tick('Зелье Быстрого Шага');
-      await d.click('Отправить запрос владельцу');
+      await d.click('Сообщить, что беру');
       for (let i = 0; i < 40 && !(await d.count('.sentline')); i++) await d.settle();
     },
     /* a 4000ms toast; arrived at afresh per language - see this file's header */
@@ -3384,7 +3397,7 @@ const STATES = [
         await d.settle();
       await d.tick('Первоклассный Спальный Мешок');
       await d.tick('Зелье Быстрого Шага');
-      await d.click('Отправить запрос владельцу');
+      await d.click('Сообщить, что беру');
       for (let i = 0; i < 40 && !(await d.count('.sentline')); i++) await d.settle();
       await d.fake('decideNewest', 'player-token-1', 'declined');
       for (
@@ -3452,14 +3465,14 @@ const STATES = [
     id: '#/s/player-token-1 ~ sent and applied as gm2',
     route: '#/s/player-token-1',
     as: 'gm2',
-    why: 'ci1 and q23 sent by hand with «Отправить запрос владельцу» and applied in full by the owner: the toast «Владелец принял ваш запрос.» with «В список», the line «Владелец принял запрос.» under the actions',
+    why: 'ci1 and q23 sent by hand with «Сообщить, что беру» and applied in full by the owner: the toast «Владелец принял ваш запрос.» with «В список», the line «Владелец принял запрос.» under the actions',
     enter: async (d) => {
       /* The decision is heard on the share topic only once it is joined. */
       for (let i = 0; i < 40 && !(await d.count('.said[data-live="live"]')); i++)
         await d.settle();
       await d.tick('Первоклассный Спальный Мешок');
       await d.tick('Скипетр');
-      await d.click('Отправить запрос владельцу');
+      await d.click('Сообщить, что беру');
       for (let i = 0; i < 40 && !(await d.count('.sentline')); i++) await d.settle();
       await d.fake('decideNewest', 'player-token-1', 'applied');
       for (
@@ -3493,7 +3506,7 @@ const STATES = [
   {
     id: '#/search',
     route: '#/search',
-    why: 'the page as opened: the head with the lead and the labeled pin, the box focused, «Все» pressed and three kinds unpressed, the start plate «Что ищем?» with three examples'
+    why: 'the page as opened: the head with the lead and «Ещё», the box focused, «Все» pressed and three kinds unpressed, the start plate «Что ищем?» with three examples'
   },
   {
     id: '#/search ~ narrow',
@@ -3870,7 +3883,7 @@ const STATES = [
   {
     id: '#/i/ci1 ~ save signed out',
     route: '#/i/ci1',
-    why: '«Сохранить себе» on a catalog record pressed signed out: the boxed «Войдите, и копия предмета сохранится в «Мои предметы».» with «Войти»',
+    why: '«Сохранить себе» on a catalog record pressed signed out: the boxed «Войдите, и копия предмета сохранится в «Хоумбрю».» with «Войти»',
     enter: async (d) => {
       await d.more('Сохранить себе');
     }
@@ -4038,7 +4051,7 @@ const STATES = [
     id: '#/homebrew as gm1',
     route: '#/homebrew',
     as: 'gm1',
-    why: 'the Items tab: the head with the tab pills with their counts, the pin and «Новый предмет», then «4 предмета из 100», «Импорт из файла» and «Выбрать» (no search under eight items), the axe under «Мастерская Ольхи · Холодное оружие» and the other three under «Хоумбрю»'
+    why: 'the Items tab: the job «Хоумбрю» lit, the head with the tab links with their counts, «Ещё» and «Новый предмет», then «4 предмета из 100», «Импорт из файла» and «Выбрать» (no search under eight items), the axe under «Мастерская Ольхи · Холодное оружие» and the other three under «Без источника»'
   },
   {
     id: '#/homebrew as gm3',
@@ -4051,7 +4064,7 @@ const STATES = [
     route: '#/homebrew',
     as: 'gm3',
     width: 768,
-    why: 'from 761 to 999 px: the head «Мои предметы», the pin and «Новый предмет», then the four tab pills with their counts on the row under them (DESIGN.md, "The Head Order Rule")'
+    why: 'from 761 to 999 px: the head «Хоумбрю», «Ещё» and «Новый предмет», then the four tab links with their counts on the row under them (DESIGN.md, "The Head Order Rule")'
   },
   {
     id: '#/homebrew ~ search as gm3',
@@ -4190,8 +4203,9 @@ const STATES = [
     id: '#/homebrew ~ pinned as gm1',
     route: '#/homebrew',
     as: 'gm1',
-    why: 'the home button pressed: «Открывается при запуске» pressed, the toast «Приложение будет открываться на этом разделе»',
+    why: 'the pin of «Ещё» pressed: the toast «Приложение будет открываться на этом разделе»',
     enter: async (d) => {
+      await d.click('Ещё');
       await d.click('Открывать при запуске');
     },
     /* a 4000ms toast; arrived at afresh per language - see this file's header */
@@ -4230,7 +4244,7 @@ const STATES = [
     width: 360,
     why: 'the picker pressed: the sheet with the four tabs, their counts and «39 предметов из 100»',
     enter: async (d) => {
-      await d.click('Мои предметы: Предметы');
+      await d.click('Хоумбрю: Предметы');
     }
   },
   {
@@ -4264,7 +4278,7 @@ const STATES = [
     route: '#/homebrew',
     as: 'gm3',
     width: 360,
-    why: 'the bar up to 760 px: «В список», «Печать», «Ещё» and «Снять выделение», no strip',
+    why: 'the bar up to 760 px: the count, «В список» and «Ещё» on one row; «Все» above the rows',
     enter: hbTickTwo
   },
   {
@@ -4272,7 +4286,7 @@ const STATES = [
     route: '#/homebrew',
     as: 'gm3',
     width: 360,
-    why: "the bar's «Ещё» pressed: the menu opens upward with the copy, the move, the JSON, a separator and «Удалить (2)»",
+    why: "the bar's «Ещё» pressed: the menu opens upward with the print, the copy, the move, the JSON, «Удалить (2)», a separator and «Снять выделение»",
     enter: async (d) => {
       await hbTickTwo(d);
       await d.openMore('.selbarwrap [aria-haspopup="menu"]');
@@ -4594,7 +4608,7 @@ const STATES = [
   {
     id: '#/homebrew/new',
     route: '#/homebrew/new',
-    why: 'signed out: the heading «Мои предметы» and the sign-in plate with «Войдите, чтобы создавать свои предметы.» and «Войти»'
+    why: 'signed out: the heading «Хоумбрю» and the sign-in plate with «Войдите, чтобы создавать свои предметы.» and «Войти»'
   },
   {
     id: '#/homebrew/new as gm1',
@@ -4739,7 +4753,7 @@ const STATES = [
     id: '#/homebrew/' + HB_AXE + ' ~ session ended as gm1',
     route: '#/homebrew/' + HB_AXE,
     as: 'gm1',
-    why: 'a typed name, then a sign-out in another tab: «Мои предметы» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same',
+    why: 'a typed name, then a sign-out in another tab: «Хоумбрю» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same',
     enter: async (d) => {
       await d.type('Название', ' у моста');
       await d.fake('auth.signOut');

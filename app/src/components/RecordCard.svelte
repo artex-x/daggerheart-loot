@@ -63,6 +63,8 @@
      *  picture beside the text from 761 px and 4:3 above it below (DESIGN.md, "The Dossier
      *  Rule"). */
     dossier?: boolean;
+    /** The dossier in the detail pane: the picture above the text at every width. */
+    slim?: boolean;
     /** `h1` where the card is the page. */
     heading?: 'h1' | 'h2';
     /** The lines under the name: where the record is from, when it changed. */
@@ -100,16 +102,18 @@
     /** The action row, or the add-to-list control in the editor's preview - only the full
      *  card draws it, the same as `actions`. */
     pick?: Snippet | undefined;
-    /** Watches the action row, the dock at the window's bottom up to 760 px. */
+    /** Watches the action row, the dock at the window's bottom up to 760 px and in a short
+     *  window. */
     dock?: Attachment<HTMLElement> | undefined;
     /** The viewer is the author: an own set's name and each own rule card link to their
-     *  tabs on «Мои предметы». The account's own card on a catalog record links there too. */
+     *  tabs on «Хоумбрю». The account's own card on a catalog record links there too. */
     manage?: boolean;
   }
 
   const {
     variant = 'full',
     dossier = false,
+    slim = false,
     heading = 'h2',
     sub,
     it,
@@ -293,7 +297,7 @@
   {/if}
 {/snippet}
 
-<article class="card {variant}" class:dossier data-id={it.id}>
+<article class="card {variant}" class:dossier class:slim data-id={it.id}>
   <!-- The picture goes one step deeper than where it is drawn: a result opens the dialog,
        the dialog links to the page, and on the page or the editor's preview it is a
        picture only (docs/specs/FEATURES.md, "Records"). -->
@@ -1072,14 +1076,21 @@
 
   /* ---------- the roll card face ----------
      The row face is the base: the picture 96px beside the text, no number. The tall face needs
-     a `faces` container of 641px, which a roll provides only while it sits on one line
-     (DESIGN.md, "The Roll Page Rule"); up to 600px no container is that wide, so the phone
-     keeps the row face. */
+     a `faces` container of 641px, which a roll provides only for two results; a lone one
+     provides `lone` (DESIGN.md, "The Roll Page Rule"). Up to 600px no container is that wide,
+     so the phone keeps the row face. */
+  /* The plate is the result's (`RollResult`), which holds the actions too; the face keeps the
+     clip of its picture. */
   .card.face {
     position: relative;
     flex-direction: row;
     align-items: flex-start;
     isolation: isolate;
+    background: none;
+    border: 0;
+    border-radius: calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;
+    box-shadow: none;
+    animation: none;
   }
 
   .card.face .card-media {
@@ -1096,6 +1107,17 @@
 
   .card.face :global(.badge.num) {
     display: none;
+  }
+
+  /* A lone result: the row face with a large picture. */
+  @container lone (min-width: 641px) {
+    .card.face .card-media {
+      width: 300px;
+    }
+
+    .card.face .card-name {
+      font-size: var(--t-section);
+    }
   }
 
   /* The tall face: the body is not positioned, so the number badge anchors to the card. The
@@ -1158,12 +1180,36 @@
     box-shadow: none;
     overflow: visible;
     animation: none;
+    max-width: var(--dossier-w);
+    margin-inline: auto;
   }
 
   .card.dossier .card-media {
     max-height: 40dvh;
     aspect-ratio: 4 / 3;
     border-radius: var(--r);
+  }
+
+  .card.dossier.slim .card-media {
+    max-height: 200px;
+  }
+
+  /* Four controls on one line of the 386 px pane; the author's fifth wraps. */
+  .card.dossier.slim .cardpick > :global(:is(.btn, .seldrop, .morewrap)) {
+    flex: 1 1 auto;
+  }
+
+  .card.dossier.slim .cardpick :global(:is(.btn, .seldrop > .btn, .morewrap > .btn)) {
+    justify-content: center;
+    width: 100%;
+    height: max(40px, var(--thumb));
+    padding: 0 8px;
+    gap: 6px;
+    font-size: var(--t-data);
+  }
+
+  .card.dossier.slim .cardpick > :global(.btn) {
+    width: auto;
   }
 
   .card.dossier .card-body {
@@ -1208,9 +1254,11 @@
   }
 
   /* The dock (DESIGN.md, "The Dossier Rule"): the action row sticks to the bottom of the
-     window or of the sheet. A flex item, not a grid one, which cannot leave its row. */
-  @media (max-width: 760px) {
-    .card.dossier .cardpick {
+     window or of the sheet, up to 760 px and in a short window at each width. Only on the
+     record page and in the dialog: the editor's preview draws none. A flex item, not a grid
+     one, which cannot leave its row. */
+  @media (max-width: 760px), (max-height: 480px) {
+    :global(:is(.itempage, .modal-card)) > .card.dossier .cardpick {
       position: sticky;
       bottom: 0;
       z-index: 3;
@@ -1223,7 +1271,7 @@
     }
 
     /* The insets of three controls on one line at 360 px in RU. */
-    .card.dossier .cardpick :global(.btn) {
+    :global(:is(.itempage, .modal-card)) > .card.dossier .cardpick :global(.btn) {
       width: 100%;
       justify-content: center;
       padding: 0 9px;
@@ -1231,7 +1279,10 @@
       font-size: var(--t-small);
     }
 
-    .card.dossier .cardpick > :global(:is(.btn, .seldrop, .morewrap)) {
+    :global(:is(.itempage, .modal-card))
+      > .card.dossier
+      .cardpick
+      > :global(:is(.btn, .seldrop, .morewrap)) {
       flex: 1 1 auto;
       width: auto;
     }
@@ -1241,15 +1292,14 @@
     .card.dossier .cardpick :global(:is(a, button)) {
       scroll-margin-bottom: calc(-1 * var(--dock-h, var(--pdock-h, 0px)));
     }
-  }
 
-  /* The page's dock is on the window's bottom under a short text too; the footer keeps its
-     height clear (`Shell.svelte`). */
-  @media (max-width: 760px) {
+    /* The page's dock is on the window's bottom under a short text too; the footer keeps its
+       height clear (`Shell.svelte`). In a wide window its controls keep the card's width. */
     :global(.itempage) > .card.dossier .cardpick {
       position: fixed;
       inset: auto 0 0;
       margin: 0;
+      padding-inline: max(16px, calc((100% - var(--dossier-w)) / 2));
     }
   }
 
@@ -1263,46 +1313,55 @@
   }
 
   @media (min-width: 560px) {
-    .card.dossier .card-media {
+    .card.dossier:not(.slim) .card-media {
       width: 40%;
       max-height: none;
       aspect-ratio: 1;
     }
 
-    .card.dossier .card-body {
+    .card.dossier:not(.slim) .card-body {
       flex: 1 1 0;
-    }
-  }
-
-  @media (min-width: 560px) and (max-width: 760px) and (max-height: 480px) {
-    .card.dossier .card-media {
-      max-height: 50dvh;
     }
   }
 
   /* The actions follow a text shorter than the picture: the second row takes the rest. */
   @media (min-width: 761px) {
-    .card.dossier {
+    .card.dossier:not(.slim) {
       display: grid;
       grid-template-columns: clamp(260px, 40%, 460px) minmax(0, 1fr);
       grid-template-rows: auto 1fr;
       gap: 14px 32px;
       align-items: start;
-      max-width: var(--dossier-w);
-      margin-inline: auto;
     }
 
-    .card.dossier .card-media {
+    .card.dossier:not(.slim) .card-media {
       grid-row: 1 / span 2;
       width: 100%;
     }
 
-    .card.dossier :is(.card-body, .cardpick) {
+    .card.dossier:not(.slim) :is(.card-body, .cardpick) {
       grid-column: 2;
     }
 
-    .card.dossier .card-name {
+    .card.dossier:not(.slim) .card-name {
       font-size: var(--t-display);
+    }
+  }
+
+  /* A short window keeps the flex form at each width: a grid item cannot be the dock. */
+  @media (min-width: 560px) and (max-height: 480px) {
+    :global(:is(.itempage, .modal-card)) > .card.dossier {
+      display: flex;
+      gap: 14px 16px;
+    }
+
+    :global(:is(.itempage, .modal-card)) > .card.dossier .card-media {
+      width: 40%;
+      max-height: 50dvh;
+    }
+
+    :global(:is(.itempage, .modal-card)) > .card.dossier .card-name {
+      font-size: var(--t-page);
     }
   }
 </style>

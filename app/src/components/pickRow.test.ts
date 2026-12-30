@@ -629,7 +629,7 @@ describe('«Сохранить себе» on a catalog record', () => {
     expect(await ownKeys(world)).toHaveLength(1);
   });
 
-  it('(h) says "Save to My items" and the numbered copy in English', async () => {
+  it('(h) says "Save to Homebrew" and the numbered copy in English', async () => {
     const en = dict('en');
     const world = fakeCloud(SEED, 'gm2');
     const app = new AppState(env(world));
@@ -640,12 +640,12 @@ describe('«Сохранить себе» on a catalog record', () => {
     });
     const { container } = render(PickRow, { app, index: app.index!, it: rope(app) });
     await openMore(en.moreMenu);
-    await userEvent.click(screen.getByRole('menuitem', { name: 'Save to My items' }));
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Save to Homebrew' }));
     await waitFor(() => {
       expect(app.toast?.msg).toBe(en.saveItemSaved.replace('%s', 'Rope'));
     });
     await openMore(en.moreMenu);
-    await userEvent.click(screen.getByRole('menuitem', { name: 'Save to My items' }));
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Save to Homebrew' }));
     await waitFor(() => {
       expect(app.toast?.msg).toBe(en.saveItemSaved.replace('%s', 'Rope (2)'));
     });

@@ -718,12 +718,13 @@ describe('homebrew sources', () => {
       held.body.error.problems[0].text.en,
       dict('en').hbSourceTaken.replace('%s', 'grimoire')
     );
-    const home = await me('/homebrew-sources/' + B(2), {
-      method: 'PUT',
-      none: true,
-      body: { content: { ru: 'Хоумбрю' } }
-    });
-    assert.equal(home.status, 422);
+    for (const content of [{ ru: 'Хоумбрю' }, { ru: 'Без источника' }, { en: 'No source' }]) {
+      const home = await read(
+        await me('/homebrew-sources/' + B(2), { method: 'PUT', none: true, body: { content } })
+      );
+      assert.equal(home.status, 422);
+      assert.equal(home.body.error.problems[0].rule, 'duplicate');
+    }
     const twin = await me('/homebrew-sources/' + B(1), {
       method: 'PUT',
       rev: 1,

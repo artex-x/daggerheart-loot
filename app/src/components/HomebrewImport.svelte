@@ -1,5 +1,5 @@
 <script lang="ts">
-  /* «Импорт предметов из файла JSON» under «Импорт из файла» on «Мои предметы» (m15): a
+  /* «Импорт предметов из файла JSON» under «Импорт из файла» on «Хоумбрю» (m15): a
      `homebrew-v1` or `homebrew-v2` file or the data zip's `homebrew.json`, its preview with the counts, the
      names of the held items, cards and sources and of the new items with a held name,
      one «Куда» row per source of the file, skip or update for the held keys, and the press
@@ -236,7 +236,7 @@
     namesOpen = namesOpen.includes(id) ? namesOpen.filter((x) => x !== id) : [...namesOpen, id];
   }
   /* The targets drawn and sent: a held source another tab deleted during the preview falls
-     back to the row's default, so its items never go to «Хоумбрю» unseen. */
+     back to the row's default, so its items never lose their source unseen. */
   const targets = $derived.by((): Target[] => {
     if (view.kind !== 'preview') return picked;
     const { rows } = view;
@@ -270,7 +270,7 @@
 
   /* The row's name and size, as its select's label. */
   function rowName(row: PlanRow): string {
-    return row.book ? named(row.book) : t.hbImportNoBook;
+    return row.book ? named(row.book) : t.noSource;
   }
   function rowSize(row: PlanRow): string {
     return row.items || !row.cards
@@ -545,7 +545,7 @@
             books={store.books}
             {lang}
             value={valueOf(targets[i])}
-            home={t.hbImportToHome}
+            home={t.noSource}
             held={(name: string) => t.hbImportToHeld.replace('%s', name)}
             extra={extraOf(i, row)}
             inline

@@ -166,7 +166,7 @@ describe('settings are read as untrusted data', () => {
     }
   });
 
-  it('accepts #/homebrew, the one pin of every tab of «Мои предметы»', () => {
+  it('accepts #/homebrew, the one pin of every tab of «Хоумбрю»', () => {
     const app = new AppState(at('', { storage: stored({ [HOME_KEY]: '#/homebrew' }) }));
     expect(app.home).toBe('#/homebrew');
     expect(app.setHome('#/homebrew')).toBe(true);
@@ -1095,7 +1095,7 @@ describe('the selection', () => {
     expect(app.sel.size).toBe(0);
   });
 
-  it('keeps the ticks and their counts between two «Мои предметы» tabs, and clears them on any other navigation', () => {
+  it('keeps the ticks and their counts between two «Хоумбрю» tabs, and clears them on any other navigation', () => {
     const router = memoryRouter('#/homebrew');
     const app = new AppState(fakeEnv({ router }));
     app.start();
@@ -3921,13 +3921,13 @@ describe('the exports', () => {
     own.items = [...own.items, ...copies];
     await app.exportData();
     expect(app.toast).toMatchObject({
-      msg: 'Файл homebrew.json больше 5 МБ: скачайте источники по одному на странице «Мои предметы».',
+      msg: 'Файл homebrew.json больше 5 МБ: скачайте источники по одному на странице «Хоумбрю».',
       mode: ''
     });
     app.setLang('en');
     await app.exportData();
     expect(app.toast?.msg).toBe(
-      'The homebrew.json file is larger than 5 MB: download the sources one by one on the My items page.'
+      'The homebrew.json file is larger than 5 MB: download the sources one by one on the Homebrew page.'
     );
     app.stop();
   });

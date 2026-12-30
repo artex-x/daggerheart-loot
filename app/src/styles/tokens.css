@@ -177,8 +177,9 @@ html {
   -webkit-text-size-adjust: 100%;
   scrollbar-gutter: stable;
   /* A focused control and a linked target stop clear of the header at its full height,
-     whether it is shown or hidden (WCAG 2.4.11). */
-  scroll-padding-top: var(--sticky-h);
+     whether it is shown or hidden, and of a table's sticky search row (`TablesPage.svelte`)
+     (WCAG 2.4.11). */
+  scroll-padding-top: calc(var(--sticky-h) + var(--find-h, 0px));
   /* A focused control scrolls clear of the sticky selection bar, the editor's bottom bar,
      the print page's and the record's dock, and the job bar (`SelectionBar.svelte`,
      `HomebrewEditor.svelte`, `PrintPage.svelte`, `RecordCard.svelte` and `TabBar.svelte`

@@ -50,7 +50,7 @@ const at = (over: Partial<Env> = {}): Env =>
   fakeEnv({ router: memoryRouter('#/i/ci1'), data: fakeData(LOOT), ...over });
 
 const openMenu = (): Promise<void> =>
-  userEvent.click(screen.getByRole('button', { name: 'В список' }));
+  userEvent.click(screen.getByRole('button', { name: /^В список/ }));
 
 /** Renders the card as gm4, who holds `lists`, and waits for the account. */
 async function openCard(lists: SeedList[]) {
@@ -166,10 +166,10 @@ describe('the row under a full card', () => {
 
     await userEvent.click(screen.getByRole('button', { name: rowName('Клад дракона') }));
     expect(screen.getByRole('button', { name: rowName('Клад дракона') })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'В список' })).toHaveAttribute(
-      'aria-expanded',
-      'true'
-    );
+    /* The button says that a list holds the record: the check, and the end of its name. */
+    const held = screen.getByRole('button', { name: 'В список, уже в списке' });
+    expect(held).toHaveAttribute('aria-expanded', 'true');
+    expect(document.querySelector('.dropmenu .what')).toHaveTextContent('Спальный мешок');
     expect(screen.getByText('Добавлено в «Клад дракона»')).toBeInTheDocument();
     expect((await readList(cloud, page, uuid(811)))?.ids).toEqual(['ci1']);
   });
@@ -725,7 +725,7 @@ describe('with sign-in configured', () => {
         await screen.findByRole('button', { name: /^Топор Тлеющих Углей/ })
       );
       const dialog = screen.getByRole('dialog');
-      await userEvent.click(within(dialog).getByRole('button', { name: 'В список' }));
+      await userEvent.click(within(dialog).getByRole('button', { name: /^В список/ }));
       await userEvent.click(within(dialog).getByRole('button', { name: 'Новый список' }));
       await userEvent.type(within(dialog).getByPlaceholderText('Клад дракона'), 'Т');
       await userEvent.click(within(dialog).getByRole('button', { name: 'Создать' }));

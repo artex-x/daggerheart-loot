@@ -18,6 +18,8 @@
     disabled?: boolean;
     /** The button's name where «Ещё» alone would not say whose menu it is (a list row). */
     label?: string | undefined;
+    /** «Ещё» as its icon alone, with the word as the tooltip: a list's rows from 1000 px. */
+    icon?: boolean;
     /** Draws the items; receives `close`, which closes the menu and returns the focus. */
     children: Snippet<[() => void]>;
   }
@@ -29,6 +31,7 @@
     variant = 'plain',
     disabled = false,
     label,
+    icon = false,
     children
   }: Props = $props();
 
@@ -43,19 +46,21 @@
   }
 </script>
 
-<span class="morewrap">
+<span class="morewrap" class:icon>
   <Button
     {size}
     {variant}
     {disabled}
-    {label}
+    label={label ?? (icon ? t.moreMenu : undefined)}
+    title={icon ? t.moreMenu : undefined}
     haspopup
     expanded={open}
     controls={open ? id : undefined}
     bind:el={button}
     onclick={() => {
       open = !open;
-    }}><Icon name="more" />{t.moreMenu}</Button
+    }}
+    ><Icon name="more" />{#if !icon}{t.moreMenu}{/if}</Button
   >
   {#if open && button}
     <Menu
@@ -86,6 +91,12 @@
       gap: 4px;
       padding-inline: 6px;
     }
+  }
+
+  .morewrap.icon > :global(.btn.btn.sm) {
+    justify-content: center;
+    width: max(32px, var(--thumb));
+    padding: 0;
   }
 
   /* The wrap is as narrow as the button, and the menu's width must not follow it. */

@@ -188,7 +188,7 @@ export function cardStats(it: Record_, labels: Pick<StatLabels, 'tier'>): string
  * Returns the stat parts of a table row's columns in fixed slots: a weapon's class,
  * trait, range, damage and burden, an armor's thresholds and score. A part the record
  * lacks is an empty string, so its column keeps its place (docs/specs/FEATURES.md,
- * "Tables and search", "Stat columns"). A record with no `eq` returns none.
+ * "Tables and search"). A record with no `eq` returns none.
  */
 export function eqCells(it: Record_, lang: Lang, labels: StatLabels): string[] {
   const e = it.eq;

@@ -1050,8 +1050,10 @@ export function cardItemIds(c: CardRow): string[] {
 
 const folded = (s: string): string => s.trim().toLocaleLowerCase();
 
-/** The default source's names: a new or renamed source never takes them. */
+/** The names no source takes: the default source's, and the page's, which is also the mark of
+ *  an own record (docs/specs/CONTRACTS.md). */
 export const HOME_NAMES: readonly { en: string; ru: string }[] = [
+  { ru: 'Без источника', en: 'No source' },
   { ru: 'Хоумбрю', en: 'Homebrew' }
 ];
 
@@ -1218,7 +1220,7 @@ export function sourceGroups(
   records: readonly HomebrewRecord[],
   source: string,
   lang: Lang,
-  t: Pick<Dict, 'srcHomebrew' | 'hbNoSection'>
+  t: Pick<Dict, 'noSource' | 'hbNoSection'>
 ): HomebrewGroup[] {
   const known = new Set(books.map((b) => b.key));
   const mine = records.filter((r) => sourceKeyOf(r, known) === source);
@@ -1230,7 +1232,7 @@ export function sourceGroups(
   };
   const book = books.find((b) => b.key === source);
   if (!book) {
-    push('hb', t.srcHomebrew, mine);
+    push('hb', t.noSource, mine);
     return out;
   }
   for (const s of book.content.sections ?? []) {

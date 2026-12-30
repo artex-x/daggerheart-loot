@@ -50,7 +50,7 @@ batches. It holds no production code. Items keep the report's numbers.
 |---|---|---|---|---|
 | B1 Defects, Back, continuity and copy | 1-10, P3 set | Q1-Q6, Q20 | first | done |
 | B2 Foundation, navigation, record and docks | 11, 12, 13, 16, 17, 19, 23, 20 (tokens, face, record) | Q7-Q13 | second | done |
-| B3 Roll, lists, tables and the standards | 14, 15, 18, 21, 22, 20 (roll, rows), the fifth job | Q14-Q19 | third | implement-ready; plan review applied |
+| B3 Roll, lists, tables and the standards | 14, 15, 18, 21, 22, 20 (roll, rows), the fifth job | Q14-Q19 | third | built, in review |
 
 ## Current state and objective
 

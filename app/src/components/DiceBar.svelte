@@ -1,7 +1,7 @@
 <script lang="ts">
   /* The five roll buttons of the Core rules page. All five are the same action with a
-     different number of d12, and a die is an action rather than a choice, so none is gold and
-     none is lit (DESIGN.md, "The Seal Rule"): you pick by the rarity you are rolling for,
+     different number of d12, and a die is an action rather than a choice, so each has a gold
+     line, none a gold fill, and none is lit (DESIGN.md, "The Seal Rule"): you pick by the rarity you are rolling for,
      which is the caption. */
   import Die from './Die.svelte';
   import type { DiceChoice } from '../lib/std.js';
@@ -10,7 +10,7 @@
     dice: DiceChoice[];
     /** What each rarity is called, already in the language on screen. */
     rarityName: (key: string) => string;
-    /** The group's name: drawn from 761 px, read below. */
+    /** The group's name, drawn over the dice. */
     rollWord: string;
     onroll: (n: number) => void;
   }
@@ -47,40 +47,46 @@
     min-width: 0;
   }
 
-  /* `Field`'s caption; the `.vh` rule of `styles/tokens.css` up to 760 px, under a media
-     query a class cannot carry. */
+  /* `Field`'s caption in the pane; a tight line over the dice up to 999 px. */
   .lbl {
     display: block;
     font-size: var(--t-label);
     font-weight: 650;
     letter-spacing: 0.1em;
+    line-height: 1.2;
     text-transform: uppercase;
     color: var(--muted2);
     margin: 0 0 8px;
   }
 
+  /* Two columns in the pane, the fifth die over both. */
   .dicebar {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
+  /* A visible action: a gold line, never a gold fill (DESIGN.md, "The Seal Rule"). */
   .die {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 14px;
-    min-height: 46px;
-    padding: 5px 12px;
-    border: 1px solid var(--line2);
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    min-height: 64px;
+    padding: 4px 2px;
+    border: 1px solid rgb(var(--gold-rgb) / 55%);
     border-radius: var(--r-sm);
     background: var(--surface);
     color: var(--txt);
-    font-size: var(--t-control);
-    font-weight: 600;
-    line-height: 1.2;
-    text-align: left;
+    text-align: center;
     transition: 0.15s;
     cursor: pointer;
+  }
+
+  .die:last-child {
+    grid-column: 1 / -1;
   }
 
   .die:hover {
@@ -92,47 +98,58 @@
     display: flex;
     align-items: center;
     gap: 6px;
+    font-size: var(--t-title);
+    font-weight: 700;
+    line-height: 1.2;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
   .d :global(.dieicon) {
     width: auto;
-    height: 18px;
+    height: 20px;
     fill: none;
+    color: var(--gold);
   }
 
   small {
     min-width: 0;
     font-size: var(--t-data);
     font-weight: 400;
+    line-height: 1.2;
     color: var(--muted);
   }
 
-  /* Three dice over two: each keeps its rarities on the first screen of a phone. */
-  @media (max-width: 760px) {
+  @media (max-width: 999px) {
     .lbl {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+      margin-bottom: 4px;
     }
 
     .dicebar {
-      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .die {
+      gap: 0;
+      min-height: 52px;
+    }
+
+    .die:last-child {
+      grid-column: auto;
+    }
+  }
+
+  /* Three dice over two: each keeps its rarities on the first screen of a phone. On its side
+     a phone keeps the one row, so the first result starts above the job bar. */
+  @media (max-width: 760px) and (min-height: 481px), (max-width: 559px) {
+    .dicebar {
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
     .die {
       grid-column: span 2;
-      flex-direction: column;
-      justify-content: center;
-      gap: 0;
       min-height: 44px;
-      padding: 0 2px;
-      text-align: center;
+      padding-block: 0;
     }
 
     .die:nth-child(n + 4) {
@@ -141,13 +158,6 @@
 
     .d :global(.dieicon) {
       display: none;
-    }
-
-    /* The tight line keeps the first roll result of `/roll/std` in its place with the
-       8 px gaps (DESIGN.md, "The First-Screen Rule"). */
-    small {
-      font-size: var(--t-label);
-      line-height: 1.2;
     }
   }
 </style>

@@ -15,7 +15,7 @@ import's version 1 cases; `wrong-version.json` is version 3.
 ## Prerequisites
 
 - Sign in on the deployed site.
-- A `homebrew-v1` or `homebrew-v2` file loads on `#/homebrew` (any tab of «Мои предметы»):
+- A `homebrew-v1` or `homebrew-v2` file loads on `#/homebrew` (any tab of «Хоумбрю»):
   «Импорт из файла», then «Выбрать файл...».
 - A lists file (`../import/`) loads on `#/lists`: «Новый список», then
   «Импорт из файла».
@@ -28,10 +28,10 @@ import's version 1 cases; `wrong-version.json` is version 3.
 
 | File | What to do | Expected result |
 |---|---|---|
-| `example.json` (the `llms.txt` example: «Мастерская Ольхи» with «Пистоли» and «Холодное оружие», a set card «Тлеющая пара», a rule card «Перезарядка», two pistols in a new line, a bedroll with no source made from `ci1` and `dv34`) | Import into an account that does not hold it. | Preview «Источников: 1, разделов: 2, карт: 2, предметов: 3.», rows «Мастерская Ольхи» - «Новый источник «Мастерская Ольхи»» and «Без источника» - «В «Хоумбрю»»; toast «Импортировано предметов: 3, новых источников: 1, новых карт: 2»; `#/homebrew` shows «Мастерская Ольхи · Пистоли» (2) and «Хоумбрю» (1). |
+| `example.json` (the `llms.txt` example: «Мастерская Ольхи» with «Пистоли» and «Холодное оружие», a set card «Тлеющая пара», a rule card «Перезарядка», two pistols in a new line, a bedroll with no source made from `ci1` and `dv34`) | Import into an account that does not hold it. | Preview «Источников: 1, разделов: 2, карт: 2, предметов: 3.», rows «Мастерская Ольхи» - «Новый источник «Мастерская Ольхи»» and «Без источника» - «Без источника»; toast «Импортировано предметов: 3, новых источников: 1, новых карт: 2»; `#/homebrew` shows «Мастерская Ольхи · Пистоли» (2) and «Без источника» (1). |
 | `example.json` again | Import with the default «Пропустить». | Under the choice: «Предметы. Уже есть - останутся как есть: Кремнёвый пистоль, Двуствольный пистоль, Лоскутный спальник.», «Карты. Уже есть - останутся как есть: Тлеющая пара, Перезарядка.» and «Источники. Уже есть - останутся как есть: Мастерская Ольхи.» («заменятся из файла» on «Обновить»); the row note «Ключ источника совпал с вашим...»; toast «Импортировано предметов: 0, пропущено: 5»; nothing changes. |
 | `example-edited.json` (version 1: the keys of `example.json`, every held object with a new name or text, two new items) | Choose «Обновить», confirm. | Toast «Импортировано предметов: 2, обновлено: 5»; the pistols show the new names; a list that refers to a pistol shows the new text at once. With «Пропустить» instead: «Импортировано предметов: 2, пропущено: 5». |
-| `no-book.json` (three items and a rule card with no `book`) | Choose «+ Новый источник...» on «Без источника», type «Находки», import. | Only the «Без источника» row is drawn; a new source «Находки» holds the three items and the card. An empty name reads «Введите название источника.»; «Хоумбрю» reads «Источник «Хоумбрю» уже есть.». |
+| `no-book.json` (three items and a rule card with no `book`) | Choose «+ Новый источник...» on «Без источника», type «Находки», import. | Only the «Без источника» row is drawn; a new source «Находки» holds the three items and the card. An empty name reads «Введите название источника.»; «Хоумбрю» reads «Источник «Хоумбрю» уже есть.», and so does «Без источника». |
 | `bedrolls.json` («Привал у костра» with «Спальные мешки» and «Снаряжение лагеря»; both languages everywhere) | Import into an account that does not hold it; open the cards and the editor. | 6 items, 2 cards, 1 source. «Скатка путника» is made from `ci1` and upgrades into «Скатка следопыта», which upgrades into «Скатка стража»; `#/i/ci1` shows «Улучшается до: Скатка путника (HB)». «Скатка следопыта», «Подушка из мха» and «Походный плед» show the set «Сон под звёздами» with its bonus. «Скатка путника» and «Скатка стража» show the rule card «Привал»; «Подушка из мха» shows the catalog card «Очарование» too. The editor's «Связи» of «Скатка путника» holds «Получается из: Первоклассный Спальный Мешок», «Улучшается до: Скатка следопыта», «Карты правил: Привал». |
 | `lines.json` («Ясеневый лук» tiers 1-4 in its own line; «Револьвер с гравировкой» tier 2 in the catalog line `f37`) | Import; open a bow and `#/i/f37`. | Each bow's card draws the ladder 1-4; the editor of the tier-1 bow reads «Новая линия», the others «В линии»; `#/i/f37`'s ladder holds «Револьвер с гравировкой (HB)» as a second tier-2 rung. |
 | `line-mixed.json` (a valid ring and an armour «Кираса-револьвер» with `eq.line` `f37`, a weapon line) | Import. | Refused, nothing imported: «Предмет 2, «Кираса-револьвер»: eq.line - в этой линии снаряжение другого типа» with the path `items[1].eq.line`. |
@@ -60,8 +60,8 @@ import's version 1 cases; `wrong-version.json` is version 3.
 2. Press «Скачать JSON» on the «Мастерская Ольхи» row of `#/homebrew/sources`. Expected: the file
    «Мастерская Ольхи.json»; importing it back skips everything.
 3. Press «Скачать мои данные (ZIP)» on `#/account`. Expected: a zip with
-   `lists.json` and `homebrew.json`; the zip on «Импорт из файла» of «Мои
-   предметы» skips everything.
-4. In a second account, load the zip on «Импорт из файла» of «Мои
-   предметы», then on «Импорт из файла» of `#/lists`. Expected: the items, the source, and the list with a
+   `lists.json` and `homebrew.json`; the zip on «Импорт из файла» of «Хоумбрю»
+   skips everything.
+4. In a second account, load the zip on «Импорт из файла» of «Хоумбрю»,
+   then on «Импорт из файла» of `#/lists`. Expected: the items, the source, and the list with a
    live reference.

@@ -22,6 +22,7 @@ import {
 } from '../ports/index.js';
 import type { CloudPort, Env, MemoryRouter } from '../ports/index.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
+import { pinItem } from '../test/pageHead.js';
 import { DAY, listOf, manyLists, seedWith, TWO_LISTS } from '../test/seed.js';
 import type { Loot } from '../lib/data.js';
 
@@ -141,13 +142,12 @@ describe('a card per list', () => {
 });
 
 describe('the head', () => {
-  it('draws the pin and the primary from 761 px, the import in the count row before «Выбрать», no sub line and no help', async () => {
+  it('draws «Ещё» with the pin and the primary from 761 px, the import in the count row before «Выбрать», no sub line and no help', async () => {
     const { container } = await openIndex(TWO_LISTS);
     const head = container.querySelector('.page-head') as HTMLElement;
     expect(within(head).getByRole('heading', { level: 1, name: 'Списки' })).toBeVisible();
-    expect(within(head).getByRole('button', { name: 'Открывать при запуске' })).toBeVisible();
     expect(within(head).queryByRole('button', { name: 'Импорт из файла' })).toBeNull();
-    /* The collection's tool row, as on every tab of «Мои предметы» (rule 9). */
+    /* The collection's tool row, as on every tab of «Хоумбрю» (rule 9). */
     const row = container.querySelector('.collection .lhead') as HTMLElement;
     const imp = within(row).getByRole('button', { name: 'Импорт из файла' });
     expect(imp).toHaveAttribute('aria-expanded', 'false');
@@ -158,15 +158,14 @@ describe('the head', () => {
     expect(head.querySelector('.headx')?.lastElementChild).toHaveClass('primary');
     expect(container.querySelector('.page-sub')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Справка' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Ещё' })).toBeNull();
+    expect(await pinItem()).toBeVisible();
     await expectNoA11yViolations(container);
   });
 
-  it('draws the primary and «Ещё» up to 760 px, the import and the pin in it, no round pin', async () => {
+  it('draws the primary and «Ещё» up to 760 px, the import and the pin in it', async () => {
     const { container } = await openIndex(TWO_LISTS, undefined, {
       viewport: fakeViewport('narrow')
     });
-    expect(container.querySelector('.homebtn')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Импорт из файла' })).toBeNull();
     expect(primary()).toHaveClass('sm');
     expect(primary().querySelector('svg')).not.toBeNull();

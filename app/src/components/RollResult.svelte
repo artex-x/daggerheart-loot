@@ -1,8 +1,7 @@
 <script lang="ts">
-  /* One roll result: the card face and its row. The row sits under the plate, because the
-     plate is `overflow: clip` and a popover inside it would be cut (DESIGN.md, "Cards"). A
-     «Вся база» result leads its row with «Перебросить» and moves «Поделиться» into «Ещё»
-     (DESIGN.md, "The Dossier Rule"). */
+  /* One roll result: a plate that holds the card face and, in its foot, the actions
+     (DESIGN.md, "Cards"). «Поделиться» is in «Ещё» up to 760 px, and at each width on a «Вся
+     база» result, whose row leads with «Перебросить» (DESIGN.md, "The Dossier Rule"). */
   import AddToList from './AddToList.svelte';
   import Button from './Button.svelte';
   import Icon from './Icon.svelte';
@@ -32,6 +31,7 @@
 
   /* Each control names its record: a page draws several results at once. */
   const name = $derived(nameOf(it, app.lang));
+  const shareInMenu = $derived(!!reroll || app.band === 'narrow');
 </script>
 
 <div class="dealt" data-draw={reroll?.id}>
@@ -67,18 +67,19 @@
       returnToRecord
       label={`${app.t.toList}: ${name}`}
     />
-    {#if !reroll}
-      <RecordActions {app} {index} {it} row="share" size="sm" named />
+    {#if !shareInMenu}
+      <RecordActions {app} {index} {it} row="share" size="sm" named bare />
     {/if}
     <!-- A column in the id: two results must never share a name, whatever the data holds. -->
     <MoreMenu
       {app}
       id="roll-more-{it.id}-{col ?? 0}"
       size="sm"
+      variant="bare"
       label={app.t.moreOf.replace('%s', () => name)}
     >
       {#snippet children(close: () => void)}
-        <RecordActions {app} {index} {it} row="menu" onpicked={close} withShare={!!reroll} />
+        <RecordActions {app} {index} {it} row="menu" onpicked={close} withShare={shareInMenu} />
       {/snippet}
     </MoreMenu>
   </div>
@@ -88,9 +89,30 @@
   .dealt {
     display: flex;
     flex-direction: column;
-    gap: 8px;
     height: 100%;
     min-width: 0;
+    background: linear-gradient(180deg, var(--surface2), var(--surface));
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    animation: pop 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dealt {
+      animation: none;
+    }
   }
 
   .dealt > :global(.card) {
@@ -104,11 +126,24 @@
     }
   }
 
+  /* A lone row face, with its large picture. */
+  @container lone (min-width: 641px) {
+    .dealt {
+      max-width: 760px;
+    }
+  }
+
   .resacts {
     position: relative;
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
+    padding: 0 10px 10px;
+  }
+
+  .resacts :global(.btn.bare) {
+    padding-inline: 8px;
   }
 
   .resacts :global(.seldrop) {

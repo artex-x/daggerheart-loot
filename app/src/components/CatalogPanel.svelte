@@ -502,7 +502,7 @@
         <Button size="sm" onclick={openSettings}>{t.drawChange}</Button>
       </Empty>
     {:else if index && shown.length}
-      <div class="draw" class:faces={shown.length === 1} data-primary>
+      <div class="draw" class:lone={shown.length === 1} data-primary>
         <div class="grid">
           {#each shown as it, i (it.id)}
             {@const off = spent.has(typeOf(it)) ? t.rerollNone : null}
@@ -647,14 +647,14 @@
     margin: 0;
   }
 
-  /* One result names the `faces` container, so it draws the tall face where it fits; more
-     sit as row faces, two columns from a 641 px column (DESIGN.md, "The Roll Page Rule"). */
+  /* One result names the `lone` container, so its picture is large where it fits; more sit as
+     row faces, two columns from a 641 px column (DESIGN.md, "The Roll Page Rule"). */
   .draw {
     container: draw / inline-size;
   }
 
-  .draw.faces {
-    container-name: faces;
+  .draw.lone {
+    container-name: draw lone;
   }
 
   .grid {
@@ -668,7 +668,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .draw.faces .grid {
+    .draw.lone .grid {
       grid-template-columns: minmax(0, 1fr);
     }
   }

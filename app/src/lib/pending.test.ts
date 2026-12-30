@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { draftOf } from './homebrewForm.js';
-import { HELD_OPS_MAX, printAction, readHeld, readPending } from './pending.js';
+import {
+  addToListAction,
+  HELD_OPS_MAX,
+  printAction,
+  readHeld,
+  readPending
+} from './pending.js';
 
 const HID = '00000000-0000-4000-8000-000000000511';
 
@@ -77,6 +83,16 @@ describe('readPending', () => {
     expect(
       readPending(add({ ids: Array.from({ length: 180 }, (_, i) => 'q' + String(i)) }))
     ).not.toBeNull();
+  });
+});
+
+describe('the add-to-list action', () => {
+  it('carries the narrowed counts of its own ids only, and reads back as it was written', () => {
+    const bare = addToListAction('sel', ['ci1', 'cc21'], new Map([['q1', 3]]));
+    expect(bare).toEqual({ do: 'addToList', key: 'sel', ids: ['ci1', 'cc21'] });
+    const counted = addToListAction('sel', ['ci1', 'cc21'], new Map([['cc21', 2]]));
+    expect(counted).toEqual({ ...bare, picked: { cc21: 2 } });
+    expect(readPending(JSON.parse(JSON.stringify(counted)))).toEqual(counted);
   });
 });
 

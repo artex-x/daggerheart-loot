@@ -1,15 +1,15 @@
 <script lang="ts">
   /* The own items' actions in the selection bar: the move, the JSON download and the delete
-     of the ticked items, with the copy in «Ещё» up to 760 px. `SelBar.svelte` mounts it on the
-     Items tab; the page drops a tick the search or the filter hides, so `ids` holds drawn rows
-     only (docs/specs/FEATURES.md, "The Items tab", "The bulk move"). */
-  import { tick } from 'svelte';
+     of the ticked items. It wraps the bar (`SelBar.svelte`, on the Items tab) and hands it the
+     buttons and the items of «Ещё», so the move sheet outlives a closed menu; the page drops a
+     tick the search or the filter hides, so `ids` holds drawn rows only
+     (docs/specs/FEATURES.md, "The Items tab", "The bulk move"). */
+  import { tick, type Snippet } from 'svelte';
   import Button from './Button.svelte';
-  import Icon from './Icon.svelte';
-  import MoreMenu from './MoreMenu.svelte';
   import Sheet from './Sheet.svelte';
   import SourcePicker from './SourcePicker.svelte';
   import StatusRegion from './StatusRegion.svelte';
+  import { barRest, selStart } from './selFocus.js';
   import type { ItemRow } from '../lib/homebrew.js';
   import { deleteItemAsk } from '../lib/homebrewForm.js';
   import type { AppState } from '../state/app.svelte.js';
@@ -20,10 +20,11 @@
     store: Homebrew;
     /** The ticked ids. */
     ids: readonly string[];
-    copy: () => void;
+    /** Draws the bar with the buttons (from 761 px) and the menu items (up to 760 px). */
+    children: Snippet<[Snippet, Snippet<[() => void]>]>;
   }
 
-  const { app, store, ids, copy }: Props = $props();
+  const { app, store, ids, children }: Props = $props();
 
   const t = $derived(app.t);
   const rows = $derived.by(() => {
@@ -63,16 +64,9 @@
     })
   );
 
-  const allBox = (): HTMLElement | null =>
-    document.querySelector<HTMLElement>('.selbarwrap .selall input');
-
   /* Rule 20: after a move or a delete that empties the bar the focus goes to «Выбрать». */
   function focusAfter(): void {
-    (
-      allBox() ??
-      document.querySelector<HTMLElement>('button.selmode') ??
-      document.getElementById('main')
-    )?.focus();
+    (barRest() ?? selStart() ?? document.getElementById('main'))?.focus();
   }
 
   /* Up to 760 px «Ещё» took the focus back before this runs, so it is the opener there. */
@@ -128,8 +122,8 @@
     app.closeErrorToast();
     deleting = true;
     deletingSaid = t.hbDeletingN.replace('%n', String(count));
-    /* The bar's actions are disabled while it runs, so the focus waits on «Все». */
-    allBox()?.focus();
+    /* The actions are disabled while it runs, so the focus waits on «Все», or on «Ещё». */
+    barRest()?.focus();
     try {
       const { result, deleted } = await store.removeItems(gone);
       /* Each request is all or none: after a failure the rows not yet deleted keep their
@@ -155,57 +149,7 @@
   };
 </script>
 
-<StatusRegion text={deletingSaid} />
-{#if app.band === 'narrow'}
-  <span class="bulkmore">
-    <MoreMenu {app} id="hb-bulk" size="sm" disabled={deleting}>
-      {#snippet children(close: () => void)}
-        <button
-          type="button"
-          role="menuitem"
-          tabindex="-1"
-          disabled={!n}
-          onclick={() => {
-            close();
-            copy();
-          }}><Icon name="copy" />{t.copyText}</button
-        >
-        <button
-          type="button"
-          role="menuitem"
-          tabindex="-1"
-          disabled={!n}
-          onclick={() => {
-            close();
-            openMove();
-          }}>{moveText}...</button
-        >
-        <button
-          type="button"
-          role="menuitem"
-          tabindex="-1"
-          disabled={!n}
-          onclick={() => {
-            close();
-            download();
-          }}>{jsonText}</button
-        >
-        <div role="separator" class="msep"></div>
-        <button
-          type="button"
-          role="menuitem"
-          class="danger"
-          tabindex="-1"
-          disabled={!n}
-          onclick={() => {
-            close();
-            void deletePicked();
-          }}>{delText}</button
-        >
-      {/snippet}
-    </MoreMenu>
-  </span>
-{:else}
+{#snippet buttons()}
   <Button
     size="sm"
     caret
@@ -221,7 +165,46 @@
     disabled={deleting || !n}
     onclick={() => void deletePicked()}>{delText}</Button
   >
-{/if}
+{/snippet}
+
+{#snippet items(close: () => void)}
+  <button
+    type="button"
+    role="menuitem"
+    tabindex="-1"
+    disabled={deleting || !n}
+    onclick={() => {
+      close();
+      openMove();
+    }}>{moveText}...</button
+  >
+  <button
+    type="button"
+    role="menuitem"
+    tabindex="-1"
+    disabled={!n}
+    onclick={() => {
+      close();
+      download();
+    }}>{jsonText}</button
+  >
+  <div role="separator" class="msep"></div>
+  <button
+    type="button"
+    role="menuitem"
+    class="danger"
+    tabindex="-1"
+    disabled={deleting || !n}
+    onclick={() => {
+      close();
+      void deletePicked();
+    }}>{delText}</button
+  >
+{/snippet}
+
+<!-- eslint-disable-next-line @typescript-eslint/no-confusing-void-expression -->
+{@render children(buttons, items)}
+<StatusRegion text={deletingSaid} />
 
 {#if moving && n}
   <Sheet {app} label={moveText} title={moveText} onclose={closeMove}>
@@ -230,7 +213,7 @@
       books={store.books}
       lang={app.lang}
       value={moveBook}
-      home={t.srcHomebrew}
+      home={t.noSource}
       describedby={moveGone || !toMove.length ? 'hb-move-note' : undefined}
       onchange={(v: string) => {
         moveBook = v;
@@ -275,28 +258,6 @@
 {/if}
 
 <style>
-  /* Up to 760 px the bar's button sits at the window's right edge: this box anchors the menu,
-     and `MoreMenu` leaves its own wrap static there. */
-  .bulkmore {
-    position: relative;
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-  }
-
-  .bulkmore :global(.morewrap) {
-    flex: 1;
-    min-width: 0;
-  }
-
-  /* The bar's actions share one row here: «В список» gives up the line it has elsewhere. */
-  @media (max-width: 760px) {
-    :global(.selbarwrap .selacts:has(.bulkmore) .seldrop) {
-      flex: 1.5 1 0;
-      min-width: 0;
-    }
-  }
-
   .note {
     margin: 8px 0 0;
     font-size: var(--t-data);

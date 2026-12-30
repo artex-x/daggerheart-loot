@@ -3,11 +3,11 @@
 
 ## Status
 - Task status: in_progress
-- Last agent: planner (B3 plan review findings applied, 2026-12-30)
+- Last agent: implementer (B3 part c and the end, 2026-12-30)
 - NEEDS_HUMAN_CONFIRMATION: no
 - Branch: `claude/ux-review`, with `origin/main` 161a8947 (the Bog Witch source) merged in
-- Base / starting commit of B3: 0c8343a1
-- Pushed: yes at 196a1eda (161a8947, 0c8343a1 and 9711bac3 are not on the remote task branch yet)
+- Previous sha (before the B3 commit): 8278ad6b
+- Pushed: yes, with the B3 commit
 - Released: release 1 = main 11a8264e (B1), release 2 = main 16739b8c (B2), gap fix f08153a4
 
 ## Completed
@@ -18,41 +18,44 @@
   on the re-run and in a local run (2026-12-25). A second timeout there is a defect to investigate.
 
 ## Verification
-- CI green for 1af668a9 (run 51743387985); the release run on `main` is 51745926941. The merge
-  0c8343a1 has no CI run named here yet.
-- Budget measured on 0c8343a1 (2026-12-30, `npm run build` with `npm run budget`; the configured build with
-  placeholder values): unconfigured first load 204.9 and total 308.3 kB (limits 205 and 309), configured
-  208.9 and 368.5 kB (limits 210 and 369, ceiling 370). The merge added 0.4 kB. `dist/` is left
-  unconfigured.
+- B3 on this host: the cases of `app/states` that B3 edited or put at risk, each run alone on the built app;
+  `app/contracts` and `app/typo` whole; `check:fast`. The full gate is the CI run of the pushed commit.
+- Budget (2026-12-30, gzip kB, limit in brackets): unconfigured first load 208.8 (209), total 312.4 (313);
+  configured with placeholder values 212.8 (213), 372.4 (373, ceiling 390). `data.js` 285.2.
 - Not checked by anyone: real phones, iOS Safari, screen readers, real sign-in, paper print. The owner's
   phone test gave no finding.
 
-## Next batch (implement-ready)
-- Name: B3 - Roll, lists, tables and the standards (`plan.md`, "B3")
-- Plan review: done, report `reviews/plan-B3.md` (fix-then-continue). Each finding is in `plan.md`, "Status".
-  No second look.
-- **Dispatch**: one implementer for each part, in this order: part a (steps 1-8), part b (9-13), part c with
-  the end (14-23). Runs 1 and 2 leave their work uncommitted in this tree and write the partial progress
-  line in "Notes". Run 3 runs the one set of gates and makes the one commit; then one review. What each run
-  leaves: `plan.md`, "Dispatch order".
-- Objective: one visible main action on each page; the fifth job «Хоумбрю» after sign-in; the owner's
-  list and the long tables quick to read; the last usability checks.
-- In scope: Q14-Q19, the fifth job and the source name «Без источника», B2-r3, B2-r4, B1-n6 and each item
-  that B2 moved here. Out of scope: `plan.md`, "Out of scope".
-- Steps: 23 in three parts and an end; each part ends with its focused checks only.
-- Acceptance: 25 lines. Lines 2, 3 and 6 hold the five-job bar at 320 px, the 8 px gap and the dock in
-  short windows.
-- Settled in the refresh:
-  - the default source has no stored name: the rename changes screen words, no file and no address;
-  - the configured bundle ceiling rises from 370 to 390 kB in the batch, with a decision file;
-  - the dock and the record sheet hold up to 760 px or at 480 px of height or less;
-  - B3 stays one batch. The fallback cut takes steps 15 and 16 (the pane and the walk) with their tests,
-    states, acceptance lines, decision and rule; steps 17-19 stay.
-- Verification commands: `plan.md`, "Verification". CI writes the goldens.
-- Then (owner, 2026-12-30): the B3 batch review, a green CI run and the B3 release; after it the second
-  review with three agents (headless browsers, `plan.md` step 23; one flow starts at `/i/<id>` signed
-  out); its fixes as a follow-up release; the closeout.
-- Agent ages are unknown: each resume is a spawn.
+## B3 for the review
+- All 25 acceptance lines have code and a check. Each inherited item (B2-r3 step 4, B2-r4 step 3, B1-n6
+  step 19) is built.
+- First-screen exceptions changed by B3 (`DESIGN.md`, "The First-Screen Rule"): `/roll/std` 312 at 360 px
+  and 304 at 900x720; `/s/` 283, its long name 357 at 360 px and 339 at 640x360; the owner's list long
+  name 347 at 1180 px, with requests 304, 322 (900x720) and 355 (1180 px). The plan names only the first,
+  the `/s/` rows and 304.
+- Deviations to judge:
+  - from 761 to 999 px the lead of `/roll/std` and `/roll/alt` is read, not drawn, so the results start
+    in the first screen;
+  - from 1440 px case 106 logs the cut descriptions of the tables and the search and does not count them;
+  - case 83 runs its 320x640 and 640x360 checks in Russian only (694 s with both languages here);
+  - the dialog's name padding is 112 px plus the two controls (216 px on touch), not 208;
+  - the total leaves the bar's cell under 360 px, not 341;
+  - the pane draws only while the rows or a record are drawn;
+  - `/roll/std` keeps five dice in one row in a short window from 560 px; a lone result at 1000 px keeps the
+    96 px picture (the column is under 641 px);
+  - icons go from the empty plate in a short window, the picker row's primary up to 340 px and the players'
+    link actions up to 400 px;
+  - from 761 to 999 px the owner's selection bar takes two lines.
+- Defects found by the browser cases and fixed in code: the dialog head cut «Закрыть» and the walk at the
+  card's top; a focus in the header scrolled a table on a phone; a drop just past the last row of a flat
+  list was refused; the position fields of two rows and the chips of `/search` stood under 8 px on touch.
+
+## Next batch
+- None to build. The B3 batch review, a green CI run and the B3 release.
+- Then (owner, 2026-12-30) the second review with three agents and headless browsers: agent 1 checks the
+  23 findings of `report.md` at each size; agent 2 walks the flows signed out and signed in and starts
+  one flow at `/i/<id>` signed out; agent 3 takes the states, long content, keyboard and accessibility,
+  the 8 px gap on touch, RU/EN, the Bog Witch source and the Homebrew job. Its fixes ship as a follow-up
+  release; then the closeout.
 
 ## Blockers
 - None.
@@ -61,8 +64,7 @@
 - `plan.md`, "Items not planned": each dropped P3 item with its reason.
 
 ## Notes
-- Mocks: `issues/ux-review/mocks/`, untracked. B3 reads `f14-*`, `f15-*`, `f20-*`, `f21-*`, `f22-*` and the
-  first figure of `own-items-options.html`. Never `git add` the directory.
+- Mocks: `issues/ux-review/mocks/`, untracked. Never `git add` the directory.
 - `issues/homebrew-links/` is untracked and belongs to another task. Do not stage it.
 - `plan.md` holds no full text of B1 and B2 any more: `git show 196a1eda:issues/ux-review/plan.md`.
 - Release rule: each batch is one release: the review, a green CI run, then the squash.

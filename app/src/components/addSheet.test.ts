@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
 import '../test/pages.js';
 import AddSheet from './AddSheet.svelte';
+import { selStart } from './selFocus.js';
 import type { Loot } from '../lib/data.js';
 import { dict } from '../lib/dict.js';
 import type { HomebrewRecord } from '../lib/homebrew.js';
@@ -107,7 +108,7 @@ const bar = (): HTMLElement => document.querySelector('.selbarwrap') as HTMLElem
 
 /** Ticks every row. */
 async function tickAll(): Promise<void> {
-  await userEvent.click(document.querySelector('button.selmode') as HTMLElement);
+  await userEvent.click(selStart() as HTMLElement);
   await userEvent.click(screen.getByRole('checkbox', { name: 'Выбрать все' }));
 }
 
@@ -599,9 +600,7 @@ describe('the toast of an accepted request', () => {
     const send = vi.spyOn(cloud.requests, 'send');
     const view = await open(cloud);
     await tickAll();
-    await userEvent.click(
-      within(bar()).getByRole('button', { name: 'Отправить запрос владельцу' })
-    );
+    await userEvent.click(within(bar()).getByRole('button', { name: 'Сообщить, что беру' }));
     await screen.findByText('Запрос отправлен владельцу списка.');
     const id = send.mock.calls[0]?.[0] as string;
     expect(cloud.decide(id, 'applied')).toBe(true);
@@ -664,10 +663,10 @@ describe('the toast of an accepted request', () => {
     const send = vi.spyOn(cloud.requests, 'send');
     await open(cloud);
     await tickAll();
-    await userEvent.click(
-      within(bar()).getByRole('button', { name: 'Отправить запрос владельцу' })
-    );
+    await userEvent.click(within(bar()).getByRole('button', { name: 'Сообщить, что беру' }));
     await screen.findByText('Запрос отправлен владельцу списка.');
+    /* In the mode a press on a row ticks it, so the card opens after the mode. */
+    await userEvent.click(within(bar()).getByRole('button', { name: 'Снять выделение' }));
     await userEvent.click(
       screen.getAllByRole('button', { name: /Вещь ci1/ })[0] as HTMLElement
     );

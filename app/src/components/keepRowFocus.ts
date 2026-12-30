@@ -2,7 +2,7 @@
  * "Account and browser lists", rule 20). The focus is noted while it sits on a row's tick; when
  * another device removes that row, the removal drops the focus to the page. The action then
  * moves it to the tick of the row now at the same place, else the last row's, else the
- * selection bar's clear control. */
+ * selection bar's clear control, or the «Ещё» that holds it up to 760 px. */
 
 export interface KeepRowFocus {
   /** The selector of one row, a direct child of the container. */
@@ -11,7 +11,7 @@ export interface KeepRowFocus {
   tick: string;
 }
 
-const CLEAR = '.selbarwrap .selclear button';
+const CLEAR = '.selbarwrap .selclear button, .selbarwrap .morewrap > .btn';
 
 export function keepRowFocus(node: HTMLElement, o: KeepRowFocus): { destroy(): void } {
   let noted: { el: Element; at: number } | null = null;

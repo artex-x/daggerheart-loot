@@ -23,7 +23,7 @@ describe('the homebrew tabs', () => {
     'draws four link pills with their counts at %s, the lit one with no check',
     async (band) => {
       const { container } = tabs(band, 'sets');
-      const nav = within(screen.getByRole('navigation', { name: 'Мои предметы' }));
+      const nav = within(screen.getByRole('navigation', { name: 'Хоумбрю' }));
       const links = nav.getAllByRole('link');
       for (const a of links) expect(a).toHaveClass('chip');
       expect(links[2]).toHaveClass('on');
@@ -48,12 +48,12 @@ describe('the homebrew tabs', () => {
 
   it('draws the picker at narrow, named for the tab, and its sheet with the counter', async () => {
     const { container } = tabs('narrow');
-    const picker = screen.getByRole('button', { name: 'Мои предметы: Предметы' });
+    const picker = screen.getByRole('button', { name: 'Хоумбрю: Предметы' });
     expect(picker).toHaveAttribute('aria-haspopup', 'dialog');
     expect(screen.queryByRole('link')).toBeNull();
     await expectNoA11yViolations(container);
     await userEvent.click(picker);
-    const sheet = within(screen.getByRole('dialog', { name: 'Мои предметы: Предметы' }));
+    const sheet = within(screen.getByRole('dialog', { name: 'Хоумбрю: Предметы' }));
     expect(sheet.getAllByRole('link')).toHaveLength(4);
     expect(sheet.getByText('9 предметов из 100')).toBeInTheDocument();
     await expectNoA11yViolations(document.body);
@@ -61,7 +61,7 @@ describe('the homebrew tabs', () => {
 
   it('closes the sheet on a tab press and returns the focus to the picker', async () => {
     tabs('narrow');
-    const picker = screen.getByRole('button', { name: 'Мои предметы: Предметы' });
+    const picker = screen.getByRole('button', { name: 'Хоумбрю: Предметы' });
     await userEvent.click(picker);
     await userEvent.click(screen.getByRole('link', { name: 'Источники 2' }));
     await waitFor(() => {
@@ -72,7 +72,7 @@ describe('the homebrew tabs', () => {
 
   it('returns the focus to the picker when the sheet closes by its own button', async () => {
     tabs('narrow');
-    const picker = screen.getByRole('button', { name: 'Мои предметы: Предметы' });
+    const picker = screen.getByRole('button', { name: 'Хоумбрю: Предметы' });
     await userEvent.click(picker);
     await userEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
     await waitFor(() => {

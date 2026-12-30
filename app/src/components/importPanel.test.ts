@@ -362,7 +362,7 @@ describe('the import field', () => {
       [...container.querySelectorAll('.preview')].map((p) => p.textContent.trim())
     ).toEqual([
       'Списков: 1, позиций: 3.',
-      'Сначала импортируйте файл homebrew.json из архива на странице «Мои предметы»: тогда списки свяжутся с этими предметами, а не с копиями.',
+      'Сначала импортируйте файл homebrew.json из архива на странице «Хоумбрю»: тогда списки свяжутся с этими предметами, а не с копиями.',
       'В архиве есть файлы, которые эта версия не читает: notes.txt.'
     ]);
   });
@@ -446,7 +446,7 @@ describe('own items in a lists file', () => {
       [...container.querySelectorAll('.preview')].map((p) => p.textContent.trim())
     ).toEqual([
       'Списков: 1, позиций: 3.',
-      'Своих предметов, которых нет в аккаунте: 2 - они станут вашими копиями в «Мои предметы».'
+      'Своих предметов, которых нет в аккаунте: 2 - они станут вашими копиями в «Хоумбрю».'
     ]);
     await expectNoA11yViolations(container);
   });
@@ -650,7 +650,7 @@ describe('own items without a snapshot in a lists file', () => {
   const AXE = 'hb_emberaxeaaaaaaaa';
   const LAMP = 'hb_wanderlampaaaaaa';
   const UNHELD =
-    'пропущена - этого своего предмета нет в аккаунте: сначала импортируйте файл предметов на странице «Мои предметы»';
+    'пропущена - этого своего предмета нет в аккаунте: сначала импортируйте файл предметов на странице «Хоумбрю»';
   const previews = (c: HTMLElement): string[] =>
     [...c.querySelectorAll('.preview')].map((p) => p.textContent.replace(/\s+/g, ' ').trim());
   const blocks = (c: HTMLElement): Element[] => [...c.querySelectorAll('.rep-list')];
@@ -691,7 +691,7 @@ describe('own items without a snapshot in a lists file', () => {
     const button = await importButton(2);
     expect(previews(container)).toEqual([
       'Списков: 2, позиций: 3. Пропущено позиций: 4.',
-      'Своих предметов, которых нет в аккаунте: 1 - они станут вашими копиями в «Мои предметы».'
+      'Своих предметов, которых нет в аккаунте: 1 - они станут вашими копиями в «Хоумбрю».'
     ]);
     const [one, two] = blocks(container);
     expect([one, two].map((b) => b?.querySelector('small')?.textContent)).toEqual([
@@ -738,7 +738,7 @@ describe('own items without a snapshot in a lists file', () => {
     expect(await screen.findByRole('button', { name: 'Import (2)' })).toBeInTheDocument();
     expect(lineTexts(blocks(container)[0]!)[0]).toBe(
       'Item 3: ' +
-        'skipped - your account does not hold this own item: first import the items file on the My items page'
+        'skipped - your account does not hold this own item: first import the items file on the Homebrew page'
     );
     await expectNoA11yViolations(container);
   });

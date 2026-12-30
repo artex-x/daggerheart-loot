@@ -1073,6 +1073,10 @@ describe('the import plan', () => {
     ]);
     expect(newName(alder, both)).toEqual({ en: 'Alder Workshop 3', ru: 'Мастерская Ольхи 3' });
     expect(newName({ key: KEY(1), ru: 'Хоумбрю' }, account())).toEqual({ ru: 'Хоумбрю 2' });
+    expect(newName({ key: KEY(1), ru: 'Без источника', en: 'No source' }, account())).toEqual({
+      en: 'No source 2',
+      ru: 'Без источника 2'
+    });
   });
 
   it('notes what the press does for each row', () => {

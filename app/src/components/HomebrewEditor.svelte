@@ -51,6 +51,7 @@
     counterFrom,
     DESC_MAX,
     editLang,
+    HOME_NAMES,
     itemUses,
     NAME_MAX,
     nameTaken,
@@ -722,8 +723,7 @@
 
   async function createSource(name: string): Promise<string | null> {
     if (!name.trim()) return t.hbErrSourceName;
-    const home = { ru: 'Хоумбрю', en: 'Homebrew' };
-    if (nameTaken([...store.books.map((b) => b.content), home], name)) {
+    if (nameTaken([...store.books.map((b) => b.content), ...HOME_NAMES], name)) {
       return t.hbSourceTaken.replace('%s', name.trim());
     }
     if (!addIds) return t.hbCreateFailed;
@@ -1021,7 +1021,7 @@
 
 <!-- Up to 760 px the lead is not drawn, as on `#/homebrew`. -->
 {#if app.user === null}
-  <PageTitle title={t.myItems} sub={headSub} />
+  <PageTitle title={t.srcHomebrew} sub={headSub} />
   <SignInPrompt
     {app}
     lead={app.held ? t.sessionEnded : t.hbSignIn}
@@ -1030,10 +1030,10 @@
 {:else if app.user === undefined}
   <!-- The session is not known yet. -->
 {:else if store.status === 'error' && !formLoaded}
-  <PageTitle title={t.myItems} sub={headSub} />
+  <PageTitle title={t.srcHomebrew} sub={headSub} />
   <LoadState {t} failed text={t.hbLoadFailed} onretry={() => void store.load()} />
 {:else if !formLoaded && !missing}
-  <PageTitle title={t.myItems} sub={headSub} />
+  <PageTitle title={t.srcHomebrew} sub={headSub} />
   <LoadState {t} failed={false} text={t.hbLoadFailed} onretry={() => void store.load()} />
 {:else if missing}
   <ErrorPage title={t.notFound} said>
@@ -1043,7 +1043,7 @@
     {/snippet}
   </ErrorPage>
 {:else}
-  <Crumb href={app.href(HOMEBREW_HASH)} label={t.myItems} {title} />
+  <Crumb href={app.href(HOMEBREW_HASH)} label={t.srcHomebrew} {title} />
   <p class="esub">{sub}</p>
   <div class="hbedit">
     <Panel>
@@ -1446,12 +1446,12 @@
                 id="hb-book"
                 value={draft.bookId ?? ''}
                 aria-invalid={problemOf('hb-book') ? true : undefined}
-                aria-describedby={errId('hb-book') ?? 'hb-book-cap'}
+                aria-describedby={errId('hb-book')}
                 onchange={(e) => {
                   pickBook(e.currentTarget.value);
                 }}
               >
-                <option value="">{t.srcHomebrew}</option>
+                <option value="">{t.noSource}</option>
                 {#each books as b (b.id)}
                   <option value={b.id}>{named(b.content)}</option>
                 {/each}
@@ -1460,7 +1460,6 @@
                 {/if}
                 <option value="__new">{t.hbSourceNew}</option>
               </select>
-              <p class="cap" id="hb-book-cap">{t.hbSourceCap}</p>
             {/if}
           </FormField>
           {#if book}
@@ -1726,7 +1725,6 @@
     border-radius: var(--r-sm);
   }
 
-  .cap,
   .hint,
   .counter {
     margin: 0;

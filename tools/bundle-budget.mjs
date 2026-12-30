@@ -3,8 +3,9 @@
  *
  * A batch that passes a limit raises it to the measured size rounded up to the next whole
  * kB, in the same commit as the reason. Ceilings, past which the owner decides: first load
- * 250, total 350 unconfigured and 370 configured, `data.js` 350
- * (docs/decisions/2026-12-23-the-account-pages-load-apart-and-the-budget-counts-the-first-load.md).
+ * 250, total 350 unconfigured and 390 configured, `data.js` 350
+ * (docs/decisions/2026-12-23-the-account-pages-load-apart-and-the-budget-counts-the-first-load.md,
+ * docs/decisions/2026-12-30-the-configured-bundle-ceiling-rises-to-390-kb.md).
  * The configured build adds the account client as a lazy chunk. */
 import { gzipSync } from 'node:zlib';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -33,8 +34,8 @@ const DATA = 'data.js';
 const code = [...sizes].filter(([name]) => name !== DATA);
 const withAccount = code.some(([name]) => /^assets\/supabase-[^/]*\.js$/.test(name));
 const LIMITS = withAccount
-  ? { first: 210, total: 369, data: 300 }
-  : { first: 205, total: 309, data: 300 };
+  ? { first: 213, total: 373, data: 300 }
+  : { first: 209, total: 313, data: 300 };
 const WHICH = withAccount ? 'with the account client chunk' : 'no account client chunk';
 
 const kb = (bytes) => (bytes / 1024).toFixed(1).padStart(7) + ' kB';

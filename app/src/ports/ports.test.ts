@@ -729,7 +729,7 @@ describe('dragging', () => {
     expect(onDrop).toHaveBeenCalledWith(0, 2);
   });
 
-  it('the drop zone reaches exactly one measured row gap past each end, and reports leaving it', () => {
+  it('the drop zone reaches exactly 8 px past each end, and reports leaving it', () => {
     const box = rows(3);
     const onOver = vi.fn();
     bindDrag(box, { onDrop: vi.fn(), onOver });
@@ -742,13 +742,13 @@ describe('dragging', () => {
       return dt.dropEffect;
     };
 
-    expect(effectAt(-8)).toBe('move'); // one measured row gap above the first row
+    expect(effectAt(-8)).toBe('move'); // 8 px above the first row
     expect(onOver).toHaveBeenLastCalledWith(0, 'before');
 
     expect(effectAt(-9)).toBe('none');
     expect(onOver).toHaveBeenLastCalledWith(-1, null);
 
-    expect(effectAt(144)).toBe('move'); // one measured row gap below the last row
+    expect(effectAt(144)).toBe('move'); // 8 px below the last row
     expect(onOver).toHaveBeenLastCalledWith(2, 'after');
 
     expect(effectAt(145)).toBe('none');

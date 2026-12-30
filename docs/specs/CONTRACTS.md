@@ -40,7 +40,8 @@ worker for the bare `/tables` too, so `_routes.json` excludes `/tables` and
 rewrite answers. `tests/contracts.js` checks that each
 route of `routes.json` is covered and that the worker takes no rewritten path.
 `routes.json` pins each route's resolved address, its lit job and its lit mode (`lists` lights on
-`#/lists` and on the `#/homebrew` addresses since 2026-12-25). In particular:
+`#/lists` alone and `homebrew` on the `#/homebrew` addresses since 2026-12-30; signed out no
+control draws the `homebrew` job, so nothing lights there). In particular:
 
 - the twenty-one section names (`roll/catalog`, «Вся база», since 2026-12-03; `roll/mt` since 2026-12-09; `roll/gb` since 2026-12-21; `roll/bw` since 2026-12-29), and the three legacy ones that fold into `roll/std` (`roll/all` among them)
 - the URL ids of the source products (owner, 2026-10-21): the sections `roll/wondrous_environments`, `roll/dread_gm_toolbox`, `roll/vault_of_ages`, `roll/dragons_vault`, `roll/arazos_artifacts`, `roll/community_items`, `roll/many_worlds_tavern`, `roll/pistolheart`, `roll/last_round_table` and `roll/escape_the_veiled_halls` (2026-11-07) `roll/fitzgibbons_antiques_and_oddities` (2026-11-18), `roll/formidable_flasks` (2026-12-02), `roll/mighty_treasures` (2026-12-09), `roll/grandams_bags` (2026-12-21) and `roll/bog_witch` (2026-12-29), and the tables `hope_and_fear_item`, `hope_and_fear_consumable`, `wondrous_environments`, `dread_gm_toolbox`, `vault_of_ages`, `dragons_vault`, `arazos_artifacts`, `community_items`, `many_worlds_tavern`, `pistolheart`, `last_round_table`, `escape_the_veiled_halls`, `fitzgibbons_antiques_and_oddities`, `formidable_flasks`, `mighty_treasures`, `grandams_bags` and `bog_witch`; the app writes these. An old id still opens the same page (`roll/dread`, `#/tables/dv`, `hnf_item` and the rest, which are the internal ids); the address is not rewritten
@@ -296,7 +297,7 @@ All of them except the five `schema/` files are generated from `data.js` by
   field names, every fixed-key object closed. Its bounds are one
   `import_homebrew` call's ceilings, at least three times the default limits:
   100 sources, 1000 cards, 1000 items, 30 sections per source; the account's
-  limits are the database's. The «Мои предметы» page reads it by the import
+  limits are the database's. The «Хоумбрю» page reads it by the import
   and no longer writes it (the export writes `homebrew-v2`); frozen as
   before. `llms.txt`, "Homebrew items as a file (homebrew-v2)", describes it
   as the older form. The schema's description keeps its published wording
@@ -352,8 +353,8 @@ All of them except the five `schema/` files are generated from `data.js` by
   every entry is stored (method 0) with a UTF-8 name (flag bit 11), no
   zip64, no encryption, one disk, at most 1000 entries. The import reads a
   zip of at most 10 MB whose chosen file is at most 5 MB. «Импорт из файла»
-  on `#/lists` reads its `lists.json` and «Импорт из файла» on «Мои
-  предметы» its `homebrew.json`, each
+  on `#/lists` reads its `lists.json` and «Импорт из файла» on
+  «Хоумбрю» its `homebrew.json`, each
   naming the other file with its page; a restore into another account is
   `homebrew.json` first, then `lists.json`
   (`docs/decisions/2026-10-02-a-lists-file-is-version-2-only-when-it-holds-homebrew.md`).
@@ -865,7 +866,7 @@ panel and of «Печать» (`apply_purchase_request`, `decline_purchase_reque
 | `GET /api/v1/me/lists/{list_id}/shares` | `daggerheart-loot/api-my-share-links` v1: `{ id, audience, created_at, revoked_at, link }`, stopped ones too |
 | `POST /api/v1/me/lists/{list_id}/shares` | `daggerheart-loot/api-my-share-link` v1, 201 for a new link, 200 for the active one: `{ audience, replaces? }`; `replaces` of the other audience's link is 400 |
 | `DELETE /api/v1/me/share-links/{share_id}` | 204 |
-| `POST /api/v1/me/imports` | `daggerheart-loot/api-import` v1: `{ file, import_id?, dry_run?, mode?, targets?, expect_overwrites? }`, a lists file or a homebrew file; a homebrew file answers `targets` and `import_homebrew`'s counts as `created` |
+| `POST /api/v1/me/imports` | `daggerheart-loot/api-import` v1: `{ file, import_id?, dry_run?, mode?, targets?, expect_overwrites? }`, a lists file or a homebrew file; a homebrew file answers `targets` and `import_homebrew`'s counts as `created`; a source named as a reserved name comes in with « 2», and a custom name of `targets` that is one is refused (below) |
 | `GET /api/v1/me/homebrew-items` | `daggerheart-loot/api-my-homebrew-items` v1: the heads `{ id, key, rev, updated_at, link }` (`link` without a card version), `limits` `{ items }` and `next`; `?ids=` (1-10 own ids) answers those heads and their `records` |
 | `POST /api/v1/me/homebrew-items/delete` | `api-my-results` v1: `{ ids (1-100), confirm }`, every item or none |
 | `POST /api/v1/me/homebrew-items/move` | `api-my-results` v1 with each `rev`: `{ items: [{ id, rev }] (1-100), source, section }`, every item or none; a moved rev 412 |
@@ -876,7 +877,7 @@ panel and of «Печать» (`apply_purchase_request`, `decline_purchase_reque
 | `PUT /api/v1/me/homebrew-items/{item_id}/picture` | `api-my-item` v1: JSON `{ from }` (another record's picture), or `multipart/form-data` `full` (640 x 640) and `thumb` (160 x 160) WebP, each at most 204800 bytes, the body at most 413696 |
 | `DELETE /api/v1/me/homebrew-items/{item_id}/picture` | `api-my-item` v1 with `art` null |
 | `GET /api/v1/me/homebrew-sources` | `daggerheart-loot/api-my-sources` v1: `{ id, key, rev, updated_at, content }`, `limits` `{ sources }`, `next` |
-| `PUT /api/v1/me/homebrew-sources/{source_id}` | `daggerheart-loot/api-my-source` v1: `{ content, key? }` (names and sections); the item save's headers |
+| `PUT /api/v1/me/homebrew-sources/{source_id}` | `daggerheart-loot/api-my-source` v1: `{ content, key? }` (names and sections); the item save's headers; a new or changed name that is reserved is 422 `duplicate` (below) |
 | `DELETE /api/v1/me/homebrew-sources/{source_id}` | 204; `If-Match` required; its items and cards move to the default source |
 | `GET /api/v1/me/homebrew-cards` | `daggerheart-loot/api-my-cards` v1: `{ id, key, kind, book, rev, updated_at, content }`, `limits` `{ cards }`, `next` |
 | `PUT /api/v1/me/homebrew-cards/{card_id}` | `daggerheart-loot/api-my-card` v1: `{ kind, book?, content, key? }`; the kind never changes; the item save's headers |
@@ -992,6 +993,12 @@ The rules every account operation keeps:
   an own item that is not this copy (its content differs, the names aside) and an `id`
   of another account's item are 409 `conflict` with nothing written; the `id` of a copy
   not made yet must be a version 4 uuid, else 400 `bad_request`.
+- Reserved source names. No new or renamed source takes «Без источника» / "No source" (the
+  items with no source) or «Хоумбрю» / "Homebrew" (the page and the mark of an own record),
+  in either language and without case (`HOME_NAMES`): the source save and a custom name of an
+  import answer 422 with the rule `duplicate`. An import renames a file's own new source of
+  such a name: «Без источника 2» / "No source 2", in the app too. A source that already holds
+  the name keeps it (the first pair is reserved since 2026-12-30).
 - Account reads. A save, a member change and an import read the other rows' names and
   members only; a read past its cap is 422 `answer_too_large` with the app link,
   never 503.

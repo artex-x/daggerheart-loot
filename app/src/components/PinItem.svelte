@@ -1,5 +1,6 @@
 <script lang="ts">
-  /* The pin as an item of «Ещё»: the same words and the same write as `PageHead`'s pin. */
+  /* The pin, an item of «Ещё» at each width. Not drawn where a press would change nothing
+     (`pinOffered`). */
   import Icon from './Icon.svelte';
   import { canonicalHash } from '../lib/hash.js';
   import type { AppState } from '../state/app.svelte.js';
@@ -18,12 +19,14 @@
   const on = $derived(app.home === canonicalHash(home ?? app.hash));
 </script>
 
-<button
-  type="button"
-  role="menuitem"
-  tabindex="-1"
-  onclick={() => {
-    onpicked();
-    app.pinHome(home);
-  }}><Icon name={on ? 'check' : 'home'} />{on ? t.homeOn : t.homeHint}</button
->
+{#if app.pinOffered(home)}
+  <button
+    type="button"
+    role="menuitem"
+    tabindex="-1"
+    onclick={() => {
+      onpicked();
+      app.pinHome(home);
+    }}><Icon name={on ? 'check' : 'home'} />{on ? t.homeOn : t.homeHint}</button
+  >
+{/if}

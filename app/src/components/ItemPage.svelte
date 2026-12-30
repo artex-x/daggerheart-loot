@@ -150,7 +150,7 @@
           onopen={opener(openRecord)}
           manage={view?.mine ?? false}
           dock={(el: HTMLElement) =>
-            app.band === 'narrow' ? watchBarHeight(el, '--pdock-h') : undefined}
+            app.band === 'narrow' || app.short ? watchBarHeight(el, '--pdock-h') : undefined}
         >
           {#snippet pick()}
             <PickRow {app} {it} {index} owner={view?.mine ?? false} />

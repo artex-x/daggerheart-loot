@@ -14,8 +14,15 @@ deleted.
 
 ## Index
 
+- 2026-12-30 - [A die is a visible action, and a row shown on arrival is not a roll](decisions/2026-12-30-a-die-is-a-visible-action-and-a-row-is-not-a-roll.md)
+- 2026-12-30 - [A new question redraws a long table in steps too](decisions/2026-12-30-a-new-question-redraws-a-long-table-in-steps.md)
+- 2026-12-30 - [A shared list leads with the request to its owner](decisions/2026-12-30-a-shared-list-leads-with-the-request-to-its-owner.md)
+- 2026-12-30 - [From 1440 px a table shows the record in a pane beside its rows](decisions/2026-12-30-from-1440-px-a-table-shows-the-record-in-a-pane.md)
+- 2026-12-30 - [Own items are the fifth job, Homebrew, after the sign-in](decisions/2026-12-30-own-items-are-the-fifth-job-homebrew.md)
+- 2026-12-30 - [The configured bundle ceiling rises to 390 kB](decisions/2026-12-30-the-configured-bundle-ceiling-rises-to-390-kb.md)
+- 2026-12-30 - [The default source is named No source](decisions/2026-12-30-the-default-source-is-named-no-source.md)
 - 2026-12-29 - [Bog Witch is source bw, one flat list of 25](decisions/2026-12-29-bog-witch-is-source-bw-one-flat-list-of-25.md)
-- 2026-12-25 - [Lists is the fourth job, and a phone has a bottom bar](decisions/2026-12-25-lists-is-the-fourth-job-and-a-phone-has-a-bottom-bar.md)
+- 2026-12-25 - [Lists is the fourth job, and a phone has a bottom bar](decisions/2026-12-25-lists-is-the-fourth-job-and-a-phone-has-a-bottom-bar.md) - superseded in part
 - 2026-12-25 - [One rule serves a window of 480 px of height or less](decisions/2026-12-25-one-rule-serves-a-window-of-480-px-of-height-or-less.md)
 - 2026-12-25 - [The page is darker, and headings and record names draw in Source Serif 4](decisions/2026-12-25-the-page-is-darker-and-names-draw-in-source-serif-4.md)
 - 2026-12-25 - [The touch size follows the input, and text is 13 px or more, in rem](decisions/2026-12-25-the-touch-size-follows-the-input-and-text-is-13-px-or-more.md)

@@ -15,6 +15,7 @@ import '../test/pages.js';
 import { fakeEnv, fakeData, fakeViewport, memoryRouter, noData } from '../ports/index.js';
 import type { Env } from '../ports/index.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
+import { pinItem } from '../test/pageHead.js';
 import { readLoot } from '../test/loot.js';
 import { buildIndex, type Loot } from '../lib/data.js';
 import { dict } from '../lib/dict.js';
@@ -126,14 +127,13 @@ const count = (): string | null | undefined =>
   document.querySelector('main .count')?.textContent.replace(/\s+/g, ' ').trim();
 
 describe('the head', () => {
-  it('draws the page head from 761 px with the lead and the labeled pin, the box focused', () => {
+  it('draws the page head from 761 px with the lead and the pin in «Ещё», the box focused', async () => {
     render(App, { env: at() });
     expect(screen.getByRole('heading', { level: 1, name: 'Поиск' })).toBeVisible();
     expect(screen.getByText(/Поиск сразу по 1748 позициям/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Справка' })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Открывать при запуске/ })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: ru.moreMenu })).toBeNull();
     expect(box()).toHaveFocus();
+    expect(await pinItem()).toBeInTheDocument();
     expect(box()).toHaveAttribute('placeholder', ru.searchShort);
     expect(screen.queryByRole('button', { name: ru.filters })).toBeNull();
   });
@@ -142,7 +142,7 @@ describe('the head', () => {
     const { container } = render(App, { env: at({ viewport: fakeViewport('narrow') }) });
     const h1 = screen.getByRole('heading', { level: 1, name: 'Поиск' });
     expect(h1.closest('.headrow')).not.toBeNull();
-    expect(container.querySelector('.homebtn')).toBeNull();
+    expect(container.querySelector('.page-head')).toBeNull();
     expect(container.querySelector('p.vh')).toHaveTextContent(/Поиск сразу по 1748 позициям/);
     const more = screen.getByRole('button', { name: ru.moreMenu });
     expect(h1.closest('.headrow')?.contains(more)).toBe(true);

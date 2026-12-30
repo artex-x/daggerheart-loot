@@ -52,4 +52,15 @@
     font-weight: 650;
     color: var(--txt);
   }
+
+  /* A phone on its side has room for the title and its button, not for the picture. */
+  @media (max-height: 480px) {
+    .empty {
+      padding-block: 8px;
+    }
+
+    .glyph {
+      display: none;
+    }
+  }
 </style>

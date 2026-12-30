@@ -721,14 +721,14 @@ describe('groupsOf', () => {
       [LATER, ALDER],
       [ring, late, loose, axe, cap, gun, stray],
       'ru',
-      'Хоумбрю'
+      'Без источника'
     );
     expect(groups.map((g) => [g.id, g.label, g.items.map((i) => i.id)])).toEqual([
       ['hb_sectpistolsaaaaa', 'Мастерская Ольхи · Пистоли', [gun.id]],
       ['hb_sectbladesaaaaaa', 'Мастерская Ольхи · Холодное оружие', [axe.id]],
       ['hb_alderworkshopaaa', 'Мастерская Ольхи', [stray.id, loose.id]],
       ['hb_laterbookaaaaaaa', 'Later Book', [late.id]],
-      ['hb', 'Хоумбрю', [ring.id, cap.id]]
+      ['hb', 'Без источника', [ring.id, cap.id]]
     ]);
   });
 
@@ -738,7 +738,7 @@ describe('groupsOf', () => {
   });
 
   it('puts an item whose source is not held under the default source', () => {
-    expect(groupsOf([], [late], 'ru', 'Хоумбрю').map((g) => g.id)).toEqual(['hb']);
+    expect(groupsOf([], [late], 'ru', 'Без источника').map((g) => g.id)).toEqual(['hb']);
   });
 });
 
@@ -753,22 +753,22 @@ describe('the source chips of #/tables/homebrew', () => {
   const ring = recordOf('hb_ringaaaaaaaaaaaa', { kind: 'item', ru: 'Кольцо' }, null);
   const late = recordOf('hb_lateaaaaaaaaaaaa', { kind: 'item', en: 'Late' }, refOf(LATER));
   const all = [ring, late, loose, axe];
-  const t = { srcHomebrew: 'Хоумбрю', hbNoSection: 'Без раздела' };
-  const chips = sourcesOf([LATER, ALDER], all, 'ru', 'Хоумбрю');
+  const t = { noSource: 'Без источника', hbNoSection: 'Без раздела' };
+  const chips = sourcesOf([LATER, ALDER], all, 'ru', 'Без источника');
 
-  it('lists the sources that hold an item by creation, «Хоумбрю» last', () => {
+  it('lists the sources that hold an item by creation, «Без источника» last', () => {
     expect(chips).toEqual([
       { key: 'hb_alderworkshopaaa', label: 'Мастерская Ольхи' },
       { key: 'hb_laterbookaaaaaaa', label: 'Later Book' },
-      { key: 'hb', label: 'Хоумбрю' }
+      { key: 'hb', label: 'Без источника' }
     ]);
   });
 
-  it('leaves an empty source out and counts an item of an unknown source as «Хоумбрю»', () => {
-    expect(sourcesOf([LATER, ALDER], [axe], 'ru', 'Хоумбрю').map((s) => s.key)).toEqual([
+  it('leaves an empty source out and counts an item of an unknown source as «Без источника»', () => {
+    expect(sourcesOf([LATER, ALDER], [axe], 'ru', 'Без источника').map((s) => s.key)).toEqual([
       'hb_alderworkshopaaa'
     ]);
-    expect(sourcesOf([ALDER], [late], 'ru', 'Хоумбрю').map((s) => s.key)).toEqual(['hb']);
+    expect(sourcesOf([ALDER], [late], 'ru', 'Без источника').map((s) => s.key)).toEqual(['hb']);
     expect(sourceKeyOf(late, new Set([ALDER.key]))).toBe('hb');
     expect(sourceKeyOf(axe, new Set([ALDER.key]))).toBe(ALDER.key);
   });
@@ -793,7 +793,7 @@ describe('the source chips of #/tables/homebrew', () => {
   });
 
   it('skips an anchor or a sect whose source holds no item', () => {
-    const two = sourcesOf([LATER, ALDER], [ring, axe], 'ru', 'Хоумбрю');
+    const two = sourcesOf([LATER, ALDER], [ring, axe], 'ru', 'Без источника');
     expect(pickSource(two, {}, 'hb_laterbookaaaaaaa', [ring, axe], [LATER, ALDER])).toBe(
       'hb_alderworkshopaaa'
     );
@@ -823,7 +823,7 @@ describe('the source chips of #/tables/homebrew', () => {
     expect(hbFilterFix({ sect: ['hb_sectbladesaaaaaa'] }, 'hb', [])).toEqual({ src: ['hb'] });
   });
 
-  it('gives the section keys of a source, and none of «Хоумбрю»', () => {
+  it('gives the section keys of a source, and none of «Без источника»', () => {
     expect(sectionKeysOf([ALDER], ALDER.key)).toEqual([
       'hb_sectpistolsaaaaa',
       'hb_sectbladesaaaaaa'
@@ -831,7 +831,7 @@ describe('the source chips of #/tables/homebrew', () => {
     expect(sectionKeysOf([ALDER], 'hb')).toEqual([]);
   });
 
-  it('heads a chip by its sections in order, then «Без раздела», and «Хоумбрю» by its name', () => {
+  it('heads a chip by its sections in order, then «Без раздела», and «Без источника» by its name', () => {
     expect(
       sourceGroups([LATER, ALDER], all, ALDER.key, 'ru', t).map((g) => [
         g.id,
@@ -843,7 +843,7 @@ describe('the source chips of #/tables/homebrew', () => {
       ['hb_alderworkshopaaa', 'Без раздела', [loose.id]]
     ]);
     expect(sourceGroups([LATER, ALDER], all, 'hb', 'ru', t)).toEqual([
-      { id: 'hb', label: 'Хоумбрю', items: [ring] }
+      { id: 'hb', label: 'Без источника', items: [ring] }
     ]);
   });
 

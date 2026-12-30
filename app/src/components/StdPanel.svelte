@@ -82,10 +82,11 @@
 
   function setN(v: number): void {
     app.rolls.std = v;
+    app.rolls.done['std'] = true;
   }
 
   function roll(dice: number): void {
-    app.rolls.std = coreRoll(dice, app.env.random);
+    setN(coreRoll(dice, app.env.random));
   }
 
   /** Refuses to turn the last one off, and says why rather than doing nothing. */
@@ -104,6 +105,8 @@
   sub={t.subStd}
   {help}
   rolled={String(n)}
+  rolledYet={app.rolls.done['std'] === true}
+  own="button"
   said={pool}
   {lit}
   copy={choice ? () => void copyRoll(choice) : undefined}

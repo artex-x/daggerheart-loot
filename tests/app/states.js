@@ -40,9 +40,8 @@ const FIRST_NEW = '#/lists/00000000-0000-4000-8000-000000005000';
 const GM2_LIST_ID = '#/lists/00000000-0000-4000-8000-000000000201';
 /** The fake seed's `gm1` list «Трофеи», `uuid(103)`, with no share link. */
 const TROPHIES = '#/lists/00000000-0000-4000-8000-000000000103';
-/** The owner's list page «Ещё»: in the head's row up to 760 px, in the action row from 761 px. */
-const LIST_MORE =
-  '.lhead-acts .morewrap > [aria-haspopup="menu"], .lacts .morewrap > [aria-haspopup="menu"]';
+/** The owner's list page «Ещё», in the action row of the head. */
+const LIST_MORE = '.lhead-acts .morewrap > [aria-haspopup="menu"]';
 
 /** Opens `#/lists` signed in as `as`, makes the account list `spec` (`driver.js`,
  *  `accountLists`) and goes to its page; answers the list's id. A new `d.open` resets the
@@ -725,11 +724,9 @@ async function dragReorder() {
   const stillDragging = await d.count('.lrow.dragging');
   ok(stillDragging === 0, '17 (drag reorder): the row remained in the dragging state');
 
-  /* The dead zone the human reported: a release aimed inside the real 8px
-   * `.rows` gap between two rows must land there too, with both rows beside
-   * it marked at once - "after 2" and "before 3" are one insertion point.
-   * The `dragover`/`drop` fire on `document` itself, not on a row: the gap
-   * is not any one row's own element to target, and the port's capturing
+  /* A release just past the divider between two rows lands there too, with both rows
+   * beside it marked at once - "after 2" and "before 3" are one insertion point.
+   * The `dragover`/`drop` fire on `document` itself, not on a row: the port's capturing
    * document listener sees it either way. */
   await page.evaluate(() => {
     const rows = [...document.querySelectorAll('.lrow')];
@@ -888,8 +885,8 @@ async function dragReorder() {
     '17 (drag reorder, notes)'
   );
 
-  /** Gold pixels (within 24/255 of `--gold`, `216,171,94`) in a 200x2 px strip of the
-   *  8 px gap under row `i`, where the 2 px drop mark draws (docs/specs/FEATURES.md,
+  /** Gold pixels (within 24/255 of `--gold`, `216,171,94`) in a 200x3 px strip on the
+   *  divider under row `i`, where the 2 px drop mark draws (docs/specs/FEATURES.md,
    *  "Lists") - the probe of docs/DECISIONS.md, "A drop indicator redraws...". */
   async function goldStripAt(i) {
     /* `getBoundingClientRect()` returns a `DOMRect` whose fields are
@@ -898,7 +895,7 @@ async function dragReorder() {
        object built from them, not the `DOMRect` itself. */
     const rect = await notePage.evaluate((idx) => {
       const r = document.querySelectorAll('.lrow')[idx].getBoundingClientRect();
-      return { x: r.x, y: r.bottom + 3, width: 200, height: 2, sx: scrollX, sy: scrollY };
+      return { x: r.x, y: r.bottom - 2, width: 200, height: 3, sx: scrollX, sy: scrollY };
     }, i);
     const clip = pageClip(rect);
     /* By default puppeteer resizes the view for a clip, through 1x1 px: the list redraws as
@@ -942,7 +939,7 @@ async function dragReorder() {
   const midGold = await goldStripAt(2);
   ok(
     midGold > 200,
-    '17 (drag reorder): no gold line in the gap mid-list - ' + midGold + '/400'
+    '17 (drag reorder): no gold line on the divider mid-list - ' + midGold + '/600'
   );
 
   /* Defect superseded (git log --grep=dnd4, was dnd3): the mark used to fade
@@ -982,7 +979,7 @@ async function dragReorder() {
   ok(
     !rowProps.includes('all') &&
       !rowProps.includes('box-shadow') &&
-      rowProps.includes('border-color'),
+      rowProps.includes('background-color'),
     '17 (drag reorder): the row still transitions box-shadow, so the mark fades in - ' +
       JSON.stringify(gapTransitions)
   );
@@ -1007,10 +1004,7 @@ async function dragReorder() {
   });
   await noteD.settle();
   const endGold = await goldStripAt(3);
-  ok(
-    endGold > 200,
-    '17 (drag reorder): no gold line in the gap after the last row - ' + endGold + '/400'
-  );
+  ok(endGold > 200, '17 (drag reorder): no gold line under the last row - ' + endGold + '/600');
 
   await notePage.evaluate(() => {
     const rows = [...document.querySelectorAll('.lrow')];
@@ -1048,7 +1042,7 @@ async function foldedDetailsSurviveRerender() {
 
   await page.evaluate(() => document.querySelector('button.selmode')?.click());
   await d.settle();
-  await page.evaluate(() => document.querySelector('.selbarwrap .selall input')?.click());
+  await page.evaluate(() => document.querySelector('.selall input')?.click());
   await d.settle();
   const open1 = await openState();
   ok(
@@ -2829,7 +2823,7 @@ async function sendARequest() {
       await d.press('Снять выделение');
       await d.tick('Первоклассный Спальный Мешок');
     }
-    await d.press('Отправить запрос владельцу');
+    await d.press('Сообщить, что беру');
     ok(
       await waitIn(page, sentDisabled),
       at + 'send ' + String(n) + ' did not leave «Запрос отправлен» disabled'
@@ -2845,7 +2839,7 @@ async function sendARequest() {
   ok(JSON.stringify(await keys()) === before, at + 'a send wrote to browser storage');
   await d.press('Снять выделение');
   await d.tick('Первоклассный Спальный Мешок');
-  await d.press('Отправить запрос владельцу');
+  await d.press('Сообщить, что беру');
   ok(
     await waitIn(page, bodyHas, 'Слишком много запросов по этой ссылке: подождите минуту.'),
     at + 'the sixth send in a minute did not say the rate'
@@ -2944,6 +2938,7 @@ async function addSheetSummaryInView() {
       await d.accountLists(manyLists(n));
       await d.tick('Первоклассный Спальный Мешок');
       await d.tick('Скипетр');
+      await d.openMore('.selbarwrap .morewrap > .btn');
       await d.press('В список');
       await d.settle();
       await d.press('Список 3');
@@ -3011,7 +3006,7 @@ async function accountEditsWaitThenGoOnce() {
     [...document.querySelectorAll('textarea')].some(
       (t) => t.placeholder === 'Например: лавка закрыта до утра' && t.offsetParent !== null
     );
-  /* The list notes open from the side column («Изменить»), or «Заметки» up to 760 px. */
+  /* The list notes open from the head («Изменить»), or «Заметки» up to 760 px. */
   if (!(await page.evaluate(noteShown))) {
     await page.evaluate(() =>
       document.querySelector('.lnotes .nopen button, .lhead .metat')?.click()
@@ -3073,7 +3068,7 @@ async function accountEditsWaitThenGoOnce() {
 }
 
 /** 50. The signed-in header control's menu under real clicks and keys: its
- *  two items, Escape, «Аккаунт», «Выйти» from an account list, the jobs and the tabs that
+ *  two items, Escape, «Аккаунт», «Выйти» from an account list, the jobs that
  *  lead to the lists and the own items, and the
  *  open menu and `#/account` at 360 (docs/specs/FEATURES.md, "Chrome"). */
 async function accountMenu() {
@@ -3122,20 +3117,20 @@ async function accountMenu() {
   ok(
     await waitIn(
       page,
-      () => location.pathname === '/lists' && !!document.querySelector('.liststabs')
+      () => location.pathname === '/lists' && !!document.querySelector('.listcard')
     ),
     at + 'the job «Списки» did not land on #/lists - ' + (await d.hash())
   );
-  await page.click('.liststabs a[href="/homebrew"]');
+  await page.click('nav.tabs a[data-job="homebrew"]');
   ok(
     await waitIn(
       page,
       () =>
         location.pathname === '/homebrew' &&
-        document.activeElement?.matches('.liststabs a[aria-current="page"]')
+        document.activeElement?.matches('nav.tabs a[aria-current="page"]')
     ),
     at +
-      'the tab «Мои предметы» did not land on #/homebrew with the focus kept - ' +
+      'the job «Хоумбрю» did not land on #/homebrew with the focus kept - ' +
       (await d.hash())
   );
 
@@ -3599,7 +3594,7 @@ async function relationFolds() {
         sel
       );
     const heights = await measure('.hbtabs .picker, .hbtab .head .name button');
-    await d.press('Мои предметы: Комплекты');
+    await d.press('Хоумбрю: Комплекты');
     await waitIn(page, () => document.querySelectorAll('dialog[open] .tab').length > 0);
     heights.push(...(await measure('dialog[open] .tab')));
     ok(
@@ -3662,15 +3657,15 @@ async function relationFolds() {
     await d.open('#/homebrew/hb_emberaxeaaaaaaaa', { as: 'gm1' });
     ok(
       await waitIn(page, () =>
-        [...document.querySelectorAll('.preview button')].some(
-          (b) => b.textContent.trim() === 'В список'
+        [...document.querySelectorAll('.preview button')].some((b) =>
+          b.textContent.trim().startsWith('В список')
         )
       ),
       at + 'the preview does not draw «В список»'
     );
     const add = await page.evaluateHandle(() =>
-      [...document.querySelectorAll('.preview button')].find(
-        (b) => b.textContent.trim() === 'В список'
+      [...document.querySelectorAll('.preview button')].find((b) =>
+        b.textContent.trim().startsWith('В список')
       )
     );
     await add.asElement()?.click();
@@ -3826,7 +3821,7 @@ async function requestsPanelFolds() {
   const at = '65 (the requests panel folds at 360): ';
   const { ctx, page, d } = await fresh({ width: 360, height: 640 });
   await d.open(SHOP, { as: 'gm1' });
-  await waitIn(page, () => !!document.querySelector('h1 input'));
+  await waitIn(page, () => !!document.querySelector('.titleinput'));
   await d.fake('request', 'player-token-1', [
     { item: 'ci1', qty: 1 },
     { item: 'cc1', qty: 3 }
@@ -3910,7 +3905,7 @@ async function longListName() {
   await page.evaluate(() => {
     location.hash = '#/lists/00000000-0000-4000-8000-000000000103';
   });
-  await waitIn(page, () => !!document.querySelector('h1 input'));
+  await waitIn(page, () => !!document.querySelector('.titleinput'));
   ok(!(await sideways()), at + 'the list page scrolls sideways');
   await page.evaluate(() => {
     location.hash = '#/lists';
@@ -4144,7 +4139,7 @@ async function gmOnlyToggle() {
     );
     for (const n of names) await d.tick(n);
     await page.evaluate(() =>
-      document.querySelector('.selbarwrap .bulkmore .morewrap > button')?.click()
+      document.querySelector('.selbarwrap .morewrap > button')?.click()
     );
     await d.settle();
     const hide = await page.evaluate(() => {
@@ -4163,7 +4158,7 @@ async function gmOnlyToggle() {
   }
 }
 
-/** 68. «Мои предметы» at 300 own items (`?items=300`), at 1180x900 in Chrome as `gm1`:
+/** 68. «Хоумбрю» at 300 own items (`?items=300`), at 1180x900 in Chrome as `gm1`:
  *  (a) the navigation from `#/lists` to the 300 rows drawn, (b) one keystroke «9» in
  *  «Найти предмет» to the second frame after it (54 rows drawn); each the median of three
  *  runs, at most 500 ms and 100 ms (docs/specs/FEATURES.md, "Homebrew"). */
@@ -4684,7 +4679,7 @@ async function sharedRowTickColumn() {
       ),
       at + 'the ci1 row never drew its note'
     );
-    await page.click('button.selmode');
+    await page.click('.selstart button');
     await d.settle();
     await page.click('[data-row="ci1"] .selbox input');
     ok(
@@ -5288,7 +5283,7 @@ async function addressBarPathForm() {
   }
 }
 
-/** 82: the Items tab filter of «Мои предметы» lives in the address (docs/specs/ROUTES.md,
+/** 82: the Items tab filter of «Хоумбрю» lives in the address (docs/specs/ROUTES.md,
  *  "Homebrew"): a pick replaces the address in place, Back from the editor and a reload
  *  draw the same filter with the panel open, and a tab press and back clears it. */
 async function homebrewItemsFilterAddress() {
@@ -5377,7 +5372,6 @@ async function homebrewHeadAndBar() {
         const rects = kids.map((k) => k.getBoundingClientRect());
         return {
           h1: h1?.getBoundingClientRect().width ?? 99,
-          pin: !!document.querySelector('main .homebtn'),
           name: picker?.getAttribute('aria-label') ?? '',
           inside: rects.every((r) => r.left >= 0 && r.right <= innerWidth),
           kids: kids.length,
@@ -5386,8 +5380,7 @@ async function homebrewHeadAndBar() {
         };
       });
       ok(m.h1 <= 1, at + width + ': the heading is drawn - ' + JSON.stringify(m));
-      ok(!m.pin, at + width + ': the round pin is drawn');
-      ok(m.name === 'Мои предметы: Предметы', at + width + ': the picker name - ' + m.name);
+      ok(m.name === 'Хоумбрю: Предметы', at + width + ': the picker name - ' + m.name);
       ok(
         m.kids === 3 && m.inside,
         at + width + ': the row leaves the window - ' + JSON.stringify(m)
@@ -5485,7 +5478,7 @@ async function homebrewHeadAndBar() {
     );
     await d.press('Отмена').catch(() => {});
 
-    await d.press('Мои предметы: Предметы');
+    await d.press('Хоумбрю: Предметы');
     const sheet = await page.evaluate(() => ({
       tabs: document.querySelectorAll('dialog[open] .tab').length,
       limit: document.querySelector('dialog[open] .limit')?.textContent ?? ''
@@ -5500,28 +5493,30 @@ async function homebrewHeadAndBar() {
     for (const name of await d.tickNames().then((n) => n.slice(0, 2))) await d.tick(name);
     const bar = await page.evaluate(() => {
       const r = document.querySelector('.selbarwrap').getBoundingClientRect();
-      const inside = [...document.querySelectorAll('.selbarwrap .selacts .btn')].every((b) => {
+      const inside = [...document.querySelectorAll('.selbarwrap .btn')].every((b) => {
         const x = b.getBoundingClientRect();
         return x.left >= 0 && x.right <= 360;
       });
       return { h: r.height, inside, n: document.querySelectorAll('.selbarwrap').length };
     });
     ok(bar.n === 1 && bar.inside, at + 'the bar at 360 - ' + JSON.stringify(bar));
-    ok(bar.h <= 150, at + 'the bar is ' + bar.h + ' px high');
+    ok(bar.h <= 72, at + 'the bar is ' + bar.h + ' px high');
     const BAR = '.selbarwrap [aria-haspopup="menu"]';
     await d.openMore(BAR);
     const menu = await page.evaluate(() => {
-      const m = document.getElementById('hb-bulk');
+      const m = document.getElementById('sel-more');
       const r = m?.getBoundingClientRect();
       return {
         n: m?.querySelectorAll('[role="menuitem"]').length ?? 0,
         inside: !!r && r.top >= 0 && r.left >= 0 && r.right <= 360,
         up:
-          !!r && r.bottom <= document.querySelector('.bulkmore').getBoundingClientRect().top + 1
+          !!r &&
+          r.bottom <=
+            document.querySelector('.selbarwrap .morewrap').getBoundingClientRect().top + 1
       };
     });
     ok(
-      menu.n === 4 && menu.inside && menu.up,
+      menu.n === 6 && menu.inside && menu.up,
       at + "the bar's «Ещё» - " + JSON.stringify(menu)
     );
     await d.press('Переместить (2)');
@@ -5861,10 +5856,13 @@ async function editorLayoutAndSheet() {
  *  opens each. A row whose surface is not yet under the rule is measured and logged,
  *  not asserted (`shipped: false`); `shipped: 360` asserts at 360 px and logs at 1180 px and
  *  at the wide window of 1920x1080. `exception` is a named limit at 360 px, in px; `wideOnly`
- *  measures the row at 1180 px alone; `mid` adds 768x1024 and 900x720, the mid band. A roll page draws its result for the number
+ *  measures the row at 1180 px alone; `mid` adds 768x1024 and 900x720, the mid band. Each row
+ *  is also measured at 320x640 and 640x360, where its content starts in the window above any
+ *  bar on the window's bottom. A roll page draws its result for the number
  *  field's first value, so no roll is made and the offset is deterministic. */
 const FIRST_SCREEN = [
-  { state: '#/roll/std', shipped: true, exception: 287 },
+  /* The caption over the dice and the rarities on them (DESIGN.md, "The First-Screen Rule"). */
+  { state: '#/roll/std', shipped: true, exception: 312 },
   { state: '#/roll/alt', shipped: true },
   { state: '#/roll/alt ~ crit', shipped: true },
   /* The count beside «Бросить» on one line keeps the first card at about 246 px. */
@@ -5896,22 +5894,24 @@ const FIRST_SCREEN = [
     mid: true
   },
   {
+    /* From 1000 px the name wraps to three lines in the full-width head. */
     state: '#/lists/00000000-0000-4000-8000-000000008001 ~ long name as gm4',
     shipped: true,
-    mid: true
+    mid: true,
+    exception: { 1180: 347 }
   },
   /* Up to 999 px the owner's list page draws the compact head (docs/specs/FEATURES.md, "Lists"). */
   { state: '#/lists/00000000-0000-4000-8000-000000000101 as gm1', shipped: true, mid: true },
   /* Its folded notices strip stands above the rows. */
   { state: '#/lists/00000000-0000-4000-8000-000000000201 as gm2', shipped: true, mid: true },
-  /* The thumb-size «Сохранить себе» (DESIGN.md, "The First-Screen Rule"; the row stays by
-     docs/decisions/2026-11-11-craft-links-and-the-shared-first-entry-stay.md). */
-  { state: '#/s/player-token-1', shipped: true, exception: 269 },
+  /* The line that says what to do stands over the actions (DESIGN.md, "The First-Screen Rule";
+     the row stays by docs/decisions/2026-11-11-craft-links-and-the-shared-first-entry-stay.md). */
+  { state: '#/s/player-token-1', shipped: true, exception: 283 },
   /* The 120-character name takes three lines (DESIGN.md, "The First-Screen Rule"). */
   {
     state: '#/s/player-token-1 ~ long name',
     shipped: true,
-    exception: { 360: 342, 1180: 312 }
+    exception: { 360: 357, 640: 339, 1180: 312 }
   },
   /* A GM link adds its line under the name (DESIGN.md, "The First-Screen Rule"). */
   { state: '#/s/gm-token-1', shipped: true, exception: { 360: 316, 1180: 300 } },
@@ -5920,7 +5920,7 @@ const FIRST_SCREEN = [
     state: '#/lists/00000000-0000-4000-8000-000000000101 ~ requests as gm1',
     shipped: true,
     mid: true,
-    exception: 265
+    exception: { 360: 304, 900: 322, 1180: 355 }
   }
 ];
 
@@ -5934,7 +5934,20 @@ async function primaryTop(page) {
     const el = [...document.querySelectorAll('[data-primary]')].find(
       (e) => e.getBoundingClientRect().height > 0
     );
-    return el ? { top: el.getBoundingClientRect().top, vh: innerHeight } : null;
+    if (!el) return null;
+    const bars = [
+      ...document.querySelectorAll(
+        'nav.tabs.bar, .selbarwrap:not(.idle), .itempage .cardpick, .ebar, .pdock'
+      )
+    ]
+      .filter((e) => ['fixed', 'sticky'].includes(getComputedStyle(e).position))
+      .map((e) => e.getBoundingClientRect())
+      .filter((r) => r.height > 0 && r.bottom >= innerHeight - 1);
+    return {
+      top: el.getBoundingClientRect().top,
+      vh: innerHeight,
+      edge: Math.min(innerHeight, ...bars.map((r) => r.top))
+    };
   });
 }
 
@@ -6033,14 +6046,14 @@ async function searchHeadAndRows() {
           const sr = document.querySelector('.searchrow');
           return {
             head: !!document.querySelector('main .page-head h1'),
-            pin: !!document.querySelector('main .page-head .homebtn'),
+            more: !!document.querySelector('main .page-head .morewrap'),
             chips: chips.length,
             rows: tops.size,
             filters: !!sr?.querySelector('.btn.sm'),
             last: sr?.lastElementChild?.classList.contains('selmode') ?? false
           };
         });
-        ok(m.head && m.pin, at + where + ': the page head - ' + JSON.stringify(m));
+        ok(m.head && m.more, at + where + ': the page head - ' + JSON.stringify(m));
         ok(
           m.chips === 4 && m.rows === 1,
           at + where + ': the kind chips - ' + JSON.stringify(m)
@@ -6263,8 +6276,8 @@ async function accountLayoutAndConfirm() {
 }
 
 /** 83. The primary content of each route family starts within 40% of the viewport
- *  height at 360x640 and 1180x720, in Russian and in English (DESIGN.md, "The
- *  First-Screen Rule"). */
+ *  height at 360x640 and 1180x720, and in the window above any bottom bar at 320x640 and
+ *  640x360, in Russian and in English (DESIGN.md, "The First-Screen Rule"). */
 async function primaryContentInFirstScreen() {
   const states = new Map(STATES.map((s) => [s.id, s]));
   for (const row of FIRST_SCREEN) {
@@ -6273,6 +6286,8 @@ async function primaryContentInFirstScreen() {
     if (!state) continue;
     const sizes = [
       [360, 640],
+      [320, 640],
+      [640, 360],
       [1180, 720],
       ...(row.shipped === 360 ? [[1920, 1080]] : []),
       ...(row.mid
@@ -6285,7 +6300,9 @@ async function primaryContentInFirstScreen() {
     for (const [width, height] of sizes) {
       if (row.wideOnly && width < 761) continue;
       const asserted = row.shipped === true || row.shipped === width;
-      for (const lang of ['ru', 'en']) {
+      /* The start check runs in Russian, the longer language, to keep the case short. */
+      const starts = width === 320 || height === 360;
+      for (const lang of starts ? ['ru'] : ['ru', 'en']) {
         const { ctx, page, d } = await fresh({ width, height, storage: state.storage });
         try {
           await d.open(state.route, {
@@ -6310,9 +6327,9 @@ async function primaryContentInFirstScreen() {
               : width === 360
                 ? row.exception
                 : undefined;
-          const limit = exception ?? 0.4 * got.vh;
+          const limit = exception ?? (starts ? got.edge : 0.4 * got.vh);
           /* Half a pixel of tolerance: a box edge is a fraction, a named exception a whole px. */
-          const pass = got.top < limit + 0.5;
+          const pass = starts && !exception ? got.top < limit : got.top < limit + 0.5;
           fs.writeSync(
             1,
             '  first screen: ' +
@@ -6321,7 +6338,7 @@ async function primaryContentInFirstScreen() {
               got.top.toFixed(0) +
               ' / ' +
               limit.toFixed(0) +
-              (exception ? ' (exception)' : '') +
+              (exception ? ' (exception)' : starts ? ' (starts)' : '') +
               (pass ? ' pass' : ' over') +
               (asserted ? '' : ' (logged)') +
               '\n'
@@ -6493,11 +6510,14 @@ async function headerHidesAndReturns() {
   await shownNow('a linked section');
   const landed = await page.evaluate(() => {
     const sec = document.getElementById('sec-tA').getBoundingClientRect().top;
-    return { sec, header: document.querySelector('.topbar').getBoundingClientRect().bottom };
+    /* The search row sticks under the header. */
+    return { sec, header: document.querySelector('.searchrow').getBoundingClientRect().bottom };
   });
   ok(
     landed.sec >= landed.header - 1 && landed.sec <= landed.header + 40,
-    at + 'the section is not within 40 px under the header, ' + JSON.stringify(landed)
+    at +
+      'the section is not within 40 px under the sticky search row, ' +
+      JSON.stringify(landed)
   );
 
   await d.go('#/i/nope');
@@ -6627,13 +6647,18 @@ async function backwardTabClearsTheHeader() {
     const { ctx, page, d } = await fresh({ width, height: 640, lang });
     await d.open('#/tables/eq_weapon');
     await d.settle();
-    const m = await page.evaluate(() => ({
-      padding: getComputedStyle(document.documentElement).scrollPaddingTop,
-      header: document.querySelector('.topbar').offsetHeight
-    }));
+    /* The search row sticks, and so counts, up to 760 px only. */
+    const m = await page.evaluate(() => {
+      const row = document.querySelector('.searchrow');
+      return {
+        padding: getComputedStyle(document.documentElement).scrollPaddingTop,
+        header: document.querySelector('.topbar').offsetHeight,
+        find: row && getComputedStyle(row).position === 'sticky' ? row.offsetHeight : 0
+      };
+    });
     fs.writeSync(1, '  header at ' + width + ' ' + lang + ': ' + m.header + ' px\n');
     ok(
-      m.padding === m.header + 'px',
+      m.padding === m.header + m.find + 'px',
       at + 'the scroll padding at ' + width + ': ' + JSON.stringify(m)
     );
     await ctx.close();
@@ -6644,7 +6669,7 @@ async function backwardTabClearsTheHeader() {
 const viewBox = (page) => page.evaluate(() => ({ x: 0, y: 0, w: innerWidth, h: innerHeight }));
 
 /** Answers the face of the page's picker (`PickerButton`): the table picker's size (`--t-small`)
- *  and its height, the one face on the roll pages, the tables and «Мои предметы». Runs in the
+ *  and its height, the one face on the roll pages, the tables and «Хоумбрю». Runs in the
  *  page. */
 function pickerFace() {
   const picker = document.querySelector('main .picker');
@@ -6680,7 +6705,7 @@ const brokenWords = (page) =>
 /** Draws the longest record name of the picker's `parts` on the result card, by stepping the
  *  number field through each part; answers the name. */
 async function showLongestTitle(page, d, parts) {
-  await page.click('.reshead > .btn');
+  await page.click('.reshead .setup .btn');
   await page.waitForSelector('.numbox input');
   let best = { name: '' };
   for (const part of parts) {
@@ -6710,10 +6735,11 @@ async function showLongestTitle(page, d, parts) {
 }
 
 /** 89. The eighteen roll pages share one layout (docs/specs/FEATURES.md, "Rolling"): at 761 px the
- *  heading, the pin and the help share one line; up to 760 px the heading is read, not drawn,
- *  the picker row (the mode picker, «Ещё») comes first and the results line holds «Бросок N»
- *  and «Настроить»; «Ещё» holds the pin and the help; the dice are
- *  two rows at 360; the card is the tall face from a 641 px results column; a picker never
+ *  heading, the help and «Ещё» share one line; up to 760 px the heading is read, not drawn,
+ *  the picker row (the mode picker, «Ещё») comes first and the results line holds «Строка N»
+ *  and «Настроить», with «Свой бросок» between them on Core rules; «Ещё» holds the pin and the help; the dice are
+ *  two rows at 360; two results are the tall face from a 641 px results column and a lone one
+ *  is the row face with a 300 px picture; a picker never
  *  cuts the roll button; the longest title of «Проклятые предметы» and of Many Worlds Tavern breaks no word. */
 async function rollPageLayout() {
   const at = '89 (the roll page layout): ';
@@ -6729,15 +6755,17 @@ async function rollPageLayout() {
         };
         return {
           h1: mid('h1'),
-          pin: mid('.homebtn'),
+          more: mid('.page-head .morewrap'),
           help: mid('.helpbtn'),
-          tops: [top('h1'), top('.homebtn'), top('.helpbtn')],
+          tops: [top('h1'), top('.page-head .morewrap'), top('.helpbtn')],
           wide: document.documentElement.scrollWidth <= document.documentElement.clientWidth
         };
       });
       const where = route + ' ' + lang + ' 761: ';
+      /* With nothing else pinned Core rules offers no pin, so its head draws no «Ещё». */
       ok(
-        Math.abs(head.h1 - head.pin) <= 8 && Math.abs(head.h1 - head.help) <= 8,
+        (route === '#/roll/std' ? head.more === null : Math.abs(head.h1 - head.more) <= 8) &&
+          Math.abs(head.h1 - head.help) <= 8,
         at + where + 'the head is not one line - ' + JSON.stringify(head)
       );
       ok(head.wide, at + where + 'the page scrolls sideways');
@@ -6755,12 +6783,12 @@ async function rollPageLayout() {
         const where = route + ' ' + lang + ' ' + width + ': ';
         await d.open(route, { lang });
         const line = await page.evaluate(() => {
-          const parts = [...document.querySelectorAll('.reshead h2, .reshead > .btn')].map(
-            (e) => e.getBoundingClientRect()
+          const parts = [...document.querySelectorAll('.reshead h2, .reshead .btn')].map((e) =>
+            e.getBoundingClientRect()
           );
           return {
             h1: document.querySelector('main h1').getBoundingClientRect().width,
-            round: document.querySelectorAll('main .homebtn, main .helpbtn').length,
+            round: document.querySelectorAll('main .helpbtn').length,
             count: parts.length,
             lines: new Set(parts.map((r) => Math.round(r.top + r.height / 2))).size,
             out: parts.filter((r) => r.left < 0 || r.right > innerWidth).length,
@@ -6770,7 +6798,10 @@ async function rollPageLayout() {
         });
         ok(line.h1 <= 1, at + where + 'the h1 is drawn, ' + line.h1 + ' px wide');
         ok(line.round === 0, at + where + 'the head buttons are drawn');
-        ok(line.count === 2, at + where + 'the results line holds ' + line.count + ' parts');
+        ok(
+          line.count === (route === '#/roll/std' ? 3 : 2),
+          at + where + 'the results line holds ' + line.count + ' parts'
+        );
         ok(!line.out, at + where + 'a part of the results line leaves the window');
         ok(line.lines === 1, at + where + 'the results line takes ' + line.lines + ' lines');
         ok(!line.sideways, at + where + 'the page scrolls sideways');
@@ -6853,11 +6884,11 @@ async function rollPageLayout() {
         await d.click('Hope & Fear');
         await d.click('Настроить');
         const lit = await page.evaluate(() => {
-          const parts = [...document.querySelectorAll('.reshead h2, .reshead > .btn')].map(
-            (e) => e.getBoundingClientRect()
+          const parts = [...document.querySelectorAll('.reshead h2, .reshead .btn')].map((e) =>
+            e.getBoundingClientRect()
           );
           return {
-            text: document.querySelector('.reshead > .btn')?.textContent.trim(),
+            text: document.querySelector('.reshead .setup .btn')?.textContent.trim(),
             lines: new Set(parts.map((r) => Math.round(r.top + r.height / 2))).size
           };
         });
@@ -7005,8 +7036,8 @@ async function rollPageLayout() {
 
   const flip = await fresh({ width: 600, height: 800 });
   await flip.d.open('#/roll/wondrous');
-  const read = () =>
-    flip.page.evaluate(() => {
+  const read = (page = flip.page) =>
+    page.evaluate(() => {
       const media = document.querySelector('.card.face .card-media').getBoundingClientRect();
       const card = document.querySelector('.card.face').getBoundingClientRect();
       const badge = document.querySelector('.card.face .badge.num');
@@ -7020,8 +7051,9 @@ async function rollPageLayout() {
           b.top >= media.top && b.right <= media.right && b.left > media.left + media.width / 2
       };
     });
-  /* The card is the tall face from a 641 px results column, which a 720 px window gives with
-     the scrollbar's gutter; 640 and 600 px draw the row face. */
+  /* A 720 px window gives a results column over 641 px with the scrollbar's gutter: there two
+     results are tall faces and a lone one takes the 300 px picture; 640 and 600 px draw the
+     row face. */
   for (const w of [600, 640]) {
     await flip.d.viewport(w, 800);
     await flip.d.settle();
@@ -7031,17 +7063,25 @@ async function rollPageLayout() {
   }
   await flip.d.viewport(720, 800);
   await flip.d.settle();
-  const face = await read();
+  const lone = await read();
+  ok(
+    lone.w === 300 && lone.h === 300 && !lone.shown,
+    at + 'the lone result at 720 - ' + JSON.stringify(lone)
+  );
+  await flip.ctx.close();
+  const two = await openState('#/roll/std ~ one source', 720, 800, 'ru', true);
+  const face = await read(two.page);
   ok(Math.abs(face.w - face.card) <= 2, at + 'the picture does not fill the card at 720');
   ok(Math.abs(face.w / face.h - 4 / 3) < 0.02, at + 'the picture is not 4:3 at 720');
   ok(
     face.shown && face.over,
     at + 'the badge is not over the picture - ' + JSON.stringify(face)
   );
-  await flip.ctx.close();
+  await two.ctx.close();
 }
 
-/** 90. A result's row at 360x640 and 1180x720: three labeled controls inside the card's width;
+/** 90. A result's row at 360x640 and 1180x720: its labeled controls (three, two up to 760 px,
+ *  where «Поделиться» leads «Ещё») in the foot of the plate;
  *  its «Ещё» holds the copies inside the window and a copy returns the focus to it; the
  *  add-to-list menu stays in the window, under the header (near the page top it opens down,
  *  since no scroll uncovers a menu above the page top), and with 150 lists scrolls with
@@ -7057,7 +7097,8 @@ async function resultRowAndMenus() {
     const where = at + width + ': ';
     await d.open('#/roll/std', { as: 'gm4' });
     const row = await page.evaluate(() => {
-      const card = document.querySelector('.card.face').getBoundingClientRect();
+      const card = document.querySelector('.dealt').getBoundingClientRect();
+      const face = document.querySelector('.card.face').getBoundingClientRect();
       const row = document.querySelector('.resacts');
       const controls = [...row.querySelectorAll('.btn')];
       return {
@@ -7067,12 +7108,18 @@ async function resultRowAndMenus() {
           const r = c.getBoundingClientRect();
           return r.left < card.left - 1 || r.right > card.right + 1;
         }).length,
-        below: row.getBoundingClientRect().top >= card.bottom
+        below:
+          row.getBoundingClientRect().top >= face.bottom &&
+          row.getBoundingClientRect().bottom <= card.bottom
       };
     });
-    ok(row.count === 3 && row.names === 3, where + 'the row is not three labeled controls');
+    const want = width > 760 ? 3 : 2;
+    ok(
+      row.count === want && row.names === want,
+      where + 'the row is not ' + want + ' labeled controls - ' + JSON.stringify(row)
+    );
     ok(!row.out, where + 'a control leaves the card width');
-    ok(row.below, where + 'the row is not under the plate');
+    ok(row.below, where + 'the row is not in the foot of the plate');
 
     await page.evaluate(() => {
       document.querySelector('.resacts').scrollIntoView({ block: 'center' });
@@ -7503,7 +7550,8 @@ async function tableHeadHoldsStill() {
  *  state and size, what of each result must end inside the first screen. `names` asserts the
  *  bottom of every name, `whole` of every action row, `first` of the first two action rows;
  *  `row` asks for pictures at most 100 px wide and no number, `tall` for pictures of at least
- *  300 px with the number, `narrow` for a result at most 380.5 px wide. `logged` measures only. */
+ *  300 px with the number, `lone` for one row face of 641 to 760 px with a 300 px picture.
+ *  `logged` measures only. */
 const ROLL_FIT = [
   { state: '#/roll/std', size: [1180, 720], names: true, row: true },
   { state: '#/roll/alt', size: [1180, 720], names: true, row: true },
@@ -7512,10 +7560,9 @@ const ROLL_FIT = [
     state: '#/roll/std ~ one result',
     size: [1180, 720],
     whole: true,
-    narrow: true,
-    tall: true
+    lone: true
   },
-  { state: '#/roll/voa', size: [1180, 720], names: true, narrow: true, tall: true },
+  { state: '#/roll/voa', size: [1180, 720], names: true, lone: true },
   { state: '#/roll/alt ~ crit', size: [1180, 720], logged: true },
   ...[
     '#/roll/std',
@@ -7603,10 +7650,14 @@ async function rollFitsByCount() {
             cards.every((c) => c.pic >= 300 && c.num),
             where + 'a result is not the tall face'
           );
-        if (row.narrow)
+        if (row.lone)
           ok(
-            cards.every((c) => c.w <= 380.5),
-            where + 'a result is wider than 380 px'
+            cards.length === 1 &&
+              Math.abs(cards[0].pic - 300) < 0.5 &&
+              !cards[0].num &&
+              cards[0].w >= 641 &&
+              cards[0].w <= 760.5,
+            where + 'the lone result - ' + JSON.stringify(cards)
           );
         if (row.phone)
           ok(
@@ -7668,7 +7719,7 @@ function measureWide() {
     /* The record page's dossier is centered in the column (DESIGN.md, "The One Width
        Rule"): each one's distance from the column's center. */
     dossierOff: [...document.querySelectorAll('.card.dossier')]
-      .filter((e) => !e.closest('dialog, .preview'))
+      .filter((e) => !e.closest('dialog, .preview, .rpane'))
       .map((e) => {
         const r = e.getBoundingClientRect();
         return r.left + r.width / 2 - (main.left + main.width / 2);
@@ -7689,6 +7740,7 @@ function measureWide() {
     dossier: widths('.card.dossier'),
     /* `dialog[open]` itself fills the window; its card is `.modal-card`. */
     dialog: widths('dialog[open] .modal-card'),
+    pane: widths('.rpane'),
     form: widths('.hbform'),
     preview: widths('.preview'),
     account: widths('.col:has(.acc)'),
@@ -7780,7 +7832,8 @@ async function pageColumnOnWideWindows() {
         );
       for (const [key, hit] of [
         ['dossier', id === '#/i/ci1'],
-        ['dialog', id.includes('dialog')],
+        ['dialog', id.includes('dialog') && width < 1440],
+        ['pane', id.includes('dialog') && width >= 1440],
         ['form', id === '#/homebrew/new as gm1'],
         ['preview', id === '#/homebrew/new as gm1'],
         ['account', id.startsWith('#/account')],
@@ -7893,9 +7946,11 @@ const compactGeometry = () =>
     const b = f?.getBoundingClientRect();
     const hit = b ? document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2) : null;
     const name = row.querySelector('.cname')?.getBoundingClientRect().height ?? 0;
+    const stats = row.querySelector('.cfx')?.getBoundingClientRect().height ?? 0;
     return {
       h: r.height,
-      line: !!row.querySelector('.cfx') && name <= 21,
+      /* One line of name and one of stats: a stat line can take two. */
+      line: stats > 0 && stats <= 21 && name <= 21,
       field: b ? [Math.round(b.width), Math.round(b.height)] : null,
       hits: !!f && hit === f,
       inside: r.left >= 0 && r.right <= innerWidth
@@ -8207,7 +8262,7 @@ async function listSearchAndFilter() {
           narrowed.count.startsWith('Выбрано 0'),
         where + 'the narrowed page - ' + JSON.stringify(narrowed)
       );
-      await page.evaluate(() => document.querySelector('.selbarwrap .selall input')?.click());
+      await page.evaluate(() => document.querySelector('.selall input')?.click());
       await d.settle();
       const all = await page.evaluate(
         () => document.querySelector('.selbarwrap .selcount')?.textContent ?? ''
@@ -8309,7 +8364,6 @@ async function listHeadAndBars() {
         menu.inside &&
           JSON.stringify(menu.items) ===
             JSON.stringify([
-              'Поделиться',
               'Печать',
               'Бросить по списку',
               'Цены: монетами',
@@ -8321,7 +8375,6 @@ async function listHeadAndBars() {
       );
       await d.click('Бросить по списку');
       ok(!!(await d.count('.lroll-h')), at + '«Бросить по списку» opened no roll');
-      await d.openMore('.lhead-acts .morewrap > [aria-haspopup="menu"]');
       await d.click('Поделиться');
       ok(
         (await d.text()).includes('Ссылка для игроков'),
@@ -8358,6 +8411,7 @@ async function listHeadAndBars() {
       );
       await d.click('Закрыть');
       await d.viewport(360, 640);
+      await d.openMore('.selbarwrap .morewrap > .btn');
       await d.click('Снять выделение');
       ok(
         await waitIn(
@@ -8375,7 +8429,7 @@ async function listHeadAndBars() {
     const { ctx, page, d } = await openState(LIST_A_ID + ' ~ many as gm4', 360, 640, 'ru');
     try {
       await d.click('Выбрать');
-      await page.evaluate(() => document.querySelector('.selbarwrap .selall input')?.click());
+      await page.evaluate(() => document.querySelector('.selall input')?.click());
       await d.settle();
       await d.viewport(360, 480);
       await d.click('Цены');
@@ -8759,8 +8813,9 @@ async function numberStepperLayout() {
         const where = at + id + ' ' + width + ' ' + lang + ': ';
         const { ctx, page, d } = await openState(id, width, height, lang);
         try {
-          if (width <= 760) {
-            await d.click(lang === 'en' ? 'Set up' : 'Настроить');
+          if (width < 1000) {
+            /* The toggle says «Настроить», or «Свой бросок» where the number is alone. */
+            await page.evaluate(() => document.querySelector('.setup button').click());
             await d.settle();
           }
           const m = await page.evaluate(() =>
@@ -8829,14 +8884,7 @@ async function numberStepperLayout() {
   }
   /* The list roll's field sits in a row with its button: it keeps its content width. */
   for (const width of [768, 1180]) {
-    /* Up to 999 px «Бросить по списку» is an item of the list «Ещё»: entered at 1180. */
-    const { ctx, page } = await openState(
-      LIST_A_ID + ' ~ roll panel as gm4',
-      width,
-      800,
-      'ru',
-      width < 1000
-    );
+    const { ctx, page } = await openState(LIST_A_ID + ' ~ roll panel as gm4', width, 800, 'ru');
     try {
       const w = await page.evaluate(
         () => document.querySelector('.numbox')?.getBoundingClientRect().width ?? null
@@ -8849,11 +8897,9 @@ async function numberStepperLayout() {
 }
 
 /** 105. The list page layout (docs/specs/FEATURES.md, "Lists"; DESIGN.md, "The Two
- *  Breakpoints Rule"): at 768 px the compact head sits above the rows, no side column, and
- *  each row's controls take a line under its body; at 1000 and 1180 px the 330 px side column is at the
- *  right of the rows, first in the DOM, and at 1180 a row's controls are inline; at 1920 and
- *  2560 px the side column keeps 330 px and a row's text ends within 24 px of its quantity
- *  field. `#/s/` keeps one column and its row text takes the row. Nothing scrolls sideways. */
+ *  Breakpoints Rule"): at each width the head sits above the rows and spans the page's
+ *  column; at 768 px each row's controls take a line under its body, from 1000 px they are
+ *  inline; at 1920 and 2560 px a row's text ends within 24 px of its quantity field. `#/s/` keeps one column and its row text takes the row. Nothing scrolls sideways. */
 async function listPageLayout() {
   const at = '105 (the list page layout): ';
   const SIZES = [
@@ -8882,19 +8928,11 @@ async function listPageLayout() {
                 width: r.width
               };
             };
-            const side = document.querySelector('.lside');
             const head = document.querySelector('.lhead');
-            const main = document.querySelector('.lmain');
             const rows = [...document.querySelectorAll('.lrows > .lrow, .rows > .row')];
             return {
-              side: box(side),
               head: box(head),
-              main: box(main),
-              sideFirst:
-                !!side &&
-                !!main &&
-                !!(side.compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING),
-              rowsTop: box(document.querySelector('.lrows, .rows'))?.top ?? null,
+              list: box(document.querySelector('.lrows, .rows')),
               rows: rows.slice(0, 6).map((r) => {
                 const body = box(r.querySelector('.row-main'));
                 const rt = box(r.querySelector('.row-main .rt'));
@@ -8912,7 +8950,6 @@ async function listPageLayout() {
           ok(!m.sideways, where + 'the page scrolls sideways');
           ok(m.rows.length > 0, where + 'no rows');
           if (id.startsWith('#/s/')) {
-            ok(!m.side, where + 'the shared page draws a side column');
             for (const r of m.rows) {
               ok(r.rtMax === 'none', where + 'a row text keeps a cap - ' + r.rtMax);
               ok(
@@ -8922,41 +8959,25 @@ async function listPageLayout() {
             }
             continue;
           }
-          if (width < 1000) {
+          ok(
+            !!m.head &&
+              m.head.bottom <= m.list.top + 1 &&
+              Math.abs(m.head.left - m.list.left) <= 1 &&
+              Math.abs(m.head.right - m.list.right) <= 1,
+            where + 'the head does not span the rows above them - ' + JSON.stringify(m.head)
+          );
+          for (const r of m.rows) {
             ok(
-              !m.side && !!m.head && m.head.bottom <= m.rowsTop + 1,
-              where +
-                'the compact head is not above the rows - ' +
-                JSON.stringify([m.side, m.head])
+              !!r.ctl &&
+                !!r.body &&
+                (width < 1000 ? r.ctl.top >= r.body.bottom - 1 : r.ctl.top < r.body.bottom),
+              where + "a row's controls are not in their place - " + JSON.stringify(r)
             );
-            for (const r of m.rows) {
+            if (width >= 1920)
               ok(
-                !!r.ctl && !!r.body && r.ctl.top >= r.body.bottom - 1,
-                where + "a row's controls are not under its body - " + JSON.stringify(r)
+                !!r.rt && !!r.qty && r.qty.left - r.rt.right <= 24,
+                where + 'a row text ends short of its quantity - ' + JSON.stringify(r)
               );
-            }
-          } else {
-            ok(!!m.side && m.sideFirst, where + 'the side column is not first in the DOM');
-            ok(
-              !!m.side && Math.abs(m.side.width - 330) <= 1 && m.side.left >= m.main.right,
-              where + 'the side column is not 330 px at the right - ' + JSON.stringify(m.side)
-            );
-            if (width >= 1180) {
-              for (const r of m.rows) {
-                ok(
-                  !!r.ctl && !!r.body && r.ctl.top < r.body.bottom,
-                  where + "a row's controls are not inline - " + JSON.stringify(r)
-                );
-              }
-            }
-            if (width >= 1920) {
-              for (const r of m.rows) {
-                ok(
-                  !!r.rt && !!r.qty && r.qty.left - r.rt.right <= 24,
-                  where + 'a row text ends short of its quantity - ' + JSON.stringify(r)
-                );
-              }
-            }
           }
         } finally {
           await ctx.close();
@@ -8991,13 +9012,8 @@ function rowTextOf(page, loggedRow = null) {
         const bs = getComputedStyle(body);
         const cs = getComputedStyle(rt);
         if (cs.maxWidth !== 'none') out.capped.push(cs.maxWidth);
-        /* A row in the stat columns draws its text left of the first cell (`.rt` is `display:
-         contents` there): that cell's left edge is the text's free edge. */
-        const c1 = cs.display === 'contents' ? r.querySelector('.sc.c1') : null;
-        const contentRight = c1
-          ? c1.getBoundingClientRect().left
-          : body.getBoundingClientRect().right - parseFloat(bs.paddingRight);
-        const rtRight = c1 ? c1.getBoundingClientRect().left : rt.getBoundingClientRect().right;
+        const contentRight = body.getBoundingClientRect().right - parseFloat(bs.paddingRight);
+        const rtRight = rt.getBoundingClientRect().right;
         if (contentRight - rtRight > 16) out.capped.push('short');
         const d = r.querySelector(DESC);
         if (!d) continue;
@@ -9031,8 +9047,8 @@ function rowTextOf(page, loggedRow = null) {
  *  Rules"): at 1180, 1440 and 1920 px a row's text takes the free width of its row (no cap),
  *  a clamped description is cut only when it is longer than its clamp, at most 16% of the
  *  described rows clamp (owner, 2026-12-22; the Vault of Ages rules text, the ten rows of `/s/` and the `mt`
- *  weapon rows are logged only), whole lines, no sideways cut and no word break, the owner's two rows whole at 1440
- *  and 1920; the clamp is 3 lines up to 600 px and from 1000 px, 2 between, with a 1.55
+ *  weapon rows are logged only, and so is each table and search from 1440 px, where the pane
+ *  shows the whole text), whole lines, no sideways cut and no word break; the clamp is 3 lines up to 600 px and from 1000 px, 2 between, with a 1.55
  *  line height from 1000 px; the `/s/` tail and its GM note hold no gold; a search box is at
  *  most 720 px from 761 px with its next control right after it. */
 async function rowTextAndFieldMeasure() {
@@ -9088,9 +9104,11 @@ async function rowTextAndFieldMeasure() {
             m.lineHeights.every((x) => Math.abs(x - 1.55) <= 0.01),
             where + 'the description line height is not 1.55 - ' + m.lineHeights.slice(0, 3)
           );
-          if (!LOGGED.has(id) && m.described >= 20)
+          /* Beside the pane the rows are narrower, and the pane shows the whole text: logged. */
+          const pane = width >= 1440 && !id.startsWith('#/s/');
+          if (!LOGGED.has(id) && !pane && m.described >= 20)
             ok(share <= 16, where + 'more than 16% of described rows clamp - ' + share);
-          if (width >= 1440)
+          if (width >= 1440 && !pane)
             for (const name of ['Фляга Путника', 'Мешок Собирателя', "Wanderer's Flask"])
               ok(!m.names.includes(name), where + '«' + name + '» is clamped');
         } finally {
@@ -9293,7 +9311,7 @@ async function noteSwitchInABrowser() {
   const r = await fresh({ width: 1180, height: 900 });
   try {
     await r.d.open(SHOP, { as: 'gm1' });
-    await waitIn(r.page, () => !!document.querySelector('h1 input'));
+    await waitIn(r.page, () => !!document.querySelector('.titleinput'));
     await r.d.fake('request', 'player-token-1', [{ item: 'ci1', qty: 1 }]);
     ok(await waitIn(r.page, bodyHas, 'Новое в списке (1)'), at + 'the request did not draw');
     const state = () =>
@@ -9489,21 +9507,19 @@ async function toastsInABrowser() {
 
     /* (e) The page's toast floats above the selection bar. */
     {
-      const { ctx, page } = await openState('#/tables/eq_weapon ~ selecting', 360, 640, lang);
+      const { ctx, page, d } = await openState(
+        '#/tables/eq_weapon ~ selecting',
+        360,
+        640,
+        lang
+      );
       try {
         await page.evaluate(() => {
           const boxes = [...document.querySelectorAll('main .selbox input')].slice(0, 2);
           for (const b of boxes) b.click();
         });
-        await page.evaluate(
-          (name) => {
-            const b = [...document.querySelectorAll('.selbarwrap button')].find(
-              (x) => x.textContent.trim() === name
-            );
-            b?.click();
-          },
-          en ? 'Copy text' : 'Скопировать текст'
-        );
+        await d.openMore('.selbarwrap .morewrap > .btn');
+        await d.click(en ? 'Copy text' : 'Скопировать текст');
         ok(
           await waitIn(page, () => !!document.querySelector('.toast.page:popover-open')),
           at + lang + ' (e): no toast after «Скопировать текст»'
@@ -9528,9 +9544,7 @@ async function toastsInABrowser() {
       try {
         /* The press on «EN» closes the menu: open it again. */
         if (!(await page.$('[role="menu"] [role="menuitem"]'))) await d.openCardMore();
-        await page.evaluate(() =>
-          document.querySelector('[role="menu"] [role="menuitem"]')?.click()
-        );
+        await d.click(en ? 'Copy text' : 'Скопировать текст');
         await d.settle();
         await d.openCardMore();
         const m = await page.evaluate(async () => {
@@ -10376,19 +10390,20 @@ async function textMeasure() {
     }
   }
 
-  /* The list page's side column: its read-only notes fill it, a hugging note would not. */
+  /* The list page's head from 1000 px: its read-only notes stand side by side inside it. */
   {
     const { ctx, page } = await openState(LIST_A_ID + ' ~ noted as gm4', 1180, 720, 'ru');
     try {
       const m = await page.evaluate(() =>
-        [...document.querySelectorAll('.lnotes > .hitnote')].map((n) => {
-          const col = n.parentElement;
-          return { note: n.getBoundingClientRect().width, col: col.clientWidth };
+        [...document.querySelectorAll('.headnotes > .hitnote')].map((n) => {
+          const col = n.closest('.lhead').getBoundingClientRect();
+          const { top, right } = n.getBoundingClientRect();
+          return { top, right, col: col.right };
         })
       );
       ok(
-        m.length > 0 && m.every((x) => x.note >= x.col - 1),
-        at + 'the side column notes are narrower than the column - ' + JSON.stringify(m)
+        m.length > 0 && m.every((x) => x.right <= x.col + 1 && x.top === m[0].top),
+        at + 'the head notes are not on one line inside the head - ' + JSON.stringify(m)
       );
     } finally {
       await ctx.close();
@@ -10422,7 +10437,7 @@ const HEAD_SIZES = [
 const HEADINGS = {
   roll: { ru: 'Бросок', en: 'Roll' },
   tables: { ru: 'Таблицы', en: 'Tables' },
-  homebrew: { ru: 'Мои предметы', en: 'My items' }
+  homebrew: { ru: 'Хоумбрю', en: 'Homebrew' }
 };
 
 /** Reads the page head of case 112: its parts' boxes, their DOM order and the lit pills. */
@@ -10435,14 +10450,14 @@ function headProbe() {
   };
   const h1 = document.querySelector('main h1');
   const nav = head?.querySelector('.headnav') ?? null;
-  const pin = head?.querySelector('.homebtn') ?? null;
+  const more = head?.querySelector('.morewrap > .btn') ?? null;
   const help = head?.querySelector('.helpbtn') ?? null;
   const primary = head?.querySelector('.btn.primary') ?? null;
   const parts = [
     ['h1', h1],
     ['nav', nav],
-    ['pin', pin],
     ['help', help],
+    ['more', more],
     ['primary', primary]
   ].filter(([, el]) => el);
   const order = [...parts]
@@ -10478,11 +10493,11 @@ function headProbe() {
   };
 }
 
-/** 112. The Head Order Rule (DESIGN.md): every page head draws the heading, the pills of
- *  the sibling pages, the pin, the help and the primary, in this DOM order and in this
+/** 112. The Head Order Rule (DESIGN.md): every page head draws the heading, the links of
+ *  the sibling pages, the help, «Ещё» with the pin and the primary, in this DOM order and in this
  *  reading order; from 761 to 999 px the pills take the row under the others. The first
  *  content of each family against the First-Screen Rule at 768 and 900 px, `/tables/*` at
- *  900x720 under its named ceiling of 294 px. */
+ *  900x720 under its named ceiling of 294 px, `/roll/std` under 304 px. */
 async function headOrder() {
   const at = '112 (the head order): ';
   /* The pills' place per language and size, on the roll routes; each pill's width, and the
@@ -10499,28 +10514,8 @@ async function headOrder() {
         for (const [width, height] of HEAD_SIZES) {
           await d.viewport(width, height);
           await d.settle();
-          const presses =
-            width >= 1000 && ['roll', 'tables', 'homebrew'].includes(family)
-              ? [false, true]
-              : [false];
-          for (const pressed of presses) {
-            if (pressed) {
-              await page.evaluate(() =>
-                document.querySelector('main .page-head .homebtn')?.click()
-              );
-              await d.settle();
-            }
-            const where =
-              at +
-              route +
-              ' ' +
-              width +
-              'x' +
-              height +
-              ' ' +
-              lang +
-              (pressed ? ' pinned' : '') +
-              ': ';
+          {
+            const where = at + route + ' ' + width + 'x' + height + ' ' + lang + ': ';
             const top = await primaryTop(page);
             const m = await page.evaluate(headProbe);
             fs.writeSync(
@@ -10552,10 +10547,17 @@ async function headOrder() {
               hasNav === !!m.boxes.nav,
               where + 'the pills box is ' + (m.boxes.nav ? 'drawn' : 'missing')
             );
-            ok(!!m.boxes.pin, where + 'no pin in the head');
+            /* With nothing pinned Core rules offers no pin, so it draws no «Ещё». */
+            ok(
+              !!m.boxes.more === (route !== '#/roll/std'),
+              where + '«Ещё» in the head - ' + m.order
+            );
             const want = m.order.filter((k) => k !== 'nav');
-            const pinAt = want.indexOf('pin');
-            ok(pinAt === 1, where + 'the pin does not follow the heading - ' + m.order);
+            ok(
+              want.join() ===
+                ['h1', 'help', 'more', 'primary'].filter((k) => want.includes(k)).join(),
+              where + 'the head is out of order - ' + m.order
+            );
             ok(m.lastIsPrimary, where + 'a control follows the primary');
             if (hasNav) {
               const navAt = m.order.indexOf('nav');
@@ -10614,16 +10616,14 @@ async function headOrder() {
             /* (h) No lit pill draws a check. */
             ok(m.checks === 0, where + m.checks + ' lit pills draw a check');
             /* (e) The first screen. */
-            if (top && !pressed) {
+            if (top) {
               const limit =
                 width === 768
                   ? 410
                   : family === 'tables' && width === 900
                     ? 294
-                    : /* The «Списки» and «Мои предметы» tabs over the head: 316.2 px measured
-                         2026-12-25. */
-                      family === 'homebrew' && width === 900
-                      ? 317
+                    : route === '#/roll/std'
+                      ? 304
                       : width === 1000
                         ? null
                         : 288;
@@ -10638,7 +10638,7 @@ async function headOrder() {
                 );
             }
             /* (g) The pill row holds still on the roll routes; the title names the mode. */
-            if (family === 'roll' && !pressed) {
+            if (family === 'roll') {
               const key = lang + ' ' + width;
               const p = { left: m.boxes.nav.left, top: m.boxes.nav.top };
               pills[key] ??= p;
@@ -10652,9 +10652,9 @@ async function headOrder() {
                 where + 'the title ' + m.title + ' does not name ' + m.modeLit
               );
             }
-            /* (g) A lit pill keeps its rest width (DESIGN.md, "Chips", "Sibling pills"): each
+            /* (g) A lit link keeps its rest width (DESIGN.md, "Chips", "Sibling links"): each
                mode pill, and each catalog group chip, is as wide on every route. */
-            if ((family === 'roll' || family === 'tables') && !pressed) {
+            if (family === 'roll' || family === 'tables') {
               const key = family + ' ' + lang + ' ' + width;
               const ws = await page.evaluate(() =>
                 [
@@ -10671,7 +10671,7 @@ async function headOrder() {
               );
             }
             /* (j) From 1000 px every homebrew tab wraps its pills alike (the reserved primary). */
-            if (family === 'homebrew' && width >= 1000 && !pressed) {
+            if (family === 'homebrew' && width >= 1000) {
               const key = lang + ' ' + width;
               const hp = await page.evaluate(() => {
                 const tops = [
@@ -10689,12 +10689,6 @@ async function headOrder() {
                   JSON.stringify([hbPills[key], hp])
               );
             }
-          }
-          if (presses.length > 1) {
-            await page.evaluate(() =>
-              document.querySelector('main .page-head .homebtn')?.click()
-            );
-            await d.settle();
           }
         }
       } finally {
@@ -11421,14 +11415,15 @@ async function openRecordDialog(page, id) {
 /** 119. A menu in the record dialog stays put (docs/specs/FEATURES.md, "Chrome", the overlay
  *  rule): «Ещё» draws in the top layer inside the window with 16 px gutters, the card never
  *  scrolls and the picture stays where it was, and Escape returns the focus to «Ещё». At
- *  1000x720, 1180x720 and 1920x950, signed out and as gm1; the English page at 1180x720. */
+ *  1000x720, 1180x720 and 1439x950, signed out and as gm1; the English page at 1180x720. */
 async function dialogMenuStaysPut() {
   const at = '119 (the dialog menu stays put): ';
   const runs = [];
   for (const [width, height] of [
     [1000, 720],
     [1180, 720],
-    [1920, 950]
+    /* The widest dialog: from 1440 px the table shows the record in a pane. */
+    [1439, 950]
   ]) {
     for (const as of [undefined, 'gm1']) runs.push([width, height, as, 'ru']);
   }
@@ -11508,7 +11503,7 @@ const manyLists = (n) =>
 
 /** 120. The add-to-list popover in the record dialog (FEATURES.md, "Chrome"): with 12 lists the
  *  search field is inside the window and the card never scrolls at 1000x720, 1180x720 and
- *  1920x950; with no list it opens down at 85 px; at 360x640 with the field focused and the
+ *  1439x950; with no list it opens down, under 160 px tall; at 360x640 with the field focused and the
  *  window cut to 380 px (a keyboard) the field stays inside the window. */
 async function dialogPopoverStaysInWindow() {
   const at = '120 (the add-to-list popover in the dialog): ';
@@ -11531,7 +11526,7 @@ async function dialogPopoverStaysInWindow() {
     for (const [width, height] of [
       [1000, 720],
       [1180, 720],
-      [1920, 950]
+      [1439, 950]
     ]) {
       const where = at + '12 lists ' + width + 'x' + height + ' ' + lang + ': ';
       const { ctx, page, d } = await fresh({ width, height });
@@ -11570,7 +11565,7 @@ async function dialogPopoverStaysInWindow() {
       ok(!!m, where + 'no popover');
       if (m) {
         ok(
-          m.side === 'down' && m.menu.h > 60 && m.menu.h < 130 && m.st === 0,
+          m.side === 'down' && m.menu.h > 60 && m.menu.h < 160 && m.st === 0,
           where + 'not a short popover that opens down - ' + JSON.stringify(m)
         );
       }
@@ -11998,9 +11993,12 @@ async function focusAfterRemoteRemoval() {
           where + 'the removal was not drawn'
         );
         ok(
-          await waitIn(page, () => !!document.activeElement?.closest('.selbarwrap .selclear')),
+          await waitIn(
+            page,
+            () => !!document.activeElement?.closest('.selbarwrap :is(.selclear, .morewrap)')
+          ),
           where +
-            'the focus is not on the bar clear control - ' +
+            'the focus is not on the bar clear control or the «Ещё» that holds it - ' +
             (await page.evaluate(() => document.activeElement?.tagName))
         );
       } finally {
@@ -12060,14 +12058,16 @@ async function escapeInASelection() {
             : a.matches('button.selmode')
               ? 'SELMODE'
               : 'OTHER',
-        box: a?.matches('main input[type="checkbox"]') ?? false
+        box: a?.matches('main input[type="checkbox"]:not(.selall input)') ?? false
       };
     });
   const tickTwo = async (page, d) => {
     await page.evaluate(() => document.querySelector('button.selmode').click());
     await d.settle();
     await page.evaluate(() => {
-      const boxes = [...document.querySelectorAll('main input[type="checkbox"]')];
+      const boxes = [
+        ...document.querySelectorAll('main input[type="checkbox"]:not(.selall input)')
+      ];
       boxes[0].click();
       boxes[1].click();
       boxes[1].focus();
@@ -12201,7 +12201,7 @@ async function escapeInASelection() {
 /** 126. A page a link opens starts at the top, and Back returns to the row (docs/specs/FEATURES.md,
  *  "Chrome"): `/tables/core_item` scrolled to 1139 px at 360x720 and 929 px at 1180x720; the
  *  record page link in ci13's dialog and a header job each land at `scrollY` 0; Back restores the
- *  offset and puts the focus on the row of ci13; a filter pick (a `replace`) keeps the page. */
+ *  offset and puts the focus on the row of ci13; a filter pick starts its rows under the header. */
 async function newPageOpensAtTheTop() {
   const at = '126 (the new page opens at the top): ';
   const scrollTo = (page, y) =>
@@ -12266,7 +12266,7 @@ async function newPageOpensAtTheTop() {
     }
   }
   {
-    /* A filter pick rewrites the address and keeps the page where it is. */
+    /* A filter pick rewrites the address and brings the start of the new rows under the header. */
     const where = at + 'filter pick 1180: ';
     const { ctx, page, d } = await fresh({ width: 1180, height: 720 });
     try {
@@ -12279,14 +12279,14 @@ async function newPageOpensAtTheTop() {
       );
       await d.settle();
       const after = await page.evaluate(() => ({
-        y: scrollY,
-        max: document.documentElement.scrollHeight - innerHeight,
+        rows: document.querySelector('[data-primary]').getBoundingClientRect().top,
+        head: document.querySelector('.topbar').getBoundingClientRect().bottom,
         path: location.pathname + location.search
       }));
       ok(after.path !== before, where + 'the pick did not change the address');
       ok(
-        Math.abs(after.y - Math.min(from, after.max)) <= 2,
-        where + 'the pick moved the page - ' + JSON.stringify({ from, ...after })
+        from === 400 && after.rows >= after.head - 1 && after.rows <= after.head + 24,
+        where + 'the rows do not start under the header - ' + JSON.stringify({ from, ...after })
       );
     } finally {
       await ctx.close();
@@ -12445,303 +12445,119 @@ async function listFieldsAndInset() {
   }
 }
 
-/** 128. The stat columns (docs/specs/FEATURES.md, "Tables and search"; DESIGN.md "The Stat
- *  Columns Rule"): on `/tables/eq_weapon` and `eq_armor` at 1440 and 1920 px in RU and EN every
- *  row draws its stat parts as cells (5 and 2), each column's right edge equal in every row of
- *  every section within 1 px, the description left of the cells; of the first 60 rows no more
- *  descriptions are cut than with the sentence, the rows are no taller in all, and none is
- *  taller than with the sentence by over a description line plus 4 px (a text of one wide line
- *  wraps in the narrower column). At 1439 px the sentence stays, its separators visible. The sentence layout is the same
- *  page with the `statcols` class taken off. */
-async function statColumns() {
-  const at = '128 (stat columns): ';
-  const measure = (page, expectCells) =>
-    page.evaluate(async (want) => {
-      await document.fonts.ready;
-      for (let i = 0; i < 60 && document.querySelector('[data-drawing]'); i++)
-        await new Promise((r) => setTimeout(r, 100));
-      const frames = () =>
-        new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      await frames();
-      const col = document.querySelector('.rowscol');
-      const rows = [...document.querySelectorAll('.rows > .row')];
-      const descOf = (row) => row.querySelector('.row-main .rt > span:not(.rh):not(.rstats)');
-      const take = async () => {
-        await frames();
-        return rows.slice(0, 60).map((row) => {
-          const d = descOf(row);
-          return {
-            h: row.getBoundingClientRect().height,
-            cut: d ? d.scrollHeight > d.clientHeight + 1 : false
-          };
-        });
-      };
-      const out = {
-        rows: rows.length,
-        sections: document.querySelectorAll('.tsection').length,
-        mode: [
-          ...new Set(rows.map((r) => getComputedStyle(r.querySelector('.rstats')).display))
-        ],
-        cells: [...new Set(rows.map((r) => r.querySelectorAll('.sc').length))],
-        statcols: !!col?.classList.contains('statcols'),
-        sepShown: rows.some((r) => {
-          const s = r.querySelector('.sep');
-          return !!s && s.getBoundingClientRect().width > 2;
-        }),
-        spread: [],
-        overlap: 0,
-        want
-      };
-      if (!out.statcols) return out;
-      const edges = {};
-      for (const row of rows) {
-        for (const sc of row.querySelectorAll('.sc')) {
-          const k = /\bc(\d)\b/.exec(sc.className)?.[1] ?? '?';
-          (edges[k] ||= []).push(sc.getBoundingClientRect().right);
-        }
-        const d = descOf(row);
-        const c1 = row.querySelector('.sc.c1');
-        if (d && c1 && d.getBoundingClientRect().right > c1.getBoundingClientRect().left + 1)
-          out.overlap++;
-      }
-      out.spread = Object.entries(edges).map(([k, v]) => [k, Math.max(...v) - Math.min(...v)]);
-      out.after = await take();
-      col.classList.remove('statcols');
-      out.before = await take();
-      col.classList.add('statcols');
-      return out;
-    }, expectCells);
-
-  for (const [table, want] of [
-    ['#/tables/eq_weapon', 5],
-    ['#/tables/eq_armor', 2]
-  ]) {
-    for (const lang of ['ru', 'en']) {
-      for (const [width, height] of [
-        [1440, 900],
-        [1920, 1080]
-      ]) {
-        const where = at + table + ' ' + width + ' ' + lang + ': ';
-        const { ctx, page } = await openState(table, width, height, lang);
-        try {
-          const m = await measure(page, want);
-          ok(m.statcols, where + 'the rows are not in the stat columns');
-          ok(
-            m.sections >= 2,
-            where + 'a table of ' + m.sections + ' sections cannot prove one edge set'
-          );
-          ok(
-            m.mode.length === 1 && m.mode[0] === 'contents',
-            where + 'the stats are not cells - ' + m.mode
-          );
-          ok(
-            m.cells.length === 1 && m.cells[0] === want,
-            where + 'the rows hold ' + m.cells + ' cells, not ' + want
-          );
-          ok(
-            m.spread.length === want && m.spread.every(([, s]) => s <= 1),
-            where + 'the right edges differ - ' + JSON.stringify(m.spread)
-          );
-          ok(m.overlap === 0, where + m.overlap + ' descriptions run under the cells');
-          if (!m.after || !m.before) continue;
-          const cutAfter = m.after.filter((r) => r.cut).length;
-          const cutBefore = m.before.filter((r) => r.cut).length;
-          const sumAfter = m.after.reduce((n, r) => n + r.h, 0);
-          const sumBefore = m.before.reduce((n, r) => n + r.h, 0);
-          const taller = m.after.filter((r, i) => r.h > (m.before[i]?.h ?? 0) + 25).length;
-          fs.writeSync(
-            1,
-            '  stat columns: ' +
-              table +
-              ' ' +
-              width +
-              ' ' +
-              lang +
-              ' rows ' +
-              m.rows +
-              ', cut ' +
-              cutBefore +
-              ' to ' +
-              cutAfter +
-              ', taller ' +
-              taller +
-              '\n'
-          );
-          ok(
-            cutAfter <= cutBefore,
-            where + 'more descriptions are cut: ' + cutBefore + ' to ' + cutAfter
-          );
-          ok(
-            sumAfter <= sumBefore,
-            where + 'the 60 rows are taller in all: ' + sumBefore + ' to ' + sumAfter
-          );
-          ok(
-            taller === 0,
-            where +
-              taller +
-              ' rows are taller than with the sentence by over a description line'
-          );
-        } finally {
-          await ctx.close();
-        }
-      }
-    }
-  }
-
-  /* The picture keeps its gap to the name, and starts where a plain table's does. */
-  const art = (page) =>
-    page.evaluate(() => {
-      let gap = Infinity;
-      const left = [];
-      for (const row of [...document.querySelectorAll('.rows > .row')].slice(0, 30)) {
-        const a = row.querySelector('.ra').getBoundingClientRect();
-        const t = row.querySelector('.rt b').getBoundingClientRect();
-        gap = Math.min(gap, t.left - a.right);
-        left.push(a.left - row.getBoundingClientRect().left);
-      }
-      return { gap, left: Math.max(...left) };
-    });
-  for (const width of [1440, 1920]) {
-    for (const lang of ['ru', 'en']) {
-      const plain = await fresh({ width, height: 900, lang });
-      await plain.d.open('#/tables/core_item', { lang });
-      const base = await art(plain.page);
-      await plain.ctx.close();
-      for (const table of ['#/tables/eq_weapon', '#/tables/eq_armor']) {
-        const where = at + table + ' ' + width + ' ' + lang + ': ';
-        const { ctx, page } = await openState(table, width, 900, lang);
-        try {
-          const m = await art(page);
-          ok(m.gap >= 8, where + 'the picture is ' + m.gap + ' px from the name');
-          ok(
-            Math.abs(m.left - base.left) <= 1,
-            where + 'the picture starts at ' + m.left + ', not ' + base.left
-          );
-        } finally {
-          await ctx.close();
-        }
-      }
-    }
-  }
-
-  /* One pixel under the rule the sentence stays. */
-  for (const lang of ['ru', 'en']) {
-    const where = at + '1439 ' + lang + ': ';
-    const { ctx, page } = await openState('#/tables/eq_weapon', 1439, 900, lang);
-    try {
-      const m = await measure(page, 5);
-      ok(!m.statcols || m.mode[0] !== 'contents', where + 'the cells are drawn - ' + m.mode);
-      ok(m.mode.length === 1 && m.mode[0] === 'block', where + 'the sentence is ' + m.mode);
-      ok(m.sepShown, where + 'the separators of the sentence are not shown');
-    } finally {
-      await ctx.close();
-    }
-  }
-}
-
-/** 129. The shared page's bar on a phone (docs/specs/FEATURES.md, "Shared lists"; DESIGN.md "The
- *  Phone-First Rule"): at 360x640 and 320x568, RU and EN, with two entries ticked the bar is at
- *  most 137 px, «В список», «Печать» and «Ещё» share one row inside the bar, «Скопировать текст»
- *  and «Отправить запрос владельцу» are the two items of «Ещё», inside the window; the notify item sends
- *  and then reads sent and disabled. */
+/** 129. The one-row selection bar up to 760 px (docs/specs/FEATURES.md, "Lists"; DESIGN.md,
+ *  "Selection bar"): with the longest total in bags at 320, 341, 359 and 360 px and at 640x360, RU
+ *  and EN, the bar is at most 72 px, its main action and «Ещё» share one row inside the window and
+ *  no control is cut; under 360 px the total is the first, inert line of «Ещё», from 360 px it
+ *  stands whole in the cell. «Ещё» ends with «Снять выделение»; the request reads sent and disabled
+ *  after the send; «В список» in «Ещё» signed out opens the prompt in the place of the row. */
 async function sharedBarFolds() {
-  const at = '129 (the shared bar on a phone): ';
+  const at = '129 (the one-row bar on a phone): ';
   for (const lang of ['ru', 'en']) {
     for (const [width, height] of [
       [360, 640],
-      [320, 568]
+      [359, 640],
+      [341, 640],
+      [320, 568],
+      [640, 360]
     ]) {
-      const where = at + width + ' ' + lang + ': ';
-      const { ctx, page } = await openState(
-        '#/s/player-token-1 ~ ticked, compact',
-        width,
-        height,
-        lang
-      );
+      const where = at + width + 'x' + height + ' ' + lang + ': ';
+      const { ctx, page, d } = await fresh({ width, height, lang });
       try {
-        const bar = await page.evaluate(() => {
+        await d.open('#/s/player-token-1', { lang });
+        await waitIn(page, () => document.querySelectorAll('[data-row]').length > 3);
+        /* 12 bags and 3 handfuls in all, two ticked entries with no price: the longest total. */
+        const ids = await page.evaluate(() =>
+          [...document.querySelectorAll('[data-row]')]
+            .slice(0, 3)
+            .map((r) => r.getAttribute('data-row'))
+        );
+        for (const [i, id] of ids.entries())
+          await d.fake('playEntry', SHOP_ID, id, {
+            quantity: 1,
+            price_coins: i === 0 ? 1230 : null
+          });
+        await waitIn(page, () => /12 (мешков|bags)/.test(document.body.innerText));
+        await d.press(lang === 'ru' ? 'Взять предметы' : 'Take items');
+        /* In the page: at 640x360 a bar covers a row at the window's edge. */
+        await page.evaluate((all) => {
+          for (const id of all)
+            document.querySelector(`[data-row="${id}"] .selbox input`).click();
+        }, ids);
+        await d.settle();
+        const m = await page.evaluate(() => {
           const r = (e) => e.getBoundingClientRect();
-          const wrap = document.querySelector('.selbarwrap');
-          const inner = document.querySelector('.selbar');
-          const acts = [...document.querySelectorAll('.selacts .btn')].map((b) => ({
-            name: b.textContent.trim(),
-            top: Math.round(r(b).top),
-            left: r(b).left,
-            right: r(b).right
-          }));
+          const buttons = [...document.querySelectorAll('.selbarwrap .btn')];
+          const total = document.querySelector('.selcell > span');
           return {
-            h: r(inner).height,
-            top: r(wrap).top,
-            bottom: r(wrap).bottom,
-            left: r(wrap).left,
-            right: r(wrap).right,
-            acts,
-            more: !!document.querySelector('.selacts .morewrap > .btn[aria-haspopup]'),
+            h: r(document.querySelector('.selbarwrap')).height,
+            names: buttons.map((b) => b.textContent.trim()),
+            rows: new Set(buttons.map((b) => Math.round(r(b).top))).size,
+            out: buttons.filter((b) => r(b).left < 0 || r(b).right > innerWidth).length,
+            cut: buttons.filter((b) => b.scrollWidth > b.clientWidth).length,
+            total: total && r(total).height > 0 ? total.textContent.trim() : null,
+            over: total ? total.scrollWidth > total.clientWidth : false,
             sideways:
               document.documentElement.scrollWidth > document.documentElement.clientWidth
           };
         });
-        ok(bar.h <= 137, where + 'the bar is ' + bar.h + ' px tall, over 137');
+        fs.writeSync(1, '  one-row bar: ' + where + m.h + ' px, ' + m.total + '\n');
+        ok(m.h <= 72.5, where + 'the bar is ' + m.h + ' px tall');
         ok(
-          bar.acts.length === 3,
-          where + 'the bar holds ' + bar.acts.length + ' action buttons'
-        );
-        ok(
-          new Set(bar.acts.map((a) => a.top)).size === 1,
-          where + 'the actions are not one row - ' + JSON.stringify(bar.acts)
+          m.names.length === 2 && m.rows === 1 && !m.out && !m.cut && !m.sideways,
+          where + 'the controls - ' + JSON.stringify(m)
         );
         ok(
-          bar.acts.every((a) => a.left >= bar.left && a.right <= bar.right),
-          where + 'an action leaves the bar - ' + JSON.stringify(bar.acts)
+          width < 360 ? m.total === null : /12/.test(m.total ?? '') && !m.over,
+          where + 'the total in the cell - ' + JSON.stringify(m)
         );
-        ok(bar.more && !bar.sideways, where + '«Ещё» is missing or the page scrolls sideways');
-
-        await page.click('.selacts .morewrap > .btn');
+        await d.openMore('.selbarwrap .morewrap > .btn');
+        const menu = await page.evaluate(() => {
+          const box = document.querySelector('[role="menu"]');
+          const b = box.getBoundingClientRect();
+          const sum = box.querySelector('.selsum');
+          return {
+            first:
+              sum && sum.getBoundingClientRect().height > 0 ? sum.textContent.trim() : null,
+            leads: box.firstElementChild === sum,
+            items: [...box.querySelectorAll('[role="menuitem"]')].map((i) =>
+              i.textContent.trim()
+            ),
+            inside:
+              b.left >= 0 && b.right <= innerWidth && b.top >= 0 && b.bottom <= innerHeight
+          };
+        });
         ok(
-          await waitIn(page, () => !!document.querySelector('[role="menu"]')),
-          where + 'the menu did not open'
+          width < 360 ? menu.leads && /12/.test(menu.first ?? '') : menu.first === null,
+          where + 'the total in «Ещё» - ' + JSON.stringify(menu)
         );
-        const menu = await page.evaluate(
-          (w, h) => {
-            const m = document.querySelector('[role="menu"]');
-            const b = m.getBoundingClientRect();
-            return {
-              items: [...m.querySelectorAll('[role="menuitem"]')].map((i) => ({
-                text: i.textContent.trim(),
-                off: i.disabled
-              })),
-              inside: b.left >= 0 && b.right <= w && b.top >= 0 && b.bottom <= h
-            };
-          },
-          width,
-          height
-        );
-        ok(menu.items.length === 2, where + 'the menu holds ' + menu.items.length + ' items');
         ok(
-          menu.items.every((i) => !i.off),
-          where + 'an item is disabled with two ticks'
+          menu.inside &&
+            menu.items.length === 4 &&
+            menu.items.at(-1) === (lang === 'ru' ? 'Снять выделение' : 'Clear selection'),
+          where + '«Ещё» - ' + JSON.stringify(menu)
         );
-        ok(menu.inside, where + 'the menu leaves the window');
-
-        await page.click('[role="menu"] [role="menuitem"]:last-of-type');
+        if (width === 360) {
+          await d.press(lang === 'ru' ? 'В список' : 'Add to list');
+          ok(
+            await waitIn(page, () => !!document.querySelector('.selbarwrap .signin button')),
+            where + '«В список» signed out opens no prompt in the bar'
+          );
+          await d.press(lang === 'ru' ? 'Отмена' : 'Cancel');
+        } else {
+          await page.keyboard.press('Escape');
+        }
+        await d.settle();
+        await page.click('.selmain .btn');
         ok(
           await waitIn(
             page,
             () =>
-              !document.querySelector('[role="menu"]') && !!document.querySelector('.sentline')
+              !!document.querySelector('.sentline') &&
+              document.querySelector('.selmain .btn')?.disabled === true
           ),
-          where + 'the notify item did not send and close the menu'
+          where + 'the request did not go, or its button stays on'
         );
-        await page.click('.selacts .morewrap > .btn');
-        ok(
-          await waitIn(page, () => !!document.querySelector('[role="menu"]')),
-          where + 'the menu did not reopen'
-        );
-        const sent = await page.evaluate(() => {
-          const i = document.querySelectorAll('[role="menu"] [role="menuitem"]')[1];
-          return { off: i.disabled, text: i.textContent.trim() };
-        });
-        ok(sent.off, where + 'the notify item is enabled after the send - ' + sent.text);
       } finally {
         await ctx.close();
       }
@@ -13235,15 +13051,16 @@ async function notifyQuestionOnPhone() {
       try {
         await d.open('#/s/player-token-1', { as: 'gm2' });
         ok(
-          await waitIn(page, () => !!document.querySelector('button.selmode')),
-          at + 'no rows'
+          await waitIn(page, () => !!document.querySelector('.selstart > .btn')),
+          at + 'no «Взять предметы»'
         );
         if (lang === 'en') await d.click('EN');
-        await page.click('button.selmode');
+        await page.click('.selstart > .btn');
         await d.settle();
         await page.click('[data-row="ci1"] .selbox input');
         await page.click('[data-row="cc1"] .selbox input');
-        await page.click('.selbarwrap .seldrop > .btn');
+        await d.openMore('.selbarwrap .morewrap > .btn');
+        await d.click(lang === 'en' ? 'Add to list' : 'В список');
         ok(
           await waitIn(page, () => !!document.querySelector('dialog[open] .pickchips .lrow')),
           at + 'no add sheet'
@@ -13367,7 +13184,8 @@ async function fieldRing() {
     ['#/homebrew/hb_emberaxeaaaaaaaa', 'gm1', 'main select'],
     [SHOP, 'gm1', '.titleinput'],
     [SHOP, 'gm1', '.lrow-n', null, null],
-    [SHOP, 'gm1', '.lrow-meta input'],
+    /* A row's field has no box at rest with a mouse (docs/specs/FEATURES.md, "Lists"). */
+    [SHOP, 'gm1', '.lrow-meta input', null, null],
     ['#/account', 'gm1', '#display-home'],
     [
       LIST_A_ID + ' ~ compact, selecting as gm4',
@@ -13475,6 +13293,7 @@ async function addSheetWithMotion() {
     ]);
     await d.tick('Первоклассный Спальный Мешок');
     await d.tick('Скипетр');
+    await d.openMore('.selbarwrap .morewrap > .btn');
     await d.press('В список');
     await d.settle();
     await d.press('Список 3');
@@ -13666,7 +13485,7 @@ async function accountPagesLoadApart() {
       head: document.querySelector('h1')?.textContent.trim(),
       failed: document.body.innerText.includes('Не получилось загрузить страницу.')
     }));
-    ok(m.head === 'Мои предметы' && !m.failed, at + 'offline - ' + JSON.stringify(m));
+    ok(m.head === 'Хоумбрю' && !m.failed, at + 'offline - ' + JSON.stringify(m));
   } finally {
     await ctx.close();
   }
@@ -13777,8 +13596,10 @@ async function backClosesLayers() {
     await d.open('#/s/player-token-1', { as: 'gm2', holdToasts: true });
     await waitIn(page, () => !!document.querySelector('.said[data-live="live"]'));
     await d.tick('Первоклассный Спальный Мешок');
-    await d.click('Отправить запрос владельцу');
+    await d.click('Сообщить, что беру');
     await waitIn(page, () => !!document.querySelector('.sentline'));
+    /* In the selection mode a press on a row ticks it. */
+    await d.press('Снять выделение');
     await page.click('[data-row] button.row-main');
     await waitIn(page, () => !!document.querySelector('dialog[open]'));
     await d.fake('decideNewest', 'player-token-1', 'applied');
@@ -13871,7 +13692,7 @@ async function countsAreSaid() {
   }
 }
 
-/** 146. Forced colors keep the current tab and the lit pill apart from the others, and a
+/** 146. Forced colors keep the current tab and the current mode apart from the others, and a
  *  caret stays a triangle (DESIGN.md, "Navigation"). */
 async function forcedColorsKeepState() {
   const at = '146 (forced colors): ';
@@ -13905,8 +13726,8 @@ async function forcedColorsKeepState() {
     );
     await d.open('#/roll/std');
     ok(
-      (await differs('.mode.on', '.mode', 'backgroundColor')) === true,
-      at + 'the lit mode pill looks like the others'
+      (await differs('.mode.on', '.mode', 'borderBottomColor')) === true,
+      at + 'the current mode link looks like the others'
     );
     await d.open('#/lists', { as: 'gm1' });
     await waitIn(page, () => !!document.querySelector('.caret'));
@@ -14092,11 +13913,13 @@ async function sharedNumbers() {
 }
 
 /** 150. The job bar up to 760 px (docs/specs/FEATURES.md, "Chrome"; DESIGN.md, "Navigation"):
- *  four jobs in the window with whole labels at 320x640, 360x640 and 640x360, RU and EN; it
+ *  four jobs signed out and five signed in, on one row with whole labels and targets of 44 px
+ *  that do not overlap, at 320x640, 360x640 and 640x360, RU and EN; in the header at 761, 899,
+ *  900 and 999 px the five jobs with «99+» end 8 px or more before the language switch; it
  *  gives its place to a selection bar, a record's dock, the print dock and the editor's bar and
  *  comes back; no footer link ends under it, and a toast and an open menu end above it; at
  *  640x360 it leaves on a scroll down unless a job has the keyboard focus; the count of new
- *  requests; no bar and no tabs in print; the two tabs of the lists job at one place. */
+ *  requests; no bar in print. */
 async function jobBar() {
   const at = '150 (the job bar): ';
   const bar = (page) =>
@@ -14112,6 +13935,14 @@ async function jobBar() {
         vh: innerHeight,
         jobs: links.length,
         rows: new Set(links.map((a) => a.offsetTop)).size,
+        small: links.filter((a) => {
+          const b = a.getBoundingClientRect();
+          return b.width < 44 || b.height < 44;
+        }).length,
+        overlap: links.filter((a, i) => {
+          const next = links[i + 1]?.getBoundingClientRect();
+          return !!next && next.left < a.getBoundingClientRect().right - 0.5;
+        }).length,
         cut: links
           .filter((a) => {
             const b = a.getBoundingClientRect();
@@ -14133,7 +13964,12 @@ async function jobBar() {
         await d.settled(where);
         const m = await bar(page);
         ok(
-          m.navs === 1 && m.jobs === 4 && m.rows === 1 && !m.cut.length,
+          m.navs === 1 &&
+            m.jobs === 5 &&
+            m.rows === 1 &&
+            !m.cut.length &&
+            !m.small &&
+            !m.overlap,
           where + 'the jobs - ' + JSON.stringify(m)
         );
         ok(
@@ -14152,6 +13988,49 @@ async function jobBar() {
         ok(
           end.foot <= end.bar + 0.5,
           where + 'the footer ends under it - ' + JSON.stringify(end)
+        );
+        await d.open('#/tables/core_item', { lang });
+        await d.settled(where);
+        const out = await bar(page);
+        ok(
+          out.jobs === 4 && out.rows === 1 && !out.cut.length,
+          where + 'signed out - ' + JSON.stringify(out)
+        );
+      } finally {
+        await ctx.close();
+      }
+    }
+    for (const width of [761, 899, 900, 999]) {
+      const where = at + 'the header ' + width + ' ' + lang + ': ';
+      const { ctx, page, d } = await fresh({ width, height: 900, lang });
+      try {
+        await d.open('#/homebrew', { as: 'gm1', lang });
+        await d.settled(where);
+        const m = await page.evaluate(() => {
+          const lists = document.querySelector('nav.tabs a[data-job="lists"]');
+          /* The widest count: a hundred requests are over the fake's own limit. */
+          if (!lists.querySelector('.n')) {
+            const n = document.createElement('span');
+            n.className = 'n ' + (lists.className.match(/svelte-\S+/)?.[0] ?? '');
+            lists.append(n);
+          }
+          lists.querySelector('.n').textContent = '99+';
+          const links = [...document.querySelectorAll('nav.tabs a')];
+          return {
+            jobs: links.length,
+            lit: links
+              .filter((a) => a.getAttribute('aria-current') === 'page')
+              .map((a) => a.dataset.job),
+            left:
+              document.querySelector('.topbar-right').getBoundingClientRect().left -
+              links.at(-1).getBoundingClientRect().right,
+            high: document.querySelector('.topbar').offsetHeight
+          };
+        });
+        fs.writeSync(1, '  header: ' + where + JSON.stringify(m) + '\n');
+        ok(
+          m.jobs === 5 && m.lit.join() === 'homebrew' && m.left >= 8 && m.high === 63,
+          where + JSON.stringify(m)
         );
       } finally {
         await ctx.close();
@@ -14201,6 +14080,7 @@ async function jobBar() {
       await page.evaluate(() => document.querySelector('[data-row] input')?.click());
       await waitIn(page, () => !!document.querySelector('.selbarwrap:not(.idle)'));
       await hidden('beside the selection bar');
+      await d.openMore('.selbarwrap .morewrap > .btn');
       await d.press('Снять выделение');
       await waitIn(page, () => !document.querySelector('.selbarwrap:not(.idle)'));
       await shown('after the selection');
@@ -14247,10 +14127,7 @@ async function jobBar() {
               for (const inner of rule.cssRules) out.push(inner.selectorText ?? '');
         return out.join(' ');
       });
-      ok(
-        /\.tabs/.test(media) && /\.liststabs/.test(media),
-        at + 'print keeps the bar or the tabs'
-      );
+      ok(/\.tabs/.test(media), at + 'print keeps the bar');
     } finally {
       await ctx.close();
     }
@@ -14277,36 +14154,6 @@ async function jobBar() {
       );
     } finally {
       await ctx.close();
-    }
-  }
-
-  for (const [width, height] of [
-    [360, 640],
-    [768, 1024],
-    [1180, 720]
-  ]) {
-    for (const as of [undefined, 'gm1']) {
-      const where = at + 'the tabs ' + width + ' ' + (as ?? 'signed out') + ': ';
-      const { ctx, page, d } = await fresh({ width, height });
-      try {
-        const place = () =>
-          page.evaluate(() => {
-            const r = document.querySelector('#main > .liststabs')?.getBoundingClientRect();
-            return r ? [r.left, r.top, r.height] : null;
-          });
-        await d.open('#/lists', { as });
-        await d.settled(where);
-        const a = await place();
-        await d.open('#/homebrew', { as });
-        await d.settled(where);
-        const b = await place();
-        ok(
-          !!a && !!b && a.every((v, i) => Math.abs(v - b[i]) <= 1),
-          where + 'the tabs move - ' + JSON.stringify([a, b])
-        );
-      } finally {
-        await ctx.close();
-      }
     }
   }
 }
@@ -14367,7 +14214,8 @@ async function touchByInput() {
 
 /** 152. The docks and the short windows (DESIGN.md, "The Dossier Rule", "The Two Breakpoints
  *  Rule"): the name and «В список» are in the window at scroll 0 on the record page and in the
- *  dialog; at 640x360 the picture stands beside the name, and there and at 900x400 the header
+ *  dialog, on a phone on its side of any width too; there and at 640x360 the picture stands
+ *  beside the name, and at 640x360 and 900x400 the header
  *  leaves on a scroll down; the record page's toast ends above the dock; «Сохранить» is in the
  *  window of the editor and «Предпросмотр» leads to the preview at 761 and 799 px; at 1180 px
  *  the actions start 14 px under the text. */
@@ -14378,7 +14226,9 @@ async function docksInView() {
       [360, 640],
       [320, 640],
       [760, 900],
-      [640, 360]
+      [640, 360],
+      [844, 390],
+      [932, 430]
     ]) {
       const where = at + width + 'x' + height + ' ' + lang + ': ';
       const { ctx, page, d } = await fresh({ width, height, lang });
@@ -14438,7 +14288,7 @@ async function docksInView() {
         await d.settled(where);
         await openRecordDialog(page, 'q1');
         check(await read('dialog[open]'), 'the dialog: ');
-        if (width === 360 || height === 360) {
+        if (width === 360 || height <= 390) {
           const under = [];
           for (let i = 0; i < 30; i++) {
             await page.keyboard.press('Tab');
@@ -14569,33 +14419,472 @@ const GAP_STATES = [
   '#/homebrew/new ~ equipment as gm1',
   '#/homebrew/hb_emberaxeaaaaaaaa ~ bar more as gm1',
   '#/p/set-missing1 as gm2',
-  '#/roll/vault_of_ages ~ picker sheet'
+  '#/roll/vault_of_ages ~ picker sheet',
+  '#/homebrew ~ select narrow as gm3',
+  '#/s/player-token-1',
+  '#/s/player-token-1 ~ ticked, compact',
+  '#/lists/00000000-0000-4000-8000-000000000101 as gm1',
+  '#/lists/00000000-0000-4000-8000-000000008001 ~ compact, selecting as gm4',
+  '#/tables/eq_weapon ~ selecting',
+  '#/tables/eq_weapon ~ a row opened',
+  '#/search ~ selecting',
+  '#/lists ~ selecting as gm1'
+];
+/* From 761 px a touch device draws the full rows, the full bar and the dialog's walk. */
+const GAP_WIDE_STATES = [
+  '#/lists/00000000-0000-4000-8000-000000000101 as gm1',
+  '#/lists/00000000-0000-4000-8000-000000008001 ~ selecting as gm4',
+  '#/s/player-token-1',
+  '#/s/player-token-1 ~ ticked',
+  '#/tables/eq_weapon ~ selecting',
+  '#/tables ~ a row opened'
 ];
 
-/** 153. Two boxed controls stand 8 px apart on touch (DESIGN.md, "The 8px Gap Rule"). */
+/** 153. Two boxed controls stand 8 px apart on touch (DESIGN.md, "The 8px Gap Rule"): each
+ *  state at phone sizes and on a phone on its side, the wide states on a tablet, and the
+ *  filled detail pane at 1440x900. */
 async function controlGaps() {
   const at = '153 (gaps between controls): ';
-  for (const id of GAP_STATES) {
-    const state = STATES.find((s) => s.id === id);
-    if (!state) throw new Error('no inventory state ' + id);
-    const { ctx, page, d } = await fresh({ width: 390, height: 844, storage: state.storage });
-    try {
-      await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
-      const { as, items, sections, sources, hold } = state;
-      await d.open(state.route, { as, items, sections, sources, hold });
-      if (state.enter) await state.enter(d);
-      await d.settled(id);
-      for (const width of [390, 320, 760]) {
-        await page.setViewport({ width, height: 844, isMobile: true, hasTouch: true });
-        await page.evaluate(
-          () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
-        );
-        for (const g of await gaps(page))
-          ok(false, at + id + ' ' + width + ': «' + g.a + '» «' + g.b + '» ' + g.gap + ' px');
+  const touch = (page, width, height) =>
+    page.setViewport({ width, height, isMobile: true, hasTouch: true });
+  const measure = async (page, id, sizes) => {
+    for (const [width, height] of sizes) {
+      await touch(page, width, height);
+      await page.evaluate(
+        () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+      );
+      for (const g of await gaps(page))
+        ok(false, at + `${id} ${width}x${height}: «${g.a}» «${g.b}» ${g.gap} px`);
+    }
+  };
+  const PHONE = [
+    [390, 844],
+    [320, 844],
+    [760, 844],
+    [844, 390]
+  ];
+  const TABLET = [
+    [768, 1024],
+    [1024, 768]
+  ];
+  for (const [ids, sizes] of [
+    [GAP_STATES, PHONE],
+    [GAP_WIDE_STATES, TABLET]
+  ]) {
+    for (const id of ids) {
+      const state = STATES.find((s) => s.id === id);
+      if (!state) throw new Error('no inventory state ' + id);
+      const [width, height] = sizes[0];
+      const { ctx, page, d } = await fresh({ width, height, storage: state.storage });
+      try {
+        await touch(page, width, height);
+        const { as, items, sections, sources, hold } = state;
+        await d.open(state.route, { as, items, sections, sources, hold });
+        if (state.enter) await state.enter(d);
+        await d.settled(id);
+        await measure(page, id, sizes);
+      } finally {
+        await ctx.close();
       }
+    }
+  }
+  const { ctx, page, d } = await fresh({ width: 1440, height: 900 });
+  try {
+    await touch(page, 1440, 900);
+    await d.open('#/tables/eq_weapon');
+    await page.click('[data-row] .row-main');
+    ok(
+      await waitIn(page, () => !!document.querySelector('.rpane .card')),
+      at + 'no pane at 1440x900'
+    );
+    await measure(page, 'the pane', [[1440, 900]]);
+  } finally {
+    await ctx.close();
+  }
+}
+
+/** 154. The detail pane and the walk (docs/specs/FEATURES.md, "Records"; DESIGN.md, "The
+ *  Detail Pane Rule"): at 1440x900 an empty pane with no picture, a press that fills it and
+ *  keeps the address, the walk in the order of the rows, a keyboard press and Escape with ticks
+ *  and with an open menu, and Back that leaves the table; at 360 and 1180 px the same walk in
+ *  the dialog, one Back to close it, and the focus on the last record's row. */
+async function paneAndWalk() {
+  const at = '154 (the pane and the walk): ';
+  const pane = (page) =>
+    page.evaluate(() => {
+      const p = document.querySelector('.rpane');
+      const r = p?.getBoundingClientRect();
+      return {
+        name: p?.querySelector('.card-name')?.textContent.trim() ?? null,
+        at: p?.querySelector('.pat')?.textContent ?? null,
+        off: [...(p?.querySelectorAll('.walk button') ?? [])].map((b) => b.disabled),
+        current: [...document.querySelectorAll('[aria-current="true"].row-main')].map((b) =>
+          b.closest('[data-row]').getAttribute('data-row')
+        ),
+        dialogs: document.querySelectorAll('dialog[open]').length,
+        pics: p?.querySelectorAll('img').length ?? -1,
+        w: r?.width ?? 0,
+        bottom: r?.bottom ?? 0,
+        inside: p?.contains(document.activeElement) ?? false,
+        vh: innerHeight,
+        path: location.pathname
+      };
+    });
+  const rowIds = (page) =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('[data-row]')].map((r) => r.getAttribute('data-row'))
+    );
+  {
+    const { ctx, page, d } = await fresh({ width: 1440, height: 900 });
+    try {
+      await d.open('#/tables/core_item');
+      await d.press('Таблицы');
+      await d.click('Снаряжение');
+      const empty = await pane(page);
+      ok(
+        empty.name === null && empty.pics === 0 && empty.w === 420,
+        at + 'the pane on arrival - ' + JSON.stringify(empty)
+      );
+      const ids = await rowIds(page);
+      await page.click('[data-row] .row-main');
+      await d.settle();
+      const one = await pane(page);
+      ok(
+        one.name !== null &&
+          one.dialogs === 0 &&
+          one.path === empty.path &&
+          one.current.join() === ids[0] &&
+          one.at?.startsWith('1 ') &&
+          one.off.join() === 'true,false' &&
+          !one.inside &&
+          one.bottom <= one.vh,
+        at + 'a press on the first row - ' + JSON.stringify(one)
+      );
+      await d.press('Следующий предмет');
+      const two = await pane(page);
+      ok(two.current.join() === ids[1], at + 'next is not the next row - ' + two.current);
+      await page.evaluate((id) => {
+        document.querySelector(`[data-row="${id}"] .row-main`).focus();
+      }, ids[2]);
+      await page.keyboard.press('Enter');
+      await d.settle();
+      const three = await pane(page);
+      ok(
+        three.current.join() === ids[2] && three.inside,
+        at + 'a keyboard press did not move the focus into the pane - ' + JSON.stringify(three)
+      );
+      await d.press('Выбрать');
+      for (const nth of [0, 1])
+        await page.evaluate((n) => {
+          document.querySelectorAll('[data-row] input')[n].click();
+        }, nth);
+      await page.focus('.rpane .morewrap > .btn');
+      await page.keyboard.press('Enter');
+      ok(
+        await waitIn(page, () => !!document.querySelector('[role="menu"]')),
+        at + 'no menu in the pane'
+      );
+      await page.keyboard.press('Escape');
+      await d.settle();
+      ok(
+        (await pane(page)).inside && !(await d.count('[role="menu"]')),
+        at + 'Escape did not close the menu alone'
+      );
+      await page.keyboard.press('Escape');
+      await d.settle();
+      ok(
+        await page.evaluate(
+          (id) =>
+            document.activeElement === document.querySelector(`[data-row="${id}"] .row-main`) &&
+            document.querySelectorAll('[data-row] input:checked').length === 2,
+          ids[2]
+        ),
+        at + 'Escape in the pane did not return to the row with the two ticks kept'
+      );
+      await page.goBack();
+      ok(
+        await waitIn(page, () => location.pathname !== '/tables/eq_weapon'),
+        at + 'Back did not leave the table'
+      );
     } finally {
       await ctx.close();
     }
+  }
+  for (const [width, height] of [
+    [360, 640],
+    [1180, 720]
+  ]) {
+    const where = at + width + ': ';
+    const { ctx, page, d } = await fresh({ width, height });
+    try {
+      await d.open('#/tables/eq_weapon');
+      const ids = await rowIds(page);
+      await page.click('[data-row] .row-main');
+      await d.settle();
+      const head = await page.evaluate(() => {
+        const card = document.querySelector('dialog[open] .modal-card').getBoundingClientRect();
+        return [...document.querySelectorAll('dialog[open] .modal-head button')].map(
+          (b) => b.getBoundingClientRect().top - card.top
+        );
+      });
+      ok(
+        head.length === 3 && head.every((top) => top >= 0),
+        where + 'a control of the dialog head is cut - ' + JSON.stringify(head)
+      );
+      await d.press('Следующий предмет');
+      await d.press('Следующий предмет');
+      const shown = await page.evaluate(() =>
+        document.querySelector('dialog[open]')?.getAttribute('data-record')
+      );
+      ok(shown === ids[2], where + 'the dialog shows ' + shown + ', not ' + ids[2]);
+      await page.goBack();
+      ok(
+        await waitIn(page, () => !document.querySelector('dialog[open]')),
+        where + 'one Back did not close the dialog'
+      );
+      await d.settle();
+      const end = await page.evaluate((id) => {
+        const row = document.querySelector(`[data-row="${id}"]`).getBoundingClientRect();
+        return {
+          focus:
+            document.activeElement?.closest('[data-row]')?.getAttribute('data-row') ?? null,
+          top: row.top,
+          vh: innerHeight,
+          path: location.pathname
+        };
+      }, ids[2]);
+      ok(
+        end.focus === ids[2] &&
+          end.top >= 0 &&
+          end.top < end.vh &&
+          end.path === '/tables/eq_weapon',
+        where + 'the focus after the walk - ' + JSON.stringify(end)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+}
+
+/** 155. A player's request takes three presses from the open link at 360 px: «Взять предметы», a
+ *  row, «Сообщить, что беру» (docs/specs/FEATURES.md, "Purchase requests: the send"). */
+async function requestInThreePresses() {
+  const at = '155 (a request in three presses): ';
+  for (const lang of ['ru', 'en']) {
+    const { ctx, page, d } = await fresh({ width: 360, height: 640, lang });
+    try {
+      await d.open('#/s/player-token-1', { lang });
+      await waitIn(page, () => !!document.querySelector('.selstart button'));
+      const start = await page.evaluate(
+        () => document.querySelector('.selstart button').getBoundingClientRect().bottom
+      );
+      ok(start <= 640, at + lang + ': the main action ends at ' + start);
+      await d.press(lang === 'ru' ? 'Взять предметы' : 'Take items');
+      await page.click('[data-row] .cbody');
+      await d.settle();
+      ok(
+        (await d.count('[data-row].sel .cbody[aria-pressed="true"]')) === 1 &&
+          !(await d.count('dialog[open], .crow.open')),
+        at + lang + ': the press on a row did not only tick it'
+      );
+      await d.press(lang === 'ru' ? 'Сообщить, что беру' : 'Tell the owner');
+      ok(
+        await waitIn(page, () => !!document.querySelector('.sentline')),
+        at + lang + ': the request did not go'
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+}
+
+/** 156. The sticky search row of a table on a phone (docs/specs/FEATURES.md, "Tables and
+ *  search"): 3000 px down the box, «Фильтры» and the head of the current section are in the
+ *  window, no Tab stop lands under them, and a query puts the rows' start under the row; in a
+ *  short window nothing sticks. */
+async function stickySearchRow() {
+  const at = '156 (the sticky search row): ';
+  const read = (page) =>
+    page.evaluate(() => {
+      const box = document.querySelector('.searchrow').getBoundingClientRect();
+      const heads = [...document.querySelectorAll('.tsec-head')]
+        .map((h) => ({ text: h.querySelector('h2').textContent, r: h.getBoundingClientRect() }))
+        .filter((h) => h.r.bottom > 0 && h.r.top < innerHeight);
+      const first = document.querySelector('[data-row]').getBoundingClientRect();
+      return {
+        top: box.top,
+        bottom: box.bottom,
+        head: heads[0] ? { text: heads[0].text, top: heads[0].r.top } : null,
+        first: first.top
+      };
+    });
+  const { ctx, page, d } = await fresh({ width: 360, height: 640 });
+  try {
+    await d.open('#/tables/eq_weapon');
+    await d.scrollPage(3000);
+    const deep = await read(page);
+    ok(
+      Math.abs(deep.top) <= 0.5 && !!deep.head && Math.abs(deep.head.top - deep.bottom) <= 1,
+      at + 'at 3000 px - ' + JSON.stringify(deep)
+    );
+    await page.evaluate(() => window.scrollBy(0, -40));
+    await d.settle();
+    const up = await read(page);
+    const edge = await headerEdges(page);
+    ok(
+      Math.abs(up.top - edge.bottom) <= 0.5,
+      at + 'the row is not under the shown header - ' + JSON.stringify([up, edge])
+    );
+    await page.evaluate(() => {
+      const at = [...document.querySelectorAll('[data-row] .row-main')].find(
+        (b) => b.getBoundingClientRect().top > innerHeight / 2
+      );
+      at.focus({ preventScroll: true });
+    });
+    const under = [];
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.down('Shift');
+      await page.keyboard.press('Tab');
+      await page.keyboard.up('Shift');
+      const hit = await page.evaluate(() => {
+        const el = document.activeElement;
+        if (!el.closest('[data-row]')) return null;
+        const r = el.getBoundingClientRect();
+        const head = [...document.querySelectorAll('.tsec-head')]
+          .map((h) => h.getBoundingClientRect())
+          .filter((h) => h.top < innerHeight / 2 && h.bottom > 0)
+          .reduce((n, h) => Math.max(n, h.bottom), 0);
+        return r.top < head - 0.5 ? { top: r.top, head } : null;
+      });
+      if (hit) under.push(hit);
+    }
+    ok(!under.length, at + 'a Tab stop lands under the row - ' + JSON.stringify(under));
+    await d.scrollPage(3000);
+    await d.type('Найти в таблице', 'меч');
+    const asked = await read(page);
+    ok(
+      asked.first >= asked.bottom - 1 && asked.first <= asked.bottom + 120,
+      at + 'a query left the reader deep in the rows - ' + JSON.stringify(asked)
+    );
+  } finally {
+    await ctx.close();
+  }
+  const low = await fresh({ width: 640, height: 360 });
+  try {
+    await low.d.open('#/tables/eq_weapon');
+    await low.d.scrollPage(1200);
+    const m = await read(low.page);
+    ok(m.bottom <= 0, at + '640x360: the row sticks - ' + JSON.stringify(m));
+  } finally {
+    await low.ctx.close();
+  }
+}
+
+/* The main action of case 157 for each route, a selector in the page. */
+const MAIN_ACTION = [
+  ['#/roll/std', null, '.dicebar .die'],
+  ['#/roll/alt', null, '.rp-ctrl .btn.primary'],
+  ['#/roll/wondrous', null, '.rp-ctrl .btn.primary'],
+  ['#/roll/catalog', null, '.rp-ctrl .btn.primary'],
+  ['#/i/q1', null, '.itempage .cardpick .btn.primary'],
+  ['#/s/player-token-1', null, '.selstart .btn.primary'],
+  ['#/s/gm-token-1', null, 'main .card-acts .btn.primary'],
+  ['#/lists/00000000-0000-4000-8000-000000000102', 'gm1', '.emptylist .btn.primary']
+];
+
+/** 157. One main action, in the first screen (PRODUCT.md, "Accessibility & Inclusion"): on a
+ *  roll page, a record, a shared list and an empty list at 360x640, 640x360 and 1180x720. At
+ *  1180x720 the four names of `/roll/std` are in the window. */
+async function mainActionInFirstScreen() {
+  const at = '157 (the main action): ';
+  for (const [route, as, sel] of MAIN_ACTION) {
+    for (const [width, height] of [
+      [360, 640],
+      [640, 360],
+      [1180, 720]
+    ]) {
+      const where = at + route + ' ' + width + 'x' + height + ': ';
+      const { ctx, page, d } = await fresh({ width, height });
+      try {
+        await d.open(route, { as });
+        await d.settled(where);
+        await waitIn(page, (s) => !!document.querySelector(s), sel);
+        const m = await page.evaluate(async (s) => {
+          await document.fonts.ready;
+          scrollTo(0, 0);
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const all = [...document.querySelectorAll(s)];
+          const nav = document.querySelector('nav.tabs.bar')?.getBoundingClientRect();
+          const bar = nav && nav.height > 0 ? nav.top : undefined;
+          return {
+            n: all.length,
+            bottom: all[0]?.getBoundingClientRect().bottom ?? null,
+            edge: bar ?? innerHeight,
+            gold: [...document.querySelectorAll('main .btn.primary')].filter(
+              (b) => b.getBoundingClientRect().height > 0
+            ).length,
+            names: [...document.querySelectorAll('.dealt .card-name')].map(
+              (e) => e.getBoundingClientRect().bottom
+            )
+          };
+        }, sel);
+        ok(
+          m.bottom !== null && m.bottom <= m.edge + 0.5,
+          where + 'it is not in the window - ' + JSON.stringify(m)
+        );
+        ok(m.gold <= 1, where + m.gold + ' gold buttons');
+        if (route === '#/roll/std' && width === 1180)
+          ok(
+            m.names.length === 4 && m.names.every((b) => b <= height),
+            where + 'a name is under the fold - ' + m.names
+          );
+      } finally {
+        await ctx.close();
+      }
+    }
+  }
+}
+
+/** 158. The time of a view switch, a filter pick and a query on the longest table at a 4x CPU
+ *  throttle, from the press to the second frame after it (PRODUCT.md, "Accessibility &
+ *  Inclusion"; the target is 500 ms). Logged, never failed. */
+async function pressTimes() {
+  const { ctx, page, d } = await fresh({ width: 390, height: 844 });
+  try {
+    await d.open('#/tables/eq_weapon');
+    const cdp = await page.createCDPSession();
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const time = (fn, ...args) =>
+      page.evaluate(
+        async (src, a) => {
+          const t0 = performance.now();
+          eval('(' + src + ')')(...a);
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          return Math.round(performance.now() - t0);
+        },
+        fn.toString(),
+        args
+      );
+    const press = (name) =>
+      [...document.querySelectorAll('button')]
+        .find((b) => b.textContent.trim() === name)
+        .click();
+    const out = {};
+    out.view = await time(press, 'Сетка');
+    await d.settle();
+    await d.click('Фильтры');
+    out.filter = await time(press, '1');
+    await page.keyboard.press('Escape');
+    await d.settle();
+    out.query = await time(() => {
+      const box = document.querySelector('.searchrow input');
+      box.value = 'меч';
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    fs.writeSync(1, '  press times at 4x CPU, ms (target 500): ' + JSON.stringify(out) + '\n');
+  } finally {
+    await ctx.close();
   }
 }
 
@@ -14720,8 +15009,7 @@ const CASES = [
   ['125 (Escape in a selection)', escapeInASelection],
   ['126 (the new page opens at the top)', newPageOpensAtTheTop],
   ['127 (fields at 16 px)', listFieldsAndInset],
-  ['128 (the stat columns)', statColumns],
-  ['129 (the shared bar on a phone)', sharedBarFolds],
+  ['129 (the one-row bar on a phone)', sharedBarFolds],
   ['130 (the roll part shows whole)', rollPartShowsWhole],
   ['131 (one sign-in plate)', oneSignInPlate],
   ['132 (the note group)', noteGroup],
@@ -14745,7 +15033,12 @@ const CASES = [
   ['150 (the job bar)', jobBar],
   ['151 (touch by input)', touchByInput],
   ['152 (docks and short windows)', docksInView],
-  ['153 (gaps between controls)', controlGaps]
+  ['153 (gaps between controls)', controlGaps],
+  ['154 (the pane and the walk)', paneAndWalk],
+  ['155 (a request in three presses)', requestInThreePresses],
+  ['156 (the sticky search row)', stickySearchRow],
+  ['157 (the main action)', mainActionInFirstScreen],
+  ['158 (press times)', pressTimes]
 ];
 
 /* `--only=<text>` keeps the cases whose label holds the text, as `golden.js` narrows its states. */

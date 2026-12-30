@@ -331,12 +331,11 @@
       <select
         id={id + '-book'}
         value={draft.bookId ?? ''}
-        aria-describedby={id + '-book-cap'}
         onchange={(e) => {
           draft.bookId = e.currentTarget.value || null;
         }}
       >
-        <option value="">{t.srcHomebrew}</option>
+        <option value="">{t.noSource}</option>
         {#each books as b (b.id)}
           <option value={b.id}>{named(b.content)}</option>
         {/each}
@@ -344,7 +343,6 @@
           <option value={draft.bookId}>?</option>
         {/if}
       </select>
-      <p class="hint" id={id + '-book-cap'}>{t.hbCardSourceCap}</p>
     </FormField>
   {/if}
   <div class="buttons">

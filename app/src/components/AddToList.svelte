@@ -17,7 +17,9 @@
   import { NAME_MAX } from '../lib/cloudLists.js';
   import type { Msg } from '../lib/dict.js';
   import { recordHref } from '../lib/hash.js';
+  import { nameOf } from '../lib/i18n.js';
   import { isHomebrewKey } from '../lib/homebrew.js';
+  import { addToListAction } from '../lib/pending.js';
   import type { ListEntryMeta } from '../lib/lists.js';
   import { itemMeta, LIST_SEARCH_AT, pickerOrder, type StoredList } from '../lib/lists.js';
   import type { AppState } from '../state/app.svelte.js';
@@ -97,6 +99,9 @@
       record === undefined ? [] : all.filter((l) => l.ids.includes(record)).map((l) => l.id)
     );
   });
+  /* The button says that a list holds the one record (docs/specs/FEATURES.md, "Lists"). */
+  const heldNow = $derived(holding.size > 0);
+  const only = $derived(one === undefined ? null : (app.recordFor(one) ?? null));
   const inList = (l: StoredList): boolean => holding.has(l.id);
 
   let newListFor = $state(false);
@@ -215,22 +220,9 @@
 
   /* Signed out, the create slot is the sign-in prompt; the return reopens
      this menu with the same rows. */
-  const signInAfter = $derived.by(() => {
-    const counts = Object.fromEntries(
-      ids.flatMap((id) => {
-        const n = app.picked.get(id);
-        return n === undefined ? [] : [[id, n]];
-      })
-    );
-    return {
-      hash: returnToRecord ? recordHref(app.recordFor(key) ?? { id: key }) : app.hash,
-      action: {
-        do: 'addToList' as const,
-        key,
-        ids: [...ids],
-        ...(Object.keys(counts).length ? { picked: counts } : {})
-      }
-    };
+  const signInAfter = $derived({
+    hash: returnToRecord ? recordHref(app.recordFor(key) ?? { id: key }) : app.hash,
+    action: addToListAction(key, ids, app.picked)
   });
 
   function cancelNew(): void {
@@ -355,12 +347,16 @@
       expanded={open}
       caret
       {disabled}
-      {label}
-      onclick={toggle}><Icon name="plus" />{t.toList}</Button
+      label={label !== undefined && heldNow ? label + t.toListHeld : label}
+      onclick={toggle}
+      ><Icon name={heldNow ? 'check' : 'plus'} />{t.toList}{#if heldNow}<span class="vh"
+          >{t.toListHeld}</span
+        >{/if}</Button
     >
     {#if open}
       <div class="dropmenu" class:long={showSearch}>
         <span class="lbl">{t.listsHead}</span>
+        {#if only}<span class="what">{nameOf(only, app.lang)}</span>{/if}
         <ListRows
           {app}
           lists={sorted}
@@ -483,6 +479,15 @@
     text-transform: uppercase;
     color: var(--muted2);
     margin-bottom: 2px;
+  }
+
+  .what {
+    margin: -4px 0 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--t-data);
+    color: var(--txt);
   }
 
   /* off `.dropmenu.long` - the picker grows a search box once there are more

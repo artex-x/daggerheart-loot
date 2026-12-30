@@ -4,7 +4,7 @@
 
 import { cleanup, render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
-import { flushSync } from 'svelte';
+import { flushSync, tick } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
 import '../test/pages.js';
@@ -20,6 +20,7 @@ import {
 } from '../ports/index.js';
 import type { Env, FakeViewport } from '../ports/index.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
+import { headMore } from '../test/pageHead.js';
 import type { Loot } from '../lib/data.js';
 import { SUPPLEMENTS } from '../lib/nav.js';
 import type { Record_ } from '../lib/types.js';
@@ -87,7 +88,7 @@ describe('the heading', () => {
     }
   );
 
-  /* DESIGN.md, "The Head Order Rule": the heading, the pills, the pin, the help. */
+  /* DESIGN.md, "The Head Order Rule": the heading, the links, the help, «Ещё». */
   it.each([
     ['wide', false],
     ['mid', true]
@@ -101,9 +102,9 @@ describe('the heading', () => {
     const head = container.querySelector('.page-head') as HTMLElement;
     const modes = within(head).getByRole('navigation', { name: 'Режим броска' });
     expect(screen.getAllByRole('navigation', { name: 'Режим броска' })).toHaveLength(1);
-    const pin = within(head).getByRole('button', { name: 'Открывать при запуске' });
+    const pin = headMore();
     const help = within(head).getByRole('button', { name: 'Об этих таблицах' });
-    const order = [h1, ...(below ? [pin, help, modes] : [modes, pin, help])];
+    const order = [h1, ...(below ? [help, pin, modes] : [modes, help, pin])];
     for (let i = 1; i < order.length; i++) {
       expect(order[i - 1]?.compareDocumentPosition(order[i] as Node)).toBe(
         Node.DOCUMENT_POSITION_FOLLOWING
@@ -192,16 +193,49 @@ describe('the heading', () => {
 });
 
 describe('the results line up to 760 px', () => {
-  it('holds «Бросок N» and «Настроить»', () => {
+  it('holds «Строка N», «Свой бросок» and «Настроить»', async () => {
     const { container } = render(App, { env: at('#/roll/std') });
     const line = container.querySelector('.reshead') as HTMLElement;
-    expect(within(line).getByRole('heading', { level: 2 })).toHaveTextContent('Бросок 1');
+    expect(within(line).getByRole('heading', { level: 2 })).toHaveTextContent('Строка 1');
     expect(
       within(line)
         .getAllByRole('button')
         .map((b) => b.textContent.trim())
-    ).toEqual(['Настроить']);
+    ).toEqual(['Свой бросок', 'Настроить']);
     expect(button('Настроить').className).not.toContain('toggle');
+    await userEvent.click(button(/1d12/));
+    expect(within(line).getByRole('heading', { level: 2 })).toHaveTextContent(/^Бросок \d+$/);
+  });
+
+  it('opens the settings on the number field from «Свой бросок»', async () => {
+    render(App, { env: at('#/roll/std') });
+    await userEvent.click(button('Свой бросок'));
+    const field = screen.getByRole('textbox', { name: 'Результат броска' });
+    expect(field).toHaveFocus();
+    expect(button('Настроить')).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.clear(field);
+    await userEvent.type(field, '7');
+    await userEvent.tab();
+    expect(screen.getByRole('heading', { level: 2, name: 'Бросок 7' })).toBeInTheDocument();
+    /* Pressed with the settings open: the field again, not a fold. */
+    await userEvent.click(button('Свой бросок'));
+    expect(field).toHaveFocus();
+  });
+
+  it('names the toggle «Свой бросок» where the settings hold the number alone', async () => {
+    const { container } = render(App, { env: at('#/roll/wondrous') });
+    const line = container.querySelector('.reshead') as HTMLElement;
+    expect(within(line).getAllByRole('button')).toEqual([button('Свой бросок')]);
+    await userEvent.click(button('Свой бросок'));
+    expect(button('Свой бросок')).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('textbox', { name: 'Результат броска' })).toBeInTheDocument();
+    await expectNoA11yViolations(container);
+  });
+
+  it('draws no «Свой бросок» for the pair of dice', () => {
+    render(App, { env: at('#/roll/alt') });
+    expect(screen.queryByRole('button', { name: 'Свой бросок' })).toBeNull();
+    expect(button('Настроить')).toBeInTheDocument();
   });
 
   it('opens the settings from «Настроить» and folds them again', async () => {
@@ -242,13 +276,23 @@ describe('the results line up to 760 px', () => {
   });
 
   it('holds the copy, the pin and the help in «Ещё», in this order', async () => {
-    render(App, { env: at('#/roll/std') });
+    render(App, {
+      env: at('#/roll/std', {
+        storage: memoryStorage({ 'dhloot.home.v1': '#/roll/dread_gm_toolbox' })
+      })
+    });
     await userEvent.click(more());
     expect(menuNames()).toEqual([
       'Скопировать все варианты',
-      'Открывается при запуске',
+      'Открывать при запуске',
       'Где какая редкость'
     ]);
+  });
+
+  it('offers no pin on the default start page while nothing else is pinned', async () => {
+    render(App, { env: at('#/roll/std') });
+    await userEvent.click(more());
+    expect(menuNames()).toEqual(['Скопировать все варианты', 'Где какая редкость']);
   });
 
   it('has no copy where the roll is not a choice', async () => {
@@ -318,7 +362,31 @@ describe('the results line up to 760 px', () => {
   });
 });
 
-describe('the two panes from 761 px', () => {
+describe('one column from 761 to 999 px', () => {
+  const mid = (): Partial<Env> => ({ viewport: fakeViewport('mid') });
+
+  it('folds the settings behind «Настроить» after the copy', async () => {
+    const { container } = render(App, { env: at('#/roll/std', mid()) });
+    expect(container.querySelector('.rp.two')).toBeNull();
+    expect(screen.queryByRole('textbox', { name: 'Результат броска' })).toBeNull();
+    const line = container.querySelector('.reshead') as HTMLElement;
+    expect(
+      within(line)
+        .getAllByRole('button')
+        .map((b) => b.textContent.trim())
+    ).toEqual(['Скопировать все варианты', 'Свой бросок', 'Настроить']);
+    await userEvent.click(button('Настроить'));
+    expect(screen.getByRole('textbox', { name: 'Результат броска' })).toBeInTheDocument();
+    await expectNoA11yViolations(container);
+  });
+
+  it('draws the rarity of the alternate tables as a select', () => {
+    render(App, { env: at('#/roll/alt', mid()) });
+    expect(screen.getByRole('combobox', { name: 'Редкость' })).toBeInTheDocument();
+  });
+});
+
+describe('the two panes from 1000 px', () => {
   const wide = (): Partial<Env> => ({ viewport: fakeViewport('wide') });
 
   it('holds the copy on the results line and no «Настроить» or results line «Ещё»', () => {
@@ -364,7 +432,7 @@ describe('a band change', () => {
     await userEvent.click(button('Расходники'));
     const up = button('На единицу больше');
     await userEvent.click(up);
-    viewport.set('mid');
+    viewport.set('wide');
     flushSync();
     expect(screen.getByRole('heading', { level: 2, name: 'Бросок 2' })).toBeInTheDocument();
     viewport.set('narrow');
@@ -374,13 +442,25 @@ describe('a band change', () => {
   });
 
   it('puts a focus lost with the old layout on the results line', async () => {
-    const viewport: FakeViewport = fakeViewport('mid');
+    const viewport: FakeViewport = fakeViewport('wide');
     render(App, { env: at('#/roll/std', { viewport }) });
     button('Core').focus();
     viewport.set('narrow');
     await waitFor(() => {
-      expect(button('Настроить')).toHaveFocus();
+      expect(button('Свой бросок')).toHaveFocus();
     });
+  });
+
+  it('keeps the open settings and their focus across 761 px', async () => {
+    const viewport: FakeViewport = fakeViewport('narrow');
+    render(App, { env: at('#/roll/std', { viewport }) });
+    await userEvent.click(button('Настроить'));
+    button('Core').focus();
+    viewport.set('mid');
+    flushSync();
+    await tick();
+    expect(button('Core')).toHaveFocus();
+    expect(button('Настроить')).toHaveAttribute('aria-expanded', 'true');
   });
 
   it('keeps a focused mode picker on the first pill from narrow to mid', async () => {

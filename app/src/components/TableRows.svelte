@@ -49,7 +49,7 @@
     artBroken: (id: string) => boolean;
     ontoggle: (id: string) => void;
     onartfail: (id: string) => void;
-    onopen: (it: Record_) => void;
+    onopen: (it: Record_, e: MouseEvent) => void;
     /** Drawn under `RowMain` in a list-view row's second column, at most two
      *  lines (`.row`'s grid) - the shared page's entry notes and take line.
      *  The tile view draws nothing. */
@@ -76,10 +76,15 @@
     /** Draws every row in the first task: an anchor scrolls to its row once, and rows
      *  drawn above it later would move it. */
     whole?: boolean;
-    /** A list row draws its equipment stats as cells (`RowMain`'s `cols`); the page aligns them. */
-    cols?: boolean | undefined;
+    /** What the reader asked for: a new value draws the rows in steps again (`DrawShare`). */
+    fresh?: string;
+    /** The id of the record in the detail pane: its row is lit and marked as the current one. */
+    current?: string | null;
     /** A list row's button is named by the name and tags, not the text (`RowMain`'s `named`). */
     named?: boolean | undefined;
+    /** With `ticks` a press on a list row ticks it in place of opening the card: the shared
+     *  page's request. */
+    pressTicks?: boolean;
   }
 
   const {
@@ -100,11 +105,15 @@
     terms,
     numLabeled,
     whole = false,
-    cols,
-    named
+    fresh = '',
+    current = null,
+    named,
+    pressTicks = false
   }: Props = $props();
 
   const t = $derived(dict(lang));
+
+  const pressing = $derived(ticks && pressTicks);
 
   /** The rank shown on a tile with no roll number - equipment's own tier, or
    *  nothing at all. Off `tileTier()` in app.js. */
@@ -128,12 +137,13 @@
   }
 </script>
 
-<DrawShare items={entries} {whole}>
+<DrawShare items={entries} {whole} {fresh}>
   {#snippet children(shown: readonly TableEntry[], drawing: boolean)}
     <div
       class={view === 'list' ? 'rows' : 'tgrid'}
       data-primary={primary ? '' : undefined}
       data-drawing={drawing ? '' : undefined}
+      aria-busy={drawing || undefined}
       use:keepRowFocus={{ row: '.row, .tilewrap', tick: '.selbox input' }}
     >
       {#each shown as entry (entry.it.id)}
@@ -143,6 +153,7 @@
           <div
             class="row"
             class:sel={ticks && selected(it.id)}
+            class:current={current === it.id}
             class:noticks={!ticks}
             class:flash={flash === it.id}
             class:gm-only={entry.gmOnly === true}
@@ -165,15 +176,20 @@
                 {lang}
                 {artBroken}
                 {onartfail}
-                {onopen}
+                onopen={pressing
+                  ? () => {
+                      ontoggle(it.id);
+                    }
+                  : onopen}
+                picked={pressing ? selected(it.id) : undefined}
                 num={rollNum}
                 tail={entry.tail}
                 gmOnly={entry.gmOnly}
                 {hide}
                 {terms}
                 {numLabeled}
-                {cols}
                 {named}
+                current={current === it.id}
               />{/if}
             {#if inside}{@render inside(it)}{/if}
           </div>
@@ -185,6 +201,7 @@
             class="tilewrap"
             class:ticks
             class:sel={ticks && selected(it.id)}
+            class:current={current === it.id}
             class:flash={flash === it.id}
             data-row={it.id}
           >
@@ -204,7 +221,7 @@
             <!-- Whitespace below is content, covering the whole button - see
                  docs/specs/COVERAGE.md, "Whitespace text nodes are content". -->
             <!-- prettier-ignore -->
-            <button type="button" class="tile" onclick={() => { onopen(it); }}
+            <button type="button" class="tile" aria-current={current === it.id ? 'true' : undefined} onclick={(e) => { onopen(it, e); }}
               ><div class="tile-img"
                 >{#if n}<span class="tile-n">{n}</span>{/if}{#if kind && !hide?.kind}<span class="tile-k"
                     ><Badge cls={kind.cls}>{kind.text}</Badge></span
@@ -280,11 +297,12 @@
     border-radius: var(--r-sm);
   }
 
-  /* off `.rows` and `.row` */
+  /* The flat list (DESIGN.md, "Cards"): one divider per row and no box; `ListPage` draws the
+     same rows. */
   .rows {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    border-top: 1px solid var(--line);
   }
 
   /* Two columns: the select box, then `RowMain` with each `inside` line
@@ -294,9 +312,7 @@
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     width: 100%;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r);
+    border-bottom: 1px solid var(--line);
     transition: 0.15s;
     overflow: hidden;
   }
@@ -310,15 +326,18 @@
     place-items: center;
   }
 
-  /* Before hover and `.sel`, so they still win (docs/specs/FEATURES.md, "Account and browser lists"). */
+  /* Before hover and `.sel`, so they still win (docs/specs/FEATURES.md, "Account and browser
+     lists"). A GM-only entry keeps its box on the darker ground. */
   .row.gm-only {
-    border-color: var(--line2);
+    margin: 2px 0;
+    border: 1px solid var(--line2);
+    border-radius: 8px;
     background: var(--bg2);
   }
 
   @media (hover: hover) {
     .row:hover {
-      border-color: var(--gold);
+      background: var(--surface);
     }
   }
 
@@ -327,10 +346,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* A ticked row is lit and neutral (DESIGN.md, "The Seal Rule"): never gold, no stripe. */
-  .row.sel {
-    border-color: var(--muted2);
+  /* A ticked row and the pane's row are lit and neutral (DESIGN.md, "The Seal Rule"): never gold, no stripe. */
+  .row:is(.sel, .current) {
     background: var(--surface2);
+    box-shadow: inset 0 0 0 1px var(--muted2);
   }
 
   /* off `.tgrid` and the `.tile*` family: two columns up to 600 px. */
@@ -367,7 +386,7 @@
     border-color: var(--muted2);
   }
 
-  .tilewrap.sel .tile {
+  .tilewrap:is(.sel, .current) .tile {
     border-color: var(--muted2);
     background: var(--surface2);
   }
@@ -448,8 +467,9 @@
 
   .tile-b b {
     display: block;
-    font-size: var(--t-data);
-    font-weight: 620;
+    font-family: var(--display);
+    font-size: var(--t-small);
+    font-weight: var(--display-weight);
     line-height: 1.32;
   }
 

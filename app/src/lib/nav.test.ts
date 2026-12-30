@@ -38,14 +38,17 @@ describe('the jobs and the mode row', () => {
     ]);
   });
 
-  it('lights the lists job on the lists, one list, the own items and the editor', () => {
+  it('lights the lists job on the lists and one list', () => {
     expect([jobOf({ kind: 'section', section: 'lists' }), modeOf('lists')]).toEqual([
       'lists',
       null
     ]);
     expect(jobOf(parseHash('#/lists/00000000-0000-4000-8000-000000000301'))).toBe('lists');
-    expect(jobOf({ kind: 'homebrew', tab: 'sets', key: null, filter: {} })).toBe('lists');
-    expect(jobOf({ kind: 'homebrewItem', key: null })).toBe('lists');
+  });
+
+  it('lights the homebrew job on each tab of the own items and in the editor', () => {
+    expect(jobOf({ kind: 'homebrew', tab: 'sets', key: null, filter: {} })).toBe('homebrew');
+    expect(jobOf({ kind: 'homebrewItem', key: null })).toBe('homebrew');
   });
 
   it('lights no job on a record, a shared list or the account, and no mode with no section', () => {

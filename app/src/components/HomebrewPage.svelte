@@ -1,5 +1,5 @@
 <script lang="ts">
-  /* `#/homebrew`, «Мои предметы»: the list head of the catalog, then one of four tabs at its
+  /* `#/homebrew`, «Хоумбрю»: the list head of the catalog, then one of four tabs at its
      own address. Up to 760 px the name is read, not drawn, and the row holds the tab picker,
      the primary and «Ещё»; from 761 px the head holds the pin, the tab links and the primary.
      The Items tab: the search and the filter from the eighth item or a value in force (the
@@ -26,10 +26,12 @@
   import PinItem from './PinItem.svelte';
   import ResultSaid from './ResultSaid.svelte';
   import SearchBox from './SearchBox.svelte';
+  import SelAll from './SelAll.svelte';
   import SelMode from './SelMode.svelte';
   import SignInPrompt from './SignInPrompt.svelte';
   import TableRows from './TableRows.svelte';
   import type HomebrewImport from './HomebrewImport.svelte';
+  import { focusSelAll } from './selFocus.js';
   import { plainFacets } from '../lib/data.js';
   import { homebrewFacetRows, narrowRows } from '../lib/facets.js';
   import {
@@ -169,7 +171,7 @@
     });
   });
 
-  const groups = $derived(groupsOf(store.books, drawn, app.lang, t.srcHomebrew));
+  const groups = $derived(groupsOf(store.books, drawn, app.lang, t.noSource));
   const drawnIds = $derived(drawn.map((r) => r.id));
   /* Under a filter of one source the head names the section alone: the filter says the source. */
   const shownBook = $derived.by(() => {
@@ -209,11 +211,11 @@
     });
   });
 
-  /* «Выбрать» opens the selection mode; the focus moves to the bar's «Все». */
+  /* «Выбрать» opens the selection mode; the focus moves to «Все». */
   async function startSelecting(): Promise<void> {
     app.selecting = true;
     await tick();
-    document.querySelector<HTMLElement>('.selbarwrap .selall input')?.focus();
+    focusSelAll();
   }
 
   $effect(() => {
@@ -336,7 +338,7 @@
 {/snippet}
 
 {#if band === 'narrow' && ready}
-  <h1 class="vh">{t.myItems}</h1>
+  <h1 class="vh">{t.srcHomebrew}</h1>
   <p class="vh">{t.subHomebrew}</p>
   <PickerRow>
     {@render tabs()}
@@ -358,11 +360,11 @@
     </MoreMenu>
   </PickerRow>
 {:else if band === 'narrow'}
-  <PageTitle title={t.myItems} />
+  <PageTitle title={t.srcHomebrew} />
 {:else}
   <PageHead
     {app}
-    title={t.myItems}
+    title={t.srcHomebrew}
     sub={t.subHomebrew}
     help={null}
     home={HOMEBREW_HASH}
@@ -466,6 +468,8 @@
                     void startSelecting();
                   }}
                 />
+              {:else if app.selecting && band === 'narrow'}
+                <SelAll {app} />
               {/if}
             </div>
           {/if}

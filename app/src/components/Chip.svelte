@@ -4,10 +4,9 @@
      Extracted on the second use, not before: the source, kind and rarity rows of
      the roll pages and the filter rows are all rows of these.
 
-     The `href` form is the table navigation's second use: the live app writes
-     those chips as `<a>` rather than `<button>`, so middle-click and
-     open-in-new-tab work on them for free - the same reason the tab bar is
-     real links rather than buttons with a click handler. */
+     The `href` form is navigation: a real link, so middle-click and open-in-new-tab work.
+     It and the `place` chip of a picker sheet mark a place, so they draw as underlined text
+     (DESIGN.md, "Chips"). */
 
   import Icon from './Icon.svelte';
 
@@ -52,8 +51,8 @@
           neutral?: boolean | undefined;
           /** A filter value, `<group>:<value>`, as `data-fval` for the browser suites. */
           filter?: string | undefined;
-          /** A table chip of the picker sheet: the group is a place, shown by its fill with
-           *  no check (DESIGN.md, "The Check Rule"). */
+          /** A table chip of the picker sheet: the group is a place, shown by its underline
+           *  with no check (DESIGN.md, "The Check Rule"). */
           place?: boolean | undefined;
         }
     );
@@ -77,16 +76,14 @@
 
 {#if href}
   <a
-    class="chip"
+    class="chip place"
     class:on
     class:sm={size === 'sm'}
     aria-current={on ? 'page' : undefined}
     data-val={value}
     {title}
     {href}
-    ><span class="pl" data-label={label}>{label}</span>{gap}{#if count !== undefined}<span
-        class="n">{count}</span
-      >{/if}</a
+    >{label}{gap}{#if count !== undefined}<span class="n">{count}</span>{/if}</a
   >
 {:else}
   <button
@@ -95,6 +92,7 @@
     class:on
     class:sm={size === 'sm'}
     class:neutral
+    class:place
     aria-pressed={on}
     data-val={value}
     data-fval={filter}
@@ -135,33 +133,14 @@
     font-weight: 650;
   }
 
-  /* The label keeps the width of its lit weight, so a lit pill does not move its neighbors
-     (DESIGN.md, "Sibling pills"). */
-  .pl {
-    display: inline-grid;
-  }
-
-  .pl::after {
-    content: attr(data-label) / '';
-    height: 0;
-    overflow: hidden;
-    visibility: hidden;
-    font-weight: 650;
-  }
-
   .chip .n {
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     color: var(--muted2);
   }
 
-  /* Ink on Gold on the lit pill (DESIGN.md, "The Ink Rule"). */
-  .chip.on .n {
-    color: inherit;
-  }
-
   /* A pressed chip draws the check (DESIGN.md "Components", "The Check Rule"); the check
-     and the label share one center. A link chip marks a place and draws none. */
+     and the label share one center. */
   button.chip.on {
     display: inline-flex;
     align-items: center;
@@ -176,9 +155,9 @@
     font-weight: 600;
   }
 
-  /* Forced colors drop the fill, so a lit pill takes the system's selection colors. */
+  /* Forced colors drop the fill, so a lit chip takes the system's selection colors. */
   @media (forced-colors: active) {
-    .chip.on,
+    .chip.on:not(.place),
     .chip.neutral.on {
       forced-color-adjust: none;
       background: Highlight;
@@ -201,6 +180,43 @@
       justify-content: center;
       min-height: var(--thumb);
       min-width: var(--thumb);
+    }
+  }
+
+  /* A place: text with a gold underline, no box and no fill (DESIGN.md, "The Seal Rule"). */
+  .chip.place {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: var(--thumb);
+    min-height: max(32px, var(--thumb));
+    padding: 0 6px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    font-size: var(--t-small);
+    font-weight: 600;
+  }
+
+  .chip.place.on {
+    border-bottom-color: var(--gold);
+    background: none;
+    color: var(--gold-soft);
+  }
+
+  .chip.place.on .n {
+    color: inherit;
+  }
+
+  @media (forced-colors: active) {
+    .chip.place {
+      border-bottom-color: Canvas;
+    }
+
+    .chip.place.on {
+      border-bottom-color: Highlight;
     }
   }
 </style>

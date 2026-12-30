@@ -273,7 +273,7 @@ An account's lists leave it only as the reader's own file: the lists JSON
 or the data zip of `#/account` (`FEATURES.md`, "Account and browser
 lists", "Exports"), which is the per-user backup and the way between two
 accounts. The site keeps no copy of a file, and «Импорт из файла» on `#/lists` and
-on «Мои предметы» import only a file the reader chose, through the same
+on «Хоумбрю» import only a file the reader chose, through the same
 Supabase backend.
 
 The Supabase backend is the only server that stores data; one stateless
@@ -373,9 +373,9 @@ deleted live app, carried deliberately: the skip-link text itself, the pair
 of controls now marked `type="button"`, and the selection bar being absent
 from the DOM when empty rather than present with a `hidden` attribute.
 
-First load, measured 2026-12-23 on the configured build and enforced by `npm run
-budget`: 207.0 kB gzip of script and style that `index.html` names, and
-`data.js` 280.1 kB, 487.1 kB in all. The number to quote at any proposal to
+First load, measured 2026-12-30 on the configured build and enforced by `npm run
+budget`: 212.8 kB gzip of script and style that `index.html` names, and
+`data.js` 285.2 kB, 498.0 kB in all. The number to quote at any proposal to
 grow `data.js`. The pages that only a signed-in reader uses are not in it
 (`docs/decisions/2026-12-23-the-account-pages-load-apart-and-the-budget-counts-the-first-load.md`).
 Since the task `cloudflare-pages` the published `data.js`

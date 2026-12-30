@@ -1,5 +1,5 @@
 /* The set-up that homebrewPage.test.ts and homebrewPage.timed.test.ts share:
-   «Мои предметы» over the fake cloud at a tab's address, and a press on a tab of
+   «Хоумбрю» over the fake cloud at a tab's address, and a press on a tab of
    its tab row. */
 import { render, screen, waitFor, type RenderResult } from '@testing-library/svelte';
 import App from '../App.svelte';

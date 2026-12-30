@@ -60,6 +60,7 @@
 
   function setN(v: number): void {
     app.rolls.one[section] = { n: v, part: app.rolls.one[section]?.part ?? '' };
+    app.rolls.done[section] = true;
   }
 
   function roll(): void {
@@ -73,6 +74,8 @@
   sub=""
   {help}
   rolled={String(n)}
+  rolledYet={app.rolls.done[section] === true}
+  own="only"
   said={shown ? [shown.it] : []}
   empty={max === 0 ? t.noData : undefined}
 >
@@ -121,11 +124,11 @@
 </RollPage>
 
 <style>
-  /* The `faces` container: a lone result is the tall face, at most 380 px wide, from a
-     641 px column, and the row face under it (DESIGN.md, "The Roll Page Rule"). */
+  /* The `lone` container: from a 641 px column the row face with the large picture
+     (DESIGN.md, "The Roll Page Rule"). */
   .results {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    container: faces / inline-size;
+    container: lone / inline-size;
   }
 </style>

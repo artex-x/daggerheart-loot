@@ -27,28 +27,44 @@
     items: readonly T[];
     /** Draws every item in the first task. */
     whole?: boolean;
+    /** Names what the reader asked for (the table, the view, the filter, the query). A new
+     *  value draws in chunks again; a new array under the same value, an edit or a live
+     *  re-read, draws at once, so it takes no row and no focus away. */
+    fresh?: string;
     /** The items to draw now, and whether more follow. */
     children: Snippet<[readonly T[], boolean]>;
   }
 
-  const { items, whole = false, children }: Props = $props();
+  const { items, whole = false, fresh = '', children }: Props = $props();
 
-  /* Only the first draw is spread out: rows that arrive later (a filter cleared, a
-     re-read) draw at once. */
-  let drawn = $state(untrack(() => (whole ? Infinity : firstShare(items.length))));
-  let done = $state(false);
+  class Share {
+    upTo = $state(0);
+    done = $state(false);
+
+    constructor(first: number) {
+      this.upTo = first;
+    }
+  }
+
+  /* Its own derived, so a parent's redraw with the same value starts nothing. */
+  const asked = $derived(fresh);
+  const share = $derived.by(() => {
+    void asked;
+    return untrack(() => new Share(whole ? Infinity : firstShare(items.length)));
+  });
   const shown = $derived(
-    whole || done || drawn >= items.length ? items : items.slice(0, drawn)
+    whole || share.done || share.upTo >= items.length ? items : items.slice(0, share.upTo)
   );
   const drawing = $derived(shown.length < items.length);
   $effect(() => {
+    const now = share;
     if (!drawing) {
-      done = true;
+      now.done = true;
       return;
     }
     const upTo = shown.length + STEP_ROWS;
     const next = setTimeout(() => {
-      drawn = upTo;
+      now.upTo = upTo;
     }, 0);
     return () => {
       clearTimeout(next);

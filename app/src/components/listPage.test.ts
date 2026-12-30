@@ -320,7 +320,7 @@ describe('the money picker', () => {
     expect(line()).toContain(priceText(750, 'bag', 'ru'));
     await selecting();
     await userEvent.click(screen.getByRole('checkbox', { name: 'Зелье' }));
-    const totalOf = (): string => document.querySelector('.batch-total')?.textContent ?? '';
+    const totalOf = (): string => document.querySelector('.seltotal')?.textContent ?? '';
     expect(totalOf()).toContain(priceText(1500, 'bag', 'ru'));
     await userEvent.click(screen.getByRole('button', { name: 'Монетами' }));
     expect(line()).toContain(priceText(750, 'coin', 'ru'));
@@ -328,7 +328,7 @@ describe('the money picker', () => {
   });
 });
 
-/** Opens the list notes' area from the side column (from 761 px). */
+/** Opens the list notes' area from the head (from 1000 px). */
 async function openListNotes(): Promise<void> {
   const box = document.querySelector<HTMLElement>('.lnotes');
   await userEvent.click(within(box!).getByRole('button'));
@@ -747,19 +747,17 @@ describe('the taken count, the total and a partial removal', () => {
     const { container } = await openA();
     await tickRow(0);
     expect(screen.queryByRole('spinbutton', { name: /^Взять/ })).not.toBeInTheDocument();
-    expect(container.querySelector('.batch-total')).not.toBeInTheDocument();
+    expect(container.querySelector('.seltotal')).not.toBeInTheDocument();
 
     await tickRow(1);
     expect(screen.getByRole('spinbutton', { name: 'Взять: Зелье' })).toHaveValue(2);
-    expect(container.querySelector('.batch-total')).toHaveTextContent(
+    expect(container.querySelector('.seltotal')).toHaveTextContent(
       'Итого: 1 сундук 5 мешков (без цены: 1)'
     );
 
     await tickRow(0);
     await takeOne();
-    expect(container.querySelector('.batch-total')).toHaveTextContent(
-      'Итого: 7 мешков 5 горстей'
-    );
+    expect(container.querySelector('.seltotal')).toHaveTextContent('Итого: 7 мешков 5 горстей');
   });
 
   it('draws the take line inside the ticked row with its stock and line sum, and styles the row', async () => {
@@ -784,10 +782,10 @@ describe('the taken count, the total and a partial removal', () => {
     expect(screen.getByRole('checkbox', { name: 'Выбрать все' })).toBe(all);
     const summ = container.querySelector('.selsumm');
     expect(summ).toHaveAttribute('aria-live', 'polite');
-    expect(summ).toHaveTextContent('Выбрана 1 позиция · 2 шт.Итого: 1 сундук 5 мешков');
+    expect(summ).toHaveTextContent('Выбрана 1 позиция · 2 шт. Итого: 1 сундук 5 мешков');
     await tickRow(0);
     expect(summ).toHaveTextContent(
-      'Выбрано 2 позиции · 3 шт.Итого: 1 сундук 5 мешков (без цены: 1)'
+      'Выбрано 2 позиции · 3 шт. Итого: 1 сундук 5 мешков (без цены: 1)'
     );
     await tickRow(2);
     expect(all).toHaveProperty('indeterminate', false);
@@ -819,7 +817,7 @@ describe('the taken count, the total and a partial removal', () => {
     await tickRow(1);
     await userEvent.click(screen.getByRole('button', { name: 'Мин, взять 1: Зелье' }));
     expect(container.querySelector('.selsumm')).toHaveTextContent(
-      'Выбрана 1 позицияИтого: 7 мешков 5 горстей'
+      'Выбрана 1 позиция Итого: 7 мешков 5 горстей'
     );
     await userEvent.click(screen.getByRole('button', { name: 'Удалить (1)' }));
     expect((await readList(cloud, page, A_ID))?.meta?.['cc1']?.qty).toBeUndefined();
@@ -832,7 +830,7 @@ describe('the taken count, the total and a partial removal', () => {
     await tickRow(1);
     await userEvent.click(screen.getByRole('button', { name: 'На единицу меньше: Зелье' }));
     expect(container.querySelector('.selsumm')).toHaveTextContent(
-      'Выбрана 1 позицияИтого: 7 мешков 5 горстей'
+      'Выбрана 1 позиция Итого: 7 мешков 5 горстей'
     );
     await userEvent.click(screen.getByRole('button', { name: 'Удалить (1)' }));
     expect((await readList(cloud, page, A_ID))?.meta?.['cc1']?.qty).toBeUndefined();
@@ -1690,10 +1688,17 @@ describe('an account list', () => {
     await screen.findByRole('textbox', { name: 'Название списка' });
     const more = await screen.findByRole('button', { name: 'Ещё: Спальный мешок' });
     const row = more.closest('.lrow');
-    /* «Заметка» and «Ещё» replace the three icon buttons from 761 px. */
+    /* From 1000 px «Заметка» and «Ещё» are icons with their names and a tooltip. */
     expect(
-      [...(row?.querySelectorAll('.lrow-acts button') ?? [])].map((b) => b.textContent.trim())
-    ).toEqual(['Заметка', 'Ещё']);
+      [...(row?.querySelectorAll('.lrow-acts button') ?? [])].map((b) => [
+        b.textContent.trim(),
+        b.getAttribute('aria-label'),
+        b.getAttribute('title')
+      ])
+    ).toEqual([
+      ['', 'Заметка', 'Заметка'],
+      ['', 'Ещё: Спальный мешок', 'Ещё']
+    ]);
     expect(sub(container)).toBe('10 позиций из 100 · Сохранено');
     expect(row).not.toHaveClass('gm-only');
     await userEvent.click(more);
@@ -1882,7 +1887,7 @@ describe('an account list', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('draws the side column first, then an open share panel, the requests panel and the rows', async () => {
+  it('draws the head first, then an open share panel, the requests panel and the rows', async () => {
     const cloud = fakeCloud(SEED, 'gm1');
     cloud.request('player-token-1', [{ item: 'ci1', qty: 1 }]);
     const { container } = openAs(cloud);
@@ -1891,21 +1896,18 @@ describe('an account list', () => {
     )!;
     await userEvent.click(screen.getByRole('button', { name: 'Поделиться' }));
     const shares = (await screen.findByText('Ссылка для игроков')).closest('.panel')!;
-    const side = container.querySelector('.lside')!;
+    const side = container.querySelector('.lhead')!;
     const rows = container.querySelector('.lrows')!;
     const after = Node.DOCUMENT_POSITION_FOLLOWING;
     expect(side.compareDocumentPosition(shares) & after).toBe(after);
     expect(shares.compareDocumentPosition(panel) & after).toBe(after);
     expect(panel.compareDocumentPosition(rows) & after).toBe(after);
-    /* The side column in its order: the name, the meta line, the actions, the prices, the
-       notes. */
+    /* The head in its order: the name, the meta line, the actions, the notes, the prices. */
     expect(
       [...side.children].map((c) => c.className.split(' ').find((k) => !k.startsWith('svelte')))
-    ).toEqual(['page-h', 'page-sub', 'lacts', 'lprices', 'lnotes']);
+    ).toEqual(['page-h', 'page-sub', 'lhead-acts', 'lnotes', 'lprices']);
     expect(
-      [...side.querySelectorAll('.lacts > button, .lacts .morewrap > button')].map((b) =>
-        b.textContent.trim()
-      )
+      [...side.querySelectorAll('.lhead-acts .btn')].map((b) => b.textContent.trim())
     ).toEqual(['Поделиться', 'Печать', 'Бросить по списку', 'Ещё']);
     await expectNoA11yViolations(container);
   });
@@ -2223,7 +2225,7 @@ describe('homebrew entries', () => {
     await same();
     await userEvent.click(screen.getByRole('button', { name: /^Топор Тлеющих Углей/ }));
     const dialog = screen.getByRole('dialog');
-    await userEvent.click(within(dialog).getByRole('button', { name: 'В список' }));
+    await userEvent.click(within(dialog).getByRole('button', { name: /^В список/ }));
     await userEvent.click(within(dialog).getByRole('button', { name: 'Список второго ГМа' }));
     /* The record left the page with its row, so its modal closes; the undo stays. */
     await waitFor(() => {
@@ -2525,12 +2527,12 @@ describe('the compact row up to 760 px', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('draws the head with «Выбрать» and the list «Ещё», and the notes on the meta line', async () => {
+  it('draws the head with «Поделиться», «Ещё» and «Выбрать», and the notes on the meta line', async () => {
     const { container } = await narrowA();
     const head = container.querySelector('.lhead') as HTMLElement;
     expect(within(head).getByRole('button', { name: 'Выбрать' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Поделиться' })).toBeNull();
-    expect(container.querySelector('.lside')).toBeNull();
+    expect(within(head).getByRole('button', { name: 'Поделиться' })).toHaveClass('primary');
+    expect(within(head).queryByRole('button', { name: 'Печать' })).toBeNull();
     expect(container.querySelector('.lprices')).toBeNull();
     const notes = screen.getByRole('button', { name: 'Заметки' });
     expect(notes).toHaveAttribute('aria-expanded', 'false');
@@ -2540,7 +2542,6 @@ describe('the compact row up to 760 px', () => {
     );
     await userEvent.click(within(head).getByRole('button', { name: 'Ещё' }));
     expect(screen.getAllByRole('menuitem').map((m) => m.textContent.trim())).toEqual([
-      'Поделиться',
       'Печать',
       'Бросить по списку',
       'Цены: монетами',
@@ -2551,14 +2552,22 @@ describe('the compact row up to 760 px', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('opens the share panel, the roll and the money switch from the list «Ещё»', async () => {
+  it('opens the share panel from the head, and the roll and the money switch from the list «Ещё»', async () => {
     const { cloud, page } = await narrowA();
     const more = async (name: string): Promise<void> => {
       await userEvent.click(screen.getByRole('button', { name: 'Ещё' }));
       await userEvent.click(screen.getByRole('menuitem', { name }));
     };
-    await more('Поделиться');
+    await userEvent.click(screen.getByRole('button', { name: 'Поделиться' }));
     expect(await screen.findByText('Ссылка для игроков')).toBeInTheDocument();
+    /* The selection mode closes the panel, and «Все» takes the place of «Выбрать». */
+    await selecting();
+    expect(screen.queryByText('Ссылка для игроков')).toBeNull();
+    expect(
+      screen.getByRole('checkbox', { name: 'Выбрать все' }).closest('.lhead')
+    ).not.toBeNull();
+    await userEvent.keyboard('{Escape}');
+    expect(screen.getByRole('button', { name: 'Выбрать' })).toHaveFocus();
     await more('Бросить по списку');
     expect(screen.getByRole('textbox', { name: 'Результат броска' })).toBeInTheDocument();
     await more('Бросить по списку');
@@ -2577,7 +2586,8 @@ describe('the compact row up to 760 px', () => {
     expect(screen.getAllByRole('menuitem').map((m) => m.textContent.trim())).toEqual([
       'Скопировать текст',
       'Скрыть от игроков (1)',
-      'Удалить (1)'
+      'Удалить (1)',
+      'Снять выделение'
     ]);
     await userEvent.click(screen.getByRole('menuitem', { name: 'Удалить (1)' }));
     expect((await readList(cloud, page, A_ID))?.ids).toEqual(['cc1', 'q1']);
@@ -2615,9 +2625,9 @@ describe('the selection mode and the price sheet', () => {
     expect(screen.queryByRole('dialog', { name: 'Цены выбранных' })).toBeNull();
   });
 
-  it('draws «Выбрать» on its own row from 1000 px and in the search row from 8 entries', async () => {
+  it('draws «Выбрать» last in the head and, from 8 entries, in the search row', async () => {
     const { container } = await openA();
-    expect(container.querySelector('.selrow .selmode')).not.toBeNull();
+    expect(container.querySelector('.lhead-acts')?.lastElementChild).toHaveClass('selmode');
     cleanup();
     const shop = render(App, {
       env: at(SHOP, {
@@ -2628,7 +2638,7 @@ describe('the selection mode and the price sheet', () => {
     });
     await screen.findByRole('textbox', { name: 'Название списка' });
     expect(shop.container.querySelector('.lfind')?.lastElementChild).toHaveClass('selmode');
-    expect(shop.container.querySelector('.selrow')).toBeNull();
+    expect(shop.container.querySelector('.lhead .selmode')).toBeNull();
   });
 });
 
@@ -2748,17 +2758,19 @@ describe('a drag above a row the page has not read', () => {
   });
 });
 
-describe('the compact head up to 999 px and the side plate from 1000 px', () => {
+describe('the compact head up to 999 px and the full head from 1000 px', () => {
   Element.prototype.scrollIntoView = vi.fn();
-  const LIST_MORE =
-    '.lhead-acts .morewrap > [aria-haspopup="menu"], .lacts .morewrap > [aria-haspopup="menu"]';
+  const LIST_MORE = '.lhead-acts .morewrap > [aria-haspopup="menu"]';
   const more = () => document.querySelector<HTMLElement>(LIST_MORE);
 
-  it('draws the compact head at the mid band: «Выбрать», «Ещё» with «Поделиться», the one-line name', async () => {
+  it('draws the three actions, «Ещё», «Выбрать» and the one-line name at the mid band', async () => {
     const { container } = await openA({ viewport: fakeViewport('mid') });
     const head = container.querySelector('.lhead') as HTMLElement;
     expect(head).not.toBeNull();
-    expect(container.querySelector('.lside')).toBeNull();
+    expect(
+      [...head.querySelectorAll('.lhead-acts button')].map((b) => b.textContent.trim())
+    ).toEqual(['Поделиться', 'Печать', 'Бросить по списку', 'Ещё', 'Выбрать']);
+    expect(container.querySelector('.lcap')).toBeNull();
     expect(within(head).getByRole('button', { name: 'Выбрать' })).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: 'Название списка' }).tagName).toBe('INPUT');
     expect(screen.getByRole('button', { name: 'Заметки' })).toHaveAttribute(
@@ -2766,7 +2778,6 @@ describe('the compact head up to 999 px and the side plate from 1000 px', () => 
       'false'
     );
     await userEvent.click(within(head).getByRole('button', { name: 'Ещё' }));
-    expect(screen.getByRole('menuitem', { name: 'Поделиться' })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: 'Цены: монетами' })).toBeInTheDocument();
     await expectNoA11yViolations(container);
   });
@@ -2777,25 +2788,46 @@ describe('the compact head up to 999 px and the side plate from 1000 px', () => 
     more()?.focus();
     viewport.set('wide');
     await waitFor(() => {
-      expect(more()?.closest('.lacts')).not.toBeNull();
+      expect(more()?.closest('.lhead.wide')).not.toBeNull();
     });
     await waitFor(() => {
       expect(more()).toHaveFocus();
     });
     viewport.set('mid');
     await waitFor(() => {
-      expect(more()?.closest('.lhead-acts')).not.toBeNull();
+      expect(more()?.closest('.lhead:not(.wide)')).not.toBeNull();
     });
     await waitFor(() => {
       expect(more()).toHaveFocus();
     });
   });
 
-  it('wraps the whole name in the side plate: Enter adds no line break and keeps the focus', async () => {
+  it('moves the focus from «Печать» to «Ещё» when the head leaves it at 760 px', async () => {
+    const viewport = fakeViewport('mid');
+    await openA({ viewport });
+    screen.getByRole('button', { name: 'Печать' }).focus();
+    viewport.set('narrow');
+    await waitFor(() => {
+      expect(more()).toHaveFocus();
+    });
+  });
+
+  it('names the columns once from 1000 px, and each field keeps its own name', async () => {
+    const { container } = await openA();
+    const caps = container.querySelector('.lcap');
+    expect(caps).toHaveAttribute('aria-hidden', 'true');
+    expect(caps?.textContent.replace(/\s+/g, ' ').trim()).toBe('№ Предмет Кол-во Цена');
+    expect(container.querySelector('.lrow-meta span')).toBeNull();
+    expect(screen.getByRole('spinbutton', { name: 'Кол-во: Зелье' })).toHaveValue(2);
+    expect(screen.getByRole('spinbutton', { name: 'Цена: Зелье' })).toHaveValue(750);
+    await expectNoA11yViolations(container);
+  });
+
+  it('wraps the whole name from 1000 px: Enter adds no line break and keeps the focus', async () => {
     const { container, cloud, page } = await openA();
     const field = screen.getByRole('textbox', { name: 'Название списка' });
     expect(field.tagName).toBe('TEXTAREA');
-    expect(field.closest('.lside')).not.toBeNull();
+    expect(field.closest('.lhead')).not.toBeNull();
     await userEvent.click(field);
     await userEvent.keyboard('{End}{Enter}');
     expect(field).toHaveFocus();

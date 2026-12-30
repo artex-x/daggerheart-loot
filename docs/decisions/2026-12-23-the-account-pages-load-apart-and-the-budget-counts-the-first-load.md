@@ -1,5 +1,6 @@
 # 2026-12-23 - The account pages load apart and the budget counts the first load
 
+- Amended by "The configured bundle ceiling rises to 390 kB" (2026-12-30): the configured total's ceiling is 390 kB.
 - Task: `global-review` (owner, 2026-12-16: split the signed-in pages after the stale-tab work, and the 350 kB ceiling accepted in advance).
 - Context: a first visit loaded one script with the seven pages that only a signed-in reader uses, and the budget counted the sum of every chunk, so a split raised its number.
 - Decision: `LazyPage` loads those pages on demand. The account, connect, homebrew, editor, list and lists pages are one chunk (`components/accountPages.ts`); the print page is another. Once a user is known the app loads both in the background, silently and without the stale count.

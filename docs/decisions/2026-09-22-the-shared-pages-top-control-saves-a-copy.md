@@ -1,5 +1,6 @@
 # 2026-09-22 - The shared page's top control saves a copy; the selection bar alone adds to a list
 
+- Amended by "A shared list leads with the request to its owner" (2026-12-30): on a players' link the save is not the main action.
 - Task: `58`.
 - Decision: the shared list page's top control is a plain gold "Сохранить
   себе" / "Save to my lists" button, no caret, always drawn whatever the

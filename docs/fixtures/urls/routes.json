@@ -1154,7 +1154,7 @@
     "why": "the signed-in author's own items; signed out the sign-in prompt, with no sign-in configured the not-found page, address kept",
     "resolves": {
       "hash": "#/homebrew",
-      "tab": "lists",
+      "tab": "homebrew",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1163,10 +1163,10 @@
   },
   {
     "hash": "#/homebrew/f_kind-item.src-hb",
-    "why": "the Items tab of «Мои предметы» with its filter; signed out the sign-in prompt, with no sign-in configured the not-found page, address kept",
+    "why": "the Items tab of «Хоумбрю» with its filter; signed out the sign-in prompt, with no sign-in configured the not-found page, address kept",
     "resolves": {
       "hash": "#/homebrew/f_kind-item.src-hb",
-      "tab": "lists",
+      "tab": "homebrew",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1178,7 +1178,7 @@
     "why": "on the Items tab src holds any number of values, OR'd (the table's source chip holds one); a value no row offers is not in force; address kept",
     "resolves": {
       "hash": "#/homebrew/f_src-hb-hb_alderworkshopaaa.sect-hb_sectbladesaaaaaa",
-      "tab": "lists",
+      "tab": "homebrew",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1254,7 +1254,7 @@
     "why": "the editor of a new own item; address kept in every build",
     "resolves": {
       "hash": "#/homebrew/new",
-      "tab": "lists",
+      "tab": "homebrew",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1266,7 +1266,7 @@
     "why": "the editor of one own item by its key; another account's key draws not found, address kept",
     "resolves": {
       "hash": "#/homebrew/hb_emberaxeaaaaaaaa",
-      "tab": "lists",
+      "tab": "homebrew",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1275,10 +1275,10 @@
   },
   {
     "hash": "#/homebrew/sources",
-    "why": "the Sources tab of «Мои предметы»; signed out the sign-in prompt, with no sign-in configured the not-found page, address kept",
+    "why": "the Sources tab of «Хоумбрю»; signed out the sign-in prompt, with no sign-in configured the not-found page, address kept",
     "resolves": {
       "hash": "#/homebrew/sources",
-      "tab": "lists",
+      "tab": "homebrew",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1287,10 +1287,10 @@
   },
   {
     "hash": "#/homebrew/sets",
-    "why": "the Sets tab of «Мои предметы»; read as #/homebrew is, address kept",
+    "why": "the Sets tab of «Хоумбрю»; read as #/homebrew is, address kept",
     "resolves": {
       "hash": "#/homebrew/sets",
-      "tab": "lists",
+      "tab": "homebrew",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1302,7 +1302,7 @@
     "why": "the Sets tab with one set open and scrolled to (gm1 holds this set); address kept",
     "resolves": {
       "hash": "#/homebrew/sets/hb_aldersetaaaaaaaa",
-      "tab": "lists",
+      "tab": "homebrew",
       "mode": null,
       "rows": 0,
       "printCards": 0,
@@ -1314,7 +1314,7 @@
     "why": "the Rules tab with a key the account does not hold: the tab with nothing open, address kept",
     "resolves": {
       "hash": "#/homebrew/rules/hb_aaaaaaaaaaaaaaaa",
-      "tab": "lists",
+      "tab": "homebrew",
       "mode": null,
       "rows": 0,
       "printCards": 0,

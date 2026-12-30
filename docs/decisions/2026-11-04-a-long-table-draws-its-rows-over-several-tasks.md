@@ -1,5 +1,6 @@
 # 2026-11-04 - A long table draws its first 60 rows in the first task and the rest after it
 
+- Amended by "A new question redraws a long table in steps too" (2026-12-30): a new question of the reader draws in steps again.
 - Task: `57` (the blind review after wave 2, its finding on the 458-row weapons table).
 - Decision: `TableRows` draws at most 60 rows in the task that mounts it, shared by every table that mounts in that task, then 60 more per task until all are drawn; rows that arrive after the first draw, and every row of an anchored table, draw at once. The rows container carries `data-drawing` until it is whole, and the browser suites' `ready()` and `settle()` wait for it.
 - Rejected: `content-visibility: auto` on the rows (no gain in the same measurement: the cost is building the rows, not laying them out); a virtual list (search in the page, print, anchors and the selection would need their own paths); fewer nodes per row (each part of the row is a decided part of the list head's design, `docs/decisions/2026-10-30-list-pages-share-one-head-and-one-selection-bar.md`).

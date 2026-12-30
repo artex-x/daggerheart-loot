@@ -1,5 +1,5 @@
 <script lang="ts">
-  /* The frame every route sits in: the brand, the four jobs, the language and the account
+  /* The frame every route sits in: the brand, the jobs, the language and the account
      control; up to 760 px the jobs are the bar at the window's bottom. */
   import AccountMenu from './AccountMenu.svelte';
   import AddSheet from './AddSheet.svelte';
@@ -8,6 +8,7 @@
   import SelBar from './SelBar.svelte';
   import TabBar from './TabBar.svelte';
   import Toast from './Toast.svelte';
+  import { rowControl } from './rowControl.js';
   import { LICENSE_NOTICE, sectionLabel } from '../lib/dict.js';
   import { ACCOUNT_HASH } from '../lib/hash.js';
   import { headerAt, nextHeader } from '../lib/headerScroll.js';
@@ -120,7 +121,7 @@
                       ? app.t.account
                       : route.kind === 'homebrew' ||
                           (route.kind === 'homebrewItem' && app.user === null)
-                        ? app.t.myItems
+                        ? app.t.srcHomebrew
                         : route.kind === 'homebrewItem'
                           ? homebrewTitle(route.key)
                           : undefined;
@@ -137,7 +138,7 @@
   });
 
   /* The editor's tab: the item's stored name, or «Новый предмет». Signed out the page is
-     the «Мои предметы» sign-in prompt, and the tab says that (rule 4). */
+     the «Хоумбрю» sign-in prompt, and the tab says that (rule 4). */
   function homebrewTitle(key: string | null): string {
     const row = key === null ? undefined : app.homebrew?.item(key);
     const it = row ? app.index?.byId.get(row.key) : undefined;
@@ -165,9 +166,9 @@
   }
 
   /* The mode controls and the jobs change form at 761 px (the picker or the head's pills,
-     the bar or the header's row); a focused one keeps the focus by its index, the last when
+     the bar or the header's row), and so does «Все» (the page or the bar); a focused one keeps the focus by its index, the last when
      the new form has fewer. Read here, before any part of the frame redraws. */
-  const MOVED = ['nav.modes .mode, nav.modes .picker', 'nav.tabs a'];
+  const MOVED = ['nav.modes .mode, nav.modes .picker', 'nav.tabs a', '.selall input'];
   let wasNarrow: boolean | null = null;
   $effect.pre(() => {
     const now = app.band === 'narrow';
@@ -233,7 +234,9 @@
         if (app.arrival === 'go') {
           const id =
             lastFocus?.closest('[data-row]')?.getAttribute('data-row') ??
-            document.querySelector('dialog[open][data-record]')?.getAttribute('data-record');
+            document
+              .querySelector(':is(dialog[open], aside)[data-record]')
+              ?.getAttribute('data-record');
           if (id) rowOf.set(onScreen, id);
           else rowOf.delete(onScreen);
         }
@@ -241,14 +244,6 @@
       onScreen = hash;
     });
   });
-
-  /* A row's own control: its body button, or a tile. */
-  function rowControl(id: string): HTMLElement | null {
-    const row = [...document.querySelectorAll<HTMLElement>('[data-row]')].find(
-      (r) => r.getAttribute('data-row') === id
-    );
-    return row?.querySelector<HTMLElement>('button.row-main, .tile') ?? null;
-  }
 
   /* A press in the navigation changes the page and keeps the focus on its link, so the
      toast's live region says the page's name once. */
@@ -289,10 +284,7 @@
       clearTimeout(navSaidOff);
       navSaid = '';
       void tick().then(() => {
-        if (
-          app.navigations === now &&
-          document.activeElement?.closest('.topbar, nav.tabs, .liststabs')
-        ) {
+        if (app.navigations === now && document.activeElement?.closest('.topbar, nav.tabs')) {
           navSaid = pageName ?? '';
           navSaidOff = setTimeout(() => {
             navSaid = '';
@@ -474,6 +466,7 @@
 <main
   id="main"
   tabindex="-1"
+  class:list={app.route.kind === 'share' || app.route.kind === 'storedList'}
   data-lists={listsState}
   data-homebrew={app.user ? app.homebrew?.status : undefined}
   data-requests={app.user ? app.ownerRequests?.status : undefined}
@@ -564,7 +557,7 @@
   /* A control in the header sits inside the `scroll-padding-top` band of `tokens.css`: the
      negative margin cancels it, so a focus or a Tab does not scroll the page. */
   .topbar :global(:is(a, button, input, select, [tabindex])) {
-    scroll-margin-top: calc(-1 * var(--sticky-h, 0px));
+    scroll-margin-top: calc(-1 * (var(--sticky-h, 0px) + var(--find-h, 0px)));
   }
 
   /* From 761 px one row: the brand, the jobs, then the language and the account
@@ -674,7 +667,7 @@
     }
   }
 
-  /* 200% zoom on a 360 px phone is a 180 px window, as in `TabBar.svelte`. */
+  /* 200% zoom on a 360 px phone is a 180 px window. */
   @media (max-width: 300px) {
     .topbar-in,
     .topbar-right {
@@ -862,6 +855,14 @@
     margin-inline: auto;
     padding: 26px 0 48px;
     min-height: 60vh;
+  }
+
+  /* Up to 760 px a list pays for its action row: the first entry starts in the first screen
+     (DESIGN.md, "The First-Screen Rule"). */
+  @media (max-width: 760px) {
+    main.list {
+      padding-top: 12px;
+    }
   }
 
   /* While an account read is in flight the footer stays below the window, so it does not

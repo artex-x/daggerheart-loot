@@ -78,15 +78,17 @@ describe('a cell keyed on the item it holds', () => {
 });
 
 describe('the faces container', () => {
-  it('is named for one and two cards, and not for four, which draw row faces', async () => {
+  it('is named for two cards, `lone` for one, and neither for four, which draw row faces', async () => {
     const items = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }];
     const { container, rerender } = render(OrGrid, { or: 'или', items, card });
-    const named = (): boolean | undefined =>
-      container.querySelector('.orwrap')?.classList.contains('faces');
-    expect(named()).toBe(false);
+    const named = (): string[] =>
+      ['faces', 'lone'].filter((name) =>
+        container.querySelector('.orwrap')?.classList.contains(name)
+      );
+    expect(named()).toEqual([]);
     await rerender({ or: 'или', items: items.slice(0, 2), card });
-    expect(named()).toBe(true);
+    expect(named()).toEqual(['faces']);
     await rerender({ or: 'или', items: items.slice(0, 1), card });
-    expect(named()).toBe(true);
+    expect(named()).toEqual(['lone']);
   });
 });

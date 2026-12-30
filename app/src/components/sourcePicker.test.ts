@@ -42,7 +42,7 @@ describe('SourcePicker', () => {
       books: BOOKS,
       lang: 'ru',
       value: '',
-      home: 'В «Хоумбрю»',
+      home: 'Без источника',
       held: (name: string) => 'В «' + name + '»',
       extra: [{ value: 'custom', label: '+ Новый источник...' }],
       inline: true,
@@ -51,7 +51,7 @@ describe('SourcePicker', () => {
     });
     const select = screen.getByLabelText('Куда');
     expect(options(select)).toEqual([
-      'В «Хоумбрю»',
+      'Без источника',
       'В «Мастерская»',
       'В «Forge»',
       '+ Новый источник...'
@@ -93,7 +93,7 @@ describe('SourcePicker', () => {
       books: BOOKS,
       lang: 'ru' as const,
       value: 'a',
-      home: 'Хоумбрю',
+      home: 'Без источника',
       onchange: vi.fn(),
       section: { label: 'Раздел', value: '', none: 'Без раздела', onchange: vi.fn() }
     };
@@ -113,7 +113,7 @@ describe('SourcePicker', () => {
       section: { ...base.section, value: '' }
     });
     expect(options(screen.getByLabelText('Источник'))).toEqual([
-      'Хоумбрю',
+      'Без источника',
       '> Workshop',
       '> Forge',
       '> Только по-русски',

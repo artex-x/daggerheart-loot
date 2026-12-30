@@ -3,9 +3,9 @@
  * The grip is what a person grabs; the whole row is what moves - dragging a
  * small handle and dropping on a big target is easier than the other way
  * round. The pointer resolves to a gap between rows, not to a row itself, so
- * "after 3" and "before 4" are the same target and the 8px space between rows
+ * "after 3" and "before 4" are the same target and the divider between rows
  * accepts a drop like everywhere else (docs/specs/FEATURES.md, "Lists"). The
- * drop zone is the rows' own extent grown by one row gap at each end, and
+ * drop zone is the rows' own extent grown by `REACH` at each end, and
  * resolution runs off the capturing document `dragover` the port already
  * binds for edge-scroll, because that is the listener that sees every
  * position, gaps included. The page also scrolls itself from either edge so
@@ -39,6 +39,9 @@ const indexOf = (el: Element | null): number => {
    22px a frame at the band's own inner edge. */
 const EDGE = 120;
 const EDGE_MAX = 22;
+
+/* How far past the first and the last row a release still lands, in px. */
+const REACH = 8;
 
 /**
  * The edge-scroll speed for a pointer at `y` in a window `innerHeight` tall -
@@ -189,12 +192,10 @@ export function nativeDrag(): DragPort {
           (r) => r.getBoundingClientRect()
         );
         const y0 = window.scrollY;
-        const rowGap =
-          boxes.length > 1 ? Math.max(0, (boxes[1]?.top ?? 0) - (boxes[0]?.bottom ?? 0)) : 0;
         zone = {
           mids: boxes.map((b) => b.top + b.height / 2 + y0),
-          top: (boxes[0]?.top ?? 0) + y0 - rowGap,
-          bottom: (boxes[boxes.length - 1]?.bottom ?? 0) + y0 + rowGap
+          top: (boxes[0]?.top ?? 0) + y0 - REACH,
+          bottom: (boxes[boxes.length - 1]?.bottom ?? 0) + y0 + REACH
         };
         const dt = (e as DragEvent).dataTransfer;
         if (dt) {

@@ -525,7 +525,7 @@ describe('the own items', () => {
       expect(rows.map((r) => r.group)).toEqual(['kind', 'src', 'sect']);
       expect(rows.map((r) => r.label)).toEqual([t.kindF, t.source, t.hbSection]);
       expect(labels(rows, 'kind')).toEqual([t.fItems, t.fCons, t.fEquip]);
-      expect(labels(rows, 'src')).toEqual([t.srcHomebrew, 'Гильдия', 'Мастерская Ольхи']);
+      expect(labels(rows, 'src')).toEqual([t.noSource, 'Гильдия', 'Мастерская Ольхи']);
     });
 
     it('names two sections of one name by their sources, in the language on screen', () => {
@@ -711,7 +711,7 @@ describe("a share link's facet rows", () => {
       { value: 'arazo', label: t.srcArazo },
       { value: 'community', label: 'Предметы сообществ' },
       { value: 'colossus', label: 'Колоссы Сухоземья' },
-      { value: 'hb', label: t.srcHomebrew },
+      { value: 'hb', label: t.noSource },
       { value: 'hb_baaaaaaaaaaaaaaa', label: 'Берёза' },
       { value: 'hb_yaaaaaaaaaaaaaaa', label: 'Ясень' }
     ]);
