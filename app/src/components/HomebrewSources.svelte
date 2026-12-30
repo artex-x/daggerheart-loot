@@ -303,7 +303,7 @@
         : t.nothing}
   />
   {#if q && !shownBooks.length && !homeShown}
-    <Empty>{t.nothing}</Empty>
+    <Empty title={t.nothing} />
   {:else}
     <ul class="books">
       {#each shownBooks as book (book.id)}

@@ -187,18 +187,13 @@ describe('the head', () => {
     });
   });
 
-  it('keeps «Ещё» with the pin alone signed out up to 760 px, and no primary', async () => {
+  it('draws no «Ещё» and no primary signed out up to 760 px', async () => {
     render(App, {
       env: at({ cloud: fakeCloud(SEED), viewport: fakeViewport('narrow') })
     });
     await screen.findByRole('button', { name: 'Войти' });
     expect(screen.queryByRole('button', { name: 'Новый список' })).toBeNull();
-    await userEvent.click(screen.getByRole('button', { name: 'Ещё' }));
-    expect(
-      within(screen.getByRole('menu'))
-        .getAllByRole('menuitem')
-        .map((m) => m.textContent)
-    ).toEqual(['Открывать при запуске']);
+    expect(screen.queryByRole('button', { name: 'Ещё' })).toBeNull();
   });
 });
 

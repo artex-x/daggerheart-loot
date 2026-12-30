@@ -584,15 +584,31 @@ describe('the actions under a ticked selection', () => {
 
     await tickRow(0);
     expect(screen.getByRole('button', { name: 'Цены' })).toBeEnabled();
-    expect(screen.getByRole('button', { name: 'Удалить (1)' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Убрать (1)' })).toBeEnabled();
 
     await tickRow(0);
     expect(screen.getByRole('button', { name: 'Цены' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Удалить (0)' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Убрать (0)' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Скрыть от игроков (0)' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Снять выделение' })).toBeEnabled();
   });
 
-  it('holds four buttons in the selection bar, with no percentage widget', async () => {
+  it('prints only the ticked entries, with their taken counts', async () => {
+    const { cloud } = await openA();
+    const create = vi.spyOn(cloud.prints, 'create');
+    await tickRow(1);
+    await userEvent.click(
+      within(document.querySelector('.selbarwrap') as HTMLElement).getByRole('button', {
+        name: 'Печать'
+      })
+    );
+    await waitFor(() => {
+      expect(create).toHaveBeenCalledOnce();
+    });
+    expect(create.mock.calls[0]?.[0]).toEqual([{ k: 'cc1', q: 2 }]);
+  });
+
+  it('holds five buttons in the selection bar, with no percentage widget', async () => {
     /* The reprice percentage field lives in the price sheet, not in the bar's actions. */
     const { container } = await openA();
     await tickRow(0);
@@ -602,7 +618,7 @@ describe('the actions under a ticked selection', () => {
       within(bar as HTMLElement)
         .getAllByRole('button')
         .map((b) => b.textContent)
-    ).toEqual(['Цены', 'Скопировать текст', 'Скрыть от игроков (1)', 'Удалить (1)']);
+    ).toEqual(['Цены', 'Печать', 'Скопировать текст', 'Скрыть от игроков (1)', 'Убрать (1)']);
     expect((bar as HTMLElement).querySelector('input')).toBeNull();
   });
 
@@ -711,7 +727,7 @@ describe('the actions under a ticked selection', () => {
     const { cloud, page } = await openA();
     await tickRow(0); // ci1
     await tickRow(2); // q1 (cc1, index 1, stays)
-    await userEvent.click(screen.getByRole('button', { name: 'Удалить (2)' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Убрать (2)' }));
 
     expect(screen.getByText('Убрано из списка (2)')).toBeInTheDocument();
     expect((await readList(cloud, page, A_ID))?.ids).toEqual(['cc1']);
@@ -797,7 +813,7 @@ describe('the taken count, the total and a partial removal', () => {
     const { cloud, page } = await openA();
     await tickRow(1);
     await takeOne();
-    await userEvent.click(screen.getByRole('button', { name: 'Удалить (1)' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Убрать (1)' }));
 
     const l = await readList(cloud, page, A_ID);
     expect(l?.ids).toEqual(['ci1', 'cc1', 'q1']);
@@ -819,7 +835,7 @@ describe('the taken count, the total and a partial removal', () => {
     expect(container.querySelector('.selsumm')).toHaveTextContent(
       'Выбрана 1 позиция Итого: 7 мешков 5 горстей'
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Удалить (1)' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Убрать (1)' }));
     expect((await readList(cloud, page, A_ID))?.meta?.['cc1']?.qty).toBeUndefined();
     expect((await readList(cloud, page, A_ID))?.ids).toEqual(['ci1', 'cc1', 'q1']);
     await expectNoA11yViolations(container);
@@ -832,7 +848,7 @@ describe('the taken count, the total and a partial removal', () => {
     expect(container.querySelector('.selsumm')).toHaveTextContent(
       'Выбрана 1 позиция Итого: 7 мешков 5 горстей'
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Удалить (1)' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Убрать (1)' }));
     expect((await readList(cloud, page, A_ID))?.meta?.['cc1']?.qty).toBeUndefined();
     expect((await readList(cloud, page, A_ID))?.ids).toEqual(['ci1', 'cc1', 'q1']);
     await expectNoA11yViolations(container);
@@ -843,7 +859,7 @@ describe('the taken count, the total and a partial removal', () => {
     await tickRow(0);
     await tickRow(1);
     await takeOne();
-    await userEvent.click(screen.getByRole('button', { name: 'Удалить (2)' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Убрать (2)' }));
 
     expect(screen.getByText('Убрано из списка (2)')).toBeInTheDocument();
     expect((await readList(cloud, page, A_ID))?.ids).toEqual(['cc1', 'q1']);
@@ -993,7 +1009,9 @@ describe('the names and the focus of a row', () => {
 
     await selecting();
     await userEvent.click(screen.getByRole('checkbox', { name: 'Зелье' }));
-    await userEvent.click(screen.getByRole('button', { name: `${dict('ru').del} (1)` }));
+    await userEvent.click(
+      screen.getByRole('button', { name: `${dict('ru').hbRemoveMember} (1)` })
+    );
     await userEvent.click(await screen.findByRole('button', { name: 'Вернуть' }));
     await waitFor(() => {
       expect(restored()).toHaveFocus();
@@ -1750,7 +1768,7 @@ describe('an account list', () => {
       within(bar)
         .getAllByRole('button')
         .map((b) => b.textContent.trim())
-    ).toEqual(['Цены', 'Скопировать текст', 'Скрыть от игроков (2)', 'Удалить (2)']);
+    ).toEqual(['Цены', 'Печать', 'Скопировать текст', 'Скрыть от игроков (2)', 'Убрать (2)']);
     await expectNoA11yViolations(container);
 
     await userEvent.click(screen.getByRole('button', { name: 'Скрыть от игроков (2)' }));
@@ -1906,7 +1924,7 @@ describe('an account list', () => {
     /* The head in its order: the name, the meta line, the actions, the notes, the prices. */
     expect(
       [...side.children].map((c) => c.className.split(' ').find((k) => !k.startsWith('svelte')))
-    ).toEqual(['page-h', 'page-sub', 'lhead-acts', 'lnotes', 'lprices']);
+    ).toEqual(['page-h', 'page-sub', 'lhead-acts', 'lfoot']);
     expect(
       [...side.querySelectorAll('.lhead-acts .btn')].map((b) => b.textContent.trim())
     ).toEqual(['Поделиться', 'Печать', 'Бросить по списку', 'Ещё']);
@@ -2218,7 +2236,7 @@ describe('homebrew entries', () => {
     await same();
     await selecting();
     await userEvent.click(within(axeRow()).getByRole('checkbox'));
-    await userEvent.click(screen.getByRole('button', { name: 'Удалить (1)' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Убрать (1)' }));
     expect(
       screen.queryByRole('button', { name: /^Топор Тлеющих Углей/ })
     ).not.toBeInTheDocument();
@@ -2585,12 +2603,13 @@ describe('the compact row up to 760 px', () => {
     const more = within(bar).getByRole('button', { name: 'Ещё' });
     await userEvent.click(more);
     expect(screen.getAllByRole('menuitem').map((m) => m.textContent.trim())).toEqual([
+      'Печать',
       'Скопировать текст',
       'Скрыть от игроков (1)',
-      'Удалить (1)',
+      'Убрать (1)',
       'Снять выделение'
     ]);
-    await userEvent.click(screen.getByRole('menuitem', { name: 'Удалить (1)' }));
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Убрать (1)' }));
     expect((await readList(cloud, page, A_ID))?.ids).toEqual(['cc1', 'q1']);
   });
 });

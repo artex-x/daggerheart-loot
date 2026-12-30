@@ -162,6 +162,13 @@
     focusFilters();
   }
 
+  /* The press leaves with the plate, so the focus goes to the box it empties. */
+  async function clearFind(): Promise<void> {
+    app.keepAsked('homebrew/items', '');
+    await tick();
+    document.querySelector<HTMLElement>('.tools input[type="search"]')?.focus();
+  }
+
   /* A band change takes the sheet away with no `close` event. */
   let seenBand: Band | null = null;
   $effect.pre(() => {
@@ -523,8 +530,12 @@
                 <Empty title={t.nothing} glyph="kindItem">
                   {#if emptyCause}<p class="cause">{emptyCause}</p>{/if}
                   {#if chosenCount(inForce, HB_GROUPS) > 0}
-                    <Button size="sm" onclick={() => void resetFromEmpty()}
+                    <Button variant="primary" onclick={() => void resetFromEmpty()}
                       >{t.resetFilters}</Button
+                    >
+                  {:else if terms.length}
+                    <Button variant="primary" onclick={() => void clearFind()}
+                      >{t.clearSearch}</Button
                     >
                   {/if}
                 </Empty>
@@ -710,6 +721,19 @@
     .tools :global(input[type='search']),
     .tools :global(.btn.sm) {
       padding: 0 9px;
+    }
+  }
+
+  /* The insets and the box of the tables' search row. */
+  @media (max-width: 380px) {
+    .tools :global(.btn.sm),
+    .tools :global(button.selmode) {
+      padding: 0 5px;
+    }
+
+    .grow {
+      flex-basis: 112px;
+      min-width: 112px;
     }
   }
 </style>

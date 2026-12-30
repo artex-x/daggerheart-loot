@@ -1,7 +1,7 @@
 <script lang="ts">
   /* The action row on the record page, in the record dialog and on `#/h/`: «В список»,
-     «Поделиться», «Печать», «Изменить» on an own item, and «Ещё»; up to 760 px the row is
-     the dock, and «Печать» and «Изменить» lead «Ещё». «Ещё» also holds the copies and
+     «Поделиться», «Печать», «Изменить» on an own item, and «Ещё»; up to 999 px «Печать» and
+     «Изменить» lead «Ещё», and up to 760 px the row is the dock. «Ещё» also holds the copies and
      «Сохранить себе» on another account's item and on a catalog record; its second line
      names what changes, tied to the item by `aria-describedby`; each press makes one more
      copy (docs/specs/FEATURES.md, "Records").
@@ -51,12 +51,10 @@
   /* The page can draw the row twice (the page and the record modal over it). */
   const noteId = $derived(`savenote-${inModal ? 'm' : 'p'}-${ref}`);
   const menuId = $derived(`rec-more-${inModal ? 'm' : 'p'}-${ref}`);
-  const second = $derived(
-    toLists ? t.saveItemNoteList : app.newListTarget === 'prompt' ? t.saveItemSignIn : ''
-  );
+  const second = $derived(toLists ? t.saveItemNoteList : '');
   let asking = $state(false);
   let printAsking = $state(false);
-  const narrow = $derived(app.band === 'narrow');
+  const narrow = $derived(app.band !== 'wide');
   const printable = $derived(app.printTarget !== 'none');
   const printOff = $derived(app.printing || app.printTarget === 'wait');
   const editHref = $derived(
@@ -102,7 +100,7 @@
   >
 {/if}
 {#if editHref && !narrow}
-  <Button href={editHref} sameTab><Icon name="note" />{t.edit}</Button>
+  <Button href={editHref} sameTab><Icon name="edit" />{t.edit}</Button>
 {/if}
 <MoreMenu {app} id={menuId}>
   {#snippet children(close: () => void)}
@@ -120,7 +118,7 @@
       >
     {/if}
     {#if editHref && narrow}
-      <a role="menuitem" tabindex="-1" href={editHref}><Icon name="note" />{t.edit}</a>
+      <a role="menuitem" tabindex="-1" href={editHref}><Icon name="edit" />{t.edit}</a>
     {/if}
     <RecordActions {app} {index} {it} row="menu" {extra} onpicked={close} />
     {#if offered}

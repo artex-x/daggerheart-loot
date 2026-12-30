@@ -142,7 +142,7 @@
         />
       {:else}
         <Field label={t.rarity}>
-          <ChipRow>
+          <ChipRow fill>
             {#each RARITIES as r (r)}
               <Chip
                 label={t[rarityKey(r)]}
@@ -210,7 +210,7 @@
     </Field>
 
     <Field label={t.filter}>
-      <ChipRow>
+      <ChipRow fill>
         {#each LOOT_KINDS as kind (kind)}
           <Chip
             label={t[KIND_LABEL[kind]]}

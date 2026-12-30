@@ -389,7 +389,6 @@ const ru = {
   toList: 'В список',
   /* Read after «В список» while a list holds the record. */
   toListHeld: ', уже в списке',
-  needsSignIn: 'нужен вход',
   listsHead: 'Списки',
   newList: 'Новый список',
   listNameLabel: 'Название списка',
@@ -1269,7 +1268,6 @@ const ru = {
   findItem: 'Найти предмет',
   openTables: 'Открыть таблицы',
   saveItem: 'Сохранить себе',
-  saveItemSignIn: 'Сначала вход в аккаунт',
   saveItemNoteList:
     'Копия попадёт в «Хоумбрю», а строки ваших списков с этим предметом будут вести на неё.',
   signInToSaveItem: 'Войдите, и копия предмета сохранится в «Хоумбрю».',
@@ -1582,7 +1580,6 @@ const en: Dict = {
   addToList: 'Add to list',
   toList: 'Add to list',
   toListHeld: ', already in a list',
-  needsSignIn: 'sign-in required',
   listsHead: 'Lists',
   newList: 'New list',
   listNameLabel: 'List name',
@@ -2413,7 +2410,6 @@ const en: Dict = {
   findItem: 'Find the item',
   openTables: 'Open the tables',
   saveItem: 'Save to Homebrew',
-  saveItemSignIn: 'Signs you in first',
   saveItemNoteList:
     'The copy goes to "Homebrew", and the rows of your lists that hold this item will point to it.',
   signInToSaveItem: 'Sign in and a copy of the item is saved to Homebrew.',

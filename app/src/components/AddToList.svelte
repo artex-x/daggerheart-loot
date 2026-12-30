@@ -382,7 +382,6 @@
           }}
           showRows={target !== 'prompt'}
           onnew={target === 'wait' ? undefined : openNew}
-          newNote={target === 'prompt' ? t.needsSignIn : undefined}
           creating={newListFor ? creating : undefined}
         />
       </div>

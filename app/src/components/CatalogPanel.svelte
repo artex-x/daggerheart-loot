@@ -380,7 +380,7 @@
 
     <div class="frow" role="group" aria-labelledby="cat-tier">
       <span class="lbl" id="cat-tier">{t.tier}</span>
-      <ChipRow>
+      <ChipRow fill>
         <Chip
           label={t.allShort}
           neutral
@@ -416,7 +416,7 @@
         <div id="cat-src">
           <div class="frow" role="group" aria-labelledby="cat-books">
             <span class="lbl" id="cat-books">{t.drawBooks}</span>
-            <ChipRow>
+            <ChipRow fill>
               <Chip
                 label={t.allShort}
                 neutral
@@ -448,7 +448,7 @@
           </div>
           <div class="frow" role="group" aria-labelledby="cat-frames">
             <span class="lbl" id="cat-frames">{t.subFrames}</span>
-            <ChipRow>
+            <ChipRow fill>
               {#each FRAME_ORDER as f (f)}
                 <Chip
                   label={frameName(f, app.lang)}

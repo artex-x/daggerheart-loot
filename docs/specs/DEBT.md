@@ -267,3 +267,10 @@ the task that owes them".
   task on a slow phone.
 - **How to verify the fix**: scroll `/tables/eq_weapon` to 20000 px, open another job, press Back,
   and read the same offset.
+
+### D168 - the grid switch of a long table takes about 1 s on a slow phone
+
+- **Where**: the «Сетка» switch of `/tables/eq_weapon` (`DrawShare`).
+- **What**: the switch takes 0.8-1.3 s at 4x CPU against the 500 ms of `PRODUCT.md`.
+- **Why deferred**: a first share of 24 rows is the untried fix; it was not asked for.
+- **How to verify the fix**: case 158 of `tests/app/states.js` logs a view switch under 500 ms.

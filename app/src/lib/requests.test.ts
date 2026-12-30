@@ -212,6 +212,12 @@ describe('requestTotal', () => {
       ])
     ).toEqual({ coins: 360, unpriced: 1 });
     expect(requestTotal([])).toEqual({ coins: 0, unpriced: 0 });
+    expect(
+      requestTotal([
+        { item: 'ci1', qty: 0, price: 150, applied: null },
+        { item: 'q1', qty: 0, price: null, applied: null }
+      ])
+    ).toEqual({ coins: 0, unpriced: 0 });
   });
 });
 

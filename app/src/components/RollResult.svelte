@@ -126,10 +126,10 @@
     }
   }
 
-  /* A lone row face, with its large picture. */
-  @container lone (min-width: 641px) {
+  /* Each of two faces stands in the middle of its half. */
+  @container faces (min-width: 641px) {
     .dealt {
-      max-width: 760px;
+      margin-inline: auto;
     }
   }
 
@@ -153,5 +153,30 @@
   .resacts :global(.seldrop > .btn) {
     width: 100%;
     justify-content: center;
+  }
+
+  /* A lone result fills the column, so «В список» keeps its own width. */
+  @container lone (min-width: 641px) {
+    .resacts :global(.seldrop) {
+      flex: 0 0 auto;
+    }
+
+    .resacts :global(.seldrop > .btn) {
+      width: auto;
+    }
+  }
+
+  /* The labels stay whole at 320 px, so the icons go. The buttons are named: an open menu
+     keeps its marks. */
+  @media (max-width: 340px) {
+    .resacts > :global(.btn > svg:first-child),
+    .resacts > :global(.seldrop > .btn > svg:first-child) {
+      display: none;
+    }
+
+    .resacts > :global(.btn),
+    .resacts > :global(.seldrop > .btn) {
+      padding-inline: 8px;
+    }
   }
 </style>

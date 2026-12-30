@@ -37,6 +37,18 @@ function nav(
 }
 
 describe('the table navigation', () => {
+  it('draws the group of the own items signed out, while sign-in is configured', () => {
+    const app = new AppState(
+      fakeEnv({ viewport: fakeViewport('wide'), cloud: fakeCloud(SEED) })
+    );
+    const main = document.body.appendChild(document.createElement('main'));
+    render(TableNav, {
+      target: main,
+      props: { app, table: 'core_item', sources: [], source: null, filter: {} }
+    });
+    expect(screen.getByRole('link', { name: 'Хоумбрю' })).toBeInTheDocument();
+  });
+
   it.each(['wide', 'mid'] as const)(
     'draws the group chips and the tabs at %s',
     async (band) => {

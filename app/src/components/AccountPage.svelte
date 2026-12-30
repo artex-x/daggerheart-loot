@@ -769,6 +769,12 @@
     gap: 10px;
   }
 
+  @media (max-width: 600px) {
+    .confirm :global(.numrow > :first-child) {
+      flex-basis: 100%;
+    }
+  }
+
   .confirm label {
     font-size: var(--t-small);
   }

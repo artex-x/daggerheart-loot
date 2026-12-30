@@ -147,6 +147,15 @@ State whether the project's usability standards must be raised.
   answers otherwise: in the filter column (and the filter sheet) the chips of a row grow to fill it
   (`flex: 1 1 auto`, label centered), so a lone chip is a full-width bar and no row is ragged; «и ещё N»
   keeps its own width. CSS only. Part of B5.
+- Owner, 2026-12-30 (O18): "stretched look good, maybe there are other components like this". Rule:
+  filter chips stretch wherever they wrap inside a narrow column or a sheet: the filter column and sheet,
+  and the roll control pane (`StdPanel`, `AltPanel`, `CatalogPanel`). A wide row (the `/search` kinds)
+  and navigation tabs (`TableNav`, `HomebrewTabs`) do not stretch. Home: `DESIGN.md`. The third review
+  looks for further cases.
+- Owner, 2026-12-30 (O19): "make sure reviewer validates that everything we spotted was fixed". The
+  B4+B5 review carries one checklist table with a row and a result for every item: O1-O18, P1-P19,
+  every S1-S4 finding, and the B3 review's open rows in `reviews.md`. Each row: fixed (with the proof),
+  not fixed, or left on purpose (with the reason). An item left on purpose is named to the owner.
 - Owner, 2026-12-30 (O13): phone check over adb approved, in the final review round. The owner connects
   the phone (USB debugging, Brave open) then: tell them when the round starts and wait for them, but do
   not block the other reviews. Download Google's Android platform-tools at that time (approved), outside

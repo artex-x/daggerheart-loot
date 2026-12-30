@@ -187,7 +187,7 @@ describe('the requests panel', () => {
       '5',
       '5',
       '0',
-      '180 зол.',
+      '100 зол.',
       'Меч',
       '1',
       '1',
@@ -198,7 +198,7 @@ describe('the requests panel', () => {
       'Просили 9, в списке 5: возьмут 5'
     );
     expect(gm?.querySelector('.total')).toHaveTextContent(
-      'Итого: 180 зол. · 1 позиция без цены'
+      'Итого: 100 зол. · 1 позиция без цены'
     );
     expect(
       within(gm as HTMLElement)
@@ -278,7 +278,7 @@ describe('the requests panel', () => {
     });
     const p = await panel();
     const req = requestsOf(p)[0] as HTMLElement;
-    expect(cells(req)).toEqual(['Меч', 'нет в списке', 'без цены']);
+    expect(cells(req)).toEqual(['Меч', 'нет в списке', '-']);
     expect(req.querySelector('.short')).toHaveTextContent('нет в списке');
     expect(
       within(req)
@@ -588,7 +588,7 @@ describe('homebrew lines', () => {
     });
     const p = await panel();
     const req = (await requestsDrawn(p))[0] as HTMLElement;
-    expect(cells(req)).toEqual([AXE, 'нет в списке', 'без цены']);
+    expect(cells(req)).toEqual([AXE, 'нет в списке', '-']);
     expect(req.querySelector('.short')).toHaveTextContent('нет в списке');
     await expectNoA11yViolations(container);
   });

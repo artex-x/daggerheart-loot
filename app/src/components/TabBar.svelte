@@ -107,6 +107,13 @@
     }
   }
 
+  @media (min-width: 761px) and (pointer: coarse) {
+    a {
+      min-width: var(--thumb);
+      justify-content: center;
+    }
+  }
+
   a:hover {
     color: var(--txt);
   }

@@ -1118,6 +1118,10 @@
     .card.face .card-name {
       font-size: var(--t-section);
     }
+
+    .card.face .card-desc {
+      max-width: var(--measure-text);
+    }
   }
 
   /* The tall face: the body is not positioned, so the number badge anchors to the card. The
@@ -1250,6 +1254,22 @@
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
+  }
+
+  /* In the detail pane the row stays at the pane's bottom; an open sign-in prompt ends that,
+     so a tall block never covers the pane. */
+  .card.dossier.slim .cardpick:not(:has(:global(.saveprompt))) {
+    position: sticky;
+    bottom: -16px;
+    z-index: 1;
+    padding: 8px 0 16px;
+    margin-bottom: -16px;
+    background: var(--surface);
+  }
+
+  /* The row sits inside the pane's `scroll-padding-bottom` band (`RecordPane.svelte`). */
+  .card.dossier.slim .cardpick :global(:is(a, button)) {
+    scroll-margin-bottom: -80px;
   }
 
   /* The dock (DESIGN.md, "The Dossier Rule"): the action row sticks to the bottom of the

@@ -310,23 +310,25 @@
 {#snippet narrowHead()}
   <span class="headx">
     {#if signedIn}{@render newList(false)}{/if}
-    <MoreMenu {app} id="lists-more" size="sm">
-      {#snippet children(close: () => void)}
-        {#if canImport}
-          <button
-            type="button"
-            role="menuitem"
-            tabindex="-1"
-            disabled={importSending}
-            onclick={() => {
-              close();
-              toggleImport();
-            }}><Icon name="upload" />{t.importOpen}</button
-          >
-        {/if}
-        <PinItem {app} onpicked={close} />
-      {/snippet}
-    </MoreMenu>
+    {#if signedIn || app.pinOffered()}
+      <MoreMenu {app} id="lists-more" size="sm">
+        {#snippet children(close: () => void)}
+          {#if canImport}
+            <button
+              type="button"
+              role="menuitem"
+              tabindex="-1"
+              disabled={importSending}
+              onclick={() => {
+                close();
+                toggleImport();
+              }}><Icon name="upload" />{t.importOpen}</button
+            >
+          {/if}
+          <PinItem {app} onpicked={close} />
+        {/snippet}
+      </MoreMenu>
+    {/if}
   </span>
 {/snippet}
 
@@ -510,7 +512,7 @@
             <Button href={app.href(sectionHash('tables'))} sameTab>{t.openTables}</Button>
           </Empty>
         {:else if nothing}
-          <Empty>{t.nothing}</Empty>
+          <Empty title={t.nothing} />
         {:else}
           <div class="listgrid" data-primary bind:this={grid}>
             {#each drawnAccount as l, i (l.id)}

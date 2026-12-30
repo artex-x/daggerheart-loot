@@ -12,19 +12,28 @@
      * table navigation's second use of this component.
      */
     sub?: boolean;
+    /** A row of filter chips in a column or a sheet: the chips fill each line. */
+    fill?: boolean;
     children: Snippet;
   }
 
-  const { sub = false, children }: Props = $props();
+  const { sub = false, fill = false, children }: Props = $props();
 </script>
 
-<div class="chips" class:subchips={sub}>{@render children()}</div>
+<div class="chips" class:subchips={sub} class:fill>{@render children()}</div>
 
 <style>
   .chips {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+  }
+
+  /* A lone chip is a full-width bar and no row is ragged (DESIGN.md, "Chips"); a fold
+     button, which is not a chip, keeps its own width. */
+  .fill > :global(.chip) {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 
   .subchips {

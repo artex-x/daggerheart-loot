@@ -217,7 +217,9 @@
           <!-- Short when the server said so, or a line asks more than the stock now: the
                plain accept could only be refused. -->
           {@const lacking = !!short || r.lines.some((l) => (stockOf(l.item) ?? -1) < l.qty)}
-          {@const total = requestTotal(r.lines)}
+          {@const total = requestTotal(
+            r.lines.map((l) => ({ ...l, qty: Math.min(l.qty, stockOf(l.item) ?? 0) }))
+          )}
           {@const all = linesOpen.has(r.id)}
           {@const rest = r.lines.length - LINES_SHOWN}
           <div class="req">
@@ -254,9 +256,11 @@
                       <td class="n" data-h={t.reqBecomes}>{stock - took}</td>
                     {/if}
                     <td class="n" data-h={t.reqPrice}
-                      >{l.price === null
-                        ? t.reqNoPrice
-                        : priceText(l.price * l.qty, mode, app.lang)}</td
+                      >{took === 0
+                        ? '-'
+                        : l.price === null
+                          ? t.reqNoPrice
+                          : priceText(l.price * took, mode, app.lang)}</td
                     >
                   </tr>
                 {/each}

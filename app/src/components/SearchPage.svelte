@@ -347,16 +347,14 @@
       {/if}
 
       {#if !terms.length}
-        <div class="start">
-          <Empty title={t.searchWhat} glyph={kindGlyph('item', undefined)}>
-            <p class="cause">{t.searchStartSub}</p>
-            <ChipRow>
-              {#each [t.searchEx1, t.searchEx2, t.searchEx3] as ex (ex)}
-                <Chip label={ex} neutral on={false} onclick={() => void tryExample(ex)} />
-              {/each}
-            </ChipRow>
-          </Empty>
-        </div>
+        <Empty title={t.searchWhat} glyph={kindGlyph('item', undefined)}>
+          <p class="cause">{t.searchStartSub}</p>
+          <ChipRow>
+            {#each [t.searchEx1, t.searchEx2, t.searchEx3] as ex (ex)}
+              <Chip label={ex} neutral on={false} onclick={() => void tryExample(ex)} />
+            {/each}
+          </ChipRow>
+        </Empty>
       {:else if !found.length}
         <Empty title={t.nothing} glyph={kindGlyph('item', undefined)}>
           <p class="cause">{emptyCause}</p>
@@ -505,13 +503,8 @@
     min-width: 0;
   }
 
-  /* DESIGN.md "Components", "The Field Measure Rule": the next controls follow the box, and
-     the start plate has its width. */
+  /* DESIGN.md "Components", "The Field Measure Rule": the next controls follow the box. */
   @media (min-width: 761px) {
-    .start {
-      max-width: 720px;
-    }
-
     .searchrow .grow {
       max-width: 720px;
     }

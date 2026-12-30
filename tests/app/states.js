@@ -7550,7 +7550,8 @@ async function tableHeadHoldsStill() {
  *  state and size, what of each result must end inside the first screen. `names` asserts the
  *  bottom of every name, `whole` of every action row, `first` of the first two action rows;
  *  `row` asks for pictures at most 100 px wide and no number, `tall` for pictures of at least
- *  300 px with the number, `lone` for one row face of 641 to 760 px with a 300 px picture.
+ *  300 px with the number, `lone` for one row face that fills its column of at least 641 px
+ *  with a 300 px picture.
  *  `logged` measures only. */
 const ROLL_FIT = [
   { state: '#/roll/std', size: [1180, 720], names: true, row: true },
@@ -7603,6 +7604,7 @@ async function rollFitsByCount() {
               acts: r('.resacts').bottom,
               pic: r('.card-media').width,
               w: d.getBoundingClientRect().width,
+              col: d.closest('.orwrap, .draw, .results').getBoundingClientRect().width,
               num: !!num && getComputedStyle(num).display !== 'none'
             };
           })
@@ -7656,7 +7658,7 @@ async function rollFitsByCount() {
               Math.abs(cards[0].pic - 300) < 0.5 &&
               !cards[0].num &&
               cards[0].w >= 641 &&
-              cards[0].w <= 760.5,
+              Math.abs(cards[0].w - cards[0].col) <= 1,
             where + 'the lone result - ' + JSON.stringify(cards)
           );
         if (row.phone)
@@ -12751,6 +12753,17 @@ async function oneSignInPlate() {
   };
   LEADS['#/lists/nope'] = LEADS[SHOP];
   LEADS['#/homebrew/new'] = LEADS['#/homebrew'];
+  /* Up to 760 px the items page says what it is for, before its sign-in line. */
+  const PHONE_LEADS = {
+    '#/homebrew': {
+      ru:
+        'Свой предмет ищется вместе с книгами, виден в «Таблицах» и попадает в списки. ' +
+        LEADS['#/homebrew'].ru,
+      en:
+        'Your own item is found with the books, shows in Tables and goes into lists. ' +
+        LEADS['#/homebrew'].en
+    }
+  };
   const IDS = [
     '#/lists',
     SHOP,
@@ -12846,7 +12859,8 @@ async function oneSignInPlate() {
           if (m.plates !== 1) continue;
           ok(m.glyphs === 1, where + m.glyphs + ' glyphs');
           ok(
-            m.leads === 1 && m.leadText === LEADS[id][lang],
+            m.leads === 1 &&
+              m.leadText === ((width <= 760 && PHONE_LEADS[id]) || LEADS[id])[lang],
             where + 'the lead is ' + m.leadText
           );
           ok(
@@ -13133,7 +13147,7 @@ async function focusAfterListEdits() {
 
     await d.click('Выбрать');
     await page.click('.lrow[data-index="2"] .lrow-pick input');
-    await d.press('Удалить (1)');
+    await d.press('Убрать (1)');
     await d.press('Вернуть');
     ok(
       await onRow(2),
@@ -14305,6 +14319,37 @@ async function touchByInput() {
       await ctx.close();
     }
   }
+  {
+    const { ctx, page, d } = await fresh({ width: 768, height: 1024, lang: 'en' });
+    try {
+      await page.setViewport({ width: 768, height: 1024, isMobile: true, hasTouch: true });
+      await d.open(LIST_A_ID, { as: 'gm4', lang: 'en' });
+      await d.settled(at);
+      const w = await page.evaluate(() => ({
+        cell: document.querySelector('.lrow-ncell')?.getBoundingClientRect().width ?? 45,
+        jobs: [...document.querySelectorAll('header nav.tabs a')].map((a) =>
+          Math.round(a.getBoundingClientRect().width)
+        )
+      }));
+      ok(w.cell >= 44, at + 'the position field is ' + w.cell + ' px');
+      ok(
+        w.jobs.length > 0 && w.jobs.every((j) => j >= 44),
+        at + 'a header link is under 44 px wide - ' + w.jobs
+      );
+      await d.open('#/homebrew/new', { as: 'gm1', lang: 'en' });
+      await d.press('Save');
+      await d.settle();
+      const links = await page.evaluate(() =>
+        [...document.querySelectorAll('.errlink')].map((l) => l.getBoundingClientRect().height)
+      );
+      ok(
+        links.length > 0 && links.every((h) => h >= 24),
+        at + 'a problem link is under 24 px - ' + links
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
   const { ctx, page, d } = await fresh({ width: 1024, height: 768 });
   try {
     await d.open('#/lists', { as: 'gm1' });
@@ -14648,6 +14693,36 @@ async function paneAndWalk() {
       [...document.querySelectorAll('[data-row]')].map((r) => r.getAttribute('data-row'))
     );
   {
+    /* A weapon with a tier ladder is taller than the pane: the actions stay at its bottom. */
+    const { ctx, page, d } = await fresh({ width: 1440, height: 789 });
+    try {
+      await d.open('#/tables/eq_weapon');
+      await page.click('[data-row] .row-main');
+      await d.settle();
+      const m = await page.evaluate(() => {
+        const p = document.querySelector('.rpane');
+        const box = p.getBoundingClientRect();
+        const acts = [
+          ...p.querySelectorAll(
+            '.cardpick > .btn, .cardpick .seldrop > .btn, .cardpick .morewrap > .btn'
+          )
+        ].map((b) => b.getBoundingClientRect());
+        return {
+          scrolls: p.scrollHeight > p.clientHeight,
+          top: p.scrollTop,
+          n: acts.length,
+          out: acts.filter((r) => r.top < box.top || r.bottom > box.bottom).length
+        };
+      });
+      ok(
+        m.scrolls && m.top === 0 && m.n === 4 && m.out === 0,
+        at + 'the pane at 1440x789 before a scroll - ' + JSON.stringify(m)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
     const { ctx, page, d } = await fresh({ width: 1440, height: 900 });
     try {
       await d.open('#/tables/core_item');
@@ -14933,6 +15008,7 @@ const MAIN_ACTION = [
  *  1180x720 the four names of `/roll/std` are in the window. */
 async function mainActionInFirstScreen() {
   const at = '157 (the main action): ';
+  await emptyListShort(at);
   for (const [route, as, sel] of MAIN_ACTION) {
     for (const [width, height] of [
       [360, 640],
@@ -14978,6 +15054,28 @@ async function mainActionInFirstScreen() {
         await ctx.close();
       }
     }
+  }
+}
+
+/** The empty list's button ends above the job bar on a phone on its side, with touch. */
+async function emptyListShort(at) {
+  const { ctx, page, d } = await fresh({ width: 640, height: 360 });
+  try {
+    await page.setViewport({ width: 640, height: 360, isMobile: true, hasTouch: true });
+    await d.open('#/lists/00000000-0000-4000-8000-000000000102', { as: 'gm1' });
+    await d.settled(at);
+    const m = await page.evaluate(async () => {
+      await document.fonts.ready;
+      scrollTo(0, 0);
+      return {
+        bottom: document.querySelector('.emptylist .btn.primary').getBoundingClientRect()
+          .bottom,
+        edge: document.querySelector('nav.tabs.bar')?.getBoundingClientRect().top ?? innerHeight
+      };
+    });
+    ok(m.bottom <= m.edge + 0.5, at + 'the empty list on touch - ' + JSON.stringify(m));
+  } finally {
+    await ctx.close();
   }
 }
 
@@ -15069,6 +15167,202 @@ async function pressTimes() {
     fs.writeSync(1, '  press times at 4x CPU, ms (target 500): ' + JSON.stringify(out) + '\n');
   } finally {
     await ctx.close();
+  }
+}
+
+/** 160. The wraps of the editor and of the narrow tool rows (DESIGN.md, "Segmented control"):
+ *  the trait and the range are boxes where a track does not fit, each other choice of the form
+ *  holds one row, and no control of a roll result, of the own items' row or of a name field
+ *  stands alone on a line. */
+async function narrowWraps() {
+  const at = '160 (the narrow wraps): ';
+  const groups = (page) =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('.hbform .seg')].map((g) => {
+        const boxes = [...g.querySelectorAll('button')].map((b) => {
+          const r = b.getBoundingClientRect();
+          return {
+            top: Math.round(r.top),
+            left: Math.round(r.left),
+            w: r.width,
+            h: r.height,
+            cut: b.scrollWidth > b.clientWidth + 1
+          };
+        });
+        return {
+          id: g.id,
+          n: boxes.length,
+          rows: new Set(boxes.map((b) => b.top)).size,
+          cols: new Set(boxes.map((b) => b.left)).size,
+          low: Math.min(...boxes.map((b) => b.h)),
+          wide: Math.max(...boxes.map((b) => b.w)) - Math.min(...boxes.map((b) => b.w)),
+          cut: boxes.some((b) => b.cut)
+        };
+      })
+    );
+  for (const lang of ['ru', 'en']) {
+    for (const width of [320, 360, 390, 412, 900, 1180]) {
+      const where = at + 'the editor ' + width + ' ' + lang + ': ';
+      const { ctx, page, d } = await fresh({ width, height: 900, lang });
+      try {
+        await d.open('#/homebrew/new', { as: 'gm1', lang });
+        await d.press(lang === 'ru' ? 'Снаряжение' : 'Equipment');
+        await d.settle();
+        const all = await groups(page);
+        const by = (id) => all.find((g) => g.id === id);
+        const trait = by('hb-tr');
+        const range = by('hb-rg');
+        ok(
+          !!trait && !!range && !trait.cut && !range.cut,
+          where + 'a grid label is cut - ' + JSON.stringify([trait, range])
+        );
+        if (width <= 412 || width === 900) {
+          ok(
+            trait?.cols === 2 && range?.cols === 2,
+            where + 'the grids have not two columns - ' + JSON.stringify([trait, range])
+          );
+          if (width <= 412)
+            ok(
+              trait.low >= 44 && range.low >= 44,
+              where + 'a box is under 44 px - ' + JSON.stringify([trait, range])
+            );
+        } else {
+          ok(trait?.cols === 4 && range?.rows === 1, where + 'the grids at 1180');
+          for (const id of ['hb-bu', 'hb-dt'])
+            ok(
+              by(id)?.rows === 1 && by(id).wide <= 1,
+              where + id + ' is not three equal parts - ' + JSON.stringify(by(id))
+            );
+        }
+        if (width <= 412)
+          for (const g of all.filter((g) => g.n <= 5 && !['hb-tr', 'hb-rg'].includes(g.id)))
+            ok(g.rows === 1 && !g.cut, where + 'a choice wraps - ' + JSON.stringify(g));
+      } finally {
+        await ctx.close();
+      }
+    }
+    {
+      const where = at + 'a roll result 320 ' + lang + ': ';
+      const { ctx, page, d } = await fresh({ width: 320, height: 640, lang });
+      try {
+        await d.open('#/roll/wondrous', { lang });
+        await d.settled(where);
+        const tops = await page.evaluate(() => [
+          ...new Set(
+            [...document.querySelectorAll('.resacts .btn')].map((b) =>
+              Math.round(b.getBoundingClientRect().top)
+            )
+          )
+        ]);
+        ok(tops.length === 1, where + 'the row wraps - ' + tops);
+      } finally {
+        await ctx.close();
+      }
+    }
+    {
+      const where = at + 'the own items and a table 320 ' + lang + ': ';
+      const { ctx, page, d } = await fresh({ width: 320, height: 640, lang });
+      try {
+        for (const [route, row] of [
+          ['#/homebrew', '.tools'],
+          ['#/tables/core_item', '.searchrow']
+        ]) {
+          await d.open(route, { as: 'gm3', lang });
+          await d.settled(where);
+          const m = await page.evaluate((sel) => {
+            const box = document.querySelector(sel);
+            const kids = [...box.querySelectorAll('input, button')].map(
+              (e) => e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2
+            );
+            const input = box.querySelector('input[type="search"]');
+            const c = document.createElement('canvas').getContext('2d');
+            const s = getComputedStyle(input);
+            c.font = s.font;
+            return {
+              tops: [...new Set(kids.map(Math.round))],
+              text: c.measureText(input.placeholder).width,
+              room: input.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight)
+            };
+          }, row);
+          ok(
+            Math.max(...m.tops) - Math.min(...m.tops) <= 2,
+            where + route + ' the row wraps - ' + JSON.stringify(m)
+          );
+          if (lang === 'ru')
+            ok(
+              m.text <= m.room + 0.5,
+              where + route + ' the placeholder is cut - ' + JSON.stringify(m)
+            );
+        }
+      } finally {
+        await ctx.close();
+      }
+    }
+    {
+      const where = at + 'the new source name 390 ' + lang + ': ';
+      const { ctx, page, d } = await fresh({ width: 390, height: 844, lang });
+      try {
+        await d.open('#/homebrew/sources', { as: 'gm1', lang });
+        await d.press(lang === 'ru' ? 'Новый источник' : 'New source');
+        await d.settle();
+        const m = await page.evaluate(() => {
+          const input = document.querySelector('.namefield input');
+          const row = input.closest('.row');
+          return {
+            input: Math.round(input.getBoundingClientRect().bottom),
+            buttons: [...row.querySelectorAll('button')].map((b) =>
+              Math.round(b.getBoundingClientRect().top)
+            )
+          };
+        });
+        ok(
+          m.buttons.length === 2 && m.buttons[0] === m.buttons[1] && m.buttons[0] >= m.input,
+          where + 'a button stands alone - ' + JSON.stringify(m)
+        );
+      } finally {
+        await ctx.close();
+      }
+    }
+  }
+}
+
+/** 161. A larger text size keeps the header one row and the page inside the window (DESIGN.md,
+ *  "Navigation"). The size is the browser's: a root style moves no media query. */
+async function largeTextHeader() {
+  const at = '161 (the header at a large text size): ';
+  for (const lang of ['ru', 'en']) {
+    for (const width of [360, 390]) {
+      const where = at + width + ' ' + lang + ': ';
+      const { ctx, page, d } = await fresh({ width, height: 800, lang });
+      try {
+        const cdp = await page.createCDPSession();
+        await cdp.send('Page.enable');
+        await cdp.send('Page.setFontSizes', { fontSizes: { standard: 24 } });
+        await d.open('#/roll/std', { lang });
+        await d.settled(where);
+        const m = await page.evaluate(() => {
+          const bar = document.querySelector('header.topbar');
+          const sign = bar.querySelector('.topbar-right > :last-child');
+          const word = bar.querySelector('.brand-txt i');
+          return {
+            root: parseFloat(getComputedStyle(document.documentElement).fontSize),
+            over: document.documentElement.scrollWidth - innerWidth,
+            right: sign.getBoundingClientRect().right,
+            mid: [...bar.querySelectorAll('.brand, .topbar-right')].map((e) =>
+              Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2)
+            ),
+            word: word ? getComputedStyle(word).display : 'none'
+          };
+        });
+        ok(m.root === 24, where + 'the text size is ' + m.root);
+        ok(m.over <= 0, where + 'the page scrolls sideways by ' + m.over);
+        ok(m.right <= width + 0.5, where + 'the account control is cut - ' + JSON.stringify(m));
+        ok(Math.abs(m.mid[0] - m.mid[1]) <= 2, where + 'the header takes two rows');
+        ok(m.word === 'none', where + 'the brand word draws');
+      } finally {
+        await ctx.close();
+      }
+    }
   }
 }
 
@@ -15223,7 +15517,9 @@ const CASES = [
   ['156 (the sticky search row)', stickySearchRow],
   ['157 (the main action)', mainActionInFirstScreen],
   ['158 (press times)', pressTimes],
-  ['159 (a refusal and a held mark in the window)', refusalAndMark]
+  ['159 (a refusal and a held mark in the window)', refusalAndMark],
+  ['160 (the narrow wraps)', narrowWraps],
+  ['161 (the header at a large text size)', largeTextHeader]
 ];
 
 /* `--only=<text>` keeps the cases whose label holds the text, as `golden.js` narrows its states. */

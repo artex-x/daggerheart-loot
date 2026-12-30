@@ -242,10 +242,14 @@
     )?.focus();
   }
 
-  /* The page draws only signed in (an account list), so «Печать» always stores a set. */
-  async function pressPrint(): Promise<void> {
+  /* The page draws only signed in (an account list), so «Печать» always stores a set: of the
+     whole list, or of the ticked entries with their taken counts. */
+  async function pressPrint(
+    ids: readonly string[] = own?.ids ?? [],
+    qty: Readonly<Record<string, number>> = qtyById
+  ): Promise<void> {
     if (!own) return;
-    await app.print([...own.ids], qtyById);
+    await app.print([...ids], qty);
     /* Rule 20: the move to `/p/<id>` removed the pressed control. */
     await tick();
     if (document.activeElement === document.body) document.getElementById('main')?.focus();
@@ -309,11 +313,16 @@
   const pricedCount = $derived(ticked.filter((id) => (metaOf(id).gold ?? 0) > 0).length);
   const takenOf = (id: string): number => takenQty(metaOf(id), picked.get(id));
   const taken = $derived(takenTotal(ticked, metaOf, takenOf));
+  const printTicked = (): Promise<void> =>
+    pressPrint(ticked, Object.fromEntries(ticked.map((id) => [id, takenOf(id)])));
   const total = $derived(totalParts(taken, mode, app.lang, t));
   const gmN = $derived(gmOnlyCount(own?.ids ?? [], metaOf));
   const tickedShown = $derived(ticked.length - gmOnlyCount(ticked, metaOf));
   const gmOnlyText = $derived(
-    (tickedShown > 0 ? t.gmOnlyHide : t.gmOnlyShow).replace('%n', String(ticked.length))
+    (tickedShown > 0 || !ticked.length ? t.gmOnlyHide : t.gmOnlyShow).replace(
+      '%n',
+      String(ticked.length)
+    )
   );
 
   /* The first priced entry in the chosen mode: the price switch's «Например». */
@@ -1094,16 +1103,33 @@
     >
       {#snippet actions()}
         {@render prices()}
+        <Button
+          size="sm"
+          title={t.printHint}
+          disabled={!ticked.length || app.printing}
+          onclick={() => void printTicked()}><Icon name="print" />{t.print}</Button
+        >
         <Button size="sm" disabled={!ticked.length} onclick={() => void copyTicked()}
           ><Icon name="copy" />{t.copyText}</Button
         >
         <Button size="sm" disabled={!ticked.length} onclick={gmOnlyTicked}>{gmOnlyText}</Button>
         <Button size="sm" variant="danger" disabled={!ticked.length} onclick={batchDelete}
-          >{t.del} ({String(ticked.length)})</Button
+          >{t.hbRemoveMember} ({String(ticked.length)})</Button
         >
       {/snippet}
       {#snippet main()}{@render prices()}{/snippet}
       {#snippet more(close: () => void)}
+        <button
+          type="button"
+          role="menuitem"
+          tabindex="-1"
+          title={t.printHint}
+          disabled={!ticked.length || app.printing}
+          onclick={() => {
+            close();
+            void printTicked();
+          }}><Icon name="print" />{t.print}</button
+        >
         <button
           type="button"
           role="menuitem"
@@ -1134,7 +1160,7 @@
           onclick={() => {
             close();
             batchDelete();
-          }}>{t.del} ({String(ticked.length)})</button
+          }}>{t.hbRemoveMember} ({String(ticked.length)})</button
         >
       {/snippet}
     </SelectionBar>
@@ -1354,7 +1380,7 @@
               expanded={sharing}
               onclick={() => {
                 sharing = !sharing;
-              }}><Icon name="link" />{t.share}</Button
+              }}><Icon name="share" />{t.share}</Button
             ></span
           >
           {#if !narrow && items.length}
@@ -1385,42 +1411,44 @@
           {/if}
         </div>
         {#if !compactHead}
-          <div class="lnotes">
-            {#if editing.has('list')}
-              {@render noteArea(own, 'list')}
-            {:else}
-              {#if own.note || own.hnote}
-                <!-- Folded at four lines, so a long note leaves the rows in sight. -->
-                <div class="headnotes">{@render readNotes(own, true)}</div>
+          <div class="lfoot">
+            <div class="lnotes">
+              {#if editing.has('list')}
+                {@render noteArea(own, 'list')}
+              {:else}
+                {#if own.note || own.hnote}
+                  <!-- Folded at four lines, so a long note leaves the rows in sight. -->
+                  <div class="headnotes">{@render readNotes(own, true)}</div>
+                {/if}
+                <span class="nopen" data-note-open="list"
+                  ><Button
+                    size="sm"
+                    variant="bare"
+                    expanded={false}
+                    onclick={() => {
+                      toggleArea('list', own);
+                    }}><Icon name="note" />{own.note || own.hnote ? t.edit : t.listNote}</Button
+                  ></span
+                >
               {/if}
-              <span class="nopen" data-note-open="list"
-                ><Button
-                  size="sm"
-                  variant="bare"
-                  expanded={false}
-                  onclick={() => {
-                    toggleArea('list', own);
-                  }}><Icon name="note" />{own.note || own.hnote ? t.edit : t.listNote}</Button
-                ></span
-              >
+            </div>
+            {#if priced}
+              <div class="lprices">
+                <span class="plbl">{t.pricesLabel}</span>
+                <Seg
+                  neutral
+                  small
+                  label={t.batchMoney}
+                  options={MONEY_MODES.map((m) => ({ value: m, label: t[`money_${m}`] }))}
+                  value={mode}
+                  onchange={pickMoney}
+                />
+                {#if priceSample}<p class="pex">
+                    {t.priceExample.replace('%s', priceSample)}
+                  </p>{/if}
+              </div>
             {/if}
           </div>
-          {#if priced}
-            <div class="lprices">
-              <span class="plbl">{t.pricesLabel}</span>
-              <Seg
-                neutral
-                small
-                label={t.batchMoney}
-                options={MONEY_MODES.map((m) => ({ value: m, label: t[`money_${m}`] }))}
-                value={mode}
-                onchange={pickMoney}
-              />
-              {#if priceSample}<p class="pex">
-                  {t.priceExample.replace('%s', priceSample)}
-                </p>{/if}
-            </div>
-          {/if}
         {/if}
       </div>
       {#if sharing}
@@ -1585,8 +1613,10 @@
       <DrawShare items={shownRows} {fresh}>
         {#snippet children(drawn: readonly (typeof shownRows)[number][], drawing: boolean)}
           {#if rows.length && !shownRows.length}
-            <Empty title={t.nothing}>
-              <Button size="sm" onclick={() => void resetFromEmpty()}>{t.resetAll}</Button>
+            <Empty title={t.nothing} glyph="kindItem">
+              <Button variant="primary" onclick={() => void resetFromEmpty()}
+                >{t.resetAll}</Button
+              >
             </Empty>
           {:else if !rows.length}
             <div class="emptylist" data-primary>
@@ -2504,6 +2534,11 @@
 
   /* On touch 8 px part the fields of two rows (DESIGN.md, "The 8px Gap Rule"). */
   @media (pointer: coarse) {
+    /* The position field is a 44 px target. */
+    .lrow-ncell {
+      width: 45px;
+    }
+
     .lrow-ncell > .lrow-n {
       margin-block: 4px;
     }
@@ -2691,6 +2726,12 @@
 
   .lcap .cn {
     width: 40px;
+  }
+
+  @media (pointer: coarse) {
+    .lcap .cn {
+      width: 45px;
+    }
   }
 
   .lcap .ci {
@@ -2884,13 +2925,20 @@
     margin-bottom: 8px;
   }
 
-  .wide > .lnotes {
-    grid-area: 3 / 1;
+  .lfoot {
+    display: flex;
+    align-items: flex-start;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    gap: 24px;
   }
 
-  .wide > .lprices {
-    grid-area: 3 / 2;
-    align-self: start;
+  .lfoot > .lnotes {
+    flex: 1;
+  }
+
+  .lfoot > .lprices {
+    flex: none;
   }
 
   /* The unfolded compact row's fields: the position, the price, the grip, «Заметка», «Ещё». */
@@ -2948,6 +2996,24 @@
     border: 1px solid var(--line);
     border-radius: var(--r-sm);
     width: 32px;
+  }
+
+  /* The fields of a row stand in two columns with the grip beside them. */
+  @media (max-width: 440px) {
+    .cfields {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+    }
+
+    .cfields .lrow-grip {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+    }
+
+    .cf > span,
+    .cfields .gfield > span {
+      letter-spacing: 0.04em;
+    }
   }
 
   .cnote {

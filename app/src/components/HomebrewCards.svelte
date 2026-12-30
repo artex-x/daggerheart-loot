@@ -489,7 +489,7 @@
       >{kind === 'set' ? t.hbNoSetsSub : t.hbNoRefsSub}</Empty
     >
   {:else if !shown.length}
-    <Empty>{t.nothing}</Empty>
+    <Empty title={t.nothing} />
   {:else}
     <ul class="cards" data-primary>
       {#each shown as c (c.id)}
@@ -770,6 +770,14 @@
     font-size: var(--t-data);
     color: var(--gold-soft);
     overflow-wrap: anywhere;
+  }
+
+  /* A 44 px press area on touch with no line that moves. */
+  @media (max-width: 600px), (pointer: coarse) {
+    .url {
+      padding-block: 12px;
+      margin-block: -12px;
+    }
   }
 
   .members {

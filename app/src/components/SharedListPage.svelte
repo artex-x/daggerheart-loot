@@ -578,8 +578,8 @@
         </CompactRow>
       {/snippet}
       {#if items.length > 0 && entries.length === 0}
-        <Empty title={t.nothing}>
-          <Button size="sm" onclick={() => void resetFromEmpty()}>{t.resetAll}</Button>
+        <Empty title={t.nothing} glyph="kindItem">
+          <Button variant="primary" onclick={() => void resetFromEmpty()}>{t.resetAll}</Button>
         </Empty>
       {:else}
         <TableRows
@@ -723,6 +723,13 @@
   }
 
   /* The thumb target by its padded box; the lead line keeps its height. */
+  /* «Открыть для правки»: a 44 px press area on touch; an inline link moves no line. */
+  @media screen and (max-width: 600px), screen and (pointer: coarse) {
+    .ownline a {
+      padding-block: 12px;
+    }
+  }
+
   @media screen and (max-width: 600px), screen and (pointer: coarse) {
     .shhead :global(.page-sub .btn) {
       min-height: var(--thumb);

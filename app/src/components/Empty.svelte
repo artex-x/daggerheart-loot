@@ -11,7 +11,7 @@
     title?: string | undefined;
     /** The kind glyph in its art well, the plate's only picture. */
     glyph?: IconName | undefined;
-    children: Snippet;
+    children?: Snippet | undefined;
   }
 
   const { title, glyph, children }: Props = $props();
@@ -20,7 +20,7 @@
 <div class="empty">
   {#if glyph}<span class="glyph"><ArtWell {glyph} /></span>{/if}
   {#if title}<p class="title">{title}</p>{/if}
-  {@render children()}
+  {@render children?.()}
 </div>
 
 <style>
@@ -62,6 +62,7 @@
   /* A phone on its side has room for the title and its button, not for the picture. */
   @media (max-height: 480px) {
     .empty {
+      margin-top: 8px;
       padding-block: 8px;
     }
 

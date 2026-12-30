@@ -673,8 +673,9 @@
     }
   }
 
-  /* The brand's second line gives its width to the controls, so the header stays one row. */
-  @media (max-width: 340px) {
+  /* The brand's second line gives its width to the controls, so the header stays one row. An
+     `em` of a media query is the reader's text size, so large text hides it on a wider phone too. */
+  @media (max-width: 340px), (max-width: 21.25em) {
     .brand-txt i {
       display: none;
     }

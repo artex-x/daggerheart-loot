@@ -889,6 +889,7 @@
       {none}
       {onchange}
       neutral
+      grid={options.length > 4}
     />
   </FormField>
 {/snippet}
@@ -1680,6 +1681,13 @@
     gap: 16px;
   }
 
+  /* The five and six option rows keep one line at 320 px. */
+  @media (max-width: 340px) {
+    .hbform {
+      margin-inline: -2px;
+    }
+  }
+
   .grp {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -1719,7 +1727,7 @@
   }
 
   /* A long choice row wraps instead of running off a narrow screen. */
-  .hbform :global(.seg) {
+  .hbform :global(.seg:not(.grid)) {
     flex-wrap: wrap;
     width: fit-content;
     max-width: 100%;
@@ -2003,6 +2011,7 @@
 
   /* A button draws as an inline block, whose baseline is its last line: `top` keeps the
      list's bullet on the first line of a wrapped entry. */
+  /* The 24 px target (DESIGN.md, "The Phone-First Rule"). */
   .errlink {
     display: inline;
     vertical-align: top;
@@ -2011,6 +2020,7 @@
     background: none;
     color: inherit;
     font: inherit;
+    line-height: 24px;
     text-align: left;
     text-decoration: underline;
     cursor: pointer;

@@ -3,6 +3,7 @@
 - Amended by "Own items join the whole-catalog roll through «Свои предметы», off" (2026-12-03): «Вся база» draws own items.
 - Superseded in part by "The own-items filter is a labelled switch, «Свои предметы»" (2026-10-08): the chip «Хоумбрю» on `#/search` and the equipment tables.
 - Superseded in part by "A source chip on `#/tables/homebrew` is the `src` filter with one value" (2026-10-08): the `src` facet and the source headings of `#/tables/homebrew`.
+- Superseded in part by "A signed-out reader sees the Homebrew group, and no control announces a sign-in" (2026-12-30): the group chip drawn only signed in.
 - Task: `persist-7-homebrew` (owner's items 10-11 and answer to Q2, 2026-09-30; planner, passes 2-4).
 - Decision: from R7b own records join `allEquip` (the three equipment tables, in their tier sections), `searchable` (one merged result list; the tag tells them apart) and a table `homebrew`
   in `TABLE_IDS` (`#/tables/homebrew`, sectioned by source and section, facets `kind`, `src` and `sect`, its group chip drawn only signed in); the equipment tables' `src` facet appends `hb` and

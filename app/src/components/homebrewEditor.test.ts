@@ -1312,6 +1312,16 @@ describe('the groups and the marks', () => {
     expect(on.closest('.seg')).toHaveClass('neutral');
   });
 
+  it('draws the trait and the range, and no shorter choice, as grids', async () => {
+    const { container } = await editor(null);
+    await press(t.hbKind, t.fEquip);
+    for (const name of [t.hbTrait, t.hbRange]) expect(group(name)).toHaveClass('grid');
+    for (const name of [t.hbCls, t.hbDt, t.hbBurden, t.tier]) {
+      expect(group(name)).not.toHaveClass('grid');
+    }
+    await expectNoA11yViolations(container);
+  });
+
   it('names the damage types in full words', async () => {
     await editor(null);
     await press(t.hbKind, t.fEquip);

@@ -374,8 +374,8 @@ of controls now marked `type="button"`, and the selection bar being absent
 from the DOM when empty rather than present with a `hidden` attribute.
 
 First load, measured 2026-12-30 on the configured build and enforced by `npm run
-budget`: 212.8 kB gzip of script and style that `index.html` names, and
-`data.js` 285.2 kB, 498.0 kB in all. The number to quote at any proposal to
+budget`: 213.3 kB gzip of script and style that `index.html` names, and
+`data.js` 285.9 kB, 499.2 kB in all. The number to quote at any proposal to
 grow `data.js`. The pages that only a signed-in reader uses are not in it
 (`docs/decisions/2026-12-23-the-account-pages-load-apart-and-the-budget-counts-the-first-load.md`).
 Since the task `cloudflare-pages` the published `data.js`

@@ -2219,6 +2219,22 @@ describe('the Items tab filter', () => {
     });
   });
 
+  it('draws «Очистить поиск» for a text that draws no row, and it empties the box and keeps the focus there', async () => {
+    const { container } = twelve();
+    await screen.findByText('12 предметов из 12');
+    const box = screen.getByRole('searchbox', { name: t.hbFindOwn });
+    await userEvent.type(box, 'ничего такого');
+    const empty = (await screen.findByText(t.nothing)).closest('.empty') as HTMLElement;
+    expect(within(empty).queryByRole('button', { name: t.resetFilters })).toBeNull();
+    await userEvent.click(within(empty).getByRole('button', { name: t.clearSearch }));
+    expect(box).toHaveValue('');
+    expect(rowNames()).toHaveLength(12);
+    await waitFor(() => {
+      expect(box).toHaveFocus();
+    });
+    await expectNoA11yViolations(container);
+  });
+
   it('drops a tick that a pick hides, and deletes and moves the drawn ticked rows only', async () => {
     const { dialog } = twelve();
     await screen.findByText('12 предметов из 12');

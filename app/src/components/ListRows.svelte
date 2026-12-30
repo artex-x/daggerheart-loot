@@ -31,8 +31,6 @@
     onnew?: (() => void) | undefined;
     /** Takes the place of the «Новый список» row while a new list is being made. */
     creating?: Snippet | undefined;
-    /** A line under «Новый список», as its description: what the press needs first. */
-    newNote?: string | undefined;
     /** Whether the rows draw: false where the reader holds no list. */
     showRows?: boolean;
     /** `aria-labelledby` of the radio group in `choose` mode. */
@@ -51,7 +49,6 @@
     onpick,
     onnew,
     creating,
-    newNote,
     showRows = true,
     labelledby
   }: Props = $props();
@@ -118,17 +115,7 @@
   {@render creating()}
 {:else if onnew}
   {#if showRows}<span class="lsep" aria-hidden="true"></span>{/if}
-  <button
-    type="button"
-    class="lnew"
-    aria-labelledby={newNote ? `ln-${idBase}-n` : undefined}
-    aria-describedby={newNote ? `ln-${idBase}-c` : undefined}
-    onclick={onnew}
-    ><Icon name="plus" />{#if newNote}<span class="lnt"
-        ><span id="ln-{idBase}-n">{t.newList}</span><small id="ln-{idBase}-c">{newNote}</small
-        ></span
-      >{:else}{t.newList}{/if}</button
-  >
+  <button type="button" class="lnew" onclick={onnew}><Icon name="plus" />{t.newList}</button>
 {/if}
 
 <style>
@@ -185,17 +172,6 @@
     flex: none;
     color: var(--muted2);
     white-space: nowrap;
-  }
-
-  .lnt {
-    display: flex;
-    flex-direction: column;
-    padding-block: 4px;
-  }
-
-  .lnt small {
-    color: var(--muted2);
-    font-size: var(--t-label);
   }
 
   .lsep {

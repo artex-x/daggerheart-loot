@@ -110,6 +110,13 @@
     height: max(38px, var(--thumb));
   }
 
+  /* The buttons take the line under the field, so none stands alone. */
+  @media (max-width: 600px) {
+    .row :global(input) {
+      flex-basis: 100%;
+    }
+  }
+
   .err {
     margin: 0;
     font-size: var(--t-data);
