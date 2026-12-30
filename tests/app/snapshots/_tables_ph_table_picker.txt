@@ -1,6 +1,6 @@
 # #/tables/ph ~ table picker
 # route: #/tables/pistolheart
-# why: from 761 px the supplements tab is the picker: its sheet, «Дополнения» pressed, fourteen books, Pistolheart current
+# why: from 761 px the supplements tab is the picker: its sheet, «Дополнения» pressed, fifteen books, Pistolheart current
 
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/pistolheart]
@@ -27,6 +27,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     link "Formidable Flasks" [url=/tables/formidable_flasks]
     link "Mighty Treasures" [url=/tables/mighty_treasures]
     link "Grandam's Bags" [url=/tables/grandams_bags]
+    link "Bog Witch" [url=/tables/bog_witch]
     status ""
 
 ## ru :: controls
@@ -81,6 +82,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 ?Об этих данных
 API
 Arazo's Artifacts
+Bog Witch
 Core
 Dread GM Toolbox
 EN
@@ -201,6 +203,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/pistolheart]
     link "Formidable Flasks" [url=/en/tables/formidable_flasks]
     link "Mighty Treasures" [url=/en/tables/mighty_treasures]
     link "Grandam's Bags" [url=/en/tables/grandams_bags]
+    link "Bog Witch" [url=/en/tables/bog_witch]
     status ""
 
 ## en :: controls
@@ -274,6 +277,7 @@ Advanced Wood AxeSecondary weaponTier 3 · Physical · Strength · ... [namelen=
 All
 Alt. tables
 Arazo's Artifacts
+Bog Witch
 Close
 Community items
 Consumables

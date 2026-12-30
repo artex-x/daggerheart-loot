@@ -66,7 +66,8 @@ const NAMES = {
     mwt: { n: 109 },
     vh: { n: 15 },
     mt: { n: 28 },
-    gb: { n: 24 }
+    gb: { n: 24 },
+    bw: { n: 25 }
   },
   communities: {
     Highborne: { ru: 'Великородное', n: 10 },
@@ -1763,6 +1764,9 @@ describe('/tables/: a catalog table', () => {
     const gb = await card('/tables/gb');
     assert.equal(meta(gb.body, 'og:title'), 'Grandam&#39;s Bags');
     assert.equal(meta(gb.body, 'og:description'), '24 позиции');
+    const bw = await card('/tables/bog_witch');
+    assert.equal(meta(bw.body, 'og:title'), 'Bog Witch');
+    assert.equal(meta(bw.body, 'og:description'), '25 позиций');
   });
 
   it('labels a filter with no count', async () => {

@@ -28,7 +28,7 @@ RootWebArea "Аккаунт - Генератор лута Daggerheart" [url=/acc
     combobox "Раздел при запуске" [value=Таблицы expanded=false haspopup=menu]
       option "Обычные правила" [selected=false]
       option "Альтернативные таблицы" [selected=false]
-      ... option x16 of 20 same-shape siblings elided
+      ... option x17 of 21 same-shape siblings elided
       option "Таблицы" [selected=true]
       option "Поиск" [selected=false]
       option "Мои предметы" [selected=false]
@@ -80,7 +80,7 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Обычные правилаАльтернативные таблицыВся базаWondrous Environmen... [namelen=329 namehash=57494f3d]
+Обычные правилаАльтернативные таблицыВся базаWondrous Environmen... [namelen=338 namehash=de803316]
 Подключить Discord
 Поиск
 Сетка
@@ -121,7 +121,7 @@ RootWebArea "Account - Daggerheart Loot Generator" [url=/en/account?as=gm2]
     combobox "Section on start" [value=Tables expanded=false haspopup=menu]
       option "Standard rules" [selected=false]
       option "Alternate tables" [selected=false]
-      ... option x16 of 20 same-shape siblings elided
+      ... option x17 of 21 same-shape siblings elided
       option "Tables" [selected=true]
       option "Search" [selected=false]
       option "My items" [selected=false]
@@ -184,7 +184,7 @@ Search
 Sign out
 Sign out everywhere
 Skip to content
-Standard rulesAlternate tablesWhole catalogWondrous Environments... [namelen=319 namehash=7decaa00]
+Standard rulesAlternate tablesWhole catalogWondrous Environments... [namelen=328 namehash=8b95c8da]
 Tables
 Terms of use
 daggerheart.com

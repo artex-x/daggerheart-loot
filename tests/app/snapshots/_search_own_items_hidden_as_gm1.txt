@@ -22,7 +22,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?
   main ""
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
-    StaticText "Поиск сразу по 1723 позициям - добыча, расходники и снаряжение. ..." [namelen=83 namehash=b688fc95]
+    StaticText "Поиск сразу по 1748 позициям - добыча, расходники и снаряжение. ..." [namelen=83 namehash=dc90b87e]
     status ""
     searchbox "Поиск по названию или описанию..." [value=топор]
     button "Все" [pressed=true]
@@ -157,7 +157,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm1]
   main ""
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
-    StaticText "Search all 1723 entries at once - loot, consumables and equipmen..." [namelen=91 namehash=21e22eca]
+    StaticText "Search all 1748 entries at once - loot, consumables and equipmen..." [namelen=91 namehash=f980fc04]
     status ""
     searchbox "Search by name or description..." [value=топор]
     button "All" [pressed=true]

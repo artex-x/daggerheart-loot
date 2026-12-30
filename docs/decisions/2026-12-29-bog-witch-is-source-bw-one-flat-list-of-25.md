@@ -1,0 +1,11 @@
+# 2026-12-29 - Bog Witch is source bw, one flat list of 25
+
+- Task: `bog-witch` (owner, 2026-12-29: the recommended options).
+- Decision: one source `bw`, ids bw1-bw25, one flat list, no sections. The name and the short label are "Bog Witch" in both languages (Latin in Russian); the publisher is Rise Press; the product link is https://heartofdaggers.com/products/bog-witch/. The link is in the help box, both READMEs and llms.txt; the source label names the book in plain text, as for every source (2026-12-09).
+- Decision: rolls 1-20 are the printed numbers of the book's potion table; the five Mire Treasures follow as 21-25 (bw21-bw25). "Mire Treasures" is the task's name for the group: Of these five, the book's section "Mire Treasures" (page 3) holds only Bog Butter and Bog Iron Blade; its other entries (Bog Empress, Bog Zombie, Bogwich) are not shipped. The site says "five more finds from the book".
+- Decision: the card text is the effect only. The potions' appearance lines are flavor and are not shipped. `bw6` and `bw15` keep their numbered d4 lists.
+- Decision: the two weapons (`bw21`, `bw22`, both tier 2) stand in the weapon table too, with printed stats. The Enchanted line of `bw22` is its second stat line and also its card text, because most of the site does not draw a second stat line. The consumables ship no tier.
+- Decision: no rule cards. Ignited, Frozen and Haunted are defined in their potion's text. "Tiny Red Ooze" and "Tiny Green Ooze" ship as printed, with no stat block.
+- Decision: the book's 20 ingredients, Bogwich, the Bog Empress, the Flying Mortar rule and the d12 tables are left out.
+- Decision (default of the task, not confirmed by the owner): the URL id is `bog_witch`. `INDEX_BUDGET` of `catalog-index.csv` rises from 200000 to 210000 bytes, because the 25 rows make it 200078, and `llms.txt` says "under 210 KB". The API version rises to 1.7.0 for the new source id.
+- Rejected: two sections, Potions and Mire Treasures (25 entries need no split); the ingredients and Bogwich as 21 more items (names with no rules); an empty card on `bw22`, as the Wand has (the record page, tables, search, copy and share previews would hide the second stats); the appearance lines as text.

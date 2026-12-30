@@ -1,0 +1,169 @@
+# #/roll/bw
+# route: #/roll/bog_witch
+# why: Bog Witch: one pool of 25, no picker, the button picks 1-25 at random, the first record Chitinous Potion
+
+## ru :: tree
+RootWebArea "Bog Witch - Генератор лута Daggerheart" [url=/roll/bog_witch]
+  link "К содержимому" [url=/roll/bog_witch#main]
+  banner ""
+    link "Лут DAGGERHEART" [url=/roll/std]
+      StaticText "Лут"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=true]
+    button "EN" [pressed=false]
+    link "Войти" [url=/account]
+    navigation "Разделы"
+      link "Бросок" [url=/roll/bog_witch]
+      link "Таблицы" [url=/tables]
+      link "Поиск" [url=/search]
+      link "Списки" [url=/lists]
+  main ""
+    heading "Бросок" [level=1]
+    navigation "Режим броска"
+      link "Обычные правила" [url=/roll/std]
+      link "Альтернативные таблицы" [url=/roll/alt]
+      link "Вся база" [url=/roll/catalog]
+      button "Bog Witch" [haspopup=dialog]
+    button "Открывать при запуске" [pressed=false]
+    button "Об этой книге" [expanded=false]
+    button "Бросить 1-25"
+    StaticText "РЕЗУЛЬТАТ БРОСКА (1-25)"
+    button "На единицу меньше" [disabled=true]
+    textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
+    button "На единицу больше"
+    heading "Бросок 1" [level=2]
+    status ""
+      StaticText "Хитиновое Зелье"
+    button "Открыть карточку: Хитиновое Зелье"
+    StaticText "1"
+    StaticText "РАСХОДНИК"
+    StaticText "BOG WITCH"
+    link "Хитиновое Зелье" [description=Открыть страницу url=/i/bw1]
+    StaticText "Ваша кожа превращается в бугристый экзоскелет. Вы получаете бону..." [namelen=216 namehash=bab4540c]
+    button "В список: Хитиновое Зелье" [expanded=false]
+    button "Поделиться: Хитиновое Зелье"
+    button "Ещё: Хитиновое Зелье" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Страницы сайта"
+      link "Установить как приложение" [url=/pages/install.html]
+      link "Конфиденциальность" [url=/pages/privacy.html]
+      link "Условия использования" [url=/pages/terms.html]
+      link "ИИ-ассистенты" [url=/pages/ai.html]
+      link "API" [url=/pages/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
+  status ""
+
+## ru :: controls
+?Об этой книге
+API
+Bog Witch
+EN
+RU
+daggerheart.com
+Альтернативные таблицы
+Бросить 1-25
+Бросок
+В список: Хитиновое Зелье
+Войти
+Вся база
+Ещё: Хитиновое Зелье
+ИИ-ассистенты
+К содержимому
+Конфиденциальность
+ЛутDaggerheart
+На единицу больше
+На единицу меньше
+Обычные правила
+Открывать при запуске
+Открыть карточку: Хитиновое Зелье
+Поделиться: Хитиновое Зелье
+Поиск
+Результат броска
+Списки
+Таблицы
+Условия использования
+Установить как приложение
+Хитиновое Зелье
+
+## en :: tree
+RootWebArea "Bog Witch - Daggerheart Loot Generator" [url=/en/roll/bog_witch]
+  link "Skip to content" [url=/en/roll/bog_witch#main]
+  banner ""
+    link "Loot DAGGERHEART" [url=/en/roll/std]
+      StaticText "Loot"
+      StaticText "DAGGERHEART"
+    button "RU" [pressed=false]
+    button "EN" [pressed=true]
+    link "Sign in" [url=/en/account]
+    navigation "Sections"
+      link "Roll" [url=/en/roll/bog_witch]
+      link "Tables" [url=/en/tables]
+      link "Search" [url=/en/search]
+      link "Lists" [url=/en/lists]
+  main ""
+    heading "Roll" [level=1]
+    navigation "Roll mode"
+      link "Standard rules" [url=/en/roll/std]
+      link "Alternate tables" [url=/en/roll/alt]
+      link "Whole catalog" [url=/en/roll/catalog]
+      button "Bog Witch" [haspopup=dialog]
+    button "Open on start" [pressed=false]
+    button "About this book" [expanded=false]
+    button "Roll 1-25"
+    StaticText "ROLL RESULT (1-25)"
+    button "One lower" [disabled=true]
+    textbox "Roll result" [value=1 multiline=false readonly=false required=false]
+    button "One higher"
+    heading "Roll 1" [level=2]
+    status ""
+      StaticText "Chitinous Potion"
+    button "Open card: Chitinous Potion"
+    StaticText "1"
+    StaticText "CONSUMABLE"
+    StaticText "BOG WITCH"
+    link "Chitinous Potion" [description=Open page url=/i/en/bw1]
+    StaticText "Your skin forms into a knobby exoskeleton. Gain a bonus to your ..." [namelen=188 namehash=778a4442]
+    button "Add to list: Chitinous Potion" [expanded=false]
+    button "Share: Chitinous Potion"
+    button "More: Chitinous Potion" [expanded=false haspopup=menu]
+  contentinfo ""
+    navigation "Site pages"
+      link "Install as an app" [url=/pages/en/install.html]
+      link "Privacy" [url=/pages/en/privacy.html]
+      link "Terms of use" [url=/pages/en/terms.html]
+      link "AI assistants" [url=/pages/en/ai.html]
+      link "API" [url=/pages/en/developers.html]
+    DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
+  status ""
+
+## en :: controls
+?About this book
+AI assistants
+API
+Add to list: Chitinous Potion
+Alternate tables
+Bog Witch
+Chitinous Potion
+EN
+Install as an app
+Lists
+LootDaggerheart
+More: Chitinous Potion
+One higher
+One lower
+Open card: Chitinous Potion
+Open on start
+Privacy
+RU
+Roll
+Roll 1-25
+Roll result
+Search
+Share: Chitinous Potion
+Sign in
+Skip to content
+Standard rules
+Tables
+Terms of use
+Whole catalog
+daggerheart.com

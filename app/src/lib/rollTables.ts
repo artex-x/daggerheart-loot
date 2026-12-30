@@ -19,7 +19,7 @@ import {
 import type { Part } from './sections.js';
 import type { Lang, Record_, Section } from './types.js';
 
-/** The seventeen sections that roll. */
+/** The eighteen sections that roll. */
 export type RollSection = Extract<Section, `roll/${string}`>;
 
 /** How a roll section rolls: `std` (Nd12 over two books), `alt` (two dice over a rarity),
@@ -44,7 +44,8 @@ export const ROLL_MODES: Record<RollSection, RollMode> = {
   'roll/fa': 'table',
   'roll/ff': 'part',
   'roll/mt': 'table',
-  'roll/gb': 'table'
+  'roll/gb': 'table',
+  'roll/bw': 'table'
 };
 
 /* The sections that roll a single number over a whole table. Vault of Ages,
@@ -62,7 +63,8 @@ export const ROLL_TABLE: Partial<Record<Section, { table: string }>> = {
   'roll/vh': { table: 'vh' },
   'roll/fa': { table: 'fa' },
   'roll/mt': { table: 'mt' },
-  'roll/gb': { table: 'gb' }
+  'roll/gb': { table: 'gb' },
+  'roll/bw': { table: 'bw' }
 };
 
 export interface PickerRoll {

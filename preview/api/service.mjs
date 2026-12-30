@@ -209,6 +209,13 @@ function statlineOfRow(row) {
   return statlineOf({ eq });
 }
 
+/** Returns the facet value of a table row for a filter group, a missing one as ''. An equipment
+ *  row's tier facet is its own `tier` (`facetsFor` in tools/api-data.mjs). */
+export function facetOfRow(row, group) {
+  if (group === 'tier' && has(row, 'd')) return String(row.tier);
+  return row.f?.[group] ?? '';
+}
+
 const STATLINES = new WeakMap();
 
 /** Returns a table row as the answer holds it: without the build-time facet values `f` and
@@ -499,7 +506,7 @@ export function createService({
     const groups = filter === undefined ? [] : groupsFor(table);
     if (groups.length) {
       const state = decodeFilter(filter, groups);
-      rows = rows.filter((r) => passes(state, groups, (g) => r.f?.[g] ?? ''));
+      rows = rows.filter((r) => passes(state, groups, (g) => facetOfRow(r, g)));
     }
     /* `f` is the build's facet values for the filter and `d` its stat parts; neither reaches
        an answer. */

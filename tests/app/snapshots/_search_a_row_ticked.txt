@@ -21,7 +21,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
   main ""
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
-    StaticText "Поиск сразу по 1723 позициям - добыча, расходники и снаряжение."
+    StaticText "Поиск сразу по 1748 позициям - добыча, расходники и снаряжение."
     status ""
     searchbox "Поиск по названию или описанию..." [value=меч]
     button "Все" [pressed=true]
@@ -33,8 +33,8 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
     checkbox "Меч Призрачного Касания" [checked=false]
     button "№ 105 Меч Призрачного Касания ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ THE DRA..." [namelen=284 namehash=0429d5e8]
     checkbox "Меч Адского Пламени" [checked=false]
-    ... button x154 of 158 same-shape siblings elided
-    ... checkbox x153 of 157 same-shape siblings elided
+    ... button x157 of 161 same-shape siblings elided
+    ... checkbox x156 of 160 same-shape siblings elided
     checkbox "Божественный Пластинчатый Доспех" [checked=false]
     button "Божественный Пластинчатый Доспех БРОНЯ УНИКАЛЬНОЕ HOPE & FEAR Ра..." [namelen=155 namehash=7bbcaef6]
     checkbox "Латы Ужаса" [checked=false]
@@ -96,6 +96,7 @@ daggerheart.com
 Доспех из Гробового Дерева
 Доспех из Гробового ДереваБроняТёмное сердце АндалурииРанг 1 · П... [namelen=172 namehash=805186ca]
 Дочь Зелени
+Зелье Мазохизма
 Зелье Судного Дня
 ИИ-ассистенты
 Инфузия Мудрости
@@ -173,6 +174,7 @@ daggerheart.com
 Мистическая Смола
 Монета Палача
 Наручи Солнца и Луны
+Настой Охотника за Снами
 Нектар Обетного Цветка
 Неугомонное Возмездие
 Нож Единорога
@@ -284,6 +286,7 @@ daggerheart.com
 Фроствирд (Возвышенный)
 Фроствирд (Пробуждённый)
 Харроклив
+Хитиновое Зелье
 Часы Хранителя Времени
 Чаша Обета
 Шлем Белого Когтя
@@ -334,6 +337,7 @@ daggerheart.com
 № 1Расплавленный КлинокОсновное оружиеУникальноеMighty Treasures... [namelen=815 namehash=1ed56fd6]
 № 1Узы ДушиПредметАртефактVault of AgesСтоимость Призыва: 3Выбер... [namelen=831 namehash=3f2ad4c7]
 № 1Фляга БодростиРасходникFormidable FlasksКогда вы получаете эт... [namelen=436 namehash=de252888]
+№ 1Хитиновое ЗельеРасходникBog WitchВаша кожа превращается в буг... [namelen=252 namehash=c1070d05]
 № 1Эфирная ВинтовкаОсновное оружиеУникальноеDread GM ToolboxРанг... [namelen=314 namehash=c2b7dabe]
 № 20Бутыль с ДухомРасходникHope & FearКогда вы отмечаете последн... [namelen=198 namehash=f3df2aae]
 № 20Масло Зелёной СлизиРасходникDread GM ToolboxПокрывает предме... [namelen=303 namehash=df4d63de]
@@ -350,6 +354,7 @@ daggerheart.com
 № 27Посох Чёрной ДырыОсновное оружиеУникальноеVault of AgesРанг ... [namelen=668 namehash=8906634e]
 № 29Успокаивающий КулонПредметКогда вы должны отметить последний... [namelen=129 namehash=efbb6373]
 № 2Клинок ЖивущихОсновное оружиеУникальноеDread GM ToolboxРанг 3... [namelen=229 namehash=283db90b]
+№ 2Настой Охотника за СнамиРасходникBog WitchВы теряете сознание... [namelen=286 namehash=fdd39298]
 № 2Проклятая ГоловаПредметVault of AgesСтоимость Призыва: 2Один ... [namelen=363 namehash=e75fa1d4]
 № 2Стекло Разбитой СудьбыПредметПроклятый предметVault of AgesСу... [namelen=735 namehash=42d63f4e]
 № 31Брошь Лебединой ПесниПредметFitzgibbon's Antiques & Oddities... [namelen=171 namehash=c3332f4f]
@@ -394,6 +399,7 @@ daggerheart.com
 № 84Топор Чёрной ПорчиОсновное оружиеУникальноеThe Dragon's Vaul... [namelen=474 namehash=d01d1d3f]
 № 85КровоглотОсновное оружиеУникальноеThe Dragon's VaultРанг 2 ·... [namelen=376 namehash=60c89be3]
 № 89Меч Хрустального ДухаОсновное оружиеУникальноеThe Dragon's V... [namelen=284 namehash=94af0ae1]
+№ 8Зелье МазохизмаРасходникBog WitchДо конца сцены каждый раз, к... [namelen=119 namehash=f45bd1c7]
 № 94Сумеречное КрылоОсновное оружиеУникальноеThe Dragon's VaultР... [namelen=258 namehash=a6f2e8a9]
 № 95Стихийный Длинный ЛукОсновное оружиеУникальноеThe Dragon's V... [namelen=507 namehash=9cfee318]
 № 9Доспех ВладычестваБроняУникальноеMighty TreasuresРанг 2 · Пор... [namelen=607 namehash=5fc23a37]
@@ -421,7 +427,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
   main ""
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
-    StaticText "Search all 1723 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=e407ab6b]
+    StaticText "Search all 1748 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=fba86e9c]
     status ""
     searchbox "Search by name or description..." [value=меч]
     button "All" [pressed=true]
@@ -433,8 +439,8 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
     checkbox "Ghost Touch Sword" [checked=false]
     button "No. 105 Ghost Touch Sword PRIMARY WEAPON UNIQUE THE DRAGON'S VAU..." [namelen=240 namehash=468f2bf9]
     checkbox "Hellfire Sword" [checked=false]
-    ... button x154 of 158 same-shape siblings elided
-    ... checkbox x153 of 157 same-shape siblings elided
+    ... button x157 of 161 same-shape siblings elided
+    ... checkbox x156 of 160 same-shape siblings elided
     checkbox "Godbound Laminar" [checked=false]
     button "Godbound Laminar ARMOR UNIQUE HOPE & FEAR Tier 4 · Thresholds 13..." [namelen=127 namehash=9ea4610b]
     checkbox "Circle-Forged Dreadplate" [checked=false]
@@ -516,6 +522,7 @@ Casting SwordPrimary weaponUniqueTier 2 · Magic · Strength · Mel... [namelen=
 Chalice of Commitment
 Charger's Carapace
 Charm of Vacitos
+Chitinous Potion
 Circle-Forged Dreadplate
 Circle-Forged DreadplateArmorUniqueHope & FearTier 4 · Threshold... [namelen=224 namehash=c083c4a4]
 Clear selection
@@ -535,6 +542,7 @@ Devil-Finger Charm
 Dirk of the Dead
 Dominion Armor
 Doomsday Potion
+Dreamstalker's Draft
 Dual-Ended Sword
 Dual-Ended SwordPrimary weaponUniqueTier 4 · Physical · Agility ... [namelen=190 namehash=223578d5]
 Dusk Wing
@@ -626,6 +634,7 @@ Little Forest Spirit
 Longsword
 LongswordPrimary weaponTier 1 · Physical · Agility · Melee · d10... [namelen=83 namehash=86d04352]
 LootDaggerheart
+Masochism Potion
 Mercurial Familiar
 Mistletoe
 Molten Blade
@@ -666,6 +675,7 @@ No. 19Cosmically Horrible SweaterItemGrandam's BagsDreadful Patt... [namelen=308
 No. 19Poison StingPrimary weaponUniqueMighty TreasuresTier 3 · P... [namelen=516 namehash=469b13ae]
 No. 1Aether RiflePrimary weaponUniqueDread GM ToolboxTier 3 · Ma... [namelen=285 namehash=7f038249]
 No. 1Anima ColligationemItemArtifactVault of AgesRecall Cost: 3C... [namelen=809 namehash=4c4e1e08]
+No. 1Chitinous PotionConsumableBog WitchYour skin forms into a k... [namelen=228 namehash=83302d87]
 No. 1Flask of VigorConsumableFormidable FlasksWhen you get this ... [namelen=389 namehash=bae37235]
 No. 1MistletoePrimary weaponUniqueGrandam's BagsTier 1 · Magic ·... [namelen=298 namehash=c5f61d39]
 No. 1Molten BladePrimary weaponUniqueMighty TreasuresTier 4 · Ma... [namelen=752 namehash=fa94f254]
@@ -685,6 +695,7 @@ No. 27Black Hole StaffPrimary weaponUniqueVault of AgesTier 4 · ... [namelen=60
 No. 29Calming PendantItemWhen you would mark your last Stress, r... [namelen=116 namehash=0ad32303]
 No. 2Blade of the LivingPrimary weaponUniqueDread GM ToolboxTier... [namelen=238 namehash=dfce0e68]
 No. 2Cursed HeadItemVault of AgesRecall Cost: 2Once per long res... [namelen=297 namehash=ebbc58d3]
+No. 2Dreamstalker's DraftConsumableBog WitchYou fall unconscious... [namelen=283 namehash=890b2fd8]
 No. 2Glass of Shattered FateItemCursed objectVault of AgesA crea... [namelen=697 namehash=f9eaaed7]
 No. 31Swan Song BroochItemFitzgibbon's Antiques & OdditiesWhen y... [namelen=156 namehash=be5849dd]
 No. 32Doomsday PotionConsumableWondrous EnvironmentsRoll a d12 f... [namelen=439 namehash=f1db9fc1]
@@ -728,6 +739,7 @@ No. 7Shield of RepulsionSecondary weaponUniqueVault of AgesTier ... [namelen=364
 No. 84Black Corruption AxePrimary weaponUniqueThe Dragon's Vault... [namelen=460 namehash=18ffe1d4]
 No. 85BloodgorgerPrimary weaponUniqueThe Dragon's VaultTier 2 · ... [namelen=368 namehash=abee486b]
 No. 89Crystal Spirit SwordPrimary weaponUniqueThe Dragon's Vault... [namelen=261 namehash=ec43f609]
+No. 8Masochism PotionConsumableBog WitchUntil the end of the sce... [namelen=125 namehash=efa5db69]
 No. 94Dusk WingPrimary weaponUniqueThe Dragon's VaultTier 2 · Ph... [namelen=240 namehash=49bdeb61]
 No. 95Elemental LongbowPrimary weaponUniqueThe Dragon's VaultTie... [namelen=433 namehash=433e49ab]
 No. 9Dominion ArmorArmorUniqueMighty TreasuresTier 2 · Threshold... [namelen=546 namehash=9e7958ef]

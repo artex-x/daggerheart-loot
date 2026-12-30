@@ -607,11 +607,11 @@ describe('the Display section', () => {
     expect(d.queryByRole('checkbox')).toBeNull();
     const select = d.getByLabelText<HTMLSelectElement>('Раздел при запуске');
     expect(select.value).toBe('#/roll/std');
-    expect([...select.options].map((o) => o.textContent)).toHaveLength(21);
+    expect([...select.options].map((o) => o.textContent)).toHaveLength(22);
     expect(select.options[2]).toHaveTextContent('Вся база');
     expect(select.options[2]).toHaveValue('#/roll/catalog');
-    expect(select.options[20]).toHaveTextContent('Мои предметы');
-    expect(select.options[20]).toHaveValue('#/homebrew');
+    expect(select.options[21]).toHaveTextContent('Мои предметы');
+    expect(select.options[21]).toHaveValue('#/homebrew');
     await expectNoA11yViolations(container);
 
     await userEvent.selectOptions(select, 'Поиск');

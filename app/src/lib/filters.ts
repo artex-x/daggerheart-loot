@@ -49,6 +49,7 @@ const PLAIN_GROUPS: Partial<Record<TableId, readonly string[]>> = {
   ff: ['family'],
   mt: ['kind'],
   gb: ['kind'],
+  bw: ['kind'],
   voa: ['kind', 'tier'],
   other_frames: ['kind', 'frame'],
   community: ['comm'],

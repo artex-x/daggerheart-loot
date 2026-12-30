@@ -2679,8 +2679,8 @@ gates three gzip sizes of `dist/`:
 
 | Size | Unconfigured limit | Configured limit | Ceiling |
 |---|---|---|---|
-| first load: the `.js` and `.css` that `dist/index.html` names | 205 kB | 209 kB | 250 kB |
-| total: every `.js` and `.css` but `data.js` | 308 kB | 369 kB | 350 kB, configured 370 kB |
+| first load: the `.js` and `.css` that `dist/index.html` names | 205 kB | 210 kB | 250 kB |
+| total: every `.js` and `.css` but `data.js` | 309 kB | 369 kB | 350 kB, configured 370 kB |
 | `data.js` | 300 kB | 300 kB | 350 kB |
 
 The configured build carries the account client chunk. A batch that passes a
@@ -3913,7 +3913,7 @@ re-litigates them:
 
 ### Source kits of the newer supplements
 
-A refresh of the `ph`, `lr`, `vh`, `fa`, `ff`, `mt` or `gb` text or art starts from the owner's kits,
+A refresh of the `ph`, `lr`, `vh`, `fa`, `ff`, `mt`, `gb` or `bw` text or art starts from the owner's kits,
 which stay outside the repository (never commit a PDF or a PNG). Text
 extraction: `pdftotext` from `C:\tools\poppler\poppler-26.02.0\Library\bin`.
 
@@ -3926,6 +3926,7 @@ extraction: `pdftotext` from `C:\tools\poppler\poppler-26.02.0\Library\bin`.
 | `ff` | `C:\Users\Ignat\Downloads\Formidable Flasks` | `Formidable-Flasks.pdf` (the one-page d6 x d6 table) and `Formidable-Flasks-and-how-to-brew-them.pdf` (Honey Roll), the 36 flasks, the brewing rules and the d12 side effects; `images/` holds 42 PNGs, `final-art-registry.json`, `records-draft.json`, `card-text-audit.md` |
 | `mt` | `C:\Users\Ignat\Downloads\Mighty Treasures` | `Mighty_Treasures_Volume_1.pdf` and `Mighty-Treasures-Volume-2.pdf` (Jakob Brunner), one card per item; `images/` holds 28 PNGs (`<Name> v<N>.png`; Phoenix Staff, Evertouch Ring and Ring of Inventions are v2, Traveler's Flask is v3 and is mapped to `mt28` by id, as `voa4_t1e` and `aa57` share its name), `final-art-registry.json`, `records-draft.json`, `card-text-audit.md` |
 | `gb` | `C:\Users\Ignat\Downloads\Grandam's Bags` | the revised book PDF is `C:\Users\Ignat\Downloads\Grandams-Bags-of-Magic-Mischief-and-Merriment-1.pdf` (Faidwen Homebrewery, 16 pages), a d24 table of short summaries, then one full card per item (the card wins); `images/` holds 24 PNGs (`<Name> v1.png`), `final-art-registry.json`, `records-draft.json` (English), `card-text-audit.md` |
+| `bw` | `C:\Users\Ignat\Downloads\Bog Witch` | `Bog Witch Pages.pdf` (Rise Press; the whole book is in `C:\Users\Ignat\Downloads\Bog-Witch.zip`), the d20 potion table on printed pages 22-23, the other five finds in the environment, flora and Witch entries (the section "Mire Treasures" names two of them); `images/` holds 25 PNGs (`<Name> v<N>.png`; Mirror Potion and Cranky Coconut are v2), `final-art-registry.json`, `records-draft.json` (English), `card-text-audit.md` |
 
 Source quirks that a text refresh meets again:
 
@@ -4364,11 +4365,15 @@ push of `main`, with no bypass (set 2026-12-16).
   A whole statline in the files would take `eq_weapon` part 3 to 230119 B at 3x, past its
   131072 B budget; the build's stat parts `d` took it to 128296 B (2 % headroom). A weapon
   whose facets hold its damage type (`cls`) and burden now keeps only its damage in `d`
-  (140 of 145 rows of part 3), so part 3 is 41544 B today and 124960 B at 3x (6112 B, 4.7 %
+  (140 of 145 rows of part 3), so part 3 was 41544 B and 124960 B at 3x (6112 B, 4.7 %
   headroom, about 287 B a row; part 2 122924 B). A source that adds about 7 tier-3 weapons
   (21 rows at 3x) can still pass it: the lever is then a split of the part file (a public shape change of `apidata/`),
-  and the budget failure text names it. The cold read of `eq_weapon?part=3` (145 rows,
-  the largest part), same method: before the statline (`f8bb4808`) 1.18-1.35 ms today and
+  and the budget failure text names it. On 2026-12-29 two tier-2 weapons took part 2 (154
+  rows) to 131899 B at 3x, so an equipment row's `f` leaves out `tier`, which the row holds
+  itself (`facetOfRow` in `preview/api/service.mjs`): 43845 B became 42151 B today and
+  126817 B at 3x (4255 B, 3.2 % headroom, about 4 more weapons of one tier). Part 2 is the largest part since 2026-12-29; the part 3
+  figures here are older. The cold read of `eq_weapon?part=3` (145 rows,
+  the largest part then), same method: before the statline (`f8bb4808`) 1.18-1.35 ms today and
   2.22-2.68 ms at 3x; with it 2.62-2.71 ms today and 4.71-5.46 ms at 3x, warm 1.17-1.33
   and 2.94-3.82 ms. At 3x that is under 10 ms Node service CPU, but the production model
   of the readings below (a cold floor of about 4.4 ms plus 1.7 times the Node CPU) gives
@@ -4409,7 +4414,7 @@ push of `main`, with no bypass (set 2026-12-16).
   1. `GET /api/v1/records-by-id` with 10 ids in 10 chunks, cold and burst p50; compare
      with 41.5 ms cold and 24.7 ms p50 for 20 ids at `f8bb4808`. Taken: 7.9 ms cold,
      15.6 ms burst p50 (upper bound).
-  2. `GET /api/v1/tables/eq_weapon?part=3`, the largest part (the statline), cold and
+  2. `GET /api/v1/tables/eq_weapon?part=3`, then the largest part (the statline), cold and
      burst p50. Taken: 12.7 ms cold (not fully cold), burst p50 3.0 ms; not measured: a
      burst with row-returning requests only (3 of 10 carried rows) and a fully cold read.
   3. `GET /api/v1/records?q=<two Russian words>&match=word` and `q=pet&match=word`, cold

@@ -25,7 +25,7 @@ is always complete.
 ## Product Purpose
 
 The product turns the published Daggerheart loot tables into a tool for play. A
-person rolls on any table, browses a table in full, searches all 1723 records,
+person rolls on any table, browses a table in full, searches all 1748 records,
 collects records into a list, hands that list to the players as one link, or
 prints the list as cards. Success has two parts. The GM gets a result without
 leaving the session. The players read and keep what they received.
@@ -39,7 +39,7 @@ keeps them in the one backend, and a share link (`/s/<token>`) opens a list for
 the players without an account and without tracking. The product carries every
 published source at once - Core Rulebook, Hope and Fear, Wondrous Environments,
 Dread GM Toolbox, Vault of Ages, The Dragon's Vault, Arazo's Artifacts, Many
-Worlds Tavern, Pistolheart, The Last Round Table, Escape the Veiled Halls, Fitzgibbon's Antiques & Oddities, Formidable Flasks, Mighty Treasures, Grandam's Bags, Community Magic Items, the alternate tables and the campaign
+Worlds Tavern, Pistolheart, The Last Round Table, Escape the Veiled Halls, Fitzgibbon's Antiques & Oddities, Formidable Flasks, Mighty Treasures, Grandam's Bags, Bog Witch, Community Magic Items, the alternate tables and the campaign
 frames - in Russian and in English. Complete bilingual coverage plus a list
 that the players open from one link is the combination a neighboring
 generator cannot copy cheaply.
@@ -60,15 +60,15 @@ The app is served over HTTP only; running from `file://` was retired on
 
 **Confirmed capabilities**
 
-- Seventeen roll modes: Core rules, alternate tables, the whole catalog, Wondrous Environments, Dread
+- Eighteen roll modes: Core rules, alternate tables, the whole catalog, Wondrous Environments, Dread
   GM Toolbox, Vault of Ages, The Dragon's Vault, Arazo's Artifacts, Community
   items, Many Worlds Tavern, Pistolheart, The Last Round Table, Escape the
-  Veiled Halls, Fitzgibbon's Antiques & Oddities, Formidable Flasks, Mighty Treasures and Grandam's Bags. Other is two browsable tables, not
+  Veiled Halls, Fitzgibbon's Antiques & Oddities, Formidable Flasks, Mighty Treasures, Grandam's Bags and Bog Witch. Other is two browsable tables, not
   a roll mode.
-- 25 catalog tables with per-table search, a list and grid switch, addressable
+- 26 catalog tables with per-table search, a list and grid switch, addressable
   sections, copy-link buttons and a filter panel driven from the address, and a
-  twenty-sixth for a signed-in GM's own items.
-- One search across all 1723 records, over names, descriptions and stat lines, in
+  twenty-seventh for a signed-in GM's own items.
+- One search across all 1748 records, over names, descriptions and stat lines, in
   both languages at once.
 - Lists: create, rename, reorder, remove with undo, share as a link, copy as
   text, print as cards.
@@ -108,8 +108,8 @@ The app is served over HTTP only; running from `file://` was retired on
 
 ## Evidence on Hand
 
-- 1723 records, each with a name, a description, a stat line where it has one,
-  and an illustration. 924 items and consumables, 799 pieces of equipment
+- 1748 records, each with a name, a description, a stat line where it has one,
+  and an illustration. 947 items and consumables, 801 pieces of equipment
   (weapons, secondary weapons and armor).
 - Published machine-readable artifacts: `catalog-index.csv`, `catalog.csv`,
   `data.json`, `llms.txt`, `schema/import-v1.json`.

@@ -248,3 +248,11 @@ the task that owes them".
   catalog text only.
 - **Why deferred**: fixture text; a change moves goldens and the README screens.
 - **How to verify the fix**: the seed holds no «раз за ... отдых».
+
+### D166 - a supplement table passes the First-Screen Rule by 1 px at 1000x720 in Russian
+
+- **Where**: the head of each supplement table (`#/t/<table>`), 1000x720, RU.
+- **What**: the first table control is at 289 px; the rule allows 288 px (measured 2026-12-29 on
+  Bog Witch, Grandam's Bags and Mighty Treasures).
+- **Why deferred**: the head is shared by all supplement tables; `ux-review` B3 redraws it.
+- **How to verify the fix**: the first control of a supplement table is at 288 px or less.

@@ -1,7 +1,7 @@
 /* The interface dictionary.
  *
  * docs/specs/I18N.md keeps this separate from record text on purpose: this is
- * small, typed and reviewed, while record text is 1723 pairs maintained with
+ * small, typed and reviewed, while record text is 1748 pairs maintained with
  * the data. Only interface strings belong here.
  *
  * Parity is a compile error rather than a test. `Dict` is derived from the
@@ -38,7 +38,7 @@ const ru = {
   /* The header's wordmark. It follows the language in the header only; the tab
      title, the manifest and the static pages keep their own names. */
   brandWord: 'Лут',
-  /* The first job of the header: a group of seventeen roll pages with no heading of its own. */
+  /* The first job of the header: a group of eighteen roll pages with no heading of its own. */
   jobRoll: 'Бросок',
 
   /* The sections, in `SECTIONS` order. */
@@ -56,6 +56,7 @@ const ru = {
   ff: 'Formidable Flasks',
   mt: 'Mighty Treasures',
   gb: "Grandam's Bags",
+  bw: 'Bog Witch',
   tables: 'Таблицы',
   search: 'Поиск',
 
@@ -92,6 +93,7 @@ const ru = {
   srcFf: 'Formidable Flasks',
   srcMt: 'Mighty Treasures',
   srcGb: "Grandam's Bags",
+  srcBw: 'Bog Witch',
   /* Matches `frameF`/`subFrames` below - one word for the concept in
      Russian, verified against ru.daggerheart.su/frame ("Сеттинги" is both
      that page's own title and its term for one entry on it). */
@@ -127,7 +129,7 @@ const ru = {
   /* The footer's text before `LICENSE_NOTICE`: the sources, the credit of the Russian text and
      the not-affiliated line. tests/derived.js pins the last two in each of their copies. */
   footBefore:
-    "Данные: Daggerheart Core Set, Hope & Fear, Wondrous Environments, Dread GM Toolbox, Vault of Ages, The Dragon's Vault, The Guide to Arazo's Artifacts, Many Worlds Tavern: Sporopolis, Wagerwood, Warrin' Warrens, Godsvale, Hornet Hold, The Drome, Pistolheart Volumes 1-3, The Last Round Table, Escape the Veiled Halls, Fitzgibbon's Antiques & Oddities Volumes 1-2, Formidable Flasks, Formidable Flasks and How to Brew Them, Mighty Treasures Volumes 1-2, Grandam's Bags of Magic, Mischief and Merriment, Community Magic Items, Alternate Loot & Consumable Tables. Русский текст указан по источникам; лицензия на него не заявляется: daggerheart.su для Core и для карточек правил, которые там есть, любительский перевод для Hope & Fear и сеттингов кампаний, таблица сообщества для снаряжения Hope & Fear, любительский перевод этого проекта для остальных источников. Проект неофициальный: он не связан с Darrington Press и Critical Role и не одобрен ими.",
+    "Данные: Daggerheart Core Set, Hope & Fear, Wondrous Environments, Dread GM Toolbox, Vault of Ages, The Dragon's Vault, The Guide to Arazo's Artifacts, Many Worlds Tavern: Sporopolis, Wagerwood, Warrin' Warrens, Godsvale, Hornet Hold, The Drome, Pistolheart Volumes 1-3, The Last Round Table, Escape the Veiled Halls, Fitzgibbon's Antiques & Oddities Volumes 1-2, Formidable Flasks, Formidable Flasks and How to Brew Them, Mighty Treasures Volumes 1-2, Grandam's Bags of Magic, Mischief and Merriment, Bog Witch, Community Magic Items, Alternate Loot & Consumable Tables. Русский текст указан по источникам; лицензия на него не заявляется: daggerheart.su для Core и для карточек правил, которые там есть, любительский перевод для Hope & Fear и сеттингов кампаний, таблица сообщества для снаряжения Hope & Fear, любительский перевод этого проекта для остальных источников. Проект неофициальный: он не связан с Darrington Press и Critical Role и не одобрен ими.",
   /* The folded notice's one visible line; the full text above sits under it. */
   footSummary: 'Daggerheart © Darrington Press - DPCGL - Источники и лицензия',
   /* The footer's nav row: the site's static pages (pages/<id>.html). */
@@ -291,7 +293,7 @@ const ru = {
 
   /* "по всем N позициям" needs "всем" to agree with the numeral, so the
      sentence leaves it out and reads for any count. */
-  subSearch: 'Поиск сразу по 1723 позициям - добыча, расходники и снаряжение.',
+  subSearch: 'Поиск сразу по 1748 позициям - добыча, расходники и снаряжение.',
   subSearchOwn: 'И %n ваш предмет.|И %n ваших предмета.|И %n ваших предметов.',
 
   searchPh: 'Поиск по названию или описанию...',
@@ -1318,6 +1320,7 @@ const en: Dict = {
   ff: 'Formidable Flasks',
   mt: 'Mighty Treasures',
   gb: "Grandam's Bags",
+  bw: 'Bog Witch',
   tables: 'Tables',
   search: 'Search',
 
@@ -1349,6 +1352,7 @@ const en: Dict = {
   srcFf: 'Formidable Flasks',
   srcMt: 'Mighty Treasures',
   srcGb: "Grandam's Bags",
+  srcBw: 'Bog Witch',
   srcFrame: 'Frame',
   srcComm: 'Community items',
   copyLink: 'Copy link',
@@ -1371,7 +1375,7 @@ const en: Dict = {
   stepUp: 'One higher',
 
   footBefore:
-    "Data: Daggerheart Core Set, Hope & Fear, Wondrous Environments, Dread GM Toolbox, Vault of Ages, The Dragon's Vault, The Guide to Arazo's Artifacts, Many Worlds Tavern: Sporopolis, Wagerwood, Warrin' Warrens, Godsvale, Hornet Hold, The Drome, Pistolheart Volumes 1-3, The Last Round Table, Escape the Veiled Halls, Fitzgibbon's Antiques & Oddities Volumes 1-2, Formidable Flasks, Formidable Flasks and How to Brew Them, Mighty Treasures Volumes 1-2, Grandam's Bags of Magic, Mischief and Merriment, Community Magic Items, Alternate Loot & Consumable Tables. The Russian text is credited by source and carries no license claim: daggerheart.su for Core and for the rulebook cards it prints, a fan translation for Hope & Fear and the campaign frames, a community sheet for the Hope & Fear equipment, and this project's own fan translation for every other source. This project is unofficial and is neither affiliated with nor endorsed by Darrington Press or Critical Role.",
+    "Data: Daggerheart Core Set, Hope & Fear, Wondrous Environments, Dread GM Toolbox, Vault of Ages, The Dragon's Vault, The Guide to Arazo's Artifacts, Many Worlds Tavern: Sporopolis, Wagerwood, Warrin' Warrens, Godsvale, Hornet Hold, The Drome, Pistolheart Volumes 1-3, The Last Round Table, Escape the Veiled Halls, Fitzgibbon's Antiques & Oddities Volumes 1-2, Formidable Flasks, Formidable Flasks and How to Brew Them, Mighty Treasures Volumes 1-2, Grandam's Bags of Magic, Mischief and Merriment, Bog Witch, Community Magic Items, Alternate Loot & Consumable Tables. The Russian text is credited by source and carries no license claim: daggerheart.su for Core and for the rulebook cards it prints, a fan translation for Hope & Fear and the campaign frames, a community sheet for the Hope & Fear equipment, and this project's own fan translation for every other source. This project is unofficial and is neither affiliated with nor endorsed by Darrington Press or Critical Role.",
   footSummary: 'Daggerheart © Darrington Press - DPCGL - Sources and license',
   footNavLabel: 'Site pages',
   installLink: 'Install as an app',
@@ -1497,7 +1501,7 @@ const en: Dict = {
   subSecondary: 'Secondary',
   subArmor: 'Armor',
 
-  subSearch: 'Search all 1723 entries at once - loot, consumables and equipment.',
+  subSearch: 'Search all 1748 entries at once - loot, consumables and equipment.',
   subSearchOwn: 'And %n item of your own.|And %n items of your own.',
 
   searchPh: 'Search by name or description...',
@@ -2449,6 +2453,7 @@ export const SECTION_LABEL: Record<Section, keyof Dict> = {
   'roll/ff': 'ff',
   'roll/mt': 'mt',
   'roll/gb': 'gb',
+  'roll/bw': 'bw',
   tables: 'tables',
   lists: 'menuLists',
   search: 'search'

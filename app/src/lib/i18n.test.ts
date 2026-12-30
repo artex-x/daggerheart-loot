@@ -227,7 +227,7 @@ describe('the interface words', () => {
         expect(sectionLabel(s, t)).toBe(t[key]);
       }
     }
-    expect(Object.keys(SECTION_LABEL)).toHaveLength(20);
+    expect(Object.keys(SECTION_LABEL)).toHaveLength(21);
     expect(sectionLabel('lists', dict('ru'))).toBe('Списки');
     expect(sectionLabel('lists', dict('en'))).toBe('Lists');
     expect(sectionLabel('roll/alt', dict('ru'))).toBe('Альтернативные таблицы');
@@ -666,6 +666,7 @@ describe('the preview card quotes the app', () => {
     expect(share.PATH_TEXT[lang]['ff']).toBe(t.ff);
     expect(share.PATH_TEXT[lang]['mt']).toBe(t.mt);
     expect(share.PATH_TEXT[lang]['gb']).toBe(t.gb);
+    expect(share.PATH_TEXT[lang]['bw']).toBe(t.bw);
     expect(share.PATH_TEXT[lang]['wondrous']).toBe(t.pageWondrous);
     expect(share.PATH_TEXT[lang]['dread']).toBe(t.pageDread);
     expect(share.PATH_TEXT[lang]['dv']).toBe(t.pageDv);
@@ -819,7 +820,7 @@ describe('the preview card quotes the app', () => {
       else if (EQ_TABLE[t]) want[t] = equipOfKind(index, EQ_TABLE[t]).length;
       else want[t] = index.rows.get(t)?.length ?? -1;
     }
-    expect(Object.keys(want)).toHaveLength(25);
+    expect(Object.keys(want)).toHaveLength(26);
     expect(Object.fromEntries(Object.entries(names.tables).map(([k, v]) => [k, v.n]))).toEqual(
       want
     );

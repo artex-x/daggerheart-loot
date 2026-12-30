@@ -113,7 +113,7 @@ export function rarityKey(r: string): keyof Dict {
 /**
  * The name a source *key* takes, off `srcName` in app.js - not a record's own
  * source, which `srcLabel` below already names. The equipment facet's `src`
- * row picks a value out of `EQ_SRC` (the fifteen books plus the four frames), a
+ * row picks a value out of `EQ_SRC` (the sixteen books plus the four frames), a
  * share link's adds `community`, and each needs a name for the key alone, with
  * no record behind it.
  */
@@ -135,9 +135,10 @@ export function srcName(key: string, lang: Lang): string {
     ff: t.srcFf,
     mt: t.srcMt,
     gb: t.srcGb,
+    bw: t.srcBw,
     community: t.srcComm
   };
-  /* Anything not one of the fifteen books above or `community` is assumed to be
+  /* Anything not one of the sixteen books above or `community` is assumed to be
      a frame id - the same assumption `EQ_SRC` bakes into the facet's own value list. */
   return named[key] ?? frameName(key as FrameId, lang);
 }
@@ -186,6 +187,7 @@ export function srcLabel(it: Record_, lang: Lang): string {
     case 'ff':
     case 'mt':
     case 'gb':
+    case 'bw':
       return srcName(it.src, lang);
     case 'frame':
       /* `it.frame` is checked, and returned on, above - reachable here only
@@ -216,7 +218,7 @@ const EQ_TABLE_OF = {
  * Which table a record is printed in, off `tableIdOf` in app.js.
  *
  * Starting inventory, Vault of Ages, Arazo's Artifacts, Many Worlds Tavern, Pistolheart, The Last
- * Round Table, Mighty Treasures, Grandam's Bags and campaign frames are checked before equipment on purpose:
+ * Round Table, Mighty Treasures, Grandam's Bags, Bog Witch and campaign frames are checked before equipment on purpose:
  * their pieces carry stat blocks but live in their source tables, and sending
  * the "show in the table" link to a weapons table would land the reader in a
  * section their record is not in.
@@ -235,6 +237,7 @@ export function tableOf(it: Record_): TableId | null {
   if (it.src === 'ff') return 'ff';
   if (it.src === 'mt') return 'mt';
   if (it.src === 'gb') return 'gb';
+  if (it.src === 'bw') return 'bw';
   if (it.eq && !it.roll) return EQ_TABLE_OF[it.eq.t];
   if (it.src === 'wondrous') return 'wondrous';
   if (it.src === 'dread') return 'dread';

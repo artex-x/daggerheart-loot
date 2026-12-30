@@ -1,6 +1,6 @@
 # #/roll/vault_of_ages ~ supplements sheet
 # route: #/roll/vault_of_ages
-# why: from 761 px «Дополнения» opens the same sheet, centered: the title «Бросок», the three own modes, the caption and fourteen supplements, Vault of Ages current
+# why: from 761 px «Дополнения» opens the same sheet, centered: the title «Бросок», the three own modes, the caption and fifteen supplements, Vault of Ages current
 
 ## ru :: tree
 RootWebArea "Vault of Ages - Генератор лута Daggerheart" [url=/roll/vault_of_ages]
@@ -24,12 +24,14 @@ RootWebArea "Vault of Ages - Генератор лута Daggerheart" [url=/roll
     link "Formidable Flasks" [url=/roll/formidable_flasks]
     link "Mighty Treasures" [url=/roll/mighty_treasures]
     link "Grandam's Bags" [url=/roll/grandams_bags]
+    link "Bog Witch" [url=/roll/bog_witch]
     status ""
 
 ## ru :: controls
 ?Об этой книге
 API
 Arazo's Artifacts
+Bog Witch
 Dread GM Toolbox
 EN
 Escape the Veiled Halls
@@ -95,6 +97,7 @@ RootWebArea "Vault of Ages - Daggerheart Loot Generator" [url=/en/roll/vault_of_
     link "Formidable Flasks" [url=/en/roll/formidable_flasks]
     link "Mighty Treasures" [url=/en/roll/mighty_treasures]
     link "Grandam's Bags" [url=/en/roll/grandams_bags]
+    link "Bog Witch" [url=/en/roll/bog_witch]
     status ""
 
 ## en :: controls
@@ -105,6 +108,7 @@ Add to list: Blessed Chef's Knife
 Alternate tables
 Arazo's Artifacts
 Blessed Chef's Knife
+Bog Witch
 Close
 Community items
 Dread GM Toolbox

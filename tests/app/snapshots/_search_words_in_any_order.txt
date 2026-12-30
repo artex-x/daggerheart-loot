@@ -21,7 +21,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
   main ""
     heading "Поиск" [level=1]
     button "Открывать при запуске" [pressed=false]
-    StaticText "Поиск сразу по 1723 позициям - добыча, расходники и снаряжение."
+    StaticText "Поиск сразу по 1748 позициям - добыча, расходники и снаряжение."
     status ""
     searchbox "Поиск по названию или описанию..." [value=лечения зелья focused=true]
     button "Выбрать"
@@ -30,7 +30,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
     button "Расходники" [pressed=false]
     button "Снаряжение" [pressed=false]
     button "№ 19 Рецепт Малого ЗельяЛечения ПРЕДМЕТ В качестве Хода Отдыха в..." [namelen=136 namehash=1e9befcf]
-    ... button x3 of 7 same-shape siblings elided
+    ... button x4 of 8 same-shape siblings elided
     button "№ 29 Фляга Путника ПРЕДМЕТ VAULT OF AGES Стоимость Призыва: 1 Эт..." [namelen=256 namehash=52f09a9a]
     button "№ 14 Мешок Собирателя ПРЕДМЕТ ВОЮЮЩИЕ НОРЫ Вы получаете следующи..." [namelen=268 namehash=407bdce6]
   contentinfo ""
@@ -68,6 +68,7 @@ daggerheart.com
 Условия использования
 Установить как приложение
 № 14Мешок СобирателяПредметВоюющие НорыВы получаете следующий Хо... [namelen=263 namehash=aa989887]
+№ 18Вязкое Зелье ЛеченияРасходникBog WitchСюрприз! Это Крошечная... [namelen=76 namehash=5f5a86da]
 № 19Зелье ЛеченияРасходникИзлечите 1d4+1 Ран.
 № 19Рецепт Малого Зелья ЛеченияПредметВ качестве Хода Отдыха вы ... [namelen=134 namehash=c4eb43bf]
 № 29Фляга ПутникаПредметVault of AgesСтоимость Призыва: 1Эта фля... [namelen=251 namehash=af916402]
@@ -93,7 +94,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
   main ""
     heading "Search" [level=1]
     button "Open on start" [pressed=false]
-    StaticText "Search all 1723 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=e407ab6b]
+    StaticText "Search all 1748 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=fba86e9c]
     status ""
     searchbox "Search by name or description..." [value=лечения зелья focused=true]
     button "Select"
@@ -102,7 +103,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
     button "Consumables" [pressed=false]
     button "Equipment" [pressed=false]
     button "No. 19 Minor Health Potion Recipe ITEM As a downtime move, you c..." [namelen=118 namehash=1b7c7a35]
-    ... button x3 of 7 same-shape siblings elided
+    ... button x4 of 8 same-shape siblings elided
     button "No. 29 Traveler's Flask ITEM VAULT OF AGES Recall Cost: 1 This f..." [namelen=222 namehash=831eff49]
     button "No. 14 Harvesting Sack ITEM WARRIN' WARRENS Gain the following d..." [namelen=246 namehash=6032c9d7]
   contentinfo ""
@@ -127,6 +128,7 @@ Items
 Lists
 LootDaggerheart
 No. 14Harvesting SackItemWarrin' WarrensGain the following downt... [namelen=241 namehash=ee075d5a]
+No. 18Viscous Health PotionConsumableBog WitchSurprise! It's a T... [namelen=77 namehash=076ed097]
 No. 19Health PotionConsumableClear 1d4+1 HP.
 No. 19Minor Health Potion RecipeItemAs a downtime move, you can ... [namelen=115 namehash=bcab7c8b]
 No. 29Traveler's FlaskItemVault of AgesRecall Cost: 1This flask ... [namelen=217 namehash=aecf623a]

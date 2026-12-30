@@ -29,21 +29,21 @@ daggerheart.com
 Аккаунт: gm2@example.test
 Альтернативные таблицы
 Артефакты
+Банка Статики
 Бросить
 Бросок
-В список: Зеркало Фей
-В список: Фляга Прозрения
+В список: Банка Статики
+В список: Седло Благословения Ветра
 Все
 Все в список
 Вся база
 Добавить
 Дополнения
-Ещё: Зеркало Фей
-Ещё: Фляга Прозрения
+Ещё: Банка Статики
+Ещё: Седло Благословения Ветра
 Закрыть
-Зеркало Фей
 ИИ-ассистенты
-Источниквсе 16 книг, без сеттингов
+Источниквсе 17 книг, без сеттингов
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
@@ -51,14 +51,15 @@ daggerheart.com
 Новый список
 Обычные правила
 Открывать при запуске
-Открыть карточку: Зеркало Фей
-Открыть карточку: Фляга Прозрения
+Открыть карточку: Банка Статики
+Открыть карточку: Седло Благословения Ветра
 Отмена
-Перебросить: Зеркало Фей
-Перебросить: Фляга Прозрения
+Перебросить: Банка Статики
+Перебросить: Седло Благословения Ветра
 По типам
 Поиск
 Проклятые предметы
+Седло Благословения Ветра
 Сколько предметов
 Сколько предметов: На единицу больше
 Сколько предметов: На единицу меньше
@@ -68,7 +69,6 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
-Фляга Прозрения
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog?as=gm2]
@@ -93,8 +93,8 @@ AI assistants
 API
 Account: gm2@example.test
 Add
-Add to list: Fey Mirror
-Add to list: Flask of Sight
+Add to list: Static Jar
+Add to list: Windblessed Saddle
 All
 All to a list
 Alternate tables
@@ -106,32 +106,32 @@ Close
 Copy all
 Cursed objects
 EN
-Fey Mirror
-Flask of Sight
 How many items
 How many items: One higher
 How many items: One lower
 Install as an app
 Lists
 LootDaggerheart
-More: Fey Mirror
-More: Flask of Sight
+More: Static Jar
+More: Windblessed Saddle
 New list
-Open card: Fey Mirror
-Open card: Flask of Sight
+Open card: Static Jar
+Open card: Windblessed Saddle
 Open on start
 Privacy
 RU
-Reroll: Fey Mirror
-Reroll: Flask of Sight
+Reroll: Static Jar
+Reroll: Windblessed Saddle
 Roll
 Search
 Skip to content
-Sourceall 16 books, no frames
+Sourceall 17 books, no frames
 Standard rules
+Static Jar
 Supplements
 Tables
 Terms of use
 Whole catalog
+Windblessed Saddle
 daggerheart.com
 Список второго ГМа

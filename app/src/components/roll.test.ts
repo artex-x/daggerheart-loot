@@ -348,6 +348,20 @@ describe('the whole-table supplements over the real data', () => {
     expect(heading('Суд над Скрягой')).toBeInTheDocument();
   });
 
+  it('rolls Bog Witch over 25 entries, a weapon at 21 and the last at 25', async () => {
+    open('#/roll/bw');
+    expect(screen.getByRole('button', { name: 'Бросить 1-25' })).toBeInTheDocument();
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+    expect(heading('Хитиновое Зелье')).toBeInTheDocument();
+    cleanup();
+    await typed('#/roll/bw', '21');
+    expect(heading('Клинок из Болотного Железа')).toBeInTheDocument();
+    cleanup();
+    await typed('#/roll/bw', '30');
+    expect(field().value).toBe('25');
+    expect(heading('Кровавый Мёд')).toBeInTheDocument();
+  });
+
   it('rolls Formidable Flasks a d6 inside each family: a basic flask at 1, All In at 6', async () => {
     open('#/roll/ff');
     expect(screen.getByRole('button', { name: 'Бросить d6' })).toBeInTheDocument();

@@ -75,6 +75,8 @@ const LONG = 'voa2_a3-voa2_a1-voa2_c4-voa2_c3-voa2_t4e-voa2_t4d-voa2_c1-voa2_a6-
 const MT_LONG = 'mt1-mt20-mt3-mt18-mt17-mt16-mt2-mt9-mt21';
 /* The longest Grandam's Bags cards, with both weapons and the two lists. */
 const GB_LONG = 'gb8-gb9-gb10-gb6-gb1-gb21-gb17-gb18-gb5';
+/* The longest Bog Witch cards, with a numbered list and both weapons; bw22 has two strips. */
+const BW_LONG = 'bw15-bw4-bw5-bw2-bw11-bw7-bw25-bw21-bw22';
 /* Six burden marks in the black-and-white head, and one loot card - the same
  * route as `tests/app/inventory.js`'s `DV_SET`. */
 const DV_SET = 'dve19-dve20-dve26-dve30-dve50-dve54-dv14';
@@ -646,6 +648,14 @@ const { ok } = rep;
   await openPrint(d, 'dve54');
   const gauntletDice = await page.$$eval('.pc-die', (e) => e.map((x) => x.textContent.trim()));
   ok(gauntletDice.join() === 'd10,d12', 'Steampowered Gauntlets dice: ' + gauntletDice.join());
+  await openPrint(d, 'bw22');
+  const pestleStrips = await page.$$eval('.pc-strip .pc-cells', (e) =>
+    e.map((x) => x.textContent)
+  );
+  ok(pestleStrips.length === 2, 'the Pestle does not have two strips: ' + pestleStrips.length);
+  ok(/Средне/i.test(pestleStrips[1] || ''), 'the Pestle second strip: ' + pestleStrips[1]);
+  const pestleDice = await page.$$eval('.pc-die', (e) => e.map((x) => x.textContent.trim()));
+  ok(pestleDice.join() === 'd10,d8', 'the Pestle dice: ' + pestleDice.join());
   await openPrint(d, 'dve20');
   const sparkText = await page.$eval('.pc-text', (e) => e.textContent);
   ok(
@@ -1593,13 +1603,15 @@ const { ok } = rep;
     unclipped.every((v) => v <= 1),
     'voa4_t4i-voa4_a3 compact: the text spills: ' + unclipped.join(',')
   );
-  /* The longest cards of Mighty Treasures (two stat strips, a tier band, a two-handed mark)
-     and of Grandam's Bags (a six-line list) fit every sheet in both languages: no spill, no
-     mark over a tag or a name (FEATURES.md, "Print"). */
+  /* The longest cards of Mighty Treasures (two stat strips, a tier band, a two-handed mark),
+     of Grandam's Bags (a six-line list) and of Bog Witch (a numbered list with text after it)
+     fit every sheet in both languages: no spill, no mark over a tag or a name (FEATURES.md,
+     "Print"). */
   async function longSets(d2, page2, langTag, bwFn, compactFn) {
     for (const [set, ids] of [
       ['MT_LONG', MT_LONG],
-      ['GB_LONG', GB_LONG]
+      ['GB_LONG', GB_LONG],
+      ['BW_LONG', BW_LONG]
     ])
       for (const [isBw, isCompact] of [
         [false, false],

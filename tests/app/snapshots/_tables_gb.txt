@@ -1,6 +1,6 @@
 # #/tables/gb
 # route: #/tables/grandams_bags
-# why: one flat body, the last supplement: 24 rows, a kind row with three kinds
+# why: one flat body: 24 rows, a kind row with three kinds
 
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/grandams_bags]

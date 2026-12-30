@@ -22,7 +22,8 @@ export const SUPPLEMENTS = [
   'roll/fa',
   'roll/ff',
   'roll/mt',
-  'roll/gb'
+  'roll/gb',
+  'roll/bw'
 ] as const satisfies readonly Section[];
 
 /** The four jobs of the navigation. */
@@ -33,7 +34,7 @@ export function isSupplement(s: Section | null): boolean {
   return s !== null && (SUPPLEMENTS as readonly Section[]).includes(s);
 }
 
-/** Returns whether a section is one of the seventeen roll sections. */
+/** Returns whether a section is one of the eighteen roll sections. */
 export function isRoll(s: Section | null): boolean {
   return s !== null && s.startsWith('roll/');
 }

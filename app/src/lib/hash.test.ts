@@ -710,6 +710,12 @@ describe('the URL ids of the source products', () => {
     );
     expect(groupsFor('gb')).toEqual(['kind']);
     expect(parseHash('#/tables/gb')).toMatchObject({ kind: 'tables', table: 'gb' });
+    expect(sectionHash('roll/bw')).toBe('#/roll/bog_witch');
+    expect(tablesHash('bw', { filter: { kind: ['equip'] } })).toBe(
+      '#/tables/bog_witch/f_kind-equip'
+    );
+    expect(groupsFor('bw')).toEqual(['kind']);
+    expect(parseHash('#/tables/bw')).toMatchObject({ kind: 'tables', table: 'bw' });
     expect(tablesHash('hnf_item')).toBe('#/tables/hope_and_fear_item');
     expect(tablesHash('core_item')).toBe('#/tables/core_item');
   });

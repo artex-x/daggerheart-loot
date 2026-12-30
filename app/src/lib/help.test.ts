@@ -22,7 +22,8 @@ const SECTIONS = [
   'fa',
   'ff',
   'mt',
-  'gb'
+  'gb',
+  'bw'
 ];
 
 /** What one part reads as, so a paragraph can be compared as plain text. */
@@ -120,6 +121,7 @@ describe('the help for a section', () => {
       ff: ['Об этой книге', 'About this book'],
       mt: ['Об этой книге', 'About this book'],
       gb: ['Об этой книге', 'About this book'],
+      bw: ['Об этой книге', 'About this book'],
       community: ['Об этих предметах', 'About these items']
     };
     for (const section of SECTIONS) {
@@ -218,6 +220,22 @@ describe('the help for a section', () => {
     );
     expect(textOf(helpFor('gb', 'ru'), 2)).toContain('карточек правил у книги нет');
     expect(textOf(helpFor('gb', 'en'), 2)).toContain('the book has no rule cards');
+  });
+
+  it('links the product page of Bog Witch, counts its 25 entries and names both parts', () => {
+    for (const lang of LANGS) {
+      expect(linksOf(helpFor('bw', lang))).toEqual([
+        { href: 'https://heartofdaggers.com/products/bog-witch/', label: 'Bog Witch' }
+      ]);
+    }
+    const ru = textOf(helpFor('bw', 'ru'), 0);
+    const en = textOf(helpFor('bw', 'en'), 0);
+    expect(ru).toContain('25 позиций книги - 23 расходника и 2 единицы оружия');
+    expect(en).toContain('25 entries - 23 consumables and 2 weapons');
+    expect(ru).toContain('21-25 - ещё пять находок из книги');
+    expect(en).toContain('21-25 are five more finds from the book');
+    expect(textOf(helpFor('bw', 'ru'), 2)).toContain('карточек правил у книги нет');
+    expect(textOf(helpFor('bw', 'en'), 2)).toContain('the book has no rule cards');
   });
 
   it('counts the roll pool of Arazo and Pistolheart and sends the other tiers to the card', () => {
