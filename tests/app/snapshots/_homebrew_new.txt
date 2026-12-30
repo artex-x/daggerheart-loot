@@ -1,9 +1,9 @@
 # #/homebrew/new
 # route: #/homebrew/new
-# why: signed out: the heading «Мои предметы» and the sign-in plate with «Войдите, чтобы создавать свои предметы.» and «Войти»
+# why: signed out: the heading «Хоумбрю» and the sign-in plate with «Войдите, чтобы создавать свои предметы.» and «Войти»
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew/new]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew/new]
   link "К содержимому" [url=/homebrew/new#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -18,7 +18,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
   main ""
-    heading "Мои предметы" [level=1]
+    heading "Хоумбрю" [level=1]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
     StaticText "Войдите, чтобы создавать свои предметы."
     button "Войти"
@@ -50,7 +50,7 @@ daggerheart.com
 Установить как приложение
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/new]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew/new]
   link "Skip to content" [url=/en/homebrew/new#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -65,7 +65,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/new]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
   main ""
-    heading "My items" [level=1]
+    heading "Homebrew" [level=1]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
     StaticText "Sign in to create your own items."
     button "Sign in"

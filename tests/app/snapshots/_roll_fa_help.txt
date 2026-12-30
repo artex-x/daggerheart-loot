@@ -24,18 +24,18 @@ RootWebArea "Fitzgibbon's Antiques & Oddities - Генератор лута Dagg
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Fitzgibbon's Antiques & Oddities" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=true]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Бросок выбирает из 36 позиций двух томов - 18 предметов, 14 расх..." [namelen=184 namehash=71e10f8f]
     StaticText "Четыре находки дают Трансформацию - Оборотня, Ожившего, Призрака..." [namelen=186 namehash=ccef2a6f]
-    ... StaticText x6 of 10 same-shape siblings elided
+    ... StaticText x5 of 9 same-shape siblings elided
     link "Fitzgibbon's Antiques & Oddities Volume 1" [url=https://heartofdaggers.com/products/fitzgibbons-antiques-oddities-vol-1/]
     link "Volume 2" [url=https://heartofdaggers.com/products/fitzgibbons-antiques-oddities-vol-2/]
     button "Бросить 1-36"
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Напёрсток Ткача Эфира"
     button "Открыть карточку: Напёрсток Ткача Эфира"
@@ -70,6 +70,7 @@ daggerheart.com
 В список: Напёрсток Ткача Эфира
 Войти
 Вся база
+Ещё
 Ещё: Напёрсток Ткача Эфира
 ИИ-ассистенты
 К содержимому
@@ -79,7 +80,6 @@ daggerheart.com
 На единицу меньше
 Напёрсток Ткача Эфира
 Обычные правила
-Открывать при запуске
 Открыть карточку: Напёрсток Ткача Эфира
 Поделиться: Напёрсток Ткача Эфира
 Поиск
@@ -111,18 +111,18 @@ RootWebArea "Fitzgibbon's Antiques & Oddities - Daggerheart Loot Generator" [url
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Fitzgibbon's Antiques & Oddities" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=true]
+    button "More" [expanded=false haspopup=menu]
     StaticText "A roll picks from 36 entries over two volumes - 18 items, 14 con..." [namelen=178 namehash=5fe0a2d5]
     StaticText "Four finds grant a Transformation - Werewolf, Reanimated, Ghost ..." [namelen=195 namehash=f3561255]
-    ... StaticText x6 of 10 same-shape siblings elided
+    ... StaticText x5 of 9 same-shape siblings elided
     link "Fitzgibbon's Antiques & Oddities Volume 1" [url=https://heartofdaggers.com/products/fitzgibbons-antiques-oddities-vol-1/]
     link "Volume 2" [url=https://heartofdaggers.com/products/fitzgibbons-antiques-oddities-vol-2/]
     button "Roll 1-36"
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Aetherweaver's Thimble"
     button "Open card: Aetherweaver's Thimble"
@@ -155,11 +155,11 @@ Fitzgibbon's Antiques & Oddities Volume 1
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Aetherweaver's Thimble
 One higher
 One lower
 Open card: Aetherweaver's Thimble
-Open on start
 Privacy
 RU
 Roll

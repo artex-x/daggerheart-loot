@@ -24,7 +24,6 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Дополнения" [haspopup=dialog]
-    button "Открывается при запуске" [pressed=true]
     button "Где какая редкость" [expanded=false]
     StaticText "Бросок по таблицам Core и дополнения Hope & Fear."
     StaticText "БРОСИТЬ"
@@ -33,7 +32,7 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
     button "3d12 Необычная - Редкая" [description=Бросить 3d12 - Необычная - Редкая]
     button "4d12 Редкая - Легендарная" [description=Бросить 4d12 - Редкая - Легендарная]
     button "5d12 Легендарная" [description=Бросить 5d12 - Легендарная]
-    ... StaticText x4 of 8 same-shape siblings elided
+    ... StaticText x3 of 7 same-shape siblings elided
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
@@ -41,7 +40,7 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
     button "Hope & Fear" [pressed=false]
     button "Предметы" [description=Нужен хотя бы один тип pressed=true]
     button "Расходники" [pressed=false]
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Первоклассный Спальный Мешок"
     button "Открыть карточку: Первоклассный Спальный Мешок"
@@ -88,7 +87,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывается при запуске
 Открыть карточку: Первоклассный Спальный Мешок
 Первоклассный Спальный Мешок
 Поделиться: Первоклассный Спальный Мешок
@@ -123,7 +121,6 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Supplements" [haspopup=dialog]
-    button "Opens on start" [pressed=true]
     button "Where each rarity is" [expanded=false]
     StaticText "A roll over the Core and Hope & Fear tables."
     StaticText "ROLL"
@@ -132,7 +129,7 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
     button "3d12 Uncommon - Rare" [description=Roll 3d12 - Uncommon - Rare]
     button "4d12 Rare - Legendary" [description=Roll 4d12 - Rare - Legendary]
     button "5d12 Legendary" [description=Roll 5d12 - Legendary]
-    ... StaticText x4 of 8 same-shape siblings elided
+    ... StaticText x3 of 7 same-shape siblings elided
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
@@ -140,7 +137,7 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
     button "Hope & Fear" [pressed=false]
     button "Items" [description=At least one type has to stay on pressed=true]
     button "Consumables" [pressed=false]
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Premium Bedroll"
     button "Open card: Premium Bedroll"
@@ -183,7 +180,6 @@ More: Premium Bedroll
 One higher
 One lower
 Open card: Premium Bedroll
-Opens on start
 Premium Bedroll
 Privacy
 RU

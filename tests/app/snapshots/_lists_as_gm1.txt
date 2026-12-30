@@ -1,6 +1,6 @@
 # #/lists as gm1
 # route: #/lists
-# why: the head with the pin, «Импорт из файла» and «Новый список»; «3 списка из 50» and «Выбрать»; gm1's three cards with «N позиций · изменён N назад» and a «Ещё: <name>» each; no group heading
+# why: the head with «Ещё» and «Новый список»; «3 списка из 50» and «Выбрать»; gm1's three cards with «N позиций · изменён N назад» and a «Ещё: <name>» each; no group heading
 # as: gm1
 
 ## ru :: tree
@@ -18,12 +18,10 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
     heading "Списки" [level=1]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Новый список" [expanded=false]
     status ""
     StaticText "3 списка из 50"
@@ -60,6 +58,7 @@ daggerheart.com
 Аккаунт: gm1@example.test
 Бросок
 Выбрать
+Ещё
 Ещё: Лавка кузнеца
 Ещё: Пустой список
 Ещё: Трофеи
@@ -69,9 +68,7 @@ daggerheart.com
 Конфиденциальность
 Лавка кузнеца, 10 позиций, изменён 3 дня назад
 ЛутDaggerheart
-Мои предметы
 Новый список
-Открывать при запуске
 Поиск
 Пустой список, 0 позиций, изменён 1 час назад
 Списки
@@ -79,6 +76,7 @@ daggerheart.com
 Трофеи, 2 позиции, изменён в прошлом месяце
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
@@ -95,12 +93,10 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
     heading "Lists" [level=1]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     button "New list" [expanded=false]
     status ""
     StaticText "3 lists of 50"
@@ -134,16 +130,16 @@ AI assistants
 API
 Account: gm1@example.test
 EN
+Homebrew
 Import from file
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Лавка кузнеца
 More: Пустой список
 More: Трофеи
-My items
 New list
-Open on start
 Privacy
 RU
 Roll

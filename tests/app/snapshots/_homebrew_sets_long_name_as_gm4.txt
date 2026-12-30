@@ -4,7 +4,7 @@
 # as: gm4
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew/sets?as=gm4]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew/sets?as=gm4]
   link "К содержимому" [url=/homebrew/sets?as=gm4#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -18,12 +18,10 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
-    heading "Мои предметы" [level=1]
-    navigation "Мои предметы"
+    heading "Хоумбрю" [level=1]
+    navigation "Хоумбрю"
       link "Предметы 3" [url=/homebrew]
         StaticText "Предметы"
         StaticText "3"
@@ -36,7 +34,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Карты правил 0" [url=/homebrew/rules]
         StaticText "Карты правил"
         StaticText "0"
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
     status ""
     button "Новый комплект" [focused=true]
@@ -47,7 +45,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     StaticText "0 предметов"
     StaticText " · Мастерская старого оружейника из долины туманов за перевалом ..." [namelen=83 namehash=5e5f1c3c]
     button "Изменить"
-    button "Удалить"
+    button "Ещё: ЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖ..." [expanded=false haspopup=menu namelen=85 namehash=d0bba646]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -66,6 +64,8 @@ RU
 daggerheart.com
 Аккаунт: gm4@example.test
 Бросок
+Ещё
+Ещё: ЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖ... [namelen=85 namehash=d0bba646]
 ЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖ... [namelen=80 namehash=e8b304a6]
 ИИ-ассистенты
 Изменить
@@ -76,20 +76,18 @@ daggerheart.com
 Комплекты 1
 Конфиденциальность
 ЛутDaggerheart
-Мои предметы
 Новый комплект
 Новый предмет
-Открывать при запуске
 Поиск
 Предметы 3
 Списки
 Таблицы
-Удалить
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets?as=gm4]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew/sets?as=gm4]
   link "Skip to content" [url=/en/homebrew/sets?as=gm4#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -103,12 +101,10 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets?as=gm
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
-    heading "My items" [level=1]
-    navigation "My items"
+    heading "Homebrew" [level=1]
+    navigation "Homebrew"
       link "Items 3" [url=/en/homebrew]
         StaticText "Items"
         StaticText "3"
@@ -121,7 +117,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets?as=gm
       link "Rule cards 0" [url=/en/homebrew/rules]
         StaticText "Rule cards"
         StaticText "0"
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
     status ""
     button "New set" [focused=true]
@@ -132,7 +128,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets?as=gm
     StaticText "0 items"
     StaticText " · Workshop of the old armourer from the valley of mists past th..." [namelen=83 namehash=877b8252]
     button "Edit"
-    button "Delete"
+    button "More: ЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖ..." [expanded=false haspopup=menu namelen=86 namehash=c7fba2b3]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -148,18 +144,18 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets?as=gm
 AI assistants
 API
 Account: gm4@example.test
-Delete
 EN
 Edit
+Homebrew
 Import from file
 Install as an app
 Items 3
 Lists
 LootDaggerheart
-My items
+More
+More: ЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖ... [namelen=86 namehash=c7fba2b3]
 New item
 New set
-Open on start
 Privacy
 RU
 Roll

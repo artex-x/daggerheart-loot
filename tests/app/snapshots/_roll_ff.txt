@@ -24,8 +24,8 @@ RootWebArea "Formidable Flasks - Генератор лута Daggerheart" [url=/
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Formidable Flasks" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     combobox "Семейство" [value=Базовые Фляги expanded=false haspopup=menu]
       option "Базовые Фляги" [selected=true]
       option "Очажные Варева" [selected=false]
@@ -38,12 +38,12 @@ RootWebArea "Formidable Flasks - Генератор лута Daggerheart" [url=/
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Фляга Бодрости"
     button "Открыть карточку: Фляга Бодрости"
-    StaticText "1"
-    ... StaticText x7 of 11 same-shape siblings elided
+    StaticText "РАСХОДНИК"
+    ... StaticText x6 of 10 same-shape siblings elided
     link "Фляга Бодрости" [description=Открыть страницу url=/i/ff1]
     StaticText "5: В следующий раз, когда вы должны отметить последнюю Рану, вме..." [namelen=98 namehash=ee898c1a]
     StaticText "6: Увеличьте все ваши Пороги Урона на 3 до следующего отдыха"
@@ -73,6 +73,7 @@ daggerheart.com
 В список: Фляга Бодрости
 Войти
 Вся база
+Ещё
 Ещё: Фляга Бодрости
 ИИ-ассистенты
 К содержимому
@@ -81,7 +82,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывать при запуске
 Открыть карточку: Фляга Бодрости
 Поделиться: Фляга Бодрости
 Поиск
@@ -115,8 +115,8 @@ RootWebArea "Formidable Flasks - Daggerheart Loot Generator" [url=/en/roll/formi
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Formidable Flasks" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     combobox "Family" [value=Basic Flasks expanded=false haspopup=menu]
       option "Basic Flasks" [selected=true]
       option "Hearthbrews" [selected=false]
@@ -129,12 +129,12 @@ RootWebArea "Formidable Flasks - Daggerheart Loot Generator" [url=/en/roll/formi
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Flask of Vigor"
     button "Open card: Flask of Vigor"
-    StaticText "1"
-    ... StaticText x7 of 11 same-shape siblings elided
+    StaticText "CONSUMABLE"
+    ... StaticText x6 of 10 same-shape siblings elided
     link "Flask of Vigor" [description=Open page url=/i/en/ff1]
     StaticText "5: The next time you would be reduced to 0 HP, remain at 1 HP in..." [namelen=69 namehash=9cbcba46]
     StaticText "6: Increase all of your damage thresholds by 3 until your next r..." [namelen=67 namehash=1f119125]
@@ -164,11 +164,11 @@ Formidable Flasks
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Flask of Vigor
 One higher
 One lower
 Open card: Flask of Vigor
-Open on start
 Privacy
 RU
 Roll

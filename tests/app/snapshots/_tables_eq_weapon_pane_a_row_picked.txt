@@ -1,6 +1,6 @@
-# #/tables/eq_weapon ~ stat columns
+# #/tables/eq_weapon ~ pane, a row picked
 # route: #/tables/eq_weapon
-# why: from 1440 px the weapon rows draw class, trait, range, damage and burden as five aligned columns at the right; the accessible name of a row is the same sentence as at 1100 px
+# why: a pressed row in the pane: «1 из N», previous off and next, «Открыть страницу», the dossier and its action row; the row is the current one, and no dialog opens
 
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/eq_weapon]
@@ -27,8 +27,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Оружие" [url=/tables/eq_weapon]
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
@@ -56,6 +56,25 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Все" [pressed=true]
       button "Есть улучшение" [pressed=false]
       button "Уникальные" [pressed=false]
+    complementary "Карточка"
+      StaticText "1 из 531"
+      button "Предыдущий предмет" [disabled=true]
+      button "Следующий предмет" [focused=true]
+      link "Открыть страницу" [url=/i/q1]
+      StaticText "ОСНОВНОЕ ОРУЖИЕ"
+      ... StaticText x13 of 17 same-shape siblings elided
+      heading "Палаш" [level=2]
+      StaticText "РАНГ"
+      StaticText "1"
+      button "Улучшенный Палаш" [description=Улучшенный Палаш]
+      button "Продвинутый Палаш" [description=Продвинутый Палаш]
+      button "Легендарный Палаш" [description=Легендарный Палаш]
+      button "В список" [expanded=false]
+      button "Поделиться"
+      button "Печать" [description=Собрать карточки для печати: девять на лист A4 expanded=false]
+      button "Ещё" [expanded=false haspopup=menu]
+      status ""
+        StaticText "Палаш"
     heading "Ранг 1" [level=2]
     ... button x534 of 538 same-shape siblings elided
     heading "Ранг 2" [level=2]
@@ -273,6 +292,7 @@ daggerheart.com
 Броня
 Бросок
 БулаваФизическое · Сила · Вплотную · d8+1 физ · Одноручное
+В список
 Веер из ЛезвийУникальноеHope & FearФизическое · Влияние · Вплотн... [namelen=278 namehash=e02644fc]
 ВенчикУникальноеПир зверейМагическое · Знание · Далеко · d6+1 ма... [namelen=78 namehash=5e48f242]
 Взрывной МолотУникальноеHope & FearМагическое · Сила · Вплотную ... [namelen=190 namehash=a2a74f6b]
@@ -305,6 +325,7 @@ daggerheart.com
 Древний ЛукУникальноеМагическое · Инстинкт · Далеко · d6+4 маг ·... [namelen=181 namehash=6d57cadc]
 ДробовикКолоссы СухоземьяФизическое · Сила · Близко · d6+2 физ ·... [namelen=180 namehash=aa9df98e]
 Есть улучшение
+Ещё
 Железная СковородаУникальноеПир зверейФизическое · Сила · Вплотн... [namelen=90 namehash=b25918fc]
 Заколдованные БраслетыУникальноеHope & FearМагическое · Знание ·... [namelen=97 namehash=54bc7a23]
 Заточенные ГраблиУникальноеПир зверейФизическое · Проворность · ... [namelen=95 namehash=21f76992]
@@ -413,6 +434,7 @@ daggerheart.com
 Легендарный Многозарядный АрбалетТёмное сердце АндалурииФизическ... [namelen=234 namehash=c10a159f]
 Легендарный Моргенштерн ТарианаArazo's ArtifactsФизическое · Сил... [namelen=273 namehash=5214227c]
 Легендарный ОбрезPistolheartФизическое · Сила · Близко · d6+9 фи... [namelen=231 namehash=d8df017c]
+Легендарный Палаш
 Легендарный ПалашФизическое · Проворность · Вплотную · d8+9 физ ... [namelen=104 namehash=7172b704]
 Легендарный Посох Запредельной ПустотыArazo's ArtifactsМагическо... [namelen=196 namehash=14c22c19]
 Легендарный Револьвер Вестника ВойныPistolheartФизическое · Иску... [namelen=190 namehash=c2eddf1e]
@@ -447,7 +469,7 @@ daggerheart.com
 Обоюдоострый МечУникальноеФизическое · Проворность · Вплотную · ... [namelen=207 namehash=cecad2c1]
 Одноручное
 Оружие
-Открывать при запуске
+Открыть страницу
 Очень далеко
 Палаш УрокаУникальноеФизическое · Искусность · Вплотную · d8+3 ф... [namelen=170 namehash=b94a9b3c]
 ПалашФизическое · Проворность · Вплотную · d8 физ · ОдноручноеНа... [namelen=90 namehash=c9de5a1e]
@@ -455,8 +477,10 @@ daggerheart.com
 Палочка ЭссекаУникальноеМагическое · Знание · Далеко · d8+13 маг... [namelen=171 namehash=b4558a2f]
 Парящие Осколки КлинкаУникальноеМагическое · Инстинкт · Средне ·... [namelen=193 namehash=1d268001]
 Перчатки СлиянияУникальноеМагическое · Знание · Очень далеко · d... [namelen=147 namehash=a6cf437e]
+Печать
 Платиновый ЭстокУникальноеHope & FearФизическое · Искусность · В... [namelen=182 namehash=f6ae4191]
 Поглощающие РукавицыУникальноеМагическое · Влияние · Вплотную · ... [namelen=173 namehash=c6aa1c7a]
+Поделиться
 Пожирающий КинжалУникальноеМагическое · Искусность · Вплотную · ... [namelen=145 namehash=5b002fcb]
 Позолоченный ЛукУникальноеМагическое · Искусность · Далеко · d6+... [namelen=170 namehash=a0dbaf09]
 Позолоченный ФальшионУникальноеФизическое · Сила · Вплотную · d1... [namelen=191 namehash=b0060a43]
@@ -470,6 +494,7 @@ daggerheart.com
 Посох ХранителяУникальноеМагическое · Знание · Далеко · d6+4 маг... [namelen=104 namehash=551a6ee2]
 Походная ПалкаУникальноеПир зверейФизическое · Инстинкт · Вплотн... [namelen=90 namehash=379d1411]
 Поющий МечУникальноеHope & FearФизическое · Влияние · Близко · d... [namelen=218 namehash=04f0c4b5]
+Предыдущий предмет
 Призрачный КлинокУникальноеМагическое · Влияние · Вплотную · d10... [namelen=162 namehash=4111c5d8]
 Проворность
 Продвинутая Алебарда УрзоArazo's ArtifactsФизическое · Влияние ·... [namelen=193 namehash=add1a69b]
@@ -530,6 +555,7 @@ daggerheart.com
 Продвинутый Многозарядный АрбалетТёмное сердце АндалурииФизическ... [namelen=233 namehash=bcead394]
 Продвинутый Моргенштерн ТарианаArazo's ArtifactsФизическое · Сил... [namelen=272 namehash=4579a0f6]
 Продвинутый ОбрезPistolheartФизическое · Сила · Близко · d6+6 фи... [namelen=231 namehash=b8e7f1bd]
+Продвинутый Палаш
 Продвинутый ПалашФизическое · Проворность · Вплотную · d8+6 физ ... [namelen=104 namehash=a54e62c7]
 Продвинутый Посох Запредельной ПустотыArazo's ArtifactsМагическо... [namelen=196 namehash=0fb1c9fc]
 Продвинутый Револьвер Вестника ВойныPistolheartФизическое · Иску... [namelen=189 namehash=d0ed341e]
@@ -572,6 +598,7 @@ daggerheart.com
 Скипетр ИнеяУникальноеHope & FearМагическое · Знание · Средне · ... [namelen=197 namehash=38c1abb1]
 Скипетр ЭлиасаУникальноеМагическое · Влияние · Далеко · d6+3 маг... [namelen=153 namehash=a4235446]
 СкипетрМагическое · Влияние · Далеко · d6 маг · ДвуручноеУниверс... [namelen=162 namehash=c60ef277]
+Следующий предмет
 Снаряжение
 Солдатская ПикаУникальноеHope & FearФизическое · Проворность · Б... [namelen=212 namehash=5db8fc70]
 Списки
@@ -647,6 +674,7 @@ daggerheart.com
 Улучшенный Многозарядный АрбалетТёмное сердце АндалурииФизическо... [namelen=232 namehash=34d15a2d]
 Улучшенный Моргенштерн ТарианаArazo's ArtifactsФизическое · Сила... [namelen=271 namehash=8c946dcf]
 Улучшенный ОбрезPistolheartФизическое · Сила · Близко · d6+3 физ... [namelen=230 namehash=1451240f]
+Улучшенный Палаш
 Улучшенный ПалашФизическое · Проворность · Вплотную · d8+3 физ ·... [namelen=103 namehash=14f2c02b]
 Улучшенный Посох Запредельной ПустотыArazo's ArtifactsМагическое... [namelen=195 namehash=a183d219]
 Улучшенный Револьвер Вестника ВойныPistolheartФизическое · Искус... [namelen=188 namehash=a2b0e6d9]
@@ -697,8 +725,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     link "Weapons" [url=/en/tables/eq_weapon]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
@@ -726,6 +754,25 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
       button "All" [pressed=true]
       button "Upgradable" [pressed=false]
       button "Unique" [pressed=false]
+    complementary "Card"
+      StaticText "1 of 531"
+      button "Previous item" [disabled=true]
+      button "Next item" [focused=true]
+      link "Open page" [url=/i/en/q1]
+      StaticText "PRIMARY WEAPON"
+      ... StaticText x13 of 17 same-shape siblings elided
+      heading "Broadsword" [level=2]
+      StaticText "TIER"
+      StaticText "1"
+      button "Improved Broadsword" [description=Improved Broadsword]
+      button "Advanced Broadsword" [description=Advanced Broadsword]
+      button "Legendary Broadsword" [description=Legendary Broadsword]
+      button "Add to list" [expanded=false]
+      button "Share"
+      button "Print" [description=Lay these out for printing: nine to an A4 sheet expanded=false]
+      button "More" [expanded=false haspopup=menu]
+      status ""
+        StaticText "Broadsword"
     heading "Tier 1" [level=2]
     ... button x534 of 538 same-shape siblings elided
     heading "Tier 2" [level=2]
@@ -915,6 +962,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
 AI assistants
 API
 Aantari BowUniquePhysical · Finesse · Far · d6+11 phy · Two-Hand... [namelen=94 namehash=e99a8361]
+Add to list
 Adder's FangUniqueHope & FearMagic · Finesse · Melee · d8+9 mag ... [namelen=184 namehash=2a7beb34]
 Advanced Ageless Eye of the BeastArazo's ArtifactsPhysical · Agi... [namelen=349 namehash=644b608e]
 Advanced Arcane GauntletsMagic · Strength · Melee · d10+9 mag · ... [namelen=74 namehash=e9f3a8fc]
@@ -926,6 +974,7 @@ Advanced Blessed Brass KnucklesDark Heart of AndaluriaMagic · St... [namelen=10
 Advanced Bolt Action RiflePistolheartPhysical · Finesse · Very F... [namelen=206 namehash=eb862465]
 Advanced Brass KnucklesHope & FearPhysical · Strength · Melee · ... [namelen=85 namehash=871f087a]
 Advanced BrightswordHope & FearMagic · Strength · Melee · d10+9 ... [namelen=80 namehash=eda7b768]
+Advanced Broadsword
 Advanced BroadswordPhysical · Agility · Melee · d8+6 phy · One-H... [namelen=97 namehash=ef9928ce]
 Advanced Casting DaggerHope & FearMagic · Instinct · Close · d6+... [namelen=166 namehash=bcf38a16]
 Advanced CrossbowPhysical · Finesse · Far · d6+7 phy · One-Hande... [namelen=65 namehash=cc2abf8f]
@@ -1095,6 +1144,7 @@ Improved Blessed Brass KnucklesDark Heart of AndaluriaMagic · St... [namelen=10
 Improved Bolt Action RiflePistolheartPhysical · Finesse · Very F... [namelen=206 namehash=1c68bf8a]
 Improved Brass KnucklesHope & FearPhysical · Strength · Melee · ... [namelen=85 namehash=7f80f614]
 Improved BrightswordHope & FearMagic · Strength · Melee · d10+6 ... [namelen=80 namehash=0dbe6ec8]
+Improved Broadsword
 Improved BroadswordPhysical · Agility · Melee · d8+3 phy · One-H... [namelen=97 namehash=904fecae]
 Improved Casting DaggerHope & FearMagic · Instinct · Close · d6+... [namelen=166 namehash=47f4f8d1]
 Improved CrossbowPhysical · Finesse · Far · d6+4 phy · One-Hande... [namelen=65 namehash=fa71017b]
@@ -1176,6 +1226,7 @@ Legendary Blessed Brass KnucklesDark Heart of AndaluriaMagic · S... [namelen=10
 Legendary Bolt Action RiflePistolheartPhysical · Finesse · Very ... [namelen=208 namehash=811b0b67]
 Legendary Brass KnucklesHope & FearPhysical · Strength · Melee ·... [namelen=87 namehash=64ec9eb8]
 Legendary BrightswordHope & FearMagic · Strength · Melee · d10+1... [namelen=82 namehash=361e51df]
+Legendary Broadsword
 Legendary BroadswordPhysical · Agility · Melee · d8+9 phy · One-... [namelen=98 namehash=a11e98fe]
 Legendary Casting DaggerHope & FearMagic · Instinct · Close · d6... [namelen=167 namehash=eb1b01e5]
 Legendary CrossbowPhysical · Finesse · Far · d6+10 phy · One-Han... [namelen=67 namehash=d0476f7f]
@@ -1251,14 +1302,18 @@ Many Worlds Tavern
 Melee
 Meridian CutlassUniquePhysical · Presence · Melee · d10+5 phy · ... [namelen=199 namehash=d192a958]
 Midas ScytheUniqueMagic · Knowledge · Melee · d10+9 mag · Two-Ha... [namelen=156 namehash=9c887ffe]
+More
+Next item
 One-Handed
-Open on start
+Open page
 Other
 Physical
 Pistolheart
 PitchforkUniqueBeast FeastPhysical · Strength · Melee · d10+3 ph... [namelen=78 namehash=d6e51167]
 Platinum EstocUniqueHope & FearPhysical · Finesse · Melee · d8+7... [namelen=180 namehash=add647b5]
 Presence
+Previous item
+Print
 Privacy
 QuarterstaffPhysical · Instinct · Melee · d10+3 phy · Two-Handed
 RU
@@ -1285,6 +1340,7 @@ Secondary
 Select
 Severed Dragon ClawUniqueHope & FearPhysical · Instinct · Melee ... [namelen=200 namehash=2e62653b]
 ShadowbladeHope & FearMagic · Presence · Melee · d8 phy/mag · On... [namelen=148 namehash=fa4f1aea]
+Share
 Sharpened RakeUniqueBeast FeastPhysical · Agility · Melee · d8+3... [namelen=81 namehash=d399f031]
 ShortbowPhysical · Agility · Far · d6+3 phy · Two-Handed
 ShortstaffMagic · Instinct · Close · d8+1 mag · One-Handed

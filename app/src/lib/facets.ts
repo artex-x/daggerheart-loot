@@ -138,7 +138,7 @@ function homebrewSrcValues(records: readonly Record_[], t: Dict, lang: Lang): Fa
   const named = new Map<string, string>();
   for (const it of own) if (it.book) named.set(it.book.key, it.book[lang]);
   return [
-    ...(own.some((it) => !it.book) ? [{ value: 'hb', label: t.srcHomebrew }] : []),
+    ...(own.some((it) => !it.book) ? [{ value: 'hb', label: t.noSource }] : []),
     ...[...named].map(([value, label]) => ({ value, label })).sort(byLabel(lang))
   ];
 }

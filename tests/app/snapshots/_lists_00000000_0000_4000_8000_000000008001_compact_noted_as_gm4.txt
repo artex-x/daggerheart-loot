@@ -19,8 +19,9 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     StaticText "7 позиций из 100 · "
     ... StaticText x10 of 14 same-shape siblings elided
     button "Заметки" [expanded=true]
-    button "Выбрать"
+    button "Поделиться" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
+    button "Выбрать"
     button "Для игроков, заполнена" [pressed=true]
     button "Только для мастера" [pressed=false]
     toolbar "Оформление: Для игроков" [orientation=horizontal]
@@ -39,11 +40,10 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     spinbutton "Кол-во: Пронзительная Свирель" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
     spinbutton "Позиция в списке: Пронзительная Свирель" [value=2 valuetext=2 required=false valuemin=1 valuemax=7]
     spinbutton "Цена: Пронзительная Свирель" [value=750 valuetext=750 required=false valuemin=0 valuemax=99999]
-    button "Заметка, заполнена" [expanded=false]
+    ... button x5 of 9 same-shape siblings elided
     button "Ещё: Пронзительная Свирель" [expanded=false haspopup=menu]
     StaticText "ТОЛЬКО ДЛЯ МАСТЕРА"
     StaticText "Проклят"
-    ... button x4 of 8 same-shape siblings elided
     spinbutton "Кол-во: Заряжающий Колчан" [valuetext= required=false valuemin=1 valuemax=99]
     ... spinbutton x2 of 6 same-shape siblings elided
     spinbutton "Кол-во: Наручники" [valuetext= required=false valuemin=1 valuemax=99]
@@ -57,6 +57,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     link "Таблицы" [url=/tables]
     link "Поиск" [url=/search]
     link "Списки" [url=/lists]
+    link "Хоумбрю" [url=/homebrew]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -105,6 +106,7 @@ daggerheart.com
 Название списка
 Нумерованный список
 Очистить
+Поделиться
 Позиция в списке: Пронзительная Свирель
 Поиск
 Просмотр
@@ -114,6 +116,7 @@ daggerheart.com
 Только для мастера
 Условия использования
 Установить как приложение
+Хоумбрю
 Цена: Пронзительная Свирель
 
 ## en :: tree
@@ -132,8 +135,9 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     StaticText "7 items of 100 · "
     ... StaticText x10 of 14 same-shape siblings elided
     button "Notes" [expanded=true]
-    button "Select"
+    button "Share" [expanded=false]
     button "More" [expanded=false haspopup=menu]
+    button "Select"
     button "For players, filled" [pressed=true]
     button "GM only" [pressed=false]
     toolbar "Formatting: For players" [orientation=horizontal]
@@ -152,11 +156,10 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     spinbutton "Qty: Piper Whistle" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
     spinbutton "Position in the list: Piper Whistle" [value=2 valuetext=2 required=false valuemin=1 valuemax=7]
     spinbutton "Price: Piper Whistle" [value=750 valuetext=750 required=false valuemin=0 valuemax=99999]
-    button "Note, filled" [expanded=false]
+    ... button x5 of 9 same-shape siblings elided
     button "More: Piper Whistle" [expanded=false haspopup=menu]
     StaticText "GM ONLY"
     StaticText "Проклят"
-    ... button x4 of 8 same-shape siblings elided
     spinbutton "Qty: Charging Quiver" [valuetext= required=false valuemin=1 valuemax=99]
     ... spinbutton x2 of 6 same-shape siblings elided
     spinbutton "Qty: Manacles" [valuetext= required=false valuemin=1 valuemax=99]
@@ -170,6 +173,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     link "Tables" [url=/en/tables]
     link "Search" [url=/en/search]
     link "Lists" [url=/en/lists]
+    link "Homebrew" [url=/en/homebrew]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -199,6 +203,7 @@ Done
 EN
 For players, filled
 GM only
+Homebrew
 Install as an app
 Italic
 List name
@@ -224,6 +229,7 @@ RU
 Roll
 Search
 Select
+Share
 Skip to content
 Tables
 Terms of use

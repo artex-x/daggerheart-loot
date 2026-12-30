@@ -1,10 +1,10 @@
 # #/homebrew/hb_emberaxeaaaaaaaa ~ session ended as gm1
 # route: #/homebrew/hb_emberaxeaaaaaaaa
-# why: a typed name, then a sign-out in another tab: «Мои предметы» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same
+# why: a typed name, then a sign-out in another tab: «Хоумбрю» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same
 # as: gm1
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew/hb_emberaxeaaaaaaaa?as=gm1]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew/hb_emberaxeaaaaaaaa?as=gm1]
   link "К содержимому" [url=/homebrew/hb_emberaxeaaaaaaaa?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -19,7 +19,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
   main ""
-    heading "Мои предметы" [level=1]
+    heading "Хоумбрю" [level=1]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
     StaticText "Сессия закончилась - войдите, чтобы сохранить изменения."
     button "Войти"
@@ -52,7 +52,7 @@ daggerheart.com
 Установить как приложение
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/hb_emberaxeaaaaaaaa?as=gm1]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew/hb_emberaxeaaaaaaaa?as=gm1]
   link "Skip to content" [url=/en/homebrew/hb_emberaxeaaaaaaaa?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -67,7 +67,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/hb_emberax
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
   main ""
-    heading "My items" [level=1]
+    heading "Homebrew" [level=1]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
     StaticText "Your session ended - sign in to save your changes."
     button "Sign in"

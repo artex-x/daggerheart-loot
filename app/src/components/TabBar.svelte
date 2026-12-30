@@ -1,5 +1,5 @@
 <script lang="ts">
-  /* The four jobs (docs/specs/ROUTES.md, "Sections"): in the header from 761 px, the bar at
+  /* The jobs (docs/specs/ROUTES.md, "Sections"): in the header from 761 px, the bar at
    * the window's bottom up to 760 px. «Бросок» opens the last roll section of this tab
    * (`AppState.rollHash`); the roll sections' own row is `ModeRow.svelte`. The class stays
    * `tabs`: the browser suites read `nav.tabs`.
@@ -8,6 +8,7 @@
    * work for free, and the address is the state. */
   import Icon from './Icon.svelte';
   import { watchBarHeight } from './barHeight.js';
+  import { HOMEBREW_HASH } from '../lib/hash.js';
   import { jobOf, type Job } from '../lib/nav.js';
   import type { Dict } from '../lib/dict.js';
   import type { IconName } from '../lib/icons.js';
@@ -30,19 +31,29 @@
   /* The owner's new purchase requests, on «Списки». */
   const unread = $derived(app.ownerRequests?.unreadCount(app.now) ?? 0);
 
-  /* A build with no sign-in has no lists (docs/specs/ROUTES.md). */
+  /* A build with no sign-in has no lists (docs/specs/ROUTES.md). «Хоумбрю» needs a session;
+     `undefined` counts as one, because only a stored session is waited for, so the row does
+     not change its columns when that session arrives. */
   const jobs = $derived.by(() => {
     const all: [Job, IconName, keyof Dict, string][] = [
       ['roll', 'die', 'jobRoll', app.rollHash],
       ['tables', 'table', 'tables', '#/tables'],
       ['search', 'search', 'search', '#/search'],
-      ['lists', 'listBullet', 'menuLists', '#/lists']
+      ['lists', 'listBullet', 'menuLists', '#/lists'],
+      ['homebrew', 'build', 'srcHomebrew', HOMEBREW_HASH]
     ];
-    return app.env.cloud ? all : all.slice(0, 3);
+    return all.slice(0, !app.env.cloud ? 3 : app.user === null ? 4 : 5);
   });
 </script>
 
-<nav class="tabs" class:bar class:away aria-label={app.t.sectionsLabel} bind:this={nav}>
+<nav
+  class="tabs"
+  class:bar
+  class:away
+  class:five={jobs.length === 5}
+  aria-label={app.t.sectionsLabel}
+  bind:this={nav}
+>
   {#each jobs as [job, icon, key, hash] (job)}
     <a
       href={app.href(hash)}
@@ -92,6 +103,24 @@
     }
   }
 
+  /* Five jobs need more: the tight insets hold up to 999 px, and the icons go first. */
+  @media (min-width: 761px) and (max-width: 999px) {
+    .five {
+      gap: 0;
+    }
+
+    .five a {
+      padding-inline: 8px;
+      gap: 5px;
+    }
+  }
+
+  @media (min-width: 761px) and (max-width: 899px) {
+    .five :global(svg) {
+      display: none;
+    }
+  }
+
   a:hover {
     color: var(--txt);
   }
@@ -119,6 +148,7 @@
     position: fixed;
     inset: auto 0 0;
     z-index: 40;
+    flex-wrap: wrap;
     gap: 0;
     padding-bottom: env(safe-area-inset-bottom);
     background: var(--sticky-bg);
@@ -138,7 +168,8 @@
 
   .bar a {
     flex: 1 1 0;
-    min-width: 0;
+    /* A label that does not fit (a large text size, 200% zoom) takes a second row whole. */
+    min-width: max-content;
     flex-direction: column;
     justify-content: center;
     gap: 2px;
@@ -165,18 +196,6 @@
     position: absolute;
     top: 3px;
     left: calc(50% + 6px);
-  }
-
-  /* 200% zoom on a 360 px phone is a 180 px window. */
-  @media (max-width: 300px) {
-    .bar {
-      flex-wrap: wrap;
-    }
-
-    .bar a {
-      flex-basis: 50%;
-      min-height: var(--thumb);
-    }
   }
 
   /* The line is the only mark of the current job, so forced colors name it. */

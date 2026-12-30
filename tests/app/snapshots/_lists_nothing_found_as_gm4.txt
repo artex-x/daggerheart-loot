@@ -18,12 +18,10 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
     heading "Списки" [level=1]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Новый список" [expanded=false]
     status ""
     status ""
@@ -48,20 +46,20 @@ RU
 daggerheart.com
 Аккаунт: gm4@example.test
 Бросок
+Ещё
 ИИ-ассистенты
 Импорт из файла
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Мои предметы
 Найти список
 Новый список
-Открывать при запуске
 Поиск
 Списки
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm4]
@@ -78,12 +76,10 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm4]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
     heading "Lists" [level=1]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     button "New list" [expanded=false]
     status ""
     status ""
@@ -107,13 +103,13 @@ API
 Account: gm4@example.test
 EN
 Find a list
+Homebrew
 Import from file
 Install as an app
 Lists
 LootDaggerheart
-My items
+More
 New list
-Open on start
 Privacy
 RU
 Roll

@@ -24,7 +24,8 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
     button "3d12 Необычная - Редкая" [description=Бросить 3d12 - Необычная - Редкая]
     button "4d12 Редкая - Легендарная" [description=Бросить 4d12 - Редкая - Легендарная]
     button "5d12 Легендарная" [description=Бросить 5d12 - Легендарная]
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
+    button "Свой бросок"
     button "Предметы" [expanded=false]
     status ""
       StaticText "Первоклассный Спальный Мешок, Шипы"
@@ -32,14 +33,12 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
     ... StaticText x4 of 8 same-shape siblings elided
     link "Первоклассный Спальный Мешок" [description=Открыть страницу url=/i/ci1]
     button "В список: Первоклассный Спальный Мешок" [expanded=false]
-    button "Поделиться: Первоклассный Спальный Мешок"
     button "Ещё: Первоклассный Спальный Мешок" [expanded=false haspopup=menu]
     button "Открыть карточку: Шипы"
     StaticText "HOPE & FEAR"
     link "Шипы" [description=Открыть страницу url=/i/hi1]
     StaticText "Вы можете рассыпать эти шипы в пределах Близкой дистанции вокруг..." [namelen=145 namehash=6bd36ff3]
     button "В список: Шипы" [expanded=false]
-    button "Поделиться: Шипы"
     button "Ещё: Шипы" [expanded=false haspopup=menu]
   navigation "Разделы"
     link "Бросок" [url=/roll/std]
@@ -80,11 +79,10 @@ daggerheart.com
 Открыть карточку: Первоклассный Спальный Мешок
 Открыть карточку: Шипы
 Первоклассный Спальный Мешок
-Поделиться: Первоклассный Спальный Мешок
-Поделиться: Шипы
 Поиск
 Предметы
 Режим броска: Обычные правила
+Свой бросок
 Списки
 Таблицы
 Условия использования
@@ -113,7 +111,8 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
     button "3d12 Uncommon - Rare" [description=Roll 3d12 - Uncommon - Rare]
     button "4d12 Rare - Legendary" [description=Roll 4d12 - Rare - Legendary]
     button "5d12 Legendary" [description=Roll 5d12 - Legendary]
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
+    button "My roll"
     button "Items" [expanded=false]
     status ""
       StaticText "Premium Bedroll, Caltrops"
@@ -121,14 +120,12 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
     ... StaticText x4 of 8 same-shape siblings elided
     link "Premium Bedroll" [description=Open page url=/i/en/ci1]
     button "Add to list: Premium Bedroll" [expanded=false]
-    button "Share: Premium Bedroll"
     button "More: Premium Bedroll" [expanded=false haspopup=menu]
     button "Open card: Caltrops"
     StaticText "HOPE & FEAR"
     link "Caltrops" [description=Open page url=/i/en/hi1]
     StaticText "You can spread these caltrops in a Very Close area around you. A..." [namelen=121 namehash=eb3c4a75]
     button "Add to list: Caltrops" [expanded=false]
-    button "Share: Caltrops"
     button "More: Caltrops" [expanded=false haspopup=menu]
   navigation "Sections"
     link "Roll" [url=/en/roll/std]
@@ -164,6 +161,7 @@ LootDaggerheart
 More
 More: Caltrops
 More: Premium Bedroll
+My roll
 Open card: Caltrops
 Open card: Premium Bedroll
 Premium Bedroll
@@ -172,8 +170,6 @@ RU
 Roll
 Roll mode: Standard rules
 Search
-Share: Caltrops
-Share: Premium Bedroll
 Sign in
 Skip to content
 Tables

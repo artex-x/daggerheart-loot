@@ -4,13 +4,13 @@
 # as: gm1
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew?as=gm1]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew?as=gm1]
   dialog "Переместить (3)" [modal=true]
     heading "Переместить (3)" [level=2]
     button "Закрыть" [focused=true]
     StaticText "Источник"
     combobox "Источник" [value=Мастерская Ольхи expanded=false haspopup=menu]
-      option "Хоумбрю" [selected=false]
+      option "Без источника" [selected=false]
       option "Мастерская Ольхи" [selected=true]
     StaticText "Раздел"
     combobox "Раздел" [value=Без раздела expanded=false haspopup=menu]
@@ -29,10 +29,12 @@ Whispering Cap
 Whispering CapПредметENOnce per rest, hear one sentence spoken w... [namelen=80 namehash=dcd56acc]
 daggerheart.com
 Аккаунт: gm1@example.test
+Без источникаМастерская Ольхи
 Без разделаПистолиХолодное оружие
 Бросок
 В список
 Выбрать все
+Ещё
 Закрыть
 ИИ-ассистенты
 Импорт из файла
@@ -44,11 +46,9 @@ daggerheart.com
 Комплекты 1
 Конфиденциальность
 ЛутDaggerheart
-Мои предметы
 Настой кузнеца
 Настой кузнецаРасходникВыпейте перед работой у горна: до конца с... [namelen=100 namehash=a6f81fe6]
 Новый предмет
-Открывать при запуске
 Отмена
 Переместить
 Переместить (3)
@@ -65,16 +65,16 @@ daggerheart.com
 Удалить (3)
 Условия использования
 Установить как приложение
-ХоумбрюМастерская Ольхи
+Хоумбрю
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew?as=gm1]
   dialog "Move (3)" [modal=true]
     heading "Move (3)" [level=2]
     button "Close" [focused=true]
     StaticText "Source"
     combobox "Source" [value=Alder Workshop expanded=false haspopup=menu]
-      option "Homebrew" [selected=false]
+      option "No source" [selected=false]
       option "Alder Workshop" [selected=true]
     StaticText "Section"
     combobox "Section" [value=No section expanded=false haspopup=menu]
@@ -99,18 +99,18 @@ Download JSON (3)
 EN
 Ember Axe
 Ember AxePrimary weaponUniqueTier 2 · Magic · Spellcast · Melee ... [namelen=140 namehash=269142bb]
-HomebrewAlder Workshop
+Homebrew
 Import from file
 Install as an app
 Items 4
 Lists
 LootDaggerheart
+More
 Move
 Move (3)
-My items
 New item
 No sectionPistolsBlades
-Open on start
+No sourceAlder Workshop
 Print
 Privacy
 RU

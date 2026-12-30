@@ -1,6 +1,6 @@
 # #/tables/eq_weapon ~ mid band
 # route: #/tables/eq_weapon
-# why: the 761-999 px band: the wide head with the labeled pin and the tabs, the filters behind «Фильтры»
+# why: the 761-999 px band: the wide head with «Ещё» and the tabs, the filters behind «Фильтры»
 
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/eq_weapon]
@@ -20,8 +20,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Списки" [url=/lists]
   main ""
     heading "Таблицы" [level=1]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     navigation "Таблицы"
       link "Core" [url=/tables/core_item]
       link "Hope & Fear" [url=/tables/hope_and_fear_item]
@@ -268,6 +268,7 @@ daggerheart.com
 Дополнения
 Древний ЛукУникальноеМагическое · Инстинкт · Далеко · d6+4 маг ·... [namelen=181 namehash=6d57cadc]
 ДробовикКолоссы СухоземьяФизическое · Сила · Близко · d6+2 физ ·... [namelen=180 namehash=aa9df98e]
+Ещё
 Железная СковородаУникальноеПир зверейФизическое · Сила · Вплотн... [namelen=90 namehash=b25918fc]
 Заколдованные БраслетыУникальноеHope & FearМагическое · Знание ·... [namelen=97 namehash=54bc7a23]
 Заточенные ГраблиУникальноеПир зверейФизическое · Проворность · ... [namelen=95 namehash=21f76992]
@@ -405,7 +406,6 @@ daggerheart.com
 Наручные РуныМагическое · Инстинкт · Близко · d10 маг · Одноручн... [namelen=66 namehash=f74718fb]
 Обоюдоострый МечУникальноеФизическое · Проворность · Вплотную · ... [namelen=207 namehash=cecad2c1]
 Оружие
-Открывать при запуске
 Палаш УрокаУникальноеФизическое · Искусность · Вплотную · d8+3 ф... [namelen=170 namehash=b94a9b3c]
 ПалашФизическое · Проворность · Вплотную · d8 физ · ОдноручноеНа... [namelen=90 namehash=c9de5a1e]
 Палочка ОчарованияУникальноеМагическое · Влияние · Далеко · d6+4... [namelen=199 namehash=4e655d36]
@@ -642,8 +642,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
       link "Lists" [url=/en/lists]
   main ""
     heading "Tables" [level=1]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     navigation "Tables"
       link "Core" [url=/en/tables/core_item]
       link "Hope & Fear" [url=/en/tables/hope_and_fear_item]
@@ -1170,7 +1170,7 @@ Mage OrbUniqueMagic · Knowledge · Far · d6+7 mag · One-HandedPow... [namelen
 Magus RevolverUniqueMagic · Finesse · Very Far · d6+13 mag · One... [namelen=211 namehash=b1ef3c87]
 Meridian CutlassUniquePhysical · Presence · Melee · d10+5 phy · ... [namelen=199 namehash=d192a958]
 Midas ScytheUniqueMagic · Knowledge · Melee · d10+9 mag · Two-Ha... [namelen=156 namehash=9c887ffe]
-Open on start
+More
 Other
 PitchforkUniqueBeast FeastPhysical · Strength · Melee · d10+3 ph... [namelen=78 namehash=d6e51167]
 Platinum EstocUniqueHope & FearPhysical · Finesse · Melee · d8+7... [namelen=180 namehash=add647b5]

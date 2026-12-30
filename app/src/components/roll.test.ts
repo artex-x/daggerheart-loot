@@ -19,6 +19,7 @@ import {
 } from '../ports/index.js';
 import type { Env } from '../ports/index.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
+import { pinItem } from '../test/pageHead.js';
 import type { Loot } from '../lib/data.js';
 import { sectionHash } from '../lib/hash.js';
 import { SUPPLEMENTS } from '../lib/nav.js';
@@ -385,25 +386,19 @@ describe('the whole-table supplements over the real data', () => {
 describe('pinning the section', () => {
   const OFF = 'Открывать при запуске';
   const ON = 'Открывается при запуске';
-  const pin = (name = OFF): HTMLElement => screen.getByRole('button', { name });
 
-  it('remembers the choice, and says so on the control', async () => {
-    /* The live app renames the button rather than only filling it in, so a
-       screen reader hears the state and not just the offer. The test used to
-       look it up by the "off" name both times, which is why the rename went
-       missing from the port until a parity state pressed it. */
+  it('remembers the choice, and says so in the name of the item', async () => {
     render(App, { env: at('#/roll/wondrous') });
-    expect(pin()).toHaveAttribute('aria-pressed', 'false');
-    await userEvent.click(pin());
-    expect(pin(ON)).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.queryByRole('button', { name: OFF })).not.toBeInTheDocument();
+    await userEvent.click(await pinItem(OFF));
+    expect(await pinItem(ON)).toBeInTheDocument();
+    expect(screen.queryByRole('menuitem', { name: OFF })).not.toBeInTheDocument();
   });
 
   it('says nothing was saved when the browser refuses', async () => {
     /* A control that looks pressed but did not stick is a control that lies. */
     render(App, { env: at('#/roll/wondrous', { storage: brokenStorage() }) });
-    await userEvent.click(pin());
-    expect(pin()).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(await pinItem(OFF));
+    expect(await pinItem(OFF)).toBeInTheDocument();
     /* The shell also warns that storage is off, so both live regions are on
        the page; this asks for the panel's. */
     expect(
@@ -544,7 +539,7 @@ describe('a picker of parts', () => {
     await userEvent.click(screen.getByRole('button', { name: 'На единицу больше' }));
     expect(screen.getByRole('heading', { level: 2, name: 'Бросок 2' })).toBeInTheDocument();
     await userEvent.selectOptions(select, '2');
-    expect(screen.getByRole('heading', { level: 2, name: 'Бросок 1' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Строка 1' })).toBeInTheDocument();
   });
 });
 
@@ -612,14 +607,14 @@ describe('switching between two tables', () => {
 });
 
 /* An old roll address names the page the stored slug pin points at. */
-describe('the home button on an old roll address', () => {
-  it('is pressed on #/roll/dread when #/roll/dread_gm_toolbox is pinned', async () => {
+describe('the pin on an old roll address', () => {
+  it('reads as set on #/roll/dread when #/roll/dread_gm_toolbox is pinned', async () => {
     const { container } = render(App, {
       env: at('#/roll/dread', {
         storage: memoryStorage({ 'dhloot.home.v1': '#/roll/dread_gm_toolbox' })
       })
     });
-    expect(container.querySelector('.homebtn')).toHaveAttribute('aria-pressed', 'true');
+    expect(await pinItem('Открывается при запуске')).toBeInTheDocument();
     await expectNoA11yViolations(container);
   });
 });

@@ -34,7 +34,7 @@ export interface ListShape {
 }
 
 /** The count from which a search box is drawn: lists in the add-to-list menu and on the
- *  lists index, own items, sets and rule cards on «Мои предметы». */
+ *  lists index, own items, sets and rule cards on «Хоумбрю». */
 export const LIST_SEARCH_AT = 8;
 
 /**

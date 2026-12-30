@@ -27,8 +27,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=true]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Предметы" [url=/tables/core_item]
     link "Расходники" [url=/tables/core_consumable]
     StaticText "Источники."
@@ -130,12 +130,12 @@ daggerheart.su
 Войти
 Выбрать
 Дополнения
+Ещё
 ИИ-ассистенты
 К результатам
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Открывать при запуске
 Поиск
 Поиск по названию или описанию...
 Предметы
@@ -175,8 +175,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=true]
+    button "More" [expanded=false haspopup=menu]
     link "Items" [url=/en/tables/core_item]
     link "Consumables" [url=/en/tables/core_consumable]
     StaticText "Sources."
@@ -281,7 +281,7 @@ Link to this table
 List
 Lists
 LootDaggerheart
-Open on start
+More
 Other
 Privacy
 RU

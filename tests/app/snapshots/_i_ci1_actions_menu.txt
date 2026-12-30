@@ -100,7 +100,7 @@ RootWebArea "Premium Bedroll - Daggerheart Loot Generator" [url=/i/en/ci1?v=<v>]
       menuitem "Copy name"
       menuitem "Copy image"
       menuitem "Copy link"
-      menuitem "Save to My items" [description=Signs you in first]
+      menuitem "Save to Homebrew" [description=Signs you in first]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -128,7 +128,7 @@ Print
 Privacy
 RU
 Roll
-Save to My items
+Save to Homebrew
 Search
 Share
 Sign in

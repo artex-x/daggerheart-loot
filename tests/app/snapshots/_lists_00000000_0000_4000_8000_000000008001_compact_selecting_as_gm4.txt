@@ -19,12 +19,13 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     StaticText "7 позиций из 100 · "
     ... StaticText x4 of 8 same-shape siblings elided
     button "Заметки" [expanded=false]
+    button "Поделиться" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
+    checkbox "Выбрать все" [focused=true checked=mixed]
     status ""
     checkbox "Первоклассный Спальный Мешок" [checked=true]
-    button "1 Первоклассный Спальный Мешок ПРЕДМЕТ Во время отдыха вы автома..." [expanded=false namelen=88 namehash=6018a4b1]
+    ... button x6 of 10 same-shape siblings elided
     checkbox "Пронзительная Свирель" [checked=true]
-    ... button x5 of 9 same-shape siblings elided
     button "Мин, взять 1: Пронзительная Свирель"
     button "На единицу меньше: Пронзительная Свирель"
     spinbutton "Взять: Пронзительная Свирель" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
@@ -42,7 +43,6 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     status ""
     status ""
   region "Выбранные записи"
-    checkbox "Выбрать все" [focused=true checked=mixed]
     generic ""
       StaticText "Выбрано 2 позиции · 3 шт."
       StaticText "Итого: "
@@ -51,7 +51,6 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
       StaticText "(без цены: 1)"
     button "Цены" [expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
-    button "Снять выделение"
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -93,9 +92,9 @@ daggerheart.com
 Название списка
 Наручники
 Первоклассный Спальный Мешок
+Поделиться
 Пронзительная Свирель
 Разговаривающие Сферы
-Снять выделение
 Условия использования
 Установить как приложение
 Факел Алистера
@@ -117,12 +116,13 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     StaticText "7 items of 100 · "
     ... StaticText x4 of 8 same-shape siblings elided
     button "Notes" [expanded=false]
+    button "Share" [expanded=false]
     button "More" [expanded=false haspopup=menu]
+    checkbox "Select all" [focused=true checked=mixed]
     status ""
     checkbox "Premium Bedroll" [checked=true]
-    button "1 Premium Bedroll ITEM During downtime, you automatically clear ..." [expanded=false namelen=73 namehash=8d67c367]
+    ... button x6 of 10 same-shape siblings elided
     checkbox "Piper Whistle" [checked=true]
-    ... button x5 of 9 same-shape siblings elided
     button "Min, take 1: Piper Whistle"
     button "One lower: Piper Whistle"
     spinbutton "Take: Piper Whistle" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
@@ -140,7 +140,6 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     status ""
     status ""
   region "Selected records"
-    checkbox "Select all" [focused=true checked=mixed]
     generic ""
       StaticText "Selected 2 items · 3 pcs"
       StaticText "Total: "
@@ -149,7 +148,6 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
       StaticText "(no price: 1)"
     button "Prices" [expanded=false]
     button "More" [expanded=false haspopup=menu]
-    button "Clear selection"
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -175,7 +173,6 @@ Add your own item
 Alistair's Torch
 Arcane Cloak
 Charging Quiver
-Clear selection
 EN
 Install as an app
 List name
@@ -193,6 +190,7 @@ Prices
 Privacy
 RU
 Select all
+Share
 Skip to content
 Speaking Orbs
 Take: Piper Whistle

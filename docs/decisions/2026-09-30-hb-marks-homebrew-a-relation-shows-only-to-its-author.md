@@ -1,6 +1,7 @@
 # 2026-09-30 - (HB) marks homebrew, and a homebrew relation shows only to its author
 
 - Superseded in part by "Relations and the Core tag draw on the full record card only" (2026-11-04): a row draws no relation line.
+- Amended by "The default source is named No source" (2026-12-30): the default source is «Без источника» where sources are listed; the mark stays.
 - Task: `persist-7-homebrew` (owner's items 3-6, answer to Q5 and the marker answer, 2026-09-30; planner, passes 2-4).
 - Decision: one marker everywhere, the Latin text HB in both languages. A named source's tag reads
   «<source> (HB)» as plain text and the default source's «Хоумбрю»; a homebrew name inside a

@@ -18,6 +18,7 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
     StaticText "УНИКАЛЬНОЕ"
@@ -26,7 +27,7 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
     link "показать в таблице" [url=/tables/homebrew/hb_emberaxeaaaaaaaa]
     StaticText "Магическое"
     StaticText "Лезвие тлеет и не гаснет под дождём."
-    button "В список" [expanded=false]
+    button "В список , уже в списке" [expanded=false]
     button "Поделиться"
     button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     link "Изменить" [url=/homebrew/hb_emberaxeaaaaaaaa]
@@ -48,7 +49,7 @@ RU
 daggerheart.com
 Аккаунт: gm1@example.test
 Бросок
-В список
+В список, уже в списке
 Ещё
 ИИ-ассистенты
 Изменить
@@ -62,6 +63,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 показать в таблице
 
 ## en :: tree
@@ -79,6 +81,7 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/i/en/hb_emberaxeaaaaa
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     StaticText "PRIMARY WEAPON"
     StaticText "UNIQUE"
@@ -87,7 +90,7 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/i/en/hb_emberaxeaaaaa
     link "show in the table" [url=/en/tables/homebrew/hb_emberaxeaaaaaaaa]
     StaticText "Magic"
     StaticText "The blade smoulders and does not go out in the rain."
-    button "Add to list" [expanded=false]
+    button "Add to list , already in a list" [expanded=false]
     button "Share"
     button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     link "Edit" [url=/en/homebrew/hb_emberaxeaaaaaaaa]
@@ -106,9 +109,10 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/i/en/hb_emberaxeaaaaa
 AI assistants
 API
 Account: gm1@example.test
-Add to list
+Add to list, already in a list
 EN
 Edit
+Homebrew
 Install as an app
 Lists
 LootDaggerheart

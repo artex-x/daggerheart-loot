@@ -74,6 +74,11 @@ const ru = {
   copyText: 'Скопировать текст',
   copyImg: 'Скопировать изображение',
   openPage: 'Открыть страницу',
+  recordPane: 'Карточка',
+  paneHint: 'Выберите строку - карточка откроется здесь.',
+  walkAt: '%n из %m',
+  walkPrev: 'Предыдущий предмет',
+  walkNext: 'Следующий предмет',
   openCard: 'Открыть карточку',
   showInTable: 'показать в таблице',
 
@@ -121,6 +126,10 @@ const ru = {
   roll: 'Бросить',
   rollResult: 'Результат броска',
   rollHead: 'Бросок %s',
+  /* Before a roll: the row the page opens on, one number or the pair of the two dice. */
+  rowHead: 'Строка %s',
+  rowsHead: 'Строки %s',
+  ownRoll: 'Свой бросок',
   rollPair: '%a и %b',
   setUp: 'Настроить',
   stepDown: 'На единицу меньше',
@@ -378,6 +387,8 @@ const ru = {
      button both raise - `git show 23c00a6^:app.js`. */
   addToList: 'Добавить в список',
   toList: 'В список',
+  /* Read after «В список» while a list holds the record. */
+  toListHeld: ', уже в списке',
   needsSignIn: 'нужен вход',
   listsHead: 'Списки',
   newList: 'Новый список',
@@ -398,6 +409,8 @@ const ru = {
   /* The shared page - `git show 23c00a6^:app.js`: a list from another player, and the
      button that saves the shared list as a new own list. */
   saveShared: 'Сохранить в мои списки',
+  takeItems: 'Взять предметы',
+  takeLead: 'Отметьте, что берёте, и сообщите владельцу.',
   toStart: 'На главную',
   print: 'Печать',
   printHint: 'Собрать карточки для печати: девять на лист A4',
@@ -656,10 +669,10 @@ const ru = {
   /* Homebrew: the author's own items, sources and sections, the editor and its
      failure states (docs/specs/FEATURES.md, "Homebrew"). "(HB)" is Latin in both
      languages. */
-  myItems: 'Мои предметы',
   subHomebrew:
     'Предметы, которых нет в книгах: они ищутся вместе с каталогом, попадают в таблицы и добавляются в списки.',
   srcHomebrew: 'Хоумбрю',
+  noSource: 'Без источника',
   hbTag: '%s (HB)',
   hbMark: 'HB',
   relLess: 'свернуть',
@@ -691,7 +704,7 @@ const ru = {
   quickOwn: 'Добавить свой предмет',
   quickHead: 'Свой предмет в этот список',
   quickNote:
-    'Предмет сохранится в «Мои предметы», в «Хоумбрю». Вид, источник и остальное можно задать потом в редакторе.',
+    'Предмет сохранится на странице «Хоумбрю» без источника. Вид, источник и остальное можно задать потом в редакторе.',
   quickAdded: 'Предмет «%s» создан и добавлен в список',
   quickFailed: 'Не получилось создать предмет. Проверьте соединение - текст остался в форме.',
   hbErrBookGone: 'Этот источник удалили - выберите другой.',
@@ -700,9 +713,7 @@ const ru = {
   hbGroupStats: 'Характеристики',
   hbGroupWhere: 'Где лежит',
   hbPreview: 'Предпросмотр',
-  hbTabPick: 'Мои предметы: %s',
-  hbSourceCap: 'Без источника предмет лежит в «Хоумбрю».',
-  hbCardSourceCap: 'Без источника карта лежит в «Хоумбрю».',
+  hbTabPick: 'Хоумбрю: %s',
   hbLineCap: 'Одно снаряжение на рангах 1-4: карточка рисует лесенку рангов.',
   hbSetBonusOf: 'Бонус комплекта: %s',
   hbRefsUpTo: 'Карты правил, до 3',
@@ -806,7 +817,7 @@ const ru = {
   hbDeleteMany: 'Удалить предметы (%n)? Они пропадут и из ваших списков.',
   hbDeleteSource: 'Удалить источник «%s»?',
   hbSourceStayN:
-    'Его %n предмет останется в «Хоумбрю».|Его %n предмета останутся в «Хоумбрю».|Его %n предметов останутся в «Хоумбрю».',
+    'Его %n предмет останется без источника.|Его %n предмета останутся без источника.|Его %n предметов останутся без источника.',
   hbDeleteSection: 'Удалить раздел «%s»?',
   deleteNoUndo: 'Отменить удаление нельзя.',
   hbDeleteOthers:
@@ -929,7 +940,7 @@ const ru = {
   hbRefsFull: 'У предмета «%s» уже три карты правил.',
   hbCardItemsFull: 'В карте уже %n предметов из книг - это предел.',
   hbItemChanged: 'Предмет изменили на другом устройстве. Данные обновлены - повторите.',
-  hbCardManage: 'Открыть в «Мои предметы»',
+  hbCardManage: 'Открыть в «Хоумбрю»',
   hbDeleteSet: 'Удалить комплект «%s»? Отменить удаление нельзя.',
   hbDeleteSetUsed:
     'Удалить комплект «%s»? Он указан в %r - там пропадут его название и бонус. Отменить удаление нельзя.',
@@ -944,7 +955,7 @@ const ru = {
     'Предмет «%s» есть в %l и указан в %r. Удалить его и убрать из списков?',
   limitHbCards:
     'Достигнут предел карт (комплектов и карт правил): %n. Нужно больше - напишите на daggerheart.loot@gmail.com.',
-  /* Homebrew files: «Импорт из файла» on «Мои предметы», the «Куда» rows, the bulk move and the downloads
+  /* Homebrew files: «Импорт из файла» on «Хоумбрю», the «Куда» rows, the bulk move and the downloads
      (docs/specs/FEATURES.md, "Homebrew"). */
   hbImportHead: 'Импорт предметов из файла JSON',
   hbImportHeldKeep: '%k. Уже есть - останутся как есть:',
@@ -952,8 +963,6 @@ const ru = {
   hbImportSameNamed: 'Новые с тем же названием, что у ваших:',
   hbImportCounts: 'Источников: %b, разделов: %s, карт: %c, предметов: %i.',
   hbImportWhere: 'Куда положить предметы',
-  hbImportNoBook: 'Без источника',
-  hbImportToHome: 'В «Хоумбрю»',
   hbImportToHeld: 'В «%s»',
   hbImportToFileNew: 'В «%s» (новый)',
   hbImportToNew: 'Новый источник «%s»',
@@ -963,7 +972,7 @@ const ru = {
   hbImportNoteName:
     'Источник с таким названием уже есть, но ключ другой. По умолчанию предметы попадут в ваш источник.',
   hbImportNoteAdd: 'В источник добавятся разделы: %n.',
-  hbImportNoteHome: 'В «Хоумбрю» нет разделов: предметы лягут без раздела.',
+  hbImportNoteHome: 'Без источника нет разделов: предметы лягут без раздела.',
   hbImportFull: 'В «%s» будет больше 30 разделов - выберите другой источник.',
   hbImportOverLimit:
     'Импорт не поместится: в аккаунте %c, файл добавит %k. Удалите свои предметы или разделите файл.',
@@ -1042,7 +1051,7 @@ const ru = {
   exportOverBounds: 'Этот файл нельзя импортировать целиком.',
   exportBig: 'Он больше 5 МБ: экспортируйте списки частями.',
   exportHomebrewBig:
-    'Файл homebrew.json больше 5 МБ: скачайте источники по одному на странице «Мои предметы».',
+    'Файл homebrew.json больше 5 МБ: скачайте источники по одному на странице «Хоумбрю».',
   exportManyLists: 'В нём больше 1000 списков: экспортируйте их частями.',
   exportLongLists: 'В списках %s позиций больше 5000: разделите такие списки.',
   exportHomebrewSkippedN:
@@ -1077,7 +1086,7 @@ const ru = {
   importSkipUnknown: 'пропущена - такой записи нет в данных',
   importSkipRepeat: 'пропущена - уже есть в позиции %n',
   importSkipUnheld:
-    'пропущена - этого своего предмета нет в аккаунте: сначала импортируйте файл предметов на странице «Мои предметы»',
+    'пропущена - этого своего предмета нет в аккаунте: сначала импортируйте файл предметов на странице «Хоумбрю»',
   importNameTaken: 'Список с таким названием уже есть в аккаунте - появится второй',
   importZipOther: 'В архиве есть файлы, которые эта версия не читает: %s.',
   importGo: 'Импортировать',
@@ -1094,11 +1103,11 @@ const ru = {
   importZipManyLists: 'В архиве несколько файлов lists.json: распакуйте его и выберите нужный.',
   importZipPacked: 'Архив сжат другой программой: распакуйте его и выберите lists.json.',
   importZipHomebrew:
-    'Сначала импортируйте файл homebrew.json из архива на странице «Мои предметы»: тогда списки свяжутся с этими предметами, а не с копиями.',
+    'Сначала импортируйте файл homebrew.json из архива на странице «Хоумбрю»: тогда списки свяжутся с этими предметами, а не с копиями.',
   importRefused:
     'Сервер не принял файл: данные в аккаунте изменились. Нажмите «Импортировать» ещё раз.',
   importFrozenN:
-    'Своих предметов, которых нет в аккаунте: %n - они станут вашими копиями в «Мои предметы».',
+    'Своих предметов, которых нет в аккаунте: %n - они станут вашими копиями в «Хоумбрю».',
   importMoreLists: 'и ещё %n список|и ещё %n списка|и ещё %n списков',
   importNotZip: 'Это не архив данных.',
   importErrors: 'В файле ошибки - ничего не импортировано. Исправьте их и выберите файл снова.',
@@ -1157,7 +1166,7 @@ const ru = {
   /* Purchase requests: the reader's send and flow b, the owner's panel and
      the index line (docs/specs/FEATURES.md, "Account and browser lists").
      `%w` is the count asked for, `%h` the stock. */
-  requestSend: 'Отправить запрос владельцу',
+  requestSend: 'Сообщить, что беру',
   requestSending: 'Отправляем...',
   requestSentDone: 'Запрос отправлен',
   requestSent: 'Запрос отправлен владельцу списка.',
@@ -1265,10 +1274,9 @@ const ru = {
   saveItemSignIn: 'Сначала вход в аккаунт',
   saveItemNoteList:
     'Копия попадёт в «Хоумбрю», а строки ваших списков с этим предметом будут вести на неё.',
-  signInToSaveItem: 'Войдите, и копия предмета сохранится в «Мои предметы».',
-  saveItemSaved: 'Предмет «%s» сохранён в «Мои предметы»',
-  saveItemRelinked:
-    'Предмет «%s» сохранён в «Мои предметы», строки ваших списков ведут на копию',
+  signInToSaveItem: 'Войдите, и копия предмета сохранится в «Хоумбрю».',
+  saveItemSaved: 'Предмет «%s» сохранён в «Хоумбрю»',
+  saveItemRelinked: 'Предмет «%s» сохранён в «Хоумбрю», строки ваших списков ведут на копию',
   saveItemFailed:
     'Не получилось сохранить предмет себе. Проверьте соединение и попробуйте ещё раз.',
   saveItemRefused:
@@ -1334,6 +1342,11 @@ const en: Dict = {
   copyText: 'Copy text',
   copyImg: 'Copy image',
   openPage: 'Open page',
+  recordPane: 'Card',
+  paneHint: 'Pick a row - its card opens here.',
+  walkAt: '%n of %m',
+  walkPrev: 'Previous item',
+  walkNext: 'Next item',
   openCard: 'Open card',
   showInTable: 'show in the table',
 
@@ -1369,6 +1382,9 @@ const en: Dict = {
   roll: 'Roll',
   rollResult: 'Roll result',
   rollHead: 'Roll %s',
+  rowHead: 'Row %s',
+  rowsHead: 'Rows %s',
+  ownRoll: 'My roll',
   rollPair: '%a and %b',
   setUp: 'Set up',
   stepDown: 'One lower',
@@ -1567,6 +1583,7 @@ const en: Dict = {
 
   addToList: 'Add to list',
   toList: 'Add to list',
+  toListHeld: ', already in a list',
   needsSignIn: 'sign-in required',
   listsHead: 'Lists',
   newList: 'New list',
@@ -1585,6 +1602,8 @@ const en: Dict = {
   gmLinkLine: 'GM link: GM notes are visible',
   saveFailed: 'Not saved: the browser blocks site storage, or it is full.',
   saveShared: 'Save to my lists',
+  takeItems: 'Take items',
+  takeLead: 'Tick what you take, then tell the owner.',
   toStart: 'Home',
   print: 'Print',
   printHint: 'Lay these out for printing: nine to an A4 sheet',
@@ -1817,10 +1836,10 @@ const en: Dict = {
   writeRefused:
     'The change was not saved: the server refused it. The list from your account is shown.',
 
-  myItems: 'My items',
   subHomebrew:
     'Items that are not in the books: search finds them with the catalog, they appear in the tables and go into lists.',
   srcHomebrew: 'Homebrew',
+  noSource: 'No source',
   hbTag: '%s (HB)',
   hbMark: 'HB',
   relLess: 'show less',
@@ -1852,7 +1871,7 @@ const en: Dict = {
   quickOwn: 'Add your own item',
   quickHead: 'An own item for this list',
   quickNote:
-    'The item is saved in "My items", under "Homebrew". Its kind, source and the rest can be set later in the editor.',
+    'The item is saved on the Homebrew page with no source. Its kind, source and the rest can be set later in the editor.',
   quickAdded: 'Item "%s" created and added to the list',
   quickFailed: 'Could not create the item. Check the connection - the text stays in the form.',
   hbErrBookGone: 'This source was deleted - choose another one.',
@@ -1861,9 +1880,7 @@ const en: Dict = {
   hbGroupStats: 'Stats',
   hbGroupWhere: 'Where it goes',
   hbPreview: 'Preview',
-  hbTabPick: 'My items: %s',
-  hbSourceCap: 'With no source the item goes to Homebrew.',
-  hbCardSourceCap: 'With no source the card goes to Homebrew.',
+  hbTabPick: 'Homebrew: %s',
   hbLineCap: 'One piece of equipment at tiers 1-4: the card draws a ladder of tiers.',
   hbSetBonusOf: 'Set bonus: %s',
   hbRefsUpTo: 'Rule cards, up to 3',
@@ -1965,7 +1982,7 @@ const en: Dict = {
   hbListsIn: '%n list|%n lists',
   hbDeleteMany: 'Delete the items (%n)? They also leave your lists.',
   hbDeleteSource: 'Delete the source "%s"?',
-  hbSourceStayN: 'Its %n item stays in "Homebrew".|Its %n items stay in "Homebrew".',
+  hbSourceStayN: 'Its %n item stays, with no source.|Its %n items stay, with no source.',
   hbDeleteSection: 'Delete the section "%s"?',
   deleteNoUndo: 'This cannot be undone.',
   hbDeleteOthers:
@@ -2085,7 +2102,7 @@ const en: Dict = {
   hbRefsFull: 'The item "%s" already has three rule cards.',
   hbCardItemsFull: 'The card already holds %n book items - that is the limit.',
   hbItemChanged: 'The item was changed on another device. The data is updated - try again.',
-  hbCardManage: 'Open in "My items"',
+  hbCardManage: 'Open in "Homebrew"',
   hbDeleteSet: 'Delete the set "%s"? This cannot be undone.',
   hbDeleteSetUsed:
     'Delete the set "%s"? It is named in %r - its name and bonus disappear there. This cannot be undone.',
@@ -2106,8 +2123,6 @@ const en: Dict = {
   hbImportSameNamed: 'New, with the same name as yours:',
   hbImportCounts: 'Sources: %b, sections: %s, cards: %c, items: %i.',
   hbImportWhere: 'Where the items go',
-  hbImportNoBook: 'No source',
-  hbImportToHome: 'Into "Homebrew"',
   hbImportToHeld: 'Into "%s"',
   hbImportToFileNew: 'Into "%s" (new)',
   hbImportToNew: 'New source "%s"',
@@ -2117,7 +2132,7 @@ const en: Dict = {
   hbImportNoteName:
     'A source of this name exists with another key. By default the items go into your source.',
   hbImportNoteAdd: 'Sections added to the source: %n.',
-  hbImportNoteHome: '"Homebrew" has no sections: the items go in with no section.',
+  hbImportNoteHome: 'With no source there are no sections: the items go in with no section.',
   hbImportFull: '"%s" would hold more than 30 sections - choose another source.',
   hbImportOverLimit:
     'The import does not fit: your account holds %c and the file adds %k. Delete some of your items or split the file.',
@@ -2194,7 +2209,7 @@ const en: Dict = {
   exportOverBounds: 'This file cannot be imported whole.',
   exportBig: 'It is larger than 5 MB: export the lists in parts.',
   exportHomebrewBig:
-    'The homebrew.json file is larger than 5 MB: download the sources one by one on the My items page.',
+    'The homebrew.json file is larger than 5 MB: download the sources one by one on the Homebrew page.',
   exportManyLists: 'It holds more than 1000 lists: export them in parts.',
   exportLongLists: 'Lists with more than 5000 items: %s. Split those lists.',
   exportHomebrewSkippedN:
@@ -2227,7 +2242,7 @@ const en: Dict = {
   importSkipUnknown: 'skipped - the data has no such record',
   importSkipRepeat: 'skipped - already at item %n',
   importSkipUnheld:
-    'skipped - your account does not hold this own item: first import the items file on the My items page',
+    'skipped - your account does not hold this own item: first import the items file on the Homebrew page',
   importNameTaken: 'Your account already has a list with this name - there will be two',
   importZipOther: 'The archive holds files this version does not read: %s.',
   importGo: 'Import',
@@ -2246,11 +2261,11 @@ const en: Dict = {
     'The archive holds more than one lists.json: unzip it and choose the one you need.',
   importZipPacked: 'Another program compressed this archive: unzip it and choose lists.json.',
   importZipHomebrew:
-    "Import the archive's homebrew.json on the My items page first: then the lists link those items, not copies.",
+    "Import the archive's homebrew.json on the Homebrew page first: then the lists link those items, not copies.",
   importRefused:
     'The server refused the file: your account\'s data changed. Press "Import" again.',
   importFrozenN:
-    'Own items your account does not hold: %n - they become your copies in My items.',
+    'Own items your account does not hold: %n - they become your copies in Homebrew.',
   importMoreLists: 'and %n more list|and %n more lists',
   importNotZip: 'This is not a data archive.',
   importErrors:
@@ -2303,7 +2318,7 @@ const en: Dict = {
   itemUpdated: 'The item was updated',
   cloneFailed: 'Could not save the list to your lists. Check the connection and try again.',
 
-  requestSend: 'Send a request to the owner',
+  requestSend: 'Tell the owner',
   requestSending: 'Sending...',
   requestSentDone: 'Request sent',
   requestSent: "The request was sent to the list's owner.",
@@ -2401,16 +2416,16 @@ const en: Dict = {
   noItemSub: 'The address %s leads to no item. The link may be old or mistyped.',
   findItem: 'Find the item',
   openTables: 'Open the tables',
-  saveItem: 'Save to My items',
+  saveItem: 'Save to Homebrew',
   saveItemSignIn: 'Signs you in first',
   saveItemNoteList:
     'The copy goes to "Homebrew", and the rows of your lists that hold this item will point to it.',
-  signInToSaveItem: 'Sign in and a copy of the item is saved to My items.',
-  saveItemSaved: 'Item "%s" saved to My items',
-  saveItemRelinked: 'Item "%s" saved to My items; the rows of your lists now point to the copy',
+  signInToSaveItem: 'Sign in and a copy of the item is saved to Homebrew.',
+  saveItemSaved: 'Item "%s" saved to Homebrew',
+  saveItemRelinked: 'Item "%s" saved to Homebrew; the rows of your lists now point to the copy',
   saveItemFailed: 'Could not save the item to your items. Check the connection and try again.',
   saveItemRefused:
-    'The server did not accept the copy: the data in your account changed. Press "Save to My items" again.',
+    'The server did not accept the copy: the data in your account changed. Press "Save to Homebrew" again.',
   copyArtFailed: 'Could not copy the picture - the copy was saved without it.',
 
   quoted: '"%s"',

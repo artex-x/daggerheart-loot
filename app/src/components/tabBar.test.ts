@@ -1,6 +1,7 @@
-/* The four jobs of the navigation: their links, icons and the lit job
+/* The jobs of the navigation: their links, icons and the lit job
  * (docs/specs/FEATURES.md, "Chrome"). */
 import { cleanup, render, within } from '@testing-library/svelte';
+import { tick } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fakeCloud } from '../ports/fake-cloud.js';
 import { SEED } from '../ports/fake-cloud-seed.js';
@@ -18,7 +19,12 @@ function bar(
   hash: string,
   lang: 'ru' | 'en' = 'ru',
   stored: Record<string, string> = {},
-  cloud = true
+  cloud = true,
+  user: AppState['user'] = {
+    userId: 'u1',
+    email: 'gm@example.com',
+    provider: 'google'
+  }
 ) {
   const app = new AppState(
     fakeEnv({
@@ -27,6 +33,7 @@ function bar(
       storage: memoryStorage({ 'dhloot.lang.v1': lang, ...stored })
     })
   );
+  if (cloud) app.user = user;
   const view = render(TabBar, { app });
   const nav = view.container.querySelector('nav.tabs') as HTMLElement;
   return { app, view, nav, links: [...nav.querySelectorAll('a')] };
@@ -36,24 +43,31 @@ describe('the job row', () => {
   it.each([
     [
       'ru',
-      ['Бросок', 'Таблицы', 'Поиск', 'Списки'],
+      ['Бросок', 'Таблицы', 'Поиск', 'Списки', 'Хоумбрю'],
       'Разделы',
-      ['/roll/std', '/tables', '/search', '/lists']
+      ['/roll/std', '/tables', '/search', '/lists', '/homebrew']
     ],
     [
       'en',
-      ['Roll', 'Tables', 'Search', 'Lists'],
+      ['Roll', 'Tables', 'Search', 'Lists', 'Homebrew'],
       'Sections',
-      ['/en/roll/std', '/en/tables', '/en/search', '/en/lists']
+      ['/en/roll/std', '/en/tables', '/en/search', '/en/lists', '/en/homebrew']
     ]
   ] as const)(
-    'draws four labeled links with their icons in %s',
+    'draws five labeled links with their icons signed in, in %s',
     async (lang, names, label, hrefs) => {
       const { view, nav, links } = bar('#/roll/std', lang);
       expect(nav).toHaveAttribute('aria-label', label);
       expect(links.map((a) => a.textContent)).toEqual(names);
       expect(links.map((a) => a.getAttribute('href'))).toEqual(hrefs);
-      expect(links.map((a) => a.dataset['job'])).toEqual(['roll', 'tables', 'search', 'lists']);
+      expect(links.map((a) => a.dataset['job'])).toEqual([
+        'roll',
+        'tables',
+        'search',
+        'lists',
+        'homebrew'
+      ]);
+      expect(nav).toHaveClass('five');
       for (const a of links) expect(a.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
       await expectNoA11yViolations(view.container);
     }
@@ -68,8 +82,10 @@ describe('the job row', () => {
     ['#/search', 'search'],
     ['#/lists', 'lists'],
     ['#/lists/abc', 'lists'],
-    ['#/homebrew', 'lists'],
-    ['#/homebrew/new', 'lists']
+    ['#/homebrew', 'homebrew'],
+    ['#/homebrew/sets', 'homebrew'],
+    ['#/homebrew/new', 'homebrew'],
+    ['#/tables/homebrew', 'tables']
   ])('lights one job with aria-current on %s', (hash, job) => {
     const { links } = bar(hash);
     const lit = links.filter((a) => a.getAttribute('aria-current') === 'page');
@@ -85,6 +101,23 @@ describe('the job row', () => {
       expect(nav.querySelector('a.on')).toBeNull();
     }
   );
+
+  it('draws four jobs signed out, none lit on the own items', () => {
+    const { nav, links } = bar('#/homebrew', 'ru', {}, true, null);
+    expect(links.map((a) => a.dataset['job'])).toEqual(['roll', 'tables', 'search', 'lists']);
+    expect(nav).not.toHaveClass('five');
+    expect(nav.querySelector('[aria-current]')).toBeNull();
+  });
+
+  it('draws five jobs while a stored session is read, and four when none answers', async () => {
+    const { app, nav } = bar('#/roll/std', 'ru', {}, true, null);
+    app.user = undefined;
+    await tick();
+    expect(nav.querySelectorAll('a')).toHaveLength(5);
+    app.user = null;
+    await tick();
+    expect(nav.querySelectorAll('a')).toHaveLength(4);
+  });
 
   it('draws three jobs in a build with no sign-in', () => {
     const { links } = bar('#/lists', 'ru', {}, false);

@@ -5,6 +5,8 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables]
   dialog "Кольцо Тишины" [modal=true]
+    button "Предыдущий предмет"
+    button "Следующий предмет"
     button "Закрыть"
     link "Открыть страницу" [url=/i/ci28]
     StaticText "28"
@@ -23,6 +25,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       menuitem "Скопировать изображение"
       menuitem "Скопировать ссылку"
       menuitem "Сохранить себе" [description=Сначала вход в аккаунт]
+    status ""
     status ""
 
 ## ru :: controls
@@ -106,13 +109,13 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Открывать при запуске
 Открыть страницу
 Печать
 Поделиться
 Поиск
 Поиск по названию или описанию...
 Предметы
+Предыдущий предмет
 Прочее
 Расходники
 Сетка
@@ -120,6 +123,7 @@ daggerheart.com
 Скопировать название
 Скопировать ссылку
 Скопировать текст
+Следующий предмет
 Снаряжение
 Сохранить себе
 Списки
@@ -132,6 +136,8 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
   dialog "Ring of Silence" [modal=true]
+    button "Previous item"
+    button "Next item"
     button "Close"
     link "Open page" [url=/i/en/ci28]
     StaticText "28"
@@ -149,7 +155,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
       menuitem "Copy name"
       menuitem "Copy image"
       menuitem "Copy link"
-      menuitem "Save to My items" [description=Signs you in first]
+      menuitem "Save to Homebrew" [description=Signs you in first]
+    status ""
     status ""
 
 ## en :: controls
@@ -236,14 +243,15 @@ List
 Lists
 LootDaggerheart
 More
-Open on start
+Next item
 Open page
 Other
+Previous item
 Print
 Privacy
 RU
 Roll
-Save to My items
+Save to Homebrew
 Search
 Search by name or description...
 Select

@@ -75,7 +75,9 @@ async function either(d, how, ru, en) {
 /** Presses a print control signed out, which opens its sign-in prompt; the driver names
  *  it by its text, as a screen reader does. */
 const pressPrint = async (d) => {
-  /* A record's dock holds it in «Ещё» up to 760 px. */
+  /* The one-row selection bar and a record's dock hold it in «Ещё» up to 760 px. */
+  if (await d.count('.selbarwrap:not(.idle) .morewrap'))
+    await d.openMore('.selbarwrap .morewrap > .btn');
   if ((await d.count('.cardpick')) && !(await d.count('.cardpick > .btn + .btn')))
     await d.openMore();
   await either(d, 'click', 'Печать', 'Print');
@@ -142,8 +144,9 @@ const PAGES = [
     'gm1',
     async (d) => {
       /* Up to 999 px the price mode is in the head's «Ещё» and the list notes open from the
-         meta line; up to 760 px a row's «Заметка» is in its unfolded part. */
-      if (await d.count('.lhead')) {
+         meta line, from 1000 px both are in the head; up to 760 px a row's «Заметка» is in its
+         unfolded part. */
+      if (!(await d.count('.lprices'))) {
         await d.openMore('.lhead-acts .morewrap > [aria-haspopup="menu"]');
         await either(d, 'click', 'Цены: горстями и мешками', 'Prices: in handfuls and bags');
         await either(d, 'click', 'Заметки', 'Notes');
@@ -381,7 +384,7 @@ const FOCUS_WALK = [
  *  None of the three indicators is checked in isolation, because "has a
  *  box-shadow" and "has a gold border" are also true of plenty of elements
  *  that are not focused at all - `.card`, `.panel` and friends carry a
- *  permanent drop shadow, and `.chip`/`.homebtn` carry a gold border at
+ *  permanent drop shadow, and `.die` carries a gold border at
  *  rest. The walk therefore reads every ancestor (up to four deep) twice:
  *  once while the element holds focus, once with it blurred a moment later
  *  (settled the same way, so a transitioning box-shadow is not read
@@ -425,7 +428,7 @@ async function focusWalk(page, where) {
       async (el, goldColor) => {
         /* Three indicators, read separately rather than pre-collapsed into
            one boolean - a node can carry a permanent gold border (`.chip.on`,
-           `.homebtn.on`) alongside a genuinely focus-driven outline, and
+           `.mode.on`) alongside a genuinely focus-driven outline, and
            OR-ing them at read time hides the outline's own true-to-false
            transition behind the border's constant true. Comparing the
            combined boolean before and after blur missed exactly this: three
@@ -493,11 +496,14 @@ async function landedUnderHeader(page, id) {
   }
   return page.evaluate((id) => {
     const sec = document.getElementById(id);
-    const head = document.querySelector('header');
+    /* Up to 760 px the search row sticks under the header. */
+    const find = document.querySelector('.searchrow');
+    const bars = [document.querySelector('header')];
+    if (find && getComputedStyle(find).position === 'sticky') bars.push(find);
     return {
       scrollY: window.scrollY,
       section: sec ? Math.round(sec.getBoundingClientRect().top) : null,
-      header: head ? Math.round(head.getBoundingClientRect().bottom) : 0
+      header: Math.round(Math.max(...bars.map((e) => e.getBoundingClientRect().bottom)))
     };
   }, id);
 }

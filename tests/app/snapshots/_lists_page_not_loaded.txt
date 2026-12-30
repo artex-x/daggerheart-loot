@@ -18,9 +18,6 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
     heading "Списки" [level=1]
     alert ""
       StaticText "Не получилось загрузить страницу."
@@ -46,7 +43,6 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Мои предметы
 Повторить
 Поиск
 Списки
@@ -70,9 +66,6 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
     heading "Lists" [level=1]
     alert ""
       StaticText "Could not load the page."
@@ -94,7 +87,6 @@ EN
 Install as an app
 Lists
 LootDaggerheart
-My items
 Privacy
 RU
 Retry

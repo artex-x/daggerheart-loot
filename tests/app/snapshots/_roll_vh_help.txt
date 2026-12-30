@@ -24,17 +24,17 @@ RootWebArea "Escape the Veiled Halls - Генератор лута Daggerheart" 
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Escape the Veiled Halls" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=true]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "В разделе 15 позиций приключения - 7 предметов и 8 расходников, ..." [namelen=157 namehash=67a30fb4]
     StaticText "Зелье Воспоминаний улучшается до Большого Зелья Воспоминаний, а ..." [namelen=118 namehash=5deedc1e]
-    ... StaticText x7 of 11 same-shape siblings elided
+    ... StaticText x6 of 10 same-shape siblings elided
     link "Escape the Veiled Halls" [url=https://heartofdaggers.com/products/escape-the-veiled-halls/]
     button "Бросить 1-15"
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Оберег Стойкости"
     button "Открыть карточку: Оберег Стойкости"
@@ -67,6 +67,7 @@ daggerheart.com
 В список: Оберег Стойкости
 Войти
 Вся база
+Ещё
 Ещё: Оберег Стойкости
 ИИ-ассистенты
 К содержимому
@@ -76,7 +77,6 @@ daggerheart.com
 На единицу меньше
 Оберег Стойкости
 Обычные правила
-Открывать при запуске
 Открыть карточку: Оберег Стойкости
 Поделиться: Оберег Стойкости
 Поиск
@@ -108,17 +108,17 @@ RootWebArea "Escape the Veiled Halls - Daggerheart Loot Generator" [url=/en/roll
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Escape the Veiled Halls" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=true]
+    button "More" [expanded=false haspopup=menu]
     StaticText "This section holds the adventure's 15 entries - 7 items and 8 co..." [namelen=165 namehash=20bce823]
     StaticText "The Remembrance Potion upgrades to the Major Remembrance Potion,..." [namelen=124 namehash=7c403382]
-    ... StaticText x7 of 11 same-shape siblings elided
+    ... StaticText x6 of 10 same-shape siblings elided
     link "Escape the Veiled Halls" [url=https://heartofdaggers.com/products/escape-the-veiled-halls/]
     button "Roll 1-15"
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Resilience Charm"
     button "Open card: Resilience Charm"
@@ -149,11 +149,11 @@ Escape the Veiled Halls
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Resilience Charm
 One higher
 One lower
 Open card: Resilience Charm
-Open on start
 Privacy
 RU
 Resilience Charm

@@ -18,8 +18,9 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    link "Мои предметы" [url=/homebrew]
+    link "Хоумбрю" [url=/homebrew]
     heading "Новый предмет" [level=1]
     StaticText "Хоумбрю"
     form ""
@@ -100,7 +101,6 @@ daggerheart.com
 Конфиденциальность
 Курсив
 ЛутDaggerheart
-Мои предметы
 На печати
 На экране
 НетПылающие близнецыУбранство СвятогоКомплект Ольхи (HB)+ Новый ... [namelen=75 namehash=aca7e35f]
@@ -121,6 +121,7 @@ daggerheart.com
 Улучшается до
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
 RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1]
@@ -137,8 +138,9 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    link "My items" [url=/en/homebrew]
+    link "Homebrew" [url=/en/homebrew]
     heading "New item" [level=1]
     StaticText "Homebrew"
     form ""
@@ -214,6 +216,7 @@ Create
 EN
 EN (empty)
 Equipment
+Homebrew
 In print
 Install as an app
 Italic
@@ -221,7 +224,6 @@ Item
 Lists
 LootDaggerheart
 Made from
-My items
 New rule card
 No tier
 NoneBlazing TwinsSaint's EnsembleAlder Set (HB)+ New set...

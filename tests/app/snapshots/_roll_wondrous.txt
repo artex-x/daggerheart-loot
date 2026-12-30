@@ -24,18 +24,17 @@ RootWebArea "Wondrous Environments - Генератор лута Daggerheart" [u
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Wondrous Environments" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой таблице" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Бросить 1-119"
     StaticText "РЕЗУЛЬТАТ БРОСКА (1-119)"
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Смола Бездны"
     button "Открыть карточку: Смола Бездны"
-    StaticText "1"
     StaticText "РАСХОДНИК"
     StaticText "WONDROUS ENVIRONMENTS"
     link "Смола Бездны" [description=Открыть страницу url=/i/w1]
@@ -67,6 +66,7 @@ daggerheart.com
 В список: Смола Бездны
 Войти
 Вся база
+Ещё
 Ещё: Смола Бездны
 ИИ-ассистенты
 К содержимому
@@ -75,7 +75,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывать при запуске
 Открыть карточку: Смола Бездны
 Поделиться: Смола Бездны
 Поиск
@@ -108,18 +107,17 @@ RootWebArea "Wondrous Environments - Daggerheart Loot Generator" [url=/en/roll/w
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Wondrous Environments" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this table" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     button "Roll 1-119"
     StaticText "ROLL RESULT (1-119)"
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Abyssal Sap"
     button "Open card: Abyssal Sap"
-    StaticText "1"
     StaticText "CONSUMABLE"
     StaticText "WONDROUS ENVIRONMENTS"
     link "Abyssal Sap" [description=Open page url=/i/en/w1]
@@ -149,11 +147,11 @@ EN
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Abyssal Sap
 One higher
 One lower
 Open card: Abyssal Sap
-Open on start
 Privacy
 RU
 Roll

@@ -24,8 +24,8 @@ RootWebArea "Предметы сообществ - Генератор лута D
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Предметы сообществ" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих предметах" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     combobox "Сообщество" [value=Великородное expanded=false haspopup=menu]
       option "Великородное" [selected=true]
       option "Научное" [selected=false]
@@ -38,11 +38,10 @@ RootWebArea "Предметы сообществ - Генератор лута D
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Королевская Брошь"
     button "Открыть карточку: Королевская Брошь"
-    StaticText "1"
     StaticText "ПРЕДМЕТ"
     StaticText "ВЕЛИКОРОДНОЕ"
     link "Королевская Брошь" [description=Открыть страницу url=/i/cm1]
@@ -72,6 +71,7 @@ daggerheart.com
 В список: Королевская Брошь
 Войти
 Вся база
+Ещё
 Ещё: Королевская Брошь
 ИИ-ассистенты
 К содержимому
@@ -81,7 +81,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывать при запуске
 Открыть карточку: Королевская Брошь
 Поделиться: Королевская Брошь
 Поиск
@@ -115,8 +114,8 @@ RootWebArea "Community items - Daggerheart Loot Generator" [url=/en/roll/communi
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Community items" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About these items" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     combobox "Community" [value=Highborne expanded=false haspopup=menu]
       option "Highborne" [selected=true]
       option "Loreborne" [selected=false]
@@ -129,11 +128,10 @@ RootWebArea "Community items - Daggerheart Loot Generator" [url=/en/roll/communi
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Royal Brooch"
     button "Open card: Royal Brooch"
-    StaticText "1"
     StaticText "ITEM"
     StaticText "HIGHBORNE"
     link "Royal Brooch" [description=Open page url=/i/en/cm1]
@@ -163,11 +161,11 @@ EN
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Royal Brooch
 One higher
 One lower
 Open card: Royal Brooch
-Open on start
 Privacy
 RU
 Roll

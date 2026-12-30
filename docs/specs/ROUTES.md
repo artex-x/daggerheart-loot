@@ -92,9 +92,9 @@ old address: `roll/wondrous`, `roll/dread`, `roll/voa`, `roll/dv`,
 An old id still opens the same page, with its anchor or filter tail; the
 address is not rewritten. Filter values (`f_src-dread`) keep the internal keys.
 
-The navigation draws four jobs over them: «Бросок» / "Roll" for the
-eighteen roll sections, «Таблицы» / "Tables", «Поиск» / "Search" and
-«Списки» / "Lists" (`app/src/lib/nav.ts`). «Бросок» opens the last roll section of the tab, else the
+The navigation draws up to five jobs over them: «Бросок» / "Roll" for the
+eighteen roll sections, «Таблицы» / "Tables", «Поиск» / "Search",
+«Списки» / "Lists" and, after sign-in only, «Хоумбрю» / "Homebrew" (`app/src/lib/nav.ts`). «Бросок» opens the last roll section of the tab, else the
 pinned start section when it is a roll section, else `#/roll/std`. The eighteen roll
 sections draw the mode picker in the picker row up to 760 px and the same controls in the page
 head from 761 px: Core rules, the alternate tables, the whole catalog (`roll/catalog`, no
@@ -102,7 +102,9 @@ URL id of its own; `roll/all` stays a legacy name of Core rules) and
 one «Дополнения» / "Supplements" group of the fifteen supplement sections (the picker's sheet)
 (`roll/wondrous_environments` to `roll/bog_witch`); every supplement
 address stays its own section (`FEATURES.md`, "Chrome"). «Списки» opens
-`#/lists` and lights on it, on `#/lists/<uuid>` and on every `#/homebrew` address. A build
+`#/lists` and lights on it and on `#/lists/<uuid>`. «Хоумбрю» opens `#/homebrew` and lights
+on every `#/homebrew` address; while a stored session is being read it is drawn, and signed
+out those addresses light nothing. A build
 with no sign-in configured draws three jobs, and the not-found page at `#/lists`, the
 address kept.
 
@@ -229,7 +231,7 @@ applies again if an entry that answers it comes back before that change. The
 copied filter link holds only the values in force, so it can differ from the
 address bar.
 
-The Items tab of «Мои предметы» (`#/homebrew/f_<filter>`, "Homebrew" below)
+The Items tab of «Хоумбрю» (`#/homebrew/f_<filter>`, "Homebrew" below)
 reads the `homebrew` groups with the share link's offer rule: a value no drawn
 item answers draws no pill and narrows nothing, the address keeps it until the
 next pick, and that pick writes only the values in force. There `src` is a
@@ -335,7 +337,7 @@ address kept. A build with no sign-in configured draws the not-found page.
 
 | Hash | Meaning |
 |---|---|
-| `#/homebrew` | «Мои предметы», the Items tab: the signed-in author's own items |
+| `#/homebrew` | «Хоумбрю», the Items tab: the signed-in author's own items |
 | `#/homebrew/f_<filter>` | the Items tab with its filter: `kind`, `src` (any number of values, OR'd; the source chip is `#/tables/homebrew`'s only), `sect` ("Filter grammar" above) |
 | `#/homebrew/sources` | the Sources tab: the sources and their sections |
 | `#/homebrew/sets`, `#/homebrew/sets/<key>` | the Sets tab; with a key, that set's fold open and scrolled to |
@@ -354,7 +356,7 @@ home section. A well-formed key the account does not hold, or a key of the
 other card kind, draws the tab with nothing open and keeps the address. The routes are read
 in every build, as `#/account` is: signed out they draw the sign-in prompt,
 and a build with no sign-in configured draws the not-found page and keeps
-the address. No tab reads current on them. A pin may hold `#/homebrew`, one pin for
+the address. A pin may hold `#/homebrew`, one pin for
 the four tabs, and opens it signed out with its sign-in prompt (`STATE.md`,
 `dhloot.home.v1`; `FEATURES.md`, "Homebrew"); a pin never holds a tab's own address,
 `#/homebrew/new` or an editor.
@@ -368,8 +370,8 @@ none when every item sits in a section), `hb` (the items with no source) or
 an item's key. A pin may hold it.
 
 With own items in two or more sources the table draws one source chip per
-source under the group chip, «Хоумбрю» last, and shows one source at a time.
-A chip is `#/tables/homebrew/f_src-<key>` (`f_src-hb` for «Хоумбрю»): `src`
+source under the group chip, «Без источника» last, and shows one source at a time.
+A chip is `#/tables/homebrew/f_src-<key>` (`f_src-hb` for «Без источника»): `src`
 on this table holds one value and picks the source chip. The chosen chip is
 the first `src` value that names a held source; else the source of the
 anchor; else the source of the first `sect` value; else the first chip. A

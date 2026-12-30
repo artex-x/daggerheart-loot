@@ -54,7 +54,8 @@ const HERE = __dirname;
 
    `app/sweep`'s 1180 row is split into a `ru` and an `en` row: axe runs
    both languages there, plus the RU-only focus walk, which made the unsplit
-   row the longest in the table.
+   row the longest in the table. The 320 row runs Russian only, the longer
+   language; its weight is an estimate from the 360 row.
 
    `app/golden`'s four rows keep their own weight and continue to mean "every
    fourth state" (`tests/app/golden.js`'s own `--shard=n/4`, a split of its
@@ -74,6 +75,7 @@ const SUITES = [
   ['app/print', 'dist-test/: card printing', 524.9],
   ['app/sweep', 'dist-test/: page sweep 1180 ru', 495.5, ['1180', 'ru']],
   ['app/golden', 'dist-test/: structural snapshots 2/4', 457.4, ['--shard=2/4']],
+  ['app/sweep', 'dist-test/: page sweep 320 ru', 450, ['320', 'ru']],
   ['app/golden', 'dist-test/: structural snapshots 3/4', 433.1, ['--shard=3/4']],
   ['app/golden', 'dist-test/: structural snapshots 4/4', 425.1, ['--shard=4/4']],
   ['app/golden', 'dist-test/: structural snapshots 1/4', 395.7, ['--shard=1/4']],

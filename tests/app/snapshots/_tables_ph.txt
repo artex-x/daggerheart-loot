@@ -27,8 +27,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Таблица: Pistolheart" [haspopup=dialog]
     status ""
     searchbox "Поиск по названию или описанию..."
@@ -125,6 +125,7 @@ daggerheart.com
 Все
 Выбрать
 Дополнения
+Ещё
 ИИ-ассистенты
 К результатам
 К содержимому
@@ -146,7 +147,6 @@ daggerheart.com
 Легендарный Револьвер Жеребёнок .44Основное оружиеРанг 4 · Физич... [namelen=186 namehash=65969f30]
 Легендарный Топорик на ВерёвкеОсновное оружиеРанг 4 · Физическое... [namelen=248 namehash=06a440d4]
 ЛутDaggerheart
-Открывать при запуске
 Поиск
 Поиск по названию или описанию...
 Предметы
@@ -220,8 +220,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/pistolheart]
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     button "Table: Pistolheart" [haspopup=dialog]
     status ""
     searchbox "Search by name or description..."
@@ -371,7 +371,7 @@ Link to this table
 List
 Lists
 LootDaggerheart
-Open on start
+More
 Other
 Privacy
 RU

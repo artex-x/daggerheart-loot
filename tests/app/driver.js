@@ -416,9 +416,10 @@ function makeDriver(page, target, url = TARGETS[target], { waitUntil = 'networki
      * whatever else on the row shares its name.
      */
     async tick(name, nth = 0) {
-      /* The catalog draws its ticks in the selection mode only: «Выбрать» opens it. */
+      /* A page draws its ticks in the selection mode only: «Выбрать» opens it, on a players'
+         link «Взять предметы». */
       const opened = await page.evaluate(() => {
-        const mode = document.querySelector('button.selmode');
+        const mode = document.querySelector('button.selmode, .selstart button');
         if (!mode) return false;
         mode.click();
         return true;
@@ -549,7 +550,7 @@ function makeDriver(page, target, url = TARGETS[target], { waitUntil = 'networki
     /** Opens the selection mode and answers the names of the drawn rows' boxes. */
     async tickNames() {
       await page.evaluate(() => {
-        document.querySelector('button.selmode')?.click();
+        document.querySelector('button.selmode, .selstart button')?.click();
       });
       await settle(page);
       return page.evaluate((nameSrc) => {

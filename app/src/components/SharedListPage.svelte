@@ -24,10 +24,13 @@
   import PickQty from './PickQty.svelte';
   import RecordHost from './RecordHost.svelte';
   import RowMain from './RowMain.svelte';
+  import SelAll from './SelAll.svelte';
   import SelMode from './SelMode.svelte';
   import SignInPrompt from './SignInPrompt.svelte';
   import StatusRegion from './StatusRegion.svelte';
   import TableRows from './TableRows.svelte';
+  import { keepRowsStart } from './rowsStart.svelte.js';
+  import { focusSelAll } from './selFocus.js';
   import { agoText } from '../lib/ago.js';
   import { sharedListOf, snapshotRecords } from '../lib/cloudLists.js';
   import { withRecords } from '../lib/homebrew.js';
@@ -247,6 +250,12 @@
 
   const statLine = $derived(statLineFor(app.lang, t));
   const hay = $derived(hayFor(statLine));
+  /* What the reader asked for: a new answer draws in steps again (`DrawShare`). */
+  const fresh = $derived(`${askedKey}|${encodeFilter(inForce, LIST_GROUPS)}|${q}`);
+  keepRowsStart(
+    () => app,
+    () => fresh
+  );
   const shownItems = $derived.by(() => {
     const passed = items.filter((it) => {
       const f = listFacets(it);
@@ -306,11 +315,16 @@
     }
   });
 
-  /* «Выбрать» opens the selection mode; the focus moves to the bar's «Все». */
+  /* A players' link leads with the request to the owner: «Взять предметы» stands in the place
+     of «Выбрать», and in the mode a press on a row ticks it (docs/specs/FEATURES.md,
+     "Purchase requests: the send"). */
+  const offer = $derived(app.takeOffer);
+
+  /* «Выбрать» and «Взять предметы» open the selection mode; the focus moves to «Все». */
   async function startSelecting(): Promise<void> {
     app.selecting = true;
     await tick();
-    document.querySelector<HTMLElement>('.selbarwrap .selall input')?.focus();
+    focusSelAll();
   }
 
   /* The live `S.shared` (`git show 23c00a6^:app.js`): every add-to-list menu on
@@ -447,18 +461,30 @@
         </div>
       {/if}
       <Actions style={narrow ? 'margin-bottom:10px' : 'margin-bottom:18px'}>
+        {#if offer && items.length}
+          <p class="takelead">{t.takeLead}</p>
+          {#if entries.length && !app.selecting}
+            <span class="selstart"
+              ><Button size="sm" variant="primary" onclick={() => void startSelecting()}
+                >{t.takeItems}</Button
+              ></span
+            >
+          {/if}
+        {/if}
         <!-- Only the open prompt is announced: an aria-expanded=false on
              every signed-out shared page would name a panel nobody opened. -->
         <Button
           size="sm"
-          variant="primary"
+          variant={offer && items.length ? 'plain' : 'primary'}
           on={prompting}
           expanded={prompting || undefined}
           disabled={app.cloning}
           onclick={saveShared}><Icon name="plus" />{t.saveShared}</Button
         >
-        {#if !finding && entries.length && !app.selecting}
+        {#if !finding && entries.length && !app.selecting && !offer}
           <SelMode label={t.selectMode} onclick={() => void startSelecting()} />
+        {:else if !finding && app.selecting && narrow}
+          <SelAll {app} />
         {/if}
       </Actions>
       {#if prompting && app.newListTarget === 'prompt'}
@@ -498,7 +524,7 @@
           oncopylink={() => {
             void copyFilterLink(token);
           }}
-          selectable={!app.selecting && entries.length > 0}
+          selectable={!app.selecting && entries.length > 0 && !offer}
           onselect={() => void startSelecting()}
           bind:toggle={filterToggle}
         />
@@ -516,8 +542,10 @@
             app.markArtBroken(id);
           }}
           open={openRows.has(it.id)}
+          picked={offer && app.selecting ? app.sel.has(it.id) : undefined}
           ontoggle={() => {
-            if (openRows.has(it.id)) openRows.delete(it.id);
+            if (offer && app.selecting) app.toggleSel(it.id);
+            else if (openRows.has(it.id)) openRows.delete(it.id);
             else openRows.add(it.id);
           }}
           price={(m.gold ?? 0) > 0 ? priceText(m.gold ?? 0, mode, app.lang) : undefined}
@@ -558,6 +586,7 @@
           primary
           named
           {entries}
+          {fresh}
           view="list"
           lang={app.lang}
           selected={(id: string) => app.sel.has(id)}
@@ -570,6 +599,7 @@
           }}
           onopen={openRecord}
           ticks={app.selecting}
+          pressTicks={offer}
           row={narrow ? compactRow : undefined}
         >
           {#snippet inside(it: Record_)}
@@ -633,6 +663,39 @@
   @media (min-width: 761px) {
     .notes {
       margin-top: 4px;
+    }
+  }
+
+  /* What to do on a players' link: over the buttons up to 760 px, beside them from 761 px. */
+  .takelead {
+    order: 1;
+    margin: 0;
+    font-size: var(--t-small);
+    color: var(--txt);
+  }
+
+  @media (max-width: 760px) {
+    .takelead {
+      order: 0;
+      flex: 0 0 100%;
+      line-height: 1.3;
+    }
+  }
+
+  .selstart {
+    display: flex;
+  }
+
+  /* On a players' link the two actions share one line in a 313 px column (360 px less a
+     scrollbar), so the second one gives its icon. */
+  @media (max-width: 400px) {
+    .selstart > :global(.btn.btn),
+    .selstart ~ :global(.btn.btn) {
+      padding-inline: 8px;
+    }
+
+    .selstart ~ :global(.btn svg) {
+      display: none;
     }
   }
 

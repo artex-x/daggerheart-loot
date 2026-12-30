@@ -18,8 +18,9 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    link "Мои предметы" [url=/homebrew]
+    link "Хоумбрю" [url=/homebrew]
     heading "Новый предмет" [level=1]
     StaticText "Хоумбрю"
     form ""
@@ -55,11 +56,10 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
       region "Где лежит"
         heading "Где лежит" [level=2]
         StaticText "Источник"
-        combobox "Источник" [value=Хоумбрю description=Без источника предмет лежит в «Хоумбрю». expanded=false haspopup=menu]
-          option "Хоумбрю" [selected=true]
+        combobox "Источник" [value=Без источника expanded=false haspopup=menu]
+          option "Без источника" [selected=true]
           option "Мастерская Ольхи" [selected=false]
           option "+ Новый источник..." [selected=false]
-        StaticText "Без источника предмет лежит в «Хоумбрю»."
       DisclosureTriangle "Связи" [expanded=false]
       button "Сохранить"
     generic ""
@@ -91,6 +91,7 @@ RU
 RU (не заполнен)
 daggerheart.com
 Аккаунт: gm1@example.test
+Без источникаМастерская Ольхи+ Новый источник...
 Без ранга
 Бросок
 Выбрать из предметов
@@ -102,7 +103,6 @@ daggerheart.com
 Конфиденциальность
 Курсив
 ЛутDaggerheart
-Мои предметы
 На печати
 На экране
 НетПылающие близнецыУбранство СвятогоКомплект Ольхи (HB)+ Новый ... [namelen=75 namehash=aca7e35f]
@@ -121,7 +121,7 @@ daggerheart.com
 Улучшается до
 Условия использования
 Установить как приложение
-ХоумбрюМастерская Ольхи+ Новый источник...
+Хоумбрю
 
 ## en :: tree
 RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1]
@@ -138,8 +138,9 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    link "My items" [url=/en/homebrew]
+    link "Homebrew" [url=/en/homebrew]
     heading "New item" [level=1]
     StaticText "Homebrew"
     form ""
@@ -175,11 +176,10 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
       region "Where it goes"
         heading "Where it goes" [level=2]
         StaticText "Source"
-        combobox "Source" [value=Homebrew description=With no source the item goes to Homebrew. expanded=false haspopup=menu]
-          option "Homebrew" [selected=true]
+        combobox "Source" [value=No source expanded=false haspopup=menu]
+          option "No source" [selected=true]
           option "Alder Workshop" [selected=false]
           option "+ New source..." [selected=false]
-        StaticText "With no source the item goes to Homebrew."
       DisclosureTriangle "Relations" [expanded=false]
       button "Save"
     generic ""
@@ -215,7 +215,7 @@ Consumable
 EN
 EN (empty)
 Equipment
-HomebrewAlder Workshop+ New source...
+Homebrew
 In print
 Install as an app
 Italic
@@ -223,8 +223,8 @@ Item
 Lists
 LootDaggerheart
 Made from
-My items
 New rule card
+No sourceAlder Workshop+ New source...
 No tier
 NoneBlazing TwinsSaint's EnsembleAlder Set (HB)+ New set...
 Numbered list

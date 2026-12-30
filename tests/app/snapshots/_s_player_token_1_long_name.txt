@@ -16,13 +16,13 @@ RootWebArea "Сокровищница Сокровищница Сокровищ�
     heading "Сокровищница Сокровищница Сокровищница Сокровищница Сокровищница..." [level=1 namelen=120 namehash=7ec89a3c]
     StaticText "10 позиций"
     StaticText " · Обновлено только что"
-    StaticText " · "
+    ... StaticText x2 of 6 same-shape siblings elided
     button "Заметка" [expanded=false]
+    button "Взять предметы"
     button "Сохранить в мои списки"
     status ""
     searchbox "Поиск по названию или описанию..."
     button "Фильтры" [expanded=false]
-    button "Выбрать"
     ... button x8 of 12 same-shape siblings elided
     StaticText "×2"
     StaticText "×5"
@@ -63,8 +63,8 @@ EN
 RU
 daggerheart.com
 Бросок
+Взять предметы
 Войти
-Выбрать
 Заметка
 ИИ-ассистенты
 К содержимому
@@ -93,13 +93,13 @@ RootWebArea "Сокровищница Сокровищница Сокровищ�
     heading "Сокровищница Сокровищница Сокровищница Сокровищница Сокровищница..." [level=1 namelen=120 namehash=7ec89a3c]
     StaticText "10 items"
     StaticText " · Updated just now"
-    StaticText " · "
+    ... StaticText x2 of 6 same-shape siblings elided
     button "Note" [expanded=false]
+    button "Take items"
     button "Save to my lists"
     status ""
     searchbox "Search by name or description..."
     button "Filters" [expanded=false]
-    button "Select"
     ... button x8 of 12 same-shape siblings elided
     StaticText "×2"
     StaticText "×5"
@@ -149,9 +149,9 @@ Roll
 Save to my lists
 Search
 Search by name or description...
-Select
 Sign in
 Skip to content
 Tables
+Take items
 Terms of use
 daggerheart.com

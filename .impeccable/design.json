@@ -608,8 +608,8 @@
       "name": "Job Tabs",
       "kind": "nav",
       "refersTo": "tab",
-      "description": "The three jobs (Roll, Tables, Search): real links with an icon before the label. The current job lights its label and its 2px underline.",
-      "html": "<nav class='ds-tabs' aria-label='Разделы'><a href='#' class='ds-tab ds-tab-on' aria-current='page'>Бросок</a><a href='#' class='ds-tab'>Таблицы</a><a href='#' class='ds-tab'>Поиск</a></nav>",
+      "description": "The jobs (Roll, Tables, Search, Lists, and Homebrew after sign-in): real links with an icon before the label. The current job lights its label and its 2px underline.",
+      "html": "<nav class='ds-tabs' aria-label='Разделы'><a href='#' class='ds-tab ds-tab-on' aria-current='page'>Бросок</a><a href='#' class='ds-tab'>Таблицы</a><a href='#' class='ds-tab'>Поиск</a><a href='#' class='ds-tab'>Списки</a><a href='#' class='ds-tab'>Хоумбрю</a></nav>",
       "css": ".ds-tabs { display: flex; gap: 4px; font-family: var(--ui, 'Source Sans 3 Variable', system-ui, sans-serif); border-bottom: 1px solid var(--line, #312a45); } .ds-tab { text-decoration: none; color: var(--muted, #9b93b3); padding: 9px 13px 10px; border-bottom: 2px solid transparent; font-size: 14px; font-weight: 560; white-space: nowrap; transition: 0.15s; } .ds-tab:hover { color: var(--txt, #ece8f6); } .ds-tab-on { color: var(--gold-soft, #f0d091); border-bottom-color: var(--gold, #d8ab5e); }"
     },
     {
@@ -631,7 +631,7 @@
   ],
   "narrative": {
     "northStar": "The Vault Index",
-    "overview": "The product is a treasury seen through its index. The ground is a deep violet ink, almost black, with one linear ground at the top of the page: Vault Ink Deep at the top edge becoming Vault Ink 520px down, scrolling with the page. On that ground sit the index cards: panels, record cards and table rows, each one a slightly lighter violet plate inside a single hairline seam. Every artifact carries a coloured tag that says what kind of thing it is, and a numbered seal in tabular figures that says where it stands in its book. Gold is the seal wax. It appears on the thing a person has chosen, and almost nowhere else.\n\nThe mood is quiet, exact and solemn. Nothing here is staged: the type scale is small and even, the contrast values were measured rather than guessed, and the one accent is rationed. The catalogue holds 1748 records in two languages, and players hold a phone at the table about 80% of the time, so density and thumb targets are requirements, not preferences. The design earns its ceremony from the numbering and the tagging, which are real information, and never from ornament.\n\nThe UI face is Source Sans 3, self-hosted from the build's own origin with a system stack behind it. No font service is asked for anything, and the print card is set in the same face, fitted again once it has loaded.",
+    "overview": "The product is a treasury seen through its index. The ground is a deep violet ink, almost black, with one linear ground at the top of the page: Vault Ink Deep at the top edge becoming Vault Ink 520px down, scrolling with the page. On that ground sit the index cards: panels, record cards and table rows, each one a slightly lighter violet plate inside a single hairline seam; the rows of a table and of a list are flat, with one seam between them. Every artifact carries a coloured tag that says what kind of thing it is, and a numbered seal in tabular figures that says where it stands in its book. Gold is the seal wax. It appears on the thing a person has chosen, and almost nowhere else.\n\nThe mood is quiet, exact and solemn. Nothing here is staged: the type scale is small and even, the contrast values were measured rather than guessed, and the one accent is rationed. The catalogue holds 1748 records in two languages, and players hold a phone at the table about 80% of the time, so density and thumb targets are requirements, not preferences. The design earns its ceremony from the numbering and the tagging, which are real information, and never from ornament.\n\nThe UI face is Source Sans 3, self-hosted from the build's own origin with a system stack behind it. No font service is asked for anything, and the print card is set in the same face, fitted again once it has loaded.",
     "keyCharacteristics": [
       "One accent colour, spent only on the chosen thing.",
       "A five-hue tag system that lives on badges alone.",
@@ -649,7 +649,7 @@
       },
       {
         "name": "The Seal Rule",
-        "body": "Seal Gold marks what the person chose: a chip they picked, the tab they are on, the control they focused, the main action of the panel they are in. A pressed default, a mode toggle and a selection are neutral: a check and a lit muted border, no gold.",
+        "body": "Seal Gold marks what the person chose: a chip they picked, the tab they are on, the control they focused, the main action of the panel they are in. A pressed default, a mode toggle and a selection are neutral: a check and a lit muted border, no gold. The current place in a navigation is gold text on a gold underline, never a fill; a die has a gold border and no fill.",
         "section": "colors"
       },
       {
@@ -694,7 +694,7 @@
       },
       {
         "name": "The Two Breakpoints Rule",
-        "body": "The system has two, 600px (thumb targets) and 760px (header and list layout), and a third step for the catalog column at 1000px. Every other media query belongs to one component. Do not add another system breakpoint.",
+        "body": "The system has two, 600px (thumb targets) and 760px (header and list layout), and a third step at 1000px for the catalog column, the roll pane and the list head. Every other media query belongs to one component. Do not add another system breakpoint.",
         "section": "layout"
       },
       {
@@ -704,7 +704,7 @@
       },
       {
         "name": "The First-Screen Rule",
-        "body": "At 360x640 and 1180x720 the primary content of a route starts no lower than 40% of the viewport height, with named exceptions.",
+        "body": "At 360x640 and 1180x720 the primary content of a route starts no lower than 40% of the viewport height, with named exceptions; at 320x640 and 640x360 it starts in the window above any fixed bar.",
         "section": "layout"
       },
       {
@@ -730,6 +730,11 @@
       {
         "name": "The Check Rule",
         "body": "Every pressed chip and segment draws a check before its label, gold and neutral alike. A link chip marks a place and draws none.",
+        "section": "components"
+      },
+      {
+        "name": "The Detail Pane Rule",
+        "body": "From 1440px /tables/* and /search show the picked record in a 420px pane beside the rows, in place of the dialog, with previous and next. No record opens by itself, the address does not change, and a mouse press leaves the focus on the row.",
         "section": "components"
       }
     ],

@@ -51,11 +51,11 @@ Wondrous Environments
 daggerheart.com
 Броня
 Бросок
+Взять предметы
 Влияние
 Войти
 Вплотную
 Все
-Выбрать
 Далеко
 Двуручное
 Есть улучшение
@@ -162,12 +162,12 @@ Roll
 Save to my lists
 Search
 Search by name or description...
-Select
 Show 10
 Sign in
 Skip to content
 Strength
 Tables
+Take items
 Terms of use
 Two-Handed
 Unique

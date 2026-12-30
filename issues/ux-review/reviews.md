@@ -20,8 +20,23 @@ Reports: `reviews/<batch>.md`.
 | B2-b1 keyboard focus under the dock in the record dialog | blocker | local | fixed B2 (1af668a9) |
 | B2-r1 signed-out RU lead on `/lists` wraps; case 111 no longer sees it | risk | local | fixed B2 |
 | B2-r2 two sign-in prompts open in one dock | risk | local | fixed B2 |
-| B2-r3 configured budget has 1.9 kB left for B3 | risk | deferred-scope | open (B3 refresh) |
-| B2-r4 dock in short windows wider than 760 px | risk | deferred-scope | open (B3 refresh) |
+| B2-r3 configured budget has 1.9 kB left for B3 | risk | deferred-scope | placed (B3 step 4) |
+| B2-r4 dock in short windows wider than 760 px | risk | deferred-scope | placed (B3 step 3) |
 | B2-n1..n4 local nits of the report | nit | local | fixed B2 |
+| plan-B3-b1 one-row selection bar passes 72 px at 320 px | blocker | local | fixed plan |
+| plan-B3-b2 no check of the 8px Gap Rule on touch from 761 px | blocker | local | fixed plan |
+| plan-B3-r1 reserved name «Без источника» changes the import | risk | local | fixed plan |
+| plan-B3-r2 search for the old page name misses wrapped lines | risk | local | fixed plan |
+| plan-B3-r3 Escape in the detail pane also clears ticks | risk | local | fixed plan |
+| plan-B3-r4 80 px row picture: artwork tool, test and doc omitted | risk | local | fixed plan |
+| plan-B3-r5 batch has no safe stop: one implementer per part | risk | local | fixed plan |
+| plan-B3-n1..n7 local nits of the report | nit | local | fixed plan |
+| B3-b1 detail pane action row draws as four lines | blocker | local | fixed B3 |
+| B3-r1 dialog previous/next announce nothing | risk | local | fixed B3 |
+| B3-r2 image review has no 80 px row (plan step 17) | risk | local | fixed B3 |
+| B3-r3 pane's gold action under the fold at 1440x789 | risk | deferred-scope | open (second review) |
+| B3-r4 owner sees the player's offer for a moment | risk | deferred-scope | open (second review) |
+| B3-n1..n6 local nits of the report | nit | local | fixed B3 |
+| B3-n7 rows scroll skipped after a same-table row link | nit | deferred-scope | open (second review) |
 
 B1: no second review look (one remediation cycle, orchestrator's default).

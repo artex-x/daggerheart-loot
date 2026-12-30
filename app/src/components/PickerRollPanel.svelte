@@ -44,6 +44,7 @@
       onchange={(id: string) => {
         /* The parts differ in length, so a new one starts at its first row. */
         app.rolls.one[section] = { n: 1, part: id };
+        app.rolls.done[section] = false;
       }}
     />
   {/snippet}

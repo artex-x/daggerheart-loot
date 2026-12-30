@@ -610,7 +610,7 @@ describe('the Display section', () => {
     expect([...select.options].map((o) => o.textContent)).toHaveLength(22);
     expect(select.options[2]).toHaveTextContent('Вся база');
     expect(select.options[2]).toHaveValue('#/roll/catalog');
-    expect(select.options[21]).toHaveTextContent('Мои предметы');
+    expect(select.options[21]).toHaveTextContent('Хоумбрю');
     expect(select.options[21]).toHaveValue('#/homebrew');
     await expectNoA11yViolations(container);
 
@@ -701,14 +701,14 @@ describe('the Display section', () => {
     expect(select.selectedOptions[0]?.textContent).toBe('Таблицы');
   });
 
-  it('offers «Мои предметы» last, selected for a #/homebrew pin, and pins it', async () => {
+  it('offers «Хоумбрю» last, selected for a #/homebrew pin, and pins it', async () => {
     const { storage } = openWith(as('gm2'), { [HOME_KEY]: '#/homebrew' });
     const select = (await section()).getByLabelText<HTMLSelectElement>('Раздел при запуске');
     expect(select.value).toBe('#/homebrew');
-    expect(select.selectedOptions[0]?.textContent).toBe('Мои предметы');
+    expect(select.selectedOptions[0]?.textContent).toBe('Хоумбрю');
     await userEvent.selectOptions(select, 'Поиск');
     expect(storage.get(HOME_KEY)).toBe('#/search');
-    await userEvent.selectOptions(select, 'Мои предметы');
+    await userEvent.selectOptions(select, 'Хоумбрю');
     expect(storage.get(HOME_KEY)).toBe('#/homebrew');
   });
 

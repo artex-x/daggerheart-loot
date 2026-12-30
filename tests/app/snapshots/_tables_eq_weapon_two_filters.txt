@@ -27,8 +27,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Оружие" [url=/tables/eq_weapon]
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
@@ -127,6 +127,7 @@ daggerheart.com
 Длинный МечФизическое · Проворность · Вплотную · d10+3 физ · Дву... [namelen=70 namehash=2773aef6]
 Дополнения
 Есть улучшение
+Ещё
 Железная СковородаУникальноеПир зверейФизическое · Сила · Вплотн... [namelen=90 namehash=b25918fc]
 Заточенные ГраблиУникальноеПир зверейФизическое · Проворность · ... [namelen=95 namehash=21f76992]
 Зачарованная ШвабраУникальноеПир зверейМагическое · Сила · Вплот... [namelen=91 namehash=e0e17ecc]
@@ -151,7 +152,6 @@ daggerheart.com
 Мясницкий ТопорУникальноеПир зверейФизическое · Сила · Вплотную ... [namelen=110 namehash=7cfccd3a]
 Одноручное
 Оружие
-Открывать при запуске
 Очень далеко
 ПалашФизическое · Проворность · Вплотную · d8 физ · ОдноручноеНа... [namelen=90 namehash=c9de5a1e]
 Поиск
@@ -209,8 +209,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_ti
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     link "Weapons" [url=/en/tables/eq_weapon]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
@@ -320,8 +320,8 @@ MacePhysical · Strength · Melee · d8+1 phy · One-Handed
 Magic
 Many Worlds Tavern
 Melee
+More
 One-Handed
-Open on start
 Other
 Physical
 Pistolheart

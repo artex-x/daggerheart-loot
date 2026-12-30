@@ -27,21 +27,23 @@ const barMore = (): HTMLElement =>
   });
 
 describe('the bar up to 760 px', () => {
-  it('holds «В список», «Печать» and «Ещё», and the menu holds the rest', async () => {
+  it('holds «В список» and «Ещё», and the menu holds the rest', async () => {
     const { container } = await ticked('Настой кузнеца', 'Whispering Cap');
-    const acts = [...document.querySelectorAll('.selbarwrap .selacts .btn')].map((b) =>
+    const acts = [...document.querySelectorAll('.selbarwrap .btn')].map((b) =>
       b.textContent.trim()
     );
-    expect(acts).toEqual([t.toList, t.print, t.moreMenu]);
+    expect(acts).toEqual([t.toList, t.moreMenu]);
     await userEvent.click(barMore());
     const menu = within(screen.getByRole('menu', { name: t.moreMenu }));
     expect(menu.getAllByRole('menuitem').map((i) => i.textContent.trim())).toEqual([
+      t.print,
       t.copyText,
       'Переместить (2)...',
       'Скачать JSON (2)',
-      'Удалить (2)'
+      'Удалить (2)',
+      t.clearSel
     ]);
-    expect(menu.getByRole('separator')).toBeInTheDocument();
+    expect(menu.getAllByRole('separator')).toHaveLength(2);
     expect(menu.getByRole('menuitem', { name: 'Удалить (2)' })).toHaveClass('danger');
     await expectNoA11yViolations(container);
   });

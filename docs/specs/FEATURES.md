@@ -38,43 +38,52 @@ starts with one random record, and a return shows the same draw and choices.
   `docs/decisions/2026-11-07-one-roll-row-per-item-an-upgrade-line-is-rolled-at-its-head.md`).
 - The eighteen roll pages share one layout (`RollPage`). Up to 760 px the `h1` and
   the lead are read, not drawn; the picker row comes first (the mode picker and
-  «Ещё»), then the roll controls; one results line holds «Бросок N» / "Roll N" and
-  «Настроить» / "Set up".
+  «Ещё»), then the roll controls; one results line holds «Бросок N» / "Roll N", on
+  `/roll/std` «Свой бросок» / "My roll", which opens the settings with the focus in the
+  number field, and «Настроить» / "Set up". On a page of one table the settings hold only
+  that field, so the button itself reads «Свой бросок»; `/roll/alt` and «Вся база» draw
+  «Настроить» alone.
+  Before the first roll of a mode, and after a change of its part, the line reads
+  «Строка 1» / "Row 1" («Строки» / "Rows" with both numbers for the two dice): the shown row is where the page
+  opens, not a roll. A roll and a typed number both count (`STATE.md`; «Вся база» draws on
+  arrival and has no such state).
   «Настроить» opens the settings over the results: the manual entry and, on the
   two dice modes, the source and type rows («Вся база»: "Whole catalog" below). «Ещё», the last control of the picker row,
   holds «Скопировать все варианты» (where the roll is a choice), the pin and the help;
   its help panel opens under the row. The `h1` reads «Бросок» /
-  "Roll" at every width. From 761 px the head holds the `h1`, the four mode pills,
-  the labeled pin and help (DESIGN.md, "The Head Order Rule"; from 761 to 999 px the
-  pills take the row under them), and the lead. Only `/roll/std` and `/roll/alt` draw a
+  "Roll" at every width. From 761 px the head holds the `h1`, the four mode links,
+  the help and «Ещё» with the pin (DESIGN.md, "The Head Order Rule"; from 761 to 999 px the
+  links take the row under them), and from 1000 px the lead, read and not drawn below
+  that. Only `/roll/std` and `/roll/alt` draw a
   lead, a description of the two books they combine; the other sixteen draw none, since
-  their pill names the book and the field label and the roll button say what to do
-  (DESIGN.md, "The Clarity Rule"; owner, 2026-11-06). A 320 px pane holds the roll
+  their link names the book and the field label and the roll button say what to do
+  (DESIGN.md, "The Clarity Rule"; owner, 2026-11-06). Up to 999 px the page is one column
+  with the settings folded; from 1000 px a 320 px pane holds the roll
   controls and the settings, and the results line beside it holds «Бросок N» and
   the copy button. «Бросок N» reads the two faces on the alternate tables, the
   Hope die first; the line carries no instruction.
 - A result is the card face, `RecordCard variant="face"`. A result is the tall face -
-  the picture 4:3 fading into the plate, the roll number over its top right - only
-  while the whole roll sits on one line: one result, at most 380 px wide, or two side
-  by side, in a results column of at least 641 px. Otherwise each result is the row
-  face: the picture 96 px beside the text, no number (the results line names the
-  roll). Up to 600 px that is every roll; from 761 px a four-result roll and every
-  roll in a results column under 641 px (owner, 2026-11-04). A result draws no
+  the picture 4:3 fading into the plate, the roll number over its top right - only for
+  two results side by side in a results column of at least 641 px. Otherwise each result is
+  the row face: the picture 96 px beside the text, no number (the results line names the
+  roll). A lone result in a column of at least 641 px is the row face with a 300 px picture,
+  at most 760 px wide. «ИЛИ» / "OR" stands between two results as a plain word. A result draws no
   relation line, no set line and no tier ladder, and no «Core» badge; another book
   keeps its badge. A rolled line head is no exception: its other tiers open from
-  «Открыть карточку» / "Open card" (owner, 2026-11-07). Under the plate sits a row of «В список», «Поделиться» and
-  «Ещё», which holds the copies; each control's accessible name ends with the record's
+  «Открыть карточку» / "Open card" (owner, 2026-11-07). The foot of the plate holds «В список»,
+  «Поделиться» and «Ещё» with the copies; up to 760 px «Поделиться» is the first item of «Ещё»; each control's accessible name ends with the record's
   («В список: <name>», so are «Открыть карточку», «Поделиться», «Перебросить» and «Ещё»);
   on «Вся база» the row is «Перебросить», «В список»
   and «Ещё», which holds «Поделиться» first. A sign-in loads the page again and drops the
   roll, so a sign-in from the row's «В список» returns to the record's own page, with the menu open there.
-- The five dice of Core rules are plain buttons, none gold and none lit: a die is
-  an action, not a choice. Each names the rarities it covers: up to 760 px two
-  rows, three over two, with the count over the rarities; from 761 px a list under
-  the group label «Бросить». The other modes have one gold roll button.
+- The five dice of Core rules are the page's main action, under the caption «Бросить» /
+  "Roll" at every width: a gold border and the die in gold, no fill, and none lit, because a
+  die is an action, not a choice. Each draws the count and the rarities it covers: three over
+  two up to 760 px, five in one row from 761 to 999 px, two columns in the pane from 1000 px.
+  The other modes have one gold roll button.
 - A choice among parts is a native select with the name over the value: Vault of
   Ages, Community items, Many Worlds Tavern and Formidable Flasks at every width, the rarity on the
-  alternate tables up to 760 px. From 761 px the rarity is a row of neutral chips
+  alternate tables up to 999 px. From 1000 px the rarity is a row of neutral chips
   with no tier line.
 - The source and type chips toggle; a row with every chip on draws each neutral
   pressed, and a row narrowed draws the chips left on in gold. The closed
@@ -116,14 +125,14 @@ starts with one random record, and a return shows the same draw and choices.
   text, so `/tables/homebrew` alone may draw a taller row, and the supplements
   draw one tab, the picker.
 - The eighteen roll sections share the roll job «Бросок» / "Roll" and draw
-  the mode picker in the picker row up to 760 px and the four mode pills of the page
+  the mode picker in the picker row up to 760 px and the four mode links of the page
   head from 761 px ("Chrome";
   `docs/decisions/2026-11-10-the-roll-modes-are-a-picker-row-up-to-760-px.md`, which
   amends `docs/decisions/2026-10-29-the-header-has-three-jobs-and-a-mode-row.md`). The
   fifteen supplement modes (Wondrous Environments to Bog Witch) are the
   links of the sheet's «Дополнения» / "Supplements" group, in table order, each a
   link to its section; the open one is current. A mode switch keeps the keyboard
-  focus on the lit control (the picker up to 760 px; the pressed pill, or the
+  focus on the lit control (the picker up to 760 px; the pressed link, or the
   «Дополнения» button after a supplement, from 761 px), and a focused control stays
   focused when the row changes form at 761 px. The name is the source's product name
   (`docs/decisions/2026-10-21-source-names-follow-the-source-product.md`). The
@@ -362,19 +371,19 @@ are `app/src/lib/catalogRoll.ts`).
 - The list head (`docs/decisions/2026-10-30-list-pages-share-one-head-and-one-selection-bar.md`).
   The page name «Таблицы» is the `h1` at every width; below 761 px it is read,
   not drawn, and the head is the picker row (8 px under the header, the one picker face
-  of the roll pages and «Мои предметы»): the picker, the view switch and
+  of the roll pages and «Хоумбрю»): the picker, the view switch and
   «··· Ещё» / "··· More" (the three-dot icon and the word), whose menu holds
   «Ссылка на таблицу» (not on `homebrew`), the pin and «Об этих данных». That item
   opens and folds the panel under the head; while it is open the item draws a check
   for its icon (the pin item's mark) and reads `aria-expanded="true"`, and the panel
   starts with «Закрыть», which folds it and returns the focus to «Ещё». The roll pages'
   help item and panel up to 760 px behave the same way. From
-  761 px the head is the `h1`, the group chips, the labeled pin and «Об этих данных»
+  761 px the head is the `h1`, the group links, «Об этих данных» and «Ещё» with the pin
   (DESIGN.md, "The Head Order Rule"), and the tabs follow under the head. The head
   draws the same rows on every table of a band: the
   title row, the group chips, the second-level tabs, the toolbar and the list start
   at the same place (owner, 2026-11-04). From 1000 px the group chips follow the `h1`
-  in the head row, before the pin and «Об этих данных», and wrap inside their own box;
+  in the head row, before «Об этих данных» and «Ещё», and wrap inside their own box;
   from 761 px to 999 px they take the row under them; the tabs follow under the head.
   From 761 to 999 px the rows start at 291 px in a 720 px window (measured
   2026-11-07), a named exception of the First-Screen Rule held to 294 px (DESIGN.md). The tab row keeps the
@@ -384,20 +393,20 @@ are `app/src/lib/catalogRoll.ts`).
   «Фильтры» below 1000 px (plain at no pick, «Фильтры · N» lit while a value
   is picked: a gold label on a 45% gold border), from 761 px the view switch,
   the «Свои предметы» switch and «Ссылка на таблицу», then «Выбрать» last.
-- **Stat columns** (`/tables/eq_weapon`, `eq_secondary`, `eq_armor`, list view, from 1440 px;
-  DESIGN.md "The Stat Columns Rule"): a row draws its stat parts in aligned columns at its right
-  in place of the stat sentence: a weapon five (class, trait, range, damage, burden), an
-  armor two (thresholds, score), each column as wide as the widest value of the whole table,
-  right-aligned, the right edges equal in every row of every tier section. A part the record
-  lacks leaves its cell empty. The description takes the free width left of the columns, up
-  to four lines. Below 1440 px, in the tile view, on `/search`, on the list page and on
-  `/s/` the sentence stays. A row's accessible name is the same at every width. A table
-  or search row is named by its content, the text included; a list row (the owner's and
-  `/s/`, from 761 px) is named by its name line and described by its tags and stats.
+- Up to 760 px, in a window over 480 px of height, the search row of a table stays under the
+  header while the rows scroll, at the window's top while the header is away, and the head of
+  the current section stays under it, so a reader deep in the rows can search and sees the
+  tier. A focused control and a linked row stop under both. `/search` does not stick its row:
+  it draws at most 300 ranked rows, and the reader refines the text at the top.
 - A long table or list (the owner's page and `/s/`) paints before all of it is built: the
-  first 60 rows of the page draw in the first task and 60 more in each task after it; rows that arrive later (a filter
-  cleared) and an anchored table draw at once. The counts, «Все» and the selection read
-  the data, not the drawn rows (`docs/decisions/2026-11-04-a-long-table-draws-its-rows-over-several-tasks.md`).
+  first 60 rows of the page draw in the first task and 60 more in each task after it
+  (`aria-busy` meanwhile). A new question of the reader - another table, the view, a filter,
+  a query - draws in the same steps; an edit, a live re-read and an anchored table draw at
+  once, so no row and no focus is taken away. After such a redraw a reader who is deep in the
+  rows is put at their start, with no motion, at every width. The counts, «Все», the selection
+  and previous and next read
+  the data, not the drawn rows (`docs/decisions/2026-11-04-a-long-table-draws-its-rows-over-several-tasks.md`,
+  `docs/decisions/2026-12-30-a-new-question-redraws-a-long-table-in-steps.md`).
 - The count line, «<chosen values> · Показано N из M» / "<chosen values> · N of
   M shown", draws only while a filter or a query narrows the view: under the
   search row below 761 px, the values left and the count right with no
@@ -411,12 +420,12 @@ are `app/src/lib/catalogRoll.ts`).
   and class against damage. Its button carries the panel's name.
 - The selection mode (`AppState.selecting`, memory only): the catalog draws no
   tick column until «Выбрать» / "Select" is pressed. Then the ticks and the
-  selection bar show, «Выбрать» hides and the focus moves to the bar's «Все».
-  The bar's «Все» is the one select-all control of the catalog; to tick one
+  selection bar show, «Выбрать» hides and the focus moves to «Все», which stands in the bar
+  from 761 px and in the place of «Выбрать» up to 760 px. «Все» is the one select-all control of the catalog; to tick one
   section, pick its filter value, then «Все» (owner, 2026-10-30). Ticks that arrive
   with the page (a sign-in that returns with them) open the mode. «Снять
   выделение» clears the ticks, leaves the mode, also with zero ticks, and
-  returns the focus to «Выбрать» (rule 20). `/search`, «Мои предметы» and both
+  returns the focus to «Выбрать» (rule 20). `/search`, «Хоумбрю» and both
   list pages have the same mode and bar, with no strip ("Lists").
 - A row reads its name, then its tags after it, then the stat line, then the
   description; the description takes the free width of its row, at most 3 lines up to
@@ -426,7 +435,10 @@ are `app/src/lib/catalogRoll.ts`).
   the tier in the stat line and the tier tag under a tier heading or one
   picked tier, the source tag on a one-book table or under one picked book,
   and the «Core» source tag on every row: the default book is unmarked; a row
-  from another book keeps its name. A row draws no relation line. A ticked row or tile is lit and neutral: the `--surface2`
+  from another book keeps its name. A row draws no relation line. The rows are flat, with one
+  line between them (DESIGN.md, "Cards"). A row's accessible name is its content, the text
+  included; a list row (the owner's and `/s/`, from 761 px) is named by its name line and
+  described by its tags and stats. A ticked row or tile is lit and neutral: the `--surface2`
   ground, the `--muted2` border and the checked box, never gold. A search
   marks the matched words of a name with `<mark>`, on a row and on a grid
   tile (`Marked`): a lit ground and an underline, not color alone; a stem
@@ -441,7 +453,8 @@ are `app/src/lib/catalogRoll.ts`).
   or both («Нет совпадений с «%q» среди фильтров: %v.»), and the primary
   «Сбросить фильтры» / "Reset the filters" while a filter is chosen, and while the box holds
   text «Искать «%q» везде» / "Search everywhere for "%q"" (primary when it stands alone),
-  which opens `#/search` with the same text.
+  which opens `#/search` with the same text over every kind, also when a kind was picked
+  there before.
 - Search covers all 1748 records: names, descriptions and stat lines, both
   languages at once; `#/search` shows the first 300 matches - the cap is that
   page's alone, a table's own box is not capped. A signed-in author's own items
@@ -453,7 +466,7 @@ are `app/src/lib/catalogRoll.ts`).
   Up to 760 px one row holds the visible `h1` «Поиск» and «Ещё», whose menu
   holds the pin; the intro is read, not drawn (no picker fills the row, so the
   heading stays visible). From 761 px the page head: the `h1`, the intro and
-  the labeled pin, no help. The search row follows: the search (placeholder
+  «Ещё» with the pin, no help. The search row follows: the search (placeholder
   «Поиск», named by `searchPh`, focused on arrival, at least 140 px from 360 px
   and 112 px at 320, where «Фильтры · 1» takes the room),
   «Фильтры» up to 760 px and «Выбрать» last, one line at every width.
@@ -477,7 +490,7 @@ are `app/src/lib/catalogRoll.ts`).
   «Что ищем?» / "What are you looking for?", one sentence (search reads names
   and descriptions in both languages at once) and three example queries as
   chips («зелье», «меч», «зелье лечения»; "potion", "sword", "healing
-  potion"), each of which finds a record. A press fills the box and the box
+  potion"), each of which finds a record; the plate is at most as wide as the box. A press fills the box and the box
   keeps the focus. The plate is the one place that states both languages: from 761 px
   the page lead reads «Поиск сразу по 1748 позициям - добыча, расходники и снаряжение.» /
   "Search all 1748 entries at once - loot, consumables and equipment." (owner,
@@ -546,19 +559,19 @@ are `app/src/lib/catalogRoll.ts`).
   such a record; the suggested price is the legendary item band.
 - A signed-in author's own equipment joins the equipment table of its type,
   in its tier section after the books' records. The `src` facet then offers
-  `hb` («Хоумбрю», own items with no source) and each own source after the
+  `hb` («Без источника» / "No source", own items with no source) and each own source after the
   books, sources by name.
 - **`#/tables/homebrew`**: the author's own items. With items in one
   source, one section per source and section in the `#/homebrew` order
   («Мастерская Ольхи · Холодное оружие», then the source's items outside its
-  sections under the source name, the items with no source under «Хоумбрю»
+  sections under the source name, the items with no source under «Без источника»
   last), the rows by name. With items in two or more sources, one source chip
-  per source as the table nav's second row (sources by creation, «Хоумбрю»
+  per source as the table nav's second row (sources by creation, «Без источника»
   last, no count, labeled «Источник» / "Source"; past 12 chips the row draws the first 10, the chosen one
   and «и ещё N» / «свернуть», closed when the page mounts, page memory; rule
   12), one always on, and the table shows that source only: its
   sections in order under their own names, then «Без раздела» for its items
-  with no section; «Хоумбрю» has one heading «Хоумбрю». A chip is the `src`
+  with no section; «Без источника» has one heading of its name. A chip is the `src`
   filter with one value (`f_src-<key>`, `f_src-hb`); `src` takes one value
   on this table, and two sources' values do not combine (`ROUTES.md`,
   "Homebrew"). The bare address picks the first chip and is kept; an anchor
@@ -574,7 +587,7 @@ are `app/src/lib/catalogRoll.ts`).
   grid view, its search box and a `kind` pick across all sources), a union of
   sources (`f_src-a-b` draws `a` only), a union of two sources' sections, and
   «Ничего не найдено» for an unknown `src` (it draws the first chip). The
-  Items tab of «Мои предметы» lists and searches every own item, and
+  Items tab of «Хоумбрю» lists and searches every own item, and
   `#/search` merges the own items with the catalog. A section anchor is the
   section's key, a source anchor its key (the source's items outside its
   sections), `hb` the items with no source; a row anchor that arrives with
@@ -598,7 +611,7 @@ are `app/src/lib/catalogRoll.ts`).
   1000 px, sticky under the header and scrolling inside itself, and a bottom
   sheet below it. The column ends at or above the window's bottom less 16 px at every
   page scroll (its cap follows its real top while it is not yet stuck), and the wheel
-  passes to the page at the column's ends; the Items tab of «Мои предметы» draws them too ("Homebrew");
+  passes to the page at the column's ends; the Items tab of «Хоумбрю» draws them too ("Homebrew");
   both list pages draw them as the sheet at every width ("Lists"). Where a table has
   nothing to filter by, there is neither. A row offers only values the drawn
   rows answer and shows only when it can narrow; a picked value stays offered
@@ -639,10 +652,9 @@ are `app/src/lib/catalogRoll.ts`).
 - Create, rename, reorder (drag handle or by typing a position), remove with
   undo, delete with undo. A drag lands in a gap between two rows, not on
   a row: the pointer resolves to the nearest gap, and both rows beside it
-  light, because "after 3" and "before 4" are one place. On the row above the
-  gap the mark is one 2 px gold line drawn in the 8 px gap between the two rows (after
-  the last row, under it), so an open note never covers it. The drop zone is the rows' own extent plus one measured row gap at
-  each end. The list accepts a release at every moment the highlight is
+  light, because "after 3" and "before 4" are one place. The mark is one 2 px gold
+  line on the divider between the two rows (after the last row, under it), so an open
+  note never covers it. The drop zone is the rows' own extent plus 8 px at each end. The list accepts a release at every moment the highlight is
   shown, including while the pointer crosses a row's own controls (grip,
   inputs, note) on the way through. Leaving the zone, releasing outside it,
   and Escape all cancel the drag and change nothing, including a release
@@ -703,13 +715,16 @@ are `app/src/lib/catalogRoll.ts`).
   draws the heading and «Новый список» / "New list" alone, with «нужен вход» /
   "sign-in required" under the name as its description, with no empty line and no
   separator, and the button opens the sign-in prompt in its place (two steps, kept).
-- The index's head is the page head with «Списки», under the two tabs of the lists job
-  («Списки» and «Мои предметы», "Homebrew"), with no line under it and no help. From 761 px the pin and the primary «Новый список» (plus icon) share its row,
+- «В список» shows that a list holds the one record: the check in place of the plus, and
+  the hidden «, уже в списке» / ", already in a list" after its name. The menu's caption
+  holds the record's name on a second line, cut with an ellipsis; a selection's menu draws
+  none.
+- The index's head is the page head with «Списки», with no line under it and no help. From 761 px «Ещё» with the pin and the primary «Новый список» (plus icon) share its row,
   the primary at the column's right edge; «Импорт из файла» (while the account lists are
   read) is the last control before «Выбрать» in the count row, or in the search row from
-  the eighth list, where the two follow the box and the count, as on every tab of «Мои
-  предметы» (rule 9). The head follows DESIGN.md's Head Order Rule: no siblings, so the
-  pin follows the heading and the primary ends the row. Up to 760 px the row holds the `h1`, the primary (`sm`, plus
+  the eighth list, where the two follow the box and the count, as on every tab of «Хоумбрю»
+  (rule 9). The head follows DESIGN.md's Head Order Rule: no siblings, so
+  «Ещё» follows the heading and the primary ends the row. Up to 760 px the row holds the `h1`, the primary (`sm`, plus
   icon) and «Ещё», the head buttons of every page (at 320 px the primary and «Ещё» wrap under the `h1`
   together), which holds «Импорт из файла» (while the lists are
   read) and the pin (`PinItem`); no round pin draws. Signed out, the head draws no
@@ -761,7 +776,8 @@ are `app/src/lib/catalogRoll.ts`).
   Ссылки для игроков и мастера перестанут работать. Отменить удаление нельзя.» and
   offers no undo; the focus then goes to the next card's «Ещё», else the
   previous one's, else the primary.
-- «Выбрать» opens the selection mode and focuses the bar's «Все»: each card draws
+- «Выбрать» opens the selection mode and focuses «Все» (in the bar; above the cards up to
+  760 px): each card draws
   a pick box in its top right corner, outside the card's link (32 px, a 44 px
   target, named «Выбрать: <name>» / "Select: <name>"), and no «Ещё». A ticked card
   is neutral: a lit border and the check, no gold. The bar is the one selection bar
@@ -800,7 +816,7 @@ are `app/src/lib/catalogRoll.ts`).
   unknown field. A homebrew entry of a version 2 or 3 file imports as a link
   to the own item when the account holds its key, else when it holds the
   key's derived key (the homebrew file import's rule, "Homebrew"); any other
-  with a snapshot becomes a new own item in «Хоумбрю» under the derived key,
+  with a snapshot becomes a new own item with no source under the derived key,
   made from it, its `hb_` relations taking derived keys too, and the entry
   links it; one without a snapshot is skipped (`CONTRACTS.md` section 4). One
   copy is made per distinct key and snapshot: a later entry of the same key
@@ -816,7 +832,7 @@ are `app/src/lib/catalogRoll.ts`).
   in place of the preview,
   and the preview once they are read. When the account lacks some of its own
   items, the preview says «Своих предметов, которых нет в аккаунте: 2 - они
-  станут вашими копиями в «Мои предметы».». A snapshot without a text the schema requires
+  станут вашими копиями в «Хоумбрю».». A snapshot without a text the schema requires
   (the record's four, a set card's four, a rule card's seven) is refused as not
   a copy. A file the app refuses whole says why in one alert line: not JSON, not
   a lists file, another version or none, no lists, not a data archive, a zip
@@ -831,8 +847,8 @@ are `app/src/lib/catalogRoll.ts`).
   when entries were skipped, and a report grouped by list when a list has a skip
   or a name the account holds: an unknown id, a repeated id and an own item
   without a snapshot that the account does not hold («пропущена - этого своего
-  предмета нет в аккаунте: сначала импортируйте файл предметов на странице «Мои
-  предметы»») are skipped and named with their positions and, where the data knows
+  предмета нет в аккаунте: сначала импортируйте файл предметов на странице «Хоумбрю»»)
+  are skipped and named with their positions and, where the data knows
   the record, its name, never the raw id («Позиция 4: пропущена - такой записи нет
   в данных»); a list's skips sit in a closed fold «Пропущено: N» / "Skipped: N"
   (details on request, D6), and a name the account holds is allowed and noted
@@ -842,7 +858,7 @@ are `app/src/lib/catalogRoll.ts`).
   The report draws the first 20 list blocks, then «и ещё N списков» /
   «свернуть» (rule 12); the skips are grouped by list once, so 1000 lists of
   skips draw at once. A zip's `homebrew.json` draws one line, «Сначала
-  импортируйте файл homebrew.json из архива на странице «Мои предметы»: тогда
+  импортируйте файл homebrew.json из архива на странице «Хоумбрю»: тогда
   списки свяжутся с этими предметами, а не с копиями.» (the order of "Moving to
   another account"); its other
   files are named under the preview (the first five, then «и ещё N»), and its
@@ -867,8 +883,9 @@ are `app/src/lib/catalogRoll.ts`).
   selection copy and in "Скопировать текст" alike.
 - Prices display as book units (default) or coins; the mode is per list and
   rides in the link.
-- An entry's price field reads «Цена» / "Price" and has no «?». From 1000 px, while a
-  price is set, the side column draws «Цены:» / "Prices:" with a neutral switch «Как в
+- An entry's price field is named «Цена: <name>» / "Price: <name>" and has no «?»: up to
+  999 px the word stands over the field, from 1000 px over its column. From 1000 px, while a
+  price is set, the head draws «Цены:» / "Prices:" with a neutral switch «Как в
   книге» / «Монетами» and one line «Например: <price>» / "For example: <price>", the first
   priced entry in the chosen mode; up to 999 px the mode is an item of the list «Ещё».
   Every price on the page follows it: the rows, the bar total, the price sheet, the
@@ -876,13 +893,12 @@ are `app/src/lib/catalogRoll.ts`).
 - Batch actions over a selection within a list: set prices, clear prices, shift
   all by a percentage, suggest prices from tier or rarity, copy, hide from
   players, remove. The owner's list page has the catalog's selection mode:
-  «Выбрать» opens it (on the title row up to 999 px, on its own row from
-  1000 px, last in the search row from 8 entries), the ticks draw only in it, and
+  «Выбрать» opens it (last in the action row of the head, or in the search row from 8
+  entries), the ticks draw only in it, and
   its bar is the one selection bar, drawn in the bar's place by the page itself
   (`app.pageBar`): «Все», the summary and the total, «Цены», «Скопировать
   текст», «Скрыть от игроков (N)», «Удалить (N)», «Снять выделение»; up to 760 px
-  «Цены» and «Ещё», which opens up with «Скопировать текст», «Скрыть от игроков
-  (N)» and the danger «Удалить (N)». With zero ticks the actions are off. A
+  «Цены» in the row and the rest in «Ещё». With zero ticks the actions are off. A
   ticked row is lit and neutral, as a ticked table row: no gold. «Цены» opens
   the sheet «Цены выбранных» / "Prices of the selected" with the percentage
   row, the guess rows and, in its foot, «Убрать цену (N)» and «Проставить эти
@@ -933,15 +949,20 @@ are `app/src/lib/catalogRoll.ts`).
   or search selection has no taken count and no total, and its bar reads
   «Выбрано: N» / "N selected". The bar is a region named «Выбранные записи» /
   "Selected records": it sits after the footer, outside every other
-  landmark, pinned to the bottom of the screen.   It is one shape on the
-  catalog, `/search`, «Мои предметы» and both list pages (`SelectionBar`): «Все» (a tri-state
+  landmark, pinned to the bottom of the screen. It is one shape on the
+  catalog, `/search`, «Хоумбрю» and both list pages (`SelectionBar`). From 761 px: «Все» (a tri-state
   box named «Выбрать все», its label always visible, ticking every row the
   page draws, all sections), the summary, the actions («В список» / "Add to list",
-  «Печать», «Скопировать текст», the shared page's send line), then «Снять
-  выделение» last. Below 761 px the box, the summary and the clear are one
-  row and the actions the next. With zero ticks in the catalog's selection
-  mode it reads «Выбрано: 0», the actions are off and «Снять выделение» stays
-  on. A neutral look: no gold.
+  «Печать», «Скопировать текст», the shared page's send), then «Снять
+  выделение» last. Up to 760 px one row: the short count «Выбрано: N» with the total under it
+  (the region still says the full count), one main action and «Ещё» with the others and «Снять
+  выделение» last; «Все» stands above the rows, where «Выбрать» was. The main action is «В
+  список», on a players' link «Сообщить, что беру», on the owner's list «Цены», on `/lists`
+  «Скачать JSON (N)». The total wraps, never cut; under 360 px it is the first line of «Ещё»,
+  as text. A question or a sign-in prompt takes the place of the row; there «В список» as an
+  item opens the add sheet, or signed out the prompt, which returns with the same ticks and
+  counts. With zero ticks the bar reads «Выбрано: 0», the actions are off and «Снять
+  выделение» stays on.
 - A typed quantity is held to 99, and a negative one to none; the field then shows the held value.
 - A list of two or more entries has «Бросить по списку» / "Roll on this list", a button
   with `aria-expanded` in the action row (in the list «Ещё» up to 999 px), which opens the
@@ -966,13 +987,11 @@ are `app/src/lib/catalogRoll.ts`).
   at one width for every row, the two boxes equally tall; a note with no sibling is one
   wide box of at most 120ch (owner, 2026-11-19,
   `docs/decisions/2026-11-19-a-note-pair-takes-two-equal-columns-and-the-owner-rows-rail-runs-full-height.md`).
-  The owner page's note group is the viewport minus the side column, the rail and the
-  padding, so a pair stands side by side from a group of about 652 px: between 1000 and
-  about 1211 px the owner page stacks while the shared page stands side by side.
-  The owner's 296 px side plate and the note edit box keep their widths. The two notes of an entry, and the two of the list,
+  A pair stands side by side from a group of about 652 px. The note edit box keeps its
+  width. The two notes of an entry, and the two of the list,
   are one note area: closed, each filled note draws read-only in a full box, the GM
   note's box on the darker ground; «Заметка» (a filled note adds a dot and the
-  hidden «, заполнена»), the side column's «Изменить» or «Заметки ▾» up to 999 px opens
+  hidden «, заполнена»), the head's «Изменить» or «Заметки ▾» up to 999 px opens
   it: a neutral switch «Для игроков» / «Только для мастера» (a dot on an option whose
   note is filled), one field for the chosen note, named by it and described by its
   caption «Видна по ссылке для игроков» / «Игроки не видят», then «Готово», which closes
@@ -1022,7 +1041,7 @@ address kept, and no add-to-list control is drawn.
   boxed prompt under a pressed control (the shared page's «Сохранить в мои списки», the
   record's «Печать» and «Сохранить себе») give «Войти» the focus and offer
   «Отмена», which closes the prompt and returns the focus to the control that had
-  it. A page-level prompt (`#/lists`, `#/lists/<id>`, «Мои предметы» with its
+  it. A page-level prompt (`#/lists`, `#/lists/<id>`, «Хоумбрю» with its
   editor, `#/tables/homebrew`, `#/p/<id>`) is one plate, in every one of them: the
   kind glyph, the lead and one «Войти» (the default form of `SignInPrompt`). It
   leaves the focus where it is and has no «Отмена». Only a prompt that answers a
@@ -1170,9 +1189,9 @@ address kept, and no add-to-list control is drawn.
   (focused; at most 120 characters), «Описание» (at most 3000, with the
   counter «N / 3000» past 2500; a box of rule 18 with bold, italic, both
   lists and «Просмотр»), «Добавить в список», «Отмена» and the note
-  «Предмет сохранится в «Мои предметы», в «Хоумбрю». Вид, источник и
+  «Предмет сохранится на странице «Хоумбрю» без источника. Вид, источник и
   остальное можно задать потом в редакторе.». «Добавить в список» (or Enter
-  in the name) makes a plain item in «Хоумбрю», awaited, then adds it to the
+  in the name) makes a plain item with no source, awaited, then adds it to the
   list through the buffer as a link (last, right above the row), clears
   the fields, focuses the name and toasts «Предмет «%s» создан и добавлен в список»
   with «Изменить», which opens the item's editor in a new tab. No name draws «Введите
@@ -1257,10 +1276,18 @@ address kept, and no add-to-list control is drawn.
   toggle for each note the link holds, «Заметка» / "Note" and on a GM link
   «Заметка мастера» / "GM's note", each opening its note in place under the
   head (closed on arrival); each is the owner's page's meta-line toggle, underlined
-  with a chevron that turns while open (`MetaToggle`; owner, 2026-11-06); then «Сохранить в мои списки» and «Выбрать», and the rows,
+  with a chevron that turns while open (`MetaToggle`; owner, 2026-11-06); then the actions, and the rows,
   numbered 1 to N at every width (the book's roll number stays in the open card); up to 760 px
-  a folded row with a players' note adds one line «Для игроков: ...», cut with an ellipsis,
-  with the selection mode and bar: taking some rows, or all of them after «Все», into a
+  a folded row with a players' note adds one line «Для игроков: ...», cut with an ellipsis.
+  On a players' link that is not the reader's own list, and while the list has an entry, the
+  page leads with the request to the owner: the line «Отметьте, что берёте, и сообщите
+  владельцу.» / "Tick what you take, then tell the owner.", the gold «Взять предметы» / "Take
+  items", which opens the selection mode in the place of «Выбрать», and a plain «Сохранить в
+  мои списки»; in the mode a press on a row ticks it, says so (`aria-pressed`) and opens no
+  card, and a row that is open stays open. A GM link and the owner's own view keep the gold
+  «Сохранить в мои списки» and «Выбрать», and a press on a row opens it as on every other
+  page: there people read a card while they tick.
+  The selection mode and bar: taking some rows, or all of them after «Все», into a
   new or an existing list is the bar's add-to-list control, which carries the
   taken count as the quantity (none for a count of 1), the price and a row's
   players' note, never the GM's note; the bar shows the selection summary and
@@ -1320,7 +1347,7 @@ address kept, and no add-to-list control is drawn.
   alike entries shows the search box alone. The rows are Тип / Type
   («Предметы», «Расходники», «Оружие», «Вторичное», «Броня»), Источник /
   Source (the books in book order, «Предметы сообществ», the frames, then
-  «Хоумбрю» and each own or linked source by name), Ранг / Tier, Класс,
+  «Без источника» and each own or linked source by name), Ранг / Tier, Класс,
   Характеристика, Дистанция, Хват and Линейка. A row offers only the values
   the entries the page draws answer, so a players' link never offers a
   GM-only entry's value, and is drawn only with two values or more, or one
@@ -1342,15 +1369,17 @@ address kept, and no add-to-list control is drawn.
   back first, and the copied link holds only the values in force. No match
   draws «Ничего не найдено» and «Сбросить всё», which clears the query and the
   filter. A ticked entry the filter hides stays ticked and counted (a buyer
-  picks across filters); the bar's «Все» ticks the drawn rows only. While a
+  picks across filters); «Все» ticks the drawn rows only. While a
   query or a value narrows, the lead line's count reads «Показано N из M» /
   "N of M shown".
 - **The compact row** (owner, 2026-11-03, C1b;
   `docs/decisions/2026-11-05-list-rows-fold-on-a-phone-and-the-list-filter-stays-in-memory.md`):
-  up to 760 px both list pages draw each entry as a compact row of about 77 px:
+  up to 760 px both list pages draw each entry as a compact row of about 77 px, flat with one
+  line between two rows:
   the 44 px picture with the entry's true list number on a plate, the name on up
   to two lines (the number is bare, «1», where `/search` writes «№ 89»: a «№ » would
-  take three characters of the name column at 360 px; kept 2026-11-06), the meta line and one line cut with an ellipsis. The meta line
+  take three characters of the name column at 360 px; kept 2026-11-06), the meta line and one line cut with an ellipsis (up to two for the stats of
+  equipment). The meta line
   holds the first kind badge, then the price (it wraps and is never cut), else
   another book's tag (one line with an ellipsis; never «Core»), then the note
   mark while the entry has a note (a players' link marks only a players' note)
@@ -1374,36 +1403,41 @@ address kept, and no add-to-list control is drawn.
   first kind badge and, on a row with no price, the source tag, which the head then
   shows: each fact draws once (owner, 2026-11-18). The drop mark draws on the
   compact row too. From 761 px the full row stays.
-- **The compact head** (owner, 2026-11-03, D-head 1; to 999 px, owner 2026-11-06): up to
-  999 px the owner's page draws the name, «Выбрать» and «Ещё» on one row and the meta line under
-  them, which ends «· Заметки ▾» / "Notes" opening the list notes in place
-  (closed on arrival). The list «Ещё» holds «Поделиться», «Печать», «Бросить по
-  списку», a separator, «Цены: монетами» / «Цены: горстями и мешками» while an entry is
+- **The owner's head**: up to
+  999 px the owner's page draws the name on its own line, the meta line under
+  it, which ends «· Заметки ▾» / "Notes" opening the list notes in place
+  (closed on arrival), and the action row: «Поделиться» (gold; plain on an empty list, whose
+  plate holds the gold button), from 761 px «Печать» and «Бросить по списку», «Ещё», and
+  «Выбрать» last. The list «Ещё» holds up to 760 px «Печать» and «Бросить по
+  списку» and a separator, then «Цены: монетами» / «Цены: горстями и мешками» while an entry is
   priced, «Скопировать текст», «Скачать JSON», a separator and the danger
-  «Удалить список»; an item with no target leaves (no «Печать» without a read
-  item, no roll under 2 entries). The side column and its price switch do not draw up to
-  999 px: «Заметки ▾» (the meta-line toggle, underlined with a chevron that turns while
+  «Удалить список»; an action with no target leaves (no «Печать» without a read
+  item, no roll under 2 entries). The price switch does not draw up to
+  999 px. «Заметки ▾» (the meta-line toggle, underlined with a chevron that turns while
   open) opens the list notes' area under the head, and «Бросить по списку» the roll
   panel; the read-only list notes show only in that area. The inline rename in the `h1`
   stays, one line with an ellipsis while it has no focus. From 761 to 999 px the rows
   keep the full row; only the head is compact, so the first entry starts in the first
-  screen at 768x1024 and 900x720 (DESIGN.md, "The First-Screen Rule").
-- **The side column** (from 1000 px): the rename `h1`, the meta line, the action row
-  «Поделиться» (caret, `aria-expanded`), «Печать», «Бросить по списку» and «Ещё» (copy,
-  JSON, delete), the price switch while a price is set, and the list notes (read-only
-  boxes and «Изменить», or the open area), in a 330 px plate at the right of the rows,
-  first in the DOM so Tab reaches the actions before the rows, and not sticky. Its rename
+  screen at 768x1024 and 900x720 (DESIGN.md, "The First-Screen Rule"). «Поделиться» opens its
+  panel directly under the head at every width, and the start of a selection closes it.
+- **From 1000 px** the head spans the page: the rename `h1` and the meta line, the action
+  row at their right («Поделиться» (caret, `aria-expanded`), «Печать», «Бросить по списку»,
+  «Ещё» (copy, JSON, delete), «Выбрать»), and under them the list notes (read-only
+  boxes and «Изменить», or the open area) with the price switch at their right while a price is set. Its rename
   field wraps the whole name and grows with it; Enter adds no line break and the focus
-  stays in the field, and a pasted line break becomes one space. A position typed with
+  stays in the field, and a pasted line break becomes one space. Then an
+  open share panel, the roll panel, the requests panel, the search row, one caption row
+  («№», «Предмет», «Кол-во», «Цена», hidden from assistive technology), the
+  rows and «Добавить свой предмет». A position typed with
   Enter keeps the focus in the moved row's position field, and «Вернуть» after a removal
   (one row or the selection) puts it on the restored row (the first one; a row the search
   or the filter hides leaves it on `#main`). The «Позиция», «Кол-во» and «Цена» fields
   name their record. A focus in the head at the 999/1000 px crossing goes to the
-  same control in the other head: the name field, else the list «Ещё». The rows column holds an
-  open share panel, the roll panel, the requests panel, the search row or «Выбрать», the
-  rows and «Добавить свой предмет». A full row draws its grip, tick, position, body, then
+  same control in the other head: the name field, else the list «Ещё». A full row draws its grip, tick, position, body, then
   «Кол-во», «Цена», «Заметка» and «Ещё: <name>»; in a rows column under 760 px they take
-  a line under the row's text, inline from 760 px.
+  a line under the row's text, inline from 760 px. From 1000 px «Заметка» and «Ещё» are icons
+  with their names and a tooltip, and with a mouse the quantity and the price draw no box
+  until the row is hovered or the field has the focus; on touch they keep it.
 - **Search and filter on the owner's page**: from 8 entries, latched per list
   as on `/s/`, the owner's page draws the same search row and filter sheet,
   with no filter link: the filter is page memory and never in the address
@@ -1470,11 +1504,10 @@ address kept, and no add-to-list control is drawn.
   finds nothing new redraws nothing. «изменён N назад» and «Обновлено N
   назад» move with the same 45 s clock while the page stays open.
 - **Purchase requests: the send**: on a `#/s/` page every reader but the
-  list's owner, signed in or not, has «Отправить запрос владельцу» / "Send a request
-  to the owner" last in the selection bar's actions; up to 760 px it is the second item of
-  «Ещё» (after «Скопировать текст»), so the bar is one action row, «В список»,
-  «Печать» and «Ещё», 118 px at 360 px (DESIGN.md, "The Phone-First Rule"). The item
-  closes the menu when pressed and keeps its states for the next opening. It
+  list's owner, signed in or not, has «Сообщить, что беру» / "Tell the owner": the first and
+  gold action of the selection bar, and up to 760 px the one in its row, so a request takes
+  three presses from the open page: «Взять предметы», a row, «Сообщить, что беру». On a GM
+  link it is plain, after «В список», and an item of «Ещё» up to 760 px. It
   sends the owner a request for the ticked entries with their taken
   counts; while it runs it reads «Отправляем...» and is disabled. Success
   keeps the selection and its counts, toasts «Запрос отправлен владельцу
@@ -1737,7 +1770,7 @@ address kept, and no add-to-list control is drawn.
   lists file of more than 5 MB in UTF-8, alone or as the zip's `lists.json`,
   adds «Он больше 5 МБ: экспортируйте списки частями.» after the first sentence;
   the zip's `homebrew.json` of more than 5 MB says «Файл homebrew.json больше 5
-  МБ: скачайте источники по одному на странице «Мои предметы».». The import
+  МБ: скачайте источники по одному на странице «Хоумбрю».». The import
   refuses either file past 5 MB, so the toast says it at download time, before
   an account delete. A homebrew entry whose item neither the account nor the
   last read of linked items holds (deleted on another device before the lists
@@ -1807,10 +1840,11 @@ address kept, and no add-to-list control is drawn.
   on the page, in the dialog and in the editor's preview. A roll result, a row
   and a tile do not (owner, 2026-12-23). The action
   row is, in this order: «В список» / "Add to list" (the one gold primary), «Поделиться»,
-  «Печать», «Изменить» (the author only) and «Ещё». Up to 760 px it is a dock of one row at
-  the bottom of the window or of the sheet, «В список», «Поделиться» and «Ещё», at every
-  height; «Печать» and «Изменить» are then the first items of «Ещё», with the same icons
-  and disabled states, and at 340 px and below the dock's labels stay and its icons go. A
+  «Печать», «Изменить» (the author only) and «Ещё». Up to 760 px, and in a window of 480 px of
+  height or less at every width, it is a dock of one row at
+  the bottom of the window or of the sheet. Up to 760 px it holds «В список», «Поделиться» and
+  «Ещё», and «Печать» and «Изменить» are the first items of «Ещё», with the same icons
+  and disabled states; from 761 px it holds them all; and at 340 px and below the dock's labels stay and its icons go. A
   sign-in prompt takes its own row in the dock, and its «Отмена» returns the focus to the
   control that opened it. «Ещё» is a menu of «Скопировать текст»,
   «Скопировать название», «Скопировать изображение» (with a picture only),
@@ -1829,7 +1863,7 @@ address kept, and no add-to-list control is drawn.
   the link, or for an item with none the text, goes to the clipboard. The list,
   the share-link panel and the selection bar copy to the clipboard and do not use
   the share sheet.
-- A roll result has the add control, «Поделиться» and «Ещё» under its plate, and no
+- A roll result has the add control, «Поделиться» and «Ещё» in the foot of its plate, and no
   «Печать»; the copies are in «Ещё», without «Сохранить себе». The add menu opens
   by the overlay rule ("Chrome"): down where the window has room below, else up,
   and the page never scrolls to it.
@@ -1880,10 +1914,10 @@ address kept, and no add-to-list control is drawn.
   says «Предмет обновлён» / "The item was updated" once per re-read that
   meets a new revision of the drawn item, and «Предмета по этому адресу нет» once when a
   drawn item goes; a first read that finds nothing says nothing.
-- **«Сохранить себе» / "Save to My items"**, an item of «Ещё», on another account's item - on
+- **«Сохранить себе» / "Save to Homebrew"**, an item of «Ещё», on another account's item - on
   `#/h/` and in the record modal of a list row that links it - and on a
   catalog record - on `#/i/<id>` and in its record modal - makes an ordinary
-  own item in «Хоумбрю» (no source, no section) from what the reader sees,
+  own item with no source and no section from what the reader sees,
   one more at each press, each under a new key
   (`docs/decisions/2026-10-21-each-save-to-my-items-press-makes-a-new-copy.md`).
   A copy of another account's item drops the `hb_` keys of the author's other
@@ -1909,9 +1943,8 @@ address kept, and no add-to-list control is drawn.
   and signed out «Сначала вход в аккаунт» / "Signs you in first"; otherwise
   the item has no second line. The press relinks in place every such row
   to the copy, each keeping its position, quantity, price, both notes and
-  the «Только для мастера» mark, and toasts «Предмет «%s» сохранён в «Мои
-  предметы», строки ваших списков ведут на копию», else «Предмет «%s»
-  сохранён в «Мои предметы»», with the copy's name, each with «Изменить» to
+  the «Только для мастера» mark, and toasts «Предмет «%s» сохранён в «Хоумбрю», строки ваших списков ведут на
+  копию», else «Предмет «%s» сохранён в «Хоумбрю»», with the copy's name, each with «Изменить» to
   the copy's `#/homebrew/<key>` in a new tab; each relinked row's key
   becomes the copy's. A catalog record's list rows stay on the record, and
   its record modal stays open. The press closes the menu; the item is
@@ -1919,7 +1952,7 @@ address kept, and no add-to-list control is drawn.
   The item draws signed out, and signed in once the reader's items are
   read. A pending purchase request line of a relinked row's old key draws the
   raw key and reads short. Signed out the press opens a boxed sign-in prompt
-  under the row, «Войдите, и копия предмета сохранится в «Мои предметы».»;
+  under the row, «Войдите, и копия предмета сохранится в «Хоумбрю».»;
   the sign-in returns to the page (from a modal, to the item's or the
   record's own address) and one copy is made once the reader's items are
   read; a failed read of them says «Не получилось загрузить ваши предметы.»
@@ -2122,7 +2155,7 @@ address kept, and no add-to-list control is drawn.
   account's item in a list adds nothing to a catalog card, and the «Свои предметы» switch does not
   hide them. The account's own set and rule cards also draw on the book items
   they hold (`items`): the set line, the bonus linked to the Sets tab, the
-  rule card after the book's with «Открыть в «Мои предметы»». Under an own
+  rule card after the book's with «Открыть в «Хоумбрю»». Under an own
   set every member past the third folds, catalog records included, the
   catalog ones in catalog order, then the own ones by name; the record page,
   print and the copied text alike. A homebrew name reads «<name> (HB)» and a homebrew rung «<tier>
@@ -2171,8 +2204,31 @@ address kept, and no add-to-list control is drawn.
   modal, the page behind it is inert, and focus moves to its labeled «Закрыть» on
   open, also when the card scrolls, and returns to the opener on close. From 761 px it
   is a centered card up to 980 px wide, «Закрыть» staying in view while the card
-  scrolls. Up to 760 px it is a bottom sheet with a sticky head and the record page's
-  dock.
+  scrolls. Up to 760 px, and in a window of 480 px of height or less, it is a bottom sheet with
+  a sticky head and the record page's dock.
+- **The detail pane** (DESIGN.md, "The Detail Pane Rule"): on `/tables/*` and `/search`, from
+  1440 px in a window over 480 px of height, a press on a row or a tile shows the record in a
+  region «Карточка» / "Card" beside the rows, in place of the modal. It opens empty with
+  «Выберите строку - карточка откроется здесь.» / "Pick a row - its card opens here.", and no
+  large picture loads before a press. Its head reads «1 из 529» / "1 of 529" while the rows
+  hold the record, then previous, next and «Открыть страницу»; under it the dossier and its
+  action row. A mouse press leaves the focus on the row, and a hidden status says the record's
+  name; a keyboard press moves the focus to the pane's first control, and Escape there returns
+  it to the row and keeps the ticks (an open menu closes first, on its own press). The row of
+  the shown record is lit and marked `aria-current`. The address does not change and Back
+  leaves the page. A filter or a query keeps the record, with no count while the rows do not
+  hold it; on `/search` a query or a kind with no row closes it, because the start and empty
+  plates take the pane's place; a navigation empties the pane; a record that leaves the index closes it and the
+  focus goes to `#main`. A window that crosses 1440 px, or 480 px of height, keeps the record
+  open in the other form.
+- **Previous and next** («Предыдущий предмет» / "Previous item", «Следующий предмет» / "Next
+  item"), in the pane and in the modal of `/tables/*` and `/search` (the modal says the new
+  record's name through a hidden status): they step through the
+  drawn rows in the page's order. The first and the last record turn one off, and the focus
+  then goes to the other. A tier rung outside the rows keeps the place of the last row that
+  was shown. The modal keeps one history entry, so Back closes it in one press; after a walk
+  its close puts the focus on the row of the last record, scrolled into view. No other page
+  draws them.
 - The modal leaves the address bar as it is (owner, 2026-10-28): opening and
   closing it writes nothing, and its copy button hands out the record's link
   while the bar shows the page under it (rule 17 of "Consistency rules").
@@ -2188,29 +2244,30 @@ address kept, and no add-to-list control is drawn.
 
 ## Homebrew
 
-A signed-in GM makes items that are not in the books: «Мои предметы» /
-"My items". Homebrew items live in the account only
+A signed-in GM makes items that are not in the books, on the page «Хоумбрю» /
+"Homebrew". Homebrew items live in the account only
 (`docs/decisions/2026-09-30-a-homebrew-item-carries-the-whole-catalog-shape.md`).
 
-- **The tabs of the lists job**: `/lists` and `#/homebrew` with its tabs start with the
-  same two links, «Списки» / "Lists" and «Мои предметы» / "My items", in the underlined look
-  of the table tabs, in a navigation named «Списки». They stand 8 px under the header at
-  every width, signed in and out, while a page loads and over a failed load, so a switch
-  moves nothing and keeps the focus on the pressed link. One list and the editor draw none.
+- **The names**: «Хоумбрю» / "Homebrew" is the job, the page, the tab title, the
+  start-section option and the mark of an own record on a badge, a path, a shared list and
+  paper. «Без источника» / "No source" is the default source, the items that name no source;
+  its key is `hb`, and it has no stored name. Both words are reserved: no source takes either
+  one, and an import that would make such a source names it «Без источника 2»
+  (`docs/decisions/2026-12-30-the-default-source-is-named-no-source.md`).
 - **`#/homebrew` and its tabs**: the list head of the catalog ("Tables and
   search"), on every tab. Up to 760 px, once the items are read, the heading
-  «Мои предметы» and its lead line are read, not drawn; one row, the picker row (under
-  the two tabs, one line at 320 px, the picker face of the tables and the roll pages),
-  holds the tab picker (named «Мои предметы: Предметы» / "My items: Items"), on the Items tab
+  «Хоумбрю» and its lead line are read, not drawn; one row, the picker row (the picker face
+  of the tables and the roll pages),
+  holds the tab picker (named «Хоумбрю: Предметы» / "Homebrew: Items"), on the Items tab
   «Новый предмет» with the plus icon (rule 8), and «Ещё» («Импорт из файла» and the pin).
   The picker opens a sheet with the four tabs, their counts and the limit
   counter; a tab press closes it. From 761 px the head holds the heading, the four
-  tabs as pills with their counts («Предметы 44»), the labeled pin and, on the Items
+  tabs as links with their counts («Предметы 44»), «Ещё» with the pin and, on the Items
   tab, «Новый предмет» with the plus icon at the right end (from 761 to 999 px the
-  pills take the row under them; DESIGN.md, "The Head Order Rule"), then the lead line
+  links take the row under them; DESIGN.md, "The Head Order Rule"), then the lead line
   (search finds the items with
   the catalog, they appear in the tables and go into lists). Signed out, while
-  the items load and on a failed read the head draws the heading «Мои предметы»
+  the items load and on a failed read the head draws the heading «Хоумбрю»
   at every width, with no tabs, no import and no pin: up to 760 px the heading is
   visible there, and from 761 px the lead line stays. The pin draws only when the
   page is ready, at every width: a launch page that a signed-out visitor cannot use
@@ -2246,7 +2303,7 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   and «Показано N из M» while the list is narrowed, and the limit line draws red
   at the limit; the limit counter is otherwise in the picker's sheet. The filter
   is the catalog's: a column from 1000 px and a sheet below it, with the rows
-  «Тип» (Предметы, Расходники, Снаряжение), «Источник» («Хоумбрю», then each
+  «Тип» (Предметы, Расходники, Снаряжение), «Источник» («Без источника», then each
   source by name) and «Раздел» (the sections of the picked sources, every
   source's with none picked; two sections of one name each take their source's
   name in brackets), by the offer rule over the search's matches, and no link
@@ -2263,7 +2320,7 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   the address keeps it until the next pick, which writes only the values in
   force. Then the items as table rows under one heading per source and section:
   each named source by its creation, its sections in the author's order, then
-  its items with no section under the source name, «Хоумбрю» / "Homebrew" last,
+  its items with no section under the source name, «Без источника» / "No source" last,
   empty headings and headings with no match left out, the items by name. Under
   a filter of one source a heading drops the source name. Group headings stay
   at every width. A row draws the tags the page does not already say, and an
@@ -2271,11 +2328,11 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   interface draws a small language tag («EN» / «RU»). No match draws «Ничего не
   найдено» with the cause line and, while a value is in force, «Сбросить
   фильтры». A row opens the editor. The ticks draw only in the selection mode:
-  «Выбрать» opens it and the focus moves to the bar's «Все»; «Снять выделение»
+  «Выбрать» opens it and the focus moves to «Все»; «Снять выделение»
   leaves it and returns the focus to «Выбрать». The one selection bar holds
-  «Все», «В список», «Печать», then from 761 px «Скопировать текст», «Переместить
+  «В список», «Печать», «Скопировать текст», «Переместить
   (N)» ("The bulk move"), «Скачать JSON (N)» ("Downloads") and «Удалить (N)»; up
-  to 760 px these four are the items of the bar's «Ещё», which opens upward.
+  to 760 px «В список» stays in the row and the others are the items of «Ещё».
   «Все» and the actions act on the drawn rows only, and a tick the search or
   the filter hides is dropped, so a delete or a move never touches a row out of
   sight. «Удалить (N)» asks
@@ -2306,21 +2363,21 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   count («2 источника из 20» with the source limit known, «0 источников из 20»
   too; «2 источника» with none, nothing at 0; from 761 px with «Импорт из файла»
   at the row's right end), then the named sources by
-  creation and the default source «Хоумбрю» last. The create button and the
+  creation and the default source «Без источника» last. The create button and the
   count share a row. From the eighth named
   source the search box «Найти источник» / "Find a source" sits under that
   row (either language of the name holds the query as search folds
   it; tab memory until a reload): it draws the named sources
-  it matches and «Хоумбрю» when its name matches, an open name field always;
+  it matches and «Без источника» when that name or «Хоумбрю» matches, an open name field always;
   no match draws «Ничего не найдено» with the count kept. The default source holds every item
   with no named source; its row shows the count and «Скачать JSON». A named
   source shows its name in the language on screen (the other language when
   it has none), «N предметов · M разделов из 30» (the sections only from
   one), «Разделы» and «Ещё» with «Переименовать», «Скачать JSON», a separator and
   «Удалить». While a source holds an item, its name links to its items on
-  `#/tables/homebrew` through the `src` filter (`f_src-<key>`; «Хоумбрю»
+  `#/tables/homebrew` through the `src` filter (`f_src-<key>`; «Без источника»
   `f_src-hb`), its sections included, which picks its source chip; an empty
-  source's name, «Хоумбрю» included, is plain text, since its address would
+  source's name, «Без источника» included, is plain text, since its address would
   open another source's chip. «Разделы» opens its sections, each with its count,
   «Переименовать» and «Удалить» (past 20 sections the first 20, then «и ещё
   N» / «свернуть», page memory; an open rename field always drawn; rule 12),
@@ -2329,8 +2386,8 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   characters) sends on Enter or its button and cancels on Escape or
   «Отмена». It refuses an
   empty name («Введите название источника.» / «Введите название
-  раздела.»), a name another source holds, or «Хоумбрю» / "Homebrew",
-  compared without case in both languages («Источник «%s» уже есть.»), a
+  раздела.»), a name another source holds, or a reserved one («Без источника» / "No source",
+  «Хоумбрю» / "Homebrew"), compared without case in both languages («Источник «%s» уже есть.»), a
   section name the source holds («Раздел «%s» уже есть в этом
   источнике.»), a 31st section («В источнике уже 30 разделов - это
   предел.»), the source limit, a source changed on another device
@@ -2341,8 +2398,8 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   writes the language that names the source or section - the one language
   that names it, else the language on screen - and keeps the other one: an
   English-only source renamed in the Russian interface stays English. Deleting a source
-  asks «Удалить источник «%s»? Его N предметов останутся в «Хоумбрю».
-  Отменить удаление нельзя.», and its items move to «Хоумбрю»; deleting a
+  asks «Удалить источник «%s»? Его N предметов останутся без источника.
+  Отменить удаление нельзя.», and its items stay with no source; deleting a
   section asks «Удалить раздел «%s»? Его N предметов останутся в источнике
   без раздела. Отменить удаление нельзя.», and its items draw with no
   section. An empty source or section asks the short form («Удалить
@@ -2413,8 +2470,7 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   holds «Название комплекта» and «Бонус комплекта»; the rule card form
   «Название карты», «Подзаголовок» (optional), «Текст карты» and «Ссылка»
   (optional; empty, or `https://` in Latin characters with no spaces); on the
-  tabs both hold «Источник» with the caption «Без источника карта лежит в
-  «Хоумбрю».». The bonus and the card text are boxes of rule 18 with «Просмотр»
+  tabs both hold «Источник», whose first option is «Без источника». The bonus and the card text are boxes of rule 18 with «Просмотр»
   (the bonus: bold, italic and a list; the card text: all five). The name stops at 80 characters, the subtitle at 60, the
   text or bonus at 1500 (with the counter «N / 1500» past 1250) and the link
   at 300. An edit saved toasts «Сохранено: «%s»». A form sends on its button
@@ -2447,8 +2503,8 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   header and ends at or above the window's bottom less 16 px at every page scroll, scrolling
   inside itself (the filter column's cap rule, "Tables and search"). An item with no name yet
   reads «Новый предмет» on it. While the items load the page draws the heading
-  «Мои предметы» and «Загружаем...». The heading row is a breadcrumb: the link
-  «Мои предметы» (the way back at every width, under the guard), then the item's
+  «Хоумбрю» and «Загружаем...». The heading row is a breadcrumb: the link
+  «Хоумбрю» (the way back at every width, under the guard), then the item's
   name, or «Новый предмет», as the `h1`, wrapped to three lines at most with the whole name
   in `title` (up to 760 px a name that does not fit beside the way back takes its own line); the line under it is
   the item's path, with the tier of chosen equipment. Optional fields carry the
@@ -2465,9 +2521,8 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   «Класс», «Характеристика», «Дистанция», «Урон», «Тип урона» («Физический»,
   «Магический», «Оба» / "Physical", "Magic", "Both"), «Хват» and the disclosure
   «Второй набор характеристик», for armor «Показатель брони» and «Пороги
-  урона»); «Где лежит» / "Where it goes" («Источник» (with «+ Новый
-  источник...», which makes the source at once and selects it) and the caption
-  «Без источника предмет лежит в «Хоумбрю».», for a named source «Раздел» (with
+  урона»); «Где лежит» / "Where it goes" («Источник» («Без источника» first, and «+ Новый
+  источник...», which makes the source at once and selects it), for a named source «Раздел» (with
   «+ Новый раздел...»; a source change resets it)). From 1000 px the short
   choices of the last two groups pair in two columns.
   «Характеристика» and the second set's offer the six traits, «Характеристика
@@ -2728,7 +2783,7 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   of its type ("Tables and search"). On the author's own card (`#/i/<key>`,
   the record modal of an own item, `#/h/<id>` as the author) the name of an
   own set before its bonus links to the set's fold on the Sets tab, and each
-  own rule card ends with «Открыть в «Мои предметы»» / "Open in "My items""
+  own rule card ends with «Открыть в «Хоумбрю»» / "Open in "Homebrew""
   to its fold on the Rules tab; a reader's card draws neither. «Сохранить
   себе» makes one more own copy at each press, of another account's item or
   of a catalog record, with one control, write and toast; a copy keeps the
@@ -2788,16 +2843,16 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   <names>.» for the new keys whose name an own item has: the key is the only
   identity, a name never matches. Then «Куда положить предметы»: one row
   per source of the file, then «Без источника» for the items and cards with
-  none, each row's name and size the label of its select. The options: «В
-  «Хоумбрю»», «В «<source>»» for each held source by creation, the row's own
+  none, each row's name and size the label of its select. The options: «Без
+  источника», «В «<source>»» for each held source by creation, the row's own
   «Новый источник «<name>»» (« 2», « 3», ... when the name is held), on «Без
   источника» «В «<name>» (новый)» for each source the file makes, and «+ Новый
   источник...», which shows «Название нового источника» (at most 80; an empty or
   held name is refused on the press). Default: the source of the same key, then
   one of the same name (either language, no case), then the new source; «Без
-  источника» goes to «Хоумбрю». A line under the row says what the press does
+  источника» keeps no source. A line under the row says what the press does
   (the source is created with N sections; the key matches; a source of the name
-  exists with another key; N sections are added; «Хоумбрю» has no sections).
+  exists with another key; N sections are added; with no source there are no sections).
   Sections join by key, then by name, else are added; a merge past 30 sections
   reads «В «<name>» будет больше 30 разделов - выберите другой источник.»; a
   press with such a row or a refused custom name sends nothing, opens the
@@ -2837,7 +2892,7 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   account (held keys then), only the counts differ.
 - **The bulk move** (m24): «Переместить (N)» in the bar (from 761 px a button
   with a caret, up to 760 px an item of «Ещё») opens a sheet at every width:
-  «Источник» («Хоумбрю», then the named sources by creation) and, for a named
+  «Источник» («Без источника», then the named sources by creation) and, for a named
   source, «Раздел» («Без раздела», then its sections; a source change resets
   it), then «Отмена» and «Переместить». Closing the sheet returns the focus to
   what opened it. It sends only the ticked items whose place differs, in
@@ -2857,7 +2912,7 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
 - **Downloads**: «Скачать JSON» on a source's row downloads that source, its
   items and the own cards that belong to it or that its items name, as
   `<source name>.json` (the name in the language on screen, the lists' rule
-  for unsafe characters; «Хоумбрю.json» for the default source);
+  for unsafe characters; «Без источника.json» for the default source);
   «Скачать JSON (N)» in the bar downloads the ticked items, their sources
   and the cards they name as `daggerheart-loot-homebrew-<YYYY-MM-DD>.json`.
   Each is a `homebrew-v2` file (`CONTRACTS.md` section 4), whose items keep
@@ -2867,7 +2922,7 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
   получилось. Проверьте соединение и попробуйте ещё раз.», and a second chunk that did not
   load the stale toast ("Chrome").
 - **Moving to another account**: the zip of «Скачать мои данные (ZIP)» loads
-  back in two presses, its `homebrew.json` on «Мои предметы» first, then its
+  back in two presses, its `homebrew.json` on «Хоумбрю» first, then its
   `lists.json` on «Списки», so the lists link the moved items, not new copies
   (`docs/decisions/2026-10-02-a-lists-file-is-version-2-only-when-it-holds-homebrew.md`).
 
@@ -2876,7 +2931,7 @@ A signed-in GM makes items that are not in the books: «Мои предметы�
 - Every print needs an account (owner, 2026-10-08). Three controls print, each
   «Печать» with the print icon and the same hint: the action row (the record
   page, the record modal and `#/h/`, for its author and for a reader), the
-  selection bar (tables, search, «Мои предметы», `#/s/` with the taken
+  selection bar (tables, search, «Хоумбрю», `#/s/` with the taken
   counts) and the list toolbar (with the list's counts). Signed in, a
   press stores the cards and their counts as a print set in the reader's
   account and opens its address `#/p/<id>`; the control is disabled while the
@@ -3240,7 +3295,7 @@ right, so the tab order and the reading order agree
   <provider>». No «Вы вошли как» panel is drawn. «Ваши данные» / "Your data" -
   the one sentence «Списки и свои предметы одним архивом ZIP.» / "Your lists and
   items in one ZIP archive." (the two import panels give the order, the
-  archive's `homebrew.json` on «Мои предметы» first, then its `lists.json` on
+  archive's `homebrew.json` on «Хоумбрю» first, then its `lists.json` on
   «Списки», and the 1000 limit), then, only
   while the account holds an item with a picture, «Картинок в архиве нет:
   после переноса добавьте их заново.» (the files never carry a picture), and «Скачать
@@ -3310,8 +3365,8 @@ right, so the tab order and the reading order agree
   are the starting-section select and the pin ("Chrome"). The section has no
   lead line and no hint: five rows with six controls, each saving the account
   row, every segmented control neutral: «Язык» (the RU/EN switch); «Раздел при
-  запуске» / "Section on start" (a select over the twenty-one sections and «Мои
-  предметы» last, which pins `#/homebrew`; choosing
+  запуске» / "Section on start" (a select over the twenty-one sections and «Хоумбрю»
+  last, which pins `#/homebrew`; choosing
   «Таблицы» pins `#/tables/core_item`, the table a bare `#/tables` opens
   on, never the bare address (`STATE.md`, "localStorage keys"); a pinned
   table, or an older bare `#/tables` pin, shows as «Таблицы» and keeps its
@@ -3420,10 +3475,10 @@ allow or refuse its access to the account.
   two die counters fill their blocks (DESIGN.md "Components", "The Stepper Rule"). In each
   box the value sits at the center, «-» at the left edge and «+» at the right edge
   (owner, 2026-11-05).
-- Language switch, the three jobs, skip link, the second skip link «К результатам» / "Skip to
+- Language switch, the jobs, skip link, the second skip link «К результатам» / "Skip to
   results" on `/tables/*` and `/search` (it focuses the first control of the first row), starting-section pin (twenty sections
   pin as their own hash; `#/tables` pins as whichever table is on screen;
-  «Мои предметы» pins `#/homebrew` from any tab once its items are read; never a
+  «Хоумбрю» pins `#/homebrew` from any tab once its items are read; never a
   record or a list).
 - Focusing the skip link moves focus straight to `#main` and never touches
   the address bar - the browser's own fragment jump would add `#main` to the
@@ -3483,8 +3538,8 @@ allow or refuse its access to the account.
 - **Escape.** It undoes the last layer a person opened: it closes an open menu, popover,
   sheet or dialog and does nothing else on that press. With no layer open, in a selection it
   clears the ticks («Выбрано: 0», the focus kept); at 0 ticks the next Escape leaves the
-  selection mode on the pages that have one (the catalog, `/search`, `/lists`, a list, «Мои
-  предметы») and puts the focus on «Выбрать»; the shared page has no mode and keeps its bar. A
+  selection mode on the pages that have one (the catalog, `/search`, `/lists`, a list, «Хоумбрю»)
+  and puts the focus on «Выбрать»; the shared page has no mode and keeps its bar. A
   text field that holds text takes its own Escape first. Up to 760 px an open «Настроить»
   folds on Escape while the focus is on it or inside it, and the focus stays on «Настроить».
 - Text fields are 16 px up to 600 px, so a phone does not zoom the page on focus (the list
@@ -3506,11 +3561,12 @@ allow or refuse its access to the account.
   (`pointer: coarse`), every control a person presses is a thumb target of at least
   44x44 px (DESIGN.md, "The Phone-First Rule"). A mouse from 601 px keeps the dense
   sizes.
-- The pin beside the H1 reads «Открывать при запуске» / "Open on start" with
-  the home icon; pinned it reads «Открывается при запуске» / "Opens on start"
-  with the check of the neutral pressed state (`Seg`), never a gold fill. From
-  761 px it is a labeled button; up to 760 px it is an item of «Ещё» on the roll
-  pages, the catalog, `/homebrew`, `/search` and `/lists`.
+- The pin is an item of «Ещё» at every width, on the roll
+  pages, the catalog, `/homebrew`, `/search` and `/lists`. It reads «Открывать при запуске» /
+  "Open on start" with the home icon; pinned it reads «Открывается при запуске» / "Opens on
+  start" with the check. `/roll/std` is the start page while nothing is pinned, so it offers
+  the pin only while another page is pinned, and a head whose «Ещё» would then be empty draws
+  none.
 - **The error page** (`ErrorPage`, DESIGN.md "Error page"): every page-level
   failure draws its cause as the `h1`, one sentence and its actions with the
   primary first, no icon and no plate; a status region says the title once
@@ -3568,12 +3624,13 @@ allow or refuse its access to the account.
   text, the Float shadow and `--r` corners, at most the window's width less
   16 px a side and the line measure, 26 px off the bottom and 26 px above the selection
   bar, a dock, the editor's bar or the job bar while one shows; inside a modal up to
-  760 px, 26 px above the record dialog's dock or the sheet's foot;
+  760 px, and in a window of 480 px of height or less, 26 px above the record dialog's dock or
+  the sheet's foot;
   while an open menu or popover reaches into the bottom 80 px of the window, the toast's
   bottom rises to 8 px above the overlay's top (`--overlay-clear`). The element carries
   `role` (`status`, `alert` for an error) and `aria-live` at all times; an idle toast
   stays in the accessibility tree as a clipped 1px box that draws nothing. After a press
-  on a job or on a tab of the lists job the page's toast region says the page's name for a second. Its action button is `--surface2` with a
+  on a job the page's toast region says the page's name for a second. Its action button is `--surface2` with a
   `--line2` border. The error toast takes the Alarm Red fill (`--danger`) with
   dark ink (`--ink-on-gold`, about 5.6:1). No toast is gold.
 - The footer carries, on every page, the sources, the credit of the Russian
@@ -3641,20 +3698,26 @@ allow or refuse its access to the account.
   only (the tab title, the manifest and `en/index.html` keep their names).
 - The navigation draws four jobs, each a link with its icon and its label: «Бросок» /
   "Roll" (the die), «Таблицы» / "Tables" (the table), «Поиск» / "Search" (the magnifier)
-  and «Списки» / "Lists" (the list; a build with no sign-in draws no fourth job). «Списки»
+  and «Списки» / "Lists" (the list), and signed in a fifth, «Хоумбрю» / "Homebrew" (the
+  wrench; `docs/decisions/2026-12-30-own-items-are-the-fifth-job-homebrew.md`). A build with
+  no sign-in draws the first three. While a stored session is read the bar draws five, so it
+  does not change its columns when the session arrives. «Списки»
   shows the number of new purchase requests, none at zero and «99+» past 99; a hidden text
   says the real number, «новых запросов: N» / "new requests: N". «Бросок» opens the last roll section of
   the tab, else the pinned start section when it is a roll section, else
   `#/roll/std`. The lit job carries `aria-current="page"`, gold text and the
   gold line: «Бросок» on the eighteen roll sections, «Таблицы» on every table,
-  «Поиск» on search, «Списки» on the lists, a list page, «Мои предметы» with its tabs and
-  the editor. No job is lit on a record, an item, a print sheet, a share
-  link or the account page. A label never gives way to an icon.
+  «Поиск» on search, «Списки» on the lists and a list page, «Хоумбрю» on its tabs and
+  the editor; signed out `/homebrew` opens by its address with the sign-in plate and lights
+  no job. No job is lit on a record, an item, a print sheet, a share
+  link or the account page. A label never gives way to an icon: from 761 to 899 px the five
+  jobs draw no icons.
 - The header is one row, 63 px tall: the brand, the jobs from 761 px, the language switch
   and the account control. At 340 px and below the brand draws no «DAGGERHEART», so the
   row holds at 320 px in both languages, signed in and out.
-- Up to 760 px the jobs are a bar fixed to the window's bottom, one row of equal columns
-  with the icon over the label, about 57 px and the safe area. The bar is not drawn while a
+- Up to 760 px the jobs are a bar fixed to the window's bottom, one row at 320 px too,
+  with the icon over the label (a label that does not fit, at a large text size, takes a
+  second row and is never cut), about 57 px and the safe area. The bar is not drawn while a
   selection bar, a record's dock, the print dock or the editor's bar shows, so a phone
   draws one bar; on a record, the print page and the editor the brand link and Back are the
   way out. The footer ends above it. It stays on a scroll down.
@@ -3674,12 +3737,12 @@ allow or refuse its access to the account.
   width, so «Ещё» holds still on a switch. The row holds no tool, because «Настроить»
   belongs to the results line (a departure from the tables' row, which holds the view
   switch). On a page with no data the row draws the picker and «Ещё». From 761 px the
-  same four controls are the pills of the page head, after the `h1` «Бросок» / "Roll":
+  same four controls are the links of the page head, after the `h1` «Бросок» / "Roll":
   «Обычные правила» / "Standard rules", «Альтернативные таблицы» / "Alternate tables",
   «Вся база» / "Whole catalog" (the pages' names) and the button «Дополнения ▾» /
   "Supplements ▾", which on a
   supplement page shows that supplement's name. The lit control takes the current place's
-  gold fill and `aria-current="page"`; each carries `data-section`.
+  gold underline and `aria-current="page"`; each carries `data-section`.
 - The picker, and from 761 px the «Дополнения» button, opens the mode sheet: a `Sheet`
   titled «Бросок» / "Roll", with «Закрыть» / "Close", the links «Обычные правила»,
   «Альтернативные таблицы» and «Вся база», the caption «Дополнения» / "Supplements" and the fifteen
@@ -3763,21 +3826,22 @@ Each rule keeps its number: a review cites it by number.
   second chunk failure while online is most likely a deploy ("Chrome").
 - **3. Delete confirms**: a delete that cannot be undone ends its confirm
   with «Отменить удаление нельзя.» / "This cannot be undone.", after its
-  consequence sentence («Его 3 предмета останутся в «Хоумбрю».»). Departure:
+  consequence sentence («Его 3 предмета останутся без источника.»). Departure:
   the account delete asks for the typed word instead of the browser's
   confirm; its hint says what goes at once, that an encrypted backup keeps the
   data for up to 30 more days, and that copies others saved stay with them, and its
   confirm lists what goes («Будут удалены:») and ends in the one filled danger
   button.
 - **4. One name**: the job or the tab, the page heading and the tab title name a page
-  the same way: `#/lists` is «Списки» / "Lists" in the job, its tab, the heading,
-  the tab title, the start-section option and the buttons to it; `/roll/alt` is
-  «Альтернативные таблицы» / "Alternate tables" in the lit mode pill, the tab title
-  and the start-section option; `/roll/catalog` is «Вся база» / "Whole catalog" in the pill,
-  the sheet row, the tab title and the start-section option. The lit pill reads its page's
+  the same way: `#/lists` is «Списки» / "Lists" in the job, the heading,
+  the tab title, the start-section option and the buttons to it, and `#/homebrew` is «Хоумбрю» /
+  "Homebrew" in the same places; `/roll/alt` is
+  «Альтернативные таблицы» / "Alternate tables" in the lit mode, the tab title
+  and the start-section option; `/roll/catalog` is «Вся база» / "Whole catalog" in the mode,
+  the sheet row, the tab title and the start-section option. The lit mode reads its page's
   name. Departures: the
   eighteen roll pages and `/tables/*` are headed by their job, «Бросок» / "Roll" and
-  «Таблицы» / "Tables", and the lit pill or tab names the page; the menu button
+  «Таблицы» / "Tables", and the lit mode or tab names the page; the menu button
   «Дополнения» / "Supplements" names the fifteen supplement pages as one group and
   shows the open supplement's name from 761 px; up to 760 px the roll picker reads the
   page's name and has no group button.
@@ -3787,7 +3851,7 @@ Each rule keeps its number: a review cites it by number.
   says «<Причастие> предметов: N» / "Items <verb>: N" («Удалено предметов:
   N», «Импортировано предметов: N», «Перемещено предметов: N»), an import
   adding its other counts after a comma when not zero. Departure: «Сохранить
-  себе» of an item says «Предмет «%s» сохранён в «Мои предметы»» (and the
+  себе» of an item says «Предмет «%s» сохранён в «Хоумбрю»» (and the
   relinked form), not «создан»: the toast repeats the word of the button the
   reader pressed. Departures for «Только для мастера» entries (owner,
   2026-10-06): the row's eye has no toast, as an entry field (the note
@@ -3825,9 +3889,9 @@ Each rule keeps its number: a review cites it by number.
   no «+» (its custom option is the rule's «+ Новый источник...»). The item editor submits
   a new item with «Сохранить», not «Создать».
 - **9. The primary action** is the first control under the lead, before any
-  management panel. Departures: the Items tab of «Мои предметы» and `/lists`
+  management panel. Departures: the Items tab of «Хоумбрю» and `/lists`
   draw their primary in the head; from 761 px the import is the last control before
-  «Выбрать» in the collection's tool row on `/lists` and on every tab of «Мои предметы»,
+  «Выбрать» in the collection's tool row on `/lists` and on every tab of «Хоумбрю»,
   40 px tall as «Выбрать», and an item of the head's «Ещё» up to 760 px (owner, 2026-11-06);
   the group follows the search box and the count where the row has a box, and ends the row
   where it has none (DESIGN.md, "The Field Measure Rule"); on the other tabs the create button is the
@@ -3884,8 +3948,7 @@ Each rule keeps its number: a review cites it by number.
   self-explanatory field has no «?».
   (d) A line always visible under a field holds only what the person must
   know before typing or pressing: a limit («До 8 предметов.»), a format
-  («Например: ...»), fields that go together, a fact of the site («Без источника
-  предмет лежит в «Хоумбрю».»), or what a press does at once («Комплект создаётся
+  («Например: ...»), fields that go together, or what a press does at once («Комплект создаётся
   сразу...»); one short line.
   (e) A capped text follows rule 13.
   (f) An error under a field states the fix («Два целых числа от 1 до
@@ -3910,9 +3973,9 @@ Each rule keeps its number: a review cites it by number.
   so a long one stays a few lines high at the bottom of the window.
   Departure: an account list's name is a field inside its `h1` (rule 15) (owner,
   2026-10-22): up to 999 px an `<input>`, one line cut with an ellipsis while it has no
-  focus; from 1000 px, in the side plate, a field that wraps the whole name (owner,
+  focus; from 1000 px a field that wraps the whole name (owner,
   2026-11-06). `/s/` draws the same name on up to three lines: its first screen holds
-  the rows, which the side plate does not push down. The `h1` also holds the name as
+  the rows. The `h1` also holds the name as
   visually hidden text. Departure: the catalog's count line
   cuts to one line with an ellipsis and its table picker to two lines, the full
   text still read (owner, 2026-10-29); a source tab wraps inside its box.
@@ -3982,9 +4045,9 @@ Each rule keeps its number: a review cites it by number.
   the retry fails; the list page's «Печать» - `#main` of the print page; an in-app
   navigation that takes the pressed link or button away with its page (a roll result's
   name, «На главную», «Открыть таблицы», «показать в таблице», a `/lists` card, a homebrew
-  row, «Новый предмет», the editor's «Мои предметы», a source name)
+  row, «Новый предмет», the editor's «Хоумбрю», a source name)
   - `#main`, unless the new page places the focus itself (the head's
-  mode pills, a dialog) or the arrival is a Back to a catalog, whose row of the left record
+  mode links, a dialog) or the arrival is a Back to a catalog, whose row of the left record
   takes it ("Chrome"); a navigation that keeps the pressed control keeps the focus; a row that
   another device removes while it holds the focus (a ticked row on an account list or the
   shared page) - the tick of the row now at its place, else the last row's, else the bar's

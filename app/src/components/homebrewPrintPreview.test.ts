@@ -44,7 +44,7 @@ describe('the view switch', () => {
     expect(pressed(t.hbPreviewShow, t.hbPreviewScreen)).toBe('true');
     expect(pressed(t.hbPreviewShow, t.hbPreviewPrint)).toBe('false');
     expect(container.querySelector('.preview article.card')).not.toBeNull();
-    expect(screen.getByRole('button', { name: t.toList })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: t.toList + t.toListHeld })).toBeInTheDocument();
     expect(printCard()).toBeNull();
     expect(screen.queryByRole('group', { name: t.printInk })).toBeNull();
     await expectNoA11yViolations(container);

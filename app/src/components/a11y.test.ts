@@ -22,6 +22,7 @@ import { SEED, uuid } from '../ports/fake-cloud-seed.js';
 import { fakeData, fakeEnv, memoryRouter } from '../ports/index.js';
 import type { CloudPort, Env } from '../ports/index.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
+import { pinItem } from '../test/pageHead.js';
 import { listOf, seedWith, TWO_LISTS } from '../test/seed.js';
 import type { Loot } from '../lib/data.js';
 import type { Record_ } from '../lib/types.js';
@@ -187,7 +188,9 @@ const STATES: {
   {
     what: 'the section pinned as the one to open on',
     route: '#/roll/wondrous',
-    enter: () => press('Открывать при запуске')
+    enter: async () => {
+      await userEvent.click(await pinItem());
+    }
   },
   {
     what: 'a roll page in English',
@@ -577,6 +580,8 @@ const COVERED: Record<string, string> = {
   'CompactRow.svelte':
     'compactRow.test.ts folded and unfolded, listPage.test.ts and sharedListPage.test.ts at the narrow band',
   'ListFind.svelte': 'listFind.test.ts with the sheet closed and open, and both list pages',
+  'SelAll.svelte':
+    'selectionBar.test.ts in the bar, and above the rows up to 760 px in sharedListPage.test.ts and listPage.test.ts',
   'SelMode.svelte':
     'tables.test.ts, searchPage.test.ts, homebrewPage.test.ts and both list pages',
   'HelpBox.svelte': "a11y.test.ts: PageHead's help panel states above",
@@ -616,7 +621,6 @@ const COVERED: Record<string, string> = {
   'FormField.svelte': 'the own-item panel above, and every field of homebrewEditor.test.ts',
   'TextArea.svelte': 'the own-item panel above, and the description in homebrewEditor.test.ts',
   'HelpButton.svelte': "a11y.test.ts: PageHead's help panel states above, closed and open",
-  'ListsTabs.svelte': 'listsTabs.test.ts, over both pages of the lists job',
   'HitNote.svelte':
     "the list page's priced, noted entry with the roll panel open above, the shared list below, and a formatted note in sharedListPage.test.ts, and the folded and the open long note in hitNote.test.ts",
   'ListPage.svelte': 'listPage.test.ts, and both list-page states below',
@@ -678,6 +682,8 @@ const COVERED: Record<string, string> = {
   'RecordCard.svelte': 'record.test.ts, and inside the modal above',
   'RecordHost.svelte':
     'a11y.test.ts: the first state above (through RollPanel), and every page test that opens the modal',
+  'RecordPane.svelte': 'recordPane.test.ts empty, filled and with «Ещё» open',
+  'WalkNav.svelte': 'recordPane.test.ts, in the pane and in the dialog',
   'RecordModal.svelte': 'the first state above, and the tier ladder in record.test.ts',
   'RecordPage.svelte': 'record.test.ts',
   'RequestsPanel.svelte':

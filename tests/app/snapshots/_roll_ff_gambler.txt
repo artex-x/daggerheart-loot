@@ -24,8 +24,8 @@ RootWebArea "Formidable Flasks - Генератор лута Daggerheart" [url=/
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Formidable Flasks" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     combobox "Семейство" [value=Азартные Варева expanded=false haspopup=menu]
       option "Базовые Фляги" [selected=false]
       option "Очажные Варева" [selected=false]
@@ -38,11 +38,10 @@ RootWebArea "Formidable Flasks - Генератор лута Daggerheart" [url=/
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Наливка Орла и Решки"
     button "Открыть карточку: Наливка Орла и Решки"
-    StaticText "1"
     StaticText "РАСХОДНИК"
     StaticText "FORMIDABLE FLASKS"
     link "Наливка Орла и Решки" [description=Открыть страницу url=/i/ff37]
@@ -75,6 +74,7 @@ daggerheart.com
 В список: Наливка Орла и Решки
 Войти
 Вся база
+Ещё
 Ещё: Наливка Орла и Решки
 ИИ-ассистенты
 К содержимому
@@ -84,7 +84,6 @@ daggerheart.com
 На единицу меньше
 Наливка Орла и Решки
 Обычные правила
-Открывать при запуске
 Открыть карточку: Наливка Орла и Решки
 Поделиться: Наливка Орла и Решки
 Поиск
@@ -117,8 +116,8 @@ RootWebArea "Formidable Flasks - Daggerheart Loot Generator" [url=/en/roll/formi
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Formidable Flasks" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     combobox "Family" [value=Gambler's Brews expanded=false haspopup=menu]
       option "Basic Flasks" [selected=false]
       option "Hearthbrews" [selected=false]
@@ -131,11 +130,10 @@ RootWebArea "Formidable Flasks - Daggerheart Loot Generator" [url=/en/roll/formi
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Coinflip Cordial"
     button "Open card: Coinflip Cordial"
-    StaticText "1"
     StaticText "CONSUMABLE"
     StaticText "FORMIDABLE FLASKS"
     link "Coinflip Cordial" [description=Open page url=/i/en/ff37]
@@ -168,11 +166,11 @@ Formidable Flasks
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Coinflip Cordial
 One higher
 One lower
 Open card: Coinflip Cordial
-Open on start
 Privacy
 RU
 Roll

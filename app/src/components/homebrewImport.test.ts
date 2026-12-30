@@ -78,16 +78,16 @@ describe('the import panel', () => {
     expect(alder?.querySelector('small')?.textContent).toBe('2 предмета');
     expect(selected(alder!)).toBe('Новый источник «Мастерская Ольхи»');
     expect([...alder!.querySelectorAll('option')].map((o) => o.textContent)).toEqual([
-      'В «Хоумбрю»',
+      'Без источника',
       'Новый источник «Мастерская Ольхи»',
       '+ Новый источник...'
     ]);
     expect(alder?.querySelector('.fhint')?.textContent).toBe(
       'Источник создастся вместе с разделами: 2.'
     );
-    expect(selected(none!)).toBe('В «Хоумбрю»');
+    expect(selected(none!)).toBe('Без источника');
     expect([...none!.querySelectorAll('option')].map((o) => o.textContent)).toEqual([
-      'В «Хоумбрю»',
+      'Без источника',
       'В «Мастерская Ольхи» (новый)',
       '+ Новый источник...'
     ]);
@@ -110,7 +110,9 @@ describe('the import panel', () => {
     expect(
       await screen.findByRole('heading', { level: 2, name: 'Мастерская Ольхи · Пистоли 2' })
     ).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Хоумбрю 1' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Без источника 1' })
+    ).toBeInTheDocument();
     await expectNoA11yViolations(container);
   });
 
@@ -183,7 +185,7 @@ describe('the import panel', () => {
     await importButton(4);
     const [row, more] = rowsOf(container);
     expect(more).toBeUndefined();
-    expect(within(row!).getByText('Без источника')).toBeInTheDocument();
+    expect(row!.querySelector('b')).toHaveTextContent('Без источника');
     await userEvent.selectOptions(row!.querySelector('select')!, '+ Новый источник...');
     const name = screen.getByLabelText('Название нового источника');
     expect(name).toHaveAttribute('maxlength', '80');
@@ -194,6 +196,10 @@ describe('the import panel', () => {
     await userEvent.type(name, 'Хоумбрю');
     await userEvent.click(await importButton(4));
     expect(screen.getByText('Источник «Хоумбрю» уже есть.')).toBeInTheDocument();
+    await userEvent.clear(name);
+    await userEvent.type(name, 'Без источника');
+    await userEvent.click(await importButton(4));
+    expect(screen.getByText('Источник «Без источника» уже есть.')).toBeInTheDocument();
     await userEvent.clear(name);
     await userEvent.type(name, 'Находки');
     await userEvent.click(await importButton(4));

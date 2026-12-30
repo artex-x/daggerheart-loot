@@ -1,10 +1,10 @@
 # #/homebrew ~ mid band as gm3
 # route: #/homebrew
-# why: from 761 to 999 px: the head «Мои предметы», the pin and «Новый предмет», then the four tab pills with their counts on the row under them (DESIGN.md, "The Head Order Rule")
+# why: from 761 to 999 px: the head «Хоумбрю», «Ещё» and «Новый предмет», then the four tab links with their counts on the row under them (DESIGN.md, "The Head Order Rule")
 # as: gm3
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew?as=gm3]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew?as=gm3]
   link "К содержимому" [url=/homebrew?as=gm3#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -18,14 +18,12 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
-    heading "Мои предметы" [level=1]
-    button "Открывать при запуске" [pressed=false]
+    heading "Хоумбрю" [level=1]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Новый предмет" [url=/homebrew/new]
-    navigation "Мои предметы"
+    navigation "Хоумбрю"
       link "Предметы 39" [url=/homebrew]
         StaticText "Предметы"
         StaticText "39"
@@ -45,7 +43,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     StaticText "39 предметов из 100"
     button "Импорт из файла" [expanded=false]
     button "Выбрать"
-    heading "Хоумбрю 39" [level=2]
+    heading "Без источника 39" [level=2]
     button "Мешок спокойных снов ПРЕДМЕТ Спальный мешок для долгой дороги."
     ... button x36 of 40 same-shape siblings elided
     button "Учебный палаш 8 ОСНОВНОЕ ОРУЖИЕ Ранг 2 · Физическое · Проворност..." [namelen=132 namehash=d1ab0fbe]
@@ -68,6 +66,7 @@ daggerheart.com
 Аккаунт: gm3@example.test
 Бросок
 Выбрать
+Ещё
 ИИ-ассистенты
 Импорт из файла
 Источники 0
@@ -77,10 +76,8 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Мешок спокойных сновПредметСпальный мешок для долгой дороги.
-Мои предметы
 Найти предмет
 Новый предмет
-Открывать при запуске
 Подушка из мхаПредметСвёрнутая постель для ночёвки в пути.
 Поиск
 Походный пледПредметСвёрнутая постель для ночёвки в пути.
@@ -126,9 +123,10 @@ daggerheart.com
 Учебный палаш 8Основное оружиеРанг 2 · Физическое · Проворность ... [namelen=129 namehash=bf15a568]
 Учебный палаш 9Основное оружиеРанг 3 · Физическое · Проворность ... [namelen=129 namehash=c10ea06a]
 Фильтры
+Хоумбрю
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
   link "Skip to content" [url=/en/homebrew?as=gm3#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -142,14 +140,12 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
-    heading "My items" [level=1]
-    button "Open on start" [pressed=false]
+    heading "Homebrew" [level=1]
+    button "More" [expanded=false haspopup=menu]
     link "New item" [url=/en/homebrew/new]
-    navigation "My items"
+    navigation "Homebrew"
       link "Items 39" [url=/en/homebrew]
         StaticText "Items"
         StaticText "39"
@@ -169,7 +165,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
     StaticText "39 items of 100"
     button "Import from file" [expanded=false]
     button "Select"
-    heading "Homebrew 39" [level=2]
+    heading "No source 39" [level=2]
     button "Ash Bedroll ITEM A bedroll for a long road."
     ... button x36 of 40 same-shape siblings elided
     button "Warden's Bedroll ITEM A bedroll for a long road."
@@ -199,16 +195,16 @@ Filters
 Find an item
 Healer's BedrollItemA bedroll for a long road.
 Hermit's BedrollItemA bedroll for a long road.
+Homebrew
 Import from file
 Install as an app
 Items 39
 Lists
 LootDaggerheart
+More
 Moss PillowItemA rolled bed for a night on the road.
-My items
 New item
 Nomad's BedrollItemA bedroll for a long road.
-Open on start
 Pilgrim's BedrollItemA bedroll for a long road.
 Practice Broadsword 10Primary weaponTier 3 · Physical · Agility ... [namelen=121 namehash=0e8ad8da]
 Practice Broadsword 11Primary weaponTier 3 · Physical · Agility ... [namelen=121 namehash=686e2abc]

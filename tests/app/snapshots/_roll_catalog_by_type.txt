@@ -24,7 +24,7 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Дополнения" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Бросить"
     StaticText "СКОЛЬКО"
     button "Любые" [pressed=false]
@@ -39,7 +39,8 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     textbox "Предметы" [value=1 multiline=false readonly=false required=false]
     textbox "Расходники" [value=1 multiline=false readonly=false required=false]
     button "Все" [pressed=true]
-    ... button x4 of 8 same-shape siblings elided
+    button "1" [pressed=false]
+    ... button x3 of 7 same-shape siblings elided
     button "Артефакты" [pressed=false]
     button "Проклятые предметы" [pressed=false]
     button "Источник все 17 книг, без сеттингов" [expanded=false]
@@ -51,9 +52,8 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     button "Ещё: Мясницкий Тесак" [expanded=false haspopup=menu]
     link "Улучшенный Дровяной Топор" [description=Открыть страницу url=/i/ph58]
     ... button x2 of 6 same-shape siblings elided
-    button "Ещё: Улучшенный Дровяной Топор" [expanded=false haspopup=menu]
+    ... button x2 of 6 same-shape siblings elided
     link "Одеяние Посланника" [description=Открыть страницу url=/i/voa2_t2c]
-    button "Ещё: Одеяние Посланника" [expanded=false haspopup=menu]
     link "Семя Фаункорня" [description=Открыть страницу url=/i/cm79]
     button "В список: Семя Фаункорня" [expanded=false]
     button "Ещё: Семя Фаункорня" [expanded=false haspopup=menu]
@@ -103,6 +103,7 @@ daggerheart.com
 Вторичное оружие: На единицу больше
 Вторичное оружие: На единицу меньше
 Дополнения
+Ещё
 Ещё: Мясницкий Тесак
 Ещё: Одеяние Посланника
 Ещё: Побеги Призрачного Папоротника
@@ -120,7 +121,6 @@ daggerheart.com
 Основное оружие
 Основное оружие: На единицу больше
 Основное оружие: На единицу меньше
-Открывать при запуске
 Открыть карточку: Мясницкий Тесак
 Открыть карточку: Одеяние Посланника
 Открыть карточку: Побеги Призрачного Папоротника
@@ -171,7 +171,7 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Supplements" [haspopup=dialog]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     button "Roll"
     StaticText "HOW MANY"
     button "Any" [pressed=false]
@@ -186,7 +186,8 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     textbox "Items" [value=1 multiline=false readonly=false required=false]
     textbox "Consumables" [value=1 multiline=false readonly=false required=false]
     button "All" [pressed=true]
-    ... button x4 of 8 same-shape siblings elided
+    button "1" [pressed=false]
+    ... button x3 of 7 same-shape siblings elided
     button "Artifacts" [pressed=false]
     button "Cursed objects" [pressed=false]
     button "Source all 17 books, no frames" [expanded=false]
@@ -198,9 +199,8 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     button "More: Meat Cleaver" [expanded=false haspopup=menu]
     link "Improved Wood Axe" [description=Open page url=/i/en/ph58]
     ... button x2 of 6 same-shape siblings elided
-    button "More: Improved Wood Axe" [expanded=false haspopup=menu]
+    ... button x2 of 6 same-shape siblings elided
     link "Envoy's Attire" [description=Open page url=/i/en/voa2_t2c]
-    button "More: Envoy's Attire" [expanded=false haspopup=menu]
     link "Faunroot Seed" [description=Open page url=/i/en/cm79]
     button "Add to list: Faunroot Seed" [expanded=false]
     button "More: Faunroot Seed" [expanded=false haspopup=menu]
@@ -258,6 +258,7 @@ Items: One lower
 Lists
 LootDaggerheart
 Meat Cleaver
+More
 More: Envoy's Attire
 More: Faunroot Seed
 More: Improved Wood Axe
@@ -268,7 +269,6 @@ Open card: Faunroot Seed
 Open card: Improved Wood Axe
 Open card: Meat Cleaver
 Open card: Phantom Fern Shoots
-Open on start
 Phantom Fern Shoots
 Primary weapon
 Primary weapon: One higher

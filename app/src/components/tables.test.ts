@@ -30,6 +30,7 @@ import { fakeCloud } from '../ports/fake-cloud.js';
 import { SEED, uuid, type SeedList } from '../ports/fake-cloud-seed.js';
 import { AppState } from '../state/app.svelte.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
+import { headMore, pinItem } from '../test/pageHead.js';
 import { readList } from '../test/accountList.js';
 import { DAY, listOf, seedWith, TWO_LISTS } from '../test/seed.js';
 import { ART_BASE } from '../lib/art.js';
@@ -1012,10 +1013,10 @@ describe('the filter', () => {
     expect(screen.getByRole('button', { name: 'Фильтры' })).toHaveFocus();
   });
 
-  it('draws the head of the mid band: the visible heading, the labeled pin and the sheet toggle', () => {
+  it('draws the head of the mid band: the visible heading, «Ещё» with the pin and the sheet toggle', async () => {
     render(App, { env: wond({ viewport: fakeViewport('mid') }) });
     expect(screen.getByRole('heading', { level: 1, name: 'Таблицы' })).not.toHaveClass('vh');
-    expect(screen.getByRole('button', { name: 'Открывать при запуске' })).toBeInTheDocument();
+    expect(await pinItem()).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Об этих данных' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Фильтры' })).toBeInTheDocument();
     expect(screen.queryByRole('complementary', { name: 'Фильтры' })).toBeNull();
@@ -1117,37 +1118,17 @@ describe('the equipment tables', () => {
     expect(document.getElementById('sec-t4')).toBeNull();
   });
 
-  it('draws each stat part of an equipment row as a cell, and keeps the sentence for its name', async () => {
-    const { container } = render(App, {
-      env: fakeEnv({ router: memoryRouter('#/tables/eq_weapon'), data: fakeData(LOOT) })
-    });
-    expect(container.querySelector('.rowscol')).toHaveClass('statcols');
-    const rowsOf = (): HTMLElement[] => [...container.querySelectorAll<HTMLElement>('.row')];
-    expect(rowsOf().length).toBeGreaterThan(0);
-    for (const row of rowsOf()) {
-      const stats = row.querySelector('.rstats');
-      expect(stats).toHaveClass('cols');
-      expect(stats?.querySelectorAll('.sc')).toHaveLength(5);
-      const cells = [...(stats?.querySelectorAll('.sc') ?? [])].map((c) => c.textContent);
-      const sentence = [...(stats?.children ?? [])].map((c) => c.textContent).join('');
-      expect(sentence).toBe(cells.filter(Boolean).join('\u00a0· '));
-    }
-    cleanup();
-    const armor = render(App, {
-      env: fakeEnv({ router: memoryRouter('#/tables/eq_armor'), data: fakeData(LOOT) })
-    });
-    expect(armor.container.querySelector('.rowscol')).toHaveClass('statcols');
-    for (const row of armor.container.querySelectorAll('.row .rstats'))
-      expect(row.querySelectorAll('.sc')).toHaveLength(2);
-    await userEvent.click(screen.getByRole('button', { name: 'Сетка' }));
-    expect(armor.container.querySelector('.rowscol')).not.toHaveClass('statcols');
-    expect(armor.container.querySelector('.sc')).toBeNull();
-  });
-
-  it('keeps the stat sentence on a table of no equipment', () => {
-    const { container } = render(App, { env: at() });
-    expect(container.querySelector('.rowscol')).not.toHaveClass('statcols');
-    expect(container.querySelector('.sc')).toBeNull();
+  it('searches everywhere over every kind, also after a kind was picked on the search page', async () => {
+    const app = new AppState(
+      fakeEnv({ router: memoryRouter('#/tables/core_item'), data: fakeData(LOOT) })
+    );
+    app.pickKind('equip');
+    render(TablesPage, { app });
+    await userEvent.type(screen.getByRole('searchbox'), 'zzz');
+    await userEvent.click(screen.getByRole('button', { name: 'Искать «zzz» везде' }));
+    expect(app.hash).toBe('#/search');
+    expect(app.asked.get('search')).toBe('zzz');
+    expect(app.searchKinds).toEqual({ item: true, consumable: true, equip: true });
   });
 
   it('draws no count line with nothing picked, and names the pool once narrowed', async () => {
@@ -1424,11 +1405,11 @@ describe('the chip nav', () => {
       expect(
         within(navs[0] as HTMLElement).getByRole('link', { name: 'Core' })
       ).toBeInTheDocument();
-      /* The head order: the heading, the chips, the pin, the help, then the tabs. */
+      /* The head order: the heading, the links, the help, «Ещё», then the tabs. */
       const h1 = screen.getByRole('heading', { level: 1, name: 'Таблицы' });
-      const pin = screen.getByRole('button', { name: 'Открывать при запуске' });
+      const pin = headMore();
       const help = screen.getByRole('button', { name: 'Об этих данных' });
-      const order: Element[] = [h1, navs[0] as HTMLElement, pin, help];
+      const order: Element[] = [h1, navs[0] as HTMLElement, help, pin];
       if (table === 'many_worlds_tavern') {
         const row = bookRow() as HTMLElement;
         expect(navs[0]).not.toContainElement(row);

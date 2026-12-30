@@ -36,7 +36,7 @@
     /** The filter in force: a source tab keeps its `kind`. */
     filter: FilterState;
     /** From 761 px, which level this instance draws: the group chips (the page head's
-     *  pills) or the tabs under the head. Up to 760 px the one instance is the picker. */
+     *  links) or the tabs under the head. Up to 760 px the one instance is the picker. */
     part?: 'groups' | 'tabs';
   }
 
@@ -57,7 +57,7 @@
   /* Rule 20: a pick closes the sheet with no `close` event, and the pressed link leaves
      with it, so the focus returns to the picker once the sheet is gone. From 761 px a pick
      into another group unmounts the picker tab: the focus goes to the new group's current
-     tab, or to its lit pill when the group has one table. */
+     tab, or to its lit chip when the group has one table. */
   function picked(): void {
     picking = false;
     void tick().then(() => {
@@ -269,7 +269,7 @@
   .groups {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px 8px;
   }
 
   /* The second level: underlined tabs, the current one in gold. */

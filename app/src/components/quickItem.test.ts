@@ -65,7 +65,9 @@ describe('the own-item panel', () => {
     ).toBeInTheDocument();
     expect(name).toHaveFocus();
     expect(name).toHaveAttribute('aria-required', 'true');
-    expect(screen.getByText(/Предмет сохранится в «Мои предметы»/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Предмет сохранится на странице «Хоумбрю» без источника/)
+    ).toBeInTheDocument();
     await expectNoA11yViolations(container);
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('textbox', { name: 'Название' })).not.toBeInTheDocument();

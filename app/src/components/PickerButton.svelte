@@ -1,7 +1,7 @@
 <script lang="ts">
   /* The picker of the list head up to 760 px: the page's own name as its visible heading,
      with a chevron, that opens the page's sheet (docs/specs/FEATURES.md, "Tables and
-     search"). One face on the roll pages, the tables and «Мои предметы». */
+     search"). One face on the roll pages, the tables and «Хоумбрю». */
   import Icon from './Icon.svelte';
 
   interface Props {

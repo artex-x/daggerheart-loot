@@ -1,6 +1,6 @@
 # #/roll/std ~ set up
 # route: #/roll/std
-# why: «Настроить» open: the manual entry, the source and the type in a plate over the results
+# why: «Настроить» open: the manual entry, the source and the type in a plate over the results; «Строка 1» and «Свой бросок» in the results line
 
 ## ru :: tree
 RootWebArea "Обычные правила - Генератор лута Daggerheart" [url=/roll/std]
@@ -24,7 +24,8 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
     button "3d12 Необычная - Редкая" [description=Бросить 3d12 - Необычная - Редкая]
     button "4d12 Редкая - Легендарная" [description=Бросить 4d12 - Редкая - Легендарная]
     button "5d12 Легендарная" [description=Бросить 5d12 - Легендарная]
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
+    button "Свой бросок"
     button "Настроить" [expanded=true]
     ... StaticText x14 of 18 same-shape siblings elided
     button "На единицу меньше" [disabled=true]
@@ -36,14 +37,14 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
     button "Расходники" [pressed=true]
     status ""
       StaticText "Первоклассный Спальный Мешок, Зелье Быстрого Шага, Шипы, Оберега..." [namelen=74 namehash=92c425c9]
-    button "Открыть карточку: Первоклассный Спальный Мешок"
+    ... button x2 of 6 same-shape siblings elided
     link "Первоклассный Спальный Мешок" [description=Открыть страницу url=/i/ci1]
     button "В список: Первоклассный Спальный Мешок" [expanded=false]
-    ... button x5 of 9 same-shape siblings elided
     button "Ещё: Первоклассный Спальный Мешок" [expanded=false haspopup=menu]
     link "Зелье Быстрого Шага" [description=Открыть страницу url=/i/cc1]
     button "В список: Зелье Быстрого Шага" [expanded=false]
     button "Ещё: Зелье Быстрого Шага" [expanded=false haspopup=menu]
+    button "Открыть карточку: Шипы"
     link "Шипы" [description=Открыть страницу url=/i/hi1]
     button "В список: Шипы" [expanded=false]
     button "Ещё: Шипы" [expanded=false haspopup=menu]
@@ -52,7 +53,6 @@ RootWebArea "Обычные правила - Генератор лута Daggerh
     link "Оберегающая Свеча" [description=Открыть страницу url=/i/hc1]
     StaticText "Зажгите эту свечу, и в пределах Средней дистанции разольётся оре..." [namelen=186 namehash=62be8214]
     button "В список: Оберегающая Свеча" [expanded=false]
-    button "Поделиться: Оберегающая Свеча"
     button "Ещё: Оберегающая Свеча" [expanded=false haspopup=menu]
   navigation "Разделы"
     link "Бросок" [url=/roll/std]
@@ -106,15 +106,12 @@ daggerheart.com
 Открыть карточку: Первоклассный Спальный Мешок
 Открыть карточку: Шипы
 Первоклассный Спальный Мешок
-Поделиться: Зелье Быстрого Шага
-Поделиться: Оберегающая Свеча
-Поделиться: Первоклассный Спальный Мешок
-Поделиться: Шипы
 Поиск
 Предметы
 Расходники
 Режим броска: Обычные правила
 Результат броска
+Свой бросок
 Списки
 Таблицы
 Условия использования
@@ -143,7 +140,8 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
     button "3d12 Uncommon - Rare" [description=Roll 3d12 - Uncommon - Rare]
     button "4d12 Rare - Legendary" [description=Roll 4d12 - Rare - Legendary]
     button "5d12 Legendary" [description=Roll 5d12 - Legendary]
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
+    button "My roll"
     button "Set up" [expanded=true]
     ... StaticText x14 of 18 same-shape siblings elided
     button "One lower" [disabled=true]
@@ -155,14 +153,14 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
     button "Consumables" [pressed=true]
     status ""
       StaticText "Premium Bedroll, Stride Potion, Caltrops, Warding Candle"
-    button "Open card: Premium Bedroll"
+    ... button x2 of 6 same-shape siblings elided
     link "Premium Bedroll" [description=Open page url=/i/en/ci1]
     button "Add to list: Premium Bedroll" [expanded=false]
-    ... button x5 of 9 same-shape siblings elided
     button "More: Premium Bedroll" [expanded=false haspopup=menu]
     link "Stride Potion" [description=Open page url=/i/en/cc1]
     button "Add to list: Stride Potion" [expanded=false]
     button "More: Stride Potion" [expanded=false haspopup=menu]
+    button "Open card: Caltrops"
     link "Caltrops" [description=Open page url=/i/en/hi1]
     button "Add to list: Caltrops" [expanded=false]
     button "More: Caltrops" [expanded=false haspopup=menu]
@@ -171,7 +169,6 @@ RootWebArea "Standard rules - Daggerheart Loot Generator" [url=/en/roll/std]
     link "Warding Candle" [description=Open page url=/i/en/hc1]
     StaticText "You can light this candle to fill an area within Close range wit..." [namelen=208 namehash=88ca1325]
     button "Add to list: Warding Candle" [expanded=false]
-    button "Share: Warding Candle"
     button "More: Warding Candle" [expanded=false haspopup=menu]
   navigation "Sections"
     link "Roll" [url=/en/roll/std]
@@ -214,6 +211,7 @@ More: Caltrops
 More: Premium Bedroll
 More: Stride Potion
 More: Warding Candle
+My roll
 One higher
 One lower
 Open card: Caltrops
@@ -228,10 +226,6 @@ Roll mode: Standard rules
 Roll result
 Search
 Set up
-Share: Caltrops
-Share: Premium Bedroll
-Share: Stride Potion
-Share: Warding Candle
 Sign in
 Skip to content
 Stride Potion

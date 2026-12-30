@@ -20,19 +20,19 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     StaticText "Сохранено"
     StaticText " · "
     button "Заметки" [expanded=false]
-    button "Выбрать"
+    button "Поделиться" [expanded=false]
     button "Ещё" [expanded=true haspopup=menu]
     menu "Ещё" [orientation=vertical]
-      menuitem "Поделиться" [focused=true]
-      menuitem "Печать"
+      menuitem "Печать" [focused=true]
       menuitem "Бросить по списку"
-      ... menuitem x2 of 6 same-shape siblings elided
+      menuitem "Цены: монетами"
+      menuitem "Скопировать текст"
       menuitem "Скачать JSON"
       menuitem "Удалить список"
+    button "Выбрать"
     status ""
-    button "1 Первоклассный Спальный Мешок ПРЕДМЕТ Во время отдыха вы автома..." [expanded=false namelen=88 namehash=6018a4b1]
+    ... button x6 of 10 same-shape siblings elided
     spinbutton "Кол-во: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=1 valuemax=99]
-    ... button x5 of 9 same-shape siblings elided
     spinbutton "Кол-во: Пронзительная Свирель" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
     spinbutton "Кол-во: Заряжающий Колчан" [valuetext= required=false valuemin=1 valuemax=99]
     ... spinbutton x2 of 6 same-shape siblings elided
@@ -47,6 +47,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     link "Таблицы" [url=/tables]
     link "Поиск" [url=/search]
     link "Списки" [url=/lists]
+    link "Хоумбрю" [url=/homebrew]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -98,6 +99,7 @@ daggerheart.com
 Удалить список
 Условия использования
 Установить как приложение
+Хоумбрю
 Цены: монетами
 
 ## en :: tree
@@ -117,19 +119,19 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     StaticText "Saved"
     StaticText " · "
     button "Notes" [expanded=false]
-    button "Select"
+    button "Share" [expanded=false]
     button "More" [expanded=true haspopup=menu]
     menu "More" [orientation=vertical]
-      menuitem "Share" [focused=true]
-      menuitem "Print"
+      menuitem "Print" [focused=true]
       menuitem "Roll on this list"
-      ... menuitem x2 of 6 same-shape siblings elided
+      menuitem "Prices: in coins"
+      menuitem "Copy text"
       menuitem "Download JSON"
       menuitem "Delete the list"
+    button "Select"
     status ""
-    button "1 Premium Bedroll ITEM During downtime, you automatically clear ..." [expanded=false namelen=73 namehash=8d67c367]
+    ... button x6 of 10 same-shape siblings elided
     spinbutton "Qty: Premium Bedroll" [valuetext= required=false valuemin=1 valuemax=99]
-    ... button x5 of 9 same-shape siblings elided
     spinbutton "Qty: Piper Whistle" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
     spinbutton "Qty: Charging Quiver" [valuetext= required=false valuemin=1 valuemax=99]
     ... spinbutton x2 of 6 same-shape siblings elided
@@ -144,6 +146,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     link "Tables" [url=/en/tables]
     link "Search" [url=/en/search]
     link "Lists" [url=/en/lists]
+    link "Homebrew" [url=/en/homebrew]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -170,6 +173,7 @@ Copy text
 Delete the list
 Download JSON
 EN
+Homebrew
 Install as an app
 List name
 Lists

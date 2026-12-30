@@ -16,7 +16,7 @@ beforeEach(async () => {
 const index = buildIndex(readLoot());
 const weapons = index.searchable.slice(0, 150).map((it) => ({ it }));
 
-function rows(over: { whole?: boolean; entries?: typeof weapons } = {}) {
+function rows(over: { whole?: boolean; entries?: typeof weapons; fresh?: string } = {}) {
   return render(TableRows, {
     entries: over.entries ?? weapons,
     view: 'list',
@@ -27,6 +27,7 @@ function rows(over: { whole?: boolean; entries?: typeof weapons } = {}) {
     onartfail: () => undefined,
     onopen: () => undefined,
     ticks: false,
+    ...(over.fresh === undefined ? {} : { fresh: over.fresh }),
     ...(over.whole ? { whole: true } : {})
   });
 }
@@ -68,5 +69,22 @@ describe('a long table', () => {
     await new Promise((r) => setTimeout(r, 0));
     await view.rerender({ entries: weapons });
     expect(drawnRows(view.container)).toBe(weapons.length);
+  });
+
+  it('draws in steps again for a new question, and at once for a new array', async () => {
+    const view = rows({ fresh: 'a' });
+    await waitFor(() => {
+      expect(drawnRows(view.container)).toBe(weapons.length);
+    });
+    await view.rerender({ entries: [...weapons] });
+    expect(drawnRows(view.container)).toBe(weapons.length);
+    await view.rerender({ fresh: 'b' });
+    expect(drawnRows(view.container)).toBe(60);
+    expect(view.container.querySelector('.rows')).toHaveAttribute('aria-busy', 'true');
+    await waitFor(() => {
+      expect(drawnRows(view.container)).toBe(weapons.length);
+    });
+    expect(view.container.querySelector('.rows')).not.toHaveAttribute('aria-busy');
+    await expectNoA11yViolations(rows({ entries: weapons.slice(0, 5) }).container);
   });
 });

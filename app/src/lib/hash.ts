@@ -26,7 +26,7 @@ export const ACCOUNT_HASH = '#/account';
 /** The signed-in author's own items (docs/specs/ROUTES.md, "Homebrew"). */
 export const HOMEBREW_HASH = '#/homebrew';
 
-/** The four tabs of «Мои предметы» (docs/specs/ROUTES.md, "Homebrew"). */
+/** The four tabs of «Хоумбрю» (docs/specs/ROUTES.md, "Homebrew"). */
 export type HomebrewTab = 'items' | 'sources' | 'sets' | 'rules';
 
 export type Route =
@@ -235,7 +235,7 @@ export function parseHash(hash: string): Route {
   return { kind: 'unknown' };
 }
 
-/** Returns whether a navigation keeps the ticks: between two «Мои предметы» tabs, and
+/** Returns whether a navigation keeps the ticks: between two «Хоумбрю» tabs, and
  *  between two addresses of `#/tables/homebrew`, where a source chip is a filter change
  *  (docs/specs/STATE.md, the UI row). */
 export function keepsTicks(from: Route, to: Route): boolean {
@@ -286,7 +286,7 @@ export function homebrewItemHash(key: string | null): string {
   return HOMEBREW_HASH + '/' + (key ?? 'new');
 }
 
-/** Returns the address of one «Мои предметы» tab; `key` opens one card on `sets` and
+/** Returns the address of one «Хоумбрю» tab; `key` opens one card on `sets` and
  *  `rules`, and a filter with a value adds the Items tab's `/f_` segment
  *  (docs/specs/ROUTES.md, "Homebrew"). */
 export function homebrewTabHash(

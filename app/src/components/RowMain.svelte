@@ -14,7 +14,7 @@
   import MarkupInline from './MarkupInline.svelte';
   import { artSrc, descBlocks } from '../lib/desc.js';
   import { dict } from '../lib/dict.js';
-  import { descOf, eqCells, eqParts, nameOf } from '../lib/i18n.js';
+  import { descOf, eqParts, nameOf } from '../lib/i18n.js';
   import { cardBadges, isCoreBook, kindGlyph, srcLabel } from '../lib/label.js';
   import { isHomebrewRecord, oneLangOf } from '../lib/homebrew.js';
   import type { HiddenTags } from '../lib/rowTags.js';
@@ -26,7 +26,7 @@
     lang: Lang;
     artBroken: (id: string) => boolean;
     onartfail: (id: string) => void;
-    onopen: (it: Record_) => void;
+    onopen: (it: Record_, e: MouseEvent) => void;
     /** Overrides `it.roll` - only the alternate tables' own die-face number
      *  does this; the list page's row does not pass one. */
     num?: number | undefined;
@@ -45,12 +45,13 @@
     /** The unfolded part of a list's compact row: no picture, no name, no press, the text
      *  whole. */
     full?: boolean;
-    /** The stat parts draw as one cell each (`eqCells`); the table page's stat-column
-     *  rule (docs/specs/FEATURES.md, "Tables and search") aligns them from 1440 px. */
-    cols?: boolean | undefined;
     /** The press is named by the name line alone, and described by the tags and stats: a
      *  list row, where the whole text in the name buries the record. */
     named?: boolean | undefined;
+    /** The press ticks the row and says so; undefined where it opens the card. */
+    picked?: boolean | undefined;
+    /** The detail pane shows this row's record. */
+    current?: boolean;
   }
 
   const {
@@ -66,8 +67,9 @@
     terms,
     numLabeled,
     full = false,
-    cols,
-    named
+    named,
+    picked,
+    current = false
   }: Props = $props();
 
   const uid = $props.id();
@@ -105,19 +107,6 @@
         ).join('\u00a0· ')
       : ''
   );
-
-  /* The same parts, one slot each: a missing part leaves its cell empty and no separator. */
-  const cells = $derived(
-    cols && it.eq
-      ? eqCells(it, lang, {
-          tier: t.tier,
-          thresholds: t.eqTh,
-          armorScore: t.eqScore,
-          artifact: t.voaArtifact1
-        })
-      : []
-  );
-  const firstCell = $derived(cells.findIndex(Boolean));
 </script>
 
 {#snippet tagList()}{#each tags as b, i (i)}<Badge cls={b.cls} title={b.title}>{b.text}</Badge
@@ -126,12 +115,7 @@
 
 {#snippet textColumn()}{#if it.eq && stats}<span
       id={named ? `${uid}-s` : undefined}
-      class="rstats {eqClass(it.eq)}"
-      class:cols
-      >{#if cols}{#each cells as c, i (i)}{#if c && i > firstCell}<span class="sep"
-              >&nbsp;·&#32;</span
-            >{/if}<span class="sc c{i + 1}" class:none={!c}>{c}</span
-          >{/each}{:else}{stats}{/if}</span
+      class="rstats {eqClass(it.eq)}">{stats}</span
     >{/if}{#if descOf(it, lang)}{@const blocks = descBlocks(it, lang)}<span
       >{#each blocks as b, i (i)}{#if i > 0}<br />{/if}{#if b.t === 'p'}<MarkupInline
             c={b.c}
@@ -160,9 +144,10 @@
     class="row-main"
     aria-labelledby={named ? `${uid}-n` : undefined}
     aria-describedby={named ? (it.eq && stats ? `${uid}-t ${uid}-s` : `${uid}-t`) : undefined}
-    class:cols
-    onclick={() => {
-      onopen(it);
+    aria-pressed={picked}
+    aria-current={current ? 'true' : undefined}
+    onclick={(e) => {
+      onopen(it, e);
     }}
   >
     <span class="ra" class:gm={gmOnly}
@@ -224,6 +209,13 @@
     flex: none;
   }
 
+  @media (min-width: 761px) {
+    .row-main .ra {
+      width: 80px;
+      height: 80px;
+    }
+  }
+
   .row-main .ra.gm {
     opacity: 0.45;
   }
@@ -245,6 +237,11 @@
   /* A box for the description's id only: the tags stay items of the name line. */
   .row-main .rt .rtags {
     display: contents;
+  }
+
+  .rname {
+    font-family: var(--display);
+    font-weight: var(--display-weight);
   }
 
   /* `.rname` keeps the name's runs one flex item: the gap is for the number and the tail. */

@@ -2,32 +2,36 @@
    «Снять выделение» last (DESIGN.md, "Components"). */
 import { cleanup, render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
-import { createRawSnippet } from 'svelte';
+import { createRawSnippet, type ComponentProps } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import SelectionBar from './SelectionBar.svelte';
+import { barAdd, barRest } from './selFocus.js';
+import { fakeEnv, fakeViewport } from '../ports/index.js';
+import { AppState } from '../state/app.svelte.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
 
 afterEach(cleanup);
 
 const html = (s: string) => createRawSnippet(() => ({ render: () => s }));
 
-function bar(picked: number, total = 3, idle = false) {
+type Over = Partial<ComponentProps<typeof SelectionBar>>;
+
+function bar(picked: number, total = 3, idle = false, over: Over = {}) {
   const onall = vi.fn();
   const onclear = vi.fn();
   const onuntick = vi.fn();
   const view = render(SelectionBar, {
-    label: 'Выбранные записи',
+    app: new AppState(fakeEnv()),
     total,
     picked,
-    allLabel: 'Выбрать все',
-    allText: 'Все',
-    count: `Выбрано: ${String(picked)}`,
-    clearText: 'Снять выделение',
     onall,
     onclear,
     onuntick,
     idle,
-    actions: html('<button type="button">Печать</button>')
+    actions: html('<button type="button">Печать</button>'),
+    main: html('<button type="button">Сообщить</button>'),
+    more: html('<button type="button" role="menuitem">Печать</button>'),
+    ...over
   });
   const all = screen.queryByRole('checkbox', { name: 'Выбрать все' }) as HTMLInputElement;
   return { ...view, onall, onclear, onuntick, all };
@@ -128,6 +132,61 @@ describe('the selection bar', () => {
     expect(all.checked).toBe(true);
     expect(all.indeterminate).toBe(false);
     expect(container.querySelector('.selcount')).toHaveTextContent('Выбрано: 458');
+  });
+
+  describe('up to 760 px', () => {
+    const SUM = { label: 'Итого:', value: '12 мешков 3 горсти', unpriced: '(без цены: 2)' };
+    const narrow = (over: Over = {}) =>
+      bar(2, 3, false, {
+        app: new AppState(fakeEnv({ viewport: fakeViewport('narrow') })),
+        count: 'Выбрано 2 позиции · 7 шт.',
+        sum: SUM,
+        ...over
+      });
+
+    it('draws the short count, the total, the main action and «Ещё», and no «Все»', async () => {
+      const { container } = narrow();
+      expect(screen.queryByRole('checkbox')).toBeNull();
+      expect(screen.getAllByRole('button').map((b) => b.textContent.trim())).toEqual([
+        'Сообщить',
+        'Ещё'
+      ]);
+      const cell = container.querySelector('.selcell');
+      expect(cell).toHaveAttribute('aria-hidden', 'true');
+      expect(cell).toHaveTextContent('Выбрано: 2Итого: 12 мешков 3 горсти (без цены: 2)');
+      /* The region says the pieces too, out of sight. */
+      const region = container.querySelector('.selsumm');
+      expect(region).toHaveClass('vh');
+      expect(region).toHaveTextContent(
+        'Выбрано 2 позиции · 7 шт. Итого: 12 мешков 3 горсти (без цены: 2)'
+      );
+      await expectNoA11yViolations(container);
+    });
+
+    it('starts «Ещё» with the total as text and ends it with «Снять выделение»', async () => {
+      const { container, onclear } = narrow();
+      await userEvent.click(screen.getByRole('button', { name: 'Ещё' }));
+      const menu = screen.getByRole('menu');
+      expect(menu.firstElementChild).toHaveTextContent('Итого: 12 мешков 3 горсти');
+      expect(menu.firstElementChild).not.toHaveAttribute('role');
+      const items = screen.getAllByRole('menuitem');
+      expect(items.map((i) => i.textContent)).toEqual(['Печать', 'Снять выделение']);
+      expect(items[0]).toHaveFocus();
+      await expectNoA11yViolations(container);
+      await userEvent.click(items[1] as HTMLElement);
+      expect(onclear).toHaveBeenCalledOnce();
+    });
+
+    it('gives the row to a question, and the focus targets fall back to «Ещё»', () => {
+      narrow();
+      const more = screen.getByRole('button', { name: 'Ещё' });
+      expect(barAdd()).toBe(more);
+      expect(barRest()).toBe(more);
+      cleanup();
+      narrow({ instead: html('<p>Сообщить владельцу?</p>') });
+      expect(screen.getByText('Сообщить владельцу?')).toBeInTheDocument();
+      expect(screen.queryByRole('button')).toBeNull();
+    });
   });
 
   it('sets the page scroll padding to its height while mounted', () => {

@@ -80,6 +80,7 @@ daggerheart.com
 Название списка
 Одноручное
 Оружие
+Поделиться
 Поиск
 Поиск по названию или описанию...
 Показать 14
@@ -94,6 +95,7 @@ daggerheart.com
 Установить как приложение
 Физическое
 Фильтры
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-4000-8000-000000008001?as=gm4]
@@ -146,6 +148,7 @@ Close
 Consumables
 EN
 Filters
+Homebrew
 Install as an app
 Items
 List name
@@ -177,6 +180,7 @@ Roll
 Search
 Search by name or description...
 Select
+Share
 Show 14
 Skip to content
 Strength

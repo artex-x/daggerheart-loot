@@ -1,6 +1,6 @@
 <script lang="ts">
-  /* The four tabs of «Мои предметы» (docs/specs/FEATURES.md, "Homebrew"): from 761 px the
-     page head's pills with their counts; up to 760 px a picker whose sheet holds the links
+  /* The four tabs of «Хоумбрю» (docs/specs/FEATURES.md, "Homebrew"): from 761 px the
+     page head's links with their counts; up to 760 px a picker whose sheet holds the links
      and the limit counter. The picker is `PickerButton`, the same face as the tables'. */
   import { tick } from 'svelte';
   import Chip from './Chip.svelte';
@@ -42,7 +42,7 @@
   }
 </script>
 
-<nav class="hbtabs" class:narrow={app.band === 'narrow'} aria-label={t.myItems}>
+<nav class="hbtabs" class:narrow={app.band === 'narrow'} aria-label={t.srcHomebrew}>
   {#if app.band === 'narrow'}
     <PickerButton
       bind:el={picker}
@@ -53,7 +53,7 @@
       }}
     />
     {#if picking}
-      <Sheet {app} label={pickLabel} title={t.myItems} onclose={() => void close()}>
+      <Sheet {app} label={pickLabel} title={t.srcHomebrew} onclose={() => void close()}>
         <SheetLinks
           links={TABS.map((x) => ({
             href: app.href(homebrewTabHash(x)),
@@ -67,7 +67,7 @@
       </Sheet>
     {/if}
   {:else}
-    <div class="pills">
+    <div class="links">
       {#each TABS as x (x)}
         <Chip
           label={labels[x]}
@@ -90,10 +90,10 @@
   }
 
   /* The gap of the catalog's group chips. */
-  .pills {
+  .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
+    gap: 4px 8px;
   }
 
   .limit {

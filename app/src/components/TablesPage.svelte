@@ -23,6 +23,7 @@
      `equipOfKind`/`equipFacets` are what tell that shape apart from the
      plain one below. */
   import { onDestroy, tick, untrack } from 'svelte';
+  import type { Snippet } from 'svelte';
   import Button from './Button.svelte';
   import Empty from './Empty.svelte';
   import FilterPanel from './FilterPanel.svelte';
@@ -38,6 +39,7 @@
   import RecordHost from './RecordHost.svelte';
   import ResultSaid from './ResultSaid.svelte';
   import SearchBox from './SearchBox.svelte';
+  import SelAll from './SelAll.svelte';
   import SelMode from './SelMode.svelte';
   import SectionHead from './SectionHead.svelte';
   import Seg from './Seg.svelte';
@@ -46,12 +48,16 @@
   import TableNav from './TableNav.svelte';
   import TableRows from './TableRows.svelte';
   import type { TableEntry } from './TableRows.svelte';
+  import { watchBarHeight } from './barHeight.js';
+  import { keepRowsStart } from './rowsStart.svelte.js';
+  import { focusSelAll } from './selFocus.js';
   import { RARITIES, rarityLabel } from '../lib/alt.js';
   import { equipOfKind, facetsOf, otherTableRows, type AltKind } from '../lib/data.js';
   import { facetRows, narrowRows } from '../lib/facets.js';
   import {
     chosenCount,
     chosenLabels,
+    encodeFilter,
     EQ_TABLE,
     groupsFor,
     passes,
@@ -149,7 +155,7 @@
   const hbOwn = $derived(
     table === 'homebrew' ? (browse?.rows.get('homebrew') ?? []).filter(isHomebrewRecord) : []
   );
-  const hbSources = $derived(sourcesOf(hbBooks, hbOwn, app.lang, t.srcHomebrew));
+  const hbSources = $derived(sourcesOf(hbBooks, hbOwn, app.lang, t.noSource));
   const hbSource = $derived(
     table === 'homebrew'
       ? pickSource(
@@ -307,9 +313,10 @@
   );
   const values = $derived(chosen.map((c) => c.label).join(', '));
 
-  /* «Искать везде»: the same text on the search page. */
+  /* «Искать везде»: the same text on the search page, over every kind. */
   function searchEverywhere(): void {
     app.keepAsked('search', q);
+    app.resetKinds();
     app.go(sectionHash('search'));
   }
 
@@ -335,9 +342,21 @@
     hiddenTags(table, facetState, bodyKind === 'tier' || bodyKind === 'eq')
   );
 
-  /* The equipment rows draw their stats as cells, aligned from 1440 px (the block at the end of
-     the styles); other widths and the tile view keep the sentence. */
-  const statCols = $derived(!!eqKind && view === 'list' && hide.tier);
+  /* What the reader asked for: a new answer draws in steps again (`DrawShare`). */
+  const fresh = $derived(`${table}|${view}|${encodeFilter(filterState, facetGroups)}|${q}`);
+  keepRowsStart(
+    () => app,
+    () => fresh
+  );
+
+  /* The search row sticks up to 760 px, but not in a short window; a focus and a linked row
+     then stop under it. */
+  let searchRow = $state<HTMLElement | undefined>(undefined);
+  $effect(() =>
+    searchRow && band === 'narrow' && !app.short
+      ? watchBarHeight(searchRow, '--find-h')
+      : undefined
+  );
 
   async function copyTableLink(): Promise<void> {
     await app.copied(
@@ -382,11 +401,11 @@
     }
   });
 
-  /* «Выбрать» opens the selection mode; the focus moves to the bar's «Все». */
+  /* «Выбрать» opens the selection mode; the focus moves to «Все». */
   async function startSelecting(): Promise<void> {
     app.selecting = true;
     await tick();
-    document.querySelector<HTMLElement>('.selbarwrap .selall input')?.focus();
+    focusSelAll();
   }
 
   async function copySectionLink(key: string): Promise<void> {
@@ -491,7 +510,7 @@
     bodyKind !== 'hb' || !app.homebrew
       ? []
       : (hbSource === null
-          ? groupsOf(hbBooks, filtered.filter(isHomebrewRecord), app.lang, t.srcHomebrew)
+          ? groupsOf(hbBooks, filtered.filter(isHomebrewRecord), app.lang, t.noSource)
           : sourceGroups(hbBooks, filtered.filter(isHomebrewRecord), hbSource, app.lang, t)
         ).map((g) => ({
           key: g.id,
@@ -658,14 +677,19 @@
     clearTimeout(flashTimer);
   });
 
-  /* The selection bar's «Все» ticks every row drawn here, all sections. */
+  /* The rows drawn here, all sections, in the order of the page: the selection bar's «Все»
+     ticks them, and previous and next step through them. */
   const drawnIds = $derived(
     bodyKind === 'alt'
       ? altSections.flatMap((s) =>
           s.cols.flatMap((c) => c.entries.map((e: { it: Record_ }) => e.it.id))
         )
-      : filtered.map((it) => it.id)
+      : bodyKind === 'plain'
+        ? filtered.map((it) => it.id)
+        : activeSections.flatMap((s) => s.entries.map((e: { it: Record_ }) => e.it.id))
   );
+  /* An id once: a record in two columns would send the walk round. */
+  const walk = $derived([...new Set(drawnIds)]);
   $effect(() => {
     const ids = drawnIds;
     untrack(() => {
@@ -793,8 +817,12 @@
   <ResultSaid text={said} />
 {/key}
 
-<RecordHost {app} {index}>
-  {#snippet children(openRecord)}
+<RecordHost {app} {index} {walk} pane>
+  {#snippet children(
+    openRecord: (r: Record_, e?: MouseEvent) => void,
+    pane: Snippet | null,
+    current: string | null
+  )}
     {#if !index}
       <NoData>{t.noData}</NoData>
     {:else if table === 'homebrew' && app.user === null}
@@ -820,7 +848,7 @@
       </Empty>
     {:else}
       {@const own = eqKind && (app.homebrew?.records.length ?? 0) > 0}
-      <div class="searchrow">
+      <div class="searchrow" bind:this={searchRow}>
         <div class="grow">
           <SearchBox
             value={q}
@@ -864,11 +892,13 @@
               void startSelecting();
             }}
           />
+        {:else if app.selecting && band === 'narrow'}
+          <SelAll {app} />
         {/if}
       </div>
       {#if band === 'narrow' && narrowed}{@render countLine()}{/if}
 
-      <div class="body" class:withcol={band === 'wide' && facRows.length > 0}>
+      <div class="body" class:withcol={pane || (band === 'wide' && facRows.length > 0)}>
         {#if facRows.length}
           <FilterPanel
             {app}
@@ -891,13 +921,10 @@
               : undefined}
           />
         {/if}
+        {#if pane && (current !== null || drawnIds.length > 0)}{@render pane()}{/if}
         <!-- The table, its section heads included, is the page's primary content (DESIGN.md,
              "The First-Screen Rule"); the filter column beside it is not. -->
-        <div
-          class="rowscol"
-          class:statcols={statCols && bodyKind === 'eq' && filtered.length > 0}
-          data-primary
-        >
+        <div class="rowscol" data-primary>
           {#if bodyKind === 'alt'}
             {#if altSections.length === 0}
               <Empty title={t.nothing} glyph={emptyGlyph}>
@@ -928,6 +955,8 @@
                       lang={app.lang}
                       flash={flashKey}
                       whole={anchored}
+                      {fresh}
+                      {current}
                       ticks={app.selecting}
                       {hide}
                       {terms}
@@ -978,10 +1007,11 @@
                   lang={app.lang}
                   flash={flashKey}
                   whole={anchored}
+                  {fresh}
+                  {current}
                   ticks={app.selecting}
                   {hide}
                   {terms}
-                  cols={statCols}
                   selected={(id: string) => app.sel.has(id)}
                   artBroken={(id: string) => app.artBroken(id)}
                   ontoggle={(id: string) => {
@@ -1001,6 +1031,8 @@
               lang={app.lang}
               flash={flashKey}
               whole={anchored}
+              {fresh}
+              {current}
               ticks={app.selecting}
               {hide}
               {terms}
@@ -1110,6 +1142,69 @@
     }
   }
 
+  /* One line at 320 px too, with the insets and the box of `/search`: a second line would
+     stick with the first and take 52 px more of the window. */
+  @media (max-width: 380px) {
+    .searchrow :global(.btn.sm),
+    .searchrow :global(button.selmode) {
+      padding: 0 5px;
+    }
+
+    .searchrow .grow {
+      flex-basis: 112px;
+      min-width: 112px;
+    }
+  }
+
+  /* On a phone the search row stays under the header, and the current section's head under
+     it, so a reader deep in the rows can search and sees the tier. Not in a short window. The
+     row needs `main` as its parent: a wrapper would end the stick. */
+  @media (max-width: 760px) and (min-height: 481px) {
+    .searchrow {
+      position: sticky;
+      top: var(--sticky-h);
+      z-index: 30;
+      margin: -8px -16px 0;
+      padding: 8px 16px;
+      background: var(--sticky-bg);
+      backdrop-filter: blur(14px);
+      transition: top 0.2s ease-out;
+    }
+
+    .tsection > :global(.tsec-head) {
+      position: sticky;
+      top: calc(var(--sticky-h) + var(--find-h, 0px));
+      z-index: 29;
+      margin: 0 -16px;
+      padding: 0 16px;
+      background: var(--sticky-bg);
+      backdrop-filter: blur(14px);
+      transition: top 0.2s ease-out;
+    }
+
+    /* The header is away (`Shell.svelte`). */
+    :global(header.topbar.away:not(:has(:focus-visible)) ~ main) .searchrow {
+      top: 0;
+    }
+
+    :global(header.topbar.away:not(:has(:focus-visible)) ~ main)
+      .tsection
+      > :global(.tsec-head) {
+      top: var(--find-h, 0px);
+    }
+
+    /* A focused control of a row, and a linked row, stop under the section's head too. */
+    .tsection :global(:is([data-row], [data-row] :is(button, input))) {
+      scroll-margin-top: calc(var(--thumb) + var(--anchor-gap));
+    }
+
+    /* The sticky controls are inside the `scroll-padding-top` band: a focus does not scroll. */
+    .searchrow :global(:is(button, input)),
+    .tsection > :global(.tsec-head button) {
+      scroll-margin-top: calc(-1 * (var(--sticky-h) + var(--find-h, 0px)));
+    }
+  }
+
   .searchrow .count {
     flex: 0 1 auto;
   }
@@ -1196,123 +1291,5 @@
 
   .altcol.fear {
     color: var(--fear-text);
-  }
-
-  /* The stat columns (DESIGN.md, "The Stat Columns Rule"): from 1440 px the equipment rows
-     draw each stat part in its own right-aligned column, one edge set for the whole table.
-     The page column is the one grid and every level below it is a subgrid of it, so the
-     sections share their column widths. A row keeps the DOM order: name, stats, description.
-     This block and the `cols` prop of `RowMain` are the whole rule. */
-  @media (min-width: 1440px) {
-    .rowscol.statcols {
-      display: grid;
-      grid-template-columns:
-        [sel] auto [art] 76px [text] minmax(0, 1fr)
-        [s1] auto [s2] auto [s3] auto [s4] auto [s5] auto
-        [end];
-    }
-
-    .statcols > .tsection {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: subgrid;
-    }
-
-    .statcols > .tsection > :global(*) {
-      grid-column: 1 / -1;
-    }
-
-    .statcols :global(.rows) {
-      display: grid;
-      grid-template-columns: subgrid;
-      row-gap: 8px;
-      /* `.rows`' 8 px `gap` would inset the subgrid and narrow the picture's gap. */
-      column-gap: 0;
-    }
-
-    .statcols :global(.rows > .row) {
-      grid-column: 1 / -1;
-      grid-template-columns: subgrid;
-    }
-
-    .statcols :global(.row > .selbox) {
-      grid-column: sel;
-    }
-
-    .statcols :global(.row-main.cols) {
-      grid-column: art / end;
-      grid-row: 1;
-      display: grid;
-      grid-template-columns: subgrid;
-      grid-template-rows: auto 1fr;
-      gap: 0;
-      align-items: start;
-    }
-
-    .statcols :global(.row-main.cols .ra) {
-      grid-column: art;
-      grid-row: 1 / span 2;
-    }
-
-    .statcols :global(.row-main.cols .rt),
-    .statcols :global(.row-main.cols .rstats) {
-      display: contents;
-    }
-
-    .statcols :global(.row-main.cols .rh) {
-      grid-column: text;
-      grid-row: 1;
-    }
-
-    /* Four lines: the description takes the line the stat sentence freed. */
-    .statcols :global(.row-main.cols .rt > span:not(.rh):not(.rstats)) {
-      grid-column: text;
-      grid-row: 2;
-      -webkit-line-clamp: 4;
-      line-clamp: 4;
-    }
-
-    .statcols :global(.row-main.cols .sc) {
-      grid-row: 1 / span 2;
-      justify-self: end;
-      padding: 2px 0 0 12px;
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .statcols :global(.row-main.cols .sc.none) {
-      padding-left: 0;
-    }
-
-    .statcols :global(.sc.c1) {
-      grid-column: s1;
-    }
-
-    .statcols :global(.sc.c2) {
-      grid-column: s2;
-    }
-
-    .statcols :global(.sc.c3) {
-      grid-column: s3;
-    }
-
-    .statcols :global(.sc.c4) {
-      grid-column: s4;
-    }
-
-    .statcols :global(.sc.c5) {
-      grid-column: s5;
-    }
-
-    /* The separators of the sentence stay for a screen reader, as the `.vh` rule. */
-    .statcols :global(.row-main.cols .sep) {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: 0;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
   }
 </style>

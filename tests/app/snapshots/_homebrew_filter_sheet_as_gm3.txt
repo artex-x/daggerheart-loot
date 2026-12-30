@@ -4,7 +4,7 @@
 # as: gm3
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew?as=gm3]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew?as=gm3]
   dialog "Фильтры" [modal=true]
     heading "Фильтры" [level=2]
     button "Закрыть" [focused=true]
@@ -33,8 +33,6 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Мешок спокойных сновПредметСпальный мешок для долгой дороги.
-Мои предметы
-Мои предметы: Предметы
 Найти предмет
 Новый предмет
 Подушка из мхаПредметСвёрнутая постель для ночёвки в пути.
@@ -85,9 +83,11 @@ daggerheart.com
 Учебный палаш 8Основное оружиеРанг 2 · Физическое · Проворность ... [namelen=129 namehash=bf15a568]
 Учебный палаш 9Основное оружиеРанг 3 · Физическое · Проворность ... [namelen=129 namehash=c10ea06a]
 Фильтры
+Хоумбрю
+Хоумбрю: Предметы
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
   dialog "Filters" [modal=true]
     heading "Filters" [level=2]
     button "Close" [focused=true]
@@ -118,14 +118,14 @@ Filters
 Find an item
 Healer's BedrollItemA bedroll for a long road.
 Hermit's BedrollItemA bedroll for a long road.
+Homebrew
+Homebrew: Items
 Install as an app
 Items
 Lists
 LootDaggerheart
 More
 Moss PillowItemA rolled bed for a night on the road.
-My items
-My items: Items
 New item
 Nomad's BedrollItemA bedroll for a long road.
 Pilgrim's BedrollItemA bedroll for a long road.

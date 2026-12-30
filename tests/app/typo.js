@@ -1,7 +1,8 @@
 /* Typography, measured against the built app rather than the live one -
  * ported from tests/typo.js. Three faces are allowed - the interface one, the
  * monospace one for numbers, and the serif for headings and record names - and sizes
- * have to come from an agreed scale, which follows the browser's text size.
+ * have to come from an agreed scale, which follows the browser's text size. The text spacing
+ * of WCAG 1.4.12 cuts no control and scrolls no page at 360 px.
  *
  * Five grips reach the parts that only exist after a click on the live app -
  * `[data-act="fOpen"]`, `.cardpick [data-act="menu"]`, `.helpbtn`,
@@ -26,7 +27,9 @@ const { fresh, reporter, closeBrowser } = require('./lib.js');
 const UI = 'Source Sans 3 Variable';
 const SERIF = 'Source Serif 4';
 /* Where the serif draws, and nowhere else. */
-const SERIF_IN = 'h1, h1 *, .card-name, .card-name *, .tsec-head h2, .titleinput';
+const SERIF_IN =
+  'h1, h1 *, .card-name, .card-name *, .tsec-head h2, .titleinput, ' +
+  '.rname, .rname *, .cname, .tile-b b, .tile-b b *';
 const MONO = 'ui-monospace';
 /* The steps of tokens.css, largest first, with the numeral 19 (DESIGN.md, "The Type Steps
    Rule"). */
@@ -438,18 +441,31 @@ async function iconCentres(page, groupName) {
     }
   }
 
-  /* The browser's text size: each step grows with the root, no page scrolls sideways and no
-     control or whole message is cut. */
+  /* The browser's text size, and at 360 px the text spacing of WCAG 1.4.12: each step grows
+     with the root, no page scrolls sideways and no control or whole message is cut. */
+  const PASSES = [
+    { width: 360, root: 24 },
+    { width: 1180, root: 24 },
+    { width: 360, root: 16, spaced: true }
+  ];
   for (const lang of ['ru', 'en']) {
-    for (const width of [360, 1180]) {
+    for (const { width, root, spaced } of PASSES) {
       const { ctx, page, d } = await fresh({ width, height: 900, lang });
       for (const hash of LARGE_TEXT) {
         await d.open(hash, { as: 'gm1' });
-        await page.evaluate(() => {
-          document.documentElement.style.fontSize = '24px';
-        });
+        if (spaced)
+          await page.addStyleTag({
+            content:
+              '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; ' +
+              'word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }'
+          });
+        else
+          await page.evaluate((px) => {
+            document.documentElement.style.fontSize = px + 'px';
+          }, root);
         await new Promise((r) => setTimeout(r, 300));
-        const where = hash + ' ' + lang + ' ' + width + ' at a root size of 24 px';
+        const where =
+          hash + ' ' + lang + ' ' + width + (spaced ? ' spaced' : ' at a root size of 24 px');
         const got = await page.evaluate(() => {
           const wide = document.documentElement.clientWidth;
           return {
@@ -476,7 +492,7 @@ async function iconCentres(page, groupName) {
         ok(!got.cut.length, where + ': a cut control - ' + got.cut.slice(0, 4).join(' | '));
         const cut = await cutsOf(page);
         ok(!cut.length, where + ': a whole message is cut - ' + cut.slice(0, 3).join(', '));
-        const bad = await badType(page, 24);
+        const bad = await badType(page, root);
         ok(
           !bad.size.length,
           where + ': size outside the scale — ' + bad.size.slice(0, 3).join(', ')

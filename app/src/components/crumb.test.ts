@@ -12,10 +12,10 @@ describe('the crumb', () => {
   it('draws the link with its icon and label, then the heading with its title', async () => {
     const { container } = render(Crumb, {
       href: '/homebrew',
-      label: 'Мои предметы',
+      label: 'Хоумбрю',
       title: 'Топор Тлеющих Углей'
     });
-    const link = screen.getByRole('link', { name: 'Мои предметы' });
+    const link = screen.getByRole('link', { name: 'Хоумбрю' });
     expect(link).toHaveAttribute('href', '/homebrew');
     expect(link).toHaveClass('back');
     expect(link.querySelector('svg')).not.toBeNull();

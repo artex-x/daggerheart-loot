@@ -206,8 +206,8 @@ describe('the requests panel', () => {
         .map((h) => h.textContent.trim())
     ).toEqual(['Позиция', 'Было', 'Возьмут', 'Станет', 'Цена']);
     expect(p.textContent).not.toMatch(/×\d+ из|без цен:/);
-    /* After the side column, which holds the action row. */
-    const acts = screen.getByRole('button', { name: 'Поделиться' }).closest('.lside');
+    /* After the head, which holds the action row. */
+    const acts = screen.getByRole('button', { name: 'Поделиться' }).closest('.lhead');
     expect(acts?.compareDocumentPosition(p)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     await expectNoA11yViolations(container);
   });

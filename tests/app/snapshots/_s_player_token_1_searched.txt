@@ -23,11 +23,12 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     StaticText " · Обновлено 3 дня назад"
     StaticText " · "
     button "Заметка" [expanded=false]
+    StaticText "Отметьте, что берёте, и сообщите владельцу."
+    button "Взять предметы"
     button "Сохранить в мои списки"
     status ""
     searchbox "Поиск по названию или описанию..." [value=кинжал focused=true]
     button "Фильтры" [expanded=false]
-    button "Выбрать"
     button "8 Колдующий Кинжал" [description=ОСНОВНОЕ ОРУЖИЕ HOPE & FEAR Ранг 1 · Магическое · Инстинкт · Средне · d6 маг · Одноручное]
     status ""
   region "Выбранные записи"
@@ -49,8 +50,8 @@ EN
 RU
 daggerheart.com
 Бросок
+Взять предметы
 Войти
-Выбрать
 Заметка
 ИИ-ассистенты
 К содержимому
@@ -86,11 +87,12 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     StaticText " · Updated 3 days ago"
     StaticText " · "
     button "Note" [expanded=false]
+    StaticText "Tick what you take, then tell the owner."
+    button "Take items"
     button "Save to my lists"
     status ""
     searchbox "Search by name or description..." [value=кинжал focused=true]
     button "Filters" [expanded=false]
-    button "Select"
     button "8 Casting Dagger" [description=PRIMARY WEAPON HOPE & FEAR Tier 1 · Magic · Instinct · Close · d6 mag · One-Handed]
     status ""
   region "Selected records"
@@ -121,9 +123,9 @@ Roll
 Save to my lists
 Search
 Search by name or description...
-Select
 Sign in
 Skip to content
 Tables
+Take items
 Terms of use
 daggerheart.com

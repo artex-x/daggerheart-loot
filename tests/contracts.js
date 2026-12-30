@@ -143,7 +143,7 @@ const FIX = path.join(__dirname, '..', 'docs', 'fixtures');
     );
     ok(text.includes('hb_'), name + ' does not name the reserved key prefix hb_');
     for (const tab of ['/homebrew/sources', '/homebrew/sets', '/homebrew/rules']) {
-      ok(text.includes(tab), name + ' does not name the «Мои предметы» tab ' + tab);
+      ok(text.includes(tab), name + ' does not name the «Хоумбрю» tab ' + tab);
     }
     /* The Items tab's filter address, where `src` is a facet of any number of values. */
     ok(
@@ -728,17 +728,21 @@ const FIX = path.join(__dirname, '..', 'docs', 'fixtures');
     workerPaths.some((m) => m(p)) ||
     rewrites.some((r) => r.status === 200 && r.match(p));
   const routeRows = JSON.parse(fs.readFileSync(path.join(FIX, 'urls', 'routes.json'), 'utf8'));
-  /* The lit job (docs/specs/ROUTES.md, "Sections"): one of four, and the lists job on the
-     lists and the own items alone. */
+  /* The lit job (docs/specs/ROUTES.md, "Sections"): one of five, the lists job on the
+     lists alone and the homebrew job on the own items alone. */
   for (const row of routeRows) {
     const { hash, tab } = row.resolves;
     ok(
-      ['roll', 'tables', 'search', 'lists', null].includes(tab),
+      ['roll', 'tables', 'search', 'lists', 'homebrew', null].includes(tab),
       row.hash + ': no such job ' + tab
     );
     ok(
-      (tab === 'lists') === (hash === '#/lists' || hash.startsWith('#/homebrew')),
+      (tab === 'lists') === (hash === '#/lists'),
       row.hash + ': the lists job is ' + (tab === 'lists' ? 'lit' : 'not lit')
+    );
+    ok(
+      (tab === 'homebrew') === hash.startsWith('#/homebrew'),
+      row.hash + ': the homebrew job is ' + (tab === 'homebrew' ? 'lit' : 'not lit')
     );
   }
   for (const row of routeRows) {
@@ -1188,7 +1192,7 @@ const FIX = path.join(__dirname, '..', 'docs', 'fixtures');
     'llms.txt: the lists section does not say the zip holds homebrew.json beside lists.json'
   );
   ok(
-    section.includes('`homebrew.json` first on «Мои предметы», then `lists.json` on'),
+    section.includes('`homebrew.json` first on «Хоумбрю», then `lists.json` on'),
     'llms.txt: "Reading an export" does not name the two-press restore'
   );
   ok(

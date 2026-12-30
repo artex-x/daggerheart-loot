@@ -12,6 +12,7 @@ import {
   fakeClipboard,
   fakeData,
   fakeEnv,
+  fakeViewport,
   memoryRouter,
   memoryStorage
 } from '../ports/index.js';
@@ -85,10 +86,27 @@ describe('the row of a result', () => {
     );
   });
 
-  it('sits outside the plate, so a clipped card cannot cut a menu', () => {
+  it('sits in the foot of the plate, outside the clipped face', () => {
     const { container } = render(App, { env: at() });
     expect(container.querySelector('.card.face')).not.toBeNull();
     expect(container.querySelector('.card .resacts')).toBeNull();
+    expect(container.querySelector('.dealt > .card + .resacts')).not.toBeNull();
+  });
+
+  it('moves «Поделиться» to the first item of «Ещё» up to 760 px', async () => {
+    const { container } = render(App, {
+      env: at(record(), { viewport: fakeViewport('narrow') })
+    });
+    await waitFor(() => {
+      expect(
+        within(group())
+          .getAllByRole('button')
+          .map((b) => b.textContent.trim())
+      ).toEqual(['В список', 'Ещё']);
+    });
+    await openMore();
+    expect(items()[0]).toBe('Поделиться');
+    await expectNoA11yViolations(container);
   });
 
   it('offers no print and no copy icons beside the name', () => {

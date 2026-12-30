@@ -5,20 +5,23 @@
 ## ru :: tree
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables]
   dialog "Самоцвет Чутья" [modal=true]
+    button "Предыдущий предмет"
+    button "Следующий предмет"
     button "Закрыть"
     link "Открыть страницу" [url=/i/ci56]
     StaticText "56"
     StaticText "ПРЕДМЕТ"
-    ... StaticText x2 of 6 same-shape siblings elided
+    ... StaticText x3 of 7 same-shape siblings elided
     heading "Самоцвет Чутья" [level=2]
     button "В список" [expanded=true]
-    StaticText "СПИСКИ"
+    StaticText "Самоцвет Чутья"
     StaticText "Войдите, чтобы создать список."
     button "Войти" [focused=true]
     button "Отмена"
     button "Поделиться"
     button "Печать" [description=Собрать карточки для печати: девять на лист A4 expanded=false]
     button "Ещё" [expanded=false haspopup=menu]
+    status ""
     status ""
 
 ## ru :: controls
@@ -102,7 +105,6 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Открывать при запуске
 Открыть страницу
 Отмена
 Печать
@@ -110,9 +112,11 @@ daggerheart.com
 Поиск
 Поиск по названию или описанию...
 Предметы
+Предыдущий предмет
 Прочее
 Расходники
 Сетка
+Следующий предмет
 Снаряжение
 Списки
 Список
@@ -124,20 +128,23 @@ daggerheart.com
 ## en :: tree
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
   dialog "Gem of Insight" [modal=true]
+    button "Previous item"
+    button "Next item"
     button "Close"
     link "Open page" [url=/i/en/ci56]
     StaticText "56"
     StaticText "ITEM"
-    ... StaticText x2 of 6 same-shape siblings elided
+    ... StaticText x3 of 7 same-shape siblings elided
     heading "Gem of Insight" [level=2]
     button "Add to list" [expanded=true]
-    StaticText "LISTS"
+    StaticText "Gem of Insight"
     StaticText "Sign in to create a list."
     button "Sign in" [focused=true]
     button "Cancel"
     button "Share"
     button "Print" [description=Lay these out for printing: nine to an A4 sheet expanded=false]
     button "More" [expanded=false haspopup=menu]
+    status ""
     status ""
 
 ## en :: controls
@@ -221,9 +228,10 @@ List
 Lists
 LootDaggerheart
 More
-Open on start
+Next item
 Open page
 Other
+Previous item
 Print
 Privacy
 RU

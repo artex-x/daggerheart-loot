@@ -284,7 +284,7 @@ describe('the interface words', () => {
 
   it('gives the order of an account move in the zip lines of both import panels', () => {
     expect(dict('en').importZipHomebrew).toBe(
-      "Import the archive's homebrew.json on the My items page first: then the lists link those items, not copies."
+      "Import the archive's homebrew.json on the Homebrew page first: then the lists link those items, not copies."
     );
     expect(dict('en').hbImportZipLists).toBe(
       "Then import the archive's lists.json on the Lists page."

@@ -110,7 +110,7 @@ be copied straight out of the browser bar:
 
 **Lists** collects several records and hands them over as one link.
 
-<img src="docs/img/screens/list-en.webp" width="640" alt="An open list: entries with pictures, quantities and prices in gold, and a side panel with the share and print buttons and the two notes.">
+<img src="docs/img/screens/list-en.webp" width="640" alt="An open list: the name, the Share and Print buttons and the two notes over the entries with pictures, quantities and prices in gold.">
 
 1. Create a list. The page you are on does not change.
 2. In Tables or Search, tick what you want and press **Add to list**.
@@ -160,7 +160,7 @@ A share link opens an account list as it is now, read-only:
 https://daggerheart-loot.pages.dev/s/<token>
 ```
 
-<img src="docs/img/screens/shared-en.webp" width="260" alt="A shared list on a phone: the list name, a Save to my lists button and the first entries with pictures and prices.">
+<img src="docs/img/screens/shared-en.webp" width="260" alt="A shared list on a phone: the list name, the Take items and Save to my lists buttons and the first entries with pictures and prices.">
 
 The token is opaque: only the list's owner makes one, one per audience, and
 **Delete link** ends access through it. Text and images come from `data.js` at
@@ -293,7 +293,7 @@ in the address, to be shared rather than carried between sessions. Settings are
 read as untrusted data: an unusable value falls back to the default, broken JSON
 is ignored whole.
 
-The app opens on Core rules. The "Open on start" control pins the current
+The app opens on Core rules. The "Open on start" item of the "More" menu pins the current
 section as the starting one; pressing it again restores the default. Any of the
 twenty-one sections works, as does any table by name. An item card or a list cannot be
 pinned - it is a snapshot that drifts away from the data.

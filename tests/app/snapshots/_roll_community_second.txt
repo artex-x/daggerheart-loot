@@ -24,8 +24,8 @@ RootWebArea "Предметы сообществ - Генератор лута D
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Предметы сообществ" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих предметах" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     combobox "Сообщество" [value=Научное expanded=false haspopup=menu]
       option "Великородное" [selected=false]
       option "Научное" [selected=true]
@@ -38,11 +38,10 @@ RootWebArea "Предметы сообществ - Генератор лута D
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Вечная Свеча"
     button "Открыть карточку: Вечная Свеча"
-    StaticText "1"
     StaticText "ПРЕДМЕТ"
     StaticText "НАУЧНОЕ"
     link "Вечная Свеча" [description=Открыть страницу url=/i/cm11]
@@ -73,6 +72,7 @@ daggerheart.com
 Вечная Свеча
 Войти
 Вся база
+Ещё
 Ещё: Вечная Свеча
 ИИ-ассистенты
 К содержимому
@@ -81,7 +81,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывать при запуске
 Открыть карточку: Вечная Свеча
 Поделиться: Вечная Свеча
 Поиск
@@ -115,8 +114,8 @@ RootWebArea "Community items - Daggerheart Loot Generator" [url=/en/roll/communi
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Community items" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About these items" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     combobox "Community" [value=Loreborne expanded=false haspopup=menu]
       option "Highborne" [selected=false]
       option "Loreborne" [selected=true]
@@ -129,11 +128,10 @@ RootWebArea "Community items - Daggerheart Loot Generator" [url=/en/roll/communi
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Everlasting Candle"
     button "Open card: Everlasting Candle"
-    StaticText "1"
     StaticText "ITEM"
     StaticText "LOREBORNE"
     link "Everlasting Candle" [description=Open page url=/i/en/cm11]
@@ -164,11 +162,11 @@ Everlasting Candle
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Everlasting Candle
 One higher
 One lower
 Open card: Everlasting Candle
-Open on start
 Privacy
 RU
 Roll

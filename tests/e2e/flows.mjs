@@ -12,7 +12,7 @@
  * with a section, an item in them edited and deleted, F15 an own item in a list as a
  * link, its rename read through a players' link, and «Свой предмет», F16 an own
  * item's relations picked by name with a rule card made inline, F17 a homebrew file imported
- * through «Импорт из файла» of «Мои предметы», imported again with «Обновить», two items moved together, the
+ * through «Импорт из файла» of «Хоумбрю», imported again with «Обновить», two items moved together, the
  * data zip's homebrew.json read back, and a version 2 lists file imported with a held item
  * and a copied one, F18 an item's `#/h/` address opened signed out, F19 an entry marked GM only
  * on the owner's page leaving an open players' page live, and coming back, F20 a picture
@@ -370,7 +370,7 @@ export async function runFlows({ env, admin, member, browser, base }) {
       );
 
       /* From 761 px the list's delete is the last item of its «Ещё». */
-      await d.openMore('.lacts .morewrap > [aria-haspopup="menu"]');
+      await d.openMore('.lhead-acts .morewrap > [aria-haspopup="menu"]');
       await d.press('Удалить список');
       await waitText(page, 'F7', 'Список «E2E список 2» удалён');
       await until(
@@ -732,7 +732,7 @@ export async function runFlows({ env, admin, member, browser, base }) {
             document.querySelector('input[aria-label="Взять: Первоклассный Спальный Мешок"]')
               ?.value === '1'
         );
-        await b.press('Отправить запрос владельцу');
+        await b.press('Сообщить, что беру');
         await waitText(pageB, 'F12', 'Запрос отправлен владельцу списка.');
         await within10(pageA, 'F12: the owner page did not draw the request in 10 s', () =>
           document.body.textContent.includes('Новое в списке (1)')

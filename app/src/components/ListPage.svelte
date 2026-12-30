@@ -32,6 +32,7 @@
   import RowMain from './RowMain.svelte';
   import RequestsPanel from './RequestsPanel.svelte';
   import Seg from './Seg.svelte';
+  import SelAll from './SelAll.svelte';
   import SelectionBar from './SelectionBar.svelte';
   import SelMode from './SelMode.svelte';
   import SharePanel from './SharePanel.svelte';
@@ -41,6 +42,8 @@
   import SyncSaid from './SyncSaid.svelte';
   import SyncStatus from './SyncStatus.svelte';
   import QuickItem from './QuickItem.svelte';
+  import { keepRowsStart } from './rowsStart.svelte.js';
+  import { focusSelAll, selStart } from './selFocus.js';
   import { linkedOf, isCloudId, NAME_MAX, NOTE_MAX } from '../lib/cloudLists.js';
   import { withRecords } from '../lib/homebrew.js';
   import { sectionLabel, type Dict } from '../lib/dict.js';
@@ -48,6 +51,7 @@
   import {
     chosenCount,
     inForceOf,
+    encodeFilter,
     LIST_GROUPS,
     toggledFilter,
     type FilterState
@@ -90,9 +94,8 @@
 
   const { app }: Props = $props();
 
-  /** The list «Ещё», in the compact head or in the side plate's action row. */
-  const LIST_MORE =
-    '.lhead-acts .morewrap > [aria-haspopup="menu"], .lacts .morewrap > [aria-haspopup="menu"]';
+  /** The list's «Ещё». */
+  const LIST_MORE = '.lhead-acts .morewrap > [aria-haspopup="menu"]';
 
   const t = $derived(app.t);
 
@@ -145,21 +148,21 @@
   const qtyById = $derived(
     Object.fromEntries((own?.ids ?? []).map((id) => [id, metaOf(id).qty ?? 0]))
   );
-  /* Up to 760 px a row folds; up to 999 px the head is compact and the side column is
-     not drawn (docs/specs/FEATURES.md, "Lists"). */
+  /* Up to 760 px a row folds; up to 999 px the head keeps the notes behind a toggle and
+     the price switch in «Ещё» (docs/specs/FEATURES.md, "Lists"). */
   const narrow = $derived(app.band === 'narrow');
   const compactHead = $derived(app.band !== 'wide');
 
-  /* Rule 20: the head redraws at 1000 px. A focus in it goes to the same control in the
-     other head, the name field or the list «Ещё». Read before the head redraws. */
-  let wasCompact: boolean | null = null;
+  /* Rule 20: the head changes at 761 and 1000 px. A focus on a control that leaves goes to
+     the name field in its new form, else to «Ещё». Read before the head redraws. */
+  let wasBand: string | null = null;
   $effect.pre(() => {
-    const now = compactHead;
+    const now = app.band;
     untrack(() => {
-      const moved = wasCompact !== null && wasCompact !== now;
-      wasCompact = now;
+      const moved = wasBand !== null && wasBand !== now;
+      wasBand = now;
       const at = document.activeElement;
-      if (!moved || !at?.closest('.lhead, .lside')) return;
+      if (!moved || !at?.closest('.lhead')) return;
       const name = at.classList.contains('titleinput');
       void tick().then(() => {
         if (document.activeElement !== document.body) return;
@@ -193,6 +196,12 @@
   const statLine = $derived(statLineFor(app.lang, t));
   const hay = $derived(hayFor(statLine));
   const narrowed = $derived(terms.length > 0 || chosenCount(inForce, LIST_GROUPS) > 0);
+  /* What the reader asked for: a new answer draws in steps again (`DrawShare`). */
+  const fresh = $derived(`${askedKey}|${encodeFilter(inForce, LIST_GROUPS)}|${q}`);
+  keepRowsStart(
+    () => app,
+    () => fresh
+  );
   /** The rows drawn, each with `at`, its true place in the list. */
   const shownRows = $derived(narrowEntries(rows, inForce, terms, statLine, hay));
   $effect(() => {
@@ -303,6 +312,9 @@
   const total = $derived(totalParts(taken, mode, app.lang, t));
   const gmN = $derived(gmOnlyCount(own?.ids ?? [], metaOf));
   const tickedShown = $derived(ticked.length - gmOnlyCount(ticked, metaOf));
+  const gmOnlyText = $derived(
+    (tickedShown > 0 ? t.gmOnlyHide : t.gmOnlyShow).replace('%n', String(ticked.length))
+  );
 
   /* The first priced entry in the chosen mode: the price switch's «Например». */
   const priceSample = $derived.by((): string => {
@@ -400,7 +412,7 @@
     if (own) cloud?.rename(own.id, el.value.replace(/\s*\n\s*/g, ' '));
   }
 
-  /** The side plate's name field takes the height of its whole text: on mount, on each
+  /** From 1000 px the name field takes the height of its whole text: on mount, on each
    *  typed or stored value and when its width changes. */
   function fitName(
     ta: HTMLTextAreaElement,
@@ -613,6 +625,13 @@
     if (on) for (const row of shownRows) lsel.add(row.id);
   }
 
+  /** The page's own ticks for «Все». */
+  const ownTicks = $derived({
+    total: shownRows.length,
+    picked: ticked.length,
+    onall: pickAll
+  });
+
   /* A tick the search or the filter hides leaves the selection, so the bar never deletes a
      row out of sight (docs/specs/FEATURES.md, "Account and browser lists"). */
   $effect(() => {
@@ -647,21 +666,20 @@
     app.pageBar = null;
   });
 
-  /* «Выбрать» opens the mode; the focus moves to the bar's «Все». */
+  /* «Выбрать» opens the mode and closes the share panel; the focus moves to «Все». */
   async function startSelecting(): Promise<void> {
     app.pageBar = listBar;
     app.selecting = true;
+    sharing = false;
     await tick();
-    document.querySelector<HTMLElement>('.selbarwrap .selall input')?.focus();
+    focusSelAll();
   }
 
   /* «Снять выделение» leaves it; the focus returns to «Выбрать», else `#main`. */
   async function leaveSelecting(): Promise<void> {
     app.clearSel();
     await tick();
-    (
-      document.querySelector<HTMLElement>('button.selmode') ?? document.getElementById('main')
-    )?.focus();
+    (selStart() ?? document.getElementById('main'))?.focus();
   }
 
   /** Copies the ticked rows, in list order, with each taken count and unit
@@ -1038,9 +1056,24 @@
 {/snippet}
 
 <!-- A closed note area: each filled note read-only, the GM note in its GM box. -->
-{#snippet readNotes(o: { note?: string | undefined; hnote?: string | undefined })}
-  <HitNote icon="eye" label={t.notePub} text={o.note} {t} fold={narrow} />
-  <HitNote icon="eyeOff" label={t.noteHid} text={o.hnote} gm {t} fold={narrow} />
+{#snippet readNotes(
+  o: { note?: string | undefined; hnote?: string | undefined },
+  fold: boolean = narrow
+)}
+  <HitNote icon="eye" label={t.notePub} text={o.note} {t} {fold} />
+  <HitNote icon="eyeOff" label={t.noteHid} text={o.hnote} gm {t} {fold} />
+{/snippet}
+
+{#snippet prices()}
+  <Button
+    size="sm"
+    on={guess}
+    caret
+    expanded={guess}
+    disabled={!ticked.length}
+    bind:el={guessBtn}
+    onclick={toggleGuess}>{t.batchMoney}</Button
+  >
 {/snippet}
 
 <!-- The owner's selection bar, drawn by `SelBar` through `app.pageBar` (a top-level snippet,
@@ -1048,87 +1081,61 @@
 {#snippet listBar()}
   {#if own}
     <SelectionBar
-      label={t.selRegion}
+      {app}
       total={shownRows.length}
       picked={ticked.length}
-      allLabel={t.selectAll}
-      allText={t.allShort}
       count={selCountText(ticked.length, taken.pieces, app.lang, t)}
-      clearText={t.clearSel}
+      sum={total}
       onall={pickAll}
       onclear={() => void leaveSelecting()}
       onuntick={() => {
         pickAll(false);
       }}
     >
-      {#snippet summary()}{#if total}<span class="batch-total"
-            >{total.label} <b>{total.value}</b>&#32;{#if total.unpriced}
-              <span class="np">{total.unpriced}</span>{/if}</span
-          >{/if}{/snippet}
       {#snippet actions()}
-        <Button
-          size="sm"
-          on={guess}
-          caret
-          expanded={guess}
-          disabled={!ticked.length}
-          bind:el={guessBtn}
-          onclick={toggleGuess}>{t.batchMoney}</Button
+        {@render prices()}
+        <Button size="sm" disabled={!ticked.length} onclick={() => void copyTicked()}
+          ><Icon name="copy" />{t.copyText}</Button
         >
-        {#if narrow}
-          <span class="bulkmore">
-            <MoreMenu {app} id="list-bulk" size="sm" disabled={!ticked.length}>
-              {#snippet children(close: () => void)}
-                <button
-                  type="button"
-                  role="menuitem"
-                  tabindex="-1"
-                  onclick={() => {
-                    close();
-                    void copyTicked();
-                  }}><Icon name="copy" />{t.copyText}</button
-                >
-                <button
-                  type="button"
-                  role="menuitem"
-                  tabindex="-1"
-                  onclick={() => {
-                    close();
-                    gmOnlyTicked();
-                  }}
-                  >{(tickedShown > 0 ? t.gmOnlyHide : t.gmOnlyShow).replace(
-                    '%n',
-                    String(ticked.length)
-                  )}</button
-                >
-                <div role="separator" class="msep"></div>
-                <button
-                  type="button"
-                  role="menuitem"
-                  tabindex="-1"
-                  class="danger"
-                  onclick={() => {
-                    close();
-                    batchDelete();
-                  }}>{t.del} ({String(ticked.length)})</button
-                >
-              {/snippet}
-            </MoreMenu>
-          </span>
-        {:else}
-          <Button size="sm" disabled={!ticked.length} onclick={() => void copyTicked()}
-            ><Icon name="copy" />{t.copyText}</Button
-          >
-          <Button size="sm" disabled={!ticked.length} onclick={gmOnlyTicked}
-            >{(tickedShown > 0 ? t.gmOnlyHide : t.gmOnlyShow).replace(
-              '%n',
-              String(ticked.length)
-            )}</Button
-          >
-          <Button size="sm" variant="danger" disabled={!ticked.length} onclick={batchDelete}
-            >{t.del} ({String(ticked.length)})</Button
-          >
-        {/if}
+        <Button size="sm" disabled={!ticked.length} onclick={gmOnlyTicked}>{gmOnlyText}</Button>
+        <Button size="sm" variant="danger" disabled={!ticked.length} onclick={batchDelete}
+          >{t.del} ({String(ticked.length)})</Button
+        >
+      {/snippet}
+      {#snippet main()}{@render prices()}{/snippet}
+      {#snippet more(close: () => void)}
+        <button
+          type="button"
+          role="menuitem"
+          tabindex="-1"
+          disabled={!ticked.length}
+          onclick={() => {
+            close();
+            void copyTicked();
+          }}><Icon name="copy" />{t.copyText}</button
+        >
+        <button
+          type="button"
+          role="menuitem"
+          tabindex="-1"
+          disabled={!ticked.length}
+          onclick={() => {
+            close();
+            gmOnlyTicked();
+          }}>{gmOnlyText}</button
+        >
+        <div role="separator" class="msep"></div>
+        <button
+          type="button"
+          role="menuitem"
+          tabindex="-1"
+          class="danger"
+          disabled={!ticked.length}
+          onclick={() => {
+            close();
+            batchDelete();
+          }}>{t.del} ({String(ticked.length)})</button
+        >
       {/snippet}
     </SelectionBar>
   {/if}
@@ -1217,7 +1224,7 @@
           oninput={rename}
         />
       {/snippet}
-      <!-- In the side plate the field wraps the whole name; Enter adds no line break and the
+      <!-- From 1000 px the field wraps the whole name; Enter adds no line break and the
            focus stays (DESIGN.md, "The Whole Message Rule"). -->
       {#snippet renameArea()}
         <span class="vh" id="list-name">{own.name}</span><textarea
@@ -1253,16 +1260,7 @@
       {#snippet listMore()}
         <MoreMenu {app} id="list-more" size="sm">
           {#snippet children(close: () => void)}
-            {#if compactHead}
-              <button
-                type="button"
-                role="menuitem"
-                tabindex="-1"
-                onclick={() => {
-                  close();
-                  sharing = !sharing;
-                }}><Icon name="link" />{t.share}</button
-              >
+            {#if narrow}
               {#if items.length}
                 <button
                   type="button"
@@ -1286,19 +1284,21 @@
                   }}><Icon name="die" />{t.rollFromList}</button
                 >
               {/if}
-              <div role="separator" class="msep"></div>
-              {#if priced}
-                {@const to = mode === 'coin' ? 'bag' : 'coin'}
-                <button
-                  type="button"
-                  role="menuitem"
-                  tabindex="-1"
-                  onclick={() => {
-                    close();
-                    pickMoney(to);
-                  }}>{t[`moneyTo_${to}`]}</button
-                >
+              {#if items.length || rows.length > 1}
+                <div role="separator" class="msep"></div>
               {/if}
+            {/if}
+            {#if compactHead && priced}
+              {@const to = mode === 'coin' ? 'bag' : 'coin'}
+              <button
+                type="button"
+                role="menuitem"
+                tabindex="-1"
+                onclick={() => {
+                  close();
+                  pickMoney(to);
+                }}>{t[`moneyTo_${to}`]}</button
+              >
             {/if}
             <button
               type="button"
@@ -1334,499 +1334,487 @@
       {/snippet}
       <!-- eslint-disable @typescript-eslint/no-confusing-void-expression -- a `{@render}` tag
            of a local snippet reads as a void expression to this rule. -->
-      <!-- From 1000 px the side column holds the name, the actions, the price switch and the
-           list notes, first in the DOM so Tab reaches the actions before the rows; up to 999 px
-           the compact head (docs/specs/FEATURES.md, "Lists"). -->
-      <div class="lpage" class:wide={!compactHead}>
-        {#if compactHead}
-          <div class="lhead">
-            <!-- The input's value would name the heading a second time. -->
-            <PageTitle title={renameTitle} sub={cloudSub} labelledby="list-name" />
-            <div class="lhead-acts">
-              {#if !finding && rows.length && !app.selecting}
-                <SelMode label={t.selectMode} onclick={() => void startSelecting()} />
-              {/if}
-              {@render listMore()}
-            </div>
-          </div>
-          {#if editing.has('list')}
-            <div class="lnotes">{@render noteArea(own, 'list')}</div>
+      <!-- The name, the count line and the actions; from 1000 px also the list notes and the
+           price switch (docs/specs/FEATURES.md, "Lists"). -->
+      <div class="lhead" class:wide={!compactHead}>
+        <!-- The input's value would name the heading a second time. -->
+        <PageTitle
+          title={compactHead ? renameTitle : renameArea}
+          sub={cloudSub}
+          labelledby="list-name"
+        />
+        <div class="lhead-acts">
+          <!-- The empty list's plate has the page's gold button. -->
+          <span class="lshare"
+            ><Button
+              size="sm"
+              variant={rows.length ? 'primary' : 'plain'}
+              caret
+              on={sharing}
+              expanded={sharing}
+              onclick={() => {
+                sharing = !sharing;
+              }}><Icon name="link" />{t.share}</Button
+            ></span
+          >
+          {#if !narrow && items.length}
+            <Button
+              size="sm"
+              title={t.printHint}
+              disabled={app.printing}
+              onclick={() => void pressPrint()}><Icon name="print" />{t.print}</Button
+            >
           {/if}
-        {:else}
-          <div class="lside">
-            <PageTitle title={renameArea} sub={cloudSub} labelledby="list-name" />
-            <div class="lacts">
-              <Button
-                size="sm"
-                caret
-                on={sharing}
-                expanded={sharing}
-                onclick={() => {
-                  sharing = !sharing;
-                }}><Icon name="link" />{t.share}</Button
-              >
-              {#if items.length}
-                <Button
-                  size="sm"
-                  title={t.printHint}
-                  disabled={app.printing}
-                  onclick={() => void pressPrint()}><Icon name="print" />{t.print}</Button
-                >
+          {#if !narrow && rows.length > 1}
+            <Button
+              size="sm"
+              on={rollOpen}
+              expanded={rollOpen}
+              onclick={() => {
+                rollOpen = !rollOpen;
+              }}><Icon name="die" />{t.rollFromList}</Button
+            >
+          {/if}
+          {@render listMore()}
+          {#if !finding && rows.length}
+            {#if !app.selecting}
+              <SelMode label={t.selectMode} onclick={() => void startSelecting()} />
+            {:else if narrow}
+              <SelAll {app} {...ownTicks} />
+            {/if}
+          {/if}
+        </div>
+        {#if !compactHead}
+          <div class="lnotes">
+            {#if editing.has('list')}
+              {@render noteArea(own, 'list')}
+            {:else}
+              {#if own.note || own.hnote}
+                <!-- Folded at four lines, so a long note leaves the rows in sight. -->
+                <div class="headnotes">{@render readNotes(own, true)}</div>
               {/if}
-              {#if rows.length > 1}
-                <Button
+              <span class="nopen" data-note-open="list"
+                ><Button
                   size="sm"
-                  on={rollOpen}
-                  expanded={rollOpen}
+                  variant="bare"
+                  expanded={false}
                   onclick={() => {
-                    rollOpen = !rollOpen;
-                  }}><Icon name="die" />{t.rollFromList}</Button
-                >
-              {/if}
-              {@render listMore()}
+                    toggleArea('list', own);
+                  }}><Icon name="note" />{own.note || own.hnote ? t.edit : t.listNote}</Button
+                ></span
+              >
+            {/if}
+          </div>
+          {#if priced}
+            <div class="lprices">
+              <span class="plbl">{t.pricesLabel}</span>
+              <Seg
+                neutral
+                small
+                label={t.batchMoney}
+                options={MONEY_MODES.map((m) => ({ value: m, label: t[`money_${m}`] }))}
+                value={mode}
+                onchange={pickMoney}
+              />
+              {#if priceSample}<p class="pex">
+                  {t.priceExample.replace('%s', priceSample)}
+                </p>{/if}
             </div>
-            {#if priced}
-              <div class="lprices">
-                <span class="plbl">{t.pricesLabel}</span>
-                <Seg
-                  neutral
-                  small
-                  label={t.batchMoney}
-                  options={MONEY_MODES.map((m) => ({ value: m, label: t[`money_${m}`] }))}
-                  value={mode}
-                  onchange={pickMoney}
+          {/if}
+        {/if}
+      </div>
+      {#if sharing}
+        <SharePanel {app} listId={own.id} />
+      {/if}
+      {#if compactHead && editing.has('list')}
+        <div class="lnotes">{@render noteArea(own, 'list')}</div>
+      {/if}
+      {#if rollOpen && rows.length > 1}
+        <Panel style="margin-bottom:16px">
+          <h2 class="lroll-h">{t.rollBy}</h2>
+          <Field label="{t.rollResult} (1-{rows.length})" after={hit ? 14 : 0}>
+            <NumRow>
+              <NumberField
+                value={roll}
+                min={1}
+                max={rows.length}
+                empty
+                label={t.rollResult}
+                stepDownLabel={t.stepDown}
+                stepUpLabel={t.stepUp}
+                onchange={setRoll}
+              />
+              <Button variant="primary" onclick={rollNow}
+                ><Die faces={rows.length} />{rollLabel}</Button
+              >
+              {#if hit}<Button variant="ghost" onclick={clearRoll}>{t.clear}</Button>{/if}
+            </NumRow>
+          </Field>
+          {#if hit && hitRow && index}
+            {@const h = hit}
+            {@const hm = metaOf(hitRow.id)}
+            {@const hid = hitRow.id}
+            <div class="lroll-wrap">
+              <div class="lroll-res">
+                <div class="faces">
+                  {#key h}
+                    <RollResult {app} {index} it={h} rollLabel={roll} onopen={openRecord} />
+                  {/key}
+                </div>
+                <div class="lroll-side hitnotes">
+                  {#if (hm.gold ?? 0) > 0 || (hm.qty ?? 0) > 1}
+                    <p class="lroll-line">
+                      {[
+                        (hm.qty ?? 0) > 1 ? t.pcsN.replace('%n', String(hm.qty)) : '',
+                        (hm.gold ?? 0) > 0
+                          ? t.eachPrice.replace('%s', priceText(hm.gold ?? 0, mode, app.lang))
+                          : ''
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </p>
+                  {/if}
+                  {@render readNotes(hm)}
+                  <div class="lroll-show">
+                    <Button size="sm" onclick={() => void showInList(hid)}
+                      >{t.showInList}</Button
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          {/if}
+        </Panel>
+      {/if}
+      <RequestsPanel {app} list={own} />
+
+      {#if finding}
+        <ListFind
+          {app}
+          rows={facRows}
+          picked={inForce}
+          shown={shownRows.length}
+          query={q}
+          said={!narrowed
+            ? ''
+            : shownRows.length
+              ? t.shownOf
+                  .replace('%n', String(shownRows.length))
+                  .replace('%m', String(rows.length))
+              : t.nothing}
+          onquery={(v: string) => {
+            app.keepAsked(askedKey, v);
+          }}
+          open={filterOpen}
+          onopen={() => {
+            filterOpen = true;
+          }}
+          onclose={() => {
+            filterOpen = false;
+          }}
+          onpick={pickFacet}
+          onclear={(group: string) => {
+            facets = { ...inForce, [group]: [] };
+          }}
+          onreset={() => {
+            facets = {};
+          }}
+          selectable={!app.selecting && shownRows.length > 0}
+          onselect={() => void startSelecting()}
+          ticks={ownTicks}
+          bind:toggle={filterToggle}
+        />
+      {/if}
+
+      {#if guess && ticked.length && index}
+        {@const idx = index}
+        <Sheet {app} label={t.priceSelTitle} title={t.priceSelTitle} onclose={closeGuess}>
+          <div class="guess">
+            {#if pricedCount}
+              <div class="money-act">
+                <span class="batch-lbl">{t.repricePct}</span>
+                <NumberField
+                  value={rp}
+                  min={-90}
+                  max={500}
+                  empty
+                  label={t.repricePct}
+                  stepDownLabel={t.stepDown}
+                  stepUpLabel={t.stepUp}
+                  onchange={(n: number) => {
+                    rp = n;
+                  }}
                 />
-                {#if priceSample}<p class="pex">
-                    {t.priceExample.replace('%s', priceSample)}
-                  </p>{/if}
+                <Button size="sm" onclick={repriceTicked}
+                  >{rp < 0 ? t.repriceDown : t.repriceUp}</Button
+                >
+                <span class="money-hint">{t.repriceHint}</span>
               </div>
             {/if}
-            <div class="lnotes">
-              {#if editing.has('list')}
-                {@render noteArea(own, 'list')}
-              {:else}
-                {@render readNotes(own)}
-                <span class="nopen" data-note-open="list"
-                  ><Button
-                    size="sm"
-                    variant="bare"
-                    expanded={false}
-                    onclick={() => {
-                      toggleArea('list', own);
-                    }}><Icon name="note" />{own.note || own.hnote ? t.edit : t.listNote}</Button
-                  ></span
-                >
-              {/if}
+            <p class="guess-note">{t.guessWhy}</p>
+            <div class="guess-rows">
+              {#each ticked as id (id)}
+                {@const it = byId(id)}
+                {#if it}
+                  {@const v = guessPrice(it, idx.rarityOf)}
+                  <div class="guess-row">
+                    <span>{nameOf(it, app.lang)}</span>
+                    <span class="guess-band"
+                      >{guessWhy(it, idx.rarityOf, t, mode, app.lang)}</span
+                    >
+                    <b>{v ? priceText(v, mode, app.lang) : '-'}</b>
+                  </div>
+                {/if}
+              {/each}
             </div>
           </div>
-        {/if}
-        <div class="lmain">
-          {#if sharing}
-            <SharePanel {app} listId={own.id} />
-          {/if}
-          {#if rollOpen && rows.length > 1}
-            <Panel style="margin-bottom:16px">
-              <h2 class="lroll-h">{t.rollBy}</h2>
-              <Field label="{t.rollResult} (1-{rows.length})" after={hit ? 14 : 0}>
-                <NumRow>
-                  <NumberField
-                    value={roll}
-                    min={1}
-                    max={rows.length}
-                    empty
-                    label={t.rollResult}
-                    stepDownLabel={t.stepDown}
-                    stepUpLabel={t.stepUp}
-                    onchange={setRoll}
-                  />
-                  <Button variant="primary" onclick={rollNow}
-                    ><Die faces={rows.length} />{rollLabel}</Button
-                  >
-                  {#if hit}<Button variant="ghost" onclick={clearRoll}>{t.clear}</Button>{/if}
-                </NumRow>
-              </Field>
-              {#if hit && hitRow && index}
-                {@const h = hit}
-                {@const hm = metaOf(hitRow.id)}
-                {@const hid = hitRow.id}
-                <div class="lroll-wrap">
-                  <div class="lroll-res">
-                    <div class="faces">
-                      {#key h}
-                        <RollResult {app} {index} it={h} rollLabel={roll} onopen={openRecord} />
-                      {/key}
-                    </div>
-                    <div class="lroll-side hitnotes">
-                      {#if (hm.gold ?? 0) > 0 || (hm.qty ?? 0) > 1}
-                        <p class="lroll-line">
-                          {[
-                            (hm.qty ?? 0) > 1 ? t.pcsN.replace('%n', String(hm.qty)) : '',
-                            (hm.gold ?? 0) > 0
-                              ? t.eachPrice.replace(
-                                  '%s',
-                                  priceText(hm.gold ?? 0, mode, app.lang)
-                                )
-                              : ''
-                          ]
-                            .filter(Boolean)
-                            .join(' · ')}
-                        </p>
-                      {/if}
-                      {@render readNotes(hm)}
-                      <div class="lroll-show">
-                        <Button size="sm" onclick={() => void showInList(hid)}
-                          >{t.showInList}</Button
-                        >
-                      </div>
-                    </div>
-                  </div>
+          {#snippet foot()}
+            {#if pricedCount}
+              <Button size="sm" onclick={clearPrices}
+                >{t.batchNoPrice} ({String(pricedCount)})</Button
+              >
+            {/if}
+            <Button size="sm" variant="primary" onclick={applyGuess}>{t.guessApply}</Button>
+          {/snippet}
+        </Sheet>
+      {/if}
+
+      <!-- Around the empty state too, so an empty result does not start the chunks
+           again. Only the drawn rows are cut: «Все», the roll and the counts read every
+           row. -->
+      <DrawShare items={shownRows} {fresh}>
+        {#snippet children(drawn: readonly (typeof shownRows)[number][], drawing: boolean)}
+          {#if rows.length && !shownRows.length}
+            <Empty title={t.nothing}>
+              <Button size="sm" onclick={() => void resetFromEmpty()}>{t.resetAll}</Button>
+            </Empty>
+          {:else if !rows.length}
+            <div class="emptylist" data-primary>
+              <Empty title={t.listEmpty} glyph="kindItem">
+                <Button variant="primary" href={app.href(sectionHash('tables'))} sameTab
+                  >{t.openTables}</Button
+                >
+                <div class="eacts">
+                  <Button href={app.href(sectionHash('search'))} sameTab>{t.search}</Button>
+                  <Button href={app.href(app.rollHash)} sameTab>{t.jobRoll}</Button>
+                </div>
+              </Empty>
+            </div>
+          {:else}
+            <div data-primary>
+              {#if !compactHead}
+                <!-- Each field names itself, so the captions are for the eye. -->
+                <div class="lcap" aria-hidden="true">
+                  {#if !narrowed}<span class="cg"></span>{/if}
+                  {#if app.selecting}<span class="cs"></span>{/if}
+                  <span class="cn">№</span>
+                  <span class="ci">{t.item}</span>
+                  <span class="cq">{t.qty}</span>
+                  <span class="cp">{t.price}</span>
                 </div>
               {/if}
-            </Panel>
-          {/if}
-          <RequestsPanel {app} list={own} />
-
-          {#if finding}
-            <ListFind
-              {app}
-              rows={facRows}
-              picked={inForce}
-              shown={shownRows.length}
-              query={q}
-              said={!narrowed
-                ? ''
-                : shownRows.length
-                  ? t.shownOf
-                      .replace('%n', String(shownRows.length))
-                      .replace('%m', String(rows.length))
-                  : t.nothing}
-              onquery={(v: string) => {
-                app.keepAsked(askedKey, v);
-              }}
-              open={filterOpen}
-              onopen={() => {
-                filterOpen = true;
-              }}
-              onclose={() => {
-                filterOpen = false;
-              }}
-              onpick={pickFacet}
-              onclear={(group: string) => {
-                facets = { ...inForce, [group]: [] };
-              }}
-              onreset={() => {
-                facets = {};
-              }}
-              selectable={!app.selecting && shownRows.length > 0}
-              onselect={() => void startSelecting()}
-              bind:toggle={filterToggle}
-            />
-          {:else if !compactHead && rows.length && !app.selecting}
-            <div class="selrow">
-              <SelMode label={t.selectMode} onclick={() => void startSelecting()} />
-            </div>
-          {/if}
-
-          {#if guess && ticked.length && index}
-            {@const idx = index}
-            <Sheet {app} label={t.priceSelTitle} title={t.priceSelTitle} onclose={closeGuess}>
-              <div class="guess">
-                {#if pricedCount}
-                  <div class="money-act">
-                    <span class="batch-lbl">{t.repricePct}</span>
-                    <NumberField
-                      value={rp}
-                      min={-90}
-                      max={500}
-                      empty
-                      label={t.repricePct}
-                      stepDownLabel={t.stepDown}
-                      stepUpLabel={t.stepUp}
-                      onchange={(n: number) => {
-                        rp = n;
+              <div
+                class="rows lrows"
+                class:quiet={!compactHead}
+                data-drawing={drawing ? '' : undefined}
+                aria-busy={drawing || undefined}
+                bind:this={rowsEl}
+                use:keepRowFocus={{ row: '.lrow', tick: '.lrow-pick input' }}
+              >
+                {#each drawn as row (row.id)}
+                  {@const it = row.it}
+                  {@const id = row.id}
+                  {@const at = row.at}
+                  {@const label = it ? nameOf(it, app.lang) : id}
+                  {@const m = metaOf(id)}
+                  {@const hasNote = !!(m.note || m.hnote)}
+                  {#snippet pick()}
+                    <label class="lrow-pick"
+                      ><input
+                        type="checkbox"
+                        checked={lsel.has(id)}
+                        aria-label={label}
+                        onchange={(e) => {
+                          pickRow(id, e.currentTarget.checked);
+                        }}
+                      /></label
+                    >
+                  {/snippet}
+                  {#snippet grip()}
+                    <span
+                      class="lrow-grip"
+                      draggable="true"
+                      data-drag="{own.id}:{id}"
+                      title={t.dragHint}
+                      aria-hidden="true"><Icon name="grip" /></span
+                    >
+                  {/snippet}
+                  {#snippet posField()}
+                    <input
+                      type="number"
+                      class="lrow-n"
+                      min="1"
+                      max={own.ids.length}
+                      inputmode="numeric"
+                      value={at + 1}
+                      aria-label={`${t.position}: ${label}`}
+                      onchange={(e) => {
+                        setPos(id, at, e);
                       }}
                     />
-                    <Button size="sm" onclick={repriceTicked}
-                      >{rp < 0 ? t.repriceDown : t.repriceUp}</Button
-                    >
-                    <span class="money-hint">{t.repriceHint}</span>
-                  </div>
-                {/if}
-                <p class="guess-note">{t.guessWhy}</p>
-                <div class="guess-rows">
-                  {#each ticked as id (id)}
-                    {@const it = byId(id)}
-                    {#if it}
-                      {@const v = guessPrice(it, idx.rarityOf)}
-                      <div class="guess-row">
-                        <span>{nameOf(it, app.lang)}</span>
-                        <span class="guess-band"
-                          >{guessWhy(it, idx.rarityOf, t, mode, app.lang)}</span
-                        >
-                        <b>{v ? priceText(v, mode, app.lang) : '-'}</b>
-                      </div>
-                    {/if}
-                  {/each}
-                </div>
-              </div>
-              {#snippet foot()}
-                {#if pricedCount}
-                  <Button size="sm" onclick={clearPrices}
-                    >{t.batchNoPrice} ({String(pricedCount)})</Button
-                  >
-                {/if}
-                <Button size="sm" variant="primary" onclick={applyGuess}>{t.guessApply}</Button>
-              {/snippet}
-            </Sheet>
-          {/if}
-
-          <!-- Around the empty state too, so an empty result does not start the chunks
-               again. Only the drawn rows are cut: «Все», the roll and the counts read every
-               row. -->
-          <DrawShare items={shownRows}>
-            {#snippet children(drawn: readonly (typeof shownRows)[number][], drawing: boolean)}
-              {#if rows.length && !shownRows.length}
-                <Empty title={t.nothing}>
-                  <Button size="sm" onclick={() => void resetFromEmpty()}>{t.resetAll}</Button>
-                </Empty>
-              {:else if !rows.length}
-                <div class="emptylist" data-primary>
-                  <Empty title={t.listEmpty} glyph="kindItem">
-                    <Button variant="primary" href={app.href(sectionHash('tables'))} sameTab
-                      >{t.openTables}</Button
-                    >
-                    <div class="eacts">
-                      <Button href={app.href(sectionHash('search'))} sameTab>{t.search}</Button>
-                      <Button href={app.href(app.rollHash)} sameTab>{t.jobRoll}</Button>
-                    </div>
-                  </Empty>
-                </div>
-              {:else}
-                <div
-                  class="rows lrows"
-                  data-primary
-                  data-drawing={drawing ? '' : undefined}
-                  bind:this={rowsEl}
-                  use:keepRowFocus={{ row: '.lrow', tick: '.lrow-pick input' }}
-                >
-                  {#each drawn as row (row.id)}
-                    {@const it = row.it}
-                    {@const id = row.id}
-                    {@const at = row.at}
-                    {@const label = it ? nameOf(it, app.lang) : id}
-                    {@const m = metaOf(id)}
-                    {@const hasNote = !!(m.note || m.hnote)}
-                    {#snippet pick()}
-                      <label class="lrow-pick"
-                        ><input
-                          type="checkbox"
-                          checked={lsel.has(id)}
-                          aria-label={label}
-                          onchange={(e) => {
-                            pickRow(id, e.currentTarget.checked);
-                          }}
-                        /></label
-                      >
-                    {/snippet}
-                    {#snippet grip()}
-                      <span
-                        class="lrow-grip"
-                        draggable="true"
-                        data-drag="{own.id}:{id}"
-                        title={t.dragHint}
-                        aria-hidden="true"><Icon name="grip" /></span
-                      >
-                    {/snippet}
-                    {#snippet posField()}
-                      <input
+                  {/snippet}
+                  <!-- No `<label>`: a button inside one would be a second control of the label
+                 (FEATURES.md, rule 15), and 300 `label[for]` lookups stalled jsdom's role
+                 queries past the timed suite's 30 s (2026-10-16), so `aria-label` names the
+                 field and the record; the caption stays visible. -->
+                  {#snippet priceField()}
+                    <div class="gfield">
+                      {#if compactHead}<span>{t.price}</span>{/if}<input
+                        aria-label={`${t.price}: ${label}`}
                         type="number"
-                        class="lrow-n"
-                        min="1"
-                        max={own.ids.length}
+                        min="0"
+                        max="99999"
                         inputmode="numeric"
-                        value={at + 1}
-                        aria-label={`${t.position}: ${label}`}
-                        onchange={(e) => {
-                          setPos(id, at, e);
-                        }}
-                      />
-                    {/snippet}
-                    <!-- No `<label>`: a button inside one would be a second control of the label
-                     (FEATURES.md, rule 15), and 300 `label[for]` lookups stalled jsdom's role
-                     queries past the timed suite's 30 s (2026-10-16), so `aria-label` names the
-                     field and the record; the caption stays visible. -->
-                    {#snippet priceField()}
-                      <div class="gfield">
-                        <span>{t.price}</span><input
-                          aria-label={`${t.price}: ${label}`}
-                          type="number"
-                          min="0"
-                          max="99999"
-                          inputmode="numeric"
-                          data-gold
-                          value={m.gold || ''}
-                          placeholder="-"
-                          oninput={(e) => {
-                            setGold(id, e);
-                          }}
-                        />
-                      </div>
-                    {/snippet}
-                    {#snippet notes()}
-                      {#if editing.has(id)}
-                        <div class="rnote">{@render noteArea(m, id)}</div>
-                      {:else if hasNote}
-                        <div class="rnote ro hitnotes">{@render readNotes(m)}</div>
-                      {/if}
-                    {/snippet}
-                    <!-- One menu for the compact and the full row. -->
-                    {#snippet rowMore()}
-                      <MoreMenu
-                        {app}
-                        id="row-more-{id}"
-                        size="sm"
-                        label={t.moreOf.replace('%s', () => label)}
-                      >
-                        {#snippet children(close: () => void)}
-                          <button
-                            type="button"
-                            role="menuitem"
-                            tabindex="-1"
-                            onclick={() => {
-                              close();
-                              cloud?.setGmOnly(own.id, id, !m.gmOnly);
-                            }}
-                            ><Icon name={m.gmOnly ? 'eye' : 'eyeOff'} />{m.gmOnly
-                              ? t.rowShow
-                              : t.rowHide}</button
-                          >
-                          {#if it}
-                            <button
-                              type="button"
-                              role="menuitem"
-                              tabindex="-1"
-                              onclick={() => {
-                                close();
-                                openRecord(it);
-                              }}>{t.openCard}</button
-                            >
-                          {/if}
-                          <div role="separator" class="msep"></div>
-                          <button
-                            type="button"
-                            role="menuitem"
-                            tabindex="-1"
-                            class="danger"
-                            onclick={() => {
-                              close();
-                              removeEntry(id, it, at);
-                            }}>{t.removeItem}</button
-                          >
-                        {/snippet}
-                      </MoreMenu>
-                    {/snippet}
-                    <!-- «Заметка»: opens the row's note area; a dot and the hidden text say a note is
-                     filled. -->
-                    {#snippet noteBtn()}
-                      <button
-                        type="button"
-                        class="cnote"
-                        class:on={hasNote}
-                        data-note-open={id}
-                        aria-label={hasNote ? t.note + t.noteFilled : undefined}
-                        aria-expanded={editing.has(id)}
-                        onclick={() => {
-                          toggleArea(id, m);
-                        }}
-                        ><Icon name="note" />{t.note}{#if hasNote}<span
-                            class="ndot"
-                            aria-hidden="true"
-                          ></span><span class="vh">{t.noteFilled}</span>{/if}</button
-                      >
-                    {/snippet}
-                    {#snippet qtyField()}
-                      <input
-                        type="number"
-                        class="cqf"
-                        min="1"
-                        max={QTY_MAX}
-                        inputmode="numeric"
-                        data-qty
-                        placeholder="1"
-                        value={m.qty || ''}
-                        aria-label={t.qtyOf.replace('%s', () => label)}
+                        data-gold
+                        value={m.gold || ''}
+                        placeholder="-"
                         oninput={(e) => {
-                          setQty(id, e);
+                          setGold(id, e);
                         }}
                       />
-                    {/snippet}
-                    <div
-                      class="row lrow"
-                      class:compact={narrow}
-                      class:sel={lsel.has(id)}
-                      class:has-note={hasNote}
-                      class:gm-only={!!m.gmOnly}
-                      class:dragging={dragId === id}
-                      class:drop-before={dropGap === at}
-                      class:drop-after={dropGap === at + 1}
-                      class:flash={flashId === id}
-                      data-index={at}
+                    </div>
+                  {/snippet}
+                  {#snippet notes()}
+                    {#if editing.has(id)}
+                      <div class="rnote">{@render noteArea(m, id)}</div>
+                    {:else if hasNote}
+                      <div class="rnote ro hitnotes">{@render readNotes(m)}</div>
+                    {/if}
+                  {/snippet}
+                  <!-- One menu for the compact and the full row. -->
+                  {#snippet rowMore()}
+                    <MoreMenu
+                      {app}
+                      id="row-more-{id}"
+                      size="sm"
+                      icon={!compactHead}
+                      label={t.moreOf.replace('%s', () => label)}
                     >
-                      {#if narrow}
-                        {#if app.selecting}{@render pick()}{/if}
-                        <CompactRow
-                          {it}
-                          {id}
-                          no={at + 1}
-                          lang={app.lang}
-                          artBroken={(id: string) => app.artBroken(id)}
-                          onartfail={(bad: string) => {
-                            app.markArtBroken(bad);
+                      {#snippet children(close: () => void)}
+                        <button
+                          type="button"
+                          role="menuitem"
+                          tabindex="-1"
+                          onclick={() => {
+                            close();
+                            cloud?.setGmOnly(own.id, id, !m.gmOnly);
                           }}
-                          open={openRows.has(id)}
-                          ontoggle={() => {
-                            flipRow(id);
-                          }}
-                          price={(m.gold ?? 0) > 0
-                            ? priceText(m.gold ?? 0, mode, app.lang)
-                            : undefined}
-                          note={hasNote}
-                          gmOnly={!!m.gmOnly}
-                          qtyText={app.selecting && (m.qty ?? 0) > 1
-                            ? '×' + String(m.qty)
-                            : undefined}
-                          field={app.selecting ? undefined : qtyField}
+                          ><Icon name={m.gmOnly ? 'eye' : 'eyeOff'} />{m.gmOnly
+                            ? t.rowShow
+                            : t.rowHide}</button
                         >
-                          {#if it}
-                            <RowMain
-                              full
-                              {it}
-                              lang={app.lang}
-                              artBroken={(id: string) => app.artBroken(id)}
-                              onartfail={(bad: string) => {
-                                app.markArtBroken(bad);
-                              }}
-                              onopen={openRecord}
-                              hide={{ kind: true, tier: false, src: !((m.gold ?? 0) > 0) }}
-                            />
-                          {/if}
-                          <div class="cfields">
-                            <label class="cf"
-                              ><span>{t.position}</span>{@render posField()}</label
-                            >
-                            {@render priceField()}
-                            {#if !narrowed}{@render grip()}{/if}
-                            {@render noteBtn()}
-                            {@render rowMore()}
-                          </div>
-                          {@render notes()}
-                        </CompactRow>
-                      {:else}
-                        {#if !narrowed}{@render grip()}{/if}
-                        {#if app.selecting}{@render pick()}{/if}
-                        <span class="lrow-ncell">{@render posField()}</span>
+                        {#if it}
+                          <button
+                            type="button"
+                            role="menuitem"
+                            tabindex="-1"
+                            onclick={() => {
+                              close();
+                              openRecord(it);
+                            }}>{t.openCard}</button
+                          >
+                        {/if}
+                        <div role="separator" class="msep"></div>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          tabindex="-1"
+                          class="danger"
+                          onclick={() => {
+                            close();
+                            removeEntry(id, it, at);
+                          }}>{t.removeItem}</button
+                        >
+                      {/snippet}
+                    </MoreMenu>
+                  {/snippet}
+                  <!-- «Заметка»: opens the row's note area; a dot and the hidden text say a note is
+                 filled. From 1000 px it is the icon alone, with a tooltip. -->
+                  {#snippet noteBtn()}
+                    <button
+                      type="button"
+                      class="cnote"
+                      class:on={hasNote}
+                      class:icon={!compactHead}
+                      title={compactHead ? undefined : t.note}
+                      data-note-open={id}
+                      aria-label={hasNote ? t.note + t.noteFilled : undefined}
+                      aria-expanded={editing.has(id)}
+                      onclick={() => {
+                        toggleArea(id, m);
+                      }}
+                      ><Icon name="note" />{#if compactHead}{t.note}{/if}{#if hasNote}<span
+                          class="ndot"
+                          aria-hidden="true"
+                        ></span><span class="vh">{t.noteFilled}</span>{/if}</button
+                    >
+                  {/snippet}
+                  {#snippet qtyField()}
+                    <input
+                      type="number"
+                      class="cqf"
+                      min="1"
+                      max={QTY_MAX}
+                      inputmode="numeric"
+                      data-qty
+                      placeholder="1"
+                      value={m.qty || ''}
+                      aria-label={t.qtyOf.replace('%s', () => label)}
+                      oninput={(e) => {
+                        setQty(id, e);
+                      }}
+                    />
+                  {/snippet}
+                  <div
+                    class="row lrow"
+                    class:compact={narrow}
+                    class:sel={lsel.has(id)}
+                    class:has-note={hasNote}
+                    class:gm-only={!!m.gmOnly}
+                    class:dragging={dragId === id}
+                    class:drop-before={dropGap === at}
+                    class:drop-after={dropGap === at + 1}
+                    class:flash={flashId === id}
+                    data-index={at}
+                  >
+                    {#if narrow}
+                      {#if app.selecting}{@render pick()}{/if}
+                      <CompactRow
+                        {it}
+                        {id}
+                        no={at + 1}
+                        lang={app.lang}
+                        artBroken={(id: string) => app.artBroken(id)}
+                        onartfail={(bad: string) => {
+                          app.markArtBroken(bad);
+                        }}
+                        open={openRows.has(id)}
+                        ontoggle={() => {
+                          flipRow(id);
+                        }}
+                        price={(m.gold ?? 0) > 0
+                          ? priceText(m.gold ?? 0, mode, app.lang)
+                          : undefined}
+                        note={hasNote}
+                        gmOnly={!!m.gmOnly}
+                        qtyText={app.selecting && (m.qty ?? 0) > 1
+                          ? '×' + String(m.qty)
+                          : undefined}
+                        field={app.selecting ? undefined : qtyField}
+                      >
                         {#if it}
                           <RowMain
+                            full
                             {it}
                             lang={app.lang}
                             artBroken={(id: string) => app.artBroken(id)}
@@ -1834,106 +1822,131 @@
                               app.markArtBroken(bad);
                             }}
                             onopen={openRecord}
-                            gmOnly={m.gmOnly}
-                            named
+                            hide={{ kind: true, tier: false, src: !((m.gold ?? 0) > 0) }}
                           />
-                        {:else}
-                          <div class="unk"><b>{id}</b><span>{t.itemNotLoaded}</span></div>
                         {/if}
-                        <div class="lrow-ctl">
-                          <div class="lrow-meta">
-                            <label
-                              ><span>{t.qty}</span><input
-                                type="number"
-                                min="1"
-                                max={QTY_MAX}
-                                inputmode="numeric"
-                                data-qty
-                                value={m.qty || ''}
-                                placeholder="1"
-                                aria-label={t.qtyOf.replace('%s', () => label)}
-                                oninput={(e) => {
-                                  setQty(id, e);
-                                }}
-                              /></label
-                            >
-                            {@render priceField()}
-                          </div>
-                          <div class="lrow-acts">
-                            {@render noteBtn()}
-                            {@render rowMore()}
-                          </div>
+                        <div class="cfields">
+                          <label class="cf"><span>{t.position}</span>{@render posField()}</label
+                          >
+                          {@render priceField()}
+                          {#if !narrowed}{@render grip()}{/if}
+                          {@render noteBtn()}
+                          {@render rowMore()}
                         </div>
+                        {@render notes()}
+                      </CompactRow>
+                    {:else}
+                      {#if !narrowed}{@render grip()}{/if}
+                      {#if app.selecting}{@render pick()}{/if}
+                      <span class="lrow-ncell">{@render posField()}</span>
+                      {#if it}
+                        <RowMain
+                          {it}
+                          lang={app.lang}
+                          artBroken={(id: string) => app.artBroken(id)}
+                          onartfail={(bad: string) => {
+                            app.markArtBroken(bad);
+                          }}
+                          onopen={openRecord}
+                          gmOnly={m.gmOnly}
+                          named
+                        />
+                      {:else}
+                        <div class="unk"><b>{id}</b><span>{t.itemNotLoaded}</span></div>
                       {/if}
-                      {#if lsel.has(id) && (m.qty ?? 0) > 1}
-                        {@const n = takenOf(id)}
-                        <div class="lrow-take">
-                          <PickQty
-                            value={n}
-                            max={m.qty ?? 1}
-                            label={t.pickQty}
-                            ofText={t.pickOf.replace('%n', String(m.qty ?? 1))}
-                            sum={priceText((m.gold ?? 0) * n, mode, app.lang)}
-                            name={t.pickQtyOf.replace('%s', label)}
-                            minText={t.pickMin}
-                            maxText={t.pickMax}
-                            minName={t.pickMinOf.replace('%s', label)}
-                            maxName={t.pickMaxOf.replace('%s', label)}
-                            downName={t.pickDownOf.replace('%s', label)}
-                            upName={t.pickUpOf.replace('%s', label)}
-                            onchange={(n: number) => {
-                              picked.set(id, n);
-                            }}
-                          />
+                      <div class="lrow-ctl">
+                        <div class="lrow-meta">
+                          <label
+                            >{#if compactHead}<span>{t.qty}</span>{/if}<input
+                              type="number"
+                              min="1"
+                              max={QTY_MAX}
+                              inputmode="numeric"
+                              data-qty
+                              value={m.qty || ''}
+                              placeholder="1"
+                              aria-label={t.qtyOf.replace('%s', () => label)}
+                              oninput={(e) => {
+                                setQty(id, e);
+                              }}
+                            /></label
+                          >
+                          {@render priceField()}
                         </div>
-                      {/if}
-                      {#if !narrow}{@render notes()}{/if}
-                    </div>
-                  {/each}
-                </div>
-              {/if}
-            {/snippet}
-          </DrawShare>
-          <!-- eslint-enable @typescript-eslint/no-confusing-void-expression -->
-          {#if app.homebrew}
-            <!-- After the last entry, so a new item's entry lands right above it. -->
-            <div class="addwrap">
-              <button
-                type="button"
-                class="addrow"
-                class:on={quick}
-                aria-expanded={quick}
-                bind:this={quickBtn}
-                onclick={() => {
-                  quick = !quick;
-                }}
-                ><span class="plus"><Icon name="plus" /></span><span>{t.quickOwn}</span><i
-                  class="caret"
-                  class:up={quick}
-                ></i></button
-              >
-              {#if quick}
-                <QuickItem
-                  {app}
-                  listId={own.id}
-                  onclose={() => {
-                    quick = false;
-                    void tick().then(() => {
-                      quickBtn?.focus();
-                    });
-                  }}
-                  oncreated={() => {
-                    app.keepAsked(askedKey, '');
-                    facets = {};
-                  }}
-                />
-              {/if}
+                        <div class="lrow-acts">
+                          {@render noteBtn()}
+                          {@render rowMore()}
+                        </div>
+                      </div>
+                    {/if}
+                    {#if lsel.has(id) && (m.qty ?? 0) > 1}
+                      {@const n = takenOf(id)}
+                      <div class="lrow-take">
+                        <PickQty
+                          value={n}
+                          max={m.qty ?? 1}
+                          label={t.pickQty}
+                          ofText={t.pickOf.replace('%n', String(m.qty ?? 1))}
+                          sum={priceText((m.gold ?? 0) * n, mode, app.lang)}
+                          name={t.pickQtyOf.replace('%s', label)}
+                          minText={t.pickMin}
+                          maxText={t.pickMax}
+                          minName={t.pickMinOf.replace('%s', label)}
+                          maxName={t.pickMaxOf.replace('%s', label)}
+                          downName={t.pickDownOf.replace('%s', label)}
+                          upName={t.pickUpOf.replace('%s', label)}
+                          onchange={(n: number) => {
+                            picked.set(id, n);
+                          }}
+                        />
+                      </div>
+                    {/if}
+                    {#if !narrow}{@render notes()}{/if}
+                  </div>
+                {/each}
+              </div>
             </div>
           {/if}
-          <StatusRegion text={said} />
-          <SyncSaid {app} live={app.cloudLists?.live} />
+        {/snippet}
+      </DrawShare>
+      <!-- eslint-enable @typescript-eslint/no-confusing-void-expression -->
+      {#if app.homebrew}
+        <!-- After the last entry, so a new item's entry lands right above it. -->
+        <div class="addwrap">
+          <button
+            type="button"
+            class="addrow"
+            class:on={quick}
+            aria-expanded={quick}
+            bind:this={quickBtn}
+            onclick={() => {
+              quick = !quick;
+            }}
+            ><span class="plus"><Icon name="plus" /></span><span>{t.quickOwn}</span><i
+              class="caret"
+              class:up={quick}
+            ></i></button
+          >
+          {#if quick}
+            <QuickItem
+              {app}
+              listId={own.id}
+              onclose={() => {
+                quick = false;
+                void tick().then(() => {
+                  quickBtn?.focus();
+                });
+              }}
+              oncreated={() => {
+                app.keepAsked(askedKey, '');
+                facets = {};
+              }}
+            />
+          {/if}
         </div>
-      </div>
+      {/if}
+      <StatusRegion text={said} />
+      <SyncSaid {app} live={app.cloudLists?.live} />
     {/if}
   {/snippet}
 </RecordHost>
@@ -1983,12 +1996,12 @@
     padding: 0 0 4px;
   }
 
-  /* The compact head's field: one line, cut with an ellipsis while it has no focus. */
+  /* Up to 999 px the field is one line, cut with an ellipsis while it has no focus. */
   input.titleinput {
     text-overflow: ellipsis;
   }
 
-  /* The side plate's field: as tall as its whole text (`fitName`). */
+  /* From 1000 px the field is as tall as its whole text (`fitName`). */
   textarea.titleinput {
     display: block;
     min-height: 46px;
@@ -2093,59 +2106,12 @@
   /* `.card-acts` moved to `Actions.svelte` - `margin-bottom:16px` is
      the live inline style on this specific block, now passed as `style`. */
 
-  /* The side column from 1000 px; from 761 to 999 px its content sits above the rows. Not
-     sticky: with the notes open it can pass the viewport (docs/specs/FEATURES.md, "Lists"). */
-  .lside {
-    margin-bottom: 16px;
-  }
-
-  .lside :global(.page-sub) {
-    margin-bottom: 12px;
-  }
-
-  @media (min-width: 1000px) {
-    .lpage.wide {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 330px;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .lside {
-      grid-column: 2;
-      grid-row: 1;
-      margin: 0;
-      padding: 16px;
-      background: linear-gradient(180deg, var(--surface2), var(--surface));
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      box-shadow: var(--shadow);
-    }
-
-    .lmain {
-      grid-column: 1;
-      grid-row: 1;
-      min-width: 0;
-    }
-
-    .lside .titleinput {
-      max-width: none;
-    }
-  }
-
-  .lacts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-
   .lprices {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
     gap: 6px 10px;
-    margin-bottom: 14px;
   }
 
   .plbl {
@@ -2156,26 +2122,40 @@
   .pex {
     flex: 0 0 100%;
     margin: 0;
+    text-align: right;
     font-size: var(--t-data);
     color: var(--muted2);
   }
 
   .lnotes {
     display: flex;
-    flex-direction: column;
     align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  /* Side by side, each as wide as its text; two long ones share the width. */
+  .headnotes {
+    display: flex;
     gap: 8px;
+    min-width: 0;
   }
 
-  /* The side column is narrower than the passage measure: its notes fill it. */
-  .lnotes > :global(.hitnote) {
-    align-self: stretch;
-    width: auto;
-    margin: 0;
+  .headnotes > :global(.hitnote) {
+    min-width: 0;
+    margin-top: 0;
   }
 
-  /* Up to 760 px the open list notes sit under the head. */
-  .lhead + .lnotes {
+  .nopen {
+    flex: none;
+  }
+
+  .lnotes > .narea {
+    flex: 1;
+  }
+
+  /* Up to 999 px the open list notes sit under the head. */
+  .lhead ~ .lnotes {
     margin-bottom: 14px;
   }
 
@@ -2288,14 +2268,6 @@
     margin-top: 12px;
   }
 
-  .batch-total b {
-    font-weight: 650;
-  }
-
-  .batch-total .np {
-    color: var(--muted);
-  }
-
   /* off `.guess`, `.guess-note`, `.guess-rows`, `.guess-row` and its three
      (`git show 23c00a6^:style.css`) */
   .guess {
@@ -2402,38 +2374,35 @@
     color: var(--muted2);
   }
 
-  /* off `.rows`, `.row`, the `(hover:hover)` `.row:hover` (`git show 23c00a6^:style.css`)
-     - the third copy of three short rules. This copy's transition list
-     diverges from `TableRows.svelte`'s: only a list row carries the drop-gap
-     mark, so `box-shadow` is left out here and the mark paints at once. */
+  /* The flat rows of `TableRows.svelte`. */
   .rows {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    border-top: 1px solid var(--line);
   }
 
   .row {
     display: flex;
     align-items: stretch;
     width: 100%;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r);
+    border-bottom: 1px solid var(--line);
     transition:
-      border-color 0.15s,
+      background-color 0.15s,
       opacity 0.15s;
-    overflow: hidden;
   }
 
-  /* Before hover and `.sel`, so they still win (docs/specs/FEATURES.md, "Account and browser lists"). */
+  /* Before hover and `.sel`, so they still win (docs/specs/FEATURES.md, "Account and browser
+     lists"). A GM-only entry keeps its box on the darker ground. */
   .lrow.gm-only {
-    border-color: var(--line2);
+    margin: 2px 0;
+    border: 1px solid var(--line2);
+    border-radius: 8px;
     background: var(--bg2);
   }
 
   @media (hover: hover) {
     .row:hover {
-      border-color: var(--gold);
+      background: var(--surface);
     }
   }
 
@@ -2441,9 +2410,6 @@
      sit inline (DESIGN.md, "The Two Breakpoints Rule"). */
   .lrows {
     container: lrows / inline-size;
-    margin-top: 0;
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
   }
 
   /* A stored entry whose record the page has not read: the key and «Предмет не загружен»
@@ -2466,18 +2432,11 @@
 
   /* the `.lrow` family: `.lrow`, `.rnote`, `.lrow.has-note`,
      `.lrow-acts .lrow-note`, `.on`, `svg` (`git show 23c00a6^:style.css`) */
-  /* Not clipped, so the drop mark draws in the gap; the first cell takes the corners. */
+  /* Not clipped, so the drop mark draws on the divider. */
   .lrow {
     position: relative;
     align-items: stretch;
     flex-wrap: wrap;
-    overflow: visible;
-  }
-
-  .lrow > :first-child,
-  .lrow > .lrow-ncell:first-child > .lrow-n {
-    border-top-left-radius: 10px;
-    border-bottom-left-radius: 10px;
   }
 
   /* The full row is a grid, as `TableRows.svelte`'s `.row`. The rail (the grip, the tick and
@@ -2543,11 +2502,18 @@
     border-right: 0;
   }
 
-  /* The text's left edge inside the row's main column: `RowMain`'s 8px padding, its 60px
+  /* On touch 8 px part the fields of two rows (DESIGN.md, "The 8px Gap Rule"). */
+  @media (pointer: coarse) {
+    .lrow-ncell > .lrow-n {
+      margin-block: 4px;
+    }
+  }
+
+  /* The text's left edge inside the row's main column: `RowMain`'s 8px padding, its 80px
      art and its 12px gap. The grid column moves with the grip and the tick column, so the
      notes and the controls follow the text. */
   .lrows {
-    --lrow-text: 80px;
+    --lrow-text: 100px;
   }
 
   /* A row's notes under its text: read-only boxes, or the open area. */
@@ -2566,14 +2532,10 @@
     margin: 4px 0 0;
   }
 
-  .lrow.has-note {
-    border-color: var(--line2);
-  }
-
   /* A ticked row is lit and neutral, as `TableRows.svelte`'s (DESIGN.md, "The Seal Rule"). */
   .lrow.sel {
-    border-color: var(--muted2);
     background: var(--surface2);
+    box-shadow: inset 0 0 0 1px var(--muted2);
   }
 
   /* The take line inside a ticked row (docs/specs/FEATURES.md, "Lists"),
@@ -2620,9 +2582,8 @@
       display: none;
     }
 
-    .lrow > .lrow-grip:first-child + .lrow-ncell > .lrow-n {
-      border-top-left-radius: 10px;
-      border-bottom-left-radius: 10px;
+    .lcap .cg {
+      display: none;
     }
   }
 
@@ -2653,8 +2614,8 @@
     background: var(--surface2);
   }
 
-  /* The drop mark is a 2 px gold line in the 8 px gap before the row it lands above, or
-     after the last row (docs/specs/FEATURES.md, "Lists"). */
+  /* The drop mark is a 2 px gold line on the divider over the row it lands above, or under
+     the last row (docs/specs/FEATURES.md, "Lists"). */
   .lrow.dragging {
     opacity: 0.45;
   }
@@ -2671,16 +2632,16 @@
   }
 
   .lrow.drop-before::before {
-    top: -6px;
+    top: -1px;
   }
 
   .lrow.drop-after:last-child::after {
-    bottom: -6px;
+    bottom: -1px;
   }
 
   /* «Показать в списке» lights the row for 1.5 s. */
   .lrow.flash {
-    border-color: var(--gold);
+    box-shadow: inset 0 0 0 1px var(--gold);
   }
 
   /* The row's controls: the quantity and the price, «Заметка» and «Ещё», inline at the
@@ -2695,14 +2656,68 @@
 
   .lrow-meta {
     display: flex;
-    gap: 6px;
+    gap: 8px;
     align-items: flex-end;
   }
 
   .lrow-acts {
     display: flex;
-    gap: 6px;
+    gap: 8px;
     padding-top: 16px;
+  }
+
+  /* From 1000 px one caption row names the columns: the cells of a row, by the same widths. */
+  .lcap {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 calc(10px + 2 * (max(32px, var(--thumb)) + 8px)) 6px 1px;
+    font-size: var(--t-label);
+    color: var(--muted2);
+  }
+
+  .lcap > * {
+    flex: none;
+    text-align: center;
+  }
+
+  .lcap .cg {
+    width: 26px;
+  }
+
+  .lcap .cs {
+    width: max(32px, var(--thumb));
+  }
+
+  .lcap .cn {
+    width: 40px;
+  }
+
+  .lcap .ci {
+    flex: 1;
+    padding-left: 8px;
+    text-align: left;
+  }
+
+  .lcap .cq {
+    width: 70px;
+  }
+
+  .lcap .cp {
+    width: 64px;
+    margin-left: 8px;
+  }
+
+  .quiet .lrow-acts {
+    padding-top: 0;
+  }
+
+  /* With a mouse the numbers read as text until the row is hovered or a field is edited. */
+  @media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
+    .quiet .lrow:not(:hover) .lrow-meta input:not(:focus) {
+      border-color: transparent;
+      background: transparent;
+    }
   }
 
   @container lrows (max-width: 759px) {
@@ -2800,18 +2815,11 @@
     cursor: pointer;
   }
 
-  /* Up to 999 px the head is the name, «Выбрать» and «Ещё» on one row, the meta line under
-     both (DESIGN.md, "Compact row"). */
+  /* Up to 999 px the name, the count line and the actions each take a line; from 1000 px the
+     actions stand at the right of the first two, the price switch at the right of the notes. */
   .lhead {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 8px;
-    align-items: start;
-  }
-
-  .lhead > :global(.page-h) {
-    grid-column: 1;
-    grid-row: 1;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .lhead > :global(h1.page-h) {
@@ -2820,38 +2828,69 @@
 
   /* The name's own line height, not the 46 px of a form field: the first entry must start
      in the first screen at 360x640 (DESIGN.md, "The First-Screen Rule"). */
-  .lhead .titleinput {
+  .lhead:not(.wide) .titleinput {
     height: auto;
     min-height: var(--thumb);
   }
 
   .lhead > :global(.page-sub) {
-    grid-column: 1 / -1;
-    grid-row: 2;
     margin-bottom: 8px;
   }
 
-  /* Up to 760 px `MoreMenu`'s wrap is static: the head anchors the menu, so it keeps the
-     page's 16 px gutter. */
-  @media (max-width: 760px) {
-    .lhead {
-      position: relative;
-    }
-  }
-
   .lhead-acts {
-    grid-column: 2;
-    grid-row: 1;
     display: flex;
     gap: 8px;
     align-items: center;
+    margin-bottom: 8px;
   }
 
-  /* From 1000 px «Выбрать» has its own row at the end, under the head. */
-  .selrow {
+  .lshare {
     display: flex;
-    justify-content: flex-end;
-    margin: 0 0 10px;
+  }
+
+  /* As tall as the buttons beside it. */
+  .lhead-acts :global(.selmode) {
+    height: max(32px, var(--thumb));
+    margin-left: auto;
+  }
+
+  @media (max-width: 760px) {
+    .lshare {
+      flex: 1;
+    }
+
+    .lshare :global(.btn) {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+
+  .lhead.wide {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+    margin-bottom: 6px;
+  }
+
+  .wide .titleinput {
+    max-width: none;
+    min-height: max(42px, var(--thumb));
+    padding-block: 2px;
+  }
+
+  .wide > .lhead-acts {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: start;
+    justify-self: end;
+    margin-bottom: 8px;
+  }
+
+  .wide > .lnotes {
+    grid-area: 3 / 1;
+  }
+
+  .wide > .lprices {
+    grid-area: 3 / 2;
+    align-self: start;
   }
 
   /* The unfolded compact row's fields: the position, the price, the grip, «Заметка», «Ещё». */
@@ -2929,17 +2968,18 @@
     border-color: var(--muted2);
   }
 
-  /* The bar's «Ещё» up to 760 px: this box anchors the menu, as `HomebrewBulk`'s does. */
-  .bulkmore {
+  /* From 1000 px «Заметка» is its icon; the dot of a filled note sits on its corner. */
+  .cnote.icon {
     position: relative;
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
+    justify-content: center;
+    width: max(32px, var(--thumb));
+    padding: 0;
   }
 
-  .bulkmore :global(.morewrap) {
-    flex: 1;
-    min-width: 0;
+  .cnote.icon .ndot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
   }
 
   /* This component's own 8px-radius override deleted - the

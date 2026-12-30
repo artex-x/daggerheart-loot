@@ -27,8 +27,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       link "Дополнения" [url=/tables/wondrous_environments]
       link "Снаряжение" [url=/tables/eq_weapon]
       link "Прочее" [url=/tables/other_starting]
-    button "Открывать при запуске" [pressed=false]
     button "Об этих данных" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     link "Оружие" [url=/tables/eq_weapon]
     link "Вторичное" [url=/tables/eq_secondary]
     link "Броня" [url=/tables/eq_armor]
@@ -93,6 +93,7 @@ daggerheart.com
 Вторичное
 Дополнения
 Есть улучшение
+Ещё
 ИИ-ассистенты
 Искать «zzzqqqxx123» везде
 К результатам
@@ -100,7 +101,6 @@ daggerheart.com
 Конфиденциальность
 ЛутDaggerheart
 Оружие
-Открывать при запуске
 Пир зверей
 Поиск
 Поиск по названию или описанию...
@@ -144,8 +144,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_armor/f_lin
       link "Supplements" [url=/en/tables/wondrous_environments]
       link "Equipment" [url=/en/tables/eq_weapon]
       link "Other" [url=/en/tables/other_starting]
-    button "Open on start" [pressed=false]
     button "About this data" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     link "Weapons" [url=/en/tables/eq_weapon]
     link "Secondary" [url=/en/tables/eq_secondary]
     link "Armor" [url=/en/tables/eq_armor]
@@ -211,7 +211,7 @@ Lists
 LootDaggerheart
 Many Worlds Tavern
 Mighty Treasures
-Open on start
+More
 Other
 Pistolheart
 Privacy

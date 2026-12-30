@@ -18,42 +18,48 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     StaticText "Клад дракона"
     textbox "Название списка" [value=Клад дракона multiline=true readonly=false required=false]
     StaticText "7 позиций из 100 · "
-    ... StaticText x39 of 43 same-shape siblings elided
+    ... StaticText x25 of 29 same-shape siblings elided
     button "Поделиться" [expanded=false]
     button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     button "Бросить по списку" [expanded=true]
     button "Ещё" [expanded=false haspopup=menu]
+    button "Выбрать"
+    button "Изменить" [expanded=false]
     button "Горстями и мешками" [pressed=true]
     button "Монетами" [pressed=false]
-    button "Изменить" [expanded=false]
     heading "Бросок по списку" [level=2]
     button "На единицу меньше"
     textbox "Результат броска" [value=2 multiline=false readonly=false required=false]
-    button "На единицу больше"
     ... button x4 of 8 same-shape siblings elided
     link "Пронзительная Свирель" [description=Открыть страницу url=/i/ci2]
-    ... button x7 of 11 same-shape siblings elided
+    ... button x6 of 10 same-shape siblings elided
+    button "Поделиться: Пронзительная Свирель"
     button "Ещё: Пронзительная Свирель" [expanded=false haspopup=menu]
     button "Показать в списке"
     status ""
-    button "Выбрать"
     spinbutton "Позиция в списке: Первоклассный Спальный Мешок" [value=1 valuetext=1 required=false valuemin=1 valuemax=7]
     button "Первоклассный Спальный Мешок" [description=ПРЕДМЕТ]
     spinbutton "Кол-во: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=0 valuemax=99999]
-    ... button x5 of 9 same-shape siblings elided
+    button "Ещё: Первоклассный Спальный Мешок" [description=Ещё expanded=false haspopup=menu]
     spinbutton "Позиция в списке: Пронзительная Свирель" [value=2 valuetext=2 required=false valuemin=1 valuemax=7]
     button "Пронзительная Свирель" [description=ПРЕДМЕТ]
     spinbutton "Кол-во: Пронзительная Свирель" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Пронзительная Свирель" [value=750 valuetext=750 required=false valuemin=0 valuemax=99999]
+    button "Заметка, заполнена" [description=Заметка expanded=false]
+    button "Ещё: Пронзительная Свирель" [description=Ещё expanded=false haspopup=menu]
+    StaticText "ТОЛЬКО ДЛЯ МАСТЕРА"
+    StaticText "Проклят"
     spinbutton "Позиция в списке: Заряжающий Колчан" [value=3 valuetext=3 required=false valuemin=1 valuemax=7]
     ... button x3 of 7 same-shape siblings elided
     spinbutton "Кол-во: Заряжающий Колчан" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Заряжающий Колчан" [valuetext= required=false valuemin=0 valuemax=99999]
+    ... button x3 of 7 same-shape siblings elided
     spinbutton "Позиция в списке: Факел Алистера" [value=4 valuetext=4 required=false valuemin=1 valuemax=7]
     ... spinbutton x2 of 6 same-shape siblings elided
     ... spinbutton x2 of 6 same-shape siblings elided
@@ -62,15 +68,13 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     button "Наручники" [description=ПРЕДМЕТ]
     spinbutton "Кол-во: Наручники" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Цена: Наручники" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "Ещё: Наручники" [expanded=false haspopup=menu]
+    button "Ещё: Наручники" [description=Ещё expanded=false haspopup=menu]
     spinbutton "Позиция в списке: Мистический Плащ" [value=7 valuetext=7 required=false valuemin=1 valuemax=7]
     button "Мистический Плащ" [description=ПРЕДМЕТ]
-    StaticText "КОЛ-ВО"
     spinbutton "Кол-во: Мистический Плащ" [valuetext= required=false valuemin=1 valuemax=99]
-    StaticText "ЦЕНА"
     spinbutton "Цена: Мистический Плащ" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Заметка" [expanded=false]
-    button "Ещё: Мистический Плащ" [expanded=false haspopup=menu]
+    button "Ещё: Мистический Плащ" [description=Ещё expanded=false haspopup=menu]
     button "Добавить свой предмет" [expanded=false]
     status ""
     status ""
@@ -93,7 +97,7 @@ daggerheart.com
 Бросить 1-7
 Бросить по списку
 Бросок
-В список: Пронзительная Свирель
+В список: Пронзительная Свирель, уже в списке
 Выбрать
 Горстями и мешками
 Добавить свой предмет
@@ -149,6 +153,7 @@ daggerheart.com
 Условия использования
 Установить как приложение
 Факел Алистера
+Хоумбрю
 Цена: Заряжающий Колчан
 Цена: Мистический Плащ
 Цена: Наручники
@@ -172,42 +177,48 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     StaticText "Клад дракона"
     textbox "List name" [value=Клад дракона multiline=true readonly=false required=false]
     StaticText "7 items of 100 · "
-    ... StaticText x39 of 43 same-shape siblings elided
+    ... StaticText x25 of 29 same-shape siblings elided
     button "Share" [expanded=false]
     button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     button "Roll on this list" [expanded=true]
     button "More" [expanded=false haspopup=menu]
+    button "Select"
+    button "Edit" [expanded=false]
     button "Handfuls and bags" [pressed=true]
     button "In coins" [pressed=false]
-    button "Edit" [expanded=false]
     heading "Roll on this list" [level=2]
     button "One lower"
     textbox "Roll result" [value=2 multiline=false readonly=false required=false]
-    button "One higher"
     ... button x4 of 8 same-shape siblings elided
     link "Piper Whistle" [description=Open page url=/i/en/ci2]
-    ... button x7 of 11 same-shape siblings elided
+    ... button x6 of 10 same-shape siblings elided
+    button "Share: Piper Whistle"
     button "More: Piper Whistle" [expanded=false haspopup=menu]
     button "Show in the list"
     status ""
-    button "Select"
     spinbutton "Position in the list: Premium Bedroll" [value=1 valuetext=1 required=false valuemin=1 valuemax=7]
     button "Premium Bedroll" [description=ITEM]
     spinbutton "Qty: Premium Bedroll" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Price: Premium Bedroll" [valuetext= required=false valuemin=0 valuemax=99999]
-    ... button x5 of 9 same-shape siblings elided
+    button "More: Premium Bedroll" [description=More expanded=false haspopup=menu]
     spinbutton "Position in the list: Piper Whistle" [value=2 valuetext=2 required=false valuemin=1 valuemax=7]
     button "Piper Whistle" [description=ITEM]
     spinbutton "Qty: Piper Whistle" [value=2 valuetext=2 required=false valuemin=1 valuemax=99]
     spinbutton "Price: Piper Whistle" [value=750 valuetext=750 required=false valuemin=0 valuemax=99999]
+    button "Note, filled" [description=Note expanded=false]
+    button "More: Piper Whistle" [description=More expanded=false haspopup=menu]
+    StaticText "GM ONLY"
+    StaticText "Проклят"
     spinbutton "Position in the list: Charging Quiver" [value=3 valuetext=3 required=false valuemin=1 valuemax=7]
     ... button x3 of 7 same-shape siblings elided
     spinbutton "Qty: Charging Quiver" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Price: Charging Quiver" [valuetext= required=false valuemin=0 valuemax=99999]
+    ... button x3 of 7 same-shape siblings elided
     spinbutton "Position in the list: Alistair's Torch" [value=4 valuetext=4 required=false valuemin=1 valuemax=7]
     ... spinbutton x2 of 6 same-shape siblings elided
     ... spinbutton x2 of 6 same-shape siblings elided
@@ -216,15 +227,13 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     button "Manacles" [description=ITEM]
     spinbutton "Qty: Manacles" [valuetext= required=false valuemin=1 valuemax=99]
     spinbutton "Price: Manacles" [valuetext= required=false valuemin=0 valuemax=99999]
-    button "More: Manacles" [expanded=false haspopup=menu]
+    button "More: Manacles" [description=More expanded=false haspopup=menu]
     spinbutton "Position in the list: Arcane Cloak" [value=7 valuetext=7 required=false valuemin=1 valuemax=7]
     button "Arcane Cloak" [description=ITEM]
-    StaticText "QTY"
     spinbutton "Qty: Arcane Cloak" [valuetext= required=false valuemin=1 valuemax=99]
-    StaticText "PRICE"
     spinbutton "Price: Arcane Cloak" [valuetext= required=false valuemin=0 valuemax=99999]
     button "Note" [expanded=false]
-    button "More: Arcane Cloak" [expanded=false haspopup=menu]
+    button "More: Arcane Cloak" [description=More expanded=false haspopup=menu]
     button "Add your own item" [expanded=false]
     status ""
     status ""
@@ -242,7 +251,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
 AI assistants
 API
 Account: gm4@example.test
-Add to list: Piper Whistle
+Add to list: Piper Whistle, already in a list
 Add your own item
 Alistair's Torch
 Arcane Cloak
@@ -251,6 +260,7 @@ Clear
 EN
 Edit
 Handfuls and bags
+Homebrew
 In coins
 Install as an app
 List name

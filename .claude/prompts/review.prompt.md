@@ -158,6 +158,10 @@ list says what to look for.
 4. RU/EN parity: each new or changed string in both languages, with the
    same facts, both plural sets and ASCII punctuation.
 
+For a change of a screen, also answer four questions: is the state of the
+system visible, can the reader undo the step, is there a way out, and does
+an error say how to recover.
+
 Owner rules (every review, after the four): a rule that `context.md` tags
 with this batch, or that the owner stated in this batch's sources, is in
 its home inside the budget (`.claude/README.md`, "Owner insights"); a

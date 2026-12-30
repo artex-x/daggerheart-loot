@@ -18,6 +18,7 @@ RootWebArea "Whispering Cap - Генератор лута Daggerheart" [url=/h/0
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     StaticText "ПРЕДМЕТ"
     heading "Whispering Cap" [level=1]
@@ -63,6 +64,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 показать в таблице
 
 ## en :: tree
@@ -80,6 +82,7 @@ RootWebArea "Whispering Cap - Daggerheart Loot Generator" [url=/en/h/00000000-00
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     StaticText "ITEM"
     heading "Whispering Cap" [level=1]
@@ -111,6 +114,7 @@ Account: gm1@example.test
 Add to list
 EN
 Edit
+Homebrew
 Install as an app
 Lists
 LootDaggerheart

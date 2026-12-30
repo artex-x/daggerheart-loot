@@ -21,7 +21,7 @@
     /** `sm` is the 32px row on a card (44px on touch, the thumb target); the default
      *  46px is the panel's. */
     size?: 'md' | 'sm';
-    title?: string;
+    title?: string | undefined;
     /** For a button whose visible text is not its name. */
     label?: string | undefined;
     /** `aria-expanded`, for a button that folds a panel open. */

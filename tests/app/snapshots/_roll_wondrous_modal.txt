@@ -43,7 +43,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывать при запуске
 Открыть карточку: Смола Бездны
 Открыть страницу
 Печать
@@ -92,7 +91,6 @@ More: Abyssal Sap
 One higher
 One lower
 Open card: Abyssal Sap
-Open on start
 Open page
 Print
 Privacy

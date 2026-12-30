@@ -49,6 +49,8 @@
     withShare?: boolean;
     /** Row `share`: «Поделиться» names the record, where a page draws several. */
     named?: boolean;
+    /** Row `share`: text alone, in the foot of a roll result. */
+    bare?: boolean;
   }
 
   const {
@@ -62,7 +64,8 @@
     withShare = false,
     linkMsg,
     describedby,
-    named = false
+    named = false,
+    bare = false
   }: Props = $props();
 
   const t = $derived(app.t);
@@ -207,6 +210,7 @@
   {/if}
   <Button
     {size}
+    variant={bare ? 'bare' : 'plain'}
     label={named ? `${t.share}: ${nameOf(it, app.lang)}` : undefined}
     onclick={() => void send()}><Icon name="share" />{t.share}</Button
   >

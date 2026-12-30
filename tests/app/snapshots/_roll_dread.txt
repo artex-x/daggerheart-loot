@@ -24,19 +24,19 @@ RootWebArea "Dread GM Toolbox - Генератор лута Daggerheart" [url=/r
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Dread GM Toolbox" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Бросить 1-29"
     StaticText "РЕЗУЛЬТАТ БРОСКА (1-29)"
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Эфирная Винтовка"
     button "Открыть карточку: Эфирная Винтовка"
-    StaticText "1"
-    ... StaticText x9 of 13 same-shape siblings elided
+    StaticText "ОСНОВНОЕ ОРУЖИЕ"
+    ... StaticText x8 of 12 same-shape siblings elided
     link "Эфирная Винтовка" [description=Открыть страницу url=/i/di1]
     StaticText "Неестественное:"
     StaticText " Биологически живые стрелки должны отмечать Стресс каждый раз, к..." [namelen=171 namehash=1386cde3]
@@ -66,6 +66,7 @@ daggerheart.com
 В список: Эфирная Винтовка
 Войти
 Вся база
+Ещё
 Ещё: Эфирная Винтовка
 ИИ-ассистенты
 К содержимому
@@ -74,7 +75,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывать при запуске
 Открыть карточку: Эфирная Винтовка
 Поделиться: Эфирная Винтовка
 Поиск
@@ -107,19 +107,19 @@ RootWebArea "Dread GM Toolbox - Daggerheart Loot Generator" [url=/en/roll/dread_
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Dread GM Toolbox" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=false]
+    button "More" [expanded=false haspopup=menu]
     button "Roll 1-29"
     StaticText "ROLL RESULT (1-29)"
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Aether Rifle"
     button "Open card: Aether Rifle"
-    StaticText "1"
-    ... StaticText x9 of 13 same-shape siblings elided
+    StaticText "PRIMARY WEAPON"
+    ... StaticText x8 of 12 same-shape siblings elided
     link "Aether Rifle" [description=Open page url=/i/en/di1]
     StaticText "Uncanny:"
     StaticText " Shooters who are biologically alive must mark a Stress each tim..." [namelen=164 namehash=b75ef83a]
@@ -148,11 +148,11 @@ EN
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Aether Rifle
 One higher
 One lower
 Open card: Aether Rifle
-Open on start
 Privacy
 RU
 Roll

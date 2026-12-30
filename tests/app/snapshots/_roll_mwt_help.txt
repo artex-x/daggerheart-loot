@@ -24,11 +24,11 @@ RootWebArea "Many Worlds Tavern - Генератор лута Daggerheart" [url=
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Many Worlds Tavern" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=true]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "В разделе шесть миров Many Worlds Tavern, у каждого своя колода:..." [namelen=337 namehash=7f81e4cd]
     StaticText "В колодах есть предметы, расходники, оружие и броня, в порядке к..." [namelen=380 namehash=d2617cba]
-    ... StaticText x20 of 24 same-shape siblings elided
+    ... StaticText x19 of 23 same-shape siblings elided
     link "Sporopolis" [url=https://heartofdaggers.com/products/sporopolis-item-and-domain-cards/]
     link "Wagerwood" [url=https://heartofdaggers.com/products/wagerwood-item-and-domain-cards/]
     link "Warrin' Warrens" [url=https://heartofdaggers.com/products/warrin-warrens-items-and-domains/]
@@ -46,7 +46,7 @@ RootWebArea "Many Worlds Tavern - Генератор лута Daggerheart" [url=
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Порхающие Бесы"
     button "Открыть карточку: Порхающие Бесы"
@@ -85,6 +85,7 @@ daggerheart.com
 В список: Порхающие Бесы
 Войти
 Вся база
+Ещё
 Ещё: Порхающие Бесы
 ИИ-ассистенты
 К содержимому
@@ -94,7 +95,6 @@ daggerheart.com
 На единицу больше
 На единицу меньше
 Обычные правила
-Открывать при запуске
 Открыть карточку: Порхающие Бесы
 Поделиться: Порхающие Бесы
 Поиск
@@ -127,11 +127,11 @@ RootWebArea "Many Worlds Tavern - Daggerheart Loot Generator" [url=/en/roll/many
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Many Worlds Tavern" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=true]
+    button "More" [expanded=false haspopup=menu]
     StaticText "This section holds the six realms of Many Worlds Tavern, each wi..." [namelen=312 namehash=1bacacf5]
     StaticText "The decks hold items, consumables, weapons and armor, in the set..." [namelen=362 namehash=8cc1eda5]
-    ... StaticText x20 of 24 same-shape siblings elided
+    ... StaticText x19 of 23 same-shape siblings elided
     link "Sporopolis" [url=https://heartofdaggers.com/products/sporopolis-item-and-domain-cards/]
     link "Wagerwood" [url=https://heartofdaggers.com/products/wagerwood-item-and-domain-cards/]
     link "Warrin' Warrens" [url=https://heartofdaggers.com/products/warrin-warrens-items-and-domains/]
@@ -149,7 +149,7 @@ RootWebArea "Many Worlds Tavern - Daggerheart Loot Generator" [url=/en/roll/many
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "Flutterfiends"
     button "Open card: Flutterfiends"
@@ -183,11 +183,11 @@ Install as an app
 Lists
 LootDaggerheart
 Many Worlds Tavern
+More
 More: Flutterfiends
 One higher
 One lower
 Open card: Flutterfiends
-Open on start
 Privacy
 RU
 Realm

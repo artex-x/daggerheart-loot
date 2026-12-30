@@ -6,6 +6,8 @@
 ## ru :: tree
 RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?as=gm3]
   dialog "Первоклассный Спальный Мешок" [modal=true]
+    button "Предыдущий предмет" [disabled=true]
+    button "Следующий предмет"
     button "Закрыть" [focused=true]
     link "Открыть страницу" [url=/i/ci1]
     StaticText "1"
@@ -18,10 +20,11 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search?
     StaticText " "
     StaticText "ХОУМБРЮ"
     button "и ещё 12" [expanded=false]
-    button "В список" [expanded=false]
+    button "В список , уже в списке" [expanded=false]
     button "Поделиться"
     button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     button "Ещё" [expanded=false haspopup=menu]
+    status ""
     status ""
 
 ## ru :: controls
@@ -32,7 +35,7 @@ daggerheart.com
 Аккаунт: gm3@example.test
 Базовые припасыПредметСтартовый предмет базовой книги. Палатка, ... [namelen=126 namehash=422e1b0a]
 Бросок
-В список
+В список, уже в списке
 Все
 Выбрать
 Ещё
@@ -44,14 +47,15 @@ daggerheart.com
 ЛутDaggerheart
 Мешок спокойных снов
 Мешок спокойных сновПредметХоумбрюСпальный мешок для долгой доро... [namelen=67 namehash=0a5100fb]
-Открывать при запуске
 Открыть страницу
 Печать
 Поделиться
 Поиск
 Поиск по названию или описанию...
 Предметы
+Предыдущий предмет
 Расходники
+Следующий предмет
 Снаряжение
 Спальный мешок дозорного
 Спальный мешок дозорногоПредметХоумбрюСпальный мешок для долгой ... [namelen=71 namehash=64dd0d0e]
@@ -73,12 +77,15 @@ daggerheart.com
 Тёплый спальный мешокПредметХоумбрюСпальный мешок для долгой дор... [namelen=68 namehash=c3e96eda]
 Условия использования
 Установить как приложение
+Хоумбрю
 и ещё 12
 № 1Первоклассный Спальный МешокПредметВо время отдыха вы автомат... [namelen=87 namehash=f3e34730]
 
 ## en :: tree
 RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm3]
   dialog "Premium Bedroll" [modal=true]
+    button "Previous item" [disabled=true]
+    button "Next item"
     button "Close" [focused=true]
     link "Open page" [url=/i/en/ci1]
     StaticText "1"
@@ -91,17 +98,18 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search?as=gm3]
     StaticText " "
     StaticText "HOMEBREW"
     button "and 12 more" [expanded=false]
-    button "Add to list" [expanded=false]
+    button "Add to list , already in a list" [expanded=false]
     button "Share"
     button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     button "More" [expanded=false haspopup=menu]
+    status ""
     status ""
 
 ## en :: controls
 AI assistants
 API
 Account: gm3@example.test
-Add to list
+Add to list, already in a list
 All
 Ash Bedroll
 Ash BedrollItemHomebrewA bedroll for a long road.
@@ -118,16 +126,18 @@ EN
 Equipment
 Healer's BedrollItemHomebrewA bedroll for a long road.
 Hermit's BedrollItemHomebrewA bedroll for a long road.
+Homebrew
 Install as an app
 Items
 Lists
 LootDaggerheart
 More
+Next item
 No. 1Premium BedrollItemDuring downtime, you automatically clear... [namelen=74 namehash=e0bf73ae]
 Nomad's BedrollItemHomebrewA bedroll for a long road.
-Open on start
 Open page
 Pilgrim's BedrollItemHomebrewA bedroll for a long road.
+Previous item
 Print
 Privacy
 RU

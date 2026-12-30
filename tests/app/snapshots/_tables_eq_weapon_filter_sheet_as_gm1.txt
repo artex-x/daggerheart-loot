@@ -618,6 +618,7 @@ daggerheart.com
 Установка для ФейерверковФизическое · Проворность · Очень далеко... [namelen=87 namehash=58be6332]
 Физическое
 Фильтры
+Хоумбрю
 Часовой АрбалетФизическое · Искусность · Далеко · d6+11 физ · Од... [namelen=72 namehash=1901a84d]
 Шипастый ЛукФизическое · Проворность · Очень далеко · d6+7 физ ·... [namelen=74 namehash=fe6b5936]
 ШэнбяоФизическое · Влияние · Средне · d8+9 физ · Двуручное
@@ -989,6 +990,7 @@ Hammer of WrathPhysical · Strength · Melee · d10+7 phy · Two-Han... [namelen
 Hand CannonPhysical · Finesse · Very Far · d6+12 phy · One-Hande... [namelen=65 namehash=e942bf09]
 Hand RunesMagic · Instinct · Very Close · d10 mag · One-Handed
 Holy ShotgunMagic · Agility · Very Close · d6+2 mag · Two-Handed
+Homebrew
 Hope & Fear
 Ilmari's RifleMagic · Finesse · Very Far · d6+6 mag · One-Handed
 Impact GauntletPhysical · Strength · Melee · d10+11 phy · One-Ha... [namelen=68 namehash=86ac86ba]

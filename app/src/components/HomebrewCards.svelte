@@ -1,8 +1,8 @@
 <script lang="ts">
-  /* The Sets tab and the Rules tab of «Мои предметы», `#/homebrew/sets` and
+  /* The Sets tab and the Rules tab of «Хоумбрю», `#/homebrew/sets` and
      `#/homebrew/rules` (m21 and m02 in the homebrew mocks): the create button, the search
      from the eighth card of the kind, the count, then the cards by name, each a fold named
-     by the card with «Изменить» and «Удалить». Open, a card shows its text, the field
+     by the card with «Изменить» and «Ещё», which holds «Удалить». Open, a card shows its text, the field
      «Добавить предмет» and its members by name: the own items that name it and the book
      items the card holds in `items`, each a link (a book item with its book's name) with
      «Убрать». An own member's change writes that item's `set` or `refs`; a book item's
@@ -21,6 +21,7 @@
   import Icon from './Icon.svelte';
   import ItemPicker from './ItemPicker.svelte';
   import Markup from './Markup.svelte';
+  import MoreMenu from './MoreMenu.svelte';
   import ResultSaid from './ResultSaid.svelte';
   import SearchBox from './SearchBox.svelte';
   import { limitText } from '../lib/cloudLists.js';
@@ -195,11 +196,11 @@
           .replace('%r', plural(uses, t.hbItemsIn, lang))
       : (set ? t.hbDeleteSet : t.hbDeleteRef).replace('%s', name);
     if (!app.env.dialog.confirm(ask)) return;
-    const dels = (): HTMLElement[] => [
-      ...(root?.querySelectorAll<HTMLElement>('.cards > li .head .btn.danger') ?? [])
+    const mores = (): HTMLElement[] => [
+      ...(root?.querySelectorAll<HTMLElement>('.cards > li .head .morewrap > .btn') ?? [])
     ];
     /* Counted among the drawn buttons: a row with its form open draws none. */
-    const at = dels().findIndex((b) => b.closest('li')?.id === 'hb-card-' + c.id);
+    const at = mores().findIndex((b) => b.closest('li')?.id === 'hb-card-' + c.id);
     app.closeErrorToast();
     const r = await store.removeCard(c);
     if (!r.ok) {
@@ -208,7 +209,7 @@
     }
     app.say((t) => (set ? t.hbSetDeleted : t.hbCardDeleted).replace('%s', name));
     await tick();
-    const after = dels();
+    const after = mores();
     focusOr(after[at], after[at - 1], newButton);
   }
 
@@ -536,9 +537,25 @@
                     editing = c.id;
                   }}>{t.edit}</Button
                 >
-                <Button size="sm" variant="danger" onclick={() => void remove(c)}
-                  >{t.del}</Button
+                <MoreMenu
+                  {app}
+                  id={'hb-card-more-' + c.id}
+                  size="sm"
+                  label={t.moreOf.replace('%s', () => named(c.content))}
                 >
+                  {#snippet children(shut: () => void)}
+                    <button
+                      type="button"
+                      role="menuitem"
+                      tabindex="-1"
+                      class="danger"
+                      onclick={() => {
+                        shut();
+                        void remove(c);
+                      }}>{t.del}</button
+                    >
+                  {/snippet}
+                </MoreMenu>
               </span>
             </div>
             {#if isOpen}

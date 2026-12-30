@@ -18,6 +18,7 @@ RootWebArea "Печать карточек - Генератор лута Daggerh
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     link "Назад" [url=/roll/std]
     heading "Печать карточек" [level=1]
@@ -65,6 +66,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 Цвет
 Ч/б
 
@@ -83,6 +85,7 @@ RootWebArea "Printing cards - Daggerheart Loot Generator" [url=/en/p/set-markup0
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     link "Back" [url=/en/roll/std]
     heading "Printing cards" [level=1]
@@ -119,6 +122,7 @@ B&W
 Back
 Color
 EN
+Homebrew
 Install as an app
 Link to this set
 Lists

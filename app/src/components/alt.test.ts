@@ -181,9 +181,11 @@ describe('the rarity and the two dice', () => {
     expect(screen.getByLabelText('Кость Надежды: Результат броска')).toBeInTheDocument();
   });
 
-  it('reads both faces in the heading', () => {
+  it('reads both rows in the heading, and both faces after a typed number', async () => {
     render(App, { env: at() });
-    expect(screen.getByRole('heading', { level: 2, name: 'Бросок 1 и 2' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Строки 1 и 2' })).toBeInTheDocument();
+    await press('Кость Страха: На единицу больше');
+    expect(screen.getByRole('heading', { level: 2, name: 'Бросок 1 и 3' })).toBeInTheDocument();
   });
 });
 

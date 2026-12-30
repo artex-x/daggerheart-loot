@@ -18,13 +18,14 @@ RootWebArea "Первоклассный Спальный Мешок - Генер
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     StaticText "ПРЕДМЕТ"
     heading "Первоклассный Спальный Мешок" [level=1]
     StaticText "Core · Предметы · № 1 "
     link "показать в таблице" [url=/tables/core_item/ci1]
     StaticText "Во время отдыха вы автоматически очищаете Стресс."
-    button "В список" [expanded=false]
+    button "В список , уже в списке" [expanded=false]
     button "Поделиться"
     button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     button "Ещё" [expanded=true haspopup=menu]
@@ -51,7 +52,7 @@ RU
 daggerheart.com
 Аккаунт: gm1@example.test
 Бросок
-В список
+В список, уже в списке
 Ещё
 ИИ-ассистенты
 К содержимому
@@ -69,6 +70,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 показать в таблице
 
 ## en :: tree
@@ -86,13 +88,14 @@ RootWebArea "Premium Bedroll - Daggerheart Loot Generator" [url=/i/en/ci1?as=gm1
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     StaticText "ITEM"
     heading "Premium Bedroll" [level=1]
     StaticText "Core · Items · No. 1 "
     link "show in the table" [url=/en/tables/core_item/ci1]
     StaticText "During downtime, you automatically clear a Stress."
-    button "Add to list" [expanded=false]
+    button "Add to list , already in a list" [expanded=false]
     button "Share"
     button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     button "More" [expanded=true haspopup=menu]
@@ -101,7 +104,7 @@ RootWebArea "Premium Bedroll - Daggerheart Loot Generator" [url=/i/en/ci1?as=gm1
       menuitem "Copy name"
       menuitem "Copy image"
       menuitem "Copy link"
-      menuitem "Save to My items"
+      menuitem "Save to Homebrew"
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -116,12 +119,13 @@ RootWebArea "Premium Bedroll - Daggerheart Loot Generator" [url=/i/en/ci1?as=gm1
 AI assistants
 API
 Account: gm1@example.test
-Add to list
+Add to list, already in a list
 Copy image
 Copy link
 Copy name
 Copy text
 EN
+Homebrew
 Install as an app
 Lists
 LootDaggerheart
@@ -130,7 +134,7 @@ Print
 Privacy
 RU
 Roll
-Save to My items
+Save to Homebrew
 Search
 Share
 Skip to content

@@ -53,6 +53,11 @@ const { ok } = rep;
        serves at its path (`/nonsense` answers 404.html), so it opens by its old
        fragment form, which the app reads at the root. */
     await rD.open(fx.resolves.hash === fx.hash ? fx.hash : '/' + fx.hash);
+    /* While the session is unknown the page draws the fifth job, as for a signed-in reader. */
+    await rPage.waitForFunction(
+      () => document.querySelector('main')?.getAttribute('data-lists') !== 'pending',
+      { timeout: 6000 }
+    );
     const seen = await rPage.evaluate(() => {
       const on = document.querySelector('nav.tabs a[aria-current="page"]');
       const mode = document.querySelector('nav.modes [aria-current="page"]');
@@ -130,7 +135,9 @@ const { ok } = rep;
     const wantBar = pathOf(want.hash, 'ru');
     ok(seen.bar === wantBar, fx.hash + ': became ' + seen.bar + ', not ' + wantBar);
     /* Both sides are canonical keys: the job's name and the section's `sectionHash`. */
-    ok(seen.tab === want.tab, fx.hash + ': lit the job ' + seen.tab + ', not ' + want.tab);
+    /* The homebrew job is a signed-in reader's; the walk below opens its rows as gm1. */
+    const wantTab = want.tab === 'homebrew' ? null : want.tab;
+    ok(seen.tab === wantTab, fx.hash + ': lit the job ' + seen.tab + ', not ' + wantTab);
     ok(seen.mode === want.mode, fx.hash + ': lit the mode ' + seen.mode + ', not ' + want.mode);
     ok(
       seen.rows === want.rows,
@@ -164,6 +171,19 @@ const { ok } = rep;
         ', the fixture says ' +
         JSON.stringify(want.source)
     );
+  }
+  /* The rows of the homebrew job, signed in. */
+  const own = routes.filter((fx) => fx.resolves.tab === 'homebrew');
+  ok(own.length === 9, 'the fixture lights the homebrew job on ' + own.length + ' rows, not 9');
+  for (const fx of own) {
+    await rD.open(fx.hash, { as: 'gm1' });
+    await rD.settled(fx.hash);
+    const job = await rPage.evaluate(
+      () =>
+        document.querySelector('nav.tabs a[aria-current="page"]')?.getAttribute('data-job') ??
+        null
+    );
+    ok(job === 'homebrew', fx.hash + ' as gm1: lit the job ' + job);
   }
   /* An English supplement address: the roll job, the supplement's mode, its English name. */
   {
@@ -482,7 +502,7 @@ const { ok } = rep;
     ['#/tables/homebrew/f_src-hb_alderworkshopaaa', 1],
     ['#/tables/homebrew/f_kind-item.src-hb', 2]
   ];
-  /* The Items tab of «Мои предметы» reads the same groups, but `src` there is a facet: its
+  /* The Items tab of «Хоумбрю» reads the same groups, but `src` there is a facet: its
      values are OR'd, so two sources draw both, where the table's chip draws one. */
   const ITEMS_PROBE = [
     ['#/homebrew', 4],

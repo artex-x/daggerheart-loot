@@ -1126,7 +1126,7 @@ describe('the undo toast while the record dialog is open', () => {
     await screen.findByRole('button', { name: 'Аккаунт: gm4@example.test' });
     await userEvent.click(screen.getByRole('button', { name: 'Улучшенный Палаш' }));
     const dialog = screen.getByRole('dialog');
-    await userEvent.click(within(dialog).getByRole('button', { name: 'В список' }));
+    await userEvent.click(within(dialog).getByRole('button', { name: /^В список/ }));
     await userEvent.click(await within(dialog).findByRole('button', { name: 'Клад' }));
     return dialog;
   };
@@ -1586,7 +1586,7 @@ describe('an own homebrew item', () => {
       'href',
       '/homebrew/sets/' + SET
     );
-    expect(screen.getByRole('link', { name: 'Открыть в «Мои предметы»' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Открыть в «Хоумбрю»' })).toHaveAttribute(
       'href',
       '/homebrew/rules/hb_alderrulecardaaa'
     );
@@ -2016,7 +2016,7 @@ describe("the author's own relations on a catalog card", () => {
     expect(
       screen.getByRole('link', { name: 'Свой комплект' }).closest('.set-bonus b > i')
     ).not.toBeNull();
-    const manageLinks = screen.getAllByRole('link', { name: 'Открыть в «Мои предметы»' });
+    const manageLinks = screen.getAllByRole('link', { name: 'Открыть в «Хоумбрю»' });
     expect(manageLinks.map((a) => a.getAttribute('href'))).toEqual([
       '/homebrew/rules/hb_ownrulecardaaaaa'
     ]);
@@ -2024,7 +2024,7 @@ describe("the author's own relations on a catalog card", () => {
     cleanup();
     draw(false);
     expect(screen.queryByRole('link', { name: 'Свой комплект' })).toBeNull();
-    expect(screen.queryByRole('link', { name: 'Открыть в «Мои предметы»' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Открыть в «Хоумбрю»' })).toBeNull();
     cleanup();
     const catalogSet = [...ix.byId.values()].find((r) => r.set && !r.id.startsWith('hb_'));
     if (!catalogSet) throw new Error('The catalog has no set member.');
@@ -2039,7 +2039,7 @@ describe("the author's own relations on a catalog card", () => {
         manage: true
       }
     });
-    expect(screen.queryByRole('link', { name: 'Открыть в «Мои предметы»' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Открыть в «Хоумбрю»' })).toBeNull();
     expect(document.querySelector('a[href^="/homebrew/sets/"]')).toBeNull();
   });
 
@@ -2111,7 +2111,7 @@ describe("the account's own card on a book item", () => {
     const line = setLine(container);
     expect(line?.textContent.replace(/\s+/g, ' ').trim()).toBe('Комплект Палаш, Длинный Меч');
     expect(screen.getByText('Клеймо Ольхи')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Открыть в «Мои предметы»' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Открыть в «Хоумбрю»' })).toHaveAttribute(
       'href',
       '/homebrew/rules/' + RULE
     );

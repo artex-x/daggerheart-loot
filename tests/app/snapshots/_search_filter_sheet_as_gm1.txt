@@ -102,6 +102,7 @@ daggerheart.com
 Условия использования
 Установить как приложение
 Фильтры
+Хоумбрю
 Щит ХрабрецаВторичное оружиеУникальноеРанг 4 · Физическое · Пров... [namelen=242 namehash=195366d0]
 Щупальце Черной КровиВторичное оружиеУникальноеHope & FearРанг 4... [namelen=240 namehash=ca703972]
 Эфирный Двуручный МечОсновное оружиеУникальноеHope & FearРанг 4 ... [namelen=213 namehash=1df2506f]
@@ -265,6 +266,7 @@ Filters
 Full Fortified ArmorArmorUniqueTier 4 · Thresholds 15/40 · Armor... [namelen=176 namehash=e9d8753d]
 Godbound LaminarArmorUniqueHope & FearTier 4 · Thresholds 13/36 ... [namelen=122 namehash=c741efe5]
 GreatswordPrimary weaponTier 1 · Physical · Strength · Melee · d... [namelen=193 namehash=b7cc6553]
+Homebrew
 Improved BrightswordPrimary weaponHope & FearTier 2 · Magic · St... [namelen=103 namehash=6d4dc42d]
 Improved Coffinwood ArmorArmorDark Heart of AndaluriaTier 2 · Th... [namelen=174 namehash=49eb3527]
 Improved Dirk of the DeadPrimary weaponArazo's ArtifactsTier 2 ·... [namelen=332 namehash=c9f87e47]

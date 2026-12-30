@@ -185,10 +185,10 @@ async function withGuild(): Promise<FakeCloud> {
 }
 
 describe('#/tables/homebrew', () => {
-  it('draws one chip per source, «Хоумбрю» last, and the bare address picks the first one', async () => {
+  it('draws one chip per source, «Без источника» last, and the bare address picks the first one', async () => {
     const { container, router } = page('#/tables/homebrew');
     await screen.findByText('Топор Тлеющих Углей');
-    expect(chips().map((a) => a.textContent)).toEqual(['Мастерская Ольхи', 'Хоумбрю']);
+    expect(chips().map((a) => a.textContent)).toEqual(['Мастерская Ольхи', 'Без источника']);
     expect(chipOn()).toBe('Мастерская Ольхи');
     expect(headings()).toEqual(['Холодное оружие']);
     expect(rowIds()).toEqual([AXE]);
@@ -202,14 +202,14 @@ describe('#/tables/homebrew', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('picks «Хоумбрю» with f_src-hb and draws its one heading', async () => {
+  it('picks «Без источника» with f_src-hb and draws its one heading', async () => {
     const { container, router } = page('#/tables/homebrew/f_src-hb');
-    await screen.findAllByRole('link', { name: 'Хоумбрю' });
+    await screen.findAllByRole('link', { name: 'Без источника' });
     await waitFor(() => {
       expect(rowIds()).toHaveLength(3);
     });
-    expect(chipOn()).toBe('Хоумбрю');
-    expect(headings()).toEqual(['Хоумбрю']);
+    expect(chipOn()).toBe('Без источника');
+    expect(headings()).toEqual(['Без источника']);
     expect(router.hash()).toBe('#/tables/homebrew/f_src-hb');
     expect(document.querySelector('.ffilter')).toBeNull();
     await expectNoA11yViolations(container);
@@ -221,7 +221,7 @@ describe('#/tables/homebrew', () => {
       expect(rowIds().length).toBeGreaterThan(0);
     });
     expect(chips()).toEqual([]);
-    expect(headings()).toEqual(['Хоумбрю']);
+    expect(headings()).toEqual(['Без источника']);
   });
 
   it('keeps a one-source address with an unknown src value and draws every row', async () => {
@@ -237,7 +237,7 @@ describe('#/tables/homebrew', () => {
     await waitFor(() => {
       expect(router.hash()).toBe('#/tables/homebrew/f_src-hb');
     });
-    expect(chipOn()).toBe('Хоумбрю');
+    expect(chipOn()).toBe('Без источника');
     cleanup();
     const again = page('#/tables/homebrew/f_src-hb_nosuchsourceaaa');
     await waitFor(() => {
@@ -258,7 +258,10 @@ describe('#/tables/homebrew', () => {
   it('keeps kind and drops sect in a chip link', async () => {
     page('#/tables/homebrew/f_kind-equip.sect-hb_sectbladesaaaaaa');
     await screen.findByText('Топор Тлеющих Углей');
-    expect(chip('Хоумбрю')).toHaveAttribute('href', '/tables/homebrew/f_kind-equip.src-hb');
+    expect(chip('Без источника')).toHaveAttribute(
+      'href',
+      '/tables/homebrew/f_kind-equip.src-hb'
+    );
     expect(chip('Мастерская Ольхи')).toHaveAttribute(
       'href',
       '/tables/homebrew/f_kind-equip.src-hb_alderworkshopaaa'
@@ -316,7 +319,7 @@ describe('#/tables/homebrew', () => {
     scrolls();
     const { router } = page('#/tables/homebrew/hb');
     await waitFor(() => {
-      expect(chipOn()).toBe('Хоумбрю');
+      expect(chipOn()).toBe('Без источника');
     });
     const [first] = within(field(t.kindF))
       .getAllByRole('button')
@@ -324,7 +327,7 @@ describe('#/tables/homebrew', () => {
     if (!first) throw new Error('The kind row has no value.');
     await userEvent.click(first);
     expect(router.hash()).toMatch(/^#\/tables\/homebrew\/f_kind-[a-z]+\.src-hb$/);
-    expect(chipOn()).toBe('Хоумбрю');
+    expect(chipOn()).toBe('Без источника');
   });
 
   it('keeps the chip of a section address on a pill drop and on «Сбросить все»', async () => {
@@ -345,9 +348,9 @@ describe('#/tables/homebrew', () => {
     expect(document.querySelector('.fcol')).not.toBeNull();
     await userEvent.click(pill());
     expect(router.hash()).toBe('#/tables/homebrew/f_src-hb_alderworkshopaaa');
-    router.click(chip('Хоумбрю').getAttribute('href') ?? '');
+    router.click(chip('Без источника').getAttribute('href') ?? '');
     await waitFor(() => {
-      expect(chipOn()).toBe('Хоумбрю');
+      expect(chipOn()).toBe('Без источника');
     });
     expect(document.querySelector('.fcol')).not.toBeNull();
   });
@@ -367,7 +370,7 @@ describe('#/tables/homebrew', () => {
     await waitFor(() => {
       expect(rowIds()).toEqual([AXE]);
     });
-    router.click(chip('Хоумбрю').getAttribute('href') ?? '');
+    router.click(chip('Без источника').getAttribute('href') ?? '');
     await waitFor(() => {
       expect(rowIds()).toHaveLength(3);
     });
@@ -408,7 +411,7 @@ describe('#/tables/homebrew', () => {
     expect(chips().map((a) => a.textContent)).toEqual([
       'Мастерская Ольхи',
       'Гильдия',
-      'Хоумбрю'
+      'Без источника'
     ]);
     expect(headings()).toEqual(['Луки', 'Щиты', t.hbNoSection]);
     expect(values(t.hbSection)).toEqual(['Луки', 'Щиты']);
@@ -459,16 +462,16 @@ describe('#/tables/homebrew', () => {
     expect(chipOn()).toBe('Мастерская Ольхи');
   });
 
-  it('picks the chip of an item anchor in «Хоумбрю»', async () => {
+  it('picks the chip of an item anchor in «Без источника»', async () => {
     const read = await fakeCloud(SEED, 'gm1').homebrew.load();
     const potion = read.ok ? read.items.find((i) => i.book_id === null) : undefined;
-    if (!potion) throw new Error('The seed has no item in «Хоумбрю». Restore the seed.');
+    if (!potion) throw new Error('The seed has no item in «Без источника». Restore the seed.');
     const on = scrolls();
     page('#/tables/homebrew/' + potion.key);
     await waitFor(() => {
       expect(on.map((el) => el.getAttribute('data-row'))).toContain(potion.key);
     });
-    expect(chipOn()).toBe('Хоумбрю');
+    expect(chipOn()).toBe('Без источника');
   });
 
   it('scrolls a section key and the default source key to their sections', async () => {
@@ -485,7 +488,7 @@ describe('#/tables/homebrew', () => {
     await waitFor(() => {
       expect(again.map((el) => el.id)).toContain('sec-hb');
     });
-    expect(chipOn()).toBe('Хоумбрю');
+    expect(chipOn()).toBe('Без источника');
   });
 
   /* gm1's cloud with `more` named sources besides its own, each holding one item; the first
@@ -525,7 +528,7 @@ describe('#/tables/homebrew', () => {
     await expectNoA11yViolations(container);
     await userEvent.click(fold);
     expect(chips()).toHaveLength(21);
-    expect(chips().at(-1)?.textContent).toBe('Хоумбрю');
+    expect(chips().at(-1)?.textContent).toBe('Без источника');
     expect(chip('Д'.repeat(BOOK_NAME_MAX))).toBeInTheDocument();
     expect(fold).toHaveTextContent('свернуть');
     expect(fold).toHaveAttribute('aria-expanded', 'true');
@@ -540,7 +543,7 @@ describe('#/tables/homebrew', () => {
     await waitFor(() => {
       expect(chips()).toHaveLength(11);
     });
-    expect(chipOn()).toBe('Хоумбрю');
+    expect(chipOn()).toBe('Без источника');
     expect(screen.getByRole('button', { name: 'и ещё 10' })).toBeInTheDocument();
   });
 
@@ -565,7 +568,7 @@ describe('#/tables/homebrew', () => {
     await screen.findByText('Топор Тлеющих Углей');
     await userEvent.click(screen.getByRole('button', { name: /^и ещё/ }));
     expect(chips()).toHaveLength(21);
-    expect(chips().at(-1)?.textContent).toBe('Хоумбрю');
+    expect(chips().at(-1)?.textContent).toBe('Без источника');
     expect(chip(long)).toBeInTheDocument();
     await expectNoA11yViolations(container);
   });
@@ -596,7 +599,7 @@ describe('#/tables/homebrew', () => {
     expect(container.querySelector('.empty .glyph')).not.toBeNull();
     expect(container.querySelector('.empty .signin-lead')).toHaveTextContent(t.hbTablesSignIn);
     expect(screen.getByRole('button', { name: t.signIn })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: t.srcHomebrew })).toBeNull();
+    expect(screen.queryByRole('link', { name: t.noSource })).toBeNull();
     expect(screen.queryByPlaceholderText(t.searchPh)).toBeNull();
     expect(router.hash()).toBe('#/tables/homebrew');
     await expectNoA11yViolations(container);
@@ -638,7 +641,7 @@ describe('own equipment in the equipment tables', () => {
     expect(rowIds(tier2)).toEqual(['w2', AXE]);
     expect(ownSwitch()).toBeChecked();
     expect(ownSwitch()).not.toHaveAttribute('title');
-    expect(screen.queryByRole('button', { name: t.srcHomebrew })).toBeNull();
+    expect(screen.queryByRole('button', { name: t.noSource })).toBeNull();
     expect(values(t.source)).toEqual(['Core', 'Мастерская Ольхи']);
     await expectNoA11yViolations(container);
 

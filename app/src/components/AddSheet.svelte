@@ -11,6 +11,7 @@
   import ListRows from './ListRows.svelte';
   import LoadState from './LoadState.svelte';
   import Sheet from './Sheet.svelte';
+  import { barAdd } from './selFocus.js';
   import { NAME_MAX } from '../lib/cloudLists.js';
   import type { Msg } from '../lib/dict.js';
   import { countPiecesText, nameOf } from '../lib/i18n.js';
@@ -191,9 +192,6 @@
     }
   });
 
-  const barButton = (): HTMLElement | null =>
-    document.querySelector<HTMLElement>('.selbarwrap .seldrop > .btn');
-
   /* Rule 20 for a draw: the control that held «Все в список» - the picker row's «Ещё» up to
      760 px, the results line's button from 761 px. */
   const drawButton = (): HTMLElement | null =>
@@ -202,7 +200,7 @@
     );
 
   /* Escape, «Закрыть», the scrim and «Отмена»: no add. An offer's toast comes back and takes
-     the focus; the bar's sheet returns the focus to «В список». */
+     the focus; the bar's sheet returns the focus to «В список», or to the «Ещё» that holds it. */
   function close(): void {
     if (app.addSheet !== source) return;
     app.closeAddSheet('cancel');
@@ -213,7 +211,7 @@
           document.querySelector<HTMLElement>('.toast.page .toast-act') ??
           document.getElementById('main')
         )?.focus();
-      } else ((draw ? drawButton() : barButton()) ?? document.getElementById('main'))?.focus();
+      } else ((draw ? drawButton() : barAdd()) ?? document.getElementById('main'))?.focus();
     });
   }
 
@@ -257,7 +255,7 @@
     const fromDraw = source.kind === 'draw';
     app.closeAddSheet('added');
     app.say(text);
-    /* After an add from the bar, signed in and not the owner: «Отправить запрос владельцу» or the
+    /* After an add from the bar, signed in and not the owner: «Сообщить, что беру» or the
        remembered answer. An offer never asks: its items were sent already. */
     if (fromBar && app.user && token !== null) {
       app.requestSender?.afterAdd(token, sent, text, sentCarry);
@@ -268,8 +266,7 @@
       const now = document.activeElement;
       if (now && now !== document.body && now.isConnected) return;
       (
-        (fromBar ? barButton() : fromDraw ? drawButton() : null) ??
-        document.getElementById('main')
+        (fromBar ? barAdd() : fromDraw ? drawButton() : null) ?? document.getElementById('main')
       )?.focus();
     });
   }

@@ -8,19 +8,20 @@
      place draws that bar instead. It mounts while a row is ticked or the catalog's selection mode is on. The shared
      page keeps it mounted, visually hidden while empty, so its live region exists
      before the first tick and announces it. */
-  import { tick } from 'svelte';
+  import { tick, type Snippet } from 'svelte';
   import AddToList from './AddToList.svelte';
   import Button from './Button.svelte';
   import HomebrewBulk from './HomebrewBulk.svelte';
   import Icon from './Icon.svelte';
-  import MoreMenu from './MoreMenu.svelte';
   import SelectionBar from './SelectionBar.svelte';
   import SignInPrompt from './SignInPrompt.svelte';
+  import { barAdd, selStart } from './selFocus.js';
+  import type { IconName } from '../lib/icons.js';
   import type { ListEntryMeta } from '../lib/lists.js';
   import { selCountText } from '../lib/i18n.js';
   import { takenQty, takenTotal } from '../lib/lists.js';
   import { moneyMode, totalParts } from '../lib/money.js';
-  import { printAction } from '../lib/pending.js';
+  import { addToListAction, printAction } from '../lib/pending.js';
   import { shareSelection } from '../lib/share.js';
   import type { AppState } from '../state/app.svelte.js';
   import type { Record_ } from '../lib/types.js';
@@ -43,7 +44,7 @@
      total, the copy and the add-to-list; a table or search selection
      carries none of them. */
   const shared = $derived(app.shared);
-  /* The Items tab of «Мои предметы» adds its move, download and delete. */
+  /* The Items tab of «Хоумбрю» adds its move, download and delete. */
   const hb = $derived(
     app.route.kind === 'homebrew' && app.route.tab === 'items' ? app.homebrew : null
   );
@@ -55,31 +56,17 @@
   );
   /* A list page names entries and pieces apart; a table or search selection
      has no stock, so it keeps the bare count. */
-  const countText = $derived(
-    taken ? selCountText(n, taken.pieces, app.lang, t) : t.selCount.replace('%n', String(n))
-  );
+  const countText = $derived(taken ? selCountText(n, taken.pieces, app.lang, t) : undefined);
   /* «Все» ticks the rows the page draws (`app.selectable`), every section. */
   const drawn = $derived(app.selectable);
   const drawnPicked = $derived(drawn.filter((id) => app.sel.has(id)).length);
 
-  function all(checked: boolean): void {
-    for (const id of drawn) {
-      if (checked) app.sel.add(id);
-      else {
-        app.sel.delete(id);
-        app.picked.delete(id);
-      }
-    }
-  }
-
-  /* Rule 20: «Снять выделение» leaves the mode; the focus returns to «Выбрать», else
-     `#main` (the bar has left). */
+  /* Rule 20: «Снять выделение» leaves the mode; the focus returns to the control that opens
+     it, else `#main` (the bar has left). */
   async function clear(): Promise<void> {
     app.clearSel();
     await tick();
-    (
-      document.querySelector<HTMLElement>('button.selmode') ?? document.getElementById('main')
-    )?.focus();
+    (selStart() ?? document.getElementById('main'))?.focus();
   }
   /* On a list page the taken counts print; a table or search selection prints one each. */
   const printCounts = $derived(
@@ -103,40 +90,55 @@
   const asking = $derived(
     sender?.asking && token !== null && sender.asking.token === token ? sender.asking : null
   );
-  /* Up to 760 px a reader's «Скопировать текст» and «Отправить запрос владельцу» fold into «Ещё»: the
-     bar is one action row, 118 px tall at 360 px, not four rows. */
-  const folded = $derived(token !== null && !!sender && app.band === 'narrow');
+  const offer = $derived(app.takeOffer);
+  const sendText = $derived(
+    sent ? t.requestSentDone : sender?.sending ? t.requestSending : t.requestSend
+  );
+  const sendOff = $derived(!n || !sender || sender.sending || sent);
+  const printOff = $derived(!n || app.printing || app.printTarget === 'wait');
+
+  function send(): void {
+    if (token !== null) void sender?.send(token, lines, undefined, takenMeta);
+  }
+
   let remember = $state(false);
   let question = $state<HTMLParagraphElement | undefined>(undefined);
-  /* Signed out, «Печать» replaces the action row with the sign-in prompt, as the notify
-     question replaces it; an empty bar forgets it. */
-  let printAsking = $state(false);
+  /* Signed out, «Печать», and «В список» in «Ещё», replace the actions with the sign-in
+     prompt, as the notify question replaces them; an empty bar forgets it. */
+  let asked = $state<'print' | 'list' | null>(null);
   let printButton = $state<HTMLButtonElement | undefined>(undefined);
-  let printPrompt = $state<HTMLDivElement | undefined>(undefined);
+  let promptBox = $state<HTMLDivElement | undefined>(undefined);
+  /* The two targets agree: a sign-in or a sign-out changes both. */
+  const prompting = $derived(asked !== null && app.newListTarget === 'prompt' ? asked : null);
 
   $effect(() => {
-    if (!n) printAsking = false;
+    if (!n) asked = null;
   });
 
   $effect(() => {
-    if (printAsking) printPrompt?.querySelector<HTMLElement>('.btn')?.focus();
+    if (prompting) promptBox?.querySelector<HTMLElement>('.btn')?.focus();
   });
 
   function pressPrint(): void {
     const target = app.printTarget;
-    if (target === 'prompt') printAsking = true;
+    if (target === 'prompt') asked = 'print';
     else if (target === 'cloud') void app.print(ids, printCounts);
   }
 
-  function cancelPrint(): void {
-    printAsking = false;
+  function pressAdd(): void {
+    if (app.newListTarget === 'prompt') asked = 'list';
+    else app.openAddSheet({ kind: 'sel' });
+  }
+
+  function cancelPrompt(): void {
+    asked = null;
     void tick().then(() => {
-      printButton?.focus();
+      (printButton?.isConnected ? printButton : barAdd())?.focus();
     });
   }
 
   /* The question replaces the row that held the focused menu, so the focus
-     moves to it, and back to «В список» after the answer. */
+     moves to it, and back to «В список», or the «Ещё» that holds it, after the answer. */
   $effect(() => {
     if (asking) question?.focus();
   });
@@ -145,7 +147,7 @@
     sender?.answer(send, remember);
     remember = false;
     void tick().then(() => {
-      document.querySelector<HTMLElement>('.selbarwrap .seldrop > .btn')?.focus();
+      barAdd()?.focus();
     });
   }
 
@@ -163,175 +165,168 @@
   }
 </script>
 
-{#if app.pageBar}
-  <!-- The owner's list page draws its own bar here, with its own ticks and actions. -->
-  {@render app.pageBar()}
-{:else if n || shared || app.selecting}
+<!-- eslint-disable @typescript-eslint/no-confusing-void-expression -- a `{@render}` tag of a
+     local snippet reads as a void expression to this rule. -->
+{#snippet notifyAsk()}
+  <div class="notifyq" role="group" aria-labelledby="notifyq-text">
+    <p id="notifyq-text" tabindex="-1" bind:this={question}>{t.notifyQuestion}</p>
+    <Button
+      size="sm"
+      variant="primary"
+      onclick={() => {
+        answer(true);
+      }}>{t.notifyYes}</Button
+    >
+    <Button
+      size="sm"
+      onclick={() => {
+        answer(false);
+      }}>{t.notifyNo}</Button
+    >
+    <label><input type="checkbox" bind:checked={remember} />{t.notifyRemember}</label>
+  </div>
+{/snippet}
+
+{#snippet signIn()}
+  <div class="printq" bind:this={promptBox}>
+    <SignInPrompt
+      {app}
+      compact
+      lead={prompting === 'list' ? t.signInToCreateShort : t.signInToPrint}
+      after={{
+        hash: app.hash,
+        action:
+          prompting === 'list'
+            ? addToListAction('sel', ids, app.picked)
+            : printAction(app.printEntriesOf(ids, printCounts))
+      }}
+      oncancel={cancelPrompt}
+    />
+  </div>
+{/snippet}
+
+{#snippet add(gold: boolean)}
+  {#if shared && app.newListTarget === 'cloud'}
+    <!-- The share page's add is a sheet: the list is chosen each time and the add
+         shows what it does first. Signed out the bar keeps its menu, whose create slot
+         is the sign-in prompt. -->
+    <div class="seldrop">
+      <Button
+        size="sm"
+        variant={gold ? 'primary' : 'plain'}
+        caret
+        haspopup="dialog"
+        disabled={!n}
+        onclick={pressAdd}><Icon name="plus" />{t.toList}</Button
+      >
+    </div>
+  {:else}
+    <AddToList {app} key="sel" {ids} meta={takenMeta} primary={gold} disabled={!n} />
+  {/if}
+{/snippet}
+
+{#snippet sendButton(gold: boolean)}
+  <Button size="sm" variant={gold ? 'primary' : 'plain'} disabled={sendOff} onclick={send}
+    >{sendText}</Button
+  >
+{/snippet}
+
+{#snippet item(
+  close: () => void,
+  icon: IconName | null,
+  text: string,
+  off: boolean,
+  run: () => void
+)}
+  <button
+    type="button"
+    role="menuitem"
+    tabindex="-1"
+    disabled={off}
+    onclick={() => {
+      close();
+      run();
+    }}
+    >{#if icon}<Icon name={icon} />{/if}{text}</button
+  >
+{/snippet}
+
+{#snippet bar(own?: { buttons: Snippet; items: Snippet<[() => void]> })}
   <SelectionBar
-    label={t.selRegion}
+    {app}
     total={drawn.length}
     picked={drawnPicked}
-    allLabel={t.selectAll}
-    allText={t.allShort}
+    {n}
     count={countText}
-    clearText={t.clearSel}
-    onall={all}
+    sum={n ? total : null}
+    onall={(on: boolean) => {
+      app.tickDrawn(on);
+    }}
     onclear={() => void clear()}
     onuntick={() => {
       app.untick();
     }}
     idle={!n && !app.selecting}
+    instead={asking ? notifyAsk : prompting ? signIn : undefined}
   >
-    {#snippet summary()}
-      {#if n && total}
-        <span class="seltotal"
-          >{total.label} <b>{total.value}</b>&#32;{#if total.unpriced}
-            <span class="np">{total.unpriced}</span>{/if}</span
+    {#snippet actions()}
+      {#if offer}{@render sendButton(true)}{/if}
+      {@render add(!offer)}
+      {#if app.printTarget !== 'none'}
+        <Button
+          size="sm"
+          title={t.printHint}
+          disabled={printOff}
+          bind:el={printButton}
+          onclick={pressPrint}><Icon name="print" />{t.print}</Button
         >
       {/if}
+      <Button size="sm" disabled={!n} onclick={() => void copySel()}
+        ><Icon name="copy" />{t.copyText}</Button
+      >
+      {@render own?.buttons()}
+      {#if token !== null && !offer}{@render sendButton(false)}{/if}
     {/snippet}
-    {#snippet actions()}
-      {#if asking}
-        <div class="notifyq" role="group" aria-labelledby="notifyq-text">
-          <p id="notifyq-text" tabindex="-1" bind:this={question}>{t.notifyQuestion}</p>
-          <Button
-            size="sm"
-            variant="primary"
-            onclick={() => {
-              answer(true);
-            }}>{t.notifyYes}</Button
-          >
-          <Button
-            size="sm"
-            onclick={() => {
-              answer(false);
-            }}>{t.notifyNo}</Button
-          >
-          <label><input type="checkbox" bind:checked={remember} />{t.notifyRemember}</label>
-        </div>
-      {:else if printAsking && app.printTarget === 'prompt'}
-        <div class="printq" bind:this={printPrompt}>
-          <SignInPrompt
-            {app}
-            compact
-            lead={t.signInToPrint}
-            after={{
-              hash: app.hash,
-              action: printAction(app.printEntriesOf(ids, printCounts))
-            }}
-            oncancel={cancelPrint}
-          />
-        </div>
-      {:else}
-        {#if shared && app.newListTarget === 'cloud'}
-          <!-- The share page's add is a sheet: the list is chosen each time and the add
-               shows what it does first. Signed out the bar keeps its menu, whose create slot
-               is the sign-in prompt. -->
-          <div class="seldrop">
-            <Button
-              size="sm"
-              variant="primary"
-              caret
-              haspopup="dialog"
-              disabled={!n}
-              onclick={() => {
-                app.openAddSheet({ kind: 'sel' });
-              }}><Icon name="plus" />{t.toList}</Button
-            >
-          </div>
-        {:else}
-          <AddToList {app} key="sel" {ids} meta={takenMeta} primary disabled={!n} />
-        {/if}
-        {#if app.printTarget !== 'none'}
-          <Button
-            size="sm"
-            title={t.printHint}
-            disabled={!n || app.printing || app.printTarget === 'wait'}
-            bind:el={printButton}
-            onclick={pressPrint}><Icon name="print" />{t.print}</Button
-          >
-        {/if}
-        {#if folded && token !== null && sender}
-          <!-- Up to 760 px a reader's rare actions share one «Ещё», as the owner's page
-               folds its own (DESIGN.md, "The Phone-First Rule"). -->
-          <span class="sharemore">
-            <MoreMenu {app} id="share-more" size="sm">
-              {#snippet children(close: () => void)}
-                <button
-                  type="button"
-                  role="menuitem"
-                  tabindex="-1"
-                  disabled={!n}
-                  onclick={() => {
-                    close();
-                    void copySel();
-                  }}><Icon name="copy" />{t.copyText}</button
-                >
-                <button
-                  type="button"
-                  role="menuitem"
-                  tabindex="-1"
-                  disabled={!n || sender.sending || sent}
-                  onclick={() => {
-                    close();
-                    void sender.send(token, lines, undefined, takenMeta);
-                  }}
-                  >{sent
-                    ? t.requestSentDone
-                    : sender.sending
-                      ? t.requestSending
-                      : t.requestSend}</button
-                >
-              {/snippet}
-            </MoreMenu>
-          </span>
-        {:else}
-          {#if !hb || app.band !== 'narrow'}
-            <Button size="sm" disabled={!n} onclick={() => void copySel()}
-              ><Icon name="copy" />{t.copyText}</Button
-            >
-          {/if}
-          {#if hb}
-            <HomebrewBulk {app} store={hb} {ids} copy={() => void copySel()} />
-          {/if}
-        {/if}
-        {#if !folded && token !== null && sender}
-          <span class="notify"
-            ><Button
-              size="sm"
-              disabled={!n || sender.sending || sent}
-              onclick={() => void sender.send(token, lines, undefined, takenMeta)}
-              >{sent
-                ? t.requestSentDone
-                : sender.sending
-                  ? t.requestSending
-                  : t.requestSend}</Button
-            ></span
-          >
-        {/if}
+    {#snippet main()}
+      {#if offer}{@render sendButton(true)}{:else}{@render add(true)}{/if}
+    {/snippet}
+    {#snippet more(close: () => void)}
+      {#if offer}
+        {@render item(close, 'plus', t.toList, !n || app.newListTarget === 'wait', pressAdd)}
       {/if}
+      {#if app.printTarget !== 'none'}
+        {@render item(close, 'print', t.print, printOff, pressPrint)}
+      {/if}
+      {@render item(close, 'copy', t.copyText, !n, () => void copySel())}
+      {@render own?.items(close)}
+      {#if token !== null && !offer}{@render item(close, null, sendText, sendOff, send)}{/if}
     {/snippet}
     {#snippet below()}
-      {#if n && sentLine && !asking && !printAsking}
+      {#if n && sentLine && !asking && !prompting}
         <p class="sentline">{sentLine(t, app.lang)}</p>
       {/if}
     {/snippet}
   </SelectionBar>
+{/snippet}
+
+{#if app.pageBar}
+  <!-- The owner's list page draws its own bar here, with its own ticks and actions. -->
+  {@render app.pageBar()}
+{:else if n || shared || app.selecting}
+  {#if hb}
+    <HomebrewBulk {app} store={hb} {ids}>
+      {#snippet children(buttons: Snippet, items: Snippet<[() => void]>)}
+        {@render bar({ buttons, items })}
+      {/snippet}
+    </HomebrewBulk>
+  {:else}
+    {@render bar()}
+  {/if}
 {/if}
 
+<!-- eslint-enable @typescript-eslint/no-confusing-void-expression -->
+
 <style>
-  .seltotal b {
-    font-weight: 650;
-  }
-
-  .seltotal .np {
-    color: var(--muted);
-  }
-
-  .notify {
-    display: flex;
-  }
-
   /* Information under the action row, not a warning (rule 19). */
   .sentline {
     margin: 0;
@@ -374,33 +369,6 @@
     height: 17px;
     margin: 0;
     cursor: pointer;
-  }
-
-  @media (max-width: 760px) and (min-height: 481px) {
-    .notify {
-      flex: 1 1 100%;
-    }
-  }
-
-  /* This box anchors the «Ещё» menu, as `HomebrewBulk`'s `.bulkmore` does. */
-  .sharemore {
-    position: relative;
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-  }
-
-  .sharemore :global(.morewrap) {
-    flex: 1;
-    min-width: 0;
-  }
-
-  /* The actions share one row: «В список» gives up the line it has elsewhere. */
-  @media (max-width: 760px) {
-    :global(.selbarwrap .selacts:has(.sharemore) .seldrop) {
-      flex: 1.5 1 0;
-      min-width: 0;
-    }
   }
 
   @media (max-width: 760px) {

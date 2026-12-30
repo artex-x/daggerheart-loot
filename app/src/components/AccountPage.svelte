@@ -332,7 +332,7 @@
                   {#each SECTIONS as s (s)}
                     <option value={optionOf(s)}>{sectionLabel(s, t)}</option>
                   {/each}
-                  <option value={HOMEBREW_HASH}>{t.myItems}</option>
+                  <option value={HOMEBREW_HASH}>{t.srcHomebrew}</option>
                 </select>
               </div>
               <div class="set">

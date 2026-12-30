@@ -93,6 +93,7 @@ daggerheart.com
 Условия использования
 Установить как приложение
 Факел Алистера
+Хоумбрю
 Цена: Заряжающий Колчан
 Цена: Мистический Плащ
 Цена: Наручники
@@ -139,6 +140,7 @@ EN
 Edit
 Handfuls and bags
 Hide from players (1)
+Homebrew
 In coins
 Install as an app
 List name

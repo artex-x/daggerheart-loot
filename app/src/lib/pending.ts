@@ -74,6 +74,27 @@ export function printAction({ entries, cut }: { entries: PrintSetEntry[]; cut: n
   return cut > 0 ? { do: 'print', entries, cut } : { do: 'print', entries };
 }
 
+/** Returns the action a signed-out press of «В список» leaves: the opener's `key`, the ids
+ *  and the taken counts that were narrowed. */
+export function addToListAction(
+  key: string,
+  ids: readonly string[],
+  picked: ReadonlyMap<string, number>
+): PendingAction {
+  const counts = Object.fromEntries(
+    ids.flatMap((id) => {
+      const n = picked.get(id);
+      return n === undefined ? [] : [[id, n]];
+    })
+  );
+  return {
+    do: 'addToList',
+    key,
+    ids: [...ids],
+    ...(Object.keys(counts).length ? { picked: counts } : {})
+  };
+}
+
 function readPrintAction(r: Record<string, unknown>): PendingAction | null {
   const { entries, cut } = r;
   if (!printEntriesValid(entries)) return null;

@@ -321,10 +321,10 @@ const FILL_ART = ['ci1.webp', 'ci2.webp', 'w1.webp'];
 
 /* Generated items «Предмет 001» ... after the seeded ones: when the user holds a source,
    every third in its first source with no section, every third in that source's first
-   section, the rest in «Хоумбрю». With `sections`, the first source gains «Раздел NN»
+   section, the rest with no source. With `sections`, the first source gains «Раздел NN»
    after its own, and the items of its first section take the first section and the new
    ones round robin. With `sources`, «Источник NN» are made after the user's own, and the
-   items that would go to «Хоумбрю» take them round robin. The texts hold no digit, so a
+   items that would have no source take them round robin. The texts hold no digit, so a
    digit query matches names only. */
 function fillHomebrew(
   h: HeldHomebrew,

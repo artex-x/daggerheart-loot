@@ -58,7 +58,6 @@ daggerheart.com
 На единицу меньше: Первоклассный Спальный Мешок
 Новый список
 Отмена
-Отправить запрос владельцу
 Палаш
 Первоклассный Спальный Мешок
 Печать
@@ -67,6 +66,7 @@ daggerheart.com
 Скипетр
 Скопировать текст
 Снять выделение
+Сообщить, что беру
 Сохранить в мои списки
 Списки
 Список второго ГМа
@@ -76,6 +76,7 @@ daggerheart.com
 Условия использования
 Установить как приложение
 Фильтры
+Хоумбрю
 Что изменится
 Что копировать
 
@@ -123,6 +124,7 @@ EN
 Ember Axe
 Filters
 Gambeson Armor
+Homebrew
 Install as an app
 Leviathan Harpoon
 Lists
@@ -143,11 +145,11 @@ Scepter
 Search
 Search by name or description...
 Select all
-Send a request to the owner
 Skip to content
 Stride Potion
 Tables
 Take: Premium Bedroll
+Tell the owner
 Terms of use
 Twilight Deck
 What changes

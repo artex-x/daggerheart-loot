@@ -21,15 +21,15 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     heading "Лавка кузнеца" [level=1]
     StaticText "10 позиций"
     StaticText " · Обновлено 3 дня назад"
-    ... StaticText x2 of 6 same-shape siblings elided
+    ... StaticText x3 of 7 same-shape siblings elided
     button "Заметка" [expanded=false]
+    button "Взять предметы"
     button "Сохранить в мои списки" [expanded=true]
     button "Войти" [focused=true]
     button "Отмена"
     status ""
     searchbox "Поиск по названию или описанию..."
     button "Фильтры" [expanded=false]
-    button "Выбрать"
     button "1 Первоклассный Спальный Мешок ×2 · 150 зол." [description=ПРЕДМЕТ]
     button "2 Палаш" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Физическое · Проворность · Вплотную · d8 физ · Одноручное]
     StaticText "ДЛЯ ИГРОКОВ"
@@ -71,8 +71,8 @@ EN
 RU
 daggerheart.com
 Бросок
+Взять предметы
 Войти
-Выбрать
 Заметка
 ИИ-ассистенты
 К содержимому
@@ -107,15 +107,15 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     heading "Лавка кузнеца" [level=1]
     StaticText "10 items"
     StaticText " · Updated 3 days ago"
-    ... StaticText x2 of 6 same-shape siblings elided
+    ... StaticText x3 of 7 same-shape siblings elided
     button "Note" [expanded=false]
+    button "Take items"
     button "Save to my lists" [expanded=true]
     button "Sign in" [focused=true]
     button "Cancel"
     status ""
     searchbox "Search by name or description..."
     button "Filters" [expanded=false]
-    button "Select"
     button "1 Premium Bedroll ×2 · 150 gp" [description=ITEM]
     button "2 Broadsword" [description=PRIMARY WEAPON Tier 1 · Physical · Agility · Melee · d8 phy · One-Handed]
     StaticText "FOR PLAYERS"
@@ -167,9 +167,9 @@ Roll
 Save to my lists
 Search
 Search by name or description...
-Select
 Sign in
 Skip to content
 Tables
+Take items
 Terms of use
 daggerheart.com

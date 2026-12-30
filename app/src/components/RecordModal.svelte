@@ -1,25 +1,28 @@
 <script lang="ts">
   /* A record over the page it was opened from: the same dossier the record page draws,
      actions and all, centered from 761 px and a bottom sheet with a sticky action dock up
-     to 760 px (DESIGN.md, "The Dossier Rule"). It is one element at every width, so a window
-     that crosses 760 px remounts nothing.
+     to 760 px and in a window of 480 px of height or less (DESIGN.md, "The Dossier Rule").
+     It is one element at every width, so a window that crosses 760 px remounts nothing.
 
      A modal is a state, not a URL, so no route-level check can see it:
      `tests/app/states.js` and `tests/app/golden.js` both visit it.
 
      A native <dialog> opened with showModal() gets the focus trap, the inert
      background and Escape from the browser. */
+  import type { Action } from 'svelte/action';
   import DialogClose from './DialogClose.svelte';
   import PickRow from './PickRow.svelte';
   import RecordCard from './RecordCard.svelte';
+  import StatusRegion from './StatusRegion.svelte';
   import Toast from './Toast.svelte';
+  import WalkNav from './WalkNav.svelte';
   import { watchBarHeight } from './barHeight.js';
-  import { isHomebrewRecord } from '../lib/homebrew.js';
   import { nameOf } from '../lib/i18n.js';
   import type { ShareBlock } from '../lib/share.js';
   import type { AppState } from '../state/app.svelte.js';
   import type { Record_ } from '../lib/types.js';
   import type { Index } from '../lib/data.js';
+  import type { Walk } from './walk.js';
 
   interface Props {
     app: AppState;
@@ -33,21 +36,29 @@
      *  a list's own row opens the same modal and the copy has to carry the
      *  entry's note the same way the row itself does. */
     extra?: readonly ShareBlock[] | undefined;
+    /** Previous and next over the page's rows, on a table and the search. */
+    walk?: Walk | undefined;
   }
 
   /* The index is a prop rather than read off `app`: a modal is only ever opened
      from a screen that already has one, so asking again would add a branch
      nothing can take. */
-  const { app, index, it, onclose, onopen, extra }: Props = $props();
+  const { app, index, it, onclose, onopen, extra, walk }: Props = $props();
 
   let dialog = $state<HTMLDialogElement | null>(null);
-  /* The own items as read, not `isForeignItem`: that answers false while they load, which
-     would draw the author's links on another account's item for that moment. */
-  const own = $derived(
-    isHomebrewRecord(it) &&
-      typeof it.hid === 'string' &&
-      !!app.homebrew?.items.some((r) => r.id === it.hid)
-  );
+
+  /* The dialog's own name is read at the opening; a later change of it is not (WCAG 4.1.3). */
+  let walked = $state(false);
+
+  /* Another record starts at its top. */
+  const fromTop: Action<HTMLElement, string> = (el) => ({
+    update: () => {
+      el.scrollTop = 0;
+      walked = true;
+    }
+  });
+
+  const close = (): void => dialog?.close();
 
   /* Opened as a modal rather than shown: that is what makes the rest of the
      page inert to a screen reader as well as to the mouse. The flag follows
@@ -60,16 +71,16 @@
     dialog.showModal();
     dialog.querySelector<HTMLElement>('.dlg-x')?.focus();
     app.dialogOpen = true;
-    const release = app.env.router.layer(() => dialog?.close());
+    const release = app.env.router.layer(close);
     return () => {
       app.dialogOpen = false;
       release();
     };
   });
 
-  /* Up to 760 px the toast floats over the action dock, not over its buttons (`Toast`). */
+  /* Over the sheet the toast floats over the action dock, not over its buttons (`Toast`). */
   const dock = (el: HTMLElement): (() => void) | undefined =>
-    watchBarHeight(el, '--dock-h', el.closest('dialog') ?? undefined);
+    watchBarHeight(el, '--dock-h', el.closest('dialog') as HTMLDialogElement);
 
   /* Every way this dialog closes - the close button, the backdrop, Escape -
      ends in the browser firing the dialog's own "close" event, so one handler
@@ -93,21 +104,16 @@
   data-record={it.id}
   onclose={handleClose}
   onclick={(e) => {
-    if (e.target === dialog) dialog?.close();
+    if (e.target === dialog) close();
   }}
 >
-  <div class="modal-card">
+  <div class="modal-card" class:walks={walk} use:fromTop={it.id}>
     <!-- close() rather than a method="dialog" form: it is the same thing to a
          browser, and it is one call rather than a submission nobody submits.
-         Escape reaches the same place, because the browser fires `close`. It stays the
-         dialog's first button: `Toast` returns the focus there. -->
+         Escape reaches the same place, because the browser fires `close`. -->
     <div class="modal-head">
-      <DialogClose
-        label={app.t.close}
-        onclick={() => {
-          dialog?.close();
-        }}
-      />
+      {#if walk}<WalkNav t={app.t} {walk} />{/if}
+      <DialogClose label={app.t.close} onclick={close} />
     </div>
 
     <RecordCard
@@ -121,16 +127,17 @@
       onartfail={(bad: string) => {
         app.markArtBroken(bad);
       }}
-      manage={own}
+      manage={app.isOwnItem(it)}
       {dock}
     >
       {#snippet pick()}
         <!-- The row toasts through `app.say`; the toast is drawn inside this dialog while
              it is open (Toast.svelte). -->
-        <PickRow {app} {it} {index} {extra} inModal />
+        {#key it.id}<PickRow {app} {it} {index} {extra} inModal />{/key}
       {/snippet}
     </RecordCard>
   </div>
+  {#if walk}<StatusRegion text={walked ? nameOf(it, app.lang) : ''} key={it.id} />{/if}
   <Toast {app} inDialog />
 </dialog>
 
@@ -198,6 +205,9 @@
     z-index: 3;
     display: flex;
     justify-content: flex-end;
+    /* The box has no height, so a centered control would stand half above the card. */
+    align-items: flex-start;
+    gap: 8px;
     height: 0;
     margin: -12px -12px 12px 0;
   }
@@ -206,19 +216,29 @@
     background: var(--surface);
   }
 
+  /* On the middle line of the taller «Закрыть». */
+  .modal-head :global(.walk) {
+    height: max(40px, var(--thumb));
+    align-items: center;
+  }
+
   .modal-card :global(.card-name) {
     padding-right: 112px;
   }
 
+  .modal-card.walks :global(.card-name) {
+    padding-right: calc(112px + 2 * (max(32px, var(--thumb)) + 8px));
+  }
+
   /* The bottom sheet; its dock is `RecordCard`'s. */
-  @media (max-width: 760px) {
+  @media (max-width: 760px), (max-height: 480px) {
     dialog[open] {
       padding: 0;
       align-items: flex-end;
     }
 
     .modal-card {
-      width: 100%;
+      width: min(var(--dossier-w), 100%);
       max-height: min(92dvh, 100%);
       padding: 0;
       /* A keyboard focus stops above the sticky dock (WCAG 2.4.11). */
@@ -230,13 +250,15 @@
 
     .modal-head {
       top: 0;
+      align-items: center;
       height: auto;
       margin: 0;
       padding: 8px 16px;
       background: var(--surface);
     }
 
-    .modal-card :global(.card-name) {
+    .modal-card :global(.card-name),
+    .modal-card.walks :global(.card-name) {
       padding-right: 0;
     }
 

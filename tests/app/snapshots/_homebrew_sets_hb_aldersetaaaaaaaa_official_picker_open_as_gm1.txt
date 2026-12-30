@@ -4,7 +4,7 @@
 # as: gm1
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew/sets/hb_aldersetaaaaaaaa?as=gm1]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew/sets/hb_aldersetaaaaaaaa?as=gm1]
   link "К содержимому" [url=/homebrew/sets/hb_aldersetaaaaaaaa?as=gm1#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -18,12 +18,10 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
-    heading "Мои предметы" [level=1]
-    navigation "Мои предметы"
+    heading "Хоумбрю" [level=1]
+    navigation "Хоумбрю"
       link "Предметы 4" [url=/homebrew]
         StaticText "Предметы"
         StaticText "4"
@@ -36,7 +34,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
       link "Карты правил 1" [url=/homebrew/rules]
         StaticText "Карты правил"
         StaticText "1"
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
     status ""
     button "Новый комплект"
@@ -47,7 +45,7 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     StaticText "0 предметов"
     StaticText " · Мастерская Ольхи"
     button "Изменить"
-    button "Удалить"
+    button "Ещё: Комплект Ольхи" [expanded=false haspopup=menu]
     StaticText "Два предмета комплекта: +1 к Уклонению."
     combobox "Добавить предмет" [value=меч expanded=true focused=true required=false autocomplete=list haspopup=listbox]
     listbox "Добавить предмет" [multiselectable=false required=false orientation=vertical]
@@ -71,6 +69,8 @@ daggerheart.com
 Аккаунт: gm1@example.test
 Бросок
 Добавить предмет
+Ещё
+Ещё: Комплект Ольхи
 ИИ-ассистенты
 Изменить
 Импорт из файла
@@ -81,20 +81,18 @@ daggerheart.com
 Комплекты 1
 Конфиденциальность
 ЛутDaggerheart
-Мои предметы
 Новый комплект
 Новый предмет
-Открывать при запуске
 Поиск
 Предметы 4
 Списки
 Таблицы
-Удалить
 Условия использования
 Установить как приложение
+Хоумбрю
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets/hb_aldersetaaaaaaaa?as=gm1]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew/sets/hb_aldersetaaaaaaaa?as=gm1]
   link "Skip to content" [url=/en/homebrew/sets/hb_aldersetaaaaaaaa?as=gm1#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -108,12 +106,10 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets/hb_al
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
-    heading "My items" [level=1]
-    navigation "My items"
+    heading "Homebrew" [level=1]
+    navigation "Homebrew"
       link "Items 4" [url=/en/homebrew]
         StaticText "Items"
         StaticText "4"
@@ -126,7 +122,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets/hb_al
       link "Rule cards 1" [url=/en/homebrew/rules]
         StaticText "Rule cards"
         StaticText "1"
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
     status ""
     button "New set"
@@ -137,7 +133,7 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew/sets/hb_al
     StaticText "0 items"
     StaticText " · Alder Workshop"
     button "Edit"
-    button "Delete"
+    button "More: Alder Set" [expanded=false haspopup=menu]
     StaticText "Two pieces of the set: +1 to Evasion."
     combobox "Add an item" [value=меч expanded=true focused=true required=false autocomplete=list haspopup=listbox]
     listbox "Add an item" [multiselectable=false required=false orientation=vertical]
@@ -159,18 +155,18 @@ API
 Account: gm1@example.test
 Add an item
 Alder Set
-Delete
 EN
 Edit
+Homebrew
 Import from file
 Install as an app
 Items 4
 Lists
 LootDaggerheart
-My items
+More
+More: Alder Set
 New item
 New set
-Open on start
 Privacy
 RU
 Roll

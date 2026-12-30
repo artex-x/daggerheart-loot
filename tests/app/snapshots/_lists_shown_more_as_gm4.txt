@@ -18,12 +18,10 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
     heading "Списки" [level=1]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     button "Новый список" [expanded=false]
     status ""
     status ""
@@ -40,12 +38,11 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
       StaticText "Сессия 21"
       StaticText "0 позиций · изменён только что"
       StaticText "Список пуст"
-    button "Ещё: Сессия 21" [expanded=false haspopup=menu]
+    ... button x27 of 31 same-shape siblings elided
     link "Сессия 20, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008028]
       StaticText "Сессия 20"
       StaticText "0 позиций · изменён только что"
       StaticText "Список пуст"
-    ... button x26 of 30 same-shape siblings elided
     link "Сессия 19, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008027]
       StaticText "Сессия 19"
       StaticText "0 позиций · изменён только что"
@@ -172,6 +169,7 @@ daggerheart.com
 Аккаунт: gm4@example.test
 Бросок
 Выбрать
+Ещё
 Ещё: Ёлочная ярмарка
 Ещё: Клад дракона
 Ещё: Кузнец
@@ -211,10 +209,8 @@ daggerheart.com
 Лавка в порту, 0 позиций, изменён только что
 Логово, 0 позиций, изменён только что
 ЛутDaggerheart
-Мои предметы
 Найти список
 Новый список
-Открывать при запуске
 Поиск
 Порт Ветров, 1 позиция, изменён только что
 Рынок, 0 позиций, изменён только что
@@ -244,6 +240,7 @@ daggerheart.com
 Трофеи, 0 позиций, изменён только что
 Условия использования
 Установить как приложение
+Хоумбрю
 Храм Солнца, 0 позиций, изменён только что
 
 ## en :: tree
@@ -261,12 +258,10 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm4]
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
     heading "Lists" [level=1]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     button "New list" [expanded=false]
     status ""
     status ""
@@ -283,12 +278,11 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm4]
       StaticText "Сессия 21"
       StaticText "0 items · edited just now"
       StaticText "The list is empty"
-    button "More: Сессия 21" [expanded=false haspopup=menu]
+    ... button x27 of 31 same-shape siblings elided
     link "Сессия 20, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008028]
       StaticText "Сессия 20"
       StaticText "0 items · edited just now"
       StaticText "The list is empty"
-    ... button x26 of 30 same-shape siblings elided
     link "Сессия 19, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008027]
       StaticText "Сессия 19"
       StaticText "0 items · edited just now"
@@ -412,10 +406,12 @@ API
 Account: gm4@example.test
 EN
 Find a list
+Homebrew
 Import from file
 Install as an app
 Lists
 LootDaggerheart
+More
 More: Ёлочная ярмарка
 More: Клад дракона
 More: Кузнец
@@ -446,9 +442,7 @@ More: Сессия 9
 More: Сундук мага
 More: Трофеи
 More: Храм Солнца
-My items
 New list
-Open on start
 Privacy
 RU
 Roll

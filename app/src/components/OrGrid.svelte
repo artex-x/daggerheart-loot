@@ -4,8 +4,9 @@
      A roll offers a choice rather than a result: the player takes one of them,
      so the cards are laid out as alternatives and not as a list. One card
      fills the row; two sit either side of the separator; four make a 2x2 of row faces with
-     a full-width separator between the rows. One or two name the `faces` container, so a
-     roll that sits on one line draws the tall face (DESIGN.md, "The Roll Page Rule").
+     a full-width separator between the rows. Two name the `faces` container, so a roll that
+     sits on one line draws the tall faces; one names `lone`, the row face with a large
+     picture (DESIGN.md, "The Roll Page Rule").
 
      The layout is computed into a flat list of cells rather than written out
      three times. That keeps the markup to one loop, and it makes the list
@@ -39,7 +40,7 @@
     const out: Cell[] = [];
     items.forEach((it, i) => {
       /* The third card starts a new row, so it gets the full-width rule above
-         it rather than a pill beside it. */
+         it rather than a word beside it. */
       if (i === 2) out.push({ kind: 'or-row' });
       else if (i > 0) out.push({ kind: 'or' });
       out.push({ kind: 'card', it });
@@ -49,7 +50,7 @@
 </script>
 
 {#if items.length}
-  <div class="orwrap" class:faces={items.length <= 2}>
+  <div class="orwrap" class:faces={items.length === 2} class:lone={items.length === 1}>
     <div class="orgrid" class:c2={items.length === 2} class:c4={items.length > 2}>
       {#each cells as cell, i (i)}
         {#if cell.kind === 'card'}
@@ -90,6 +91,10 @@
     container-name: faces;
   }
 
+  .orwrap.lone {
+    container-name: lone;
+  }
+
   .orgrid {
     display: grid;
     gap: 0;
@@ -125,10 +130,6 @@
     font: 700 var(--t-label)/1 var(--ui);
     letter-spacing: 0.18em;
     color: var(--muted);
-    border: 1px solid var(--line2);
-    border-radius: 999px;
-    padding: 8px 11px;
-    background: var(--bg2);
     white-space: nowrap;
   }
 
@@ -149,16 +150,15 @@
     margin: 0 14px;
   }
 
-  /* The rule between the two rows of row faces: 42 px rather than 62. */
   @container (min-width: 641px) {
     .ordiv.h {
-      padding: 6px 0;
+      padding: 10px 0;
     }
   }
 
   /* On a narrow pane the columns stack, so the separator becomes a rule across the width
-     rather than a pill between two columns. The pane's own width: between 761 and 999 px the
-     two-pane roll page leaves it 387-600 px, which a window rule cannot read. */
+     rather than a word between two columns. The pane's own width, which a window rule cannot
+     read beside the control pane. */
   @container (max-width: 640px) {
     .orgrid.c2,
     .orgrid.c4 {

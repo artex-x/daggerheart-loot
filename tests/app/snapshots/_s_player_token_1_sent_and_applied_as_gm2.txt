@@ -1,6 +1,6 @@
 # #/s/player-token-1 ~ sent and applied as gm2
 # route: #/s/player-token-1
-# why: ci1 and q23 sent by hand with «Отправить запрос владельцу» and applied in full by the owner: the toast «Владелец принял ваш запрос.» with «В список», the line «Владелец принял запрос.» under the actions
+# why: ci1 and q23 sent by hand with «Сообщить, что беру» and applied in full by the owner: the toast «Владелец принял ваш запрос.» with «В список», the line «Владелец принял запрос.» under the actions
 # as: gm2
 
 ## ru :: tree
@@ -18,41 +18,42 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Лавка кузнеца" [level=1]
     StaticText "8 позиций"
     StaticText " · Обновлено только что"
-    StaticText " · "
+    ... StaticText x2 of 6 same-shape siblings elided
     button "Заметка" [expanded=false]
     button "Сохранить в мои списки"
     status ""
     searchbox "Поиск по названию или описанию..."
     button "Фильтры" [expanded=false]
     checkbox "Палаш" [checked=false]
-    button "1 Палаш" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Физическое · Проворность · Вплотную · d8 физ · Одноручное]
+    button "1 Палаш" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Физическое · Проворность · Вплотную · d8 физ · Одноручное pressed=false]
     StaticText "ДЛЯ ИГРОКОВ"
     StaticText "Последний в наличии."
     checkbox "Стеганый Доспех" [checked=false]
-    button "2 Стеганый Доспех" [description=БРОНЯ Ранг 1 · Пороги 5/11 · Броня 3]
+    button "2 Стеганый Доспех" [description=БРОНЯ Ранг 1 · Пороги 5/11 · Броня 3 pressed=false]
     ... checkbox x4 of 8 same-shape siblings elided
-    button "3 Зелье Быстрого Шага ×5 · 20 зол." [description=РАСХОДНИК]
-    button "4 Колода Сумерек" [description=ПРЕДМЕТ АРТЕФАКТ VAULT OF AGES]
-    button "5 Гарпун Левиафана 99999 зол." [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ WONDROUS ENVIRONMENTS Ранг 2 · Физическое · Искусность · Далеко · d8+3 физ · Двуручное]
-    button "6 Колдующий Кинжал" [description=ОСНОВНОЕ ОРУЖИЕ HOPE & FEAR Ранг 1 · Магическое · Инстинкт · Средне · d6 маг · Одноручное]
+    button "3 Зелье Быстрого Шага ×5 · 20 зол." [description=РАСХОДНИК pressed=false]
+    button "4 Колода Сумерек" [description=ПРЕДМЕТ АРТЕФАКТ VAULT OF AGES pressed=false]
+    button "5 Гарпун Левиафана 99999 зол." [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ WONDROUS ENVIRONMENTS Ранг 2 · Физическое · Искусность · Далеко · d8+3 физ · Двуручное pressed=false]
+    button "6 Колдующий Кинжал" [description=ОСНОВНОЕ ОРУЖИЕ HOPE & FEAR Ранг 1 · Магическое · Инстинкт · Средне · d6 маг · Одноручное pressed=false]
     checkbox "Брошюра по Истории Искусства" [checked=false]
-    button "7 Брошюра по Истории Искусства" [description=ПРЕДМЕТ DREAD GM TOOLBOX]
+    button "7 Брошюра по Истории Искусства" [description=ПРЕДМЕТ DREAD GM TOOLBOX pressed=false]
     checkbox "Топор Тлеющих Углей" [checked=false]
-    button "8 Топор Тлеющих Углей 800 зол." [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ МАСТЕРСКАЯ ОЛЬХИ (HB) Ранг 2 · Магическое · Характеристика Заклинателя · Вплотную · d10+2 маг · Двуручное]
+    button "8 Топор Тлеющих Углей 800 зол." [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ МАСТЕРСКАЯ ОЛЬХИ (HB) Ранг 2 · Магическое · Характеристика Заклинателя · Вплотную · d10+2 маг · Двуручное pressed=false]
     status ""
       StaticText "Список обновлён"
   region "Выбранные записи"
     checkbox "Выбрать все" [focused=true checked=false]
     generic ""
       StaticText "Выбрано 0 позиций"
+    button "Сообщить, что беру" [disabled=true]
     button "В список" [disabled=true haspopup=dialog]
     button "Печать" [description=Собрать карточки для печати: девять на лист A4 disabled=true]
     button "Скопировать текст" [disabled=true]
-    button "Отправить запрос владельцу" [disabled=true]
     button "Снять выделение"
   contentinfo ""
     navigation "Страницы сайта"
@@ -93,13 +94,13 @@ daggerheart.com
 Колода Сумерек
 Конфиденциальность
 ЛутDaggerheart
-Отправить запрос владельцу
 Палаш
 Печать
 Поиск
 Поиск по названию или описанию...
 Скопировать текст
 Снять выделение
+Сообщить, что беру
 Сохранить в мои списки
 Списки
 Стеганый Доспех
@@ -108,6 +109,7 @@ daggerheart.com
 Условия использования
 Установить как приложение
 Фильтры
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/player-token-1?as=gm2&v=<v>]
@@ -124,41 +126,42 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Лавка кузнеца" [level=1]
     StaticText "8 items"
     StaticText " · Updated just now"
-    StaticText " · "
+    ... StaticText x2 of 6 same-shape siblings elided
     button "Note" [expanded=false]
     button "Save to my lists"
     status ""
     searchbox "Search by name or description..."
     button "Filters" [expanded=false]
     checkbox "Broadsword" [checked=false]
-    button "1 Broadsword" [description=PRIMARY WEAPON Tier 1 · Physical · Agility · Melee · d8 phy · One-Handed]
+    button "1 Broadsword" [description=PRIMARY WEAPON Tier 1 · Physical · Agility · Melee · d8 phy · One-Handed pressed=false]
     StaticText "FOR PLAYERS"
     StaticText "Последний в наличии."
     checkbox "Gambeson Armor" [checked=false]
-    button "2 Gambeson Armor" [description=ARMOR Tier 1 · Thresholds 5/11 · Armor 3]
+    button "2 Gambeson Armor" [description=ARMOR Tier 1 · Thresholds 5/11 · Armor 3 pressed=false]
     ... checkbox x4 of 8 same-shape siblings elided
-    button "3 Stride Potion ×5 · 20 gp" [description=CONSUMABLE]
-    button "4 Twilight Deck" [description=ITEM ARTIFACT VAULT OF AGES]
-    button "5 Leviathan Harpoon 99999 gp" [description=PRIMARY WEAPON UNIQUE WONDROUS ENVIRONMENTS Tier 2 · Physical · Finesse · Far · d8+3 phy · Two-Handed]
-    button "6 Casting Dagger" [description=PRIMARY WEAPON HOPE & FEAR Tier 1 · Magic · Instinct · Close · d6 mag · One-Handed]
+    button "3 Stride Potion ×5 · 20 gp" [description=CONSUMABLE pressed=false]
+    button "4 Twilight Deck" [description=ITEM ARTIFACT VAULT OF AGES pressed=false]
+    button "5 Leviathan Harpoon 99999 gp" [description=PRIMARY WEAPON UNIQUE WONDROUS ENVIRONMENTS Tier 2 · Physical · Finesse · Far · d8+3 phy · Two-Handed pressed=false]
+    button "6 Casting Dagger" [description=PRIMARY WEAPON HOPE & FEAR Tier 1 · Magic · Instinct · Close · d6 mag · One-Handed pressed=false]
     checkbox "Art History Booklet" [checked=false]
-    button "7 Art History Booklet" [description=ITEM DREAD GM TOOLBOX]
+    button "7 Art History Booklet" [description=ITEM DREAD GM TOOLBOX pressed=false]
     checkbox "Ember Axe" [checked=false]
-    button "8 Ember Axe 800 gp" [description=PRIMARY WEAPON UNIQUE ALDER WORKSHOP (HB) Tier 2 · Magic · Spellcast · Melee · d10+2 mag · Two-Handed]
+    button "8 Ember Axe 800 gp" [description=PRIMARY WEAPON UNIQUE ALDER WORKSHOP (HB) Tier 2 · Magic · Spellcast · Melee · d10+2 mag · Two-Handed pressed=false]
     status ""
       StaticText "The list was updated"
   region "Selected records"
     checkbox "Select all" [focused=true checked=false]
     generic ""
       StaticText "Selected 0 items"
+    button "Tell the owner" [disabled=true]
     button "Add to list" [disabled=true haspopup=dialog]
     button "Print" [description=Lay these out for printing: nine to an A4 sheet disabled=true]
     button "Copy text" [disabled=true]
-    button "Send a request to the owner" [disabled=true]
     button "Clear selection"
   contentinfo ""
     navigation "Site pages"
@@ -194,6 +197,7 @@ EN
 Ember Axe
 Filters
 Gambeson Armor
+Homebrew
 Install as an app
 Leviathan Harpoon
 Lists
@@ -207,10 +211,10 @@ Save to my lists
 Search
 Search by name or description...
 Select all
-Send a request to the owner
 Skip to content
 Stride Potion
 Tables
+Tell the owner
 Terms of use
 Twilight Deck
 daggerheart.com

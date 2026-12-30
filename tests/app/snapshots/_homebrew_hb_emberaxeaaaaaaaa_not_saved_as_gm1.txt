@@ -18,8 +18,9 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
-    link "Мои предметы" [url=/homebrew]
+    link "Хоумбрю" [url=/homebrew]
     heading "Топор Тлеющих Углей" [level=1]
     StaticText "Хоумбрю · Мастерская Ольхи · Холодное оружие · Ранг 2"
     form ""
@@ -95,11 +96,10 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
       region "Где лежит"
         heading "Где лежит" [level=2]
         StaticText "Источник"
-        combobox "Источник" [value=Мастерская Ольхи description=Без источника предмет лежит в «Хоумбрю». expanded=false haspopup=menu]
-          option "Хоумбрю" [selected=false]
+        combobox "Источник" [value=Мастерская Ольхи expanded=false haspopup=menu]
+          option "Без источника" [selected=false]
           option "Мастерская Ольхи" [selected=true]
           option "+ Новый источник..." [selected=false]
-        StaticText "Без источника предмет лежит в «Хоумбрю»."
         StaticText "Раздел"
         StaticText "необязательно"
         combobox "Раздел" [value=Холодное оружие expanded=false haspopup=menu]
@@ -122,7 +122,7 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
       heading "Топор Тлеющих Углей" [level=2]
       StaticText "Лезвие тлеет и не гаснет под дождём."
       StaticText "Сохранено"
-      button "В список" [expanded=false]
+      button "В список , уже в списке" [expanded=false]
       button "Скопировать ссылку" [description=Сохранено]
       button "Поделиться"
   contentinfo ""
@@ -145,12 +145,13 @@ EN
 RU
 daggerheart.com
 Аккаунт: gm1@example.test
+Без источникаМастерская Ольхи+ Новый источник...
 Без разделаПистолиХолодное оружие+ Новый раздел...
 Близко
 Броня
 Бросок
 В линии
-В список
+В список, уже в списке
 Влияние
 Вплотную
 Вторичное оружие
@@ -172,7 +173,6 @@ daggerheart.com
 Любая
 Магический
 Магическое
-Мои предметы
 На печати
 На экране
 НетПылающие близнецыУбранство СвятогоКомплект Ольхи (HB)+ Новый ... [namelen=75 namehash=aca7e35f]
@@ -208,7 +208,7 @@ daggerheart.com
 Физический
 Физическое
 Характеристика Заклинателя
-ХоумбрюМастерская Ольхи+ Новый источник...
+Хоумбрю
 
 ## en :: tree
 RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_emberaxeaaaaaaaa?as=gm1]
@@ -225,8 +225,9 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
-    link "My items" [url=/en/homebrew]
+    link "Homebrew" [url=/en/homebrew]
     heading "Ember Axe" [level=1]
     StaticText "Homebrew · Alder Workshop · Blades · Tier 2"
     form ""
@@ -302,11 +303,10 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
       region "Where it goes"
         heading "Where it goes" [level=2]
         StaticText "Source"
-        combobox "Source" [value=Alder Workshop description=With no source the item goes to Homebrew. expanded=false haspopup=menu]
-          option "Homebrew" [selected=false]
+        combobox "Source" [value=Alder Workshop expanded=false haspopup=menu]
+          option "No source" [selected=false]
           option "Alder Workshop" [selected=true]
           option "+ New source..." [selected=false]
-        StaticText "With no source the item goes to Homebrew."
         StaticText "Section"
         StaticText "optional"
         combobox "Section" [value=Blades expanded=false haspopup=menu]
@@ -329,7 +329,7 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
       heading "Топор Тлеющих Углей" [level=2]
       StaticText "Лезвие тлеет и не гаснет под дождём."
       StaticText "Saved"
-      button "Add to list" [expanded=false]
+      button "Add to list , already in a list" [expanded=false]
       button "Copy link" [description=Saved]
       button "Share"
   contentinfo ""
@@ -350,7 +350,7 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
 AI assistants
 API
 Account: gm1@example.test
-Add to list
+Add to list, already in a list
 Agility
 Any
 Armor
@@ -366,7 +366,7 @@ EN
 Equipment
 Far
 Finesse
-HomebrewAlder Workshop+ New source...
+Homebrew
 In a line
 In print
 Install as an app
@@ -379,10 +379,10 @@ LootDaggerheart
 Made from
 Magic
 Melee
-My items
 New line
 New rule card
 No sectionPistolsBlades+ New section...
+No sourceAlder Workshop+ New source...
 NoneBlazing TwinsSaint's EnsembleAlder Set (HB)+ New set...
 Numbered list
 On screen

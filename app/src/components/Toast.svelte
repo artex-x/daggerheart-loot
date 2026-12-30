@@ -99,7 +99,7 @@
       });
     } else if (inside) {
       const home = inDialog
-        ? box.closest('dialog')?.querySelector<HTMLElement>('button')
+        ? box.closest('dialog')?.querySelector<HTMLElement>('.dlg-x')
         : document.getElementById('main');
       const to = back?.isConnected ? back : home;
       back = null;
@@ -293,10 +293,10 @@
     );
   }
 
-  /* Up to 760 px a dialog's copy floats above the record dialog's dock or a sheet's foot,
-     which sit at the window's bottom (`--dock-h` on the dialog). From 761 px the modal is
-     centered and the copy keeps its place. */
-  @media (max-width: 760px) {
+  /* Up to 760 px and in a short window a dialog's copy floats above the record dialog's dock
+     or a sheet's foot, which sit at the window's bottom (`--dock-h` on the dialog). Else the
+     modal is centered and the copy keeps its place. */
+  @media (max-width: 760px), (max-height: 480px) {
     .toast:not(.page) {
       bottom: max(calc(26px + var(--dock-h, 0px)), var(--overlay-clear, 0px));
     }

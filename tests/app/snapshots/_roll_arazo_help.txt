@@ -24,17 +24,17 @@ RootWebArea "Arazo's Artifacts - Генератор лута Daggerheart" [url=/
       link "Альтернативные таблицы" [url=/roll/alt]
       link "Вся база" [url=/roll/catalog]
       button "Arazo's Artifacts" [haspopup=dialog]
-    button "Открывать при запуске" [pressed=false]
     button "Об этой книге" [expanded=true]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Бросок выбирает из 27 позиций - 10 предметов и 17 единиц снаряже..." [namelen=179 namehash=58da23ad]
     StaticText "Своей таблицы броска у книги нет, вместо неё - «Предназначение»:..." [namelen=391 namehash=dc1447ed]
-    ... StaticText x17 of 21 same-shape siblings elided
+    ... StaticText x16 of 20 same-shape siblings elided
     link "The Guide to Arazo's Artifacts" [url=https://www.drivethrurpg.com/en/product/581640/the-guide-to-arazo-s-artifacts]
     button "Бросить 1-27"
     button "На единицу меньше" [disabled=true]
     textbox "Результат броска" [value=1 multiline=false readonly=false required=false]
     button "На единицу больше"
-    heading "Бросок 1" [level=2]
+    heading "Строка 1" [level=2]
     status ""
       StaticText "Нестареющее Око Зверя"
     button "Открыть карточку: Нестареющее Око Зверя"
@@ -68,6 +68,7 @@ daggerheart.com
 В список: Нестареющее Око Зверя
 Войти
 Вся база
+Ещё
 Ещё: Нестареющее Око Зверя
 ИИ-ассистенты
 К содержимому
@@ -77,7 +78,6 @@ daggerheart.com
 На единицу меньше
 Нестареющее Око Зверя
 Обычные правила
-Открывать при запуске
 Открыть карточку: Нестареющее Око Зверя
 Поделиться: Нестареющее Око Зверя
 Поиск
@@ -109,17 +109,17 @@ RootWebArea "Arazo's Artifacts - Daggerheart Loot Generator" [url=/en/roll/arazo
       link "Alternate tables" [url=/en/roll/alt]
       link "Whole catalog" [url=/en/roll/catalog]
       button "Arazo's Artifacts" [haspopup=dialog]
-    button "Open on start" [pressed=false]
     button "About this book" [expanded=true]
+    button "More" [expanded=false haspopup=menu]
     StaticText "A roll picks from 27 entries - 10 items and 17 pieces of equipme..." [namelen=178 namehash=7fc83d9d]
     StaticText "The book has no roll table; it offers Destiny instead: at sessio..." [namelen=397 namehash=95d13785]
-    ... StaticText x17 of 21 same-shape siblings elided
+    ... StaticText x16 of 20 same-shape siblings elided
     link "The Guide to Arazo's Artifacts" [url=https://www.drivethrurpg.com/en/product/581640/the-guide-to-arazo-s-artifacts]
     button "Roll 1-27"
     button "One lower" [disabled=true]
     textbox "Roll result" [value=1 multiline=false readonly=false required=false]
     button "One higher"
-    heading "Roll 1" [level=2]
+    heading "Row 1" [level=2]
     status ""
       StaticText "The Ageless Eye of the Beast"
     button "Open card: The Ageless Eye of the Beast"
@@ -150,11 +150,11 @@ EN
 Install as an app
 Lists
 LootDaggerheart
+More
 More: The Ageless Eye of the Beast
 One higher
 One lower
 Open card: The Ageless Eye of the Beast
-Open on start
 Privacy
 RU
 Roll

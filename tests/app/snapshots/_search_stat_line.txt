@@ -20,7 +20,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
       link "Списки" [url=/lists]
   main ""
     heading "Поиск" [level=1]
-    button "Открывать при запуске" [pressed=false]
+    button "Ещё" [expanded=false haspopup=menu]
     StaticText "Поиск сразу по 1748 позициям - добыча, расходники и снаряжение."
     status ""
     searchbox "Поиск по названию или описанию..." [value="двуручное" focused=true]
@@ -70,6 +70,7 @@ daggerheart.com
 Длинный МечОсновное оружиеРанг 1 · Физическое · Проворность · Вп... [namelen=94 namehash=7414ec2f]
 Древний ЛукОсновное оружиеУникальноеРанг 2 · Магическое · Инстин... [namelen=205 namehash=d77a5c82]
 ДробовикОсновное оружиеКолоссы СухоземьяРанг 1 · Физическое · Си... [namelen=204 namehash=c254b327]
+Ещё
 Заколдованные БраслетыОсновное оружиеУникальноеHope & FearРанг 2... [namelen=121 namehash=a15aeb5b]
 Заточенные ГраблиОсновное оружиеУникальноеПир зверейРанг 1 · Физ... [namelen=119 namehash=83b563e3]
 Зачарованная ЛютняОсновное оружиеУникальноеHope & FearРанг 2 · М... [namelen=189 namehash=f6a79ef2]
@@ -146,7 +147,6 @@ daggerheart.com
 МушкетонОсновное оружиеУникальноеРанг 2 · Физическое · Искусност... [namelen=274 namehash=a2e63528]
 Мясницкий ТопорОсновное оружиеУникальноеПир зверейРанг 1 · Физич... [namelen=134 namehash=30faa1f8]
 Обоюдоострый МечОсновное оружиеУникальноеРанг 4 · Физическое · П... [namelen=231 namehash=bfc2c94b]
-Открывать при запуске
 Перчатки СлиянияОсновное оружиеУникальноеРанг 4 · Магическое · З... [namelen=171 namehash=c00b8ec0]
 Поглощающие РукавицыОсновное оружиеУникальноеРанг 4 · Магическое... [namelen=197 namehash=97b2e5e9]
 Позолоченный ЛукОсновное оружиеУникальноеРанг 3 · Магическое · И... [namelen=194 namehash=2ff4c3f2]
@@ -371,7 +371,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
       link "Lists" [url=/en/lists]
   main ""
     heading "Search" [level=1]
-    button "Open on start" [pressed=false]
+    button "More" [expanded=false haspopup=menu]
     StaticText "Search all 1748 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=fba86e9c]
     status ""
     searchbox "Search by name or description..." [value="двуручное" focused=true]
@@ -404,7 +404,7 @@ Install as an app
 Items
 Lists
 LootDaggerheart
-Open on start
+More
 Privacy
 RU
 Roll

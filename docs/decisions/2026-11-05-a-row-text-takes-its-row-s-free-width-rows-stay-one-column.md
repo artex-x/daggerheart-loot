@@ -1,5 +1,6 @@
 # 2026-11-05 - A row's text takes its row's free width; rows stay one column
 
+- Amended by "From 1440 px a table shows the record in a pane beside its rows" (2026-12-30): from 1440 px the pane stands beside that column.
 - Task: `57` (the owner, 2026-11-05, chat: one column, no text cap; the 3-line clamp from 1000px is the owner's fallback, taken on the measured trigger).
 - Decision: `RowMain`'s text has no `max-width`; the description clamps 3 lines up to 600px and from 1000px, 2 lines between, with a 1.55 line height from 1000px; rows stay one column at every width. DESIGN.md "Components", "The Row Text Rule"; FEATURES.md "Tables and search".
 - Evidence: the share of described RU rows that clamp at 1180 / 1440 / 1920px, under the old 70ch cap, then with no cap and 2 lines, then with no cap and 3 lines from 1000px: `/search` «меч» 57.3 -> 28.2 / 22.1 / 21.4 -> 12.2 / 9.9 / 9.2; `/tables/eq_weapon` 35.5 -> 18.6 / 10.4 / 9.9 -> 6.5 / 5.1 / 4.8; a 292-row catalogue sample 32.2 -> 4.8 / 3.1 / 3.1 -> 2.1 / 1.4 / 1.4. Vault of Ages clamps by content (rules text of 300-800 characters). The owner's trigger was more than 15% of RU rows clamping with no cap.

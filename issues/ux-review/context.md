@@ -70,6 +70,30 @@ State whether the project's usability standards must be raised.
   no source) is renamed «Без источника» / "No source"; check the stored name,
   import and export before the change. Mock: the first figure of
   `mocks/own-items-options.html`.
+- Owner, 2026-12-30: "You may push to main and release without asking, after the review and a
+  green CI run. Contact me only for a serious blocker." Do not ask about Q1-Q20 again.
+- Owner, 2026-12-30: B3 keeps the 8px Gap Rule (`DESIGN.md`): no two controls closer than 8 px on
+  touch. The second review uses headless browsers (the owner keeps Brave closed).
+- Owner, 2026-12-30: the phone test section of the request held only its template text, so there
+  is no phone finding to place.
+- Owner, 2026-12-30: "I am AFK, proceed with b3 delivery and additional round of review using
+  browser on all resolutions as described in the plan, stop only if real blocker appears". Take
+  the recommended option at each choice and log it in chat. This covers the push to `main`, the
+  release and the closeout.
+- Owner, 2026-12-30, later: "no need to wait for additional review for b3 delivery". B3 lands on
+  `main` after its batch review and a green CI run. The two-agent review runs after that release;
+  its fixes ship as a follow-up release, then the closeout. This replaces the order of 2026-12-24.
+- Owner, 2026-12-30: "Add the third". The second review has three agents, headless: (1) all sizes,
+  each of the 23 findings closed; (2) flows, signed out and in; (3) empty, loading, error and offline
+  states, long content, keyboard and accessibility, the 8px gap on touch sizes, RU/EN parity, the
+  Bog Witch source and the Homebrew job.
+- `origin/main` 161a8947 (the Bog Witch source, `bw`, a new roll page, table and goldens) is merged
+  into the branch (2026-12-30).
+- B3 refresh, 2026-12-30, defaults taken for the absent owner (homes: the B3 decision files, `plan.md`,
+  "B3" step 21): the default source has no stored name, so «Без источника» is a change of screen words;
+  «Хоумбрю» stays the mark of an own record on shared lists, badges and paper; the configured bundle
+  ceiling rises from 370 to 390 kB; the record dock holds in each window of 480 px of height or less;
+  the request button is "Tell the owner" in English; a press on a row ticks it on the shared page only.
 - The mocks directory is untracked scratch: never `git add` it.
 - Task id `ux-review` (chosen by the orchestrator).
 

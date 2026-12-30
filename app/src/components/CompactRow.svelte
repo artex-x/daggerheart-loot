@@ -1,9 +1,10 @@
 <script lang="ts">
   /* A list's compact row up to 760 px (docs/specs/FEATURES.md, "Lists"; DESIGN.md, "Compact
      row"): the picture with the true position on a plate, the name on up to two lines, the
-     meta line and, while folded, one clamped line, all one button that unfolds the full row. The quantity
-     is a target of its own beside the button, never inside it: the caller's `field`, or the
-     text `qtyText`. `ListPage` and `SharedListPage` draw it. */
+     meta line and, while folded, one clamped line (two for the stats of
+     equipment), all one button that unfolds the full row. The quantity is a target of its own
+     beside the button, never inside it: the caller's `field`, or the text `qtyText`.
+     `ListPage` and `SharedListPage` draw it. */
   import type { Snippet } from 'svelte';
   import ArtWell from './ArtWell.svelte';
   import Badge from './Badge.svelte';
@@ -26,6 +27,9 @@
     artBroken: (id: string) => boolean;
     onartfail: (id: string) => void;
     open: boolean;
+    /** The press ticks the row in place of the unfold (the shared page's request): whether it
+     *  is ticked. No chevron, and an open row stays open. */
+    picked?: boolean | undefined;
     ontoggle: () => void;
     /** The entry's price as text; the meta line names the source without one. */
     price?: string | undefined;
@@ -49,6 +53,7 @@
     artBroken,
     onartfail,
     open,
+    picked,
     ontoggle,
     price,
     note = false,
@@ -66,12 +71,13 @@
   const noted = $derived(noteLine && !open ? markupText(noteLine) : '');
 </script>
 
-<div class="crow" class:open class:ro={!field}>
+<div class="crow" class:open class:ro={!field} class:tick={picked !== undefined}>
   <button
     type="button"
     class="cbody"
-    aria-expanded={open}
-    aria-controls={open ? `crow-${id}` : undefined}
+    aria-pressed={picked}
+    aria-expanded={picked === undefined ? open : undefined}
+    aria-controls={open && picked === undefined ? `crow-${id}` : undefined}
     onclick={ontoggle}
   >
     <span class="cart" class:gm={gmOnly}
@@ -100,8 +106,8 @@
           >{/if}</span
       ></span
     >
-    <span class="cchev"><Icon name="chevron" /></span>
-    {#if line && !open}<span class="cfx">{line}</span>{/if}
+    {#if picked === undefined}<span class="cchev"><Icon name="chevron" /></span>{/if}
+    {#if line && !open}<span class="cfx" class:two={!!it?.eq}>{line}</span>{/if}
     <!-- Hidden from the name: the mark above already says «Заметка». -->
     {#if noted}<span class="cnline" aria-hidden="true"
         ><Icon name="eye" /><span><b>{t.notePub}:</b> {noted}</span></span
@@ -161,6 +167,10 @@
     grid-template-columns: 44px minmax(0, 1fr) 20px 34px;
   }
 
+  .crow.tick .cbody {
+    grid-template-columns: 44px minmax(0, 1fr) 34px;
+  }
+
   .cart {
     position: relative;
     display: block;
@@ -201,8 +211,9 @@
     -webkit-line-clamp: 2;
     line-clamp: 2;
     overflow: hidden;
+    font-family: var(--display);
     font-size: var(--t-control);
-    font-weight: 600;
+    font-weight: var(--display-weight);
     line-height: 1.33;
     overflow-wrap: anywhere;
   }
@@ -281,6 +292,15 @@
     color: var(--muted);
   }
 
+  /* A stat line of equipment takes two lines, so no value is cut. */
+  .cfx.two {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+  }
+
   .cnline {
     display: flex;
     align-items: center;
@@ -354,34 +374,10 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* No fill: a background would cover the list's inset drop mark. */
   .cfull {
     grid-row: 2;
     grid-column: 1;
     min-width: 0;
     padding: 0 8px 10px 60px;
-  }
-
-  /* The flat list: one divider per row, no box (DESIGN.md, "Compact row"). A GM-only entry
-     keeps its box on the darker ground; a ticked row keeps its lit ground. */
-  :global(.rows:has(> .row > .crow)) {
-    gap: 0;
-    border-top: 1px solid var(--line2);
-  }
-
-  :global(.rows > .row:has(> .crow)) {
-    border-width: 0 0 1px;
-    border-radius: 0;
-  }
-
-  :global(.rows > .row:has(> .crow):not(.sel, .gm-only)) {
-    background: none;
-  }
-
-  :global(.rows > .row.gm-only:has(> .crow)) {
-    border-width: 1px;
-    border-radius: 8px;
-    margin: 2px 0;
-    padding-inline: 6px;
   }
 </style>

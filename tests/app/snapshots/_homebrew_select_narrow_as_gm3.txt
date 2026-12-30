@@ -1,10 +1,10 @@
 # #/homebrew ~ select narrow as gm3
 # route: #/homebrew
-# why: the bar up to 760 px: «В список», «Печать», «Ещё» and «Снять выделение», no strip
+# why: the bar up to 760 px: the count, «В список» and «Ещё» on one row; «Все» above the rows
 # as: gm3
 
 ## ru :: tree
-RootWebArea "Мои предметы - Генератор лута Daggerheart" [url=/homebrew?as=gm3]
+RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/homebrew?as=gm3]
   link "К содержимому" [url=/homebrew?as=gm3#main]
   banner ""
     link "Лут DAGGERHEART" [url=/roll/std]
@@ -14,19 +14,17 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     button "EN" [pressed=false]
     button "Аккаунт: gm3@example.test" [expanded=false haspopup=menu]
   main ""
-    navigation "Списки"
-      link "Списки" [url=/lists]
-      link "Мои предметы" [url=/homebrew]
-    heading "Мои предметы" [level=1]
+    heading "Хоумбрю" [level=1]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
-    navigation "Мои предметы"
-      button "Мои предметы: Предметы" [haspopup=dialog]
+    navigation "Хоумбрю"
+      button "Хоумбрю: Предметы" [haspopup=dialog]
     link "Новый предмет" [url=/homebrew/new]
     button "Ещё" [expanded=false haspopup=menu]
     status ""
     searchbox "Найти предмет"
     button "Фильтры" [expanded=false]
-    heading "Хоумбрю 39" [level=2]
+    checkbox "Выбрать все" [focused=true checked=mixed]
+    heading "Без источника 39" [level=2]
     checkbox "Мешок спокойных снов" [checked=true]
     button "Мешок спокойных снов ПРЕДМЕТ Спальный мешок для долгой дороги."
     checkbox "Подушка из мха" [checked=true]
@@ -40,14 +38,11 @@ RootWebArea "Мои предметы - Генератор лута Daggerheart" 
     checkbox "Учебный палаш 9" [checked=false]
     button "Учебный палаш 9 ОСНОВНОЕ ОРУЖИЕ Ранг 3 · Физическое · Проворност..." [namelen=132 namehash=a6b2658d]
   region "Выбранные записи"
-    checkbox "Выбрать все" [focused=true checked=mixed]
     generic ""
       StaticText "Выбрано: 2"
     button "В список" [expanded=false]
-    button "Печать" [description=Собрать карточки для печати: девять на лист A4]
-    status ""
     button "Ещё" [expanded=false haspopup=menu]
-    button "Снять выделение"
+  status ""
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -73,11 +68,8 @@ daggerheart.com
 ЛутDaggerheart
 Мешок спокойных снов
 Мешок спокойных сновПредметСпальный мешок для долгой дороги.
-Мои предметы
-Мои предметы: Предметы
 Найти предмет
 Новый предмет
-Печать
 Подушка из мха
 Подушка из мхаПредметСвёрнутая постель для ночёвки в пути.
 Походный плед
@@ -96,7 +88,6 @@ daggerheart.com
 Скатка следопытаПредметСвёрнутая постель для ночёвки в пути.
 Скатка стража
 Скатка стражаПредметСвёрнутая постель для ночёвки в пути.
-Снять выделение
 Спальный мешок дозорного
 Спальный мешок дозорногоПредметСпальный мешок для долгой дороги.
 Спальный мешок долгой дороги через перевал, болота, пустоши и ст... [namelen=120 namehash=084a20d9]
@@ -123,7 +114,6 @@ daggerheart.com
 Спальный мешок тишиныПредметСпальный мешок для долгой дороги.
 Спальный мешок у костра
 Спальный мешок у костраПредметСпальный мешок для долгой дороги.
-Списки
 Тёплый спальный мешок
 Тёплый спальный мешокПредметСпальный мешок для долгой дороги.
 Условия использования
@@ -159,9 +149,10 @@ daggerheart.com
 Учебный палаш 9
 Учебный палаш 9Основное оружиеРанг 3 · Физическое · Проворность ... [namelen=129 namehash=c10ea06a]
 Фильтры
+Хоумбрю: Предметы
 
 ## en :: tree
-RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
+RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
   link "Skip to content" [url=/en/homebrew?as=gm3#main]
   banner ""
     link "Loot DAGGERHEART" [url=/en/roll/std]
@@ -171,19 +162,17 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
     button "EN" [pressed=true]
     button "Account: gm3@example.test" [expanded=false haspopup=menu]
   main ""
-    navigation "Lists"
-      link "Lists" [url=/en/lists]
-      link "My items" [url=/en/homebrew]
-    heading "My items" [level=1]
+    heading "Homebrew" [level=1]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
-    navigation "My items"
-      button "My items: Items" [haspopup=dialog]
+    navigation "Homebrew"
+      button "Homebrew: Items" [haspopup=dialog]
     link "New item" [url=/en/homebrew/new]
     button "More" [expanded=false haspopup=menu]
     status ""
     searchbox "Find an item"
     button "Filters" [expanded=false]
-    heading "Homebrew 39" [level=2]
+    checkbox "Select all" [focused=true checked=mixed]
+    heading "No source 39" [level=2]
     checkbox "Ash Bedroll" [checked=false]
     button "Ash Bedroll ITEM A bedroll for a long road."
     checkbox "Bedroll of Silence" [checked=false]
@@ -197,14 +186,11 @@ RootWebArea "My items - Daggerheart Loot Generator" [url=/en/homebrew?as=gm3]
     checkbox "Warm Bedroll" [checked=false]
     button "Warm Bedroll ITEM A bedroll for a long road."
   region "Selected records"
-    checkbox "Select all" [focused=true checked=mixed]
     generic ""
       StaticText "2 selected"
     button "Add to list" [expanded=false]
-    button "Print" [description=Lay these out for printing: nine to an A4 sheet]
-    status ""
     button "More" [expanded=false haspopup=menu]
-    button "Clear selection"
+  status ""
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -230,7 +216,6 @@ Camp Blanket
 Camp BlanketItemA rolled bed for a night on the road.
 Campfire Bedroll
 Campfire BedrollItemA bedroll for a long road.
-Clear selection
 Dreamcatcher's Bedroll
 Dreamcatcher's BedrollItemA bedroll for a long road.
 EN
@@ -240,14 +225,12 @@ Healer's Bedroll
 Healer's BedrollItemA bedroll for a long road.
 Hermit's Bedroll
 Hermit's BedrollItemA bedroll for a long road.
+Homebrew: Items
 Install as an app
-Lists
 LootDaggerheart
 More
 Moss Pillow
 Moss PillowItemA rolled bed for a night on the road.
-My items
-My items: Items
 New item
 Nomad's Bedroll
 Nomad's BedrollItemA bedroll for a long road.
@@ -283,7 +266,6 @@ Practice Broadsword 8
 Practice Broadsword 8Primary weaponTier 2 · Physical · Agility ·... [namelen=120 namehash=56aa2096]
 Practice Broadsword 9
 Practice Broadsword 9Primary weaponTier 3 · Physical · Agility ·... [namelen=120 namehash=96fc1a1d]
-Print
 Privacy
 RU
 Ranger's Roll

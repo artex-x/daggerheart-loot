@@ -18,6 +18,7 @@ RootWebArea "Скатка следопыта - Генератор лута Dagge
       link "Таблицы" [url=/tables]
       link "Поиск" [url=/search]
       link "Списки" [url=/lists]
+      link "Хоумбрю" [url=/homebrew]
   main ""
     StaticText "ПРЕДМЕТ"
     heading "Скатка следопыта" [level=1]
@@ -73,6 +74,7 @@ daggerheart.com
 Таблицы
 Условия использования
 Установить как приложение
+Хоумбрю
 показать в таблице
 
 ## en :: tree
@@ -90,6 +92,7 @@ RootWebArea "Ranger's Roll - Daggerheart Loot Generator" [url=/en/h/00000000-000
       link "Tables" [url=/en/tables]
       link "Search" [url=/en/search]
       link "Lists" [url=/en/lists]
+      link "Homebrew" [url=/en/homebrew]
   main ""
     StaticText "ITEM"
     heading "Ranger's Roll" [level=1]
@@ -127,6 +130,7 @@ Add to list
 Camp Blanket
 EN
 Edit
+Homebrew
 Install as an app
 Lists
 LootDaggerheart

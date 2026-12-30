@@ -147,4 +147,25 @@ describe('the compact row', () => {
     row({ it: rec({ img: 'ci1.webp' }), artBroken: () => true });
     expect(document.querySelector('img')).toBeNull();
   });
+
+  it('gives the stat line of equipment two lines, and a prose line one', () => {
+    row({ it: SWORD });
+    expect(document.querySelector('.cfx')).toHaveClass('two');
+    cleanup();
+    row();
+    expect(document.querySelector('.cfx')).not.toHaveClass('two');
+  });
+
+  it('ticks by its press where the page asks: pressed or not, no chevron, an open row stays open', async () => {
+    const ontoggle = vi.fn();
+    const { container } = row({ picked: false, open: true, children: unfolded, ontoggle });
+    const body = container.querySelector('.cbody') as HTMLElement;
+    expect(body).toHaveAttribute('aria-pressed', 'false');
+    expect(body).not.toHaveAttribute('aria-expanded');
+    expect(container.querySelector('.cchev')).toBeNull();
+    expect(screen.getByText('unfolded')).toBeInTheDocument();
+    await userEvent.click(body);
+    expect(ontoggle).toHaveBeenCalledOnce();
+    await expectNoA11yViolations(container);
+  });
 });

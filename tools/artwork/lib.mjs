@@ -822,6 +822,15 @@ export const REVIEW_ART_SIZES = [
     declarations: ['width: 96px', 'border-radius: 8px']
   },
   {
+    label: 'lone roll 300',
+    px: 300,
+    dir: 'img/',
+    radius: 8,
+    file: COMPONENTS + 'RecordCard.svelte',
+    selector: '.card.face .card-media',
+    declarations: ['width: 300px', 'border-radius: 8px']
+  },
+  {
     label: 'row 60, thumb',
     px: 60,
     dir: 'img/thumb/',
@@ -829,6 +838,15 @@ export const REVIEW_ART_SIZES = [
     file: COMPONENTS + 'RowMain.svelte',
     selector: '.row-main .ra',
     declarations: ['width: 60px', 'border-radius: 8px']
+  },
+  {
+    label: 'row 80, thumb',
+    px: 80,
+    dir: 'img/thumb/',
+    radius: 8,
+    file: COMPONENTS + 'RowMain.svelte',
+    selector: '.row-main .ra',
+    declarations: ['width: 80px']
   },
   {
     label: 'lists 40, thumb',

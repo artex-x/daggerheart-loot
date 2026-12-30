@@ -17,12 +17,14 @@
   import PageHead from './PageHead.svelte';
   import Panel from './Panel.svelte';
   import PinItem from './PinItem.svelte';
+  import SelAll from './SelAll.svelte';
   import SelectionBar from './SelectionBar.svelte';
   import SelMode from './SelMode.svelte';
   import SignInPrompt from './SignInPrompt.svelte';
   import SyncSaid from './SyncSaid.svelte';
   import SyncStatus from './SyncStatus.svelte';
   import TextInput from './TextInput.svelte';
+  import { barRest, focusSelAll, selStart } from './selFocus.js';
   import { agoText } from '../lib/ago.js';
   import { knownItems, NAME_MAX, type CloudList } from '../lib/cloudLists.js';
   import { sectionHash, storedListHash } from '../lib/hash.js';
@@ -125,19 +127,19 @@
     app.pageBar = null;
   });
 
-  /* «Выбрать» opens the mode; the focus moves to the bar's «Все». */
+  /* «Выбрать» opens the mode; the focus moves to «Все». */
   async function startSelecting(): Promise<void> {
     app.pageBar = listsBar;
     app.selecting = true;
     await tick();
-    document.querySelector<HTMLElement>('.selbarwrap .selall input')?.focus();
+    focusSelAll();
   }
 
   /* «Снять выделение» leaves it; the focus returns to «Выбрать», else the primary. */
   async function leaveSelecting(): Promise<void> {
     app.clearSel();
     await tick();
-    focusOr(document.querySelector<HTMLElement>('button.selmode'), newButton);
+    focusOr(selStart(), newButton);
   }
 
   function pickAllCards(on: boolean): void {
@@ -195,11 +197,7 @@
     const n = gone.length;
     app.say((t) => t.listsDeleted.replace('%n', String(n)));
     await tick();
-    focusOr(
-      document.querySelector<HTMLElement>('.selbarwrap .selall input'),
-      document.querySelector<HTMLElement>('button.selmode'),
-      newButton
-    );
+    focusOr(barRest(), selStart(), newButton);
   }
 
   /* An account list's pending, unexpired purchase requests and its unread notices, for its
@@ -339,7 +337,7 @@
 {/snippet}
 
 <!-- From 761 px the import is the last control before «Выбрать» in the count row, as on
-     every tab of «Мои предметы» (docs/specs/FEATURES.md, rule 9). -->
+     every tab of «Хоумбрю» (docs/specs/FEATURES.md, rule 9). -->
 {#snippet importToggle()}
   {#if canImport && !narrow}
     <span class="end">
@@ -375,17 +373,19 @@
   {@render importToggle()}
 {/snippet}
 
+{#snippet exportButton()}
+  <Button size="sm" disabled={exporting || !ticked.length} onclick={() => void exportTicked()}
+    >{`${t.exportJson} (${String(ticked.length)})`}</Button
+  >
+{/snippet}
+
 <!-- The bar of the selection mode, drawn by `SelBar` through `app.pageBar` (a top-level
      snippet, so the script can hand it over): the ticks are this page's own. -->
 {#snippet listsBar()}
   <SelectionBar
-    label={t.selRegion}
+    {app}
     total={drawnAccount.length}
     picked={ticked.length}
-    allLabel={t.selectAll}
-    allText={t.allShort}
-    count={t.selCount.replace('%n', String(ticked.length))}
-    clearText={t.clearSel}
     onall={pickAllCards}
     onclear={() => void leaveSelecting()}
     onuntick={() => {
@@ -393,17 +393,26 @@
     }}
   >
     {#snippet actions()}
-      <Button
-        size="sm"
-        disabled={exporting || !ticked.length}
-        onclick={() => void exportTicked()}
-        >{`${t.exportJson} (${String(ticked.length)})`}</Button
-      >
+      {@render exportButton()}
       <Button
         size="sm"
         variant="danger"
         disabled={!ticked.length}
         onclick={() => void delPicked()}>{`${t.del} (${String(ticked.length)})`}</Button
+      >
+    {/snippet}
+    {#snippet main()}{@render exportButton()}{/snippet}
+    {#snippet more(close: () => void)}
+      <button
+        type="button"
+        role="menuitem"
+        tabindex="-1"
+        class="danger"
+        disabled={!ticked.length}
+        onclick={() => {
+          close();
+          void delPicked();
+        }}>{`${t.del} (${String(ticked.length)})`}</button
       >
     {/snippet}
   </SelectionBar>
@@ -476,6 +485,7 @@
             label={t.findList}
             selectable={!!drawnAccount.length && !selecting}
             onselect={() => void startSelecting()}
+            ticks={{ total: drawnAccount.length, picked: ticked.length, onall: pickAllCards }}
             beside={narrow ? undefined : countRow}
           />
           {#if narrow}{@render countLine()}{/if}
@@ -484,6 +494,13 @@
             {@render countRow()}
             {#if drawnAccount.length && !selecting}
               <SelMode label={t.selectMode} onclick={() => void startSelecting()} />
+            {:else if selecting && narrow}
+              <SelAll
+                {app}
+                total={drawnAccount.length}
+                picked={ticked.length}
+                onall={pickAllCards}
+              />
             {/if}
           </div>
         {/if}
@@ -659,7 +676,7 @@
     margin-left: auto;
   }
 
-  /* Beside the search box the group follows the box and the count, as on «Мои предметы»
+  /* Beside the search box the group follows the box and the count, as on «Хоумбрю»
      (DESIGN.md, "The Field Measure Rule"); with no box it ends the row. */
   :global(.lfind) .end {
     margin-left: 0;
@@ -671,7 +688,7 @@
     gap: 10px;
   }
 
-  /* The import is as tall as «Выбрать» beside it, as on «Мои предметы». `.btn.btn`: `Button`'s
+  /* The import is as tall as «Выбрать» beside it, as on «Хоумбрю». `.btn.btn`: `Button`'s
      own `.btn.sm` rule ties this one on specificity. */
   .end :global(.btn.btn.sm) {
     height: max(40px, var(--thumb));

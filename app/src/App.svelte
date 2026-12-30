@@ -7,7 +7,6 @@
   import ErrorPage from './components/ErrorPage.svelte';
   import ItemPage from './components/ItemPage.svelte';
   import LazyPage from './components/LazyPage.svelte';
-  import ListsTabs from './components/ListsTabs.svelte';
   import NoData from './components/NoData.svelte';
   import NoPage from './components/NoPage.svelte';
   import PickerRollPanel from './components/PickerRollPanel.svelte';
@@ -36,17 +35,6 @@
 
   $effect(() => app.start());
 
-  /* The two pages of the lists job share their first row. */
-  const hub = $derived(
-    !app.env.cloud
-      ? null
-      : app.section === 'lists'
-        ? 'lists'
-        : app.route.kind === 'homebrew'
-          ? 'homebrew'
-          : null
-  );
-
   /* A signed-in reader opens the account pages, so they load behind the first one. */
   $effect(() => {
     if (app.user) void loadPages();
@@ -64,7 +52,6 @@
   <!-- A page that throws mid-render draws a named error and a way to try again, not a
        blank middle under the tab bar. -->
   <svelte:boundary>
-    {#if hub}<ListsTabs {app} current={hub} />{/if}
     {#if app.route.kind === 'section'}
       {@const cfg = ROLL_TABLE[app.route.section]}
       {@const pr = PICKER_ROLL[app.route.section]}
@@ -171,13 +158,13 @@
     {:else if app.route.kind === 'homebrew' && app.homebrew}
       {@const store = app.homebrew}
       {@const { tab, key } = app.route}
-      <LazyPage {app} load={PAGES.homebrew} title={app.t.myItems}>
+      <LazyPage {app} load={PAGES.homebrew} title={app.t.srcHomebrew}>
         {#snippet children(Page)}<Page {app} {store} {tab} openKey={key} />{/snippet}
       </LazyPage>
     {:else if app.route.kind === 'homebrewItem' && app.homebrew}
       {@const store = app.homebrew}
       {@const key = app.route.key}
-      <LazyPage {app} load={PAGES.homebrewItem} title={app.t.myItems}>
+      <LazyPage {app} load={PAGES.homebrewItem} title={app.t.srcHomebrew}>
         {#snippet children(Page)}
           <!-- A real navigation remounts the editor; `replace()` after a save keeps it
                mounted, and the focus where it was. Another user's sign-in remounts it, so

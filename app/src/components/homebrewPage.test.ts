@@ -1,4 +1,4 @@
-/* «Мои предметы» over the fake cloud: the tab row and «Импорт из файла» on every tab; the
+/* «Хоумбрю» over the fake cloud: the tab row and «Импорт из файла» on every tab; the
    Items tab with its count, groups, search, ticks, batch delete and bulk move; the Sources
    tab with the sources and sections; the Sets and Rules tabs with their search, folds,
    members and card forms, every refusal and confirm; the empty, signed-out, unconfigured
@@ -32,6 +32,7 @@ import {
 import { AppState } from '../state/app.svelte.js';
 import { DELETE_CHUNK } from '../state/homebrew.svelte.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
+import { headMore, pinItem } from '../test/pageHead.js';
 import { page, t, tab } from '../test/homebrewPage.js';
 
 afterEach(cleanup);
@@ -72,13 +73,13 @@ describe('#/homebrew', () => {
   it('draws the head, the tab links with counts, the count and the items under their source and section', async () => {
     const { container } = page();
     expect(await screen.findByText('4 предмета из 100')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: t.myItems })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: t.srcHomebrew })).toBeInTheDocument();
     expect(
       screen.getByText(
         'Предметы, которых нет в книгах: они ищутся вместе с каталогом, попадают в таблицы и добавляются в списки.'
       )
     ).toBeInTheDocument();
-    const nav = screen.getByRole('navigation', { name: t.myItems });
+    const nav = screen.getByRole('navigation', { name: t.srcHomebrew });
     const links = within(nav).getAllByRole('link');
     expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
       ['Предметы 4', '/homebrew'],
@@ -98,7 +99,7 @@ describe('#/homebrew', () => {
       [...container.querySelectorAll('.tools button')].map((e) => e.textContent.trim())
     ).toEqual([t.importOpen, t.selectMode]);
     const heads = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
-    expect(heads).toEqual(['Мастерская Ольхи · Холодное оружие 1', 'Хоумбрю 3']);
+    expect(heads).toEqual(['Мастерская Ольхи · Холодное оружие 1', 'Без источника 3']);
     expect(container.querySelector('.stack details')).toBeNull();
     expect(screen.queryByRole('searchbox')).toBeNull();
     expect(screen.getByRole('link', { name: /Новый предмет/ })).toHaveAttribute(
@@ -119,7 +120,7 @@ describe('#/homebrew', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('draws the Sources tab: «Новый источник» first, the count, «Хоумбрю» last, the names as filter links', async () => {
+  it('draws the Sources tab: «Новый источник» first, the count, «Без источника» last, the names as filter links', async () => {
     const { container } = page();
     const panel = await sources();
     const order = [...panel.querySelectorAll('button, a, .note')].map((e) =>
@@ -134,12 +135,12 @@ describe('#/homebrew', () => {
     const names = [...panel.querySelectorAll('.books > li > .head > .name')];
     expect(names.map((a) => [a.textContent.trim(), a.getAttribute('href')])).toEqual([
       ['Мастерская Ольхи', '/tables/homebrew/f_src-hb_alderworkshopaaa'],
-      ['Хоумбрю', '/tables/homebrew/f_src-hb']
+      ['Без источника', '/tables/homebrew/f_src-hb']
     ]);
     await expectNoA11yViolations(container);
   });
 
-  it('draws the name of an empty source and of an empty «Хоумбрю» as text, not a link', async () => {
+  it('draws the name of an empty source and of an empty «Без источника» as text, not a link', async () => {
     const cloud = fakeCloud(SEED, 'gm2');
     await cloud.homebrew.createBook({
       id: uuid(7700),
@@ -151,7 +152,7 @@ describe('#/homebrew', () => {
     const names = [...panel.querySelectorAll('.books > li > .head > .name')];
     expect(names.map((e) => [e.tagName, e.textContent.trim()])).toEqual([
       ['SPAN', 'Пустой источник'],
-      ['SPAN', 'Хоумбрю']
+      ['SPAN', 'Без источника']
     ]);
     expect(within(panel).queryByRole('link')).toBeNull();
     await expectNoA11yViolations(container);
@@ -329,7 +330,7 @@ describe('#/homebrew', () => {
     const panel = await sources();
     await sourceMenu(panel, t.del);
     expect(dialog.asked).toEqual([
-      'Удалить источник «Мастерская Ольхи»? Его 1 предмет останется в «Хоумбрю». Отменить удаление нельзя.'
+      'Удалить источник «Мастерская Ольхи»? Его 1 предмет останется без источника. Отменить удаление нельзя.'
     ]);
     expect(within(panel).getByText('Мастерская Ольхи')).toBeInTheDocument();
     cleanup();
@@ -420,7 +421,7 @@ describe('#/homebrew', () => {
     await userEvent.click(del);
     /* The status region says it once. */
     const line = (): Element | null =>
-      [...container.ownerDocument.querySelectorAll('.selbarwrap .said')].find((r) =>
+      [...container.ownerDocument.querySelectorAll('.said')].find((r) =>
         r.textContent.includes('Удаляем')
       ) ?? null;
     await waitFor(() => {
@@ -544,7 +545,7 @@ describe('#/homebrew', () => {
       tab: 'sets',
       openKey: null
     });
-    expect(screen.queryByRole('navigation', { name: t.myItems })).toBeNull();
+    expect(screen.queryByRole('navigation', { name: t.srcHomebrew })).toBeNull();
     await expectNoA11yViolations(container);
     await userEvent.click(screen.getByRole('button', { name: t.signIn }));
     expect(app.signInFor).toEqual({ hash: '#/homebrew/sets' });
@@ -578,7 +579,7 @@ describe('#/homebrew', () => {
     const { cloud, pagePort, container } = page();
     await screen.findByText('4 предмета из 100');
     await tickRow('Топор Тлеющих Углей');
-    await userEvent.click(screen.getByRole('button', { name: t.toList }));
+    await userEvent.click(screen.getByRole('button', { name: /^В список/ }));
     await expectNoA11yViolations(container);
     await userEvent.click(await screen.findByRole('button', { name: 'Пустой список' }));
     expect(
@@ -633,6 +634,16 @@ async function fill(label: RegExp, text: string): Promise<void> {
   if (text) await userEvent.type(box, text);
 }
 
+/** The «Ещё» of each card of a tab: it holds «Удалить». */
+const cardMores = (panel: HTMLElement): HTMLElement[] =>
+  within(panel).getAllByRole('button', { name: /^Ещё: / });
+
+/** Deletes the card at `at` from its «Ещё». */
+async function delCard(panel: HTMLElement, at = 0): Promise<void> {
+  await userEvent.click(cardMores(panel)[at] as HTMLElement);
+  await userEvent.click(screen.getByRole('menuitem', { name: t.del }));
+}
+
 describe('the Sets and Rules tabs', () => {
   it('draws the create button first, the count, then the cards as closed folds', async () => {
     const { container } = page();
@@ -644,7 +655,7 @@ describe('the Sets and Rules tabs', () => {
       t.importOpen,
       'Комплект Ольхи',
       t.edit,
-      t.del
+      t.moreMenu
     ]);
     const fold = within(panel).getByRole('button', { name: 'Комплект Ольхи' });
     expect(fold).toHaveAttribute('aria-expanded', 'false');
@@ -659,7 +670,7 @@ describe('the Sets and Rules tabs', () => {
         t.importOpen,
         'Клеймо Ольхи',
         t.edit,
-        t.del
+        t.moreMenu
       ]
     );
     expect(within(ref).getByText('0 предметов')).toBeInTheDocument();
@@ -999,8 +1010,7 @@ describe('the Sets and Rules tabs', () => {
       }
     });
 
-    const dels = within(panel).getAllByRole('button', { name: t.del });
-    await userEvent.click(dels[0] as HTMLElement);
+    await delCard(panel);
     expect(dialog.asked.at(-1)).toBe(
       'Удалить комплект «Комплект Ивы»? Отменить удаление нельзя.'
     );
@@ -1152,9 +1162,9 @@ describe('the Sets and Rules tabs', () => {
     const { dialog } = page('gm1', { cloud, answer: false });
     const setTab = await sets();
     expect(within(setTab).getByText('1 предмет · Мастерская Ольхи')).toBeInTheDocument();
-    await userEvent.click(within(setTab).getByRole('button', { name: t.del }));
+    await delCard(setTab);
     const ruleTab = await rules();
-    await userEvent.click(within(ruleTab).getByRole('button', { name: t.del }));
+    await delCard(ruleTab);
     expect(dialog.asked).toEqual([
       'Удалить комплект «Комплект Ольхи»? Он указан в 1 предмете - там пропадут его название и бонус. Отменить удаление нельзя.',
       'Удалить карту правил «Клеймо Ольхи»? Она указана в 1 предмете - там она пропадёт. Отменить удаление нельзя.'
@@ -1167,7 +1177,7 @@ describe('the Sets and Rules tabs', () => {
     const off = page('gm1');
     const again = await rules();
     (off.cloud as ReturnType<typeof fakeCloud>).setOffline(true);
-    await userEvent.click(within(again).getByRole('button', { name: t.del }));
+    await delCard(again);
     expect(off.dialog.asked).toEqual([
       'Удалить карту правил «Клеймо Ольхи»? Отменить удаление нельзя.'
     ]);
@@ -1178,7 +1188,7 @@ describe('the Sets and Rules tabs', () => {
   it('deletes a rule card with its toast, the items keeping its key', async () => {
     const { cloud } = page();
     const panel = await rules();
-    await userEvent.click(within(panel).getByRole('button', { name: t.del }));
+    await delCard(panel);
     expect(await screen.findByText('Карта правил «Клеймо Ольхи» удалена')).toBeInTheDocument();
     const read = await cloud?.homebrew.load();
     expect(read?.ok && read.cards.map((c) => c.key)).toEqual([SET]);
@@ -1318,7 +1328,7 @@ describe('book items in a set or rule card', () => {
       within(panel).getByRole('button', { name: 'Убрать: ' + t.hbGoneItem })
     ).toBeEnabled();
     await expectNoA11yViolations(container);
-    await userEvent.click(within(panel).getByRole('button', { name: t.del }));
+    await delCard(panel);
     expect(dialog.asked).toEqual([
       'Удалить комплект «Комплект Ольхи»? Он указан в 3 предметах - там пропадут его название и бонус. Отменить удаление нельзя.'
     ]);
@@ -1618,17 +1628,17 @@ describe('the card form on a tab', () => {
   });
 });
 
-/* DESIGN.md, "The Head Order Rule": the heading, the pills, the pin, the primary last; from
-   761 to 999 px the pills after the primary. */
+/* DESIGN.md, "The Head Order Rule": the heading, the links, «Ещё» with the pin, the primary
+   last; from 761 to 999 px the links after the primary. */
 describe('the head from 761 px', () => {
   it.each([
     ['wide', false],
     ['mid', true]
   ] as const)('draws the pills with counts in their place at %s', async (band, below) => {
     const { container } = page('gm1', { env: { viewport: fakeViewport(band) } });
-    const nav = await screen.findByRole('navigation', { name: t.myItems });
-    const h1 = screen.getByRole('heading', { level: 1, name: t.myItems });
-    const pin = screen.getByRole('button', { name: t.homeHint });
+    const nav = await screen.findByRole('navigation', { name: t.srcHomebrew });
+    const h1 = screen.getByRole('heading', { level: 1, name: t.srcHomebrew });
+    const pin = headMore();
     const primary = screen.getByRole('link', { name: new RegExp(t.hbNewItem) });
     const pills = within(nav).getAllByRole('link');
     expect(pills.every((a) => a.classList.contains('chip'))).toBe(true);
@@ -1646,7 +1656,7 @@ describe('the head from 761 px', () => {
 
   it('draws no primary on another tab; from 1000 px it keeps its place hidden and unreachable', async () => {
     const { container } = page('gm1', { route: '#/homebrew/sets' });
-    await screen.findByRole('navigation', { name: t.myItems });
+    await screen.findByRole('navigation', { name: t.srcHomebrew });
     expect(screen.queryByRole('link', { name: new RegExp(t.hbNewItem) })).toBeNull();
     const reserve = container.querySelector<HTMLElement>('.page-head .headnew');
     expect(reserve).toHaveClass('reserve');
@@ -1657,7 +1667,7 @@ describe('the head from 761 px', () => {
 
   it('keeps no reserve on another tab at the mid band, where the pills have their own row', async () => {
     page('gm1', { route: '#/homebrew/sets', env: { viewport: fakeViewport('mid') } });
-    await screen.findByRole('navigation', { name: t.myItems });
+    await screen.findByRole('navigation', { name: t.srcHomebrew });
     expect(document.querySelector('.page-head .headnew')).toBeNull();
   });
 });
@@ -1667,8 +1677,8 @@ describe('the head up to 760 px', () => {
 
   it('reads the heading, and draws the picker, the primary with its plus and «Ещё»', async () => {
     const { container } = page('gm1', narrow);
-    const picker = await screen.findByRole('button', { name: 'Мои предметы: Предметы' });
-    const h1 = screen.getByRole('heading', { level: 1, name: t.myItems });
+    const picker = await screen.findByRole('button', { name: 'Хоумбрю: Предметы' });
+    const h1 = screen.getByRole('heading', { level: 1, name: t.srcHomebrew });
     expect(h1).toHaveClass('vh');
     expect(screen.queryByRole('button', { name: t.homeHint })).toBeNull();
     const row = container.querySelector('.pickrow') as HTMLElement;
@@ -1680,7 +1690,7 @@ describe('the head up to 760 px', () => {
 
   it('holds the import and the pin in «Ещё»; the closed panel returns the focus to it', async () => {
     const { container } = page('gm1', narrow);
-    await screen.findByRole('button', { name: 'Мои предметы: Предметы' });
+    await screen.findByRole('button', { name: 'Хоумбрю: Предметы' });
     const more = within(container.querySelector('.pickrow') as HTMLElement).getByRole(
       'button',
       { name: t.moreMenu }
@@ -1705,8 +1715,10 @@ describe('the head up to 760 px', () => {
   it('draws the heading and no tabs on a failed read', async () => {
     page('gm1', { ...narrow, cloud: fakeCloud(SEED, 'gm1', { offline: true }) });
     await screen.findByText(t.hbLoadFailed);
-    expect(screen.getByRole('heading', { level: 1, name: t.myItems })).not.toHaveClass('vh');
-    expect(screen.queryByRole('navigation', { name: t.myItems })).toBeNull();
+    expect(screen.getByRole('heading', { level: 1, name: t.srcHomebrew })).not.toHaveClass(
+      'vh'
+    );
+    expect(screen.queryByRole('navigation', { name: t.srcHomebrew })).toBeNull();
   });
 
   it('draws the count line while narrowed and the filter sheet behind «Фильтры · N»', async () => {
@@ -1715,7 +1727,7 @@ describe('the head up to 760 px', () => {
       fake: { fillItems: 12 },
       route: '#/homebrew/f_src-hb_alderworkshopaaa'
     });
-    await screen.findByRole('button', { name: 'Мои предметы: Предметы' });
+    await screen.findByRole('button', { name: 'Хоумбрю: Предметы' });
     /* The address opened the sheet. */
     const sheet = await screen.findByRole('dialog', { name: t.filters });
     await userEvent.click(within(sheet).getByRole('button', { name: t.close }));
@@ -1729,7 +1741,7 @@ describe('the head up to 760 px', () => {
 
   it('draws the limit line at the limit', async () => {
     const { container } = page('gm1', { ...narrow, fake: { fillItems: 12 } });
-    await screen.findByRole('button', { name: 'Мои предметы: Предметы' });
+    await screen.findByRole('button', { name: 'Хоумбрю: Предметы' });
     expect(container.querySelector('.countline.over')).toHaveTextContent('12 предметов из 12');
   });
 });
@@ -1813,7 +1825,7 @@ describe('the Items tab search', () => {
     expect(screen.getAllByRole('heading', { level: 2 }).length).toBeGreaterThan(1);
     await userEvent.type(box, 'кольцо');
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
-      'Хоумбрю 1'
+      'Без источника 1'
     ]);
     await userEvent.clear(box);
     await userEvent.type(box, 'яяя');
@@ -1917,7 +1929,7 @@ describe('the bulk move', () => {
     expect(container.querySelector('.batch')).toBeNull();
     const source = screen.getByLabelText('Источник');
     expect([...source.querySelectorAll('option')].map((o) => o.textContent)).toEqual([
-      'Хоумбрю',
+      'Без источника',
       'Мастерская Ольхи'
     ]);
     expect(screen.queryByLabelText('Раздел')).toBeNull();
@@ -2040,7 +2052,7 @@ describe('the downloads', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Скачать JSON (1)' }));
     await waitFor(() => {
       expect(image.downloaded.map((d) => d.filename)).toEqual([
-        'Хоумбрю.json',
+        'Без источника.json',
         'Мастерская Ольхи.json',
         'daggerheart-loot-homebrew-2026-10-02.json'
       ]);
@@ -2126,7 +2138,7 @@ const shownCount = (): string =>
 
 describe('the Items tab filter', () => {
   /* gm1 filled to twelve: the axe in «Мастерская Ольхи · Холодное оружие», generated items
-     in the source, in its «Пистоли» and in «Хоумбрю», and the seeded three in «Хоумбрю». */
+     in the source, in its «Пистоли» and in «Без источника», and the seeded three in «Без источника». */
   const twelve = () => page('gm1', { fake: { fillItems: 12 } });
 
   it('draws no filter at seven items, and the column at eight, with no link', async () => {
@@ -2145,7 +2157,7 @@ describe('the Items tab filter', () => {
     const { container } = twelve();
     await screen.findByText('12 предметов из 12');
     expect(facetValues(t.kindF)).toEqual([t.fItems, t.fCons, t.fEquip]);
-    expect(facetValues(t.source)).toEqual([t.srcHomebrew, 'Мастерская Ольхи']);
+    expect(facetValues(t.source)).toEqual([t.noSource, 'Мастерская Ольхи']);
     expect(facetValues(t.hbSection)).toEqual(['Пистоли', 'Холодное оружие']);
     await expectNoA11yViolations(container);
     await pickIn(t.source, 'Мастерская Ольхи');
@@ -2158,10 +2170,10 @@ describe('the Items tab filter', () => {
       'hb_emberaxeaaaaaaaa'
     );
     expect(picks()).toEqual(['Мастерская Ольхи', 'Холодное оружие']);
-    /* «Хоумбрю» holds no section: picked, the section leaves force with its row. */
+    /* «Без источника» holds no section: picked, the section leaves force with its row. */
     await pickIn(t.source, 'Мастерская Ольхи');
-    await pickIn(t.source, t.srcHomebrew);
-    expect(picks()).toEqual([t.srcHomebrew]);
+    await pickIn(t.source, t.noSource);
+    expect(picks()).toEqual([t.noSource]);
     expect(() => facet(t.hbSection)).toThrow();
     expect(rowNames()).toHaveLength(5);
     await expectNoA11yViolations(container);
@@ -2171,7 +2183,7 @@ describe('the Items tab filter', () => {
     const { container, router } = twelve();
     await screen.findByText('12 предметов из 12');
     await pickIn(t.kindF, t.fEquip);
-    await pickIn(t.source, t.srcHomebrew);
+    await pickIn(t.source, t.noSource);
     const empty = screen.getByText(t.nothing).closest('.empty') as HTMLElement;
     expect(screen.getByText('12 предметов из 12')).toBeInTheDocument();
     expect(screen.queryByRole('checkbox', { name: t.pickAll })).toBeNull();
@@ -2197,7 +2209,7 @@ describe('the Items tab filter', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Переместить (1)' }));
     await userEvent.selectOptions(
       screen.getByRole('combobox', { name: 'Источник' }),
-      t.srcHomebrew
+      t.noSource
     );
     await userEvent.click(screen.getByRole('button', { name: 'Переместить' }));
     expect(await screen.findByText('Перемещено предметов: 1')).toBeInTheDocument();
@@ -2235,7 +2247,7 @@ describe('the Items tab filter', () => {
     expect(router.hash()).toBe('#/homebrew/f_kind-consumable');
     expect(router.stack).toHaveLength(1);
     expect(screen.getByRole('checkbox', { name: 'Настой кузнеца' })).toBeChecked();
-    await pickIn(t.source, t.srcHomebrew);
+    await pickIn(t.source, t.noSource);
     expect(router.hash()).toBe('#/homebrew/f_kind-consumable.src-hb');
     expect(router.stack).toHaveLength(1);
     await expectNoA11yViolations(container);
@@ -2270,14 +2282,14 @@ describe('the Items tab filter', () => {
     expect(picks()).toEqual([t.fItems]);
     expect(router.hash()).toBe('#/homebrew/f_kind-item.src-hb_otheraccountaaaa');
     expect(rowNames().length).toBeLessThan(12);
-    await pickIn(t.source, t.srcHomebrew);
+    await pickIn(t.source, t.noSource);
     expect(router.hash()).toBe('#/homebrew/f_kind-item.src-hb');
   });
 
   it('draws the filter and narrows on a filter address with four items, and none without one', async () => {
     const { container } = page('gm1', { route: '#/homebrew/f_src-hb' });
     await screen.findByText('4 предмета из 100');
-    expect(picks()).toEqual([t.srcHomebrew]);
+    expect(picks()).toEqual([t.noSource]);
     expect(rowNames()).toHaveLength(3);
     await expectNoA11yViolations(container);
     /* The column stays after its last pick goes: it holds the focus. */
@@ -2307,12 +2319,9 @@ describe('the Items tab filter', () => {
     const storage = memoryStorage();
     const { container } = page('gm1', { route: '#/homebrew/f_kind-item', env: { storage } });
     await screen.findByText('4 предмета из 100');
-    await userEvent.click(screen.getByRole('button', { name: t.homeHint }));
+    await userEvent.click(await pinItem());
     expect(storage.get('dhloot.home.v1')).toBe('#/homebrew');
-    expect(screen.getByRole('button', { name: t.homeOn })).toHaveAttribute(
-      'aria-pressed',
-      'true'
-    );
+    expect(await pinItem(t.homeOn)).toBeInTheDocument();
     await expectNoA11yViolations(container);
   });
 
@@ -2327,7 +2336,7 @@ describe('the Items tab filter', () => {
     const slow = memoryRouter(route);
     const slowReplace = vi.spyOn(slow, 'replace');
     page('gm1', { cloud: loading, env: { router: slow } });
-    await screen.findByRole('heading', { level: 1, name: t.myItems });
+    await screen.findByRole('heading', { level: 1, name: t.srcHomebrew });
     const slowCalls = slowReplace.mock.calls.length;
     await settle();
     expect(slowReplace).toHaveBeenCalledTimes(slowCalls);
@@ -2340,7 +2349,7 @@ describe('the Items tab filter', () => {
       cloud: fakeCloud(SEED, 'gm1', { offline: true }),
       env: { router: failed }
     });
-    await screen.findByRole('heading', { level: 1, name: t.myItems });
+    await screen.findByRole('heading', { level: 1, name: t.srcHomebrew });
     const failedCalls = failedReplace.mock.calls.length;
     expect(await screen.findByText(t.hbLoadFailed)).toBeInTheDocument();
     await settle();
@@ -2401,7 +2410,7 @@ describe('the bulk delete status and the focus after a press removes itself', ()
       await tickRow(name);
     }
     const region = (): string =>
-      [...document.querySelectorAll('.selbarwrap .said[role="status"]')]
+      [...document.querySelectorAll('.selbarwrap ~ .said[role="status"]')]
         .map((r) => r.textContent.trim())
         .join('|');
     expect(region()).toBe('');
@@ -2448,16 +2457,15 @@ describe('the bulk delete status and the focus after a press removes itself', ()
 });
 
 describe('the page head', () => {
-  const homeOff = (): HTMLElement => screen.getByRole('button', { name: t.homeHint });
-
   it('draws the pin and no help on every tab once the page is ready', async () => {
     page();
     await screen.findByText('4 предмета из 100');
-    expect(homeOff()).toHaveAttribute('aria-pressed', 'false');
+    expect(await pinItem()).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
     expect(document.querySelector('.helpbtn')).toBeNull();
     for (const open of [sources, sets, rules]) {
       await open();
-      expect(homeOff()).toBeInTheDocument();
+      expect(headMore()).toBeInTheDocument();
       expect(document.querySelector('.helpbtn')).toBeNull();
     }
   });
@@ -2471,8 +2479,7 @@ describe('the page head', () => {
     async (_, viewport) => {
       const env = viewport ? { viewport } : {};
       const pinNone = (): void => {
-        expect(screen.queryByRole('button', { name: t.homeHint })).toBeNull();
-        expect(screen.queryByRole('menuitem', { name: t.homeHint })).toBeNull();
+        expect(document.querySelector('.page-head .morewrap, .pickrow .morewrap')).toBeNull();
       };
       const out = page(null, { env });
       await screen.findByText(t.hbSignIn);
@@ -2480,32 +2487,27 @@ describe('the page head', () => {
       await expectNoA11yViolations(out.container);
       cleanup();
       const loading = page('gm1', { env, fake: { hold: { own: 'stall' } } });
-      await screen.findByRole('heading', { level: 1, name: t.myItems });
+      await screen.findByRole('heading', { level: 1, name: t.srcHomebrew });
       pinNone();
       await expectNoA11yViolations(loading.container);
       cleanup();
       const failed = page('gm1', { env, cloud: fakeCloud(SEED, 'gm1', { offline: true }) });
       await screen.findByText(t.hbLoadFailed);
       pinNone();
-      expect(screen.queryByRole('navigation', { name: t.myItems })).toBeNull();
+      expect(screen.queryByRole('navigation', { name: t.srcHomebrew })).toBeNull();
       await expectNoA11yViolations(failed.container);
     }
   );
 
   it('pins #/homebrew from any tab, and a second press unpins it', async () => {
     const { container } = page('gm1', { route: '#/homebrew/sets' });
-    await userEvent.click(await screen.findByRole('button', { name: t.homeHint }));
-    const on = screen.getByRole('button', { name: t.homeOn });
-    expect(on).toHaveAttribute('aria-pressed', 'true');
+    await screen.findByRole('navigation', { name: t.srcHomebrew });
+    await userEvent.click(await pinItem());
     expect(await screen.findByText(t.homeSet)).toBeInTheDocument();
     await expectNoA11yViolations(container);
     await items();
-    expect(screen.getByRole('button', { name: t.homeOn })).toHaveAttribute(
-      'aria-pressed',
-      'true'
-    );
-    await userEvent.click(screen.getByRole('button', { name: t.homeOn }));
-    expect(homeOff()).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(await pinItem(t.homeOn));
+    expect(await pinItem(t.homeHint)).toBeInTheDocument();
   });
 });
 
@@ -2522,8 +2524,6 @@ describe('the focus, the undo, the search and the folds on the homebrew tabs', (
     }
     return cloud;
   }
-  const delsOf = (panel: HTMLElement): HTMLElement[] =>
-    within(panel).getAllByRole('button', { name: t.del });
   const moresOf = (panel: HTMLElement): HTMLElement[] =>
     within(panel).getAllByRole('button', { name: t.moreMenu });
 
@@ -2599,7 +2599,7 @@ describe('the focus, the undo, the search and the folds on the homebrew tabs', (
     });
   });
 
-  it("hands focus after a card's delete to the next card's «Удалить», then to the create button", async () => {
+  it("hands focus after a card's delete to the next card's «Ещё», then to the create button", async () => {
     const cloud = fakeCloud(SEED, 'gm1');
     await cloud.homebrew.createCard({
       id: uuid(7900),
@@ -2610,20 +2610,20 @@ describe('the focus, the undo, the search and the folds on the homebrew tabs', (
     });
     page('gm1', { cloud });
     const panel = await sets();
-    await userEvent.click(delsOf(panel)[0] as HTMLElement);
+    await delCard(panel, 0);
     await waitFor(() => {
       expect(within(panel).queryByText('Комплект Ольхи')).toBeNull();
     });
     await waitFor(() => {
-      expect(delsOf(panel)[0]).toHaveFocus();
+      expect(cardMores(panel)[0]).toHaveFocus();
     });
-    await userEvent.click(delsOf(panel)[0] as HTMLElement);
+    await delCard(panel, 0);
     await waitFor(() => {
       expect(within(panel).getByRole('button', { name: t.hbNewSet })).toHaveFocus();
     });
   });
 
-  it("hands focus after a card's delete to the next drawn «Удалить» while another card's form is open", async () => {
+  it("hands focus after a card's delete to the next drawn «Ещё» while another card's form is open", async () => {
     const cloud = fakeCloud(SEED, 'gm1');
     for (const [i, ru] of ['Бузинный', 'Вишнёвый', 'Грушевый'].entries()) {
       await cloud.homebrew.createCard({
@@ -2640,12 +2640,12 @@ describe('the focus, the undo, the search and the folds on the homebrew tabs', (
     expect(rows).toHaveLength(4);
     const row = (n: number): HTMLElement => document.getElementById(rows[n]!)!;
     await userEvent.click(within(row(0)).getByRole('button', { name: t.edit }));
-    await userEvent.click(within(row(1)).getByRole('button', { name: t.del }));
+    await delCard(row(1));
     await waitFor(() => {
       expect(document.getElementById(rows[1]!)).toBeNull();
     });
     await waitFor(() => {
-      expect(within(row(2)).getByRole('button', { name: t.del })).toHaveFocus();
+      expect(cardMores(row(2))[0]).toHaveFocus();
     });
   });
 
@@ -2704,12 +2704,12 @@ describe('the focus, the undo, the search and the folds on the homebrew tabs', (
     });
   });
 
-  it('draws no «?» on the card forms, and a caption under «Источник»', async () => {
+  it('draws no «?» on the card forms, and names the empty choice of «Источник»', async () => {
     const { container } = page();
     const panel = await sets();
     await userEvent.click(within(panel).getByRole('button', { name: t.hbNewSet }));
     expect(panel.querySelector('.helpbtn')).toBeNull();
-    expect(within(panel).getByText(t.hbCardSourceCap)).toBeVisible();
+    expect(within(panel).getByLabelText(t.hbSource)).toHaveDisplayValue(t.noSource);
     expect(panel.textContent).not.toContain('*');
     await expectNoA11yViolations(container);
     const ref = await rules();
@@ -2778,7 +2778,7 @@ describe('the focus, the undo, the search and the folds on the homebrew tabs', (
     );
   });
 
-  it('filters the sources by either language, keeps «Хоумбрю» by its name and an open field, and says «Ничего не найдено»', async () => {
+  it('filters the sources by either language, keeps «Без источника» by its name and an open field, and says «Ничего не найдено»', async () => {
     const cloud = await withSources(15);
     await cloud.homebrew.updateBook(uuid(7800), { ru: 'Источник 01', en: 'Alder Shop' }, null);
     const { container } = page('gm2', { cloud });
@@ -2794,8 +2794,11 @@ describe('the focus, the undo, the search and the folds on the homebrew tabs', (
     await userEvent.type(box, 'alder');
     expect(names()).toEqual(['Источник 01']);
     await userEvent.clear(box);
-    await userEvent.type(box, 'хоум');
-    expect(names()).toEqual(['Хоумбрю']);
+    for (const typed of ['хоум', 'без ист', 'no sou']) {
+      await userEvent.type(box, typed);
+      expect(names()).toEqual(['Без источника']);
+      await userEvent.clear(box);
+    }
     await userEvent.clear(box);
     await userEvent.type(box, 'кузня');
     expect(within(panel).getByText(t.nothing)).toBeInTheDocument();

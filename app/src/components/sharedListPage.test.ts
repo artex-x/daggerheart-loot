@@ -7,6 +7,8 @@ import { flushSync } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
 import '../test/pages.js';
+import { selStart } from './selFocus.js';
+import { AppState } from '../state/app.svelte.js';
 import type { Loot } from '../lib/data.js';
 import { buildIndex } from '../lib/data.js';
 import { dict } from '../lib/dict.js';
@@ -191,10 +193,10 @@ async function addViaSheet(list: string): Promise<void> {
   await userEvent.click(add);
 }
 
-/** Opens the selection mode with «Выбрать» where the page draws it: the ticks draw only in
+/** Opens the selection mode with «Выбрать» or «Взять предметы» where the page draws it: the ticks draw only in
  *  the mode. */
 async function selecting(): Promise<void> {
-  const mode = document.querySelector<HTMLElement>('button.selmode');
+  const mode = selStart();
   if (mode) await userEvent.click(mode);
 }
 
@@ -1342,9 +1344,9 @@ describe('a purchase request', () => {
   };
   const ticked = (): number => document.querySelectorAll('.sel[data-row]').length;
   const notify = (): HTMLElement | null =>
-    within(bar()).queryByRole('button', { name: 'Отправить запрос владельцу' });
+    within(bar()).queryByRole('button', { name: 'Сообщить, что беру' });
 
-  it('offers «Отправить запрос владельцу» signed out and signed in, and sends the ticks with their counts', async () => {
+  it('offers «Сообщить, что беру» signed out and signed in, and sends the ticks with their counts', async () => {
     const { cloud, container } = open('#/s/player-token-1');
     const send = vi.spyOn(cloud.requests, 'send');
     await tickFirst();
@@ -1391,7 +1393,7 @@ describe('a purchase request', () => {
     expect(line()).toBeNull();
   });
 
-  it('enables «Отправить запрос владельцу» again after a changed count', async () => {
+  it('enables «Сообщить, что беру» again after a changed count', async () => {
     const { cloud, container } = open('#/s/player-token-1');
     const send = vi.spyOn(cloud.requests, 'send');
     await tickFirst();
@@ -1406,36 +1408,124 @@ describe('a purchase request', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('folds «Скопировать текст» and «Отправить запрос владельцу» into «Ещё» up to 760 px', async () => {
-    const viewport = fakeViewport('narrow');
-    const { cloud, container } = open('#/s/player-token-1', fakeCloud(SEED), { viewport });
+  it('takes three presses from an open players’ link up to 760 px: «Взять предметы», a row, «Сообщить, что беру»', async () => {
+    const { cloud, container } = open('#/s/player-token-1', fakeCloud(SEED), {
+      viewport: fakeViewport('narrow')
+    });
     const send = vi.spyOn(cloud.requests, 'send');
+    await screen.findByRole('heading', { level: 1, name: 'Лавка кузнеца' });
+    expect(screen.getByText(dict('ru').takeLead)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Выбрать' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Сохранить в мои списки' })).not.toHaveClass(
+      'primary'
+    );
+    const take = screen.getByRole('button', { name: 'Взять предметы' });
+    expect(take).toHaveClass('primary');
+    await userEvent.click(take);
+    expect(screen.getByRole('checkbox', { name: 'Выбрать все' })).toHaveFocus();
+    const row = container.querySelector('.crow .cbody') as HTMLElement;
+    expect(row).toHaveAttribute('aria-pressed', 'false');
+    expect(row).not.toHaveAttribute('aria-expanded');
+    await userEvent.click(row);
+    expect(row).toHaveAttribute('aria-pressed', 'true');
+    expect(ticked()).toBe(1);
+    expect(notify()).toHaveClass('primary');
+    await expectNoA11yViolations(container);
+    await userEvent.click(notify() as HTMLElement);
+    expect(send).toHaveBeenCalledWith(uuid(5000), 'player-token-1', [{ item: 'ci1', qty: 2 }]);
+    expect(await screen.findByText('Запрос отправлен владельцу списка.')).toBeInTheDocument();
+  });
+
+  it('ticks by a press on a row from 761 px too, and opens the card again after the mode', async () => {
+    const { container } = open('#/s/player-token-1');
+    await screen.findByRole('heading', { level: 1, name: 'Лавка кузнеца' });
+    await selecting();
+    const row = container.querySelector('button.row-main') as HTMLElement;
+    await userEvent.click(row);
+    expect(row).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await expectNoA11yViolations(container);
+    await userEvent.click(within(bar()).getByRole('button', { name: 'Снять выделение' }));
+    expect(screen.getByRole('button', { name: 'Взять предметы' })).toHaveFocus();
+    await userEvent.click(container.querySelector('button.row-main') as HTMLElement);
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+  });
+
+  it('holds the add, the print and the copy in «Ещё» up to 760 px, and one row of buttons from 761 px', async () => {
+    const viewport = fakeViewport('narrow');
+    const { container } = open('#/s/player-token-1', fakeCloud(SEED), { viewport });
     await tickFirst();
-    expect(notify()).toBeNull();
-    expect(within(bar()).queryByRole('button', { name: 'Скопировать текст' })).toBeNull();
-    expect(within(bar()).getByRole('button', { name: 'В список' })).toBeEnabled();
-    const more = within(bar()).getByRole('button', { name: 'Ещё' });
-    await userEvent.click(more);
+    expect(within(bar()).queryByRole('button', { name: 'В список' })).toBeNull();
+    await userEvent.click(within(bar()).getByRole('button', { name: 'Ещё' }));
     const items = within(screen.getByRole('menu')).getAllByRole('menuitem');
     expect(items.map((i) => i.textContent)).toEqual([
+      'В список',
+      'Печать',
       'Скопировать текст',
-      'Отправить запрос владельцу'
+      'Снять выделение'
     ]);
     expect(items.every((i) => !(i as HTMLButtonElement).disabled)).toBe(true);
     await expectNoA11yViolations(container);
-    await userEvent.click(items[1] as HTMLElement);
-    expect(send).toHaveBeenCalledWith(uuid(5000), 'player-token-1', [{ item: 'ci1', qty: 2 }]);
-    expect(await screen.findByText('Запрос отправлен владельцу списка.')).toBeInTheDocument();
-    expect(screen.queryByRole('menu')).toBeNull();
-    await userEvent.click(within(bar()).getByRole('button', { name: 'Ещё' }));
-    expect(screen.getByRole('menuitem', { name: 'Запрос отправлен' })).toBeDisabled();
     viewport.set('wide');
     await waitFor(() => {
       expect(
-        within(bar()).getByRole('button', { name: 'Скопировать текст' })
-      ).toBeInTheDocument();
+        [...bar().querySelectorAll('.selacts .btn')].map((b) => b.textContent.trim())
+      ).toEqual(['Сообщить, что беру', 'В список', 'Печать', 'Скопировать текст']);
     });
-    expect(within(bar()).getByRole('button', { name: 'Запрос отправлен' })).toBeDisabled();
+    expect(within(bar()).getByRole('button', { name: 'В список' })).not.toHaveClass('primary');
+  });
+
+  it('leads «В список» of «Ещё» through the sign-in with the ticks and their counts', async () => {
+    const { cloud, container } = open('#/s/player-token-1', fakeCloud(SEED), {
+      viewport: fakeViewport('narrow')
+    });
+    await tickFirst();
+    await userEvent.click(screen.getByRole('button', { name: 'Мин, взять 1: Спальный мешок' }));
+    const add = async (): Promise<void> => {
+      await userEvent.click(within(bar()).getByRole('button', { name: 'Ещё' }));
+      await userEvent.click(screen.getByRole('menuitem', { name: 'В список' }));
+    };
+    await add();
+    expect(within(bar()).getByRole('button', { name: 'Войти' })).toHaveFocus();
+    expect(notify()).toBeNull();
+    await expectNoA11yViolations(container);
+    await userEvent.click(within(bar()).getByRole('button', { name: 'Отмена' }));
+    await waitFor(() => {
+      expect(within(bar()).getByRole('button', { name: 'Ещё' })).toHaveFocus();
+    });
+    await add();
+    const ask = vi.spyOn(AppState.prototype, 'askSignIn');
+    await userEvent.click(within(bar()).getByRole('button', { name: 'Войти' }));
+    expect(ask).toHaveBeenCalledWith({
+      hash: '#/s/player-token-1',
+      action: { do: 'addToList', key: 'sel', ids: ['ci1'], picked: { ci1: 1 } }
+    });
+    ask.mockRestore();
+    expect(cloud).toBeDefined();
+  });
+
+  it('keeps the set of a GM link: the gold save, «Выбрать», «В список» in the bar and the request in «Ещё»', async () => {
+    const { container } = open('#/s/gm-token-1', fakeCloud(SEED), {
+      viewport: fakeViewport('narrow')
+    });
+    await screen.findByRole('heading', { level: 1, name: 'Лавка кузнеца' });
+    expect(screen.getByRole('button', { name: 'Сохранить в мои списки' })).toHaveClass(
+      'primary'
+    );
+    expect(screen.queryByRole('button', { name: 'Взять предметы' })).toBeNull();
+    await selecting();
+    const row = container.querySelector('.crow .cbody') as HTMLElement;
+    expect(row).not.toHaveAttribute('aria-pressed');
+    await userEvent.click(rowCheckboxes()[0] as HTMLElement);
+    expect(within(bar()).getByRole('button', { name: 'В список' })).toHaveClass('primary');
+    await userEvent.click(within(bar()).getByRole('button', { name: 'Ещё' }));
+    expect(screen.getAllByRole('menuitem').map((i) => i.textContent)).toEqual([
+      'Печать',
+      'Скопировать текст',
+      'Сообщить, что беру',
+      'Снять выделение'
+    ]);
+    await expectNoA11yViolations(container);
   });
 
   it('numbers the rows 1 to N from 761 px, not with the roll number of the book', async () => {
@@ -1446,13 +1536,18 @@ describe('a purchase request', () => {
     expect(nums).toEqual(nums.map((_, i) => String(i + 1)));
   });
 
-  it('disables both items of «Ещё» until an entry is ticked', async () => {
+  it('disables the actions of «Ещё» until an entry is ticked', async () => {
     open('#/s/player-token-1', fakeCloud(SEED), { viewport: fakeViewport('narrow') });
     await screen.findByRole('heading', { level: 1, name: 'Лавка кузнеца' });
     await selecting();
     await userEvent.click(within(bar()).getByRole('button', { name: 'Ещё' }));
     const items = within(screen.getByRole('menu')).getAllByRole('menuitem');
-    expect(items.map((i) => (i as HTMLButtonElement).disabled)).toEqual([true, true]);
+    expect(items.map((i) => (i as HTMLButtonElement).disabled)).toEqual([
+      true,
+      true,
+      true,
+      false
+    ]);
   });
 
   it('drops a ticked entry the list no longer holds after the owner applies the request', async () => {
@@ -1809,7 +1904,9 @@ describe('the filter', () => {
         'aria-expanded',
         'false'
       );
-      expect(container.querySelector('.lfind')?.lastElementChild).toHaveClass('selmode');
+      /* A players' link has «Взять предметы» over the row in the place of «Выбрать». */
+      expect(container.querySelector('.lfind .selmode')).toBeNull();
+      expect(screen.getByRole('button', { name: ru.takeItems })).toBeInTheDocument();
       expect(count(container)).toBe('8 позиций');
       await expectNoA11yViolations(container);
     });

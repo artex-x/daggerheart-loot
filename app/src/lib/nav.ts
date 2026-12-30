@@ -1,5 +1,5 @@
-/* The navigation has four jobs, and a mode row on the roll sections
- * (docs/decisions/2026-12-25-lists-is-the-fourth-job-and-a-phone-has-a-bottom-bar.md).
+/* The navigation has five jobs, the last one after sign-in, and a mode row on the roll
+ * sections (docs/specs/ROUTES.md, "Sections").
  * The sections and their addresses do not change; only what lights does.
  *
  * Pure module: no DOM, no data. */
@@ -26,8 +26,8 @@ export const SUPPLEMENTS = [
   'roll/bw'
 ] as const satisfies readonly Section[];
 
-/** The four jobs of the navigation. */
-export type Job = 'roll' | 'tables' | 'search' | 'lists';
+/** The five jobs of the navigation. */
+export type Job = 'roll' | 'tables' | 'search' | 'lists' | 'homebrew';
 
 /** Returns whether a section is a supplement, that is, reached through the mode picker's sheet. */
 export function isSupplement(s: Section | null): boolean {
@@ -39,18 +39,21 @@ export function isRoll(s: Section | null): boolean {
   return s !== null && s.startsWith('roll/');
 }
 
-/** Returns the job that lights for a route: every roll section is the roll job, and the
- *  lists, one list, «Мои предметы» and its editor are the lists job. */
+/** Returns the job that lights for a route: every roll section is the roll job, the
+ *  lists and one list are the lists job, and «Хоумбрю» and its editor are the homebrew job. */
 export function jobOf(r: Route): Job | null {
   switch (r.kind) {
     case 'section':
-      return r.section.startsWith('roll/') ? 'roll' : (r.section as Exclude<Job, 'roll'>);
+      return r.section.startsWith('roll/')
+        ? 'roll'
+        : (r.section as Exclude<Job, 'roll' | 'homebrew'>);
     case 'tables':
       return 'tables';
     case 'storedList':
+      return 'lists';
     case 'homebrew':
     case 'homebrewItem':
-      return 'lists';
+      return 'homebrew';
     default:
       return null;
   }

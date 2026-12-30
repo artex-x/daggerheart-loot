@@ -9,8 +9,8 @@
   /* The modes of the eighteen roll sections: the Core rules, the alternate tables, the whole
      catalog and the fifteen supplements (docs/specs/FEATURES.md, "Chrome"). Up to 760 px one
      picker that names the lit mode, in the picker row of the roll page; from 761 px the four
-     pills of the page head, the fourth one «Дополнения» opening the same sheet. Its own controls, not `Chip`:
-     `Chip`'s button form is a pressed toggle. The styles compose Chip's tokens. Each control
+     underlined controls of the page head, the fourth one «Дополнения» opening the same sheet.
+     Not `Chip`, whose button form is a pressed toggle; the look is its link form. Each control
      carries `data-section`, the canonical key the route contract reads
      (`tests/app/contracts.js`). */
   import { tick } from 'svelte';
@@ -88,7 +88,7 @@
     close();
   }
 
-  /* A press on a pill that leaves the lit mode: only that one mounts the row again. */
+  /* A press on a link that leaves the lit mode: only that one mounts the row again. */
   function press(to: Section): void {
     if (to !== mode) pressed = true;
   }
@@ -116,8 +116,7 @@
           onclick={() => {
             press(s);
           }}
-          aria-current={s === mode ? 'page' : undefined}
-          ><span class="pl" data-label={t[key]}>{t[key]}</span></a
+          aria-current={s === mode ? 'page' : undefined}>{t[key]}</a
         >
       {/each}
       <button
@@ -151,12 +150,12 @@
     flex: 1 1 auto;
   }
 
-  /* The pills' box in the page head (DESIGN.md, "The Head Order Rule"). */
+  /* The links' box in the page head (DESIGN.md, "The Head Order Rule"). */
   .modes-in {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 4px 8px;
   }
 
   .mode {
@@ -164,59 +163,40 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
-    min-height: var(--thumb);
+    min-width: var(--thumb);
+    min-height: max(32px, var(--thumb));
     text-decoration: none;
-    border: 1px solid var(--line2);
-    background: var(--surface);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
     color: var(--muted);
-    padding: 7px 12px;
-    border-radius: 999px;
+    padding: 0 6px;
     font: inherit;
-    font-size: var(--t-data);
-    font-weight: 540;
+    font-size: var(--t-small);
+    font-weight: 600;
     text-align: center;
     transition: 0.15s;
     cursor: pointer;
   }
 
   .mode:hover {
-    border-color: var(--gold);
     color: var(--txt);
   }
 
-  /* The current place: the gold of a chosen chip. */
+  /* The current place: a gold underline, never a fill (DESIGN.md, "The Seal Rule"). */
   .mode.on {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: var(--ink-on-gold);
-    font-weight: 650;
+    color: var(--gold-soft);
+    border-bottom-color: var(--gold);
   }
 
   @media (forced-colors: active) {
-    .mode.on {
-      forced-color-adjust: none;
-      background: Highlight;
-      color: HighlightText;
-      border-color: Highlight;
+    .mode {
+      border-bottom-color: Canvas;
     }
-  }
 
-  /* The label keeps the width of its lit weight, so a lit pill does not move its neighbors
-     (DESIGN.md, "Sibling pills"). */
-  .pl {
-    display: inline-grid;
-  }
-
-  .pl::after {
-    content: attr(data-label) / '';
-    height: 0;
-    overflow: hidden;
-    visibility: hidden;
-    font-weight: 650;
-  }
-
-  .sup {
-    padding-right: 9px;
+    .mode.on {
+      border-bottom-color: Highlight;
+    }
   }
 
   @media print {

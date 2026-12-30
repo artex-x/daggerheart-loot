@@ -1,6 +1,7 @@
 <script lang="ts">
   /* The search row of the list pages (docs/specs/FEATURES.md, "Account and browser lists",
-     "Lists"): the search box, «Фильтры · N» while a filter row exists and «Выбрать» last,
+     "Lists"): the search box, «Фильтры · N» while a filter row exists and «Выбрать» last
+     («Все» in its place up to 760 px in the mode),
      then the filter as a sheet at every width. The page owns the query, the picks and
      whether the sheet is open: the shared page opens it from its address. The lists index
      passes no filter rows: a list has only a name. */
@@ -9,6 +10,7 @@
   import FilterPanel from './FilterPanel.svelte';
   import ResultSaid from './ResultSaid.svelte';
   import SearchBox from './SearchBox.svelte';
+  import SelAll from './SelAll.svelte';
   import SelMode from './SelMode.svelte';
   import type { FacetRow } from '../lib/facets.js';
   import { chosenLabels, type FilterState } from '../lib/filters.js';
@@ -40,6 +42,8 @@
     /** Draws «Выбрать». */
     selectable: boolean;
     onselect: () => void;
+    /** The page's own ticks for «Все» (`SelAll`); `app`'s without them. */
+    ticks?: { total: number; picked: number; onall: (on: boolean) => void } | undefined;
     /** After the search box, in the same row (the lists index's count from 761 px). */
     beside?: Snippet | undefined;
     /** The count to announce; `''` while nothing narrows the page. */
@@ -66,6 +70,7 @@
     label,
     selectable,
     onselect,
+    ticks,
     beside,
     said = '',
     toggle = $bindable()
@@ -96,7 +101,10 @@
       onclick={onopen}>{n ? t.filtersN.replace('%n', String(n)) : t.filters}</Button
     >
   {/if}
-  {#if selectable}<SelMode label={t.selectMode} onclick={onselect} />{/if}
+  {#if selectable}<SelMode
+      label={t.selectMode}
+      onclick={onselect}
+    />{:else if app.selecting && app.band === 'narrow'}<SelAll {app} {...ticks} />{/if}
 </div>
 {#if rows.length}
   <FilterPanel

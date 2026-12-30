@@ -8,6 +8,7 @@
      a tie, and the «Свои предметы» switch hides them for the visit. The kinds are search's
      own (`AppState.searchKinds`), apart from the roll pages'. */
   import { onDestroy, tick, untrack } from 'svelte';
+  import type { Snippet } from 'svelte';
   import Button from './Button.svelte';
   import Chip from './Chip.svelte';
   import ChipRow from './ChipRow.svelte';
@@ -20,9 +21,12 @@
   import RecordHost from './RecordHost.svelte';
   import ResultSaid from './ResultSaid.svelte';
   import SearchBox from './SearchBox.svelte';
+  import SelAll from './SelAll.svelte';
   import SelMode from './SelMode.svelte';
   import Switch from './Switch.svelte';
   import TableRows from './TableRows.svelte';
+  import { keepRowsStart } from './rowsStart.svelte.js';
+  import { focusSelAll } from './selFocus.js';
   import { kindOf } from '../lib/data.js';
   import type { FacetRow } from '../lib/facets.js';
   import type { FilterState } from '../lib/filters.js';
@@ -31,7 +35,7 @@
   import { plural } from '../lib/plural.js';
   import { KINDS } from '../lib/types.js';
   import type { Dict } from '../lib/dict.js';
-  import type { Kind } from '../lib/types.js';
+  import type { Kind, Record_ } from '../lib/types.js';
   import type { Band } from '../ports/index.js';
   import type { AppState } from '../state/app.svelte.js';
 
@@ -96,6 +100,13 @@
 
   const picked = $derived(KINDS.filter((k) => app.searchKinds[k]));
   const narrowed = $derived(picked.length < KINDS.length);
+  /* What the reader asked for: a new answer draws in steps again (`DrawShare`). */
+  const fresh = $derived(`${picked.join()}|${q}`);
+  keepRowsStart(
+    () => app,
+    () => fresh
+  );
+  const drawnIds = $derived(found.map((it) => it.id));
   const kindState = $derived<FilterState>(narrowed ? { kind: picked } : {});
   const rows = $derived<FacetRow[]>([
     {
@@ -119,7 +130,7 @@
 
   /* The selection bar's «Все» ticks the rows drawn here. */
   $effect(() => {
-    const ids = found.map((it) => it.id);
+    const ids = drawnIds;
     untrack(() => {
       app.setSelectable(ids);
     });
@@ -137,11 +148,11 @@
     }
   });
 
-  /* «Выбрать» opens the selection mode; the focus moves to the bar's «Все». */
+  /* «Выбрать» opens the selection mode; the focus moves to «Все». */
   async function startSelecting(): Promise<void> {
     app.selecting = true;
     await tick();
-    document.querySelector<HTMLElement>('.selbarwrap .selall input')?.focus();
+    focusSelAll();
   }
 
   /* The kind sheet up to 760 px: page memory, closed when the band leaves `narrow`. */
@@ -225,8 +236,12 @@
 
 <ResultSaid text={said} />
 
-<RecordHost {app} {index}>
-  {#snippet children(openRecord)}
+<RecordHost {app} {index} walk={drawnIds} pane emptyCloses>
+  {#snippet children(
+    openRecord: (r: Record_, e?: MouseEvent) => void,
+    pane: Snippet | null,
+    current: string | null
+  )}
     {#if !index}
       <NoData>{t.noData}</NoData>
     {:else}
@@ -260,6 +275,8 @@
               void startSelecting();
             }}
           />
+        {:else if app.selecting && band === 'narrow'}
+          <SelAll {app} />
         {/if}
       </div>
 
@@ -325,14 +342,16 @@
       {/if}
 
       {#if !terms.length}
-        <Empty title={t.searchWhat} glyph={kindGlyph('item', undefined)}>
-          <p class="cause">{t.searchStartSub}</p>
-          <ChipRow>
-            {#each [t.searchEx1, t.searchEx2, t.searchEx3] as ex (ex)}
-              <Chip label={ex} neutral on={false} onclick={() => void tryExample(ex)} />
-            {/each}
-          </ChipRow>
-        </Empty>
+        <div class="start">
+          <Empty title={t.searchWhat} glyph={kindGlyph('item', undefined)}>
+            <p class="cause">{t.searchStartSub}</p>
+            <ChipRow>
+              {#each [t.searchEx1, t.searchEx2, t.searchEx3] as ex (ex)}
+                <Chip label={ex} neutral on={false} onclick={() => void tryExample(ex)} />
+              {/each}
+            </ChipRow>
+          </Empty>
+        </div>
       {:else if !found.length}
         <Empty title={t.nothing} glyph={kindGlyph('item', undefined)}>
           <p class="cause">{emptyCause}</p>
@@ -341,25 +360,32 @@
           >
         </Empty>
       {:else}
-        <!-- The first row is the page's primary content: no section head comes before it. -->
-        <TableRows
-          primary
-          entries={found.map((it) => ({ it }))}
-          view="list"
-          lang={app.lang}
-          ticks={app.selecting}
-          {terms}
-          numLabeled
-          selected={(id: string) => app.sel.has(id)}
-          artBroken={(id: string) => app.artBroken(id)}
-          ontoggle={(id: string) => {
-            app.toggleSel(id);
-          }}
-          onartfail={(id: string) => {
-            app.markArtBroken(id);
-          }}
-          onopen={openRecord}
-        />
+        <div class="body" class:withpane={pane}>
+          {@render pane?.()}
+          <!-- The first row is the page's primary content: no section head comes before it. -->
+          <div class="rowscol">
+            <TableRows
+              primary
+              {fresh}
+              {current}
+              entries={found.map((it) => ({ it }))}
+              view="list"
+              lang={app.lang}
+              ticks={app.selecting}
+              {terms}
+              numLabeled
+              selected={(id: string) => app.sel.has(id)}
+              artBroken={(id: string) => app.artBroken(id)}
+              ontoggle={(id: string) => {
+                app.toggleSel(id);
+              }}
+              onartfail={(id: string) => {
+                app.markArtBroken(id);
+              }}
+              onopen={openRecord}
+            />
+          </div>
+        </div>
       {/if}
     {/if}
   {/snippet}
@@ -397,7 +423,7 @@
     display: flex;
     gap: 10px;
     align-items: center;
-    margin: 12px 0 6px;
+    margin: 12px 0 8px;
   }
 
   .searchrow :global(input[type='search']),
@@ -463,8 +489,24 @@
     overflow-wrap: anywhere;
   }
 
-  /* DESIGN.md "Components", "The Field Measure Rule": the next controls follow the box. */
+  .body.withpane {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .rowscol {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* DESIGN.md "Components", "The Field Measure Rule": the next controls follow the box, and
+     the start plate has its width. */
   @media (min-width: 761px) {
+    .start {
+      max-width: 720px;
+    }
+
     .searchrow .grow {
       max-width: 720px;
     }
