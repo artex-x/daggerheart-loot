@@ -91,6 +91,13 @@
     color: var(--txt);
   }
 
+  /* On a phone the box fills its row, so the rows' notes share one right edge. */
+  @media (max-width: 760px) {
+    .hitnote {
+      width: auto;
+    }
+  }
+
   .hitnote.gm {
     background: var(--bg2);
   }

@@ -415,19 +415,20 @@
       {/if}
       <!-- The lead line: the count, the update, and a button for each note the link holds. -->
       {#snippet sub()}
+        <!-- A no-break space keeps a note's «·» with the part before it. -->
         {countText}{#if view?.shared}{` · ${agoText(
             Date.parse(view.shared.updated_at),
             app.now,
             app.lang,
             app.t,
             'updated'
-          )}`}{/if}{#if shared?.note}&#32;·&#32;<MetaToggle
+          )}`}{/if}{#if shared?.note}&nbsp;·&#32;<MetaToggle
             label={t.note}
             expanded={pubOpen}
             onclick={() => {
               pubOpen = !pubOpen;
             }}
-          />{/if}{#if shared?.hnote}&#32;·&#32;<MetaToggle
+          />{/if}{#if shared?.hnote}&nbsp;·&#32;<MetaToggle
             label={t.noteHid}
             expanded={gmOpen}
             onclick={() => {

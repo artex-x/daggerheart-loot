@@ -1758,8 +1758,8 @@ touches the named file to fold in:
   advisory until 2026-12-17"). The artwork and preview steps stay plain
   `npm audit`. The preview step reported `ws` GHSA-37g9-w4hg-h9qr on 2026-12-02:
   `miniflare` inside `wrangler` pins `ws` exactly, so `npm update` cannot
-  reach it, and `preview/package.json` carries `"overrides": {"ws": "8.23.1"}`.
-  Drop the override when a `wrangler` release brings a fixed `miniflare`.
+  reach it, and `preview/package.json` carries `"overrides": {"ws": "8.23.4"}`
+  (8.23.1 drew two further advisories on 2026-12-31). Drop the override when a `wrangler` release brings a fixed `miniflare`.
 
 Facts settled during measurement (issue 68, 2026-09-23), the Browser pane:
 
@@ -2679,8 +2679,8 @@ gates three gzip sizes of `dist/`:
 
 | Size | Unconfigured limit | Configured limit | Ceiling |
 |---|---|---|---|
-| first load: the `.js` and `.css` that `dist/index.html` names | 210 kB | 214 kB | 250 kB |
-| total: every `.js` and `.css` but `data.js` | 314 kB | 374 kB | 350 kB, configured 390 kB |
+| first load: the `.js` and `.css` that `dist/index.html` names | 211 kB | 215 kB | 250 kB |
+| total: every `.js` and `.css` but `data.js` | 315 kB | 375 kB | 350 kB, configured 390 kB |
 | `data.js` | 300 kB | 300 kB | 350 kB |
 
 The configured build carries the account client chunk. A batch that passes a

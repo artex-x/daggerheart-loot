@@ -244,6 +244,17 @@
     white-space: nowrap;
   }
 
+  /* A long kind word takes two lines inside its badge at 320 px, not over the chevron. */
+  @media (max-width: 359px) {
+    .cmeta :global(.badge) {
+      flex: 0 1 auto;
+      min-width: 0;
+      padding: 0 3px;
+      letter-spacing: 0;
+      white-space: normal;
+    }
+  }
+
   .cpr {
     font-weight: 600;
     color: var(--txt);

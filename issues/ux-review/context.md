@@ -175,6 +175,93 @@ State whether the project's usability standards must be raised.
   to the front, and `Page.captureScreenshot` hangs. The phone is 360x641 at dpr 3.
   Seen on the first capture, for the third review: on `/roll/std` the 2d12 and 3d12 labels wrap to two
   lines, and their text nearly touches the box's top and bottom (the second die row looks different).
+- REVERT AT CLOSEOUT, laptop (owner, 2026-12-30: "can we also not block laptop?"): on charger,
+  `standby-timeout-ac` was 30 and `monitor-timeout-ac` was 10 (minutes); both are now 0. Restore with
+  `powercfg /change standby-timeout-ac 30` and `powercfg /change monitor-timeout-ac 10`.
+- PHONE REVIEW DONE (2026-12-30): both phone settings restored (0 and 120000), adb server stopped,
+  captures deleted. The Brave tabs on the loot site are still open (the close query hung). The owner
+  still has to turn off USB debugging and turn Auto Blocker on.
+- Owner, 2026-12-30 (O20): a report HTML of the third round, before and after for each finding. Make it
+  when B6 is committed: "before" from the released build, "after" from a B6 build, to
+  `issues/ux-review/mocks/third-report.html`, and send it to the owner.
+- Owner, 2026-12-30 (O21): "dispatch ux-review but once this is done": when B6, the choices page and the
+  O20 report are done, start the card `task_0c85e263` (`start_session` with that `proposal_id` only),
+  after the build server is stopped and the handoff is current.
+- Owner, 2026-12-30 (O22), answer to `mocks/third-review.html`: C1-C4 approved, C7 and C8 keep. C5 open:
+  in the list row the position and price controls sit too close to see where one ends. C6 open: fit the
+  tier control in one row too (owner's idea: N/A 1 2 3 4 A; open to proposals).
+- Owner, 2026-12-30 (O23): C5 = variant D (two equal columns, label «Позиция», accessible name keeps
+  «Позиция в списке», «Заметка» and «Ещё» under the same columns; keep the drag grip where it is needed).
+  C6 = variant A (`-` 1 2 3 4 «А», accessible names «Без ранга» and «Артефакт»). The owner asked about a
+  tooltip for «А»: a tooltip does not show on touch, so the default is a `title` on `-` and «А» plus the
+  short note «А - артефакт» on the label line, drawn only while «А» is offered.
+- Owner, 2026-12-30 (O24): "do we want to expand it to full No and Artifact on higher resolutions?"
+  Orchestrator's recommendation, taken unless the owner says no: from 601 px the tier control shows the
+  full words «Без ранга» and «Артефакт» (one row, content width) and draws no note and no title; up to
+  600 px it shows `-` and «А» with the note. The orchestrator's mock at 1180 px showed that the six full
+  words wrap in the half column beside «Класс»: from 601 px a tier control that offers «Артефакт» takes a
+  full form row, so it stays on one line at every width. The range and other tracks end at their last
+  option (T3-2), which the owner asked about.
+- Owner, 2026-12-30 (O25): artifact and cursed ranks become Vault of Ages only: "sounds too
+  complicated, let's make it vault of ages only, we can even create some different category for it
+  setting rank to no and adding some additional label such as artifact or cursed item". A separate task
+  (file format, API, database, stored items: a contract change with a plan review), after this release.
+  Orchestrator's proposal for it: a homebrew item with `A` or `C` (stored, copied or imported) becomes
+  rank none plus a label «Артефакт» / «Проклятый предмет», so old files still import and nothing is lost.
+  B6 therefore drops the work that is only for `A`: no short `-`/«А», no note, no title, no full row
+  (replaces O23's C6 part and O24); C6 keeps the pill shape and one row for the five options.
+  Later the same day: "just make sure that things such as filters roll items etc keep working, we can
+  also make it not separate label but a different source (e.g. how community items work)". Requirements
+  for that task: table filters, rolls, search, print, lists, shared links, API and files keep working for
+  these items; compare three carriers (new label; a homebrew source; a section of the item's source).
+  Note: an item has one source, and an item with no source has no section.
+  Then the owner: "yeah sorry I meant section in source such as Highborne" - the carrier is a section.
+  Production count, read-only, 2026-12-30: 69 homebrew items of 5 accounts; 2 items of one account hold
+  `tier: "A"` (kind `item`), none `C`, no equipment `eq.tier: "A"`. List snapshots were not counted.
+  Both are items of one account, created 2026-10-08, each in a source and a section (not "no source").
+  The owner asked whether they are theirs; the address differs from the session's user. Delete nothing
+  without the owner's explicit yes that names the two items.
+  DONE 2026-12-30: the owner said the account is theirs and asked to set "no rank" instead. `tier` was
+  removed from both items in production (revision 3). After it: 0 items with `A`/`C`, 69 items. Old
+  value of both: `"A"`. The later task has no production rows to convert.
+- Owner, 2026-12-30 (O26), about that task: "keep it simple". Scope: a homebrew item never holds `A` or
+  `C`; a file, the API or a copy that brings one gives an item with no rank. No «Vault of Ages» source,
+  no section, no label is created by the app (the reader can make a section by hand). This replaces the
+  label and section proposals of O25. The owner asked whether an error is needed. Orchestrator's
+  recommendation, unless the owner says no: no error (old files must import); drop the rank and say so in
+  one line of the import preview; the API accepts the value and drops it, stated in its docs.
+  Owner, later (replaces that recommendation): "we can show error instead of adding additional logic
+  to handle old fields that are unlikely used". So `A` and `C` leave the allowed values and fail with
+  the existing invalid-value error, in files and the API; no conversion. A format version bump is the
+  planner's call; the orchestrator's view is that the error does not need one.
+- Owner, 2026-12-31 (O27): "add it to the plan after artifact/cursed is dropped, I will be afk, make sure
+  to deliver all tasks". Queue: (1) finish ux-review (B6, its review, release, the O20 report,
+  closeout); (2) `issues/vault-only-ranks/`; (3) `issues/pick-controls/`. Deliver each to `main`: the
+  owner's standing approval covers push, squash and release for all three, after a review and a green CI
+  run. Take the recommended option at each choice and log it in chat; stop only on a real blocker.
+  Carry this queue into each handoff until the last task is released.
+- Owner, 2026-12-31 (O28): the «Бросок по списку» panel wastes space. Proposal sent with mocks
+  (`scratchpad/third-mocks/roll-list-<width>.png`): from a 641 px panel the roll page's single-result
+  form (full width, 300 px picture, text right), quantity, price and notes in the text column, «Показать
+  в списке» in the action row; up to 640 px the row face. Change in `ListPage.svelte` (`.lroll-wrap`:
+  `lone`), two snippets in `RollResult.svelte`, a facts slot in `RecordCard.svelte`; `FEATURES.md`
+  "a card face beside its notes"; goldens. Approved by the owner 2026-12-31 ("Yes, build it"); in B6.
+- Owner, 2026-12-31 (O29): in the lone roll result the rule blocks (references) are wider than the
+  description, unlike the card and the record page. Default taken: one width for the whole text column
+  (description, stats, rule blocks, list facts) at the text measure, also in the O28 panel. In B6.
+- Owner, 2026-12-31 (O30): AFK for about 8 hours. Defaults told to the owner: the `minimatch` alert
+  is fixed as a small separate update at the end of the queue unless the owner says no; at closeout,
+  copy the HTML pages of `mocks/` to `C:\Users\Ignat\.dhloot\notes\` before the directory is deleted.
+- Owner, 2026-12-31 (O31): on «Вся база», «Изменить, что бросить» does nothing visible on a desktop
+  (the settings are already open); "shouldn't it reset it to default instead?". Decided: yes, at every
+  width the button resets the roll settings of that page to their defaults and is named «Сбросить
+  настройки» / "Reset settings", with focus going to the roll button. In B6.
+  The phone is unplugged, USB debugging off and Auto Blocker on (owner).
+- Owner, 2026-12-31 (O32): the «Сколько» track of the roll panel stretches past its options; "it
+  should be consistent across all views how we structure it". One rule for every segmented control, to
+  state in `DESIGN.md`: from 601 px the track ends at its last option; up to 600 px it fills the field
+  in equal parts. A grid Seg (too many options for one row) is the only other form. Check each Seg on
+  each page. In B6 (T3-2).
 - Owner, 2026-12-30 (O13): phone check over adb approved, in the final review round. The owner connects
   the phone (USB debugging, Brave open) then: tell them when the round starts and wait for them, but do
   not block the other reviews. Download Google's Android platform-tools at that time (approved), outside

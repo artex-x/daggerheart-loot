@@ -54,20 +54,29 @@
   const index = $derived(app.index);
 
   /* Tab memory (docs/specs/STATE.md): nothing here is stored. */
+  const defaults = () => ({
+    mode: 'any' as const,
+    n: 1,
+    counts: { weapon: 1, secondary: 1, armor: 1, item: 1, consumable: 1 },
+    tiers: [],
+    books: [],
+    frames: [],
+    own: false
+  });
   const { fresh, c } = untrack(() => {
     const first = app.rolls.catalog === null;
-    app.rolls.catalog ??= {
-      mode: 'any',
-      n: 1,
-      counts: { weapon: 1, secondary: 1, armor: 1, item: 1, consumable: 1 },
-      tiers: [],
-      books: [],
-      frames: [],
-      own: false,
-      results: []
-    };
+    app.rolls.catalog ??= { ...defaults(), results: [] };
     return { fresh: first, c: app.rolls.catalog };
   });
+  let rollButton = $state<HTMLButtonElement | undefined>(undefined);
+
+  /* The empty plate's way out: the settings go back to the first visit's, the draw stays,
+     and the focus moves to «Бросить» (rule 20). */
+  async function resetSettings(): Promise<void> {
+    Object.assign(c, defaults());
+    await tick();
+    rollButton?.focus();
+  }
   let srcOpen = $state(false);
   let booksOpen = $state(false);
   let rerolledName = $state<string | null>(null);
@@ -333,7 +342,7 @@
           />
         </div>
       {/if}
-      <Button variant="primary" disabled={drawTotal === 0} onclick={roll}
+      <Button variant="primary" bind:el={rollButton} disabled={drawTotal === 0} onclick={roll}
         ><Icon name="die" />{t.roll}</Button
       >
     </div>
@@ -481,7 +490,7 @@
     {/if}
   {/snippet}
 
-  {#snippet results(openRecord, openSettings)}
+  {#snippet results(openRecord)}
     {#if asking && app.newListTarget === 'prompt'}
       <SignInPrompt
         {app}
@@ -498,8 +507,9 @@
     {/if}
     {#if drawTotal === 0}
       <Empty title={t.drawEmpty}>
-        <p class="esub">{t.drawEmptySub}</p>
-        <Button size="sm" onclick={openSettings}>{t.drawChange}</Button>
+        <!-- With records in the pools only the counts can be at 0. -->
+        <p class="esub">{total ? t.drawNoCount : t.drawEmptySub}</p>
+        <Button size="sm" onclick={() => void resetSettings()}>{t.drawReset}</Button>
       </Empty>
     {:else if index && shown.length}
       <div class="draw" class:lone={shown.length === 1} data-primary>

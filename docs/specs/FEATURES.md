@@ -67,7 +67,8 @@ starts with one random record, and a return shows the same draw and choices.
   two results side by side in a results column of at least 641 px. Otherwise each result is
   the row face: the picture 96 px beside the text, no number (the results line names the
   roll). A lone result in a column of at least 641 px fills the column as the row face with a
-  300 px picture, its text at most 70 characters wide and «В список» at its own width. Two
+  300 px picture, its whole text column (description, stats, rule blocks and a list's facts)
+  at most 70 characters wide and «В список» at its own width. Two
   tall faces each stand in the middle of their half. «ИЛИ» / "OR" stands between two results as a plain word. A result draws no
   relation line, no set line and no tier ladder, and no «Core» badge; another book
   keeps its badge. A rolled line head is no exception: its other tiers open from
@@ -77,7 +78,8 @@ starts with one random record, and a return shows the same draw and choices.
   on «Вся база» the row is «Перебросить», «В список»
   and «Ещё», which holds «Поделиться» first. A sign-in loads the page again and drops the
   roll, so a sign-in from the row's «В список» returns to the record's own page, with the menu open there.
-  Up to 359 px «В список» and «Перебросить» draw no icon. In the roll settings and the filter
+  Up to 359 px, from 601 to 760 px and from 1000 to 1120 px «В список» and «Перебросить»
+  draw no icon, so «Ещё» stays on their line. In the roll settings and the filter
   column and sheet the chips of a row fill each line, except in the roll settings from 761 to
   999 px (DESIGN.md, "Chips").
 - The five dice of Core rules are the page's main action, under the caption «Бросить» /
@@ -326,8 +328,11 @@ are `app/src/lib/catalogRoll.ts`).
   left it is disabled and its name says «Нечего перебросить: при этом выборе других
   нет». The focus goes to the new card's «Перебросить»; after «Бросить» it stays there.
 - With a total of 0 «Бросить» is disabled, the results line reads «Бросок: ничего» /
-  "Roll: nothing", and the plate «Нечего бросать» / "Nothing to roll" offers «Изменить,
-  что бросить», which opens «Настроить» and focuses its first control.
+  "Roll: nothing", and the plate «Нечего бросать» / "Nothing to roll" offers «Сбросить
+  настройки» / "Reset settings", which puts the roll settings back to their first state,
+  keeps the draw and focuses «Бросить». Its line says «При
+  этом ранге и источнике ничего нет.» for empty pools, and «Задайте, сколько бросить.» /
+  "Set how many to roll." when the pools hold records and every count is 0.
 - Set actions, with two or more results: up to 760 px the first two items of the picker
   row's «Ещё», «Все в список» / "All to a list" and «Скопировать все» / "Copy all"; from
   761 px two buttons of the results line. «Скопировать все» copies the set in the
@@ -631,8 +636,10 @@ are `app/src/lib/catalogRoll.ts`).
   while the row has no pick; a press on it clears the row. A picked value is
   gold. The head reads «Фильтры · N» («Фильтры» at no pick), then «Сбросить»
   and, where the address carries the filter, «Ссылка на фильтры» once a value
-  is picked. The sheet adds «Закрыть» to its head and a foot with «Сбросить»
-  and «Показать N» (the shown count); Escape, «Закрыть» and a press on the
+  is picked. Up to 480 px the sheet's head draws «Ссылка на фильтры» as its link icon, with
+  the words as its name, and the title stays on one line. The sheet adds «Закрыть» to its
+  head and a foot with «Сбросить»
+  and «Показать N» (the shown count; on `/search` before a query, «Готово»); Escape, «Закрыть» and a press on the
   scrim close it, and it has no grab handle. A filter link that arrives opens
   no sheet: the count line states the picks (the shared list page opens it,
   `ROUTES.md`).
@@ -981,10 +988,12 @@ are `app/src/lib/catalogRoll.ts`).
 - A list of two or more entries has «Бросить по списку» / "Roll on this list", a button
   with `aria-expanded` in the action row (in the list «Ещё» up to 999 px), which opens the
   panel «Бросок по списку» at the top of the rows column: «Результат броска (1-N)», the
-  stepper and «Бросить dN» on one row, no hint under them, then the result as the card face
-  beside its notes from a 641 px panel (the row face over them in a narrower one), the entry's count and price in the page's mode, both notes (the GM
-  note in its GM box) and «Показать в списке», which scrolls to the row, lights it for
-  1.5 s and focuses its body. The row numbers match it. An empty roll field means no roll
+  stepper and «Бросить dN» on one row, no hint under them, then the result as the roll page's
+  lone result ("Rolling"): from a 641 px panel the large picture beside the text, else the row
+  face. The card's text column also holds the entry's count and price in the page's mode and
+  both notes (the GM note in its GM box); in the narrow form they stand under the face, over
+  the card's width. «Показать в списке» ends the card's action row (its own line in the narrow
+  form); it scrolls to the row, lights it for 1.5 s and focuses its body. The row numbers match it. An empty roll field means no roll
   has been made yet, not zero. The panel and the open note areas are page memory and keep
   their state across a language switch and a money switch.
 - Two notes per list and per entry: «Для игроков» goes into the copied text
@@ -1411,7 +1420,9 @@ address kept, and no add-to-list control is drawn.
   (a focus writes nothing), on `/s/` the text «×2», nothing at 1. In the
   selection mode a tick column draws at the left and the field turns to the
   text. Unfolded, the owner's row draws its tags, stats and whole text, the
-  position and price fields, the grip on a hover device, «Заметка», and «Ещё:
+  position and price fields (the caption «Позиция» / "Position"; the name stays «Позиция в
+  списке»), the grip on a hover device, «Заметка», and, up to 440 px in two equal columns
+  with «Заметка» and «Ещё» under them, «Ещё:
   <name>» with «Скрыть от игроков» / «Показать игрокам», «Открыть карточку» and
   the danger «Убрать из списка»; its notes draw only there. The shared row
   unfolds to its tags, text, both notes the link holds and «Открыть карточку».
@@ -1860,7 +1871,8 @@ address kept, and no add-to-list control is drawn.
   height or less at every width, it is a dock of one row at
   the bottom of the window or of the sheet. Up to 760 px it holds «В список», «Поделиться» and
   «Ещё», and up to 999 px «Печать» and «Изменить» are the first items of «Ещё», with the same
-  icons and disabled states, on the page and in the dialog; from 1000 px it holds them all.
+  icons and disabled states, on the page and in the dialog; from 1000 px it holds them all,
+  except that on the author's own item «Печать» leads «Ещё» at every width.
   «Изменить» draws a pencil. In the detail pane the row sticks to the pane's bottom, except
   while a sign-in prompt is open in it; and at 340 px and below the dock's labels stay and its icons go. A
   sign-in prompt takes its own row in the dock, and its «Отмена» returns the focus to the
@@ -2543,8 +2555,7 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   урона»); «Где лежит» / "Where it goes" («Источник» («Без источника» first, and «+ Новый
   источник...», which makes the source at once and selects it), for a named source «Раздел» (with
   «+ Новый раздел...»; a source change resets it)). From 1000 px the short
-  choices of the last two groups pair in two columns, and a three-option choice of the
-  equipment group draws three equal parts, as it does from 800 to 860 px. «Характеристика» and «Дистанция» are grids of boxes
+  choices of the last two groups pair in two columns; «Хват» keeps a row of its own. «Характеристика» and «Дистанция» are grids of boxes
   where they do not fit one row (DESIGN.md, "Segmented control").
   «Характеристика» and the second set's offer the six traits, «Характеристика
   Заклинателя» and «Любая» / "Any" (`any`, the weapon takes any trait, as the
@@ -2723,8 +2734,9 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   form. Up to 760 px it holds «Сохранить», «Предпросмотр» (opens a sheet with the view
   switch, the print switches and the card; the focus returns to it) and, on a stored item,
   «Ещё», which opens upward with «Удалить». A window of 480 px of height or less leaves
-  the bar in the flow. Up to 600 px, and from 800 to 860 px, a choice of three options fills the
-  row in three equal columns, and up to 600 px and two, four and five options hold one row. The way back is the breadcrumb and never reads «Отмена»,
+  the bar in the flow. A choice of up to five options holds one row; up to 600 px its track
+  fills the field in equal parts, and from 601 px it ends after its last option (DESIGN.md,
+  "Segmented control"). The way back is the breadcrumb and never reads «Отмена»,
   which would say that a save is undone. A refusal line, in the bar over the buttons, redraws in the
   language on screen after a switch. A new item's save replaces the address with
   `#/homebrew/<key>` and keeps the form and the focus; an edit writes over
@@ -3537,9 +3549,10 @@ allow or refuse its access to the account.
   job, a card) starts at the top of the window; a row or section anchor in the address scrolls
   to its target instead. Back, Forward and a reload keep the browser's own scroll restore, and
   a Back puts the focus on the row of the record that was left (`[data-row]`, kept in memory
-  for the session; the row of an open record dialog counts), else on `#main`. That Back waits
+  for the session; the row of an open record dialog counts, another row only while it is in
+  the window), else on `#main`. That Back waits
   until the rows are drawn, and brings a row the restore left outside the window to its
-  middle. `/search` focuses its box only when a link or a job opened it. A record dialog
+  middle, unless the reader scrolled or pressed a key in the meantime. `/search` focuses its box only when a link or a job opened it. A record dialog
   opening, a filter pick and a language switch are not navigations and keep the page where it
   is.
 - **Back** closes the top dialog or sheet (a record dialog, a filter, picker or preview sheet,

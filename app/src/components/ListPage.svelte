@@ -1483,33 +1483,39 @@
             {@const hm = metaOf(hitRow.id)}
             {@const hid = hitRow.id}
             <div class="lroll-wrap">
-              <div class="lroll-res">
-                <div class="faces">
-                  {#key h}
-                    <RollResult {app} {index} it={h} rollLabel={roll} onopen={openRecord} />
-                  {/key}
-                </div>
-                <div class="lroll-side hitnotes">
-                  {#if (hm.gold ?? 0) > 0 || (hm.qty ?? 0) > 1}
-                    <p class="lroll-line">
-                      {[
-                        (hm.qty ?? 0) > 1 ? t.pcsN.replace('%n', String(hm.qty)) : '',
-                        (hm.gold ?? 0) > 0
-                          ? t.eachPrice.replace('%s', priceText(hm.gold ?? 0, mode, app.lang))
-                          : ''
-                      ]
-                        .filter(Boolean)
-                        .join(' · ')}
-                    </p>
-                  {/if}
-                  {@render readNotes(hm)}
-                  <div class="lroll-show">
-                    <Button size="sm" onclick={() => void showInList(hid)}
-                      >{t.showInList}</Button
-                    >
-                  </div>
-                </div>
-              </div>
+              {#snippet hitFacts()}
+                {#if (hm.gold ?? 0) > 0 || (hm.qty ?? 0) > 1}
+                  <p class="lroll-line">
+                    {[
+                      (hm.qty ?? 0) > 1 ? t.pcsN.replace('%n', String(hm.qty)) : '',
+                      (hm.gold ?? 0) > 0
+                        ? t.eachPrice.replace('%s', priceText(hm.gold ?? 0, mode, app.lang))
+                        : ''
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                {/if}
+                <div class="hitnotes">{@render readNotes(hm)}</div>
+              {/snippet}
+              {#snippet hitShow()}
+                <Button size="sm" variant="bare" onclick={() => void showInList(hid)}
+                  >{t.showInList}</Button
+                >
+              {/snippet}
+              {#key h}
+                <RollResult
+                  {app}
+                  {index}
+                  it={h}
+                  rollLabel={roll}
+                  onopen={openRecord}
+                  facts={(hm.gold ?? 0) > 0 || (hm.qty ?? 0) > 1 || hm.note || hm.hnote
+                    ? hitFacts
+                    : undefined}
+                  extra={hitShow}
+                />
+              {/key}
             </div>
           {/if}
         </Panel>
@@ -1857,7 +1863,7 @@
                           />
                         {/if}
                         <div class="cfields">
-                          <label class="cf"><span>{t.position}</span>{@render posField()}</label
+                          <label class="cf"><span>{t.posShort}</span>{@render posField()}</label
                           >
                           {@render priceField()}
                           {#if !narrowed}{@render grip()}{/if}
@@ -2246,57 +2252,23 @@
     font-weight: 650;
   }
 
-  /* The result: the face, then the price line, both notes and «Показать в списке». The
-     `faces` container is the whole result: from 641 px of it the face takes its 260 px
-     column and draws the tall card face (`RollResult`); under it one column and the row
-     face. */
+  /* The result is the roll page's lone one: from a 641 px panel the face with its large
+     picture, else the row face (`RollResult`). The entry's facts are part of the card. */
   .lroll-wrap {
-    container: faces / inline-size;
+    container: lone / inline-size;
   }
 
-  .lroll-res {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-
-  .faces {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  @container faces (min-width: 641px) {
-    .lroll-res {
-      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-      align-items: start;
-    }
-  }
-
-  .lroll-side > :global(.hitnote:first-child) {
+  .hitnotes > :global(.hitnote:first-child) {
     margin-top: 0;
-  }
-
-  /* The entry's price line and button take a line of the note group. */
-  @media (min-width: 761px) {
-    .lroll-side > :not(:global(.hitnote)) {
-      flex: 0 0 100%;
-    }
-
-    /* The group's flex gap adds to the margin: 4px + 8px keeps the old 12px. */
-    .lroll-show:not(:first-child) {
-      margin-top: 4px;
-    }
   }
 
   .lroll-line {
     margin: 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
     font: 600 var(--t-data) / 1.4 var(--ui);
     font-variant-numeric: tabular-nums;
     color: var(--txt);
-  }
-
-  .lroll-show {
-    margin-top: 12px;
   }
 
   /* off `.guess`, `.guess-note`, `.guess-rows`, `.guess-row` and its three
@@ -2999,16 +2971,29 @@
     width: 32px;
   }
 
-  /* The fields of a row stand in two columns with the grip beside them. */
+  /* The fields of a row stand in two equal columns, «Заметка» and «Ещё» under them, so
+     one control ends where the next begins; a hover device's grip stands beside them. */
   @media (max-width: 440px) {
     .cfields {
       display: grid;
-      grid-template-columns: repeat(2, fit-content(100%));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
     }
 
     .cfields .lrow-grip {
       grid-column: 3;
       grid-row: 1 / span 2;
+    }
+
+    .cfields .cf .lrow-n,
+    .cfields .gfield input[data-gold],
+    .cfields :global(.morewrap > .btn) {
+      width: 100%;
+    }
+
+    .cfields .cnote,
+    .cfields :global(.morewrap > .btn) {
+      justify-content: center;
     }
 
     .cf > span,

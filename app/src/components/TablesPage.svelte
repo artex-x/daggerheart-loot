@@ -1065,7 +1065,8 @@
 
   /* The picker is the page's only visible name here: the switch gives it the width. */
   :global(.pickrow .seg.small button) {
-    padding-inline: 4px;
+    padding-inline: 8px;
+    letter-spacing: 0;
   }
 
   /* The search row: the search first, «Выбрать» last, every control at one height. */
@@ -1181,6 +1182,8 @@
       position: sticky;
       top: calc(var(--sticky-h) + var(--find-h, 0px));
       z-index: 29;
+      /* A head with no link button keeps the grid's 8px under it. */
+      min-height: var(--thumb);
       margin: 0 -16px;
       padding: 0 16px;
       background: var(--sticky-bg);

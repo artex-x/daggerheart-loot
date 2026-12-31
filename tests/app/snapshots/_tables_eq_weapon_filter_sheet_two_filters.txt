@@ -6,7 +6,7 @@
 RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tables/eq_weapon/f_tier-1.range-melee]
   dialog "Фильтры" [modal=true]
     heading "Фильтры · 2" [level=2]
-    button "Ссылка на фильтры"
+    button "Ссылка на фильтры" [description=Ссылка на фильтры]
     button "Закрыть" [focused=true]
     StaticText "РАНГ"
     button "Все" [pressed=false]
@@ -140,7 +140,7 @@ daggerheart.com
 RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_tier-1.range-melee]
   dialog "Filters" [modal=true]
     heading "Filters · 2" [level=2]
-    button "Filter link"
+    button "Filter link" [description=Filter link]
     button "Close" [focused=true]
     StaticText "TIER"
     button "All" [pressed=false]

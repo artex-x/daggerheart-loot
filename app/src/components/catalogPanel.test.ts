@@ -310,6 +310,18 @@ describe('«Настроить»', () => {
     await expectNoA11yViolations(document.body);
   });
 
+  it('asks for a count, not for another source, when every count is 0', async () => {
+    render(App, { env: at() });
+    await userEvent.click(settings());
+    await userEvent.click(screen.getByRole('button', { name: 'По типам' }));
+    for (const down of screen.getAllByRole('button', { name: /: На единицу меньше$/ })) {
+      for (let i = 0; i < 5 && !(down as HTMLButtonElement).disabled; i++)
+        await userEvent.click(down);
+    }
+    expect(screen.getByText('Задайте, сколько бросить.')).toBeInTheDocument();
+    expect(screen.queryByText('При этом ранге и источнике ничего нет.')).toBeNull();
+  });
+
   it('narrows by a tier pick, gold, and «Все» clears it; a cursed pick empties the pools', async () => {
     render(App, { env: at() });
     await userEvent.click(settings());
@@ -334,10 +346,15 @@ describe('«Настроить»', () => {
     expect(heading()).toBe('Бросок: ничего');
     expect(rollButton()).toBeDisabled();
     expect(screen.getByText('Нечего бросать')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Изменить, что бросить' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Сбросить настройки' }));
     await waitFor(() => {
-      expect(document.getElementById('rp-set')?.contains(document.activeElement)).toBe(true);
+      expect(rollButton()).toHaveFocus();
     });
+    expect(rollButton()).toBeEnabled();
+    expect(within(tier).getByRole('button', { name: 'Все' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
   });
 });
 

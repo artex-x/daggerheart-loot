@@ -204,12 +204,14 @@ describe('the item page', () => {
       );
     });
     expect(sub().includes(t.itemFrom)).toBe(false);
-    expect(screen.getByRole('button', { name: t.print })).toBeInTheDocument();
+    /* The author's row keeps «Печать» in «Ещё» at every width. */
+    expect(screen.queryByRole('button', { name: t.print })).toBeNull();
     expect(screen.getByRole('link', { name: t.showInTable })).toHaveAttribute(
       'href',
       '/tables/homebrew/hb_rangerrollaaaaaa'
     );
     await userEvent.click(screen.getByRole('button', { name: t.moreMenu }));
+    expect(screen.getByRole('menuitem', { name: t.print })).toBeInTheDocument();
     expect(screen.queryByRole('menuitem', { name: t.saveItem })).toBeNull();
     await expectNoA11yViolations(container);
   });

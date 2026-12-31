@@ -271,7 +271,9 @@
   async function openCreated(id: string): Promise<void> {
     app.go(storedListHash(id));
     await tick();
-    if (document.activeElement === document.body) document.getElementById('main')?.focus();
+    /* No ring: a frame around the whole page points at no control. */
+    if (document.activeElement === document.body)
+      document.getElementById('main')?.focus({ focusVisible: false });
   }
 
   function onNameKey(e: KeyboardEvent): void {
@@ -675,6 +677,11 @@
 
   .end {
     display: flex;
+    margin-left: auto;
+  }
+
+  /* With no import between them, «Выбрать» ends the row. */
+  .lhead > .count + :global(.selmode) {
     margin-left: auto;
   }
 

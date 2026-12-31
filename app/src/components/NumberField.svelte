@@ -201,6 +201,8 @@
     background: transparent;
     color: var(--muted);
     width: max(40px, var(--thumb));
+    /* Two boxes of a row share it; the value shrinks, a stepper does not. */
+    flex: none;
     height: 46px;
     font-size: var(--t-title);
     line-height: 1;

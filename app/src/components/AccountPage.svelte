@@ -61,7 +61,13 @@
   /* Rule 20: a button turns off while its action runs, and the browser drops its focus. */
   async function giveBack(at: Element | null): Promise<void> {
     await tick();
-    if (document.activeElement === document.body) (at as HTMLElement | null)?.focus();
+    if (document.activeElement !== document.body) return;
+    /* «Выйти» leaves with the session, so the header's «Войти» takes over. */
+    const to = at?.isConnected
+      ? (at as HTMLElement)
+      : (document.querySelector<HTMLElement>('.topbar a.acct') ??
+        document.getElementById('main'));
+    to?.focus();
   }
 
   async function exportData(): Promise<void> {

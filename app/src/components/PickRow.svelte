@@ -60,6 +60,8 @@
   const editHref = $derived(
     app.homebrew?.has(it.id) && !foreign ? app.href(homebrewItemHash(it.id)) : null
   );
+  /* The author's row holds «Изменить» already: with «Печать» beside it «Ещё» wraps. */
+  const printInMenu = $derived(narrow || !!editHref);
 
   function pressPrint(): void {
     const target = app.printTarget;
@@ -91,7 +93,7 @@
 
 <AddToList {app} key={it.id} ids={[it.id]} primary size="md" returnToRecord={inModal} />
 <RecordActions {app} {index} {it} row="share" {extra} />
-{#if printable && !narrow}
+{#if printable && !printInMenu}
   <Button
     title={t.printHint}
     disabled={printOff}
@@ -104,7 +106,7 @@
 {/if}
 <MoreMenu {app} id={menuId}>
   {#snippet children(close: () => void)}
-    {#if printable && narrow}
+    {#if printable && printInMenu}
       <button
         type="button"
         role="menuitem"
@@ -193,5 +195,10 @@
 
   .saveprompt :global(.signin.boxed) {
     margin-bottom: 0;
+  }
+
+  /* «Войти» and «Отмена» side by side in the dock, as in the selection bar. */
+  .saveprompt :global(.signin-acts) {
+    flex-wrap: nowrap;
   }
 </style>

@@ -97,6 +97,8 @@
     onopen?: ((r: Record_) => void) | undefined;
     /** The record dialog: the picture links to the record's page. */
     pageLink?: boolean;
+    /** What the list's roll knows of the entry, under the text of a lone face. */
+    facts?: Snippet | undefined;
     /** The labeled row under the description: send, picture, text. */
     actions?: Snippet;
     /** The action row, or the add-to-list control in the editor's preview - only the full
@@ -126,6 +128,7 @@
     onartfail,
     onopen,
     pageLink = false,
+    facts,
     actions,
     pick,
     dock,
@@ -531,6 +534,7 @@
 
     {#if !dossier}{@render foot()}{/if}
   </div>
+  {#if facts}<div class="facts">{@render facts()}</div>{/if}
   {#if dossier}{@render foot()}{/if}
 </article>
 
@@ -744,7 +748,8 @@
     border: 1px solid var(--line2);
     border-radius: 6px;
     padding: 4px 7px;
-    white-space: nowrap;
+    line-height: 1.2;
+    white-space: normal;
   }
 
   .card-desc {
@@ -796,6 +801,11 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 16px;
+    }
+
+    /* Of five values the damage takes a row, so no value stands alone. */
+    .statb:has(> :nth-child(5):last-child) > .main {
+      grid-column: 1 / -1;
     }
   }
 
@@ -1021,6 +1031,32 @@
     border-bottom: 1px solid var(--line);
   }
 
+  /* On a phone the icon, the name over its subtitle and the caret hold one row each. */
+  @media (max-width: 760px) {
+    .refs summary {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .refs summary :global(svg),
+    .refs summary::after {
+      grid-row: 1 / span 2;
+    }
+
+    .refs summary :global(svg) {
+      grid-column: 1;
+    }
+
+    .ref-n,
+    .ref-s {
+      grid-column: 2;
+    }
+
+    .refs summary::after {
+      grid-column: 3;
+    }
+  }
+
   .ref-text {
     padding: 7px 9px 5px;
     color: var(--muted);
@@ -1033,6 +1069,13 @@
     padding: 0 9px 8px;
     font-size: var(--t-data);
     color: var(--gold-soft);
+  }
+
+  /* The thumb target, as the link of an own rule card. */
+  @media screen and (max-width: 600px), screen and (pointer: coarse) {
+    .refs details > a {
+      padding: 12px 9px;
+    }
   }
 
   /* ---------- the phone, off the two 600px blocks in style.css ----------
@@ -1119,9 +1162,38 @@
       font-size: var(--t-section);
     }
 
-    .card.face .card-desc {
-      max-width: var(--measure-text);
+    /* One width for the text column: the description, the stats, the rule blocks and the
+       list's facts (DESIGN.md, "The Roll Page Rule"). */
+    .card.face .card-body,
+    .card.face .facts {
+      max-width: calc(var(--measure-text) + 24px);
+      font-size: var(--t-small);
     }
+
+    .card.face .card-media {
+      grid-row: 1 / span 2;
+    }
+
+    .card.face .facts {
+      grid-column: 2;
+      padding-inline: 12px;
+    }
+  }
+
+  /* With the list's facts the row face is a grid: under the text in the wide form, over the
+     card's width in the narrow one. */
+  .card.face:has(> .facts) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    grid-column: 1 / -1;
+    padding: 0 10px 10px;
   }
 
   /* The tall face: the body is not positioned, so the number badge anchors to the card. The
@@ -1198,7 +1270,7 @@
     max-height: 200px;
   }
 
-  /* Four controls on one line of the 386 px pane; the author's fifth wraps. */
+  /* The 386 px pane holds the controls on one line, the author's fifth included. */
   .card.dossier.slim .cardpick > :global(:is(.btn, .seldrop, .morewrap)) {
     flex: 1 1 auto;
   }
@@ -1206,7 +1278,7 @@
   .card.dossier.slim .cardpick :global(:is(.btn, .seldrop > .btn, .morewrap > .btn)) {
     justify-content: center;
     height: max(40px, var(--thumb));
-    padding: 0 8px;
+    padding: 0 6px;
     gap: 6px;
     font-size: var(--t-data);
   }

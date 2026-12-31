@@ -70,9 +70,8 @@
     controls: Snippet;
     /** The manual entry and the rows that narrow the roll. */
     settings: Snippet;
-    /** The results block; receives `openRecord` and `openSettings`, which opens «Настроить»
-     *  up to 999 px and focuses its first control. */
-    results: Snippet<[(r: Record_) => void, () => void]>;
+    /** The results block; receives `openRecord`. */
+    results: Snippet<[(r: Record_) => void]>;
   }
 
   const {
@@ -117,15 +116,6 @@
     e.preventDefault();
     cfgOpen = false;
     cfgBtn?.focus();
-  }
-
-  /* Rule 20: the control that asked for «Настроить» leaves with its plate; the focus goes to
-     the panel's first control. */
-  async function openSettings(): Promise<void> {
-    if (stacked) cfgOpen = true;
-    await tick();
-    const panel = stacked ? document.getElementById('rp-set') : root?.querySelector('.rp-set');
-    panel?.querySelector<HTMLElement>('button, input')?.focus();
   }
 
   async function typeOwn(): Promise<void> {
@@ -297,7 +287,7 @@
             text={status ?? said.map((it) => nameOf(it, app.lang)).join(', ')}
             key={said}
           />
-          {@render results(openRecord, () => void openSettings())}
+          {@render results(openRecord)}
         </div>
       </div>
     {/snippet}

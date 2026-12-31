@@ -59,7 +59,7 @@ async function tickRow(name: string): Promise<void> {
 
 /* A press on an item of a source's «Ещё». */
 async function sourceMenu(row: HTMLElement, item: string): Promise<void> {
-  await userEvent.click(within(row).getByRole('button', { name: t.moreMenu }));
+  await userEvent.click(within(row).getByRole('button', { name: /^Ещё/ }));
   await userEvent.click(screen.getByRole('menuitem', { name: item }));
 }
 
@@ -363,7 +363,7 @@ describe('#/homebrew', () => {
     await userEvent.click(within(panel).getByRole('button', { name: t.hbNewSource }));
     await typeInto(t.hbNewSource, 'Пустой');
     await userEvent.keyboard('{Enter}');
-    await within(panel).findByRole('button', { name: t.moreMenu });
+    await within(panel).findByRole('button', { name: /^Ещё/ });
     await sourceMenu(panel, t.del);
     expect(dialog.asked).toEqual(['Удалить источник «Пустой»? Отменить удаление нельзя.']);
   });
@@ -1706,10 +1706,10 @@ describe('the head up to 760 px', () => {
     await screen.findByRole('button', { name: 'Хоумбрю: Предметы' });
     const more = within(container.querySelector('.pickrow') as HTMLElement).getByRole(
       'button',
-      { name: t.moreMenu }
+      { name: /^Ещё/ }
     );
     await userEvent.click(more);
-    const menu = within(screen.getByRole('menu', { name: t.moreMenu }));
+    const menu = within(screen.getByRole('menu', { name: /^Ещё/ }));
     expect(menu.getAllByRole('menuitem').map((i) => i.textContent.trim())).toEqual([
       t.importOpen,
       t.homeHint
@@ -1799,7 +1799,7 @@ describe('the selection mode', () => {
   it("opens a source's «Ещё» with its three items, and a canceled rename returns to it", async () => {
     const { container } = page();
     const panel = await sources();
-    const more = within(panel).getByRole('button', { name: t.moreMenu });
+    const more = within(panel).getByRole('button', { name: /^Ещё/ });
     await userEvent.click(more);
     expect(
       within(screen.getByRole('menu'))
@@ -1810,7 +1810,7 @@ describe('the selection mode', () => {
     await userEvent.click(screen.getByRole('menuitem', { name: t.hbRename }));
     await userEvent.click(within(panel).getByRole('button', { name: t.cancel }));
     await waitFor(() => {
-      expect(within(panel).getByRole('button', { name: t.moreMenu })).toHaveFocus();
+      expect(within(panel).getByRole('button', { name: /^Ещё/ })).toHaveFocus();
     });
   });
 });
@@ -2565,7 +2565,7 @@ describe('the focus, the undo, the search and the folds on the homebrew tabs', (
     return cloud;
   }
   const moresOf = (panel: HTMLElement): HTMLElement[] =>
-    within(panel).getAllByRole('button', { name: t.moreMenu });
+    within(panel).getAllByRole('button', { name: /^Ещё/ });
 
   it("hands focus after a source's delete to the next row's «Ещё», then to «Новый источник»", async () => {
     page('gm2', { cloud: await withSources(2) });
@@ -2614,7 +2614,7 @@ describe('the focus, the undo, the search and the folds on the homebrew tabs', (
     const book = (): HTMLElement => document.getElementById('hb-book-' + ALDER)!;
     const moreOf = (): HTMLElement =>
       within(book().querySelector<HTMLElement>(':scope > .head')!).getByRole('button', {
-        name: t.moreMenu
+        name: /^Ещё/
       });
     await userEvent.click(moreOf());
     await userEvent.click(screen.getByRole('menuitem', { name: t.hbRename }));
@@ -2703,7 +2703,7 @@ describe('the focus, the undo, the search and the folds on the homebrew tabs', (
       expect(document.getElementById(books[1]!)).toBeNull();
     });
     await waitFor(() => {
-      expect(within(headOf(book(2))).getByRole('button', { name: t.moreMenu })).toHaveFocus();
+      expect(within(headOf(book(2))).getByRole('button', { name: /^Ещё/ })).toHaveFocus();
     });
   });
 

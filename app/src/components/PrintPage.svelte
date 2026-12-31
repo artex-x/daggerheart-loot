@@ -406,6 +406,7 @@
   }
 
   .printnote.warnnote {
+    margin-bottom: 8px;
     color: var(--danger);
     font-weight: 600;
   }

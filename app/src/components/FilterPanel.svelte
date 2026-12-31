@@ -27,8 +27,9 @@
     app: AppState;
     rows: FacetRow[];
     picked: FilterState;
-    /** The rows the filter lets through: «Показать N». */
-    shown: number;
+    /** The rows the filter lets through: «Показать N»; `null` before a search, where the
+     *  button reads «Готово». */
+    shown: number | null;
     band: Band;
     /** The sheet, below 1000 px. */
     open: boolean;
@@ -144,7 +145,7 @@
       variant="ghost"
       label={t.filterLink}
       title={t.filterLink}
-      onclick={oncopylink}><Icon name="link" /><span>{t.filterLink}</span></Button
+      onclick={oncopylink}><Icon name="link" /><span class="lk">{t.filterLink}</span></Button
     >
   {/if}
 {/snippet}
@@ -176,7 +177,7 @@
         variant="primary"
         onclick={() => {
           document.querySelector<HTMLDialogElement>('dialog.sheet')?.close();
-        }}>{t.showN.replace('%n', String(shown))}</Button
+        }}>{shown === null ? t.noteDone : t.showN.replace('%n', String(shown))}</Button
       >
     {/snippet}
   </Sheet>
@@ -236,5 +237,17 @@
     text-transform: uppercase;
     color: var(--muted2);
     margin-bottom: 6px;
+  }
+
+  /* The sheet's head has room for one line of its title and the link's mark; the button
+     keeps its name. */
+  @media (max-width: 480px) {
+    .lk {
+      display: none;
+    }
+
+    :global(.sheet-head .btn) {
+      min-width: 44px;
+    }
   }
 </style>

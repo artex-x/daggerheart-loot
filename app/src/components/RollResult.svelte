@@ -8,6 +8,7 @@
   import MoreMenu from './MoreMenu.svelte';
   import RecordActions from './RecordActions.svelte';
   import RecordCard from './RecordCard.svelte';
+  import type { Snippet } from 'svelte';
   import { nameOf } from '../lib/i18n.js';
   import type { AltCol, Index } from '../lib/data.js';
   import type { Record_ } from '../lib/types.js';
@@ -25,9 +26,13 @@
     /** «Перебросить»: replaces this result; `off` names why it cannot, `id` marks the card
      *  for the focus after a reroll. */
     reroll?: { id: string; off: string | null; onclick: () => void } | undefined;
+    /** The list's roll: the entry's facts for the card's text, and its own action at the
+     *  end of the row. */
+    facts?: Snippet | undefined;
+    extra?: Snippet | undefined;
   }
 
-  const { app, index, it, col, rollLabel, onopen, reroll }: Props = $props();
+  const { app, index, it, col, rollLabel, onopen, reroll, facts, extra }: Props = $props();
 
   /* Each control names its record: a page draws several results at once. */
   const name = $derived(nameOf(it, app.lang));
@@ -47,6 +52,7 @@
       app.markArtBroken(bad);
     }}
     {onopen}
+    {facts}
   />
   <div class="resacts" role="group" aria-label={name}>
     {#if reroll}
@@ -82,6 +88,7 @@
         <RecordActions {app} {index} {it} row="menu" onpicked={close} withShare={shareInMenu} />
       {/snippet}
     </MoreMenu>
+    {#if extra}<span class="extra">{@render extra()}</span>{/if}
   </div>
 </div>
 
@@ -161,9 +168,29 @@
     }
   }
 
-  /* The labels stay whole on one line up to a 359 px phone, so the icons go. The buttons are
-     named: an open menu keeps its marks. */
-  @media (max-width: 359px) {
+  .extra {
+    display: flex;
+  }
+
+  /* In the narrow form the list's action takes a line of the plate. */
+  @container lone (max-width: 640px) {
+    .extra {
+      flex-basis: 100%;
+    }
+
+    .extra :global(.btn) {
+      width: 100%;
+      justify-content: center;
+      border-color: var(--line2);
+    }
+  }
+
+  /* The labels stay whole on one line where a result's plate is narrow (a 359 px phone, or
+     two columns of cards), so the icons go. The buttons are named: an open menu keeps its
+     marks. */
+  @media (max-width: 359px),
+    (min-width: 601px) and (max-width: 760px),
+    (min-width: 1000px) and (max-width: 1120px) {
     .resacts > :global(.btn > svg:first-child),
     .resacts > :global(.seldrop > .btn > svg:first-child) {
       display: none;

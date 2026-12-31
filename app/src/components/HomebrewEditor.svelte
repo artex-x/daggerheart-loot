@@ -1299,16 +1299,18 @@
                 },
                 undefined
               )}
-              {@render choice(
-                'hb-bu',
-                t.hbBurden,
-                BURDEN,
-                draft.bu,
-                (v) => {
-                  set('bu', v, 'hb-bu');
-                },
-                undefined
-              )}
+              <div class="full">
+                {@render choice(
+                  'hb-bu',
+                  t.hbBurden,
+                  BURDEN,
+                  draft.bu,
+                  (v) => {
+                    set('bu', v, 'hb-bu');
+                  },
+                  undefined
+                )}
+              </div>
               <div class="alt full">
                 <div class="althead">
                   <Button
@@ -1729,9 +1731,6 @@
   /* A long choice row wraps instead of running off a narrow screen. */
   .hbform :global(.seg:not(.grid)) {
     flex-wrap: wrap;
-    width: fit-content;
-    max-width: 100%;
-    border-radius: var(--r-sm);
   }
 
   .hint,
@@ -1803,6 +1802,11 @@
   /* The die keeps its width at 320 px; the bonus field takes the rest. */
   .dmg .col:first-child {
     flex: none;
+  }
+
+  /* The die's field is as tall as the bonus field beside it. */
+  .dmg select {
+    height: 46px;
   }
 
   .plus {

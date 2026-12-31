@@ -233,12 +233,17 @@
       if (nav !== navSeen) {
         navSeen = nav;
         if (app.arrival === 'go') {
+          const modal = document.querySelector('dialog[open][data-record]');
           const id =
             lastFocus?.closest('[data-row]')?.getAttribute('data-row') ??
-            document
-              .querySelector(':is(dialog[open], aside)[data-record]')
-              ?.getAttribute('data-record');
-          if (id) rowOf.set(onScreen, id);
+            (modal ?? document.querySelector('aside[data-record]'))?.getAttribute(
+              'data-record'
+            );
+          /* A row the reader scrolled away from is not the left row: Back would jump to it.
+             The dialog's walk moves its record, so that one always counts. */
+          const box = modal || !id ? undefined : rowControl(id)?.getBoundingClientRect();
+          if (id && !(box && (box.bottom < 0 || box.top > window.innerHeight)))
+            rowOf.set(onScreen, id);
           else rowOf.delete(onScreen);
         }
       }
@@ -261,6 +266,11 @@
       seenNavigations = now;
       if (!moved) return;
       const back = app.arrival === 'history' ? rowOf.get(app.hash) : undefined;
+      /* A scroll of the reader while the rows draw ends the move to the row, not its focus. */
+      let taken = false;
+      if (back)
+        for (const type of ['wheel', 'touchmove', 'keydown'])
+          window.addEventListener(type, () => (taken = true), { once: true, passive: true });
       /* Rows past the first draw later, so Back waits for them, then looks for its row a few
          times. */
       const place = (tries: number): void => {
@@ -280,7 +290,7 @@
           row.focus({ preventScroll: true });
           /* The browser restored the offset against the first rows, and clamped it. */
           const { top, bottom } = row.getBoundingClientRect();
-          if (bottom < 0 || top > window.innerHeight) {
+          if (!taken && (bottom < 0 || top > window.innerHeight)) {
             app.env.scroll.into(row.closest('[data-row], [data-entry]') ?? row, {
               block: 'center'
             });
@@ -288,7 +298,7 @@
           return;
         }
         if (lastFocus && !lastFocus.isConnected) {
-          document.getElementById('main')?.focus({ preventScroll: true });
+          document.getElementById('main')?.focus({ preventScroll: true, focusVisible: false });
         }
         if (back && tries > 0) {
           setTimeout(() => {
@@ -834,9 +844,9 @@
       display: inline-block;
       padding-block: max(0px, calc((max(24px, var(--thumb)) - 1lh) / 2));
       margin-block: min(0px, calc((1lh - max(24px, var(--thumb))) / 2));
-      /* The word «API» is narrower than the target: its box grows, not its gap. */
+      /* The word «API» is narrower than the target: its box grows, and the word stays at
+         the start of its line. */
       min-width: max(24px, var(--thumb));
-      text-align: center;
     }
   }
 

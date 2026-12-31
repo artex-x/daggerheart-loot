@@ -133,7 +133,9 @@
         { noType: true, noTier: true }
       ).join('\u00a0· ');
     }
-    return (lang === 'ru' ? it.en : it.ru) || '';
+    const other = (lang === 'ru' ? it.en : it.ru) || '';
+    /* An own item with one language has one name. */
+    return other === nameOf(it, lang) ? '' : other;
   }
 </script>
 

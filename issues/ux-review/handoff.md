@@ -3,12 +3,37 @@
 
 ## Status
 - Task status: in_progress
-- Last agent: implementer (the remediation of the B4+B5 review, 2026-12-30)
+- Last agent: implementer (B6 remediation, 2026-12-31)
 - NEEDS_HUMAN_CONFIRMATION: no
-- Branch: `claude/ux-review`, with `origin/main` 2c1f253a (one picture) merged in
-- Previous sha (before the remediation commit): 337d8401 (B5)
-- Pushed: yes, with the remediation
-- Released: B1 (main 11a8264e), B2 (16739b8c, gap fix f08153a4), B3 (277ab9f9). B4 and B5 are not released.
+- Branch: `claude/ux-review`, with `origin/main` 4a3dd86d merged in
+- Previous sha (before the remediation commit): 9f4fb726
+- Pushed: yes
+- Released: B1 (main 11a8264e), B2 (16739b8c, gap fix f08153a4), B3 (277ab9f9), B4 and B5 (4a3dd86d).
+  B6 is not released.
+
+## Queue (owner, O27; carry it until the last release)
+1. Finish ux-review: B6, O28 with O29, its review, release, the O20 report, closeout.
+2. `issues/vault-only-ranks/`. 3. `issues/pick-controls/`. Both folders are untracked: never stage them here.
+
+## B6 (the third review and the owner's choices C1-C6)
+- Scope and outcome per finding: `reviews.md`. O25 dropped all work that serves only «Артефакт».
+- O31, O32 and the zero-count line are in. O32 replaces the equal thirds of P9g.
+- Left: T1-8 the table and list search placeholders at 320 px; T1-15 «Просмотр» alone and the two-line
+  supplement tag.
+- Departures: `hbFindCard` is shorter in EN too.
+- O28, O29 (a second commit): «Бросок по списку» draws the lone result; its facts are a `facts` slot of
+  `RecordCard`, its button an `extra` slot of `RollResult`. Case 160 covers 360 and 1180 px.
+- Remediation of `reviews/B6.md` (one pass, no second look): blockers 1-4, risks 2-4, the local nits,
+  T1-12 included. «Хват» takes a full row. Case 160 has the new checks. Lockfile: `ws` 8.23.1 to 8.23.4,
+  `minimatch` 11.0.13 to 11.0.31. Goldens: the 16 texts of CI run 52872614022.
+- Checks (2026-12-31): `format`, `lint`; `vitest` on the touched components 922 of 922; `build:test`;
+  `app/states` 98, 126 and 160 each alone; case 160 fails 7 checks at 9f4fb726 (a temporary worktree);
+  `node tools/audit-gate.mjs` clean; `screens` changed no picture; `check:fast` passed (first load
+  210.2 of 211 kB, total 314.4 of 315 kB, vitest 1961 of 1961). The configured budget is CI's `e2e`.
+- Not checked: real phones, iOS Safari, screen readers, `focusVisible: false` in WebKit and Firefox,
+  T1-14 with a real request at 320 px, the import's «Пропустить / Обновить» on a phone. T2-2, T2-3 and
+  most nits have no test.
+- CI fix for 43760b0a (run 52882558718): preview `ws` override 8.23.1 to 8.23.4; case 86 failed each time, not a flake (B6's section-head `min-height` changed the anchoring shift of print emulation from 9 to 25 px up), so its print check turns scroll anchoring off.
 
 ## Completed
 - B1 and B2 are on `main`. Reviews: `reviews/B1.md`, `reviews/plan-B2.md`, `reviews/B2.md`; register
@@ -86,8 +111,7 @@
   page is for (`FEATURES.md`, "Homebrew"). Fixed in the case.
 
 ## Next batch
-- A green CI run of the remediation commit, then the release squash. No second review look. Then the
-  third round; risk 5 of `reviews/B5.md` goes to its owner page.
+- A green CI run of the remediation, the release squash, the O20 report, closeout.
 
 ## Blockers
 - None.

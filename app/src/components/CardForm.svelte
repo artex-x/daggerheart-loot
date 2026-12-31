@@ -374,12 +374,6 @@
     height: max(38px, var(--thumb));
   }
 
-  /* The language switch keeps its own width, as on the item form. */
-  .cardform :global(.seg) {
-    width: fit-content;
-    max-width: 100%;
-  }
-
   .hint,
   .counter {
     margin: 0;

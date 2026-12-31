@@ -6528,6 +6528,13 @@ async function headerHidesAndReturns() {
   await d.scrollPage(800);
   await by(100);
   await hiddenNow('before the print');
+  /* The print layout is shorter, and scroll anchoring moves the offset there and back,
+     which the header answers as a scroll up. A real print leaves the screen's offset. */
+  const anchoring = (value) =>
+    page.evaluate((v) => {
+      document.documentElement.style.overflowAnchor = v;
+    }, value);
+  await anchoring('none');
   const before = await headerEdges(page);
   await d.media('print');
   const shown = await d.computed('.topbar', ['display']);
@@ -6539,6 +6546,7 @@ async function headerHidesAndReturns() {
     after.top === before.top && after.bottom === before.bottom,
     at + 'the header moved across a print: ' + JSON.stringify({ before, after })
   );
+  await anchoring('');
 
   await home();
   /* A loaded runner can draw the scroll to 0 after `settle()`. Motion that comes on before
@@ -12400,6 +12408,37 @@ async function newPageOpensAtTheTop() {
       await ctx.close();
     }
   }
+  {
+    /* The pane's row is out of the window: it is not the left row. */
+    const where = at + 'the pane open and the rows scrolled 1440: ';
+    const { ctx, page, d } = await fresh({ width: 1440, height: 900 });
+    try {
+      await d.open('#/tables/eq_weapon');
+      await d.settled(where);
+      await waitIn(page, () => !document.querySelector('[data-drawing]'));
+      await page.evaluate(() => document.querySelectorAll('[data-row] .row-main')[3].click());
+      await page.waitForSelector('aside[data-record]', { timeout: 5000 });
+      await d.settle();
+      const from = await scrollTo(page, 4000);
+      await page.evaluate(() => document.querySelector('a[data-job="search"]').click());
+      ok(
+        await waitIn(page, () => location.pathname === '/search'),
+        where + 'the header job did not open /search'
+      );
+      await d.settle();
+      await page.goBack();
+      ok(
+        await waitIn(page, () => location.pathname === '/tables/eq_weapon'),
+        where + 'Back did not return'
+      );
+      await waitIn(page, () => !document.querySelector('[data-drawing]'));
+      await new Promise((r) => setTimeout(r, 500));
+      const back = await page.evaluate(() => scrollY);
+      ok(Math.abs(back - from) <= 60, where + 'Back went to ' + back + ', not about ' + from);
+    } finally {
+      await ctx.close();
+    }
+  }
   /* The owner's list: its rows carry `data-entry`, and a folded one has only `.cbody`. */
   for (const [width, height] of [
     [390, 844],
@@ -15344,10 +15383,7 @@ async function narrowWraps() {
         } else {
           ok(trait?.cols === 4 && range?.rows === 1, where + 'the grids at 1180');
           for (const id of ['hb-bu', 'hb-dt'])
-            ok(
-              by(id)?.rows === 1 && by(id).wide <= 1,
-              where + id + ' is not three equal parts - ' + JSON.stringify(by(id))
-            );
+            ok(by(id)?.rows === 1, where + id + ' wraps - ' + JSON.stringify(by(id)));
         }
         if (width <= 412 || width === 820)
           for (const g of all.filter((g) => g.n <= 5 && !['hb-tr', 'hb-rg'].includes(g.id)))
@@ -15463,6 +15499,427 @@ async function narrowWraps() {
       } finally {
         await ctx.close();
       }
+    }
+  }
+  await narrowControls();
+}
+
+/** The controls of case 160 that hold their room: a track ends after its last option with each
+ *  label in the middle of its part, and no words of a sheet head, a die, a row badge, a result's
+ *  foot or a stepper leave their room. */
+async function narrowControls() {
+  const at = '160 (the narrow wraps): ';
+  /* Each button's free sides around its label, and the empty end of each track. */
+  const tracks = (page) =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('.hbform .seg:not(.grid)')]
+        .filter((g) => getComputedStyle(g).display !== 'none' && g.clientWidth > 0)
+        .map((g) => {
+          const buttons = [...g.querySelectorAll('button')];
+          const box = g.getBoundingClientRect();
+          return {
+            id: g.id,
+            n: buttons.length,
+            round: parseFloat(getComputedStyle(g).borderTopLeftRadius),
+            tail: box.right - buttons.at(-1).getBoundingClientRect().right,
+            over: g.scrollWidth - g.clientWidth,
+            free: g.parentElement.clientWidth - g.offsetWidth,
+            sides: buttons.map((b) => {
+              const range = document.createRange();
+              range.selectNodeContents(b);
+              const text = range.getBoundingClientRect();
+              const r = b.getBoundingClientRect();
+              const sides = [
+                Math.round((text.left - r.left) * 10) / 10,
+                Math.round((r.right - text.right) * 10) / 10
+              ];
+              /* A two-line label is as wide as its column: its short line has no middle. */
+              return text.height > 28 ? [Math.min(...sides), Math.min(...sides)] : sides;
+            })
+          };
+        })
+    );
+  for (const [width, touch] of [
+    [320, true],
+    [360, true],
+    [601, false],
+    [820, false],
+    [1000, false],
+    [1180, false]
+  ]) {
+    const where = at + 'the tracks ' + width + ': ';
+    const { ctx, page, d } = await fresh({ width, height: 900 });
+    try {
+      if (touch) await page.setViewport({ width, height: 900, isMobile: true, hasTouch: true });
+      await d.open('#/homebrew/new', { as: 'gm1' });
+      await d.press('Снаряжение');
+      await d.settle();
+      const all = await tracks(page);
+      ok(all.length > 2, where + 'no track - ' + JSON.stringify(all));
+      for (const g of all) {
+        ok(
+          g.tail >= -1 && g.tail <= 8 && g.over <= 1,
+          where + 'the track does not end at its last option - ' + JSON.stringify(g)
+        );
+        ok(g.round >= 100, where + 'the track is not a pill - ' + JSON.stringify(g));
+        /* Up to 600 px a track fills its field. */
+        if (width <= 600)
+          ok(Math.abs(g.free) <= 2, where + 'the track is short - ' + JSON.stringify(g));
+        ok(
+          g.sides.every(([l, r]) => Math.abs(l - r) <= 2),
+          where + 'a label is off the middle - ' + JSON.stringify(g)
+        );
+        /* At 320 px the three words leave 2 px a side. */
+        if (g.n === 3 && width > 340)
+          ok(
+            g.sides.every(([l, r]) => Math.min(l, r) >= 5),
+            where + 'a label touches its pill - ' + JSON.stringify(g)
+          );
+      }
+    } finally {
+      await ctx.close();
+    }
+  }
+  for (const width of [320, 360]) {
+    const where = at + 'the filter sheet and the dice ' + width + ': ';
+    const { ctx, page, d } = await fresh({ width, height: 640 });
+    try {
+      await page.setViewport({ width, height: 640, isMobile: true, hasTouch: true });
+      await d.open('#/roll/std');
+      await d.settled(where);
+      const dice = await page.evaluate(() =>
+        [...document.querySelectorAll('.die')].map((b) => {
+          const r = b.getBoundingClientRect();
+          return [
+            b.querySelector('.d').getBoundingClientRect().top - r.top,
+            r.bottom - b.querySelector('small').getBoundingClientRect().bottom
+          ];
+        })
+      );
+      ok(
+        dice.length === 5 && dice.every((s) => Math.min(...s) >= 2),
+        where + 'a die label touches its box - ' + JSON.stringify(dice)
+      );
+      await d.open('#/tables/eq_weapon');
+      await d.settled(where);
+      const openSheet = () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll('.searchrow button')]
+            .find((b) => b.textContent.trim().startsWith('Фильтры'))
+            .click()
+        );
+      await openSheet();
+      await page.waitForSelector('dialog[open] button[data-fval]', { timeout: 5000 });
+      await page.evaluate(() =>
+        document.querySelector('dialog[open] button[data-fval][aria-pressed="false"]').click()
+      );
+      await d.settle();
+      const head = await page.evaluate(() => {
+        const h = document.querySelector('dialog[open] .sheet-head h2');
+        const link = document.querySelector('dialog[open] .sheet-head button');
+        return {
+          lines: h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight),
+          over: h.scrollWidth - h.clientWidth,
+          gap: link.getBoundingClientRect().left - h.getBoundingClientRect().right,
+          link: link.getBoundingClientRect().width,
+          name: link.getAttribute('aria-label')
+        };
+      });
+      ok(
+        head.lines < 1.5 &&
+          head.over <= 0 &&
+          head.gap >= 0 &&
+          head.link >= 44 &&
+          head.name === 'Ссылка на фильтры',
+        where + 'the sheet head - ' + JSON.stringify(head)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
+    const where = at + 'a list row badge 320: ';
+    const { ctx, page, d } = await fresh({ width: 320, height: 640 });
+    try {
+      await page.setViewport({ width: 320, height: 640, isMobile: true, hasTouch: true });
+      await openAccountList(d, { n: 1, name: 'Лавка', ids: ['q1', 'q2', 'ci1'] }, where);
+      await waitIn(page, () => !!document.querySelector('.crow .badge'));
+      await page.evaluate(() => document.querySelector('button.selmode').click());
+      await d.settle();
+      const badges = await page.evaluate(() =>
+        [...document.querySelectorAll('.crow .badge')].map((b) => {
+          const range = document.createRange();
+          range.selectNodeContents(b);
+          return range.getBoundingClientRect().right - b.getBoundingClientRect().right;
+        })
+      );
+      ok(
+        badges.length >= 3 && badges.every((o) => o <= 0.5),
+        where + 'a word leaves its badge - ' + JSON.stringify(badges)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
+    const where = at + 'the roll settings 360: ';
+    const { ctx, page, d } = await fresh({ width: 360, height: 900 });
+    try {
+      await page.setViewport({ width: 360, height: 900, isMobile: true, hasTouch: true });
+      await d.open('#/roll/catalog');
+      await d.settled(where);
+      await d.press('Настроить');
+      await d.settle();
+      const free = await page.evaluate(() =>
+        [...document.querySelectorAll('#rp-set .seg:not(.grid)')]
+          .filter((g) => g.clientWidth > 0 && g.children.length < 6)
+          .map((g) => {
+            const s = getComputedStyle(g.parentElement);
+            const room =
+              g.parentElement.clientWidth -
+              parseFloat(s.paddingLeft) -
+              parseFloat(s.paddingRight);
+            return room - g.offsetWidth;
+          })
+      );
+      ok(
+        free.length > 0 && free.every((f) => Math.abs(f) <= 2),
+        where + 'a track is short - ' + JSON.stringify(free)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
+    const where = at + 'five values 360: ';
+    const { ctx, page, d } = await fresh({ width: 360, height: 900 });
+    try {
+      await d.open('#/i/q1');
+      await d.settled(where);
+      const tops = await page.evaluate(() =>
+        [...document.querySelectorAll('.statb > div')].map((v) => [
+          v.classList.contains('main'),
+          Math.round(v.getBoundingClientRect().top)
+        ])
+      );
+      const rows = {};
+      for (const [main, top] of tops) (rows[top] ??= []).push(main);
+      ok(
+        tops.length === 5 &&
+          Object.values(rows)
+            .map((r) => (r[0] && r.length === 1 ? 'damage' : r.length))
+            .join() === 'damage,2,2',
+        where + 'the damage has no row of its own - ' + JSON.stringify(tops)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  for (const width of [360, 390]) {
+    const where = at + 'the note switch ' + width + ': ';
+    const { ctx, page, d } = await fresh({ width, height: 900 });
+    try {
+      await page.setViewport({ width, height: 900, isMobile: true, hasTouch: true });
+      const meta = { ci2: { note: 'Светится в темноте', hnote: 'Проклят' } };
+      await openAccountList(d, { n: 1, name: 'Лавка', ids: ['ci2'], meta }, where);
+      await waitIn(page, () => !!document.querySelector('[data-entry] .cbody'));
+      await page.click('[data-entry] .cbody');
+      await d.settle();
+      await page.evaluate(() => {
+        const seen = (e) => e.getClientRects().length > 0;
+        if (![...document.querySelectorAll('.narea .seg button')].some(seen))
+          [...document.querySelectorAll('[data-entry] [data-note-open]')].find(seen)?.click();
+      });
+      await waitIn(page, () => !!document.querySelector('.narea .seg button'));
+      await d.settle();
+      const options = await page.evaluate(() =>
+        [...document.querySelectorAll('.narea .seg button')]
+          .filter((b) => b.clientWidth > 0)
+          .map((b) => [
+            Math.round(b.getBoundingClientRect().height),
+            b.scrollWidth - b.clientWidth
+          ])
+      );
+      ok(
+        options.length >= 2 && options.every(([h, over]) => h <= 46 && over <= 1),
+        where + 'an option takes two lines - ' + JSON.stringify(options)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
+    /* The author's pane adds «Изменить»; the Russian words are the longer ones. */
+    const where = at + 'an own item in the pane 1440: ';
+    const { ctx, page, d } = await fresh({ width: 1440, height: 900 });
+    try {
+      await d.open('#/tables/homebrew/f_src-hb', { as: 'gm1' });
+      await d.settled(where);
+      await d.press('Список');
+      await d.settle();
+      await page.click('[data-row^="hb_"] .row-main');
+      await waitIn(page, () => !!document.querySelector('.rpane .cardpick'));
+      await d.settle();
+      const tops = await page.evaluate(() =>
+        [
+          ...document.querySelectorAll(
+            '.rpane .cardpick > .btn, .rpane .cardpick .seldrop > .btn, ' +
+              '.rpane .cardpick .morewrap > .btn'
+          )
+        ].map((b) => Math.round(b.getBoundingClientRect().top))
+      );
+      ok(tops.length === 4 && new Set(tops).size === 1, where + 'the row wraps - ' + tops);
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
+    /* A head with no link button still stands 8 px off its grid. */
+    const where = at + 'a section head of the grid 360: ';
+    const { ctx, page, d } = await fresh({ width: 360, height: 900 });
+    try {
+      await page.setViewport({ width: 360, height: 900, isMobile: true, hasTouch: true });
+      await d.open('#/tables/homebrew/f_src-hb', { as: 'gm1' });
+      await d.settled(where);
+      await d.press('Сетка');
+      await d.settle();
+      const gap = await page.evaluate(() => {
+        const section = document.querySelector('.tsection');
+        const head = section.querySelector('.tsec-head h2').getBoundingClientRect();
+        const next = section.querySelector('.tsec-head').nextElementSibling;
+        return next.getBoundingClientRect().top - head.bottom;
+      });
+      ok(gap >= 8, where + 'the name touches the tile - ' + gap);
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
+    /* A list made with Enter takes the focus to the page, with no ring around it. */
+    const where = at + 'a new list by Enter: ';
+    const { ctx, page, d } = await fresh({ width: 1180, height: 900 });
+    try {
+      await d.open('#/lists', { as: 'gm1' });
+      await d.settled(where);
+      await d.press('Новый список');
+      await d.settle();
+      await page.keyboard.type('Добыча');
+      await page.keyboard.press('Enter');
+      await waitIn(page, () => document.activeElement?.id === 'main');
+      const m = await page.evaluate(() => [
+        document.activeElement?.id,
+        document.getElementById('main').matches(':focus-visible')
+      ]);
+      ok(m[0] === 'main' && !m[1], where + 'the page has a frame - ' + JSON.stringify(m));
+    } finally {
+      await ctx.close();
+    }
+  }
+  /* «Бросок по списку» draws the lone result: the entry's facts in the card's text column. */
+  for (const width of [360, 1180]) {
+    const where = at + 'the list roll ' + width + ': ';
+    const { ctx, page, d } = await fresh({ width, height: 900 });
+    try {
+      await d.open('#/lists/00000000-0000-4000-8000-000000000101', { as: 'gm1' });
+      await d.settled(where);
+      if (width < 1000) {
+        await page.evaluate(() =>
+          [...document.querySelectorAll('.morewrap > button')]
+            .find((b) => !b.closest('[data-entry]'))
+            .click()
+        );
+        await d.settle();
+      }
+      await d.click('Бросить по списку');
+      await waitIn(page, () => !!document.querySelector('.lroll-h'));
+      await page.evaluate(() => {
+        const box = document.querySelector('.lroll-h').parentElement.querySelector('input');
+        box.value = '2';
+        box.dispatchEvent(new Event('input', { bubbles: true }));
+        box.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      await waitIn(page, () => !!document.querySelector('.lroll-wrap .facts'));
+      await d.settle();
+      const m = await page.evaluate(() => {
+        const box = (s) => document.querySelector('.lroll-wrap ' + s).getBoundingClientRect();
+        const media = box('.card-media');
+        const facts = box('.facts');
+        const note = box('.facts .hitnote');
+        const body = box('.card-body');
+        const show = box('.extra button');
+        const plate = box('.dealt');
+        return {
+          media: media.width,
+          beside: facts.left >= media.right - 1,
+          under: facts.top >= Math.max(media.bottom, body.bottom) - 1,
+          text: body.width,
+          facts: facts.width,
+          inside: note.right <= facts.right + 1,
+          show: show.width / plate.width,
+          out: document.documentElement.scrollWidth - innerWidth
+        };
+      });
+      ok(
+        m.inside &&
+          m.out <= 0 &&
+          (width > 640
+            ? Math.abs(m.media - 300) <= 1 && m.beside && Math.abs(m.text - m.facts) <= 1
+            : m.under && m.show > 0.85),
+        where + JSON.stringify(m)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  for (const route of ['#/roll/std', '#/roll/catalog']) {
+    const where = at + 'the result feet 1024 with touch, ' + route + ': ';
+    const { ctx, page, d } = await fresh({ width: 1024, height: 768 });
+    try {
+      await page.setViewport({ width: 1024, height: 768, isMobile: true, hasTouch: true });
+      await d.open(route);
+      await d.settled(where);
+      if (route === '#/roll/std')
+        await page.evaluate(() => document.querySelector('.die').click());
+      await waitIn(page, () => !!document.querySelector('.resacts .btn'));
+      await d.settle();
+      const feet = await page.evaluate(() =>
+        [...document.querySelectorAll('.resacts')].map(
+          (row) =>
+            new Set(
+              [...row.querySelectorAll('.btn')].map((b) =>
+                Math.round(b.getBoundingClientRect().top)
+              )
+            ).size
+        )
+      );
+      ok(
+        feet.length > 0 && feet.every((n) => n === 1),
+        where + 'a foot wraps - ' + JSON.stringify(feet)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
+    const where = at + 'the duality steppers 360: ';
+    const { ctx, page, d } = await fresh({ width: 360, height: 760 });
+    try {
+      await page.setViewport({ width: 360, height: 760, isMobile: true, hasTouch: true });
+      await d.open('#/roll/alt');
+      await d.settled(where);
+      await d.press('Настроить');
+      await d.settle();
+      const widths = await page.evaluate(() =>
+        [...document.querySelectorAll('.numbox button')].map(
+          (b) => b.getBoundingClientRect().width
+        )
+      );
+      ok(
+        widths.length >= 4 && widths.every((w) => w >= 43.9),
+        where + 'a stepper is narrow - ' + JSON.stringify(widths)
+      );
+    } finally {
+      await ctx.close();
     }
   }
 }

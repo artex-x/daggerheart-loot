@@ -313,7 +313,7 @@
           {app}
           {rows}
           picked={kindState}
-          shown={found.length}
+          shown={terms.length ? found.length : null}
           {band}
           open={filterOpen}
           {said}
@@ -343,7 +343,14 @@
       {/if}
 
       {#if app.user && app.homebrew?.status === 'error'}
-        <LoadState {t} failed text={t.hbLoadFailed} onretry={() => void app.homebrew?.load()} />
+        <div class="hbfail">
+          <LoadState
+            {t}
+            failed
+            text={t.hbLoadFailed}
+            onretry={() => void app.homebrew?.load()}
+          />
+        </div>
       {/if}
 
       {#if !terms.length}
@@ -501,6 +508,26 @@
   .rowscol {
     flex: 1;
     min-width: 0;
+  }
+
+  .hbfail {
+    margin-bottom: 8px;
+  }
+
+  /* A result on a phone takes the list rows' lower badges, and the book as plain text. */
+  @media (max-width: 760px) {
+    .rowscol :global(.row-main .rh .badge) {
+      padding: 0 5px;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+    }
+
+    .rowscol :global(.row-main .rh .badge.src) {
+      padding: 0;
+      border: 0;
+      background: none;
+      text-transform: none;
+    }
   }
 
   /* DESIGN.md "Components", "The Field Measure Rule": the next controls follow the box. */

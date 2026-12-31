@@ -25,7 +25,7 @@ RootWebArea "Клад дракона - Генератор лута Daggerheart" 
     status ""
     button "1 Первоклассный Спальный Мешок ПРЕДМЕТ" [expanded=true]
     spinbutton "Кол-во: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=1 valuemax=99]
-    StaticText "ПОЗИЦИЯ В СПИСКЕ"
+    StaticText "ПОЗИЦИЯ"
     spinbutton "Позиция в списке: Первоклассный Спальный Мешок" [value=1 valuetext=1 required=false valuemin=1 valuemax=7]
     StaticText "ЦЕНА"
     spinbutton "Цена: Первоклассный Спальный Мешок" [valuetext= required=false valuemin=0 valuemax=99999]
@@ -126,7 +126,7 @@ RootWebArea "Клад дракона - Daggerheart Loot Generator" [url=/en/list
     status ""
     button "1 Premium Bedroll ITEM" [expanded=true]
     spinbutton "Qty: Premium Bedroll" [valuetext= required=false valuemin=1 valuemax=99]
-    StaticText "POSITION IN THE LIST"
+    StaticText "POSITION"
     spinbutton "Position in the list: Premium Bedroll" [value=1 valuetext=1 required=false valuemin=1 valuemax=7]
     StaticText "PRICE"
     spinbutton "Price: Premium Bedroll" [valuetext= required=false valuemin=0 valuemax=99999]
