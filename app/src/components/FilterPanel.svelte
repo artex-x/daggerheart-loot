@@ -101,7 +101,7 @@
       CHIP_FOLD_SHOWN,
       (v) => !!picked[row.group]?.includes(v.value)
     )}
-    <div class="frow" role="group" aria-labelledby={'flbl-' + row.group}>
+    <div class="frow" role="group" aria-labelledby={'flbl-' + row.group} data-group={row.group}>
       <span class="lbl" id={'flbl-' + row.group}>{row.label}</span>
       <ChipRow fill>
         <Chip
@@ -239,15 +239,31 @@
     margin-bottom: 6px;
   }
 
-  /* The sheet's head has room for one line of its title and the link's mark; the button
-     keeps its name. */
+  /* «Все 1 2 3 4» keeps one line in the column. The padding is the 8.5px a pressed chip
+     gives up, so it still holds its width. */
+  .fcol .frow[data-group='tier'] :global(button.chip.chip:not(.place)) {
+    --chip-p: 8.5px;
+  }
+
+  /* Five thumb targets 8px apart do not fit the column: the last takes a second line at
+     its own width. */
+  @media screen and (pointer: coarse) {
+    .fcol .frow[data-group='tier'] :global(button.chip:last-child) {
+      flex-grow: 0;
+    }
+  }
+
+  /* The sheet's head has no room for the link's words beside the title: the button takes
+     a line of its own. */
   @media (max-width: 480px) {
-    .lk {
-      display: none;
+    :global(.sheet-head:has(.lk)) {
+      flex-wrap: wrap;
     }
 
-    :global(.sheet-head .btn) {
-      min-width: 44px;
+    :global(.sheet-head .btn:has(.lk)) {
+      order: 1;
+      flex-basis: 100%;
+      justify-content: center;
     }
   }
 </style>

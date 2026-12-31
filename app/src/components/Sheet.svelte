@@ -42,6 +42,19 @@
     };
   });
 
+  /* A scrim press over an open list closes the list only. Read on `pointerdown`: the list
+     is gone by the click. */
+  let listOpen = false;
+  function hasOpenList(): boolean {
+    if (dialog?.querySelector('.dropmenu')) return true;
+    try {
+      return !!dialog?.querySelector('select:open');
+    } catch {
+      /* `:open` is unknown to Firefox and jsdom. */
+      return false;
+    }
+  }
+
   /* Up to 760 px the toast floats over the foot, not over its buttons (`Toast`). */
   let footEl = $state<HTMLElement | undefined>(undefined);
   $effect(() => (dialog && footEl ? watchBarHeight(footEl, '--dock-h', dialog) : undefined));
@@ -53,8 +66,11 @@
   class="sheet"
   aria-label={label}
   {onclose}
+  onpointerdown={() => {
+    listOpen = hasOpenList();
+  }}
   onclick={(e) => {
-    if (e.target === dialog) dialog?.close();
+    if (e.target === dialog && !listOpen) dialog?.close();
   }}
 >
   <div class="sheet-card">

@@ -98,7 +98,10 @@
     data-fval={filter}
     {title}
     {onclick}
-    >{#if on && !place}<Icon name="check" />{/if}{label}</button
+    >{#if on && !place}<Icon name="check" />{/if}{#if place}{label}{:else}<span
+        class="t"
+        data-label={label}>{label}</span
+      >{/if}</button
   >
 {/if}
 
@@ -144,7 +147,43 @@
   button.chip.on {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
+  }
+
+  button.chip :global(svg) {
+    flex: none;
+    width: 13px;
+    height: 13px;
+  }
+
+  /* `--chip-p` is a chip's side padding. A pressed one gives up half of the check and its
+     gap on each side (8.5px), so a press moves no neighbor. */
+  button.chip:not(.place) {
+    --chip-p: 14px;
+
+    padding-inline: var(--chip-p);
+  }
+
+  button.chip.sm:not(.place) {
+    --chip-p: 13px;
+  }
+
+  button.chip.on:not(.place) {
+    padding-inline: max(0px, calc(var(--chip-p) - 8.5px));
+  }
+
+  /* Holds the pressed weight's width. A column keeps the label's own baseline. */
+  .t {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .t::after {
+    content: attr(data-label) / '';
+    height: 0;
+    visibility: hidden;
+    font-weight: 650;
   }
 
   /* The neutral pressed default. */

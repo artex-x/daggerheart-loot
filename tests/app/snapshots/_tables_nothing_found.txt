@@ -38,7 +38,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Список" [pressed=true]
     button "Сетка" [pressed=false]
     button "Ссылка на таблицу"
-    StaticText "Показано 0 из 60"
+    button "Выбрать" [disabled=true]
     StaticText "Ничего не найдено"
     StaticText "Нет совпадений с «zzzqqqxx123» в названиях и описаниях этой табл..." [namelen=68 namehash=094b6c5b]
     button "Искать «zzzqqqxx123» везде"
@@ -63,6 +63,7 @@ daggerheart.com
 Альт. таблицы
 Бросок
 Войти
+Выбрать
 Дополнения
 Ещё
 ИИ-ассистенты
@@ -122,7 +123,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
     button "List" [pressed=true]
     button "Grid" [pressed=false]
     button "Link to this table"
-    StaticText "0 of 60 shown"
+    button "Select" [disabled=true]
     StaticText "Nothing found"
     StaticText "No match for "zzzqqqxx123" in the names and text of this table."
     button "Search everywhere for "zzzqqqxx123""
@@ -162,6 +163,7 @@ Roll
 Search
 Search by name or description...
 Search everywhere for "zzzqqqxx123"
+Select
 Sign in
 Skip to content
 Skip to results

@@ -37,7 +37,6 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Список" [pressed=true]
     button "Сетка" [pressed=false]
     button "Ссылка на таблицу"
-    StaticText "Показано 49 из 119"
     button "Выбрать"
     complementary "Фильтры"
       heading "Фильтры · 1" [level=2]
@@ -48,6 +47,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Предметы" [pressed=true]
       button "Расходники" [pressed=false]
       button "Снаряжение" [pressed=false]
+    StaticText "Показано 49 из 119"
     ... button x47 of 51 same-shape siblings elided
     button "117 Призракоуловитель Эта шкатулка может вмещать до трёх духов н..." [namelen=278 namehash=3dbdf1ec]
     button "118 Шкура Йети Пока вы носите эту шкуру, вы получаете половину у..." [namelen=265 namehash=642091a5]
@@ -183,7 +183,6 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/wondrous_envir
     button "List" [pressed=true]
     button "Grid" [pressed=false]
     button "Link to this table"
-    StaticText "49 of 119 shown"
     button "Select"
     complementary "Filters"
       heading "Filters · 1" [level=2]
@@ -194,6 +193,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/wondrous_envir
       button "Items" [pressed=true]
       button "Consumables" [pressed=false]
       button "Equipment" [pressed=false]
+    StaticText "49 of 119 shown"
     ... button x47 of 51 same-shape siblings elided
     button "117 Wraith Trap This box can hold up to three undead spirits. Yo..." [namelen=271 namehash=3ccacbc2]
     button "118 Yeti Coat While wearing this coat you take half damage from ..." [namelen=225 namehash=195afeeb]

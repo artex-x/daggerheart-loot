@@ -64,6 +64,21 @@ describe('the sheet', () => {
     expect(onclose).toHaveBeenCalledOnce();
   });
 
+  it('leaves the sheet open on the scrim press that closes an open list', async () => {
+    const { onclose, dialog } = open();
+    const list = document.createElement('div');
+    list.className = 'dropmenu';
+    dialog.append(list);
+    /* The list closes on the same press, before the click lands. */
+    dialog.addEventListener('pointerup', () => {
+      list.remove();
+    });
+    await userEvent.click(dialog);
+    expect(onclose).not.toHaveBeenCalled();
+    await userEvent.click(dialog);
+    expect(onclose).toHaveBeenCalledOnce();
+  });
+
   it('closes on Escape through the native close event', () => {
     const { onclose, dialog } = open();
     dialog.close();

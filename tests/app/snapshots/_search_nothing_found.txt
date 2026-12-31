@@ -25,6 +25,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
     StaticText "Поиск сразу по 1748 позициям - добыча, расходники и снаряжение."
     status ""
     searchbox "Поиск по названию или описанию..." [value=zzzqqqxx123 focused=true]
+    button "Выбрать" [disabled=true]
     button "Все" [pressed=true]
     button "Предметы" [pressed=false]
     button "Расходники" [pressed=false]
@@ -50,6 +51,7 @@ daggerheart.com
 Бросок
 Войти
 Все
+Выбрать
 Ещё
 ИИ-ассистенты
 К результатам
@@ -91,6 +93,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
     StaticText "Search all 1748 entries at once - loot, consumables and equipmen..." [namelen=66 namehash=fba86e9c]
     status ""
     searchbox "Search by name or description..." [value=zzzqqqxx123 focused=true]
+    button "Select" [disabled=true]
     button "All" [pressed=true]
     button "Items" [pressed=false]
     button "Consumables" [pressed=false]
@@ -127,6 +130,7 @@ RU
 Roll
 Search
 Search by name or description...
+Select
 Sign in
 Skip to content
 Skip to results

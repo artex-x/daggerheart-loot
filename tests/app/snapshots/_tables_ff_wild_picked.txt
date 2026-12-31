@@ -37,7 +37,6 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Список" [pressed=true]
     button "Сетка" [pressed=false]
     button "Ссылка на таблицу"
-    StaticText "Показано 6 из 42"
     button "Выбрать"
     complementary "Фильтры"
       heading "Фильтры · 1" [level=2]
@@ -51,6 +50,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Варева Сновидений" [pressed=false]
       button "Азартные Варева" [pressed=false]
     heading "Дикие Варева" [level=2]
+    StaticText "Показано 6 из 42"
     ... button x5 of 9 same-shape siblings elided
     button "5 Эликсир Линьки Вы можете выпить это зелье, чтобы сбросить кожу..." [namelen=142 namehash=12f5f51e]
     button "6 Варево Дикого Сердца До конца сцены вы получаете +1 к Силе и +..." [namelen=105 namehash=8b39c436]
@@ -149,7 +149,6 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/formidable_fla
     button "List" [pressed=true]
     button "Grid" [pressed=false]
     button "Link to this table"
-    StaticText "6 of 42 shown"
     button "Select"
     complementary "Filters"
       heading "Filters · 1" [level=2]
@@ -163,6 +162,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/formidable_fla
       button "Dreambrews" [pressed=false]
       button "Gambler's Brews" [pressed=false]
     heading "Wildbrews" [level=2]
+    StaticText "6 of 42 shown"
     ... button x5 of 9 same-shape siblings elided
     button "5 Molting Elixir You can drink this potion to shed your skin and..." [namelen=164 namehash=87235692]
     button "6 Wild Heart Brew Until the end of the scene, you gain a +1 bonu..." [namelen=145 namehash=f4b6f785]

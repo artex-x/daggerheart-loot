@@ -72,9 +72,19 @@
   const onLabel = (target: EventTarget | null): boolean =>
     target instanceof Node && [...(button?.labels ?? [])].some((l) => l.contains(target));
 
-  function choose(next: string): void {
+  /* A panel held open below the threshold turns back into the select as it closes. */
+  function leave(): void {
     close();
     focusBack(button);
+    if (count < LIST_SEARCH_AT) {
+      void tick().then(() => {
+        focusBack(document.getElementById(id));
+      });
+    }
+  }
+
+  function choose(next: string): void {
+    leave();
     /* A second report of the chosen source would clear its section. */
     if (next !== value) onchange(next);
   }
@@ -93,8 +103,7 @@
     const at = all.indexOf(e.target as HTMLElement);
     let to: HTMLElement | undefined;
     if (e.key === 'Escape') {
-      close();
-      focusBack(button);
+      leave();
     } else if (e.key === 'ArrowDown') {
       to = all[search ? 0 : Math.min(at + 1, all.length - 1)];
     } else if (search) {
@@ -144,10 +153,8 @@
       aria-expanded={open}
       aria-describedby={described}
       onclick={() => {
-        if (open) {
-          close();
-          focusBack(button);
-        } else void show();
+        if (open) leave();
+        else void show();
       }}><span class="val" id={id + '-val'}>{chosen}</span><Icon name="chevron" /></button
     >
     {#if open}

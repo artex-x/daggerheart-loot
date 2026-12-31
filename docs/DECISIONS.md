@@ -15,6 +15,7 @@ deleted.
 ## Index
 
 - 2026-12-31 - [A long list select becomes a search panel; every select popup looks alike](decisions/2026-12-31-a-long-list-select-becomes-a-search-panel.md)
+- 2026-12-31 - [A record card draws the second stat set as one caption line](decisions/2026-12-31-a-record-card-draws-the-second-stat-set.md)
 - 2026-12-31 - [Artifact and cursed are sections of Vault of Ages, not tiers](decisions/2026-12-31-artifact-and-cursed-are-sections-of-vault-of-ages-not-tiers.md)
 - 2026-12-30 - [A die is a visible action, and a row shown on arrival is not a roll](decisions/2026-12-30-a-die-is-a-visible-action-and-a-row-is-not-a-roll.md)
 - 2026-12-30 - [A new question redraws a long table in steps too](decisions/2026-12-30-a-new-question-redraws-a-long-table-in-steps.md)

@@ -8,6 +8,8 @@ const GAP = 8;
 const GUTTER = 16;
 /** A toast stays clear of an overlay that reaches into this band of the window's bottom. */
 const TOAST_BAND = 80;
+/** A list with less room than this on both sides of its control covers the control. */
+const COVER_BELOW = 260;
 
 interface Window_ {
   top: number;
@@ -98,14 +100,22 @@ export function openOverlay(
     const h = box.offsetHeight;
     const below = view.bottom - bottomInset - (rect.bottom + GAP);
     const above = rect.top - GAP - topInset;
-    const down = h <= below || (h > above && below >= above);
-    const room = Math.max(0, Math.floor(down ? below : above));
-    const shownH = Math.min(h, room);
-    if (h > room) {
+    /* A searching list beside its control under a phone keyboard has no room for a row:
+       it covers the control, and returns to the side when the keyboard closes. */
+    const cover =
+      box.classList.contains('long') &&
+      h > Math.max(below, above) &&
+      Math.max(below, above) < COVER_BELOW;
+    const down = cover || h <= below || (h > above && below >= above);
+    const space = cover ? view.bottom - view.top - 2 * GAP : down ? below : above;
+    const room = Math.max(0, Math.floor(space));
+    /* A covering box also lifts its CSS cap, which is a share of the short window. */
+    if (cover || h > room) {
       box.style.maxHeight = `${String(room)}px`;
       box.style.overflowY = 'auto';
     }
-    const top = down ? rect.bottom + GAP : rect.top - GAP - shownH;
+    const shownH = Math.min(cover ? box.offsetHeight : h, room);
+    const top = cover ? view.top + GAP : down ? rect.bottom + GAP : rect.top - GAP - shownH;
     const width = box.offsetWidth;
     const wanted = align === 'end' ? rect.right - width : rect.left;
     const left = Math.max(GUTTER, Math.min(wanted, view.width - GUTTER - width));
@@ -113,7 +123,9 @@ export function openOverlay(
     box.style.left = `${String(left)}px`;
     box.dataset['side'] = down ? 'down' : 'up';
     const reach = window.innerHeight - TOAST_BAND;
-    if (top + shownH > reach) {
+    /* A covering box takes the window: clearing it would lift the toast off the top, so
+       the toast keeps its place and draws over the box. */
+    if (!cover && top + shownH > reach) {
       root.style.setProperty('--overlay-clear', `${String(window.innerHeight - top + GAP)}px`);
       wrote = true;
     } else if (wrote) {

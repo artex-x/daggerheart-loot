@@ -308,12 +308,17 @@
     min-width: 0;
   }
 
-  /* In the pane the roll button takes its own line when the picker's longest option and it do
-     not fit one (`RollSelect.svelte`). Up to 999 px the row stays one line and a long value is
+  /* In the pane the roll button stands under the picker and takes its width, on every
+     source. Up to 999 px the row stays one line and a long value is
      cut: a second line moves the first result past the first screen, and the select shows every
      name whole (DESIGN.md, "The Whole Message Rule" and "The First-Screen Rule"). */
   .rp.two .rp-ctrl {
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rp.two .rp-ctrl :global(.btn.primary) {
+    justify-content: center;
   }
 
   .rp-ctrl :global(.btn.primary) {

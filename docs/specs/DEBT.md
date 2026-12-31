@@ -267,51 +267,19 @@ the task that owes them".
 - **Why deferred**: a first share of 24 rows is the untried fix; it was not asked for.
 - **How to verify the fix**: case 158 of `tests/app/states.js` logs a view switch under 500 ms.
 
-### D169 - three small wraps and cuts on a phone
+### D169 - two small wraps on a phone
 
-- **Where**: the search placeholders of a table («Найти в таблице» beside «Фильтры · N») and of a
-  list («Найти в списке» beside «Выбрать»); the card picker's placeholder in the item editor;
-  «Просмотр» in its row; the two-line supplement tag.
-- **What**: at 320 px the two placeholders lose their last letters, and «Просмотр» and the tag take a
-  line of their own (measured 2026-12-30).
-- **Why deferred**: a nit; the short placeholder «Найти» says less, and the wraps have no named fix.
-- **How to verify the fix**: at 320x640 in Russian each placeholder fits its field.
+- **Where**: «Просмотр» in the row of the card picker in the item editor; the two-line supplement
+  tag.
+- **What**: at 320 px «Просмотр» and the tag take a line of their own (measured 2026-12-30).
+- **Why deferred**: a nit; the wraps have no named fix.
+- **How to verify the fix**: at 320x640 in Russian each stays on the line of its row.
 
-## Pick list leftovers (task `57-debt`, owner first)
+### D174 - text typed while «Отменить изменения» reads is replaced
 
-### D170 - a long picker name takes two lines on a narrow phone
-
-- **Where**: `app/src/components/RollSelect.svelte`, the roll pages with a picker.
-- **What**: at 320 and 360 px a long name of the choice takes two lines, so the results line and
-  the first card move down (Russian, measured 2026-12-31). The roll button does not move.
-- **Why deferred**: a fixed two-line height stops it and costs 10 px of the first screen on each
-  choice; the owner decides.
-- **How to verify the fix**: `tests/app/` reads one top of «Свой бросок» for each choice at 320 px.
-
-### D171 - the roll button under the picker does not read as one design
-
-- **Where**: `app/src/components/RollPanel.svelte`, the two columns from 1000 px.
-- **What**: the button goes under the picker when the longest option leaves no room, and it is then
-  narrower than the picker. In English it is beside the picker for some sources and under it for
-  others, so it moves on a change of source.
-- **Why deferred**: the fix (the button always takes its own line) adds 48 px of height in English;
-  the owner decides.
-- **How to verify the fix**: at 1180 px the button has one place under the picker on every source,
-  in both languages.
-
-### D172 - in a sheet, a press on the scrim closes an open list and the sheet together
-
-- **Where**: a `<select>` popup and the `PickSelect.svelte` panel inside a `Sheet`.
-- **What**: the press closes both, so a choice that was not sent is lost.
-- **Why deferred**: a nit of the review; the reader opens the sheet again.
-- **How to verify the fix**: `tests/app/` presses the scrim with the list open and finds the sheet
-  still open.
-
-### D173 - the focus is lost if the entries drop under 8 while the pick panel is open
-
-- **Where**: `app/src/components/PickSelect.svelte` (`long`).
-- **What**: the panel stays while it is open; its close then replaces the button with a select, and
-  the focus falls to the page (by reading the code, not reproduced).
-- **Why deferred**: it needs a delete on another device while the panel is open.
-- **How to verify the fix**: a component test opens the panel at 8 entries, drops to 7, presses
-  Escape and reads the focus on the select.
+- **Where**: `revert()` and `showNew()` in `app/src/components/HomebrewEditor.svelte`.
+- **What**: the form stays editable while the saved row is read, and the loaded row then replaces the
+  new text (by reading the code, 2026-12-31).
+- **Why deferred**: the read is short and the reader has just asked to drop the changes.
+- **How to verify the fix**: a component test types during a held read and finds the text kept or the
+  field disabled.

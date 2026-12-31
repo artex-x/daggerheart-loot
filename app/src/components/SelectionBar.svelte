@@ -137,22 +137,29 @@
           <b>{short}</b>{#if sum}<span>{@render price()}</span>{/if}
         </div>
         <div class="selmain">{@render main()}</div>
-        <MoreMenu {app} id="sel-more" size="sm">
-          {#snippet children(close: () => void)}
-            {#if sum}<div class="selsum">{@render price()}</div>{/if}
-            {@render more(close)}
-            <div role="separator" class="msep"></div>
-            <button
-              type="button"
-              role="menuitem"
-              tabindex="-1"
-              onclick={() => {
-                close();
-                onclear();
-              }}>{t.clearSel}</button
-            >
-          {/snippet}
-        </MoreMenu>
+        {#if (n ?? picked) === 0}
+          <!-- Every item of «Ещё» is off with nothing ticked: the way out stands alone. -->
+          <span class="selcancel"
+            ><Button size="sm" variant="ghost" onclick={onclear}>{t.cancel}</Button></span
+          >
+        {:else}
+          <MoreMenu {app} id="sel-more" size="sm">
+            {#snippet children(close: () => void)}
+              {#if sum}<div class="selsum">{@render price()}</div>{/if}
+              {@render more(close)}
+              <div role="separator" class="msep"></div>
+              <button
+                type="button"
+                role="menuitem"
+                tabindex="-1"
+                onclick={() => {
+                  close();
+                  onclear();
+                }}>{t.clearSel}</button
+              >
+            {/snippet}
+          </MoreMenu>
+        {/if}
       {/if}
       {@render below?.()}
     {/if}
@@ -232,7 +239,9 @@
   }
 
   .selbar
-    > :global(:not(.selall, .selsumm, .selacts, .selclear, .selcell, .selmain, .morewrap)) {
+    > :global(
+      :not(.selall, .selsumm, .selacts, .selclear, .selcell, .selmain, .selcancel, .morewrap)
+    ) {
     grid-area: below;
   }
 
@@ -273,11 +282,16 @@
     display: flex;
   }
 
-  .one > :global(.morewrap) {
+  .selcancel {
+    display: flex;
+  }
+
+  .one > :global(.morewrap),
+  .selcancel {
     grid-area: more;
   }
 
-  .one > :global(:not(.selsumm, .selacts, .selcell, .selmain, .morewrap)) {
+  .one > :global(:not(.selsumm, .selacts, .selcell, .selmain, .selcancel, .morewrap)) {
     padding-bottom: 6px;
   }
 
@@ -291,6 +305,12 @@
   }
 
   @media (max-width: 359px) {
+    /* The count stays on one line beside the longest main action (measured 2026-12-31 at
+       320 px: the cell was 46 px, «Выбрано: 0» takes 72). */
+    .one > * > :global(.btn.sm) {
+      padding-inline: 4px;
+    }
+
     .selcell > span {
       display: none;
     }

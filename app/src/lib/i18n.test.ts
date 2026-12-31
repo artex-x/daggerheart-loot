@@ -25,6 +25,7 @@ import {
   cardStats,
   statPairs,
   descOf,
+  altLine,
   eqLine,
   eqCells,
   eqParts,
@@ -861,5 +862,22 @@ describe('the preview card quotes the app', () => {
     );
     expect(names).not.toHaveProperty('mtVolumes');
     expect(names).not.toHaveProperty('rooms');
+  });
+});
+
+describe('the second stat set', () => {
+  const weapon = (alt?: NonNullable<Record_['eq']>['alt']): Record_ =>
+    ({ eq: { t: 'weapon', ...(alt ? { alt } : {}) } }) as Record_;
+
+  it('joins the trait, the range and the damage with its type, in both languages', () => {
+    const it = weapon({ tr: 'finesse', rg: 'melee', dmg: 'd8+3', dt: 'phy' });
+    expect(altLine(it, 'ru', dict('ru'))).toMatch(/^Второй набор: .+ · .+ · d8\+3 физ$/);
+    expect(altLine(it, 'en', dict('en'))).toBe('Second set: Finesse · Melee · d8+3 phy');
+  });
+
+  it('leaves out a blank piece, and draws no line with none or with no set', () => {
+    expect(altLine(weapon({ rg: 'far' }), 'en', dict('en'))).toBe('Second set: Far');
+    expect(altLine(weapon({}), 'en', dict('en'))).toBe('');
+    expect(altLine(weapon(), 'en', dict('en'))).toBe('');
   });
 });

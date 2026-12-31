@@ -22,6 +22,7 @@ RootWebArea "Whispering Cap - Генератор лута Daggerheart" [url=/hom
   main ""
     link "Хоумбрю" [url=/homebrew]
     heading "Whispering Cap" [level=1]
+    StaticText "Хоумбрю"
     form ""
       status ""
       region "Предмет"
@@ -150,6 +151,7 @@ RootWebArea "Whispering Cap - Daggerheart Loot Generator" [url=/en/homebrew/hb_w
   main ""
     link "Homebrew" [url=/en/homebrew]
     heading "Whispering Cap" [level=1]
+    StaticText "Homebrew"
     form ""
       status ""
       region "Item"

@@ -38,7 +38,6 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     searchbox "Поиск по названию или описанию..."
     button "Список" [pressed=false]
     button "Сетка" [pressed=true]
-    StaticText "Показано 1 из 1"
     button "Выбрать"
     complementary "Фильтры"
       heading "Фильтры · 1" [level=2]
@@ -47,6 +46,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Все" [pressed=false]
       button "Холодное оружие" [pressed=true]
     heading "Холодное оружие" [level=2]
+    StaticText "Показано 1 из 1"
     button "Ранг 2 ОСНОВНОЕ ОРУЖИЕ Топор Тлеющих Углей Магическое · Характер..." [namelen=117 namehash=329e954b]
   contentinfo ""
     navigation "Страницы сайта"
@@ -130,7 +130,6 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew/f_sec
     searchbox "Search by name or description..."
     button "List" [pressed=false]
     button "Grid" [pressed=true]
-    StaticText "1 of 1 shown"
     button "Select"
     complementary "Filters"
       heading "Filters · 1" [level=2]
@@ -139,6 +138,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew/f_sec
       button "All" [pressed=false]
       button "Blades" [pressed=true]
     heading "Blades" [level=2]
+    StaticText "1 of 1 shown"
     button "Tier 2 PRIMARY WEAPON Ember Axe Magic · Spellcast · Melee · d10+..." [namelen=82 namehash=5db4d188]
   contentinfo ""
     navigation "Site pages"

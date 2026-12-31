@@ -424,7 +424,9 @@ are `app/src/lib/catalogRoll.ts`).
 - The count line, «<chosen values> · Показано N из M» / "<chosen values> · N of
   M shown", draws only while a filter or a query narrows the view: under the
   search row below 761 px, the values left and the count right with no
-  separator; in the row from 761 px. From 1000 px the row draws the count
+  separator; from 761 px on the head of the first section, right of its name, or
+  above the rows of a table with no section head, so it moves no control of the
+  search row (owner, 2026-12-31). An empty result draws no count. From 1000 px the line is the count
   alone, because the filter column shows the picks. The values are the chosen
   values in text, joined with a comma («Ранг 1, Вплотную»), cut to one line
   with an ellipsis; the count is never cut (owner, 2026-10-29). A query alone
@@ -433,7 +435,8 @@ are `app/src/lib/catalogRoll.ts`).
   the sources and the translation credit, the tier in Wondrous Environments,
   and class against damage. Its button carries the panel's name.
 - The selection mode (`AppState.selecting`, memory only): the catalog draws no
-  tick column until «Выбрать» / "Select" is pressed. Then the ticks and the
+  tick column until «Выбрать» / "Select" is pressed. On the catalog and `/search` the button
+  keeps its place while the page draws no row, dimmed and disabled. Then the ticks and the
   selection bar show, «Выбрать» hides and the focus moves to «Все», which stands in the bar
   from 761 px and in the place of «Выбрать» up to 760 px. «Все» is the one select-all control of the catalog; to tick one
   section, pick its filter value, then «Все» (owner, 2026-10-30). Ticks that arrive
@@ -645,11 +648,13 @@ are `app/src/lib/catalogRoll.ts`).
   while the row has no pick; a press on it clears the row. A picked value is
   gold. The head reads «Фильтры · N» («Фильтры» at no pick), then «Сбросить»
   and, where the address carries the filter, «Ссылка на фильтры» once a value
-  is picked. Up to 480 px the sheet's head draws «Ссылка на фильтры» as its link icon, with
-  the words as its name, and the title stays on one line. The sheet adds «Закрыть» to its
+  is picked. Up to 480 px «Ссылка на фильтры» takes its own line of the sheet's head, with
+  its icon and words, and the title stays on one line. The sheet adds «Закрыть» to its
   head and a foot with «Сбросить»
   and «Показать N» (the shown count; on `/search` before a query, «Готово»); Escape, «Закрыть» and a press on the
-  scrim close it, and it has no grab handle. A filter link that arrives opens
+  scrim close it, and it has no grab handle. A press on the scrim while a list is open in the
+  sheet (a select's popup or a pick panel) closes the list only; the next press closes the
+  sheet. In the column from 1000 px «Все» and the four ranks keep one line. A filter link that arrives opens
   no sheet: the count line states the picks (the shared list page opens it,
   `ROUTES.md`).
   Values in a row combine with *or*; a link naming two frames presses both.
@@ -715,7 +720,10 @@ are `app/src/lib/catalogRoll.ts`).
   list that appears while it is open (created here or in another tab)
   joins the first group. A selection's menu
   stays newest first. The popover opens by the overlay rule
-  ("Chrome"): in the top layer, placed by the window's room around the toggle
+  ("Chrome"): in the top layer, placed by the window's room around the toggle. A searching
+  panel (this menu or a pick list) with less than 260 px on both sides of its control covers
+  the control from the window's top, as under a phone keyboard, keeps two rows in sight, and
+  returns to the side when the room comes back
   (the toggle, not whichever button happens to render first), and it re-places
   itself whenever it grows, so a record dialog's card neither crops it nor
   scrolls. Escape closes it and returns focus to the toggle, the same as any
@@ -988,7 +996,8 @@ are `app/src/lib/catalogRoll.ts`).
   «Печать», «Скопировать текст», the shared page's send), then «Снять
   выделение» last. Up to 760 px one row: the short count «Выбрано: N» with the total under it
   (the region still says the full count), one main action and «Ещё» with the others and «Снять
-  выделение» last; «Все» stands above the rows, where «Выбрать» was. The main action is «В
+  выделение» last; with nothing ticked «Отмена» / "Cancel" stands in the place of «Ещё» and
+  leaves the mode; «Все» stands above the rows, where «Выбрать» was. The main action is «В
   список», on a players' link «Сообщить, что беру», on the owner's list «Цены», on `/lists`
   «Скачать JSON (N)». The total wraps, never cut; under 360 px it is the first line of «Ещё»,
   as text. A question or a sign-in prompt takes the place of the row; there «В список» as an
@@ -2046,6 +2055,11 @@ address kept, and no add-to-list control is drawn.
   stub - names its class, secondary weapons too; the card shows it as the pair «Класс» /
   "Class"; the print card's class tag
   says the same (`docs/DECISIONS.md`, 2026-09-24).
+- A record with a second stat set (`eq.alt`) draws one line under its stat block, on every
+  card: «Второй набор: <trait> · <range> · <damage and type>» / "Second set: ...". A blank piece
+  is left out, and three blank pieces draw no line. The copied text and the share carry the
+  line under the stat line. Table rows, search, filters, the print card and link previews do
+  not (owner, 2026-12-31).
 - `#/i/<id>` for an id the data does not know draws the not-found page of the
   item routes: the title «Предмета по этому адресу нет» / "No item at this
   address", a sentence that names the address in `<code>` (cut at 80 characters
@@ -2265,7 +2279,8 @@ address kept, and no add-to-list control is drawn.
 - **Previous and next** («Предыдущий предмет» / "Previous item", «Следующий предмет» / "Next
   item"), in the pane and in the modal of `/tables/*` and `/search` (the modal says the new
   record's name through a hidden status): they step through the
-  drawn rows in the page's order. The first and the last record turn one off, and the focus
+  drawn rows in the page's order. With one drawn row or none neither surface draws the two
+  buttons or the «N из M» count. The first and the last record turn one off, and the focus
   then goes to the other. A tier rung outside the rows keeps the place of the last row that
   was shown. The modal keeps one history entry, so Back closes it in one press; after a walk
   its close puts the focus on the row of the last record, scrolled into view. No other page
@@ -2606,7 +2621,14 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   previous version" (gold dot and gold text). Under the line a stored item has, in
   this order, «В список», «Скопировать ссылку» and «Поделиться»; a new item has
   none before its first save. Up to 760 px the sticky bar of a stored item starts
-  with the line and an icon-only copy button, 44x44, named «Скопировать ссылку».
+  with the line and a copy button, 44 px tall, that reads «Ссылка» / "Link" with its icon and
+  has the tooltip «Скопировать ссылку».
+  While a stored item's form is dirty, the bar draws «Отменить изменения» / "Discard changes"
+  right after «Сохранить». It asks «Отменить несохранённые изменения? Вернётся сохранённая
+  версия.», reads the account again, loads the saved item, drops a chosen picture and an open
+  name or card field, toasts «Изменения отменены» and focuses the page heading. A declined
+  question changes nothing; a failed read keeps the draft and says so; an item deleted
+  meanwhile draws the deleted banner.
   All of them take the stored item, never the form: «В список» adds it as a link,
   so unsaved edits reach the list with «Сохранить», and the copy and the share
   hand out its preview link and stored text ("Records"). No press saves: a
@@ -4084,7 +4106,7 @@ Each rule keeps its number: a review cites it by number.
   own items' empty state - the search box;
   «Отмена» and «Создать» of the add-to-list menu - «Новый список»; a tier rung in the record
   dialog - the dialog's first enabled button; «Сообщить, что беру» and Escape on «В список»
-  of a selection - «Все», or «Ещё» up to 760 px; «Отмена» of the bar's print prompt -
+  of a selection - «Все», or «Ещё» up to 760 px (the bar's «Отмена» at zero ticks); «Отмена» of the bar's print prompt -
   «Печать», or «Ещё» up to 760 px; «Скачать мои данные (ZIP)» - itself again; «Отключить»
   of a sign-in method - the row's «Подключить»;
   the catalog's «Сбросить» - the first «Все» of the column, or the sheet's
@@ -4147,5 +4169,6 @@ Each rule keeps its number: a review cites it by number.
   roll pages' pickers, the account settings) stay selects. A roll page's picker
   asks the width of its longest option, and the roll button beside it keeps one
   width for every part, so neither moves when the choice changes (owner,
-  2026-12-31); in the two-column layout the button is below the picker when the
-  longest option leaves it no room.
+  2026-12-31); in the two-column layout the button stands below the picker at its width, on
+  every source. Up to 360 px the picker keeps the height of a two-line value. The catalog
+  roll's button stands under its count, at the column's width, in both of its modes.

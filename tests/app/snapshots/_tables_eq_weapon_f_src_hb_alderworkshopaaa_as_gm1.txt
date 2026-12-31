@@ -42,7 +42,6 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     switch "Свои предметы" [checked=true]
     StaticText "Свои предметы"
     button "Ссылка на таблицу"
-    StaticText "Показано 1 из 532"
     button "Выбрать"
     complementary "Фильтры"
       heading "Фильтры · 1" [level=2]
@@ -65,6 +64,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Есть улучшение" [pressed=false]
       button "Уникальные" [pressed=false]
     heading "Ранг 2" [level=2]
+    StaticText "Показано 1 из 532"
     button "Ссылка на раздел"
     button "Топор Тлеющих Углей Магическое · Характеристика Заклинателя · Вп..." [namelen=94 namehash=dda1149e]
   contentinfo ""
@@ -187,7 +187,6 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_sr
     switch "Own items" [checked=true]
     StaticText "Own items"
     button "Link to this table"
-    StaticText "1 of 532 shown"
     button "Select"
     complementary "Filters"
       heading "Filters · 1" [level=2]
@@ -210,6 +209,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_sr
       button "Upgradable" [pressed=false]
       button "Unique" [pressed=false]
     heading "Tier 2" [level=2]
+    StaticText "1 of 532 shown"
     button "Link to this section"
     button "Ember Axe Magic · Spellcast · Melee · d10+2 mag · Two-Handed"
   contentinfo ""

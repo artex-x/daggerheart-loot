@@ -915,7 +915,7 @@ describe('the filter', () => {
     expect(container.querySelector('.count')?.textContent.trim()).toBe('Показано 1 из 2');
   });
 
-  it('names the pick in the search row at the mid band, where no column shows it', () => {
+  it('names the pick on the first section head at the mid band, where no column shows it', () => {
     const { container } = render(App, {
       env: fakeEnv({
         router: memoryRouter('#/tables/wondrous/f_kind-item'),
@@ -923,7 +923,8 @@ describe('the filter', () => {
         viewport: fakeViewport('mid')
       })
     });
-    expect(container.querySelector('.searchrow .count')).toHaveTextContent(
+    expect(container.querySelector('.searchrow .count')).toBeNull();
+    expect(container.querySelector('.tsec-head .count, .rowscol > .count')).toHaveTextContent(
       'Предметы · Показано 1 из 2'
     );
   });
@@ -998,13 +999,13 @@ describe('the filter', () => {
     expect(screen.getByRole('button', { name: 'Сбросить фильтры' })).toBeInTheDocument();
   });
 
-  it('draws no «Выбрать» while no row is drawn, and draws it again with the rows', async () => {
+  it('keeps «Выбрать» disabled while no row is drawn, and enables it with the rows', async () => {
     render(App, { env: wond() });
     const box = screen.getByPlaceholderText('Найти в таблице');
     await userEvent.type(box, 'нет такого');
-    expect(screen.queryByRole('button', { name: 'Выбрать' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Выбрать' })).toBeDisabled();
     await userEvent.clear(box);
-    expect(screen.getByRole('button', { name: 'Выбрать' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Выбрать' })).toBeEnabled();
   });
 
   it('below 1000 px opens no sheet on a filter link; «Фильтры · 1» opens it and «Закрыть» returns', async () => {
@@ -1267,10 +1268,10 @@ describe('the equipment tables', () => {
       })
     });
     await userEvent.click(screen.getByRole('button', { name: 'Фильтры' }));
-    await userEvent.click(screen.getByRole('button', { name: '1' }));
+    await userEvent.click(screen.getByRole('button', { name: '2' }));
     await userEvent.click(screen.getByRole('button', { name: 'Двуручное' }));
     expect(container.querySelector('.count')?.textContent.replace(/\s+/g, ' ').trim()).toMatch(
-      /^Ранг 1, Двуручное · Показано \d+ из \d+$/
+      /^Ранг 2, Двуручное · Показано \d+ из \d+$/
     );
   });
 

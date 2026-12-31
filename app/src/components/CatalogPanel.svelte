@@ -552,6 +552,22 @@
     height: auto;
   }
 
+  /* The narrow column of the two-column page: the button stands under the count at one
+     width, whichever mode draws the count. */
+  :global(.rp.two) .ctl {
+    flex-direction: column;
+  }
+
+  :global(.rp.two) .cnt {
+    align-self: flex-start;
+  }
+
+  :global(.rp.two) .ctl :global(.btn.btn.primary) {
+    flex: none;
+    width: 100%;
+    height: max(40px, var(--thumb));
+  }
+
   .cnt :global(.numbox input[type='text']),
   .cnt :global(.numbox button),
   .type :global(.numbox input[type='text']),
@@ -621,6 +637,10 @@
 
   .fold {
     margin-bottom: 14px;
+  }
+
+  .fold:last-child {
+    margin-bottom: 0;
   }
 
   .fold > :global(.btn) {

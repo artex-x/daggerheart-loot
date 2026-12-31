@@ -39,7 +39,6 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Список" [pressed=true]
     button "Сетка" [pressed=false]
     button "Ссылка на таблицу"
-    StaticText "Показано 55 из 531"
     button "Выбрать"
     complementary "Фильтры"
       heading "Фильтры · 2" [level=2]
@@ -62,6 +61,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Есть улучшение" [pressed=false]
       button "Уникальные" [pressed=false]
     heading "Ранг 1" [level=2]
+    StaticText "Показано 55 из 531"
     ... button x54 of 58 same-shape siblings elided
     button "13 Тасовка Маверика PISTOLHEART Магическое · Знание · Близко · d..." [namelen=176 namehash=f1d6237a]
     button "1 Омела УНИКАЛЬНОЕ GRANDAM'S BAGS Магическое · Искусность · Дале..." [namelen=299 namehash=57dd263c]
@@ -236,7 +236,6 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_ti
     button "List" [pressed=true]
     button "Grid" [pressed=false]
     button "Link to this table"
-    StaticText "55 of 531 shown"
     button "Select"
     complementary "Filters"
       heading "Filters · 2" [level=2]
@@ -259,6 +258,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_ti
       button "Upgradable" [pressed=false]
       button "Unique" [pressed=false]
     heading "Tier 1" [level=2]
+    StaticText "55 of 531 shown"
     ... button x54 of 58 same-shape siblings elided
     button "13 Maverick's Shuffle PISTOLHEART Magic · Knowledge · Very Close..." [namelen=175 namehash=4ef89280]
     button "1 Mistletoe UNIQUE GRANDAM'S BAGS Magic · Finesse · Far · d6+3 m..." [namelen=276 namehash=7f14ed09]

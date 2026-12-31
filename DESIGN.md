@@ -628,17 +628,19 @@ The job bar stays on a scroll down; in the short window it goes and comes with t
 It never leaves the tab order. A focus on a header control keeps the page where it is: the
 header's controls carry a negative `scroll-margin-top` that cancels the page's `scroll-padding-top`.
 
-**The Same Label Rule.** A label does not change with the width, and a control
-is never only an icon where its label fits: the five jobs keep their labels at
-320px and drop their icons, not their labels, from 761px to 899px, the record dock drops its icons, not its labels, at 340px and below, a roll result's foot where its plate is narrow (The Dossier Rule), as the picker row's primary does, the filter sheet's «Ссылка на фильтры» is its icon up to 480px, «Сохранить в мои списки» / "Save to my lists" on a players' link drops its icon at 400px and below, the signed-out account control keeps «Войти» / "Sign in" at every width,
-the editor's phone bar draws its copy button as an icon, named «Скопировать ссылку»,
-beside the link state line, where the label does not fit at 320px; and the
-help is a labeled button («Справка» / "Help"; the catalog's help is named for its
-panel, «Об этих данных» / "About this data"), an item of «Ещё» up to 760px. Two exceptions
-draw an icon with its name and a tooltip: «Заметка» and «Ещё» in the owner's list rows from
-1000px, because each row repeats the same two words, and previous and next of a record, two
-arrows beside the count «N из M» or «Закрыть». The account page draws neither the pin nor the
-help.
+**The Same Label Rule.** A button shows its word. Where space is short the icon goes,
+never the word: the five jobs keep their labels at 320px and drop their icons from 761px to
+899px, the record dock drops its icons at 340px and below, a roll result's foot where its plate
+is narrow (The Dossier Rule), as the picker row's primary does, and «Сохранить в мои списки» /
+"Save to my lists" on a players' link at 400px and below. The signed-out account control keeps
+«Войти» / "Sign in" at every width. A button with no room for its whole word takes a shorter
+one («Ссылка» / "Link" in the editor's phone bar, with a tooltip) or a line of its own
+(«Ссылка на фильтры» in the filter sheet up to 480px). Help is a labeled button («Справка» /
+"Help"; the catalog's help is named for its panel, «Об этих данных» / "About this data"), an
+item of «Ещё» up to 760px. An icon alone is for a universal glyph (dots, close, plus and
+minus, arrows, format tools, add to list on a row), with a name and a tooltip. One named
+exception: «Заметка» in the owner's list rows from 1000px, because each row repeats the same
+word. The account page draws neither the pin nor the help.
 
 **The First-Screen Rule.** At 360x640 and at 1180x720, in Russian and in
 English, at scroll 0, the primary content of a route starts no lower than 40%
@@ -1261,7 +1263,9 @@ https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/tier-
 
 **The Check Rule.** Every pressed chip and segment draws the check before its label, a
 gold pick and a neutral default alike: gold says "this narrows the view", the check says
-"this is on". A state never rests on color alone. A link chip marks a place and draws
+"this is on". A pressed chip or segment keeps its unpressed width: it gives up in padding what
+the 13px check and its 4px gap take, so a press moves no neighbor (the grid forms have fixed
+columns). A state never rests on color alone. A link chip marks a place and draws
 none: the sibling links of a page head, the tabs and the table chips show the current
 place by their underline and by `aria-current`, and a navigation does not
 look like a toggle. The table picker sheet's group chips up to 760px are the same table

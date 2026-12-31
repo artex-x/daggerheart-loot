@@ -232,6 +232,10 @@
     padding-top: 2px;
   }
 
+  .sharerow:last-child {
+    padding-bottom: 0;
+  }
+
   .who {
     flex: 1 1 220px;
     min-width: 0;

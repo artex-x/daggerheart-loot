@@ -22,7 +22,7 @@ RootWebArea "Уголёк - Генератор лута Daggerheart" [url=/i/dve
     StaticText "ОСНОВНОЕ ОРУЖИЕ"
     StaticText "УНИКАЛЬНОЕ"
     heading "Уголёк" [level=1]
-    ... StaticText x21 of 25 same-shape siblings elided
+    ... StaticText x23 of 27 same-shape siblings elided
     link "показать в таблице" [url=/tables/dragons_vault/dve19]
     link "Искра" [url=/i/dve20]
     StaticText "Пылает"
@@ -85,7 +85,7 @@ RootWebArea "Ember - Daggerheart Loot Generator" [url=/i/en/dve19?v=<v>]
     StaticText "PRIMARY WEAPON"
     StaticText "UNIQUE"
     heading "Ember" [level=1]
-    ... StaticText x21 of 25 same-shape siblings elided
+    ... StaticText x23 of 27 same-shape siblings elided
     link "show in the table" [url=/en/tables/dragons_vault/dve19]
     link "Spark" [url=/i/en/dve20]
     StaticText "Ablaze"

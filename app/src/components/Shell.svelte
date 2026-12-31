@@ -789,7 +789,7 @@
     }
 
     .topbar .topbar-right :global(.seg button) {
-      padding-inline: 8px;
+      --seg-p: 10px;
     }
 
     .acct {

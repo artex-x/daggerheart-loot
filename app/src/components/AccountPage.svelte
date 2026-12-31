@@ -704,6 +704,10 @@
     padding-top: 2px;
   }
 
+  .set:last-child {
+    padding-bottom: 0;
+  }
+
   .setname {
     flex: 1 1 180px;
     font-size: var(--t-small);

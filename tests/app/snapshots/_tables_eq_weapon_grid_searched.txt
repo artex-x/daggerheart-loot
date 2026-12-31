@@ -39,7 +39,6 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Список" [pressed=false]
     button "Сетка" [pressed=true]
     button "Ссылка на таблицу"
-    StaticText "Показано 66 из 531"
     button "Выбрать"
     complementary "Фильтры"
       heading "Фильтры" [level=2]
@@ -60,6 +59,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Есть улучшение" [pressed=false]
       button "Уникальные" [pressed=false]
     heading "Ранг 1" [level=2]
+    StaticText "Показано 66 из 531"
     ... button x69 of 73 same-shape siblings elided
     heading "Ранг 2" [level=2]
     heading "Ранг 3" [level=2]
@@ -247,7 +247,6 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     button "List" [pressed=false]
     button "Grid" [pressed=true]
     button "Link to this table"
-    StaticText "66 of 531 shown"
     button "Select"
     complementary "Filters"
       heading "Filters" [level=2]
@@ -268,6 +267,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
       button "Upgradable" [pressed=false]
       button "Unique" [pressed=false]
     heading "Tier 1" [level=2]
+    StaticText "66 of 531 shown"
     ... button x69 of 73 same-shape siblings elided
     heading "Tier 2" [level=2]
     heading "Tier 3" [level=2]

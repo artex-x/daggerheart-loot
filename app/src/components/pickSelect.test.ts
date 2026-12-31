@@ -229,5 +229,9 @@ describe('from eight entries', () => {
     await waitFor(() => {
       expect(screen.getByRole('combobox', { name: 'Источник' })).toBeInTheDocument();
     });
+    /* The select takes the focus from the button it replaces. */
+    await waitFor(() => {
+      expect(screen.getByRole('combobox', { name: 'Источник' })).toHaveFocus();
+    });
   });
 });

@@ -290,7 +290,8 @@ describe('what travels with a record', () => {
     ]);
     expect(ru.text).toBe(
       'Уголёк\n' +
-        'Основное оружие · Ранг 3 · Магическое · Проворность · Вплотную · d8+5 маг · Одноручное\n\n' +
+        'Основное оружие · Ранг 3 · Магическое · Проворность · Вплотную · d8+5 маг · Одноручное\n' +
+        'Второй набор: Проворность · Близко · d12+5 маг\n\n' +
         'Раздуть пламя: Потратьте 2 Надежды, чтобы до конца сцены изменить характеристики Уголька: Проворность, Близко, d12+5.\n\n' +
         'Комплект: Уголёк, Искра\n' +
         'Пылающие близнецы: При критическом успехе на Броске Атаки цель временно начинает Пылать. Пока она Пылает, она должна отметить 1 Рану во время своей активации.'
@@ -303,7 +304,8 @@ describe('what travels with a record', () => {
     const en = share(rec('dve19'), index, 'en');
     expect(en.text).toBe(
       'Ember\n' +
-        'Primary weapon · Tier 3 · Magic · Agility · Melee · d8+5 mag · One-Handed\n\n' +
+        'Primary weapon · Tier 3 · Magic · Agility · Melee · d8+5 mag · One-Handed\n' +
+        'Second set: Agility · Very Close · d12+5 mag\n\n' +
         "Fan the Flames: Spend 2 Hope to change Ember's statistics until the end of the scene. Agility, Very Close, d12+5.\n\n" +
         'Set: Ember, Spark\n' +
         'Blazing Twins: When you critically succeed on an attack roll, set the target temporarily Ablaze. While Ablaze, they must mark 1 HP when spotlighted.'
@@ -530,6 +532,23 @@ describe('qtySuffix, the count after a name in copied text and on a print card',
 
   it('is a space, the multiplication sign and the count over 1', () => {
     expect(qtySuffix(3)).toBe(' ×3');
+  });
+});
+
+describe('a second stat set', () => {
+  it('stands under the stat line in the copied text and html, in both languages', () => {
+    for (const [lang, label] of [
+      ['ru', 'Второй набор: '],
+      ['en', 'Second set: ']
+    ] as const) {
+      const { text, html } = share(rec('q73'), index, lang);
+      expect(text.split('\n')[2]).toContain(label);
+      expect(html).toContain('<br>' + label);
+    }
+  });
+
+  it('adds nothing to a record without one', () => {
+    expect(share(rec('ci1'), index, 'en').text).not.toContain('Second set');
   });
 });
 

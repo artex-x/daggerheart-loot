@@ -63,7 +63,7 @@
 <aside class="rpane" aria-label={t.recordPane} data-record={it?.id} bind:this={el}>
   {#if it}
     <div class="phead">
-      {#if walk.at}<span class="pat">{count}</span>{/if}
+      {#if walk.at && walk.total > 1}<span class="pat">{count}</span>{/if}
       <WalkNav {t} {walk} />
       <Button size="sm" href={app.href(recordHref(it))} sameTab>{t.openPage}</Button>
     </div>

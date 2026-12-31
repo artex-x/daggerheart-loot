@@ -282,7 +282,8 @@ async function iconCentres(page, groupName) {
       .filter((b) => b.querySelector('svg'))
       .map((b) => {
         const icon = b.querySelector('svg').getBoundingClientRect();
-        const text = [...b.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+        /* A chip holds its label in a span, a segment as its own text. */
+        const text = [...b.childNodes].find((n) => n.textContent.trim());
         const r = document.createRange();
         r.selectNodeContents(text);
         const line = r.getClientRects()[0];

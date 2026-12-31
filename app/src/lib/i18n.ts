@@ -238,6 +238,21 @@ export function eqLine(
   return eqParts(it, lang, labels, opts).join(' · ');
 }
 
+/**
+ * Returns the line of a weapon's second stat set: trait, range and damage with its type.
+ * Empty for a record with no second set, or one whose pieces are all blank.
+ */
+export function altLine(it: Record_, lang: Lang, t: Pick<Dict, 'altSet'>): string {
+  const alt = it.eq?.alt;
+  if (!alt) return '';
+  const parts = [
+    eqWord(EQ_TRAIT, alt.tr, lang),
+    eqWord(EQ_RANGE, alt.rg, lang),
+    ((alt.dmg ?? '') + (alt.dt ? ' ' + pick(EQ_DT[alt.dt], lang) : '')).trim()
+  ].filter(Boolean);
+  return parts.length ? `${t.altSet}: ${parts.join(' · ')}` : '';
+}
+
 /* ---------- the list page's selection summary ---------- */
 
 /**

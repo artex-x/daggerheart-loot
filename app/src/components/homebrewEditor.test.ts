@@ -471,6 +471,73 @@ describe('another device', () => {
     expect(screen.queryByText(t.hbConflict, BOX)).toBeNull();
   });
 
+  it('«Отменить изменения» asks, then puts the saved values back and focuses the heading', async () => {
+    const { dialog } = await editor(AXE);
+    expect(screen.queryByRole('button', { name: t.hbRevert })).toBeNull();
+    await userEvent.type(screen.getByLabelText(/Название/), '!');
+    await userEvent.click(screen.getByRole('button', { name: t.hbRevert }));
+    expect(dialog.asked.at(-1)).toBe(t.hbRevertAsk);
+    await toastSays(t.hbReverted);
+    expect(screen.getByLabelText(/Название/)).toHaveValue('Топор Тлеющих Углей');
+    expect(screen.queryByRole('button', { name: t.hbRevert })).toBeNull();
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
+    });
+  });
+
+  it('«Отменить изменения» keeps the draft on a declined question and on a failed read', async () => {
+    const declined = await editor(AXE, { answer: false });
+    await userEvent.type(screen.getByLabelText(/Название/), '!');
+    await userEvent.click(screen.getByRole('button', { name: t.hbRevert }));
+    expect(declined.dialog.asked).toEqual([t.hbRevertAsk]);
+    expect(screen.getByLabelText(/Название/)).toHaveValue('Топор Тлеющих Углей!');
+    cleanup();
+    const { cloud } = await editor(AXE);
+    await userEvent.type(screen.getByLabelText(/Название/), '!');
+    cloud.setOffline(true);
+    await userEvent.click(screen.getByRole('button', { name: t.hbRevert }));
+    expect(await screen.findByText(t.hbWriteFailed)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Название/)).toHaveValue('Топор Тлеющих Углей!');
+  });
+
+  it('«Отменить изменения» loads the version another device saved, and the next save meets no conflict', async () => {
+    const { cloud } = await editor(AXE);
+    const read = (await cloud.homebrew.load()) as {
+      ok: true;
+      items: { key: string; id: string; content: HomebrewContent; book_id: string | null }[];
+    };
+    const axe = read.items.find((i) => i.key === AXE)!;
+    await cloud.homebrew.updateItem(
+      axe.id,
+      { content: { ...axe.content, ru: 'Чужое' }, book_id: axe.book_id },
+      null
+    );
+    await userEvent.type(screen.getByLabelText(/Название/), '!');
+    await userEvent.click(screen.getByRole('button', { name: t.hbRevert }));
+    await waitFor(() => {
+      expect(screen.getByLabelText(/Название/)).toHaveValue('Чужое');
+    });
+    await userEvent.type(screen.getByLabelText(/Название/), '?');
+    await save();
+    await waitFor(async () => {
+      expect((await stored(cloud, AXE))?.ru).toBe('Чужое?');
+    });
+    expect(screen.queryByText(t.hbConflict, BOX)).toBeNull();
+  });
+
+  it('«Отменить изменения» of a deleted item keeps the draft and draws the gone banner', async () => {
+    const { cloud } = await editor(RING);
+    const read = (await cloud.homebrew.load()) as {
+      ok: true;
+      items: { key: string; id: string }[];
+    };
+    await userEvent.type(screen.getByLabelText(/Название/), ' мой');
+    await cloud.homebrew.removeItem(read.items.find((i) => i.key === RING)!.id);
+    await userEvent.click(screen.getByRole('button', { name: t.hbRevert }));
+    expect(await screen.findByText(t.hbGone, BOX)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Название/)).toHaveValue('Кольцо с гравировкой мой');
+  });
+
   it('a dirty form whose item another tab deletes keeps the typed text and draws the gone banner', async () => {
     const { cloud, store, router } = await editor(RING);
     await userEvent.type(screen.getByLabelText(/Название/), ' мой');
@@ -543,7 +610,7 @@ describe('the guard', () => {
       [...document.querySelectorAll('.ebar > *')].map((b) => b.textContent.trim());
     expect(row()).toEqual([t.save, t.del]);
     await userEvent.type(screen.getByLabelText(/Название/), '!');
-    expect(row()).toEqual([t.save, t.del]);
+    expect(row()).toEqual([t.save, t.hbRevert, t.del]);
     expect(screen.getByRole('link', { name: t.srcHomebrew })).toHaveAttribute(
       'href',
       '/homebrew'
@@ -2235,8 +2302,9 @@ describe('the link state and the actions', () => {
     const first = bar.firstElementChild as HTMLElement;
     expect(first).toHaveClass('linkline');
     expect(first.querySelector('.lstate')).toHaveTextContent(t.hbLinkSaved);
-    const copy = within(first).getByRole('button', { name: t.copyLink });
-    expect(copy.textContent.trim()).toBe('');
+    const copy = within(first).getByRole('button', { name: t.copyShort });
+    expect(copy.textContent.trim()).toBe(t.copyShort);
+    expect(copy).toHaveAttribute('title', t.copyLink);
     expect(copy).toHaveAccessibleDescription(t.hbLinkSaved);
     await userEvent.click(copy);
     expect(clipboard(app)).toBe(linkOf(app, AXE));
@@ -2279,7 +2347,7 @@ describe('the link state and the actions', () => {
     const { container } = await editor(AXE, { lang: 'en', band: 'narrow' });
     const bar = container.querySelector('.linkline') as HTMLElement;
     expect(bar).toHaveTextContent(en.hbLinkSaved);
-    expect(within(bar).getByRole('button', { name: en.copyLink })).toBeInTheDocument();
+    expect(within(bar).getByRole('button', { name: en.copyShort })).toBeInTheDocument();
     await expectNoA11yViolations(container);
   });
 

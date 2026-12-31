@@ -37,7 +37,6 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Список" [pressed=true]
     button "Сетка" [pressed=false]
     button "Ссылка на таблицу"
-    StaticText "Показано 21 из 109"
     button "Выбрать"
     complementary "Фильтры"
       heading "Фильтры · 1" [level=2]
@@ -53,6 +52,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Оплот Шершней" [pressed=false]
       button "Дром" [pressed=false]
     heading "Воюющие Норы" [level=2]
+    StaticText "Показано 21 из 109"
     ... button x20 of 24 same-shape siblings elided
     button "20 Кольца Иммунитета РАСХОДНИК Когда вы совершаете Бросок со Стр..." [namelen=140 namehash=113f3161]
     button "21 Краска Цвета Яда РАСХОДНИК Вы можете нанести её на оружие, ко..." [namelen=209 namehash=2e86aa61]
@@ -167,7 +167,6 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/many_worlds_ta
     button "List" [pressed=true]
     button "Grid" [pressed=false]
     button "Link to this table"
-    StaticText "21 of 109 shown"
     button "Select"
     complementary "Filters"
       heading "Filters · 1" [level=2]
@@ -183,6 +182,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/many_worlds_ta
       button "Hornet Hold" [pressed=false]
       button "The Drome" [pressed=false]
     heading "Warrin' Warrens" [level=2]
+    StaticText "21 of 109 shown"
     ... button x20 of 24 same-shape siblings elided
     button "20 Immunity Rings CONSUMABLE When you roll with Fear, you may pr..." [namelen=128 namehash=67837070]
     button "21 Poison-Colored Paint CONSUMABLE You can put this on a weapon ..." [namelen=232 namehash=3333eac5]

@@ -119,7 +119,7 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
       button "Убрать: Палаш"
       button "Убрать: Длинный Меч"
       combobox "Улучшается до" [expanded=false required=false autocomplete=list haspopup=listbox]
-      ... button x4 of 8 same-shape siblings elided
+      ... button x5 of 9 same-shape siblings elided
       combobox "Получается из" [expanded=false required=false autocomplete=list haspopup=listbox]
       combobox "Комплект" [value=Пылающие близнецы expanded=false haspopup=menu]
         option "Нет" [selected=false]
@@ -130,9 +130,9 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
       StaticText "Огромная Зелёная Слизь · Свойство противника · Пассивное"
       combobox "Карты правил" [expanded=false focused=true required=false autocomplete=list haspopup=listbox]
       status ""
-      button "Сохранить"
-      button "Удалить"
       StaticText "Предмет есть в 1 списке: изменения появятся в нём сразу, в том ч..." [namelen=89 namehash=99b77b9e]
+      button "Отменить изменения"
+      button "Удалить"
     generic ""
       button "На экране" [pressed=true]
       button "На печати" [pressed=false]
@@ -217,6 +217,7 @@ daggerheart.com
 Одноручное
 Одноручное/двуручное
 Основное оружие
+Отменить изменения
 Очень далеко
 Палаш
 Первоклассный Спальный Мешок
@@ -370,7 +371,7 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
       button "Remove: Broadsword"
       button "Remove: Longsword"
       combobox "Upgrades to" [expanded=false required=false autocomplete=list haspopup=listbox]
-      ... button x4 of 8 same-shape siblings elided
+      ... button x5 of 9 same-shape siblings elided
       combobox "Made from" [expanded=false required=false autocomplete=list haspopup=listbox]
       combobox "Set" [value=Blazing Twins expanded=false haspopup=menu]
         option "None" [selected=false]
@@ -381,9 +382,9 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
       StaticText "Huge Green Ooze · Adversary feature · Passive"
       combobox "Rule cards" [expanded=false focused=true required=false autocomplete=list haspopup=listbox]
       status ""
-      button "Save"
-      button "Delete"
       StaticText "The item is in 1 list: changes appear there at once, for players..." [namelen=81 namehash=cd6f853a]
+      button "Discard changes"
+      button "Delete"
     generic ""
       button "On screen" [pressed=true]
       button "In print" [pressed=false]
@@ -436,6 +437,7 @@ Consumable
 Copy link
 Delete
 Died4d6d8d10d12d20
+Discard changes
 EN
 Equipment
 Far

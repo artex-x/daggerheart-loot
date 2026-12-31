@@ -22,6 +22,7 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
   main ""
     link "Хоумбрю" [url=/homebrew]
     heading "Свиток долгой ночи" [level=1]
+    StaticText "Хоумбрю"
     form ""
       status ""
         StaticText "Текст не помещается на карточку при печати: его конец не напечат..." [namelen=109 namehash=8aca606f]
@@ -150,6 +151,7 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
   main ""
     link "Homebrew" [url=/en/homebrew]
     heading "Свиток долгой ночи" [level=1]
+    StaticText "Homebrew"
     form ""
       status ""
         StaticText "The text does not fit the card in print: its end does not print...." [namelen=109 namehash=bbaa5170]

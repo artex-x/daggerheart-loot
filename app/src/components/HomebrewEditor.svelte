@@ -622,16 +622,37 @@
       : run(rowKey, (c, a) => write(c, a, false));
   }
 
-  async function showNew(): Promise<void> {
-    if (dirty && !app.env.dialog.confirm(t.hbDropEdits)) return;
+  /* Reads the row again and puts it in the form; the draft stays when that fails. */
+  async function reload(): Promise<boolean> {
     refused = null;
     if (!(await store.read())) {
       refused = (t) => t.hbWriteFailed;
-      return;
+      return false;
     }
     const r = rowKey === null ? undefined : store.item(rowKey);
     if (r) load(r);
     else banner = 'gone';
+    return !!r;
+  }
+
+  async function showNew(): Promise<void> {
+    if (dirty && !app.env.dialog.confirm(t.hbDropEdits)) return;
+    await reload();
+  }
+
+  async function revert(): Promise<void> {
+    if (busy || !app.env.dialog.confirm(t.hbRevertAsk)) return;
+    busy = true;
+    const done = await reload();
+    busy = false;
+    if (!done) return;
+    adding = null;
+    addIds = null;
+    cardForm = null;
+    app.say((t) => t.hbReverted);
+    await tick();
+    /* The button left with the changes: the heading takes the focus. */
+    document.querySelector<HTMLElement>('h1.ttl')?.focus();
   }
 
   async function remove(): Promise<void> {
@@ -1030,7 +1051,8 @@
   </ErrorPage>
 {:else}
   <Crumb href={app.href(HOMEBREW_HASH)} label={t.srcHomebrew} {title} />
-  {#if sub !== t.srcHomebrew}<p class="esub">{sub}</p>{/if}
+  <!-- Always drawn: a chosen source must not push the form down. -->
+  <p class="esub">{sub}</p>
   <div class="hbedit">
     <Panel>
       <form
@@ -1510,6 +1532,11 @@
           />
         </details>
 
+        {#if inLists > 0}
+          <p class="hint">{plural(inLists, t.hbInListsN, lang)}</p>
+        {/if}
+
+        <!-- The form's last child: its bottom edge is the panel's. -->
         <div class="ebar" bind:this={ebar}>
           <!-- In the bar, which stays in the window: a line under it would not. -->
           {#if uploadingArt}
@@ -1538,6 +1565,11 @@
             disabled={busy || banner === 'conflict'}
             onclick={() => void save()}>{t.save}</Button
           >
+          {#if dirty && stored}
+            <Button size={narrow ? 'sm' : 'md'} disabled={busy} onclick={() => void revert()}
+              >{t.hbRevert}</Button
+            >
+          {/if}
           {#if narrow}
             <Button
               size="sm"
@@ -1573,9 +1605,6 @@
             {/if}
           {/if}
         </div>
-        {#if inLists > 0}
-          <p class="hint">{plural(inLists, t.hbInListsN, lang)}</p>
-        {/if}
       </form>
     </Panel>
     {#if !narrow}
@@ -1662,6 +1691,18 @@
     .preview :global(.card.full .statb) {
       margin-block: 0;
       padding-block: 6px;
+    }
+  }
+
+  /* The dossier preview is narrower than a record page: its buttons take the card's width,
+     under the picture, so they keep one row. */
+  @media (min-width: 761px) {
+    .preview :global(.card.dossier:not(.slim) .card-media) {
+      grid-row: 1;
+    }
+
+    .preview :global(.card.dossier:not(.slim) .cardpick) {
+      grid-column: 1 / -1;
     }
   }
 
@@ -1849,6 +1890,19 @@
     border-top: 1px solid var(--line);
   }
 
+  /* Flush with the panel's bottom edge: the bar takes back the panel's padding. */
+  .ebar:last-child {
+    margin-bottom: -18px;
+    border-radius: 0 0 calc(var(--r) - 1px) calc(var(--r) - 1px);
+  }
+
+  /* The form reaches 10px into the panel's padding here, so 8px are left to its border. */
+  @media (max-width: 340px) {
+    .ebar {
+      margin-inline: -8px;
+    }
+  }
+
   .ebar > p {
     flex: 1 0 100%;
   }
@@ -1918,12 +1972,8 @@
       justify-content: center;
     }
 
-    /* Beats the narrow insets of 380 px below: the icon button keeps its 44x44. */
     .ebar .linkline :global(.btn.sm) {
       flex: none;
-      width: 44px;
-      padding: 0;
-      justify-content: center;
     }
 
     /* The bar's button sits at the window's edge: this box anchors the menu. */

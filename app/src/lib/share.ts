@@ -19,7 +19,7 @@ import { dict, type Dict } from './dict.js';
 import { refsOf, setBonusOf, setKeyOf, setOf, upgradesTo, type Index } from './data.js';
 import { descHtml, esc } from './desc.js';
 import { isHomebrewRecord } from './homebrew.js';
-import { descOf, eqLine, nameOf } from './i18n.js';
+import { altLine, descOf, eqLine, nameOf } from './i18n.js';
 import { markupHtml, markupText } from './markup.js';
 import { FOLD_OWN, foldOwn, relName, relOrder, relText, setFolds } from './label.js';
 import type { ListEntryMeta, ListShape } from './lists.js';
@@ -175,13 +175,14 @@ export function share(
   } = {}
 ): { text: string; html: string } {
   const name = shareName(it, lang) + (opts.suffix ?? '');
-  const stats = statLine(it, lang);
+  /* The second stat set stands under the stat line. */
+  const stats = [statLine(it, lang), altLine(it, lang, dict(lang))].filter(Boolean);
   const desc = descOf(it, lang) || '';
   const blocks = [...shareBlocks(it, index, lang, opts.skip), ...(opts.extra ?? [])];
 
   const text =
     name +
-    (stats ? '\n' + stats : '') +
+    stats.map((line) => '\n' + line).join('') +
     (desc ? '\n\n' + markupText(desc) : '') +
     blocks.map((b) => '\n\n' + b.head + (b.body ? '\n' + blockText(b) : '')).join('');
 
@@ -189,7 +190,7 @@ export function share(
     '<b>' +
     esc(name) +
     '</b>' +
-    (stats ? '<br>' + esc(stats) : '') +
+    stats.map((line) => '<br>' + esc(line)).join('') +
     (desc ? '<br><br>' + descHtml(it, lang) : '') +
     blocks
       .map((b) => '<br><br><i>' + esc(b.head) + '</i>' + (b.body ? '<br>' + blockHtml(b) : ''))

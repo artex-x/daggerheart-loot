@@ -16,7 +16,7 @@
 
 <div class="crumb">
   <a class="back" {href} onclick={onback}><Icon name="back" />{label}</a>
-  <h1 class="ttl" {title}>{title}</h1>
+  <h1 class="ttl" tabindex="-1" {title}>{title}</h1>
 </div>
 
 <style>

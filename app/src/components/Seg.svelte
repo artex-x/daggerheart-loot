@@ -99,11 +99,15 @@
     padding: 3px;
   }
 
+  /* `--seg-p` is a segment's side padding. A pressed one gives up half of the check and its
+     gap on each side (8.5px), so a press moves no neighbor. */
   .seg button {
+    --seg-p: 15px;
+
     border: 0;
     background: transparent;
     color: var(--muted);
-    padding: 5px 13px;
+    padding: 5px var(--seg-p);
     border-radius: 999px;
     font-size: var(--t-data);
     font-weight: 650;
@@ -117,7 +121,9 @@
   }
 
   .seg.small button {
-    padding: 4px 12px;
+    --seg-p: 14px;
+
+    padding-block: 4px;
     font-size: var(--t-label);
   }
 
@@ -132,7 +138,17 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 4px;
+  }
+
+  .seg button :global(svg) {
+    flex: none;
+    width: 13px;
+    height: 13px;
+  }
+
+  .seg button.on {
+    padding-inline: max(0px, calc(var(--seg-p) - 8.5px));
   }
 
   .dot {
@@ -165,7 +181,9 @@
 
     .seg button,
     .seg.small button {
-      padding: 8px 14px;
+      --seg-p: 16px;
+
+      padding-block: 8px;
       min-height: var(--thumb);
       min-width: var(--thumb);
     }
@@ -189,8 +207,8 @@
     }
 
     :global(:is(form, .cardform, .narea, .held, .set, .rp-open)) .seg:not(.grid) button {
-      padding-inline: 6px;
-      gap: 3px;
+      --seg-p: 8px;
+
       letter-spacing: 0;
       line-height: 1.2;
     }
@@ -204,7 +222,22 @@
 
   @media (max-width: 340px) {
     :global(form) .seg:has(> button:nth-child(3):last-child) button {
-      padding-inline: 2px;
+      --seg-p: 4px;
+    }
+  }
+
+  /* Three words of a form keep 5px beside a pressed label. The check's gap is 2px here, so
+     12.5 is 5 plus half of the check and its gap: the three fit a 360px form and the
+     column of 1000px, and a press still moves no neighbor. */
+  @media (min-width: 341px) {
+    :global(form) .seg:not(.grid):has(> button:nth-child(3):last-child) button {
+      --seg-p: 12.5px;
+
+      gap: 2px;
+    }
+
+    :global(form) .seg:not(.grid):has(> button:nth-child(3):last-child) button.on {
+      padding-inline: 5px;
     }
   }
 

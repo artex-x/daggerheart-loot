@@ -1,6 +1,6 @@
 /* SelectionBar.svelte on its own: the tri-state «Все», the summary, the actions and
    «Снять выделение» last (DESIGN.md, "Components"). */
-import { cleanup, render, screen } from '@testing-library/svelte';
+import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { createRawSnippet, type ComponentProps } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -175,6 +175,23 @@ describe('the selection bar', () => {
       await expectNoA11yViolations(container);
       await userEvent.click(items[1] as HTMLElement);
       expect(onclear).toHaveBeenCalledOnce();
+    });
+
+    it('draws «Отмена» in the place of «Ещё» with nothing ticked, and it leaves the mode', async () => {
+      const { container, onclear } = narrow({ n: 0 });
+      expect(screen.queryByRole('button', { name: 'Ещё' })).toBeNull();
+      await expectNoA11yViolations(container);
+      await userEvent.click(screen.getByRole('button', { name: 'Отмена' }));
+      expect(onclear).toHaveBeenCalledOnce();
+    });
+
+    it('gives the focus to «Отмена» when the last tick goes by Escape', async () => {
+      const view = narrow({ onuntick: () => void view.rerender({ picked: 0 }) });
+      screen.getByRole('button', { name: 'Ещё' }).focus();
+      await userEvent.keyboard('{Escape}');
+      await waitFor(() => {
+        expect(screen.getByRole('button', { name: 'Отмена' })).toHaveFocus();
+      });
     });
 
     it('gives the row to a question, and the focus targets fall back to «Ещё»', () => {

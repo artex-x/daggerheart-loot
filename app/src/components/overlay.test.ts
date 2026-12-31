@@ -82,6 +82,29 @@ describe('openOverlay', () => {
     expect(box.style.overflowY).toBe('auto');
   });
 
+  it('covers the control with a searching list that has no room on either side', () => {
+    const view = { offsetTop: 0, height: 348, addEventListener() {}, removeEventListener() {} };
+    vi.stubGlobal('visualViewport', view);
+    vi.stubGlobal('innerHeight', 348);
+    const { control, box } = setup(rect(150, 190), { h: 340, w: 220 });
+    box.className = 'long';
+    popover(box);
+    openOverlay(box, control);
+    expect(box.style.top).toBe('8px');
+    expect(box.style.maxHeight).toBe('332px');
+    expect(box.dataset['side']).toBe('down');
+    /* A clearance under a covering box would lift the toast off the window. */
+    expect(document.documentElement.style.getPropertyValue('--overlay-clear')).toBe('');
+  });
+
+  it('keeps a searching list beside its control while a side has room', () => {
+    const { control, box } = setup(rect(100, 140), { h: 600, w: 220 });
+    box.className = 'long';
+    popover(box);
+    openOverlay(box, control);
+    expect(box.style.top).toBe('148px');
+  });
+
   it('aligns the left edge to the control on `start` and keeps a 16 px gutter', () => {
     const { control, box } = setup(rect(100, 140, 950, 990), { h: 100, w: 300 });
     popover(box);

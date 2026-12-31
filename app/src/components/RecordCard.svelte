@@ -44,7 +44,7 @@
     upgradesTo
   } from '../lib/data.js';
   import { isHomebrewKey, isHomebrewRecord, oneLangOf, textLangOf } from '../lib/homebrew.js';
-  import { cardStats, eqParts, nameOf, statPairs } from '../lib/i18n.js';
+  import { altLine, cardStats, eqParts, nameOf, statPairs } from '../lib/i18n.js';
   import { parseMarkup } from '../lib/markup.js';
   import type { AltCol, Index } from '../lib/data.js';
   import type { Lang, Record_ } from '../lib/types.js';
@@ -165,6 +165,8 @@
       ...(sub || ladder.length || tier == null ? [] : [{ label: t.tier, value: String(tier) }])
     ];
   });
+  /* The second set's values, without the label that the markup draws. */
+  const altValues = $derived(altLine(it, lang, t).slice(t.altSet.length + 2));
   const blocks = $derived(descBlocks(it, lang));
   /* A homebrew text written in one language only, shown on a screen of the other. */
   const textLang = $derived.by(() => {
@@ -362,6 +364,9 @@
           <span>{chip}</span>
         {/each}
       </div>
+    {/if}
+    {#if altValues}
+      <p class="altline">{t.altSet}: <b>{altValues}</b></p>
     {/if}
 
     {#if textLang}
@@ -735,6 +740,22 @@
     flex-wrap: wrap;
     gap: 5px;
     margin: 2px 0 10px;
+  }
+
+  .eqstats:has(+ .altline) {
+    margin-bottom: 0;
+  }
+
+  .altline {
+    margin: 0;
+    font-size: var(--t-data);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .altline b {
+    color: var(--txt);
+    font-weight: 650;
   }
 
   .eqstats span {

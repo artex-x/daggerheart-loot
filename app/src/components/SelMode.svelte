@@ -5,12 +5,14 @@
   interface Props {
     label: string;
     onclick: () => void;
+    /** The page draws no row to tick: the button keeps its place, dimmed. */
+    disabled?: boolean;
   }
 
-  const { label, onclick }: Props = $props();
+  const { label, onclick, disabled = false }: Props = $props();
 </script>
 
-<button type="button" class="selmode" {onclick}>{label}</button>
+<button type="button" class="selmode" {disabled} {onclick}>{label}</button>
 
 <style>
   .selmode {
@@ -24,8 +26,13 @@
     font: 600 var(--t-data) / 1 var(--ui);
   }
 
-  .selmode:hover {
+  .selmode:hover:not(:disabled) {
     border-color: var(--muted2);
+  }
+
+  .selmode:disabled {
+    opacity: var(--disabled-opacity);
+    cursor: default;
   }
 
   @media (max-width: 760px) {

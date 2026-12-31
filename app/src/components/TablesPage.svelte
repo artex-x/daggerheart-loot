@@ -317,6 +317,9 @@
      a query narrows the view. */
   const chosen = $derived(chosenLabels(facRows, facetState));
   const narrowed = $derived(chosen.length > 0 || terms.length > 0);
+  /* From 761 px the count stands on the first section's head, so it moves no control of the
+     search row. */
+  const headCount = $derived(narrowed && band !== 'narrow');
   const countText = $derived(
     t.shownOf.replace('%n', String(filtered.length)).replace('%m', String(shownRows.length))
   );
@@ -889,16 +892,16 @@
               <Icon name="link" /><span>{t.tableLink}</span>
             </Button>
           {/if}
-          {#if narrowed}{@render countLine()}{/if}
         {/if}
-        {#if !app.selecting && drawnIds.length > 0}
+        {#if !app.selecting}
           <SelMode
             label={t.selectMode}
+            disabled={drawnIds.length === 0}
             onclick={() => {
               void startSelecting();
             }}
           />
-        {:else if app.selecting && band === 'narrow'}
+        {:else if band === 'narrow'}
           <SelAll {app} />
         {/if}
       </div>
@@ -942,11 +945,12 @@
                 {/if}
               </Empty>
             {:else}
-              {#each altSections as s (s.key)}
+              {#each altSections as s, i (s.key)}
                 <div class="tsection" class:flash={flashKey === s.key} id={'sec-' + s.key}>
                   <SectionHead
                     label={s.label}
                     title={t.copySection}
+                    note={i === 0 && headCount ? countLine : undefined}
                     oncopy={linkable
                       ? () => {
                           void copySectionLink(s.key);
@@ -996,11 +1000,12 @@
               {/if}
             </Empty>
           {:else if bodyKind === 'tier' || bodyKind === 'other' || bodyKind === 'comm' || bodyKind === 'prop' || bodyKind === 'eq' || bodyKind === 'hb'}
-            {#each activeSections as s (s.key)}
+            {#each activeSections as s, i (s.key)}
               <div class="tsection" class:flash={flashKey === s.key} id={'sec-' + s.key}>
                 <SectionHead
                   label={s.label}
                   title={t.copySection}
+                  note={i === 0 && headCount ? countLine : undefined}
                   oncopy={linkable
                     ? () => {
                         void copySectionLink(s.key);
@@ -1031,6 +1036,7 @@
               </div>
             {/each}
           {:else}
+            {#if headCount}{@render countLine()}{/if}
             <TableRows
               entries={filtered.map((it) => ({ it }))}
               {view}
@@ -1071,7 +1077,8 @@
 
   /* The picker is the page's only visible name here: the switch gives it the width. */
   :global(.pickrow .seg.small button) {
-    padding-inline: 8px;
+    --seg-p: 10px;
+
     letter-spacing: 0;
   }
 
@@ -1220,8 +1227,14 @@
     }
   }
 
-  .searchrow .count {
-    flex: 0 1 auto;
+  /* Beside a section's name the count follows the name, not the link. */
+  :global(.tsec-head .count) .n {
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  .rowscol > .count {
+    margin-bottom: 6px;
   }
 
   /* From 1000 px the filter column sits beside the rows. */

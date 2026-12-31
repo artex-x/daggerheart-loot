@@ -64,6 +64,19 @@ describe('keepRowFocus', () => {
     kept.destroy();
   });
 
+  it('takes «Отмена», which stands for the clear control at zero ticks up to 760 px', async () => {
+    const { list, tick } = page('a');
+    const bar = document.querySelector('.selbarwrap') as HTMLElement;
+    bar.innerHTML =
+      '<span class="selcancel"><button type="button" class="btn">Отмена</button></span>';
+    const kept = keepRowFocus(list, OPTIONS);
+    tick('a').focus();
+    list.querySelector('[data-id="a"]')?.remove();
+    await flush();
+    expect(bar.querySelector('button')).toHaveFocus();
+    kept.destroy();
+  });
+
   it('takes the bar when the container leaves with the last row', () => {
     vi.useFakeTimers();
     const { list, tick } = page('a');

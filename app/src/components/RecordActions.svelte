@@ -215,8 +215,8 @@
     onclick={() => void send()}><Icon name="share" />{t.share}</Button
   >
 {:else if row === 'copy'}
-  <Button {size} {describedby} label={t.copyLink} onclick={() => void copyLink()}
-    ><Icon name="link" /></Button
+  <Button {size} {describedby} title={t.copyLink} onclick={() => void copyLink()}
+    ><Icon name="link" />{t.copyShort}</Button
   >
 {:else}
   {#each menuItems as m (m.label)}

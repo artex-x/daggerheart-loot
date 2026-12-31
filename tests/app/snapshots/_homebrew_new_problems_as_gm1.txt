@@ -22,6 +22,7 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
   main ""
     link "Хоумбрю" [url=/homebrew]
     heading "Новый предмет" [level=1]
+    StaticText "Хоумбрю"
     form ""
       alert "" [focused=true]
         StaticText "Не сохранено: исправьте 8 полей."
@@ -229,6 +230,7 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
   main ""
     link "Homebrew" [url=/en/homebrew]
     heading "New item" [level=1]
+    StaticText "Homebrew"
     form ""
       alert "" [focused=true]
         StaticText "Not saved: fix 8 fields."

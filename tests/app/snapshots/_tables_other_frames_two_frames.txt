@@ -38,7 +38,6 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Список" [pressed=true]
     button "Сетка" [pressed=false]
     button "Ссылка на таблицу"
-    StaticText "Показано 57 из 95"
     button "Выбрать"
     complementary "Фильтры"
       heading "Фильтры · 2" [level=2]
@@ -51,6 +50,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Тёмное сердце Андалурии" [pressed=false]
       button "Материнская Плата" [pressed=false]
     heading "Пир зверей" [level=2]
+    StaticText "Показано 57 из 95"
     ... button x57 of 61 same-shape siblings elided
     heading "Колоссы Сухоземья" [level=2]
     button "Легендарный Малый Револьвер ВТОРИЧНОЕ ОРУЖИЕ Ранг 4 · Физическое..." [namelen=198 namehash=a2ebe06d]
@@ -200,7 +200,6 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/other_frames/f
     button "List" [pressed=true]
     button "Grid" [pressed=false]
     button "Link to this table"
-    StaticText "57 of 95 shown"
     button "Select"
     complementary "Filters"
       heading "Filters · 2" [level=2]
@@ -213,6 +212,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/other_frames/f
       button "Dark Heart of Andaluria" [pressed=false]
       button "Motherboard" [pressed=false]
     heading "Beast Feast" [level=2]
+    StaticText "57 of 95 shown"
     ... button x57 of 61 same-shape siblings elided
     heading "Colossus of the Drylands" [level=2]
     button "Legendary Small Revolver SECONDARY WEAPON Tier 4 · Physical · Fi..." [namelen=169 namehash=0e4670a7]

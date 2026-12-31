@@ -5712,7 +5712,7 @@ async function editorLayoutAndSheet() {
     }
   }
 
-  /* The bar of a dirty stored item: its link line, the icon button, the scroll padding and
+  /* The bar of a dirty stored item: its link line, the copy button, the scroll padding and
      the toast over the bar. */
   for (const lang of ['ru', 'en']) {
     for (const [width, height] of [
@@ -5740,7 +5740,7 @@ async function editorLayoutAndSheet() {
           };
         });
         ok(
-          m.copy[0] === 44 && m.copy[1] === 44,
+          m.copy[0] >= 44 && m.copy[1] === 44,
           where + 'the copy button is ' + m.copy.join('x')
         );
         ok(!m.cut && !m.sideways, where + 'a button cut or a sideways scroll');
@@ -12008,10 +12008,13 @@ async function focusAfterRemoteRemoval() {
         ok(
           await waitIn(
             page,
-            () => !!document.activeElement?.closest('.selbarwrap :is(.selclear, .morewrap)')
+            () =>
+              !!document.activeElement?.closest(
+                '.selbarwrap :is(.selclear, .morewrap, .selcancel)'
+              )
           ),
           where +
-            'the focus is not on the bar clear control or the «Ещё» that holds it - ' +
+            'the focus is not on the clear control of the bar, «Ещё» or «Отмена» - ' +
             (await page.evaluate(() => document.activeElement?.tagName))
         );
       } finally {
@@ -12669,7 +12672,7 @@ async function listFieldsAndInset() {
 
 /** 129. The one-row selection bar up to 760 px (docs/specs/FEATURES.md, "Lists"; DESIGN.md,
  *  "Selection bar"): with the longest total in bags at 320, 341, 359 and 360 px and at 640x360, RU
- *  and EN, the bar is at most 72 px, its main action and «Ещё» share one row inside the window and
+ *  and EN, the bar is at most 72 px, the count is one line with or without ticks, its main action and «Ещё» share one row inside the window and
  *  no control is cut; under 360 px the total is the first, inert line of «Ещё», from 360 px it
  *  stands whole in the cell. «Ещё» ends with «Снять выделение»; the request reads sent and disabled
  *  after the send; «В список» in «Ещё» signed out opens the prompt in the place of the row. */
@@ -12701,6 +12704,26 @@ async function sharedBarFolds() {
           });
         await waitIn(page, () => /12 (мешков|bags)/.test(document.body.innerText));
         await d.press(lang === 'ru' ? 'Взять предметы' : 'Take items');
+        await d.settle();
+        const none = await page.evaluate(() => {
+          const count = document.querySelector('.selcell > b');
+          return {
+            lines: Math.round(
+              count.getBoundingClientRect().height /
+                parseFloat(getComputedStyle(count).lineHeight)
+            ),
+            over: count.scrollWidth > count.parentElement.clientWidth,
+            names: [...document.querySelectorAll('.selbarwrap .btn')].map((b) =>
+              b.textContent.trim()
+            ),
+            sideways:
+              document.documentElement.scrollWidth > document.documentElement.clientWidth
+          };
+        });
+        ok(
+          none.lines === 1 && !none.over && !none.sideways && none.names.length === 2,
+          where + 'the count with nothing ticked - ' + JSON.stringify(none)
+        );
         /* In the page: at 640x360 a bar covers a row at the window's edge. */
         await page.evaluate((all) => {
           for (const id of all)
@@ -12717,6 +12740,10 @@ async function sharedBarFolds() {
             rows: new Set(buttons.map((b) => Math.round(r(b).top))).size,
             out: buttons.filter((b) => r(b).left < 0 || r(b).right > innerWidth).length,
             cut: buttons.filter((b) => b.scrollWidth > b.clientWidth).length,
+            count: Math.round(
+              r(document.querySelector('.selcell > b')).height /
+                parseFloat(getComputedStyle(document.querySelector('.selcell > b')).lineHeight)
+            ),
             total: total && r(total).height > 0 ? total.textContent.trim() : null,
             over: total ? total.scrollWidth > total.clientWidth : false,
             sideways:
@@ -12726,7 +12753,12 @@ async function sharedBarFolds() {
         fs.writeSync(1, '  one-row bar: ' + where + m.h + ' px, ' + m.total + '\n');
         ok(m.h <= 72.5, where + 'the bar is ' + m.h + ' px tall');
         ok(
-          m.names.length === 2 && m.rows === 1 && !m.out && !m.cut && !m.sideways,
+          m.names.length === 2 &&
+            m.rows === 1 &&
+            m.count === 1 &&
+            !m.out &&
+            !m.cut &&
+            !m.sideways,
           where + 'the controls - ' + JSON.stringify(m)
         );
         ok(
@@ -15642,7 +15674,7 @@ async function narrowControls() {
         return {
           lines: h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight),
           over: h.scrollWidth - h.clientWidth,
-          gap: link.getBoundingClientRect().left - h.getBoundingClientRect().right,
+          under: link.getBoundingClientRect().top - h.getBoundingClientRect().bottom,
           link: link.getBoundingClientRect().width,
           name: link.getAttribute('aria-label')
         };
@@ -15650,7 +15682,7 @@ async function narrowControls() {
       ok(
         head.lines < 1.5 &&
           head.over <= 0 &&
-          head.gap >= 0 &&
+          head.under >= 0 &&
           head.link >= 44 &&
           head.name === 'Ссылка на фильтры',
         where + 'the sheet head - ' + JSON.stringify(head)
@@ -16109,6 +16141,176 @@ async function pickLists() {
   }
 }
 
+/** A searching panel covers its field under a phone keyboard; a scrim press closes a sheet's
+ *  list before the sheet; a press on a chip or a segment moves no neighbor; the column's rank
+ *  chips keep one line; the roll buttons of the two-column page hold their place
+ *  (docs/specs/FEATURES.md and DESIGN.md, "The Check Rule"). */
+async function holdingStill() {
+  const at = '163 (nothing moves): ';
+  const { ctx, page, d } = await fresh({ width: 360, height: 760 });
+  try {
+    await d.open('#/homebrew/new', { as: 'gm1', items: 12, sources: 14 });
+    await waitIn(page, () => !!document.querySelector('button#hb-book'));
+    await page.click('button#hb-book');
+    await d.settle();
+    await page.click('.dropmenu .pickq');
+    await page.setViewport({ width: 360, height: 348 });
+    await d.settle();
+    /* A phone keeps the field in the window as the keyboard opens. */
+    await page.$eval('#hb-book', (el) => el.scrollIntoView({ block: 'center' }));
+    await d.settle();
+    const kbd = await page.$eval('.dropmenu', (el) => {
+      const list = el.querySelector('.pickchips').getBoundingClientRect();
+      return {
+        top: Math.round(el.getBoundingClientRect().top),
+        rows: [...el.querySelectorAll('.lrow')].filter((r) => {
+          const b = r.getBoundingClientRect();
+          return b.top >= list.top - 1 && b.bottom <= list.bottom + 1;
+        }).length
+      };
+    });
+    ok(
+      kbd.top === 8 && kbd.rows >= 2,
+      at + 'the keyboard hides the rows - ' + JSON.stringify(kbd)
+    );
+
+    await page.setViewport({ width: 360, height: 760 });
+    const places = (selector) =>
+      page.$$eval(selector, (els) => els.map((el) => Math.round(el.getBoundingClientRect().x)));
+    for (const width of [360, 1000]) {
+      await page.setViewport({ width, height: 800 });
+      await d.open('#/homebrew/new', { as: 'gm1' });
+      await waitIn(page, () => !!document.querySelector('.hbform .seg button'));
+      await d.settle();
+      const seg = '.hbform .seg:not(.grid)';
+      const before = await places(seg + ' button');
+      await page.$eval(seg + ' button[aria-pressed="false"]', (b) => b.click());
+      await d.settle();
+      const after = await places(seg + ' button');
+      ok(
+        before.every((x, i) => Math.abs(x - after[i]) <= 1),
+        at + width + ': a press moved a segment - ' + before + ' / ' + after
+      );
+    }
+
+    await page.setViewport({ width: 1000, height: 800 });
+    await d.open('#/tables/eq_weapon');
+    await d.settled(at);
+    const tier = '.fcol .frow[data-group="tier"] .chip';
+    const row = async () =>
+      page.$$eval(tier, (els) =>
+        els.map((el) => {
+          const b = el.getBoundingClientRect();
+          return [Math.round(b.x), Math.round(b.top)];
+        })
+      );
+    const plain = await row();
+    await page.$$eval(tier, (els) => els[2].click());
+    await d.settle();
+    const pressed = await row();
+    ok(
+      plain.length === 5 &&
+        [plain, pressed].every((r) => new Set(r.map((p) => p[1])).size === 1),
+      at + 'the rank chips wrap - ' + JSON.stringify([plain, pressed])
+    );
+    ok(
+      plain.every((p, i) => Math.abs(p[0] - pressed[i][0]) <= 1),
+      at + 'a press moved a rank chip - ' + JSON.stringify([plain, pressed])
+    );
+
+    await page.setViewport({ width: 1180, height: 800 });
+    await d.open('#/roll/catalog');
+    await d.settled(at);
+    const roll = () =>
+      page.$eval('.rp-ctrl .btn.primary', (el) => {
+        const b = el.getBoundingClientRect();
+        return [b.x, b.width].map(Math.round).join('/');
+      });
+    const any = await roll();
+    await d.press('По типам');
+    const typed = await roll();
+    ok(
+      typed === any,
+      at + 'the catalog roll button moves with the mode - ' + any + ' ' + typed
+    );
+
+    for (const lang of ['ru', 'en']) {
+      for (const section of ['voa', 'community', 'mwt', 'ff']) {
+        await d.open('#/roll/' + section, { lang });
+        await d.settled(at);
+        const under = await page.$eval('.rp-ctrl', (el) => {
+          const p = el.querySelector('.pick').getBoundingClientRect();
+          const b = el.querySelector('.btn.primary').getBoundingClientRect();
+          return b.top >= p.bottom && Math.abs(b.width - p.width) <= 1;
+        });
+        ok(under, at + lang + ' ' + section + ': the button is not under its picker');
+      }
+    }
+
+    await page.setViewport({ width: 320, height: 700 });
+    await d.open('#/roll/voa', { lang: 'ru' });
+    await d.settled(at);
+    const tops = new Set();
+    for (const value of await page.$$eval('.pick select', (els) =>
+      [...els[0].options].map((o) => o.value)
+    )) {
+      await d.choose('.pick select', value);
+      tops.add(
+        await page.$eval('.pick', (el) => Math.round(el.getBoundingClientRect().height))
+      );
+    }
+    ok(tops.size === 1, at + 'the picker changes height - ' + [...tops].join(' '));
+
+    await page.setViewport({ width: 390, height: 760 });
+    await d.open('#/homebrew', { as: 'gm1', items: 12, sources: 14 });
+    await waitIn(page, () => !!document.querySelector('button.selmode'));
+    await page.evaluate(() => document.querySelector('button.selmode').click());
+    await d.settle();
+    await d.tick((await d.tickNames())[0]);
+    await d.settle();
+    await d.openMore('.selbarwrap [aria-haspopup="menu"]');
+    await d.press('Переместить (1)');
+    await d.settle();
+    await page.click('dialog[open] button#hb-move');
+    await d.settle();
+    await page.mouse.click(5, 5);
+    await d.settle();
+    ok(
+      !(await page.$('.dropmenu')) && !!(await page.$('dialog[open]')),
+      at + 'the scrim press did not close the list alone'
+    );
+    await page.mouse.click(5, 5);
+    await d.settle();
+    ok(!(await page.$('dialog[open]')), at + 'the next scrim press left the sheet open');
+
+    /* Under the source count of a search panel the same field is a native select. */
+    await d.open('#/homebrew', { as: 'gm1', items: 12 });
+    await waitIn(page, () => !!document.querySelector('button.selmode'));
+    await page.evaluate(() => document.querySelector('button.selmode').click());
+    await d.settle();
+    await d.tick((await d.tickNames())[0]);
+    await d.settle();
+    await d.openMore('.selbarwrap [aria-haspopup="menu"]');
+    await d.press('Переместить (1)');
+    await d.settle();
+    await page.click('dialog[open] select#hb-move');
+    await d.settle();
+    const open = () => page.$eval('dialog[open] select#hb-move', (s) => s.matches(':open'));
+    ok(await open(), at + 'the move select did not open');
+    await page.mouse.click(5, 5);
+    await d.settle();
+    ok(
+      !!(await page.$('dialog[open]')) && !(await open()),
+      at + 'the scrim press did not close the select alone'
+    );
+    await page.mouse.click(5, 5);
+    await d.settle();
+    ok(!(await page.$('dialog[open]')), at + 'the press after the select left the sheet open');
+  } finally {
+    await ctx.close();
+  }
+}
+
 const CASES = [
   ['1 (new list from the card)', newListFromCard],
   ['2 (selection bar)', newListFromBar],
@@ -16263,7 +16465,8 @@ const CASES = [
   ['159 (a refusal and a held mark in the window)', refusalAndMark],
   ['160 (the narrow wraps)', narrowWraps],
   ['161 (the header at a large text size)', largeTextHeader],
-  ['162 (pick lists at 360)', pickLists]
+  ['162 (pick lists at 360)', pickLists],
+  ['163 (nothing moves)', holdingStill]
 ];
 
 /* `--only=<text>` keeps the cases whose label holds the text, as `golden.js` narrows its states. */

@@ -772,6 +772,7 @@ export const REVIEW_CARD_CLASSES = [
   'card-name',
   'eqstats',
   'statb',
+  'altline',
   'main',
   'card-desc',
   'mdtext',

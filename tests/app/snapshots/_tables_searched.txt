@@ -38,8 +38,8 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Список" [pressed=true]
     button "Сетка" [pressed=false]
     button "Ссылка на таблицу"
-    StaticText "Показано 3 из 60"
     button "Выбрать"
+    StaticText "Показано 3 из 60"
     button "28 Кольцо Тишины Потратьте Надежду, чтобы активировать это кольц..." [namelen=115 namehash=4738a113]
     button "32 Кольцо Сопротивления Один раз до следующего продолжительного ..." [namelen=172 namehash=62483a66]
     button "59 Кольцо Несокрушимой Решимости Один раз за сессию, когда Масте..." [namelen=153 namehash=aa3098fd]
@@ -126,8 +126,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables]
     button "List" [pressed=true]
     button "Grid" [pressed=false]
     button "Link to this table"
-    StaticText "3 of 60 shown"
     button "Select"
+    StaticText "3 of 60 shown"
     button "28 Ring of Silence Spend a Hope to activate this ring. Your foot..." [namelen=102 namehash=4fff6689]
     button "32 Ring of Resistance Once per long rest, you can activate this ..." [namelen=127 namehash=23225669]
     button "59 Ring of Unbreakable Resolve Once per session, when the GM spe..." [namelen=138 namehash=1bee8aeb]

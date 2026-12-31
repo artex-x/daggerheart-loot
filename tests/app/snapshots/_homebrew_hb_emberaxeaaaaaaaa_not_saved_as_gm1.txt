@@ -109,11 +109,11 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
           option "Холодное оружие" [selected=true]
           option "+ Новый раздел..." [selected=false]
       DisclosureTriangle "Связи" [expanded=false]
+      StaticText "Предмет есть в 1 списке: изменения появятся в нём сразу, в том ч..." [namelen=89 namehash=99b77b9e]
       alert ""
         StaticText "Не получилось сохранить. Проверьте соединение и попробуйте ещё р..." [namelen=92 namehash=269103e4]
       button "Сохранить" [focused=true]
       button "Удалить"
-      StaticText "Предмет есть в 1 списке: изменения появятся в нём сразу, в том ч..." [namelen=89 namehash=99b77b9e]
     generic ""
       button "На экране" [pressed=true]
       button "На печати" [pressed=false]
@@ -318,11 +318,11 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
           option "Blades" [selected=true]
           option "+ New section..." [selected=false]
       DisclosureTriangle "Relations" [expanded=false]
+      StaticText "The item is in 1 list: changes appear there at once, for players..." [namelen=81 namehash=cd6f853a]
       alert ""
         StaticText "Could not save. Check the connection and try again. Your edits a..." [namelen=85 namehash=93e4d027]
       button "Save" [focused=true]
       button "Delete"
-      StaticText "The item is in 1 list: changes appear there at once, for players..." [namelen=81 namehash=cd6f853a]
     generic ""
       button "On screen" [pressed=true]
       button "In print" [pressed=false]

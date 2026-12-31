@@ -4,6 +4,7 @@
      sectioned body (tier, frame, community, and each alternate-table rarity). The
      homebrew table hands out no link, so it passes no `oncopy` and draws no button
      (docs/specs/FEATURES.md, rule 17). */
+  import type { Snippet } from 'svelte';
   import Icon from './Icon.svelte';
 
   interface Props {
@@ -11,13 +12,16 @@
     /** The link button's visible label and name. */
     title?: string | undefined;
     oncopy?: (() => void) | undefined;
+    /** A line beside the heading, before the link: the table's count of shown rows. */
+    note?: Snippet | undefined;
   }
 
-  const { label, title, oncopy }: Props = $props();
+  const { label, title, oncopy, note }: Props = $props();
 </script>
 
 <div class="tsec-head">
   <h2 class="lbl">{label}</h2>
+  {#if note}<div class="note">{@render note()}</div>{/if}
   {#if oncopy}
     <button type="button" class="tsec-link" onclick={oncopy}>
       <Icon name="link" /><span>{title}</span>
@@ -42,6 +46,11 @@
     font-size: var(--t-body);
     font-weight: var(--display-weight);
     color: var(--txt);
+  }
+
+  .note {
+    flex: 1 1 8em;
+    min-width: 0;
   }
 
   .tsec-link {

@@ -2,7 +2,8 @@
   /* A choice among parts on a roll page: the name over the value, a native select laid over
      them, so the keyboard and a screen reader come with it. Its popup is the engine's own or
      the styled one (docs/specs/FEATURES.md, "Consistency rules", rule 21). The box is as wide
-     as its longest option, so the button beside it holds still when the value changes. */
+     as its longest option, so a button beside it holds still when the value changes; in the
+     two-column pane the button stands under it. */
   import Icon from './Icon.svelte';
 
   interface Props {
@@ -108,6 +109,19 @@
 
   .pick :global(svg) {
     grid-area: 1 / 2 / 3 / 3;
+  }
+
+  /* A value takes one line or two: the box keeps the height of two, and gives the words
+     10px more, so «Спорополис» stays whole at 320 px. */
+  @media (max-width: 360px) {
+    .pick {
+      padding-inline: 8px 4px;
+      column-gap: 4px;
+    }
+
+    .pv {
+      min-height: calc(2.2em + 2px);
+    }
   }
 
   /* 16 px: a smaller field makes iOS zoom the page on focus. */

@@ -103,14 +103,14 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
           option "Холодное оружие" [selected=true]
           option "+ Новый раздел..." [selected=false]
       DisclosureTriangle "Связи" [expanded=false]
+      StaticText "Предмет есть в 1 списке: изменения появятся в нём сразу, в том ч..." [namelen=89 namehash=99b77b9e]
       StaticText "Сохранено"
-      button "Скопировать ссылку" [description=Сохранено]
+      button "Ссылка" [description=Сохранено]
       button "Сохранить"
       button "Предпросмотр"
       button "Ещё" [expanded=true haspopup=menu]
       menu "Ещё" [orientation=vertical]
         menuitem "Удалить" [focused=true]
-      StaticText "Предмет есть в 1 списке: изменения появятся в нём сразу, в том ч..." [namelen=89 namehash=99b77b9e]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -174,11 +174,11 @@ daggerheart.com
 Проворность
 Расходник
 Сила
-Скопировать ссылку
 Снаряжение
 Сохранить
 Список
 Средне
+Ссылка
 Таблица
 Убрать картинку
 Удалить
@@ -291,14 +291,14 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
           option "Blades" [selected=true]
           option "+ New section..." [selected=false]
       DisclosureTriangle "Relations" [expanded=false]
+      StaticText "The item is in 1 list: changes appear there at once, for players..." [namelen=81 namehash=cd6f853a]
       StaticText "Saved"
-      button "Copy link" [description=Saved]
+      button "Link" [description=Saved]
       button "Save"
       button "Preview"
       button "More" [expanded=true haspopup=menu]
       menu "More" [orientation=vertical]
         menuitem "Delete" [focused=true]
-      StaticText "The item is in 1 list: changes appear there at once, for players..." [namelen=81 namehash=cd6f853a]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -325,7 +325,6 @@ Both
 Bulleted list
 Close
 Consumable
-Copy link
 Delete
 Died4d6d8d10d12d20
 EN
@@ -339,6 +338,7 @@ Instinct
 Italic
 Item
 Knowledge
+Link
 LootDaggerheart
 Made from
 Magic

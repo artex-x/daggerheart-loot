@@ -269,14 +269,15 @@
             }}>{narrowed ? t.filtersN.replace('%n', String(picked.length)) : t.filters}</Button
           >
         {/if}
-        {#if !app.selecting && found.length > 0}
+        {#if !app.selecting}
           <SelMode
             label={t.selectMode}
+            disabled={found.length === 0}
             onclick={() => {
               void startSelecting();
             }}
           />
-        {:else if app.selecting && band === 'narrow'}
+        {:else if band === 'narrow'}
           <SelAll {app} />
         {/if}
       </div>

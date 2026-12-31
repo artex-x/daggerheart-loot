@@ -1126,6 +1126,9 @@ established. The suite prints capture time out of total on every run for
 this reason: capture close to total means the browser or host is the cost;
 capture at ~415 of 1005 means a real cost sits in the compare path.
 
+`node tests/run-all.js app/states --only=...` ignores `--only` and runs every case: run
+`node tests/app/states.js --only=<n>` directly (measured 2026-12-31).
+
 On this Windows/Git-Bash host, `node tests/app/golden.js --only="#/..."`
 needs `MSYS_NO_PATHCONV=1` in front (see "Shell hazards on this host",
 "Run a long check"); without it the `#/`-leading argument is path-converted
@@ -1878,6 +1881,10 @@ Facts settled during a phone and engine review (`ux-review`, 2026-12-30):
   `--es com.android.browser.application_id <name>` to reuse one tab; capture with
   `adb exec-out screencap -p`. Over CDP, a `Target.createTarget` tab does not come to the front and
   `Page.captureScreenshot` hangs. The owner turns Auto Blocker and USB debugging back after.
+- With its keyboard open, the owner's phone (SM-S921B, Brave) leaves about 360x348 CSS px: check
+  a panel with a search box at that size (measured 2026-12-31; headless sweeps missed an empty list).
+- `adb shell svc power stayon usb` keeps the screen on; a screen locked with a code is the owner's
+  to unlock. Restore with `settings put global stay_on_while_plugged_in 0`.
 - Other engines on this host: Firefox for Puppeteer (`browser: 'firefox'`), and WebKit in
   `%USERPROFILE%\.dhloot\webkit` (set `PLAYWRIGHT_BROWSERS_PATH` to its `browsers` folder).
 - CI run 51763690218: `app/sweep 768` passed its 30 s timeout once on the craft card page, and

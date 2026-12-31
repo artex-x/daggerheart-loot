@@ -588,6 +588,11 @@ const STATES = [
   { id: '#/i/ci1', route: '#/i/ci1', why: 'a loot record' },
   { id: '#/i/q1', route: '#/i/q1', why: 'an equipment record: the stat pairs, the ladder' },
   {
+    id: '#/i/q73',
+    route: '#/i/q73',
+    why: 'a weapon with a second stat set: the line «Второй набор: ...» under the stat block'
+  },
+  {
     id: '#/i/q1 ~ mid band',
     route: '#/i/q1',
     width: 768,

@@ -2373,3 +2373,20 @@ describe('the relation lines and the Core tag by card variant', () => {
     expect(before?.textContent).toBe(' ');
   });
 });
+
+describe('a second stat set', () => {
+  it('draws one line under the stat block of the card', async () => {
+    const all = buildIndex(readLoot());
+    const { container } = render(RecordCard, {
+      props: {
+        it: all.byId.get('q73') as NonNullable<ReturnType<typeof all.byId.get>>,
+        index: all,
+        lang: 'ru',
+        artBroken: false,
+        onartfail: () => {}
+      }
+    });
+    expect(container.querySelector('.altline')).toHaveTextContent(/^Второй набор: .+/);
+    await expectNoA11yViolations(container);
+  });
+});

@@ -66,6 +66,17 @@ describe('the detail pane', () => {
     await expectNoA11yViolations(container);
   });
 
+  it('draws no arrows and no count over a walk of one row', async () => {
+    const { container } = table();
+    await userEvent.type(screen.getByRole('searchbox'), 'Лампа');
+    await userEvent.click(rowOf(container, 'ci2'));
+    expect(within(pane()).getByRole('heading', { name: 'Лампа' })).toBeInTheDocument();
+    expect(within(pane()).queryByRole('button', { name: 'Следующий предмет' })).toBeNull();
+    expect(within(pane()).queryByRole('button', { name: 'Предыдущий предмет' })).toBeNull();
+    expect(pane()).not.toHaveTextContent('1 из 1');
+    await expectNoA11yViolations(container);
+  });
+
   it('steps through the rows, and the end moves the focus to the other control', async () => {
     const { container } = table();
     await userEvent.click(rowOf(container, 'ci2'));
@@ -100,7 +111,8 @@ describe('the detail pane', () => {
   it('keeps the record under a query that leaves it out, with no place in the count', async () => {
     const { container } = table();
     await userEvent.click(rowOf(container, 'ci1'));
-    await userEvent.type(screen.getByRole('searchbox'), 'Лампа');
+    /* «л» keeps the two other rows. */
+    await userEvent.type(screen.getByRole('searchbox'), 'л');
     expect(within(pane()).getByRole('heading', { name: 'Верёвка' })).toBeInTheDocument();
     expect(pane()).not.toHaveTextContent('1 из');
     expect(inPane('Следующий предмет')).toBeDisabled();

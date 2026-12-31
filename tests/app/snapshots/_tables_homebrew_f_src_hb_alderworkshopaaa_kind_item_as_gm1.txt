@@ -38,7 +38,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     searchbox "Поиск по названию или описанию..."
     button "Список" [pressed=false]
     button "Сетка" [pressed=true]
-    StaticText "Показано 0 из 1"
+    button "Выбрать" [disabled=true]
     complementary "Фильтры"
       heading "Фильтры · 1" [level=2]
       button "Сбросить"
@@ -72,6 +72,7 @@ daggerheart.com
 Без источника
 Бросок
 Все
+Выбрать
 Дополнения
 Ещё
 ИИ-ассистенты
@@ -130,7 +131,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew/f_src
     searchbox "Search by name or description..."
     button "List" [pressed=false]
     button "Grid" [pressed=true]
-    StaticText "0 of 1 shown"
+    button "Select" [disabled=true]
     complementary "Filters"
       heading "Filters · 1" [level=2]
       button "Reset"
@@ -180,6 +181,7 @@ Reset the filters
 Roll
 Search
 Search by name or description...
+Select
 Skip to content
 Skip to results
 Supplements

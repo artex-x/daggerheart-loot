@@ -180,6 +180,12 @@ function renderCard(record, cardLang) {
     frag.append(box);
   }
 
+  const alt = i18n.altLine(record, cardLang, t);
+  if (alt) {
+    const values = alt.slice(t.altSet.length + 2);
+    frag.append(el('p', { class: 'altline' }, t.altSet + ': ', el('b', { text: values })));
+  }
+
   const body = el('div', { class: 'card-desc mdtext' });
   /* Markup.svelte and MarkupInline.svelte, element for element. */
   const inline = (parent, c) => {

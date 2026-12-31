@@ -206,7 +206,7 @@ describe('the start state', () => {
       expect(screen.getByRole('button', { name: ex })).toBeInTheDocument();
     }
     expect(screen.queryByText(/Начните вводить/)).toBeNull();
-    expect(screen.queryByRole('button', { name: ru.selectMode })).toBeNull();
+    expect(screen.getByRole('button', { name: ru.selectMode })).toBeDisabled();
   });
 
   it('fills the box with an example, and the box keeps the focus', async () => {

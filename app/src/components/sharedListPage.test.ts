@@ -1540,18 +1540,12 @@ describe('a purchase request', () => {
     expect(nums).toEqual(nums.map((_, i) => String(i + 1)));
   });
 
-  it('disables the actions of «Ещё» until an entry is ticked', async () => {
+  it('draws «Отмена» in the place of «Ещё» until an entry is ticked', async () => {
     open('#/s/player-token-1', fakeCloud(SEED), { viewport: fakeViewport('narrow') });
     await screen.findByRole('heading', { level: 1, name: 'Лавка кузнеца' });
     await selecting();
-    await userEvent.click(within(bar()).getByRole('button', { name: 'Ещё' }));
-    const items = within(screen.getByRole('menu')).getAllByRole('menuitem');
-    expect(items.map((i) => (i as HTMLButtonElement).disabled)).toEqual([
-      true,
-      true,
-      true,
-      false
-    ]);
+    expect(within(bar()).queryByRole('button', { name: 'Ещё' })).toBeNull();
+    expect(within(bar()).getByRole('button', { name: 'Отмена' })).toBeInTheDocument();
   });
 
   it('drops a ticked entry the list no longer holds after the owner applies the request', async () => {

@@ -49,6 +49,8 @@
 
   /* The dialog's own name is read at the opening; a later change of it is not (WCAG 4.1.3). */
   let walked = $state(false);
+  /* A walk of one row has no steps: no arrows, and no name to announce. */
+  const steps = $derived(walk && walk.total > 1 ? walk : undefined);
 
   /* Another record starts at its top. */
   const fromTop: Action<HTMLElement, string> = (el) => ({
@@ -107,12 +109,12 @@
     if (e.target === dialog) close();
   }}
 >
-  <div class="modal-card" class:walks={walk} use:fromTop={it.id}>
+  <div class="modal-card" class:walks={steps} use:fromTop={it.id}>
     <!-- close() rather than a method="dialog" form: it is the same thing to a
          browser, and it is one call rather than a submission nobody submits.
          Escape reaches the same place, because the browser fires `close`. -->
     <div class="modal-head">
-      {#if walk}<WalkNav t={app.t} {walk} />{/if}
+      {#if steps}<WalkNav t={app.t} walk={steps} />{/if}
       <DialogClose label={app.t.close} onclick={close} />
     </div>
 
@@ -137,7 +139,7 @@
       {/snippet}
     </RecordCard>
   </div>
-  {#if walk}<StatusRegion text={walked ? nameOf(it, app.lang) : ''} key={it.id} />{/if}
+  {#if steps}<StatusRegion text={walked ? nameOf(it, app.lang) : ''} key={it.id} />{/if}
   <Toast {app} inDialog />
 </dialog>
 

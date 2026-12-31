@@ -109,9 +109,10 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
           option "Холодное оружие" [selected=true]
           option "+ Новый раздел..." [selected=false]
       DisclosureTriangle "Связи" [expanded=false]
-      button "Сохранить"
-      button "Удалить"
       StaticText "Предмет есть в 1 списке: изменения появятся в нём сразу, в том ч..." [namelen=89 namehash=99b77b9e]
+      button "Сохранить"
+      button "Отменить изменения"
+      button "Удалить"
     generic ""
       button "На экране" [pressed=true]
       button "На печати" [pressed=false]
@@ -183,6 +184,7 @@ daggerheart.com
 Одноручное
 Одноручное/двуручное
 Основное оружие
+Отменить изменения
 Очень далеко
 Поделиться
 Поиск
@@ -316,9 +318,10 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
           option "Blades" [selected=true]
           option "+ New section..." [selected=false]
       DisclosureTriangle "Relations" [expanded=false]
-      button "Save"
-      button "Delete"
       StaticText "The item is in 1 list: changes appear there at once, for players..." [namelen=81 namehash=cd6f853a]
+      button "Save"
+      button "Discard changes"
+      button "Delete"
     generic ""
       button "On screen" [pressed=true]
       button "In print" [pressed=false]
@@ -361,6 +364,7 @@ Consumable
 Copy link
 Delete
 Died4d6d8d10d12d20
+Discard changes
 EN
 Equipment
 Far
