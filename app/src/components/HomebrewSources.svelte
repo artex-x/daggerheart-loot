@@ -351,7 +351,12 @@
                     toggle(book.id);
                   }}>{t.hbSectionsBtn}</Button
                 >
-                <MoreMenu {app} id={'hb-src-' + book.id} size="sm">
+                <MoreMenu
+                  {app}
+                  id={'hb-src-' + book.id}
+                  size="sm"
+                  label={t.moreOf.replace('%s', () => named(book.content))}
+                >
                   {#snippet children(closeMenu: () => void)}
                     <button
                       type="button"

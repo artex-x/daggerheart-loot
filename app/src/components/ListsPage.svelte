@@ -678,6 +678,11 @@
     margin-left: auto;
   }
 
+  /* With no import between them, «Выбрать» ends the row. */
+  .lhead > .count + :global(.selmode) {
+    margin-left: auto;
+  }
+
   /* Beside the search box the group follows the box and the count, as on «Хоумбрю»
      (DESIGN.md, "The Field Measure Rule"); with no box it ends the row. */
   :global(.lfind) .end {

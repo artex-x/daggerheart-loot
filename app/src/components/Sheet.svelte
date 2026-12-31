@@ -130,6 +130,7 @@
     margin: 0;
     font-size: var(--t-body);
     font-weight: 650;
+    white-space: nowrap;
   }
 
   .sheet-body {

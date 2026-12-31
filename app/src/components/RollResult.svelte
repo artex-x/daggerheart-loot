@@ -161,9 +161,12 @@
     }
   }
 
-  /* The labels stay whole on one line up to a 359 px phone, so the icons go. The buttons are
-     named: an open menu keeps its marks. */
-  @media (max-width: 359px) {
+  /* The labels stay whole on one line where a result's plate is narrow (a 359 px phone, or
+     two columns of cards), so the icons go. The buttons are named: an open menu keeps its
+     marks. */
+  @media (max-width: 359px),
+    (min-width: 601px) and (max-width: 760px),
+    (min-width: 1000px) and (max-width: 1120px) {
     .resacts > :global(.btn > svg:first-child),
     .resacts > :global(.seldrop > .btn > svg:first-child) {
       display: none;

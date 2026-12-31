@@ -629,6 +629,10 @@
     margin-left: 0;
   }
 
+  .tools > :global(.selmode:only-child) {
+    margin-left: auto;
+  }
+
   .count {
     font-size: var(--t-data);
     color: var(--muted);

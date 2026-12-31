@@ -1021,6 +1021,32 @@
     border-bottom: 1px solid var(--line);
   }
 
+  /* On a phone the icon, the name over its subtitle and the caret hold one row each. */
+  @media (max-width: 760px) {
+    .refs summary {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .refs summary :global(svg),
+    .refs summary::after {
+      grid-row: 1 / span 2;
+    }
+
+    .refs summary :global(svg) {
+      grid-column: 1;
+    }
+
+    .ref-n,
+    .ref-s {
+      grid-column: 2;
+    }
+
+    .refs summary::after {
+      grid-column: 3;
+    }
+  }
+
   .ref-text {
     padding: 7px 9px 5px;
     color: var(--muted);
@@ -1033,6 +1059,13 @@
     padding: 0 9px 8px;
     font-size: var(--t-data);
     color: var(--gold-soft);
+  }
+
+  /* The thumb target, as the link of an own rule card. */
+  @media screen and (max-width: 600px), screen and (pointer: coarse) {
+    .refs details > a {
+      padding: 12px 9px;
+    }
   }
 
   /* ---------- the phone, off the two 600px blocks in style.css ----------

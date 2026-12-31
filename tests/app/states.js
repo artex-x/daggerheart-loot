@@ -12400,6 +12400,37 @@ async function newPageOpensAtTheTop() {
       await ctx.close();
     }
   }
+  {
+    /* The pane's row is out of the window: it is not the left row. */
+    const where = at + 'the pane open and the rows scrolled 1440: ';
+    const { ctx, page, d } = await fresh({ width: 1440, height: 900 });
+    try {
+      await d.open('#/tables/eq_weapon');
+      await d.settled(where);
+      await waitIn(page, () => !document.querySelector('[data-drawing]'));
+      await page.evaluate(() => document.querySelectorAll('[data-row] .row-main')[3].click());
+      await page.waitForSelector('aside[data-record]', { timeout: 5000 });
+      await d.settle();
+      const from = await scrollTo(page, 4000);
+      await page.evaluate(() => document.querySelector('a[data-job="search"]').click());
+      ok(
+        await waitIn(page, () => location.pathname === '/search'),
+        where + 'the header job did not open /search'
+      );
+      await d.settle();
+      await page.goBack();
+      ok(
+        await waitIn(page, () => location.pathname === '/tables/eq_weapon'),
+        where + 'Back did not return'
+      );
+      await waitIn(page, () => !document.querySelector('[data-drawing]'));
+      await new Promise((r) => setTimeout(r, 500));
+      const back = await page.evaluate(() => scrollY);
+      ok(Math.abs(back - from) <= 60, where + 'Back went to ' + back + ', not about ' + from);
+    } finally {
+      await ctx.close();
+    }
+  }
   /* The owner's list: its rows carry `data-entry`, and a folded one has only `.cbody`. */
   for (const [width, height] of [
     [390, 844],
@@ -15344,10 +15375,7 @@ async function narrowWraps() {
         } else {
           ok(trait?.cols === 4 && range?.rows === 1, where + 'the grids at 1180');
           for (const id of ['hb-bu', 'hb-dt'])
-            ok(
-              by(id)?.rows === 1 && by(id).wide <= 1,
-              where + id + ' is not three equal parts - ' + JSON.stringify(by(id))
-            );
+            ok(by(id)?.rows === 1, where + id + ' wraps - ' + JSON.stringify(by(id)));
         }
         if (width <= 412 || width === 820)
           for (const g of all.filter((g) => g.n <= 5 && !['hb-tr', 'hb-rg'].includes(g.id)))
@@ -15463,6 +15491,216 @@ async function narrowWraps() {
       } finally {
         await ctx.close();
       }
+    }
+  }
+  await narrowControls();
+}
+
+/** The controls of case 160 that hold their room: a track ends after its last option with each
+ *  label in the middle of its part, and no words of a sheet head, a die, a row badge, a result's
+ *  foot or a stepper leave their room. */
+async function narrowControls() {
+  const at = '160 (the narrow wraps): ';
+  /* Each button's free sides around its label, and the empty end of each track. */
+  const tracks = (page) =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('.hbform .seg:not(.grid)')]
+        .filter((g) => getComputedStyle(g).display !== 'none' && g.clientWidth > 0)
+        .map((g) => {
+          const buttons = [...g.querySelectorAll('button')];
+          const box = g.getBoundingClientRect();
+          return {
+            id: g.id,
+            n: buttons.length,
+            round: parseFloat(getComputedStyle(g).borderTopLeftRadius),
+            tail: box.right - buttons.at(-1).getBoundingClientRect().right,
+            over: g.scrollWidth - g.clientWidth,
+            free: g.parentElement.clientWidth - g.offsetWidth,
+            sides: buttons.map((b) => {
+              const range = document.createRange();
+              range.selectNodeContents(b);
+              const text = range.getBoundingClientRect();
+              const r = b.getBoundingClientRect();
+              const sides = [
+                Math.round((text.left - r.left) * 10) / 10,
+                Math.round((r.right - text.right) * 10) / 10
+              ];
+              /* A two-line label is as wide as its column: its short line has no middle. */
+              return text.height > 28 ? [Math.min(...sides), Math.min(...sides)] : sides;
+            })
+          };
+        })
+    );
+  for (const [width, touch] of [
+    [320, true],
+    [360, true],
+    [601, false],
+    [820, false],
+    [1180, false]
+  ]) {
+    const where = at + 'the tracks ' + width + ': ';
+    const { ctx, page, d } = await fresh({ width, height: 900 });
+    try {
+      if (touch) await page.setViewport({ width, height: 900, isMobile: true, hasTouch: true });
+      await d.open('#/homebrew/new', { as: 'gm1' });
+      await d.press('Снаряжение');
+      await d.settle();
+      const all = await tracks(page);
+      ok(all.length > 2, where + 'no track - ' + JSON.stringify(all));
+      for (const g of all) {
+        ok(
+          g.tail <= 8 && g.over <= 1,
+          where + 'the track has an empty end - ' + JSON.stringify(g)
+        );
+        ok(g.round >= 100, where + 'the track is not a pill - ' + JSON.stringify(g));
+        /* Up to 600 px a track fills its field. */
+        if (width <= 600)
+          ok(Math.abs(g.free) <= 2, where + 'the track is short - ' + JSON.stringify(g));
+        ok(
+          g.sides.every(([l, r]) => Math.abs(l - r) <= 2),
+          where + 'a label is off the middle - ' + JSON.stringify(g)
+        );
+        /* At 320 px the three words leave 2 px a side. */
+        if (g.n === 3 && width > 340)
+          ok(
+            g.sides.every(([l, r]) => Math.min(l, r) >= 5),
+            where + 'a label touches its pill - ' + JSON.stringify(g)
+          );
+      }
+    } finally {
+      await ctx.close();
+    }
+  }
+  for (const width of [320, 360]) {
+    const where = at + 'the filter sheet and the dice ' + width + ': ';
+    const { ctx, page, d } = await fresh({ width, height: 640 });
+    try {
+      await page.setViewport({ width, height: 640, isMobile: true, hasTouch: true });
+      await d.open('#/roll/std');
+      await d.settled(where);
+      const dice = await page.evaluate(() =>
+        [...document.querySelectorAll('.die')].map((b) => {
+          const r = b.getBoundingClientRect();
+          return [
+            b.querySelector('.d').getBoundingClientRect().top - r.top,
+            r.bottom - b.querySelector('small').getBoundingClientRect().bottom
+          ];
+        })
+      );
+      ok(
+        dice.length === 5 && dice.every((s) => Math.min(...s) >= 2),
+        where + 'a die label touches its box - ' + JSON.stringify(dice)
+      );
+      await d.open('#/tables/eq_weapon');
+      await d.settled(where);
+      const openSheet = () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll('.searchrow button')]
+            .find((b) => b.textContent.trim().startsWith('Фильтры'))
+            .click()
+        );
+      await openSheet();
+      await page.waitForSelector('dialog[open] button[data-fval]', { timeout: 5000 });
+      await page.evaluate(() =>
+        document.querySelector('dialog[open] button[data-fval][aria-pressed="false"]').click()
+      );
+      await d.settle();
+      const head = await page.evaluate(() => {
+        const h = document.querySelector('dialog[open] .sheet-head h2');
+        const link = document.querySelector('dialog[open] .sheet-head button');
+        return {
+          lines: h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight),
+          over: h.scrollWidth - h.clientWidth,
+          gap: link.getBoundingClientRect().left - h.getBoundingClientRect().right,
+          link: link.getBoundingClientRect().width,
+          name: link.getAttribute('aria-label')
+        };
+      });
+      ok(
+        head.lines < 1.5 &&
+          head.over <= 0 &&
+          head.gap >= 0 &&
+          head.link >= 44 &&
+          head.name === 'Ссылка на фильтры',
+        where + 'the sheet head - ' + JSON.stringify(head)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
+    const where = at + 'a list row badge 320: ';
+    const { ctx, page, d } = await fresh({ width: 320, height: 640 });
+    try {
+      await page.setViewport({ width: 320, height: 640, isMobile: true, hasTouch: true });
+      await openAccountList(d, { n: 1, name: 'Лавка', ids: ['q1', 'q2', 'ci1'] }, where);
+      await waitIn(page, () => !!document.querySelector('.crow .badge'));
+      await page.evaluate(() => document.querySelector('button.selmode').click());
+      await d.settle();
+      const badges = await page.evaluate(() =>
+        [...document.querySelectorAll('.crow .badge')].map((b) => {
+          const range = document.createRange();
+          range.selectNodeContents(b);
+          return range.getBoundingClientRect().right - b.getBoundingClientRect().right;
+        })
+      );
+      ok(
+        badges.length >= 3 && badges.every((o) => o <= 0.5),
+        where + 'a word leaves its badge - ' + JSON.stringify(badges)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  for (const route of ['#/roll/std', '#/roll/catalog']) {
+    const where = at + 'the result feet 1024 with touch, ' + route + ': ';
+    const { ctx, page, d } = await fresh({ width: 1024, height: 768 });
+    try {
+      await page.setViewport({ width: 1024, height: 768, isMobile: true, hasTouch: true });
+      await d.open(route);
+      await d.settled(where);
+      if (route === '#/roll/std')
+        await page.evaluate(() => document.querySelector('.die').click());
+      await waitIn(page, () => !!document.querySelector('.resacts .btn'));
+      await d.settle();
+      const feet = await page.evaluate(() =>
+        [...document.querySelectorAll('.resacts')].map(
+          (row) =>
+            new Set(
+              [...row.querySelectorAll('.btn')].map((b) =>
+                Math.round(b.getBoundingClientRect().top)
+              )
+            ).size
+        )
+      );
+      ok(
+        feet.length > 0 && feet.every((n) => n === 1),
+        where + 'a foot wraps - ' + JSON.stringify(feet)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
+    const where = at + 'the duality steppers 360: ';
+    const { ctx, page, d } = await fresh({ width: 360, height: 760 });
+    try {
+      await page.setViewport({ width: 360, height: 760, isMobile: true, hasTouch: true });
+      await d.open('#/roll/alt');
+      await d.settled(where);
+      await d.press('Настроить');
+      await d.settle();
+      const widths = await page.evaluate(() =>
+        [...document.querySelectorAll('.numbox button')].map(
+          (b) => b.getBoundingClientRect().width
+        )
+      );
+      ok(
+        widths.length >= 4 && widths.every((w) => w >= 43.9),
+        where + 'a stepper is narrow - ' + JSON.stringify(widths)
+      );
+    } finally {
+      await ctx.close();
     }
   }
 }

@@ -149,7 +149,11 @@
     .die {
       grid-column: span 2;
       min-height: 44px;
-      padding-block: 0;
+      padding-block: 1px 2px;
+    }
+
+    .d {
+      line-height: 1.1;
     }
 
     .die:nth-child(n + 4) {

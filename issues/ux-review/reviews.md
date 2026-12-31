@@ -73,5 +73,23 @@ Reports: `reviews/<batch>.md`.
 | B5R-r4 case 160 checks the wrong roll page | risk | local | fixed remediation |
 | B5R-r5 «Ещё» alone on the author's own item from 1000 px | risk | deferred-scope | open: the owner's page of the third round |
 | B5R-n1..n8 local nits of `reviews/B5.md` | nit | local | fixed remediation |
+| T2-1 from 1440 px Back jumps to the pane's row, also off screen | risk | local | fixed B6 (case 126) |
+| T2-2 Back takes back the reader's scroll | nit | local | fixed B6 (no new test) |
+| T2-3 «Выйти» on `/account` drops the focus | nit | local | fixed B6 (no new test) |
+| T1-1, T1-2, T1-4 sheet head, dice labels, list badge at 320 px | risk | local | fixed B6 (case 160) |
+| T1-3 pressed option touches its pill | risk | local | fixed B6 (O32); at 320 px 2 px a side stay |
+| T3-1..T3-4 labels, track ends, lone «Ещё», steppers | risk | local | fixed B6 (case 160) |
+| T1-5 and B5R-r5 «Ещё» alone on the author's item | nit | local | fixed B6 (O22, C2) |
+| T1-6, T1-7, T1-9..T1-11, T1-13, T1-14 of `reviews/third-sizes.md` | nit | local | fixed B6; T1-10 by the T3-2 fix |
+| T1-12 gold frame around the page after Enter in a name field | nit | local | open: removing the ring of `#main` fails the «One focus ring» check of `tests/derived.js`; needs a choice |
+| T1-8 cut placeholders at 320 px | nit | local | card picker fixed; table and list search accepted (the report's choice) |
+| T1-15 small ones | nit | local | fixed B6 but «Просмотр» alone and the two-line supplement tag (no fix named) |
+| T1-16, T1-17, T1-18, T3-10, T3-11 owner choices C1, C5, C3, C6, C4 | nit | local | fixed B6 (O22, O23, O25) |
+| T1-19, T3-12 (C7, C8) | nit | local | kept by the owner (O22) |
+| T3-5..T3-9 of `reviews/third-states.md` | nit | local | fixed B6 |
+| C5-D open list row in two equal columns | risk | local | fixed B6 (O23) |
+| Owner: «Нечего бросать» with every count at 0 blames the tier and source | nit | local | fixed B6 (`catalogPanel.test.ts`) |
+| O31 «Изменить, что бросить» does nothing visible on a desktop: now «Сбросить настройки» | nit | local | fixed B6 (`catalogPanel.test.ts`) |
+| O32 one width rule for every segmented control; replaces the equal thirds of P9g and from 800 to 860 px, so T1-3 closes from 601 px (2 px a side stay at 320 px) | risk | local | fixed B6 (case 160) |
 
 B1: no second review look (one remediation cycle, orchestrator's default).

@@ -87,6 +87,8 @@
   /* off `.seg` in `git show 23c00a6^:style.css` */
   .seg {
     display: flex;
+    width: fit-content;
+    max-width: 100%;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 999px;
@@ -125,6 +127,7 @@
   .seg button {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
   }
 
@@ -161,59 +164,46 @@
       padding: 8px 14px;
       min-height: var(--thumb);
       min-width: var(--thumb);
-      justify-content: center;
     }
   }
 
+  /* A form's choice of up to five stays on one row; six or more, a stored «Артефакт» tier
+     among them, wraps (DESIGN.md, "Segmented control"). */
+  :global(:is(form, .cardform, .narea)) .seg:not(.grid, :has(> button:nth-child(6))) {
+    flex-wrap: nowrap;
+  }
+
+  /* Up to 600px a field's track fills the field in equal parts, a long word widening its
+     own part; from 601px it ends after its last option. */
   @media (max-width: 600px) {
-    /* A form's choice of two, four or five stays on one row (FEATURES.md, "The editor"); six or
-       more, a stored «Артефакт» tier among them, wraps. */
-    :global(:is(form, .cardform))
-      .seg:not(.grid, :has(> button:nth-child(3):last-child), :has(> button:nth-child(6))) {
-      flex-wrap: nowrap;
+    :global(:is(form, .cardform, .narea, .held, .set, .rp-set))
+      .seg:not(.grid, :has(> button:nth-child(6))) {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(min-content, 1fr);
+      width: 100%;
     }
 
-    :global(:is(form, .cardform))
-      .seg:not(.grid, :has(> button:nth-child(3):last-child), :has(> button:nth-child(6)))
-      button {
+    :global(:is(form, .cardform, .narea, .held, .set, .rp-set)) .seg:not(.grid) button {
       padding-inline: 6px;
       gap: 3px;
       letter-spacing: 0;
       line-height: 1.2;
     }
+
+    /* The note switch of a list row keeps each label on one line. */
+    :global(.narea) .seg:not(.grid) {
+      grid-auto-columns: minmax(max-content, 1fr);
+    }
   }
 
-  /* Three options of a form share the row in equal columns (docs/specs/FEATURES.md, "The
-     editor"): on a phone, and from 800 to 860 px, where a track leaves one alone. */
-  @media (max-width: 600px), (min-width: 800px) and (max-width: 860px) {
-    :global(form) .seg:has(> button:nth-child(3):last-child) {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(min-content, 1fr));
-      width: 100%;
-    }
-
+  @media (max-width: 340px) {
     :global(form) .seg:has(> button:nth-child(3):last-child) button {
       padding-inline: 2px;
-      gap: 3px;
-      letter-spacing: 0;
-      line-height: 1.2;
-    }
-  }
-
-  /* From 1000 px a form's three choices are equal parts too. */
-  @media (min-width: 1000px) {
-    :global(form .pairs) .seg:has(> button:nth-child(3):last-child) {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(min-content, 1fr));
-      width: 100%;
     }
 
-    :global(form .pairs) .seg:has(> button:nth-child(3):last-child) button {
-      min-height: max(31px, var(--thumb));
-      padding-inline: 2px;
-      gap: 3px;
-      letter-spacing: 0;
-      line-height: 1.2;
+    :global(.narea) .seg:not(.grid) {
+      grid-auto-columns: minmax(min-content, 1fr);
     }
   }
 
@@ -225,7 +215,6 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       width: 100%;
-      max-width: 360px;
       padding: 0;
       border: 0;
       border-radius: 0;
@@ -233,7 +222,6 @@
     }
 
     .seg.grid button {
-      justify-content: center;
       min-height: max(40px, var(--thumb));
       padding: 4px 2px;
       gap: 3px;
@@ -262,7 +250,6 @@
     }
 
     .seg.grid:has(> button:nth-child(7)) button {
-      justify-content: center;
       min-height: max(40px, var(--thumb));
       padding: 4px 2px;
       gap: 3px;

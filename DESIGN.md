@@ -433,7 +433,8 @@ https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html; GOV.UK,
 https://design-system.service.gov.uk/styles/layout/); a passage in a layout column of at
 most 80ch, such as the dossier's text and a roll face, takes the column. A box that holds
 only a passage is as wide as its text; a box with actions keeps its slot, and its text does
-not grow past itself. A note is a passage with one rule of its own: from 761px the players
+not grow past itself. A note is a passage with one rule of its own: up to 760px its box
+fills the row; from 761px the players
 note and the GM note of one place (a list's lead line, an entry's row, the rolled entry) are
 two equal columns, each at most `--measure-text`, side by side while the group holds two of
 5/7 of it (about 50ch) and stacked below that, so every row at one width looks the same; a
@@ -565,11 +566,11 @@ the dialog is a sheet at the bottom and the action
 row of the page and of the dialog is one dock: a row on the Vault Wall ground under a Seam
 line that sticks to the bottom of the window or the sheet at every height, with «В список»,
 «Поделиться» and «Ещё»; up to 999px «Печать» and «Изменить» lead «Ещё», on the page and in
-the dialog. In the detail pane the action row sticks to the pane's bottom, except while a
+the dialog, and on the author's own item «Печать» leads «Ещё» at every width. In the detail pane the action row sticks to the pane's bottom, except while a
 sign-in prompt is open in it. On a table
 and on the search the dialog and the pane step to the previous and the next row (The Detail
 Pane Rule). Equipment stats are
-labeled pairs between two Seam lines, the damage first and largest. From 1440px the editor's preview is a
+labeled pairs between two Seam lines, the damage first and largest; up to 559px, with five values, the damage takes a row of its own. From 1440px the editor's preview is a
 dossier too, with three controls («В список», «Скопировать ссылку», «Поделиться») under
 its link state line. «В список», «Поделиться», «Печать» and
 «Ещё» are the same four labeled controls on every record surface;
@@ -577,7 +578,7 @@ its link state line. «В список», «Поделиться», «Печат
 controls at every width. A roll result holds three controls in the foot of its card, no
 «Печать», and a plain «В список», because the page's gold primary is the roll; «Поделиться»
 and «Ещё» there are text alone, «В список» and «Перебросить» drop their icons at 359px and
-below, and up to 760px «Поделиться» leads «Ещё»; on «Вся
+below, from 601 to 760px and from 1000 to 1120px (a plate of two columns there is narrower than a phone), and up to 760px «Поделиться» leads «Ещё»; on «Вся
 база» the three are «Перебросить», «В список» and «Ещё», which holds «Поделиться» first,
 because a reroll of one card is the per-card action of a draw. The
 copies and «Сохранить себе» live in «Ещё», a `Menu` that opens by the window's room in the
@@ -627,7 +628,7 @@ header's controls carry a negative `scroll-margin-top` that cancels the page's `
 
 **The Same Label Rule.** A label does not change with the width, and a control
 is never only an icon where its label fits: the five jobs keep their labels at
-320px and drop their icons, not their labels, from 761px to 899px, the record dock drops its icons, not its labels, at 340px and below, a roll result's foot at 359px and below, as the picker row's primary does, «Сохранить в мои списки» / "Save to my lists" on a players' link drops its icon at 400px and below, the signed-out account control keeps «Войти» / "Sign in" at every width,
+320px and drop their icons, not their labels, from 761px to 899px, the record dock drops its icons, not its labels, at 340px and below, a roll result's foot where its plate is narrow (The Dossier Rule), as the picker row's primary does, the filter sheet's «Ссылка на фильтры» is its icon up to 480px, «Сохранить в мои списки» / "Save to my lists" on a players' link drops its icon at 400px and below, the signed-out account control keeps «Войти» / "Sign in" at every width,
 the editor's phone bar draws its copy button as an icon, named «Скопировать ссылку»,
 beside the link state line, where the label does not fit at 320px; and the
 help is a labeled button («Справка» / "Help"; the catalog's help is named for its
@@ -831,7 +832,12 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 ### Segmented control
 
 - **Style:** a pill track (Vault Wall, Seam border, 3px padding) holding pill
-  buttons at 13px weight 650 with 0.05em tracking.
+  buttons at 13px weight 650 with 0.05em tracking. A label stands in the middle of its part.
+- **Width, one rule for every page:** from 601px the track ends after its last option. Up to
+  600px the track of a field (a form, the account's Display section, the roll settings, a
+  note switch) fills the field in equal parts, a long word widening its own part. A grid of
+  boxes is the only other form. A toggle of the header or of a toolbar hugs its options at
+  every width.
 - **Chosen:** Seal Gold fill, Ink on Gold label, for a choice that narrows the
   view, with the `check` icon before the label (The Check Rule).
 - **Neutral pressed:** a mode toggle (the language switch, the tables list or
@@ -847,8 +853,8 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   a grid of bordered boxes with 8px gaps, not a track: two columns up to 600px and from 800 to
   999px (an odd last box spans both), and for the trait four columns elsewhere. The range keeps
   its track from 601px except from 800 to 999px.
-- **In a form up to 600px** two, four and five options hold one row; six or more wrap.
-
+- **In a form up to 600px** two, four and five options hold one row; six or more wrap. A list
+  row's note switch keeps the same compact insets.
 ### Cards
 
 - **Corner:** 14px, with `overflow: clip` so a programmatic scroll cannot move
@@ -1061,11 +1067,13 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   keeps the mark, and the owner's page keeps the mark.
   No remove control on the folded row: removing is in the unfolded row's «Ещё».
 - The rows are flat ("Cards", "Row"). The drop mark is a 2px gold line on the divider.
+- A search result up to 760px takes the same lower badges, and its book as plain text.
+- The unfolded owner's row up to 440px draws its two fields and «Заметка», «Ещё» in two equal
+  columns, 16px apart.
 
 ### Forms
 
-- Up to 600px, and from 800 to 860px, a choice of three options fills its row in three equal
-  columns, as do the three-option choices of the equipment group from 1000px.
+- A choice of up to five options holds one row; its width follows "Segmented control".
 - A field is `FormField`: its caption, the control, its error line. An optional
   field carries the muted word «необязательно» after the caption, outside the
   `<label>`; a required field carries no mark, and no legend explains marks.

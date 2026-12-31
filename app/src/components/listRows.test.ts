@@ -51,7 +51,7 @@ describe('the add mode', () => {
     expect(screen.getByRole('button', { name: 'Новый список' })).toBeInTheDocument();
     none.unmount();
     draw({ lists: [] });
-    expect(screen.getByText('Ничего не найдено')).toBeInTheDocument();
+    expect(screen.getByText('Списков пока нет')).toBeInTheDocument();
   });
 
   it('takes the new-list row place with the creating snippet', async () => {

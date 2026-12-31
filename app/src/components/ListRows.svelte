@@ -107,7 +107,7 @@
         >
       {/each}
     {:else}
-      <span class="picker-none">{t.nothing}</span>
+      <span class="picker-none">{lists.length ? t.nothing : t.listsNoneTitle}</span>
     {/if}
   </div>
 {/if}

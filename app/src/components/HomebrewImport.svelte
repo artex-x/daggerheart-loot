@@ -669,6 +669,11 @@
     overflow-wrap: anywhere;
   }
 
+  /* The count of a source's row stays whole beside a long name. */
+  .srcrow small {
+    white-space: nowrap;
+  }
+
   .held .names {
     margin: 8px 0 0;
   }

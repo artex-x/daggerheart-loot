@@ -3,12 +3,32 @@
 
 ## Status
 - Task status: in_progress
-- Last agent: implementer (the remediation of the B4+B5 review, 2026-12-30)
+- Last agent: implementer (B6, 2026-12-31)
 - NEEDS_HUMAN_CONFIRMATION: no
-- Branch: `claude/ux-review`, with `origin/main` 2c1f253a (one picture) merged in
-- Previous sha (before the remediation commit): 337d8401 (B5)
-- Pushed: yes, with the remediation
-- Released: B1 (main 11a8264e), B2 (16739b8c, gap fix f08153a4), B3 (277ab9f9). B4 and B5 are not released.
+- Branch: `claude/ux-review`, with `origin/main` 4a3dd86d merged in
+- Previous sha (before the B6 commit): 4f42d47b, plus the merge of 4a3dd86d
+- Pushed: yes, with B6
+- Released: B1 (main 11a8264e), B2 (16739b8c, gap fix f08153a4), B3 (277ab9f9), B4 and B5 (4a3dd86d).
+  B6 is not released.
+
+## Queue (owner, O27; carry it until the last release)
+1. Finish ux-review: B6, O28 with O29, its review, release, the O20 report, closeout.
+2. `issues/vault-only-ranks/`. 3. `issues/pick-controls/`. Both folders are untracked: never stage them here.
+
+## B6 (the third review and the owner's choices C1-C6)
+- Scope and outcome per finding: `reviews.md`. O25 dropped all work that serves only «Артефакт».
+- O31, O32 and the zero-count line are in. O32 replaces the equal thirds of P9g.
+- Left: T1-12 (the «One focus ring» check of `tests/derived.js` rejects the fix); T1-8 the table and list search
+  placeholders at 320 px; T1-15 «Просмотр» alone and the two-line supplement tag; the grid section
+  name of the homebrew table (8 px by the styles, not measured).
+- Departures: `hbFindCard` is shorter in EN too.
+- Budget (gzip kB, limit in brackets): unconfigured first load 209.9 (210), total 314.2 (315, raised from
+  314); configured with placeholder values 213.8 (214), 374.1 (375, raised from 374, ceiling 390).
+- Checks: `format:check`, `lint`, `typecheck` clean; vitest of `app/src/components` (15 old expectations
+  updated, then green per file); `app/states` 83, 126, 160 each alone (83: first roll result at 311 px,
+  limit 312). At 4f42d47b with the new tests (a temporary worktree): 160 fails 42 checks, 126 fails one.
+- Goldens come from CI: sources «Ещё: <name>», own item's row, list row «Позиция», «Готово», notes.
+- Not checked: real phones, iOS Safari, screen readers. T2-2, T2-3 and most nits have no test.
 
 ## Completed
 - B1 and B2 are on `main`. Reviews: `reviews/B1.md`, `reviews/plan-B2.md`, `reviews/B2.md`; register
@@ -86,8 +106,8 @@
   page is for (`FEATURES.md`, "Homebrew"). Fixed in the case.
 
 ## Next batch
-- A green CI run of the remediation commit, then the release squash. No second review look. Then the
-  third round; risk 5 of `reviews/B5.md` goes to its owner page.
+- O28 with O29 (`context.md`), a second commit on this branch. Then the review of B6, a green CI run,
+  the release squash, the O20 report, closeout.
 
 ## Blockers
 - None.

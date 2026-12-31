@@ -242,6 +242,9 @@
   .rname {
     font-family: var(--display);
     font-weight: var(--display-weight);
+    /* A long word breaks inside its row at 320 px in the selection mode. */
+    overflow-wrap: anywhere;
+    min-width: 0;
   }
 
   /* `.rname` keeps the name's runs one flex item: the gap is for the number and the tail. */

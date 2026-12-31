@@ -1857,7 +1857,7 @@
                           />
                         {/if}
                         <div class="cfields">
-                          <label class="cf"><span>{t.position}</span>{@render posField()}</label
+                          <label class="cf"><span>{t.posShort}</span>{@render posField()}</label
                           >
                           {@render priceField()}
                           {#if !narrowed}{@render grip()}{/if}
@@ -2999,16 +2999,29 @@
     width: 32px;
   }
 
-  /* The fields of a row stand in two columns with the grip beside them. */
+  /* The fields of a row stand in two equal columns, «Заметка» and «Ещё» under them, so
+     one control ends where the next begins; a hover device's grip stands beside them. */
   @media (max-width: 440px) {
     .cfields {
       display: grid;
-      grid-template-columns: repeat(2, fit-content(100%));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
     }
 
     .cfields .lrow-grip {
       grid-column: 3;
       grid-row: 1 / span 2;
+    }
+
+    .cfields .cf .lrow-n,
+    .cfields .gfield input[data-gold],
+    .cfields :global(.morewrap > .btn) {
+      width: 100%;
+    }
+
+    .cfields .cnote,
+    .cfields :global(.morewrap > .btn) {
+      justify-content: center;
     }
 
     .cf > span,
