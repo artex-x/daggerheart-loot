@@ -1871,6 +1871,18 @@ Facts settled during implementation (`persist-usage-monitoring`,
   `tests/db/usage.test.mjs` cases failed on it. Pass `${sql.json(x)}` (or `tx.json(x)`), as
   every `tests/db/` file and `tools/supabase/usage.mjs` do.
 
+Facts settled during a phone and engine review (`ux-review`, 2026-12-30):
+
+- A real phone: `adb` from `%USERPROFILE%\.dhloot\android\platform-tools\`. Open a page with
+  `adb shell am start -a android.intent.action.VIEW -d <url> <browser package>` and add
+  `--es com.android.browser.application_id <name>` to reuse one tab; capture with
+  `adb exec-out screencap -p`. Over CDP, a `Target.createTarget` tab does not come to the front and
+  `Page.captureScreenshot` hangs. The owner turns Auto Blocker and USB debugging back after.
+- Other engines on this host: Firefox for Puppeteer (`browser: 'firefox'`), and WebKit in
+  `%USERPROFILE%\.dhloot\webkit` (set `PLAYWRIGHT_BROWSERS_PATH` to its `browsers` folder).
+- CI run 51763690218: `app/sweep 768` passed its 30 s timeout once on the craft card page, and
+  passed on the re-run and locally. A second timeout there is a defect to investigate.
+
 ## Kept tooling exceptions
 
 Four exceptions skip a tool on purpose. Each is kept with its reason (task 57,
