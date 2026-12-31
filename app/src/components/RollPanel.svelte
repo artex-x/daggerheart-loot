@@ -84,7 +84,17 @@
          the range is the chosen section's length, not the book's. -->
     {@render picker?.()}
     <Button variant="primary" onclick={roll}>
-      <Die faces={max} />{rollLabel}
+      <!-- Beside a picker the button keeps one width for every part: the die's slot is as
+           wide as the widest die, the text as two digits. The widest text is generated content,
+           so that the button's text is its label alone. -->
+      {#if picker}
+        <span class="slot"><Die faces={max} /></span><span
+          class="count"
+          data-widest={rollLabelFor(99, t)}><span>{rollLabel}</span></span
+        >
+      {:else}
+        <Die faces={max} />{rollLabel}
+      {/if}
     </Button>
   {/snippet}
 
@@ -124,6 +134,28 @@
 </RollPage>
 
 <style>
+  .slot {
+    display: flex;
+    justify-content: center;
+    width: 19px;
+  }
+
+  .count {
+    display: inline-grid;
+    justify-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .count > span,
+  .count::after {
+    grid-area: 1 / 1;
+  }
+
+  .count::after {
+    content: attr(data-widest);
+    visibility: hidden;
+  }
+
   /* The `lone` container: from a 641 px column the row face with the large picture
      (DESIGN.md, "The Roll Page Rule"). */
   .results {

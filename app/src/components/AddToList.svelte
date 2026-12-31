@@ -423,58 +423,10 @@
 {/snippet}
 
 <style>
-  /* off `.seldrop`/`.dropmenu` in style.css - the add-to-list menu, shared by the card and
-     the selection bar. A popover in the top layer: `overlay.ts` sets its `top` and `left`, and
-     the UA's `inset`, `margin`, `color` and `overflow` are reset as `Toast` does. */
+  /* off `.seldrop` in style.css - the add-to-list menu, shared by the card and the selection
+     bar. Its box, `.dropmenu`, is global (`tokens.css`). */
   .seldrop {
     position: relative;
-  }
-
-  .dropmenu {
-    position: fixed;
-    inset: auto;
-    margin: 0;
-    color: var(--txt);
-    min-width: 280px;
-    max-width: min(320px, 90vw);
-    z-index: 60;
-    border: 1px solid var(--line2);
-    border-radius: var(--r);
-    background: var(--surface);
-    padding: 10px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    animation: pop 0.16s cubic-bezier(0.2, 0.8, 0.3, 1) both;
-  }
-
-  .dropmenu:global([data-side='up']) {
-    animation-name: popUp;
-  }
-
-  @keyframes popUp {
-    from {
-      opacity: 0;
-      transform: translateY(-10px) scale(0.985);
-    }
-
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @keyframes pop {
-    from {
-      opacity: 0;
-      transform: translateY(10px) scale(0.985);
-    }
-
-    to {
-      opacity: 1;
-      transform: none;
-    }
   }
 
   /* off `.dropmenu .lbl` - a copy of `.lbl`, after Field.svelte's and FilterPanel.svelte's;
@@ -496,23 +448,6 @@
     white-space: nowrap;
     font-size: var(--t-data);
     color: var(--txt);
-  }
-
-  /* off `.dropmenu.long` - the picker grows a search box once there are more
-     lists than fit without one. Only the rows scroll, so the heading, the
-     search and «+ Новый список» stay in view (issue 68). */
-  .dropmenu.long {
-    max-height: min(60vh, 340px);
-  }
-
-  .dropmenu > :global(*) {
-    flex-shrink: 0;
-  }
-
-  .dropmenu.long > :global(.pickchips) {
-    overflow: auto;
-    min-height: 0;
-    flex: 1 1 auto;
   }
 
   .picker-new {
@@ -541,14 +476,7 @@
     outline-offset: 0;
   }
 
-  /* off the 600px block in style.css - the menu grows to fill the width on a
-     phone rather than spilling past the edge of the screen. */
   @media (max-width: 600px) {
-    .dropmenu {
-      width: calc(100% - 32px);
-      max-width: none;
-    }
-
     /* 16 px: a smaller field makes iOS zoom the page on focus (as `RollSelect.svelte`). */
     .picker-new input {
       font-size: var(--t-body);

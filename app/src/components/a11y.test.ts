@@ -711,6 +711,7 @@ const COVERED: Record<string, string> = {
   'SectionHead.svelte':
     "tables.test.ts's sectioned-body axe check; homebrewCatalog.test.ts with no copy button",
   'SelBar.svelte': 'the state above, and tables.test.ts',
+  'PickSelect.svelte': 'pickSelect.test.ts as a select and as a button, and the panel open',
   'SourcePicker.svelte':
     "homebrewImport.test.ts's «Куда» rows, and the move panel open in homebrewPage.test.ts",
   'SharedListPage.svelte':

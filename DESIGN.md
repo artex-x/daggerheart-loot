@@ -933,6 +933,11 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   Rule). Every text and number field is 16px up to 600px, so iOS does not zoom the page on
   focus (the list row's position, price and quantity, the note box, «Взять», the
   add-to-list menu's two fields).
+- **Select:** 38px (44px touch), a Vault Ink Deep well, a Field Line border, 9px radius.
+  Where the engine can style it, the popup is the menu panel (Surface, `--line2`, 14px
+  radius, shadow) with 36px rows (44px up to 760px); the chosen row has the engine's
+  check, no gold. «Источник», «Раздел» and «Комплект» open a panel with a search box
+  from 8 of the reader's entries.
 - **Focus:** border to Seal Gold plus the global 2px ring (`--focus-ring`) at
   offset 0, on the box for a number field or a quantity group. A position field
   inside a row draws the ring inside itself. On the duality fields the border and

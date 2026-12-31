@@ -541,9 +541,9 @@
         {@const rowId = 'hb-import-' + String(i)}
         <div class="srcrow">
           <SourcePicker
+            {app}
             id={rowId}
             books={store.books}
-            {lang}
             value={valueOf(targets[i])}
             home={t.noSource}
             held={(name: string) => t.hbImportToHeld.replace('%s', name)}

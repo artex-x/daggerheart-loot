@@ -2512,7 +2512,7 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   holds «Название комплекта» and «Бонус комплекта»; the rule card form
   «Название карты», «Подзаголовок» (optional), «Текст карты» and «Ссылка»
   (optional; empty, or `https://` in Latin characters with no spaces); on the
-  tabs both hold «Источник», whose first option is «Без источника». The bonus and the card text are boxes of rule 18 with «Просмотр»
+  tabs both hold «Источник», whose first option is «Без источника» (rule 21). The bonus and the card text are boxes of rule 18 with «Просмотр»
   (the bonus: bold, italic and a list; the card text: all five). The name stops at 80 characters, the subtitle at 60, the
   text or bonus at 1500 (with the counter «N / 1500» past 1250) and the link
   at 300. An edit saved toasts «Сохранено: «%s»». A form sends on its button
@@ -2567,7 +2567,7 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   «Второй набор характеристик», for armor «Показатель брони» and «Пороги
   урона»); «Где лежит» / "Where it goes" («Источник» («Без источника» first, and «+ Новый
   источник...», which makes the source at once and selects it), for a named source «Раздел» (with
-  «+ Новый раздел...»; a source change resets it)). From 1000 px the short
+  «+ Новый раздел...»; a source change resets it); both turn into a panel from 8 entries, rule 21). From 1000 px the short
   choices of the last two groups pair in two columns; «Хват» keeps a row of its own. «Тип
   снаряжения», «Характеристика», «Дистанция» and «Хват» are grids of boxes
   where they do not fit one row (DESIGN.md, "Segmented control").
@@ -2658,7 +2658,7 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   hold up to 8 items each, catalog or own; the item itself is never offered.
   «Комплект» is a select of the catalog's sets and the own ones («<name>
   (HB)»), with «+ Новый комплект...», which opens the set form in its place
-  and selects the set it makes; a chosen set draws «Бонус комплекта: <text>»
+  and selects the set it makes (from 8 sets a panel, rule 21); a chosen set draws «Бонус комплекта: <text>»
   under the select, in the language of the text boxes. «Карты правил, до 3» /
   "Rule cards, up to 3" holds up to 3 cards, the
   catalog's and the own ones, with «Новая карта правил» and the plus icon,
@@ -2941,7 +2941,7 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   with a caret, up to 760 px an item of «Ещё») opens a sheet at every width:
   «Источник» («Без источника», then the named sources by creation) and, for a named
   source, «Раздел» («Без раздела», then its sections; a source change resets
-  it), then «Отмена» and «Переместить». Closing the sheet returns the focus to
+  it; rule 21 holds for both), then «Отмена» and «Переместить». Closing the sheet returns the focus to
   what opened it. It sends only the ticked items whose place differs, in
   one call with the revision of each; none differs: the button is disabled
   with «Отмеченные предметы уже здесь.». While it runs it reads
@@ -4125,3 +4125,27 @@ Each rule keeps its number: a review cites it by number.
   decided fold, the fallback after an answer or «Повторить», the
   new-request toast's «Открыть» / «Показать», "Lists"): it names the panel,
   not the page (owner, 2026-10-22).
+- **21. Pick lists** (owner, 2026-12-31): a choice from a list is a native
+  select. Where the engine can style it (Chrome, Edge, Safari 27) its popup is
+  the app's menu panel, on every width, so the phone's own picker is not used
+  there; elsewhere (Firefox) the popup is the engine's own. No gold marks the
+  chosen option. «Источник», «Раздел» and «Комплект» turn into a button with
+  the «В список» panel from 8 of the reader's entries (sources, sections of the
+  source, catalog and own sets): a search box («Найти источник», «Найти раздел»,
+  «Найти комплект»), the rows in the select's order with the chosen one marked,
+  and the row that makes a new entry under a separator. The panel opens with the
+  focus on the chosen row, else the first, never on the search box, so a phone
+  keyboard stays closed (a departure from «В список», which moves no focus).
+  ArrowUp, ArrowDown, Home and End move over the rows, and ArrowUp on the first
+  row goes to the search box; from the search box ArrowDown goes to the first
+  row and Enter takes the first match, or with a blank query picks nothing and
+  keeps the panel open. A press on the field's label closes the panel. A pick and
+  Escape close the panel and give the focus back to the button; a pick of the
+  chosen entry changes nothing; Escape in a sheet closes the panel and not the
+  sheet; a press outside and Tab out close it. An open panel stays a panel
+  while its entries drop below 8. Fixed short choices (the damage die, the
+  roll pages' pickers, the account settings) stay selects. A roll page's picker
+  asks the width of its longest option, and the roll button beside it keeps one
+  width for every part, so neither moves when the choice changes (owner,
+  2026-12-31); in the two-column layout the button is below the picker when the
+  longest option leaves it no room.

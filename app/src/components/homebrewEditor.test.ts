@@ -345,6 +345,9 @@ describe('the source and the section', () => {
     await toastSays('Источник «Кузня» создан');
     const select = screen.getByLabelText(t.hbSource);
     expect((select as HTMLSelectElement).selectedOptions[0]?.textContent).toBe('Кузня');
+    await waitFor(() => {
+      expect(select).toHaveFocus();
+    });
     await expectNoA11yViolations(container);
   });
 
@@ -357,7 +360,9 @@ describe('the source and the section', () => {
       await screen.findByText('Раздел «пистоли» уже есть в этом источнике.')
     ).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
-    expect(screen.getByLabelText(t.hbSection)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByLabelText(t.hbSection)).toHaveFocus();
+    });
     await userEvent.selectOptions(screen.getByLabelText(t.hbSection), '__new');
     await userEvent.type(screen.getByLabelText(t.hbNewSection), 'Луки{Enter}');
     await toastSays('Раздел «Луки» создан');

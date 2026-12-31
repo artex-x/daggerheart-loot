@@ -28,6 +28,7 @@
   import MoreMenu from './MoreMenu.svelte';
   import NameField from './NameField.svelte';
   import NoticeBox from './NoticeBox.svelte';
+  import PickSelect from './PickSelect.svelte';
   import PageTitle from './PageTitle.svelte';
   import Panel from './Panel.svelte';
   import PrintPreview from './PrintPreview.svelte';
@@ -708,9 +709,14 @@
     clear('hb-section');
   }
 
+  /* The name field leaves the page: the focus goes to the select that takes its place. */
   function closeAdd(): void {
+    const id = adding === 'book' ? 'hb-book' : 'hb-section';
     adding = null;
     addIds = null;
+    void tick().then(() => {
+      document.getElementById(id)?.focus();
+    });
   }
 
   async function createSource(name: string): Promise<string | null> {
@@ -1427,24 +1433,22 @@
                 maxlength={BOOK_NAME_MAX}
               />
             {:else}
-              <select
+              <PickSelect
+                {app}
                 id="hb-book"
                 value={draft.bookId ?? ''}
-                aria-invalid={problemOf('hb-book') ? true : undefined}
-                aria-describedby={errId('hb-book')}
-                onchange={(e) => {
-                  pickBook(e.currentTarget.value);
-                }}
-              >
-                <option value="">{t.noSource}</option>
-                {#each books as b (b.id)}
-                  <option value={b.id}>{named(b.content)}</option>
-                {/each}
-                {#if draft.bookId !== null && !book}
-                  <option value={draft.bookId}>?</option>
-                {/if}
-                <option value="__new">{t.hbSourceNew}</option>
-              </select>
+                options={[
+                  { id: '', name: t.noSource },
+                  ...books.map((b) => ({ id: b.id, name: named(b.content) })),
+                  ...(draft.bookId !== null && !book ? [{ id: draft.bookId, name: '?' }] : [])
+                ]}
+                count={books.length}
+                create={{ value: '__new', option: t.hbSourceNew, row: t.hbNewSource }}
+                find={t.hbFindSources}
+                invalid={!!problemOf('hb-book')}
+                describedby={errId('hb-book')}
+                onchange={pickBook}
+              />
             {/if}
           </FormField>
           {#if book}
@@ -1466,20 +1470,23 @@
                   maxlength={BOOK_NAME_MAX}
                 />
               {:else}
-                <select
+                <PickSelect
+                  {app}
                   id="hb-section"
                   value={draft.section ?? ''}
-                  aria-describedby={errId('hb-section')}
-                  onchange={(e) => {
-                    pickSection(e.currentTarget.value);
-                  }}
-                >
-                  <option value="">{t.hbNoSection}</option>
-                  {#each book.content.sections ?? [] as s (s.key)}
-                    <option value={s.key}>{named(s)}</option>
-                  {/each}
-                  <option value="__new">{t.hbSectionNew}</option>
-                </select>
+                  options={[
+                    { id: '', name: t.hbNoSection },
+                    ...(book.content.sections ?? []).map((s) => ({
+                      id: s.key,
+                      name: named(s)
+                    }))
+                  ]}
+                  count={(book.content.sections ?? []).length}
+                  create={{ value: '__new', option: t.hbSectionNew, row: t.hbNewSection }}
+                  find={t.hbFindSections}
+                  describedby={errId('hb-section')}
+                  onchange={pickSection}
+                />
               {/if}
             </FormField>
           {/if}
@@ -1732,24 +1739,6 @@
     color: var(--danger-text);
   }
 
-  select:focus {
-    border-color: var(--gold);
-    outline-offset: 0;
-  }
-
-  select {
-    height: max(38px, var(--thumb));
-    width: auto;
-    max-width: 100%;
-    padding: 0 10px;
-    border-radius: var(--r-sm);
-    background: var(--bg2);
-    border: 1px solid var(--field-line);
-    color: var(--txt);
-    font: inherit;
-    justify-self: start;
-  }
-
   /* Each input of a pair carries its own label over it; at 360 px a label wraps inside
      its column (docs/specs/FEATURES.md, "Consistency rules", rule 15). */
   .pair {
@@ -1789,6 +1778,7 @@
   /* The die's field is as tall as the bonus field beside it. */
   .dmg select {
     height: 46px;
+    min-width: 5.5em;
   }
 
   .plus {

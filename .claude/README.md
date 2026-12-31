@@ -2691,8 +2691,8 @@ gates three gzip sizes of `dist/`:
 
 | Size | Unconfigured limit | Configured limit | Ceiling |
 |---|---|---|---|
-| first load: the `.js` and `.css` that `dist/index.html` names | 211 kB | 215 kB | 250 kB |
-| total: every `.js` and `.css` but `data.js` | 315 kB | 375 kB | 350 kB, configured 390 kB |
+| first load: the `.js` and `.css` that `dist/index.html` names | 212 kB | 216 kB | 250 kB |
+| total: every `.js` and `.css` but `data.js` | 316 kB | 376 kB | 350 kB, configured 390 kB |
 | `data.js` | 300 kB | 300 kB | 350 kB |
 
 The configured build carries the account client chunk. A batch that passes a

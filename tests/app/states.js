@@ -15986,6 +15986,129 @@ async function largeTextHeader() {
   }
 }
 
+/** Answers what a select shows while its popup is open, at the window's size. */
+const openPopup = (page, selector) =>
+  page.$eval(selector, (el) => {
+    const boxes = [...el.options].map((o) => o.getBoundingClientRect());
+    return {
+      open: el.matches(':open'),
+      inside: boxes.every(
+        (b) =>
+          b.width > 0 &&
+          b.left >= 0 &&
+          b.top >= 0 &&
+          b.right <= document.documentElement.clientWidth &&
+          b.bottom <= innerHeight
+      ),
+      boxes: boxes.map((b) => [b.left, b.top, b.right, b.bottom].map(Math.round))
+    };
+  });
+
+/** 162. The styled select popup and the long-list panel stay inside a 360 px window, Escape
+ *  closes each and keeps the focus on its control, a roll picker's whole box is the target,
+ *  and neither it nor the roll button moves with the choice (docs/specs/FEATURES.md,
+ *  "Consistency rules", rule 21). */
+async function pickLists() {
+  const at = '162 (pick lists at 360): ';
+  const { ctx, page, d } = await fresh({ width: 360, height: 760 });
+  try {
+    await page.setViewport({ width: 360, height: 760, isMobile: true, hasTouch: true });
+    const escaped = async (selector, where) => {
+      await page.keyboard.press('Escape');
+      await d.settle();
+      ok(
+        await page.$eval(selector, (el) => document.activeElement === el),
+        where + 'Escape did not keep the focus on the control'
+      );
+    };
+    const select = async (selector, where) => {
+      await page.$eval(selector, (el) => el.scrollIntoView({ block: 'center' }));
+      await page.click(selector);
+      await d.settle();
+      const popup = await openPopup(page, selector);
+      ok(popup.open, where + 'the popup did not open');
+      ok(popup.inside, where + 'an option leaves the window - ' + JSON.stringify(popup.boxes));
+      await escaped(selector, where);
+      ok(!(await openPopup(page, selector)).open, where + 'Escape left the popup open');
+    };
+
+    await d.open('#/homebrew/new', { as: 'gm1' });
+    await waitIn(page, () => !!document.getElementById('hb-book'));
+    await select('select#hb-book', at + 'the source select: ');
+
+    await d.open('#/homebrew/new', { as: 'gm1', items: 12, sources: 14 });
+    await waitIn(page, () => !!document.querySelector('button#hb-book'));
+    await page.click('button#hb-book');
+    await d.settle();
+    const panel = await page.$eval('.dropmenu', (el) => {
+      const b = el.getBoundingClientRect();
+      const q = el.querySelector('.pickq').getBoundingClientRect();
+      return {
+        inside:
+          b.left >= 0 &&
+          b.top >= 0 &&
+          b.right <= document.documentElement.clientWidth &&
+          b.bottom <= innerHeight,
+        search: q.height > 0 && q.top >= b.top && q.bottom <= b.bottom
+      };
+    });
+    ok(panel.inside, at + 'the panel leaves the window - ' + JSON.stringify(panel));
+    ok(panel.search, at + 'the search box is not in view - ' + JSON.stringify(panel));
+    await escaped('button#hb-book', at + 'the panel: ');
+    ok(!(await page.$('.dropmenu')), at + 'Escape left the panel open');
+    await page.click('button#hb-book');
+    await d.settle();
+    await page.click('label[for="hb-book"]');
+    await d.settle();
+    ok(!(await page.$('.dropmenu')), at + 'a press on the label did not close the panel');
+
+    await d.open('#/roll/voa');
+    await d.settled(at);
+    const whole = await page.$$eval('.pick select', (els) =>
+      els.map((el) => {
+        el.scrollIntoView({ block: 'center' });
+        const b = el.parentElement.getBoundingClientRect();
+        return [
+          [b.left + 6, b.top + 6],
+          [b.right - 6, b.top + 6],
+          [b.left + 6, b.bottom - 6],
+          [b.right - 6, b.bottom - 6]
+        ].every(([x, y]) => document.elementFromPoint(x, y) === el);
+      })
+    );
+    ok(whole.length > 0 && whole.every(Boolean), at + 'a roll picker is not all target');
+    await select('.pick select', at + 'the roll picker: ');
+
+    for (const width of [360, 1180]) {
+      await page.setViewport({ width, height: 760 });
+      for (const section of ['voa', 'community', 'mwt', 'ff']) {
+        await d.open('#/roll/' + section);
+        await d.settled(at);
+        const values = await page.$$eval('.pick select', (els) =>
+          [...els[0].options].map((o) => o.value)
+        );
+        const places = new Set();
+        for (const value of values) {
+          await d.choose('.pick select', value);
+          places.add(
+            await page.$eval('.pick', (el) => {
+              const p = el.getBoundingClientRect();
+              const b = el.parentElement.querySelector('.btn.primary').getBoundingClientRect();
+              return [p.width, b.left, b.top - p.top, b.width].map(Math.round).join('/');
+            })
+          );
+        }
+        ok(
+          places.size === 1,
+          at + width + ' ' + section + ': the choice moves the row - ' + [...places].join(' ')
+        );
+      }
+    }
+  } finally {
+    await ctx.close();
+  }
+}
+
 const CASES = [
   ['1 (new list from the card)', newListFromCard],
   ['2 (selection bar)', newListFromBar],
@@ -16139,7 +16262,8 @@ const CASES = [
   ['158 (press times)', pressTimes],
   ['159 (a refusal and a held mark in the window)', refusalAndMark],
   ['160 (the narrow wraps)', narrowWraps],
-  ['161 (the header at a large text size)', largeTextHeader]
+  ['161 (the header at a large text size)', largeTextHeader],
+  ['162 (pick lists at 360)', pickLists]
 ];
 
 /* `--only=<text>` keeps the cases whose label holds the text, as `golden.js` narrows its states. */

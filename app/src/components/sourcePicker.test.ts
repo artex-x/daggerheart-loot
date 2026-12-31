@@ -8,9 +8,18 @@ import { createRawSnippet } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import SourcePicker from './SourcePicker.svelte';
 import type { BookRow } from '../lib/homebrew.js';
+import type { Lang } from '../lib/types.js';
+import { fakeEnv } from '../ports/index.js';
+import { AppState } from '../state/app.svelte.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
 
 afterEach(cleanup);
+
+const appIn = (lang: Lang): AppState => {
+  const app = new AppState(fakeEnv());
+  app.setLang(lang);
+  return app;
+};
 
 const book = (id: string, created: string, content: BookRow['content']): BookRow => ({
   id,
@@ -39,8 +48,8 @@ describe('SourcePicker', () => {
     const { container } = render(SourcePicker, {
       id: 'p',
       label: label('Куда'),
+      app: appIn('ru'),
       books: BOOKS,
-      lang: 'ru',
       value: '',
       home: 'Без источника',
       held: (name: string) => 'В «' + name + '»',
@@ -69,8 +78,8 @@ describe('SourcePicker', () => {
     const props = {
       id: 'm',
       label: label('Source'),
+      app: appIn('en'),
       books: BOOKS,
-      lang: 'en' as const,
       home: 'Homebrew',
       onchange: vi.fn(),
       section: { label: 'Section', value: '', none: 'No section', onchange: onsection }
@@ -86,12 +95,38 @@ describe('SourcePicker', () => {
     await expectNoA11yViolations(view.container);
   });
 
+  it('turns the source into a panel from eight sources, and the section from eight sections', () => {
+    const many = Array.from({ length: 8 }, (_, i) =>
+      book('n' + String(i), '2026-09-1' + String(i), {
+        en: 'Source ' + String(i),
+        sections: Array.from({ length: 8 }, (_, j) => ({
+          key: 'hb_sect' + String(j).padEnd(12, 'a'),
+          en: 'Part ' + String(j)
+        }))
+      })
+    );
+    render(SourcePicker, {
+      app: appIn('en'),
+      id: 'l',
+      label: label('Source'),
+      books: many,
+      value: 'n0',
+      home: 'Homebrew',
+      onchange: vi.fn(),
+      section: { label: 'Section', value: '', none: 'No section', onchange: vi.fn() }
+    });
+    expect(screen.queryByRole('combobox')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Source' })).toHaveTextContent('Source 0');
+    expect(screen.getByRole('button', { name: 'Section' })).toHaveTextContent('No section');
+  });
+
   it('follows every prop it is given again: books, value, language, options and section', async () => {
+    const app = appIn('ru');
     const base = {
+      app,
       id: 'r',
       label: label('Источник'),
       books: BOOKS,
-      lang: 'ru' as const,
       value: 'a',
       home: 'Без источника',
       onchange: vi.fn(),
@@ -101,10 +136,10 @@ describe('SourcePicker', () => {
     const ruOnly = book('c', '2026-09-03', { ru: 'Только по-русски' });
     /* A row the validators never let in: no name in either language draws nothing. */
     const nameless = book('d', '2026-09-04', {});
+    app.setLang('en');
     await view.rerender({
       ...base,
       books: [...BOOKS, ruOnly, nameless],
-      lang: 'en',
       value: 'c',
       held: (name: string) => '> ' + name,
       extra: [{ value: 'new', label: 'New' }],

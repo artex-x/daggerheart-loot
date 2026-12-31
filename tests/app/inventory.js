@@ -4430,6 +4430,21 @@ const STATES = [
     why: '16 source chips: the first 10, then «и ещё 6» collapsed (rule 12)'
   },
   {
+    id: '#/homebrew/new ~ source panel as gm1',
+    route: '#/homebrew/new',
+    as: 'gm1',
+    items: 66,
+    sources: 14,
+    why: '15 named sources: «Источник» is a button, and its press opens the panel with the search box «Найти источник», «Без источника» current and «Новый источник» last (rule 21)',
+    enter: async (d) => {
+      await d.click('Без источника');
+    },
+    /* the press on «EN» is a click outside, which closes the panel */
+    again: async (d) => {
+      await d.click('No source');
+    }
+  },
+  {
     id: '#/homebrew/sources ~ search as gm1',
     route: '#/homebrew/sources',
     as: 'gm1',

@@ -709,24 +709,6 @@
     font-size: var(--t-small);
   }
 
-  /* TextInput.svelte's box at a button's height. */
-  select {
-    height: max(38px, var(--thumb));
-    width: auto;
-    max-width: 100%;
-    padding: 0 10px;
-    border-radius: var(--r-sm);
-    background: var(--bg2);
-    border: 1px solid var(--field-line);
-    color: var(--txt);
-    font: inherit;
-  }
-
-  select:focus {
-    border-color: var(--gold);
-    outline-offset: 0;
-  }
-
   .pv {
     display: flex;
     align-items: center;

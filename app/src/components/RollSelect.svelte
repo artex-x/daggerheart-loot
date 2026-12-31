@@ -1,6 +1,8 @@
 <script lang="ts">
   /* A choice among parts on a roll page: the name over the value, a native select laid over
-     them, so the phone's own picker, the keyboard and a screen reader all come with it. */
+     them, so the keyboard and a screen reader come with it. Its popup is the engine's own or
+     the styled one (docs/specs/FEATURES.md, "Consistency rules", rule 21). The box is as wide
+     as its longest option, so the button beside it holds still when the value changes. */
   import Icon from './Icon.svelte';
 
   interface Props {
@@ -18,6 +20,9 @@
 <label class="pick">
   <span class="pk" aria-hidden="true">{label}</span>
   <span class="pv" aria-hidden="true">{current?.label}</span>
+  <span class="sizer" aria-hidden="true">
+    {#each options as o (o.id)}<span>{o.label}</span>{/each}
+  </span>
   <Icon name="chevron" />
   <select
     aria-label={label}
@@ -86,6 +91,21 @@
     color: var(--txt);
   }
 
+  /* No height and not seen: it only sets the width the box asks for. */
+  .sizer {
+    grid-area: 2 / 1;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    white-space: nowrap;
+    font-size: var(--t-control);
+    font-weight: 600;
+  }
+
+  .sizer span {
+    display: block;
+  }
+
   .pick :global(svg) {
     grid-area: 1 / 2 / 3 / 3;
   }
@@ -96,6 +116,8 @@
     position: absolute;
     inset: -1px;
     width: 100%;
+    height: auto;
+    min-width: 0;
     opacity: 0;
     font: inherit;
     font-size: var(--t-body);

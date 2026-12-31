@@ -6,15 +6,16 @@
      "Consistency rules", rule 15). Extracted on its second use; static, so the move panel
      draws at once. */
   import type { Snippet } from 'svelte';
+  import PickSelect from './PickSelect.svelte';
   import type { BookRow } from '../lib/homebrew.js';
-  import type { Lang } from '../lib/types.js';
+  import type { AppState } from '../state/app.svelte.js';
 
   interface Props {
+    app: AppState;
     id: string;
     /** The source select's visible label. */
     label: Snippet;
     books: readonly BookRow[];
-    lang: Lang;
     /** The chosen option: `''` the default source, a source id, or an `extra` value. */
     value: string;
     /** The default source's option. */
@@ -41,10 +42,10 @@
   }
 
   const {
+    app,
     id,
     label,
     books,
-    lang,
     value,
     home,
     held,
@@ -55,52 +56,56 @@
     inline = false
   }: Props = $props();
 
+  const t = $derived(app.t);
   const named = (v: { en?: string; ru?: string }): string =>
-    (lang === 'ru' ? v.ru || v.en : v.en || v.ru) ?? '';
+    (app.lang === 'ru' ? v.ru || v.en : v.en || v.ru) ?? '';
   const sorted = $derived(
     [...books].sort(
       (a, b) => a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id)
     )
   );
   const chosen = $derived(sorted.find((b) => b.id === value));
+  const options = $derived([
+    { id: '', name: home },
+    ...sorted.map((b) => ({
+      id: b.id,
+      name: held ? held(named(b.content)) : named(b.content)
+    })),
+    ...extra.map((o) => ({ id: o.value, name: o.label }))
+  ]);
 </script>
 
 <div class="pick" class:inline>
   <span class="col">
     <label class="lbl" for={id}>{@render label()}</label>
-    <select
+    <PickSelect
+      {app}
       {id}
       {value}
-      aria-describedby={describedby}
-      onchange={(e) => {
-        onchange(e.currentTarget.value);
-      }}
-    >
-      <option value="">{home}</option>
-      {#each sorted as b (b.id)}
-        <option value={b.id}>{held ? held(named(b.content)) : named(b.content)}</option>
-      {/each}
-      {#each extra as o (o.value)}
-        <option value={o.value}>{o.label}</option>
-      {/each}
-    </select>
+      {options}
+      count={sorted.length}
+      find={t.hbFindSources}
+      {describedby}
+      {onchange}
+    />
   </span>
   {#if section && chosen}
+    {@const sections = chosen.content.sections ?? []}
     <span class="col">
       <label class="lbl" for={id + '-section'}>{section.label}</label>
-      <select
+      <PickSelect
+        {app}
         id={id + '-section'}
         value={section.value}
-        aria-describedby={describedby}
-        onchange={(e) => {
-          section.onchange(e.currentTarget.value);
-        }}
-      >
-        <option value="">{section.none}</option>
-        {#each chosen.content.sections ?? [] as s (s.key)}
-          <option value={s.key}>{named(s)}</option>
-        {/each}
-      </select>
+        options={[
+          { id: '', name: section.none },
+          ...sections.map((s) => ({ id: s.key, name: named(s) }))
+        ]}
+        count={sections.length}
+        find={t.hbFindSections}
+        {describedby}
+        onchange={section.onchange}
+      />
     </span>
   {/if}
 </div>
@@ -126,23 +131,15 @@
     overflow-wrap: anywhere;
   }
 
-  /* off the editor's select (`HomebrewEditor.svelte`) */
-  select {
-    height: max(38px, var(--thumb));
-    width: 100%;
+  /* The box fills its column (`tokens.css` draws it). */
+  .pick :global(.pickwrap) {
+    justify-self: stretch;
     min-width: 0;
-    max-width: 100%;
-    padding: 0 10px;
-    border-radius: var(--r-sm);
-    background: var(--bg2);
-    border: 1px solid var(--field-line);
-    color: var(--txt);
-    font: inherit;
   }
 
-  select:focus {
-    border-color: var(--gold);
-    outline-offset: 0;
+  .pick :global(select) {
+    width: 100%;
+    min-width: 0;
   }
 
   /* m15's `.srcrow`: the row's name, then its select, wrapping under it on a phone. */
@@ -164,7 +161,8 @@
   }
 
   /* A long option text never widens the select past its row. */
-  .pick.inline select {
+  .pick.inline :global(select),
+  .pick.inline :global(.pickwrap) {
     flex: 1 1 220px;
     width: auto;
     min-width: 0;

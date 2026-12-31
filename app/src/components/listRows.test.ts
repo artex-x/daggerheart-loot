@@ -111,6 +111,34 @@ describe('the choose mode', () => {
   });
 });
 
+describe('the pick mode', () => {
+  it('draws any named rows with no count, the chosen one current, under its own texts', async () => {
+    const onnew = vi.fn();
+    const { onpick, container } = draw({
+      mode: 'pick',
+      lists: MANY.map(({ id, name }) => ({ id, name })),
+      checked: (l: { id: string }) => l.id === 'm1',
+      find: 'Найти раздел',
+      newLabel: 'Новый раздел',
+      onnew
+    });
+    const chosen = screen.getByRole('button', { name: 'Список 1' });
+    expect(chosen).toHaveAttribute('aria-current', 'true');
+    expect(chosen).not.toHaveAccessibleDescription();
+    expect(chosen).not.toHaveAttribute('aria-pressed');
+    expect(screen.getByRole('button', { name: 'Список 0' })).not.toHaveAttribute(
+      'aria-current'
+    );
+    expect(container.querySelector('.lc')).toBeNull();
+    expect(screen.getByRole('searchbox', { name: 'Найти раздел' })).toBeInTheDocument();
+    await userEvent.click(chosen);
+    expect(onpick).toHaveBeenCalledOnce();
+    await userEvent.click(screen.getByRole('button', { name: 'Новый раздел' }));
+    expect(onnew).toHaveBeenCalledOnce();
+    await expectNoA11yViolations(container);
+  });
+});
+
 describe('the search box', () => {
   it('draws none below eight lists, and from eight narrows the rows by the query', async () => {
     const few = draw();

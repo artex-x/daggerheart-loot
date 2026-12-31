@@ -209,9 +209,9 @@
 {#if moving && n}
   <Sheet {app} label={moveText} title={moveText} onclose={closeMove}>
     <SourcePicker
+      {app}
       id="hb-move"
       books={store.books}
-      lang={app.lang}
       value={moveBook}
       home={t.noSource}
       describedby={moveGone || !toMove.length ? 'hb-move-note' : undefined}

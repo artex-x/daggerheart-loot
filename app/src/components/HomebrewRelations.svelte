@@ -11,6 +11,7 @@
   import FormField from './FormField.svelte';
   import Icon from './Icon.svelte';
   import ItemPicker, { PICK_SHOWN } from './ItemPicker.svelte';
+  import PickSelect from './PickSelect.svelte';
   import Seg from './Seg.svelte';
   import { lineMembers } from '../lib/data.js';
   import { CRAFT_MAX, REFS_MAX, type CardKind } from '../lib/homebrew.js';
@@ -323,33 +324,25 @@
         }}
       />
     {:else}
-      <select
+      <PickSelect
+        {app}
         id="hb-set"
         value={draft.set}
-        aria-invalid={errText('hb-set') ? true : undefined}
-        aria-describedby={errId('hb-set')}
-        onchange={(e) => {
-          const v = e.currentTarget.value;
-          if (v === '__new') {
-            e.currentTarget.value = draft.set;
-            adding = 'set';
-          } else {
-            set('set', v, 'hb-set');
-          }
+        options={[
+          { id: '', name: t.hbNone },
+          ...[...catalogSets, ...mySets].map((s) => ({ id: s.key, name: s.name })),
+          ...(setUnknown ? [{ id: draft.set, name: '?' }] : [])
+        ]}
+        count={catalogSets.length + mySets.length}
+        create={{ value: '__new', option: t.hbSetNew, row: t.hbNewSet }}
+        find={t.hbFindSets}
+        invalid={!!errText('hb-set')}
+        describedby={errId('hb-set')}
+        onchange={(v: string) => {
+          if (v === '__new') adding = 'set';
+          else set('set', v, 'hb-set');
         }}
-      >
-        <option value="">{t.hbNone}</option>
-        {#each catalogSets as s (s.key)}
-          <option value={s.key}>{s.name}</option>
-        {/each}
-        {#each mySets as s (s.key)}
-          <option value={s.key}>{s.name}</option>
-        {/each}
-        {#if setUnknown}
-          <option value={draft.set}>?</option>
-        {/if}
-        <option value="__new">{t.hbSetNew}</option>
-      </select>
+      />
       {#if setBonus}
         <p class="hint">{t.hbSetBonusOf.replace('%s', () => setBonus)}</p>
       {/if}
@@ -427,23 +420,5 @@
     font-size: var(--t-data);
     color: var(--muted2);
     overflow-wrap: anywhere;
-  }
-
-  select {
-    height: max(38px, var(--thumb));
-    width: auto;
-    max-width: 100%;
-    padding: 0 10px;
-    border-radius: var(--r-sm);
-    background: var(--bg2);
-    border: 1px solid var(--field-line);
-    color: var(--txt);
-    font: inherit;
-    justify-self: start;
-  }
-
-  select:focus {
-    border-color: var(--gold);
-    outline-offset: 0;
   }
 </style>

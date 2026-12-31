@@ -264,6 +264,176 @@ textarea::placeholder {
   white-space: nowrap !important;
 }
 
+/* A field's select, and the button that takes its place on a long list (`PickSelect`). */
+select,
+.picksel {
+  max-width: 100%;
+  height: max(38px, var(--thumb));
+  padding: 0 10px;
+  border: 1px solid var(--field-line);
+  border-radius: var(--r-sm);
+  background: var(--bg2);
+  color: var(--txt);
+  font: inherit;
+  justify-self: start;
+}
+
+select:focus,
+.picksel:focus {
+  border-color: var(--gold);
+  outline-offset: 0;
+}
+
+/* The popup of a select is the app's menu panel where the engine can style it; elsewhere it is
+   the engine's own (docs/specs/FEATURES.md, "Consistency rules", rule 21). */
+@supports (appearance: base-select) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+
+  /* The box would else follow the width of the chosen text. */
+  select {
+    min-width: min(12rem, 100%);
+    min-height: 0;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+    line-height: normal;
+    white-space: nowrap;
+  }
+
+  select::picker-icon {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-inline-start: auto;
+    border: solid var(--muted);
+    border-width: 0 1.5px 1.5px 0;
+    translate: 0 -2px;
+    rotate: 45deg;
+  }
+
+  /* Without the width bounds and the fallbacks the popup leaves a 360 px window. */
+  select::picker(select) {
+    min-inline-size: max(anchor-size(width), min(240px, 100vw - 16px));
+    max-inline-size: min(320px, 100vw - 16px);
+    max-block-size: min(60vh, 340px);
+    overflow-y: auto;
+    padding: 6px;
+    border: 1px solid var(--line2);
+    border-radius: var(--r);
+    background: var(--surface);
+    color: var(--txt);
+    box-shadow: var(--shadow);
+    position-try-order: normal;
+    position-try-fallbacks:
+      flip-inline,
+      flip-block,
+      flip-block flip-inline;
+  }
+
+  option {
+    min-height: max(36px, var(--thumb) + 4px);
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: var(--r-sm);
+    font-size: var(--t-data);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  option:hover,
+  option:focus-visible {
+    background: var(--surface2);
+  }
+
+  option:focus-visible {
+    outline-offset: -2px;
+  }
+
+  @media (max-width: 760px) {
+    option {
+      min-height: 44px;
+    }
+  }
+}
+
+/* The menu panel of «В список» and of a long pick list (`PickSelect`). A popover in the top
+   layer: `overlay.ts` sets its `top` and `left`, and the UA's `inset`, `margin`, `color` and
+   `overflow` are reset as `Toast` does. */
+.dropmenu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  color: var(--txt);
+  min-width: 280px;
+  max-width: min(320px, 90vw);
+  z-index: 60;
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  background: var(--surface);
+  padding: 10px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: pop 0.16s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.dropmenu[data-side='up'] {
+  animation-name: popUp;
+}
+
+@keyframes popUp {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A long list grows a search box; only the rows scroll, so the search and «Новый ...» stay
+   in view (issue 68). */
+.dropmenu.long {
+  max-height: min(60vh, 340px);
+}
+
+.dropmenu > * {
+  flex-shrink: 0;
+}
+
+.dropmenu.long > .pickchips {
+  overflow: auto;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+/* The menu grows to fill the width on a phone rather than spilling past the edge. */
+@media (max-width: 600px) {
+  .dropmenu {
+    width: calc(100% - 32px);
+    max-width: none;
+  }
+}
+
 /* D1, paid off: the real policy the comment above used to point at as owed.
    `0.01ms`/`0s` rather than `transition: none`/`animation: none` - a zero
    duration still applies the end state synchronously, on the same frame,

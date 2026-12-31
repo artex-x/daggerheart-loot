@@ -81,16 +81,19 @@ export interface StoredList {
 /* ---------- finding a list (docs/specs/FEATURES.md, "Lists") ---------- */
 
 /** Returns the lists whose name holds the query, folded the way search folds it; a blank query keeps every list. */
-export function matchLists<T extends StoredList>(lists: readonly T[], query: string): T[] {
+export function matchLists<T extends { name: string }>(
+  lists: readonly T[],
+  query: string
+): T[] {
   const q = foldQuery(query.trim());
   return q ? lists.filter((l) => foldedName(l).includes(q)) : [...lists];
 }
 
-/* Each list's folded name, by list object: a store replaces a list on change, so one fold per
+/* Each row's folded name, by row object: a store replaces a list on change, so one fold per
    list serves every keystroke of a search; the name kept beside it guards a mutated one. */
-const FOLDED = new WeakMap<StoredList, { name: string; folded: string }>();
+const FOLDED = new WeakMap<object, { name: string; folded: string }>();
 
-function foldedName(l: StoredList): string {
+function foldedName(l: { name: string }): string {
   const had = FOLDED.get(l);
   if (had?.name === l.name) return had.folded;
   const folded = foldQuery(l.name);

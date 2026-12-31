@@ -1,8 +1,10 @@
-<script lang="ts">
+<script lang="ts" generics="T extends { id: string; name: string }">
   /* The account's lists as rows: a search box from `LIST_SEARCH_AT`, one row each with its count
      in words, and «Новый список». The add-to-list menu and the add sheet draw them
      (docs/specs/FEATURES.md, "Lists"). A row toggles (a record's own menu), adds (the bars'
-     menus) or chooses (the add sheet); the check, not a fill, marks a state (DESIGN.md, C61). */
+     menus) or chooses (the add sheet); the check, not a fill, marks a state (DESIGN.md, C61).
+     `PickSelect` draws any `{id, name}` rows with it, in `pick` mode, where the chosen row is
+     current and no row has a count. */
   import type { Snippet } from 'svelte';
   import Icon from './Icon.svelte';
   import { knownItems } from '../lib/cloudLists.js';
@@ -12,21 +14,25 @@
 
   interface Props {
     app: AppState;
-    /** The lists, in the order to draw. */
-    lists: readonly StoredList[];
+    /** The lists, or any named rows, in the order to draw. */
+    lists: readonly T[];
     /** `toggle` rows carry `aria-pressed`, `add` rows no state, `choose` rows are the
-     *  radios of one group. */
-    mode: 'toggle' | 'add' | 'choose';
+     *  radios of one group, `pick` rows mark the chosen one with `aria-current`. */
+    mode: 'toggle' | 'add' | 'choose' | 'pick';
     /** Prefixes each row's id: two groups on a page never share one. */
     idBase: string;
     /** The check shows on these rows: the lists that hold the record, or the chosen list. */
-    checked?: ((l: StoredList) => boolean) | undefined;
+    checked?: ((l: T) => boolean) | undefined;
     /** The list whose entries a press waits for: its row draws busy. */
     busyId?: string | null;
     /** The search box's text. */
     query: string;
     onquery: (q: string) => void;
-    onpick: (l: StoredList) => void;
+    onpick: (l: T) => void;
+    /** The search box's name and placeholder; a list's by default. */
+    find?: string | undefined;
+    /** The text of the new row; «Новый список» by default. */
+    newLabel?: string | undefined;
     /** Draws the «Новый список» row, under a separator when rows show. */
     onnew?: (() => void) | undefined;
     /** Takes the place of the «Новый список» row while a new list is being made. */
@@ -47,6 +53,8 @@
     query,
     onquery,
     onpick,
+    find,
+    newLabel,
     onnew,
     creating,
     showRows = true,
@@ -56,6 +64,15 @@
   const t = $derived(app.t);
   const showSearch = $derived(lists.length >= LIST_SEARCH_AT);
   const shown = $derived(showSearch ? matchLists(lists, query) : lists);
+  /* A list's count of known items; a row that is no list has none. */
+  const countOf = (l: T): string | null =>
+    'ids' in l
+      ? plural(
+          knownItems(l as unknown as StoredList, app.index?.byId).length,
+          t.itemsN,
+          app.lang
+        )
+      : null;
 </script>
 
 {#if showSearch}
@@ -63,8 +80,8 @@
     type="search"
     class="pickq"
     value={query}
-    placeholder={t.findList}
-    aria-label={t.findList}
+    placeholder={find ?? t.findList}
+    aria-label={find ?? t.findList}
     oninput={(e) => {
       onquery(e.currentTarget.value);
     }}
@@ -82,6 +99,7 @@
         {@const busy = busyId === l.id}
         {@const rid = 'lr-' + idBase + '-' + l.id}
         {@const on = checked?.(l) ?? false}
+        {@const count = countOf(l)}
         <!-- A one-record menu toggles; a bar's only adds, so its rows carry no pressed state.
              The check, not a fill, says "holds it" or "chosen" (C61). The name is the
              list's; the count is its description. -->
@@ -90,9 +108,10 @@
           class="lrow"
           role={mode === 'choose' ? 'radio' : undefined}
           aria-labelledby={rid + '-n'}
-          aria-describedby={rid + '-c'}
+          aria-describedby={count === null ? undefined : rid + '-c'}
           aria-pressed={mode === 'toggle' ? on : undefined}
           aria-checked={mode === 'choose' ? on : undefined}
+          aria-current={mode === 'pick' && on ? 'true' : undefined}
           aria-busy={busy ? 'true' : undefined}
           aria-disabled={busy ? 'true' : undefined}
           onclick={() => {
@@ -101,9 +120,7 @@
           >{#if on}<Icon name="check" />{:else}<span class="sp"></span>{/if}<span
             class="ln"
             id={rid + '-n'}>{l.name}</span
-          ><span class="lc" id={rid + '-c'}
-            >{plural(knownItems(l, app.index?.byId).length, t.itemsN, app.lang)}</span
-          ></button
+          >{#if count !== null}<span class="lc" id={rid + '-c'}>{count}</span>{/if}</button
         >
       {/each}
     {:else}
@@ -115,7 +132,9 @@
   {@render creating()}
 {:else if onnew}
   {#if showRows}<span class="lsep" aria-hidden="true"></span>{/if}
-  <button type="button" class="lnew" onclick={onnew}><Icon name="plus" />{t.newList}</button>
+  <button type="button" class="lnew" onclick={onnew}
+    ><Icon name="plus" />{newLabel ?? t.newList}</button
+  >
 {/if}
 
 <style>

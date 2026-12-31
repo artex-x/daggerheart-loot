@@ -11,6 +11,7 @@
   import Button from './Button.svelte';
   import FormField from './FormField.svelte';
   import MarkupField from './MarkupField.svelte';
+  import PickSelect from './PickSelect.svelte';
   import Seg from './Seg.svelte';
   import TextInput from './TextInput.svelte';
   import { limitText } from '../lib/cloudLists.js';
@@ -328,21 +329,23 @@
   {/if}
   {#if withBook}
     <FormField label={t.hbSource} for={id + '-book'}>
-      <select
+      <PickSelect
+        {app}
         id={id + '-book'}
         value={draft.bookId ?? ''}
-        onchange={(e) => {
-          draft.bookId = e.currentTarget.value || null;
+        options={[
+          { id: '', name: t.noSource },
+          ...books.map((b) => ({ id: b.id, name: named(b.content) })),
+          ...(draft.bookId !== null && !store.book(draft.bookId)
+            ? [{ id: draft.bookId, name: '?' }]
+            : [])
+        ]}
+        count={books.length}
+        find={t.hbFindSources}
+        onchange={(v: string) => {
+          draft.bookId = v || null;
         }}
-      >
-        <option value="">{t.noSource}</option>
-        {#each books as b (b.id)}
-          <option value={b.id}>{named(b.content)}</option>
-        {/each}
-        {#if draft.bookId !== null && !store.book(draft.bookId)}
-          <option value={draft.bookId}>?</option>
-        {/if}
-      </select>
+      />
     </FormField>
   {/if}
   <div class="buttons">
@@ -395,23 +398,5 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--gap-sm);
-  }
-
-  select {
-    height: max(38px, var(--thumb));
-    width: auto;
-    max-width: 100%;
-    padding: 0 10px;
-    border-radius: var(--r-sm);
-    background: var(--bg2);
-    border: 1px solid var(--field-line);
-    color: var(--txt);
-    font: inherit;
-    justify-self: start;
-  }
-
-  select:focus {
-    border-color: var(--gold);
-    outline-offset: 0;
   }
 </style>
