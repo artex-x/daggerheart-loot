@@ -1,5 +1,6 @@
 # 2026-11-12 - API v1 is public read, frozen, with a v2 beside it for a break
 
+- Superseded in part by "Artifact and cursed are sections of Vault of Ages, not tiers" (2026-12-31): two tier values and one table part left v1.
 - Amended by "The API version rises with each addition and stands in the ETag" (2026-12-22): what the version number says inside v1.
 - Task: `ai-mcp` (owner, 2026-11-10: Q1, Q2 = A, CORS; planner, 2026-11-12).
 - Decision: `/api/v1/` is public and read-only (tier T0, no key; an `Authorization` header is ignored and never forwarded).

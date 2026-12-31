@@ -564,7 +564,7 @@
               app.markArtBroken(id);
             }}
             onopen={openRecord}
-            hide={{ kind: true, tier: false, src: !((m.gold ?? 0) > 0) }}
+            hide={{ kind: true, tier: false, section: false, src: !((m.gold ?? 0) > 0) }}
           />
           <HitNote icon="eye" label={t.notePub} text={m.note} {t} fold={narrow} />
           <HitNote icon="eyeOff" label={t.noteHid} text={m.hnote} gm {t} fold={narrow} />

@@ -118,9 +118,9 @@ export function ownRecordOf(row) {
   const rec = { id: row.key, hid: row.id, src: 'homebrew', kind: row.kind };
   if (row.tier !== null && row.tier !== undefined) rec.tier = row.tier;
   if (row.eq_t) {
-    rec.eq = { t: row.eq_t, tier: row.eq_tier };
+    rec.eq = { t: row.eq_t };
+    if (row.eq_tier !== null && row.eq_tier !== undefined) rec.eq.tier = row.eq_tier;
     if (row.line) rec.eq.line = row.line;
-    if (row.eq_tier === 'A') rec.tier = 'A';
   }
   return rec;
 }

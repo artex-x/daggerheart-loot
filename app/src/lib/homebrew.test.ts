@@ -1126,8 +1126,23 @@ describe('copyContentOf', () => {
     }
   });
 
+  it('copies an artifact and a cursed object with no tier and no mark, a weapon among them too', () => {
+    const marked = [...loot.byId.values()].filter((r) => r.voa_section);
+    expect(marked).toHaveLength(14);
+    for (const { id } of marked) {
+      const c = of(id);
+      expect(['tier' in c, 'voa_section' in c, 'tier' in (c.eq ?? {})]).toEqual([
+        false,
+        false,
+        false
+      ]);
+    }
+    expect(of('voa4_a3').eq?.dmg).toBe('d12+12');
+  });
+
   it('keeps a loot tier, copies a record with a stat block as equipment, and leaves out the table placement', () => {
-    expect(of('voa2_c1').tier).toBe('C');
+    const ring = [...loot.byId.values()].find((r) => !r.eq && r.tier === 3);
+    expect(of(ring?.id ?? '').tier).toBe(3);
     const scalpel = of('w7');
     expect(scalpel.kind).toBe('equip');
     expect(

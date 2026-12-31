@@ -49,7 +49,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Все" [pressed=false]
       button "1" [pressed=true]
       button "2" [pressed=false]
-      ... button x28 of 32 same-shape siblings elided
+      ... button x27 of 31 same-shape siblings elided
       StaticText "ИСТОЧНИК"
       button "Все" [pressed=true]
       button "и ещё 7" [expanded=false]
@@ -107,7 +107,6 @@ Vault of Ages
 Wondrous Environments
 daggerheart.com
 Альт. таблицы
-Артефакты
 Благословленный Медный КастетТёмное сердце АндалурииМагическое ·... [namelen=104 namehash=a0c88c00]
 Близко
 Боевой МолотФизическое · Сила · Вплотную · d12+3 физ · Двуручное... [namelen=87 namehash=daa0197a]
@@ -234,7 +233,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_ti
       button "All" [pressed=false]
       button "1" [pressed=true]
       button "2" [pressed=false]
-      ... button x28 of 32 same-shape siblings elided
+      ... button x27 of 31 same-shape siblings elided
       StaticText "SOURCE"
       button "All" [pressed=true]
       button "and 7 more" [expanded=false]
@@ -285,7 +284,6 @@ Alt. tables
 Arazo's Artifacts
 Arcane GauntletsMagic · Strength · Melee · d10+3 mag · Two-Hande... [namelen=65 namehash=1bd4bb31]
 Armor
-Artifacts
 BattleaxePhysical · Strength · Melee · d10+3 phy · Two-Handed
 Blessed Brass KnucklesDark Heart of AndaluriaMagic · Strength · ... [namelen=93 namehash=bef1d0b8]
 Brass KnucklesHope & FearPhysical · Strength · Melee · d8+1 phy ... [namelen=76 namehash=ffe9c5f5]

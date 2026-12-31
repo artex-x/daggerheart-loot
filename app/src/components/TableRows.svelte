@@ -26,6 +26,7 @@
   import { eqParts, nameOf } from '../lib/i18n.js';
   import { cardBadges, kindGlyph } from '../lib/label.js';
   import type { HiddenTags } from '../lib/rowTags.js';
+  import { voaMark } from '../lib/sections.js';
   import type { Term } from '../lib/search.js';
   import type { Lang, Record_ } from '../lib/types.js';
 
@@ -118,9 +119,7 @@
   /** The rank shown on a tile with no roll number - equipment's own tier, or
    *  nothing at all. Off `tileTier()` in app.js. */
   function tileTier(it: Record_): string {
-    if (it.tier === 'A' || it.tier === 'C') return it.tier;
-    if (it.eq?.tier) return `${t.tier} ${String(it.eq.tier)}`;
-    return '';
+    return it.eq?.tier ? `${t.tier} ${String(it.eq.tier)}` : '';
   }
 
   /** The tile's second line: the stat line for equipment, else the other-language name. */
@@ -129,7 +128,7 @@
       return eqParts(
         it,
         lang,
-        { tier: t.tier, thresholds: t.eqTh, armorScore: t.eqScore, artifact: t.voaArtifact1 },
+        { tier: t.tier, thresholds: t.eqTh, armorScore: t.eqScore },
         { noType: true, noTier: true }
       ).join('\u00a0· ');
     }
@@ -198,7 +197,8 @@
         {:else}
           {@const sub = tileSub(it)}
           {@const n = rollNum ? String(rollNum) : hide?.tier ? '' : tileTier(it)}
-          {@const kind = cardBadges(it, lang, t)[0]}
+          {@const kind = hide?.kind ? undefined : cardBadges(it, lang, t)[0]}
+          {@const mark = hide?.section ? '' : voaMark(it, t)}
           <div
             class="tilewrap"
             class:ticks
@@ -225,8 +225,8 @@
             <!-- prettier-ignore -->
             <button type="button" class="tile" aria-current={current === it.id ? 'true' : undefined} onclick={(e) => { onopen(it, e); }}
               ><div class="tile-img"
-                >{#if n}<span class="tile-n">{n}</span>{/if}{#if kind && !hide?.kind}<span class="tile-k"
-                    ><Badge cls={kind.cls}>{kind.text}</Badge></span
+                >{#if n}<span class="tile-n">{n}</span>{/if}{#if kind || mark}<span class="tile-k"
+                    >{#if kind}<Badge cls={kind.cls}>{kind.text}</Badge>{/if}{#if mark}<Badge cls="tier">{mark}</Badge>{/if}</span
                   >{/if}<ArtWell glyph={kindGlyph(it.kind, it.eq?.t)}
                   >{#if it.img && !artBroken(it.id)}<img
                     src={artSrc(it.img)}
@@ -437,12 +437,17 @@
   }
 
   /* The kind on a table of more than one kind: a labeled badge, not a dot. It keeps the
-     full term on one line where it fits; a longer label wraps inside its one pill. */
+     full term on one line where it fits; a longer label wraps inside its one pill. The mark
+     of an artifact or a cursed object follows it, on its own line where they do not fit. */
   .tile-k {
     position: absolute;
     right: 7px;
     top: 7px;
     z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
     max-width: calc(100% - 14px);
     text-align: right;
   }

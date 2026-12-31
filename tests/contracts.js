@@ -1138,8 +1138,6 @@ const FIX = path.join(__dirname, '..', 'docs', 'fixtures');
     'any',
     ...hd.trait.enum,
     ...hd.range.enum,
-    'A',
-    'C',
     '+1',
     '+99'
   ].forEach((v) =>

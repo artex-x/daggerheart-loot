@@ -12,6 +12,8 @@ import {
   encodeFilter,
   groupsFor,
   LIST_GROUPS,
+  RETIRED_RANKS,
+  retiredFor,
   type FilterState
 } from './filters.js';
 import { pathOf } from './address.js';
@@ -172,7 +174,7 @@ export function parseHash(hash: string): Route {
     return {
       kind: 'share',
       token: share[1] ?? '',
-      filter: decodeFilter(share[2] ?? '', LIST_GROUPS)
+      filter: decodeFilter(share[2] ?? '', LIST_GROUPS, RETIRED_RANKS)
     };
   }
   /* A stray character a chat client leaves after the id is dropped; the address is not
@@ -225,7 +227,9 @@ export function parseHash(hash: string): Route {
           kind: 'tables',
           table,
           anchor: '',
-          filter: decodeFilter(tail, table ? groupsFor(table) : [])
+          filter: table
+            ? decodeFilter(tail, groupsFor(table), retiredFor(table))
+            : decodeFilter(tail, [])
         }
       : { kind: 'tables', table, anchor: tail, filter: {} };
   }

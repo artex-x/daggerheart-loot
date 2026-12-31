@@ -194,7 +194,7 @@ describe('the schema and the validator (the drift guard)', () => {
     expect(def('section').required).toEqual(['key']);
     expect(def('card').required).toEqual(['key', 'kind']);
     expect(def('item').required).toEqual(['key', 'kind']);
-    expect(def('eq').required).toEqual(['t', 'tier']);
+    expect(def('eq').required).toEqual(['t']);
     expect(def('stats').required).toEqual(['tr', 'rg', 'dmg', 'dt']);
   });
 
@@ -254,10 +254,10 @@ describe('the schema and the validator (the drift guard)', () => {
     expect(def('relationId').pattern).toBe(ID_PATTERN.source);
     expect(def('damage').pattern).toBe('^d(4|6|8|10|12|20)(\\+[1-9][0-9]?)?$');
     expect(p(def('item'), 'kind').enum).toEqual(['item', 'consumable', 'equip']);
-    expect(p(def('item'), 'tier').enum).toEqual([1, 2, 3, 4, 'A', 'C']);
+    expect(p(def('item'), 'tier').enum).toEqual([1, 2, 3, 4]);
     expect(p(def('card'), 'kind').enum).toEqual(['set', 'ref']);
     expect(p(def('eq'), 't').enum).toEqual(['weapon', 'secondary', 'armor']);
-    expect(p(def('eq'), 'tier').enum).toEqual([1, 2, 3, 4, 'A']);
+    expect(p(def('eq'), 'tier').enum).toEqual([1, 2, 3, 4]);
     expect(p(def('eq'), 'cls').enum).toEqual(['phy', 'mag']);
     expect(p(def('eq'), 'bu').enum).toEqual([1, 2, 'any']);
     expect(def('trait').enum).toEqual([

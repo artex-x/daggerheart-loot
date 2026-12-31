@@ -44,7 +44,14 @@ import {
 import { FAMILY_ORDER, familyName } from './families.js';
 import { FRAME_ORDER, frameName } from './frames.js';
 import { REALM_ORDER, realmName } from './realms.js';
-import { TABLE_IDS, type Lang, type Record_, type Section, type TableId } from './types.js';
+import {
+  TABLE_IDS,
+  type Equip,
+  type Lang,
+  type Record_,
+  type Section,
+  type TableId
+} from './types.js';
 import { readLoot } from '../test/loot.js';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
@@ -58,8 +65,8 @@ const FIXTURE = JSON.parse(
 /* The words the stat line needs that are not in the vocabulary maps.
    They live in the interface dictionary, so the caller supplies them. */
 const LABELS: Record<Lang, StatLabels> = {
-  ru: { tier: 'Ранг', thresholds: 'Пороги', armorScore: 'Броня', artifact: 'Артефакт' },
-  en: { tier: 'Tier', thresholds: 'Thresholds', armorScore: 'Armor', artifact: 'Artifact' }
+  ru: { tier: 'Ранг', thresholds: 'Пороги', armorScore: 'Броня' },
+  en: { tier: 'Tier', thresholds: 'Thresholds', armorScore: 'Armor' }
 };
 
 describe('the stat line matches the app it came from', () => {
@@ -100,12 +107,11 @@ describe('the pieces of the line', () => {
     );
   });
 
-  it('always carry a tier, because every piece has one from a book', () => {
-    /* An artifact's section is its tier word (Oath of Balance, voa4_a3). */
-    for (const eq of index.allEquip) {
-      const want = eq.eq?.tier === 'A' ? 'Артефакт' : 'Ранг';
-      expect(eqParts(eq, 'ru', LABELS.ru).some((p) => p.startsWith(want))).toBe(true);
-    }
+  it('carry a tier on every piece but the one weapon its book prints with none', () => {
+    const bare = index.allEquip.filter(
+      (eq) => !eqParts(eq, 'ru', LABELS.ru).some((p) => p.startsWith('Ранг'))
+    );
+    expect(bare.map((x) => x.id)).toEqual(['voa4_a3']);
   });
 
   it('print the class of a magic weapon whose damage can be physical', () => {
@@ -157,7 +163,8 @@ describe('the stat block of a full card', () => {
         const got = statPairs(record, lang, dict(lang)).map((p) =>
           record.eq?.t === 'armor' ? `${p.label} ${p.value}` : p.value
         );
-        expect([...got].sort()).toEqual([...(FIXTURE[id]?.[lang] ?? [])].slice(1).sort());
+        const line = [...(FIXTURE[id]?.[lang] ?? [])];
+        expect([...got].sort()).toEqual(line.slice(record.eq?.tier ? 1 : 0).sort());
       });
     }
   }
@@ -192,10 +199,8 @@ describe('the chip of a full loot card', () => {
     expect(cardStats(loot(3), LABELS.en)).toEqual(['Tier 3']);
   });
 
-  it('is absent for loot with a lettered tier or no tier', () => {
-    for (const tier of ['A', 'C', undefined] as const) {
-      expect(cardStats(loot(tier), LABELS.ru)).toEqual([]);
-    }
+  it('is absent for loot with no tier', () => {
+    expect(cardStats(loot(), LABELS.ru)).toEqual([]);
   });
 });
 
@@ -427,14 +432,22 @@ describe('a stat block with gaps in it', () => {
     expect(parts.join(' ')).toContain(`${LABELS.ru.armorScore} 0`);
   });
 
-  it('names an artifact weapon in place of its tier, in both languages', () => {
-    const weapon = gear({ t: 'weapon', tier: 'A', cls: 'phy', tr: 'strength', dmg: 'd10+6' });
-    const ru = eqLine(weapon, 'ru', LABELS.ru);
-    const en = eqLine(weapon, 'en', LABELS.en);
-    expect(ru).toContain(' · Артефакт · ');
-    expect(en).toContain(' · Artifact · ');
-    expect(ru).not.toContain('Ранг');
-    expect(en).not.toContain('Tier');
+  it('leaves the tier out where there is none, absent in the data or null in the API', () => {
+    for (const none of [{}, { tier: null }]) {
+      const weapon = gear({
+        t: 'weapon',
+        cls: 'phy',
+        tr: 'strength',
+        dmg: 'd10+6',
+        ...none
+      } as Equip);
+      expect(eqLine(weapon, 'ru', LABELS.ru)).toBe(
+        'Основное оружие · Физическое · Сила · d10+6'
+      );
+      expect(eqLine(weapon, 'en', LABELS.en)).toBe(
+        'Primary weapon · Physical · Strength · d10+6'
+      );
+    }
   });
 
   it('drops the damage entirely when there is none', () => {
@@ -713,8 +726,7 @@ describe('the preview card quotes the app', () => {
       const labels: StatLabels = {
         tier: t.tier,
         thresholds: t.eqTh,
-        armorScore: t.eqScore,
-        artifact: t.voaArtifact1
+        armorScore: t.eqScore
       };
       const book = { key: 'hb_aaaaaaaaaaaaaaaa', en: 'Alder Workshop', ru: 'Мастерская Ольхи' };
       const section = { key: 'hb_bbbbbbbbbbbbbbbb', en: 'Blades', ru: 'Клинки' };
@@ -752,13 +764,12 @@ describe('the preview card quotes the app', () => {
           id: 'hb_eeeeeeeeeeeeeeee',
           src: 'homebrew',
           kind: 'equip',
-          tier: 'A',
           en: 'C',
           ru: 'В',
           ende: '',
           rud: '',
           book,
-          eq: { t: 'armor', tier: 'A', th: [9, 20], as: 5 }
+          eq: { t: 'armor', th: [9, 20], as: 5 }
         }
       ] as unknown as Record_[];
       for (const it of records) {

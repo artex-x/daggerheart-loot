@@ -886,7 +886,7 @@ export function fakeCloud(seed: Seed, as?: string, options: FakeCloudOptions = {
         if (c.eq) {
           o['eq'] = {
             t: c.eq.t,
-            tier: c.eq.tier,
+            ...(c.eq.tier === undefined ? {} : { tier: c.eq.tier }),
             ...(c.eq.line === undefined ? {} : { line: c.eq.line })
           };
         }

@@ -168,7 +168,7 @@ daggerheart.com
 № 94Сумеречное КрылоОсновное оружиеУникальноеThe Dragon's VaultР... [namelen=258 namehash=a6f2e8a9]
 № 95Стихийный Длинный ЛукОсновное оружиеУникальноеThe Dragon's V... [namelen=507 namehash=9cfee318]
 № 9Доспех ВладычестваБроняУникальноеMighty TreasuresРанг 2 · Пор... [namelen=607 namehash=5fc23a37]
-№ 9Клятва РавновесияОсновное оружиеУникальноеАртефактVault of Ag... [namelen=905 namehash=ff3fcd97]
+№ 9Клятва РавновесияОсновное оружиеУникальноеАртефактVault of Ag... [namelen=894 namehash=50b5eb85]
 
 ## en :: tree
 RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
@@ -318,7 +318,7 @@ No. 89Crystal Spirit SwordPrimary weaponUniqueThe Dragon's Vault... [namelen=261
 No. 94Dusk WingPrimary weaponUniqueThe Dragon's VaultTier 2 · Ph... [namelen=240 namehash=49bdeb61]
 No. 95Elemental LongbowPrimary weaponUniqueThe Dragon's VaultTie... [namelen=433 namehash=433e49ab]
 No. 9Dominion ArmorArmorUniqueMighty TreasuresTier 2 · Threshold... [namelen=546 namehash=9e7958ef]
-No. 9Oath of BalancePrimary weaponUniqueArtifactVault of AgesArt... [namelen=777 namehash=217ebe3d]
+No. 9Oath of BalancePrimary weaponUniqueArtifactVault of AgesMag... [namelen=766 namehash=2d158922]
 Privacy
 RU
 Rime ScepterPrimary weaponUniqueHope & FearTier 3 · Magic · Know... [namelen=216 namehash=295ea8d4]

@@ -66,7 +66,7 @@ const LIMIT_MAX = 50;
 const RECORD_IDS_MAX = 10;
 const FILTER_MAX = 512;
 const KINDS = ['item', 'consumable', 'weapon', 'secondary', 'armor'];
-const TIERS = ['1', '2', '3', '4', 'A', 'C'];
+const TIERS = ['1', '2', '3', '4'];
 
 export const SECURITY = {
   'X-Content-Type-Options': 'nosniff',

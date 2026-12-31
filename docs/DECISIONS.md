@@ -14,6 +14,7 @@ deleted.
 
 ## Index
 
+- 2026-12-31 - [Artifact and cursed are sections of Vault of Ages, not tiers](decisions/2026-12-31-artifact-and-cursed-are-sections-of-vault-of-ages-not-tiers.md)
 - 2026-12-30 - [A die is a visible action, and a row shown on arrival is not a roll](decisions/2026-12-30-a-die-is-a-visible-action-and-a-row-is-not-a-roll.md)
 - 2026-12-30 - [A new question redraws a long table in steps too](decisions/2026-12-30-a-new-question-redraws-a-long-table-in-steps.md)
 - 2026-12-30 - [A shared list leads with the request to its owner](decisions/2026-12-30-a-shared-list-leads-with-the-request-to-its-owner.md)
@@ -50,7 +51,7 @@ deleted.
 - 2026-12-16 - [A session end holds the unsent edits for the same user](decisions/2026-12-16-a-session-end-holds-the-unsent-edits-for-the-same-user.md)
 - 2026-12-10 - [Mighty Treasures is one flat list with no volume sections](decisions/2026-12-10-mighty-treasures-is-one-flat-list-with-no-volume-sections.md)
 - 2026-12-09 - [A card's printed rarity is a hidden field that only the tier rule reads](decisions/2026-12-09-a-cards-printed-rarity-is-a-hidden-field-that-only-the-tier-rule-reads.md)
-- 2026-12-09 - [A whole-catalog record with no tier fits every tier from 1 to 4](decisions/2026-12-09-a-whole-catalog-record-with-no-tier-fits-every-tier-from-1-to-4.md)
+- 2026-12-09 - [A whole-catalog record with no tier fits every tier from 1 to 4](decisions/2026-12-09-a-whole-catalog-record-with-no-tier-fits-every-tier-from-1-to-4.md) - superseded in part
 - 2026-12-09 - [Mighty Treasures is source mt, one pool of 28 by volume](decisions/2026-12-09-mighty-treasures-is-source-mt-one-pool-of-28-by-volume.md) - superseded in part
 - 2026-12-09 - [Own items join an MCP draw through an account tool](decisions/2026-12-09-own-items-join-an-mcp-draw-through-an-account-tool.md)
 - 2026-12-09 - [The configured bundle ceiling rises to 370 kB](decisions/2026-12-09-the-configured-bundle-ceiling-rises-to-370-kb.md)
@@ -77,7 +78,7 @@ deleted.
 - 2026-11-12 - [ai-mcp lands on main in two squashes](decisions/2026-11-12-ai-mcp-lands-on-main-in-two-squashes.md)
 - 2026-11-12 - [API record links carry the card version of the app's links](decisions/2026-11-12-api-record-links-carry-the-card-version-of-the-app-s-links.md)
 - 2026-11-12 - [API search scans build-time folded names, and file checks start at 32 KB](decisions/2026-11-12-api-search-scans-build-time-folded-names-and-file-checks-start-at-32-kb.md)
-- 2026-11-12 - [API v1 is public read, frozen, with a v2 beside it for a break](decisions/2026-11-12-api-v1-is-public-read-frozen-with-a.md)
+- 2026-11-12 - [API v1 is public read, frozen, with a v2 beside it for a break](decisions/2026-11-12-api-v1-is-public-read-frozen-with-a.md) - superseded in part
 - 2026-11-12 - [README screenshots use a showcase seed user and are captured by hand](decisions/2026-11-12-readme-screens-use-a-showcase-seed-user.md)
 - 2026-11-12 - [The account API runs the app's own calls under fixed caps and one migration](decisions/2026-11-12-the-account-api-runs-the-app-s-own.md)
 - 2026-11-12 - [The app keeps its logic; the API runs the same pure modules](decisions/2026-11-12-the-app-keeps-its-logic-the-api-runs.md)
@@ -154,7 +155,7 @@ deleted.
 - 2026-10-22 - [The unconfigured bundle ceiling rises to 270 kB](decisions/2026-10-22-the-unconfigured-bundle-ceiling-rises-to-270-kb.md)
 - 2026-10-21 - [A script write to the test project is judged per file, like a push](decisions/2026-10-21-a-script-write-to-the-test-project-is-judged-per-file.md)
 - 2026-10-21 - [A task branch pushes every batch; a green CI run of the same tree gates main](decisions/2026-10-21-a-task-branch-pushes-every-batch-a-green-ci-run-gates-main.md)
-- 2026-10-21 - [A value list of a frozen file schema widens in place](decisions/2026-10-21-a-value-list-of-a-frozen-file-schema-widens-in-place.md)
+- 2026-10-21 - [A value list of a frozen file schema widens in place](decisions/2026-10-21-a-value-list-of-a-frozen-file-schema-widens-in-place.md) - superseded in part
 - 2026-10-21 - [A weapon may take the trait any, in the catalog and in homebrew](decisions/2026-10-21-a-weapon-may-take-the-trait-any-in-the-catalog-and-in-homebrew.md)
 - 2026-10-21 - [A worktree gets the test env file at creation; db:push uses the pooler](decisions/2026-10-21-a-worktree-gets-the-test-env-file-and-db-push-uses-the-pooler.md)
 - 2026-10-21 - [Each Save to my items press makes a new copy, also of a catalog record](decisions/2026-10-21-each-save-to-my-items-press-makes-a-new-copy.md) - superseded in part
@@ -216,7 +217,7 @@ deleted.
 - 2026-10-02 - [Homebrew import and the bulk move are each one all-or-nothing call](decisions/2026-10-02-homebrew-import-and-the-bulk-move-are-one-call-each.md)
 - 2026-10-02 - [The account re-read fetches only the lists whose revision moved](decisions/2026-10-02-the-account-re-read-fetches-only-lists-whose-revision-moved.md)
 - 2026-10-02 - [The bundle ceilings rise to 300 kB configured and 250 unconfigured](decisions/2026-10-02-the-bundle-ceilings-rise-to-300-kb-configured.md)
-- 2026-10-02 - [The homebrew editor offers no tier and tiers 1-4; a stored A or C tier stays](decisions/2026-10-02-the-homebrew-editor-offers-no-tier-and-tiers.md)
+- 2026-10-02 - [The homebrew editor offers no tier and tiers 1-4; a stored A or C tier stays](decisions/2026-10-02-the-homebrew-editor-offers-no-tier-and-tiers.md) - superseded in part
 - 2026-10-02 - [The signed-in pages follow one set of consistency rules](decisions/2026-10-02-the-signed-in-pages-follow-one-set-of.md)
 - 2026-10-01 - [A frozen copy holds up to 131072 bytes; a card text holds 1500 code points](decisions/2026-10-01-a-frozen-copy-holds-up-to-131072-bytes.md) - superseded in part
 - 2026-10-01 - [A plan review's fix-then-continue is applied once, with no second look](decisions/2026-10-01-a-plan-reviews-fix-then-continue-is-applied-once.md)
@@ -351,7 +352,7 @@ deleted.
 - 2026-09-23 - [A selection on a list page carries a taken count per entry, in memory, defaulting to the whole stock](decisions/2026-09-23-a-selection-on-a-list-page-carries-a.md)
 - 2026-09-23 - [A site page links back to the screen the reader came from](decisions/2026-09-23-a-site-page-links-back-to-the-screen.md) - superseded in part
 - 2026-09-23 - [A take line inside the ticked row; the summary names entries and pieces; the shared print and copied prices carry the count](decisions/2026-09-23-a-take-line-inside-the-ticked-row-the.md)
-- 2026-09-23 - [Artifact equipment: `eq.tier: 'A'`, printed as a loot artifact card](decisions/2026-09-23-artifact-equipment-eq-tier-a-printed-as-a.md)
+- 2026-09-23 - [Artifact equipment: `eq.tier: 'A'`, printed as a loot artifact card](decisions/2026-09-23-artifact-equipment-eq-tier-a-printed-as-a.md) - superseded in part
 - 2026-09-23 - [Many lists: a name filter on the index, a pinned search and create control in the menu](decisions/2026-09-23-many-lists-a-name-filter-on-the-index.md)
 - 2026-09-23 - [Many lists: the index shows 24 cards at a time; a record's own lists lead its menu](decisions/2026-09-23-many-lists-the-index-shows-24-cards-at.md)
 - 2026-09-23 - [Navigations take the navigation preload response](decisions/2026-09-23-navigations-take-the-navigation-preload-response.md) - superseded

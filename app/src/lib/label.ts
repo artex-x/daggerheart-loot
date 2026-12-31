@@ -24,6 +24,7 @@ import type { FrameId } from './frames.js';
 import { isHomebrewKey, isHomebrewRecord } from './homebrew.js';
 import { realmName } from './realms.js';
 import { sectionLeaf } from './sectionProps.js';
+import { voaMark } from './sections.js';
 import { EQ_TYPE, descOf, eqRowParts, eqWord, nameOf } from './i18n.js';
 import { markupText } from './markup.js';
 import { SUB_LABEL, groupOf } from './tables.js';
@@ -76,9 +77,9 @@ export interface Badge {
  * Equipment names the kind of gear rather than "item", because on a card that
  * is what you have. "Уникальное" marks a piece the book prints at one tier -
  * not a gap in the data, but a thing you cannot take one tier higher, and the
- * word is the one the "Линия" filter uses. The tier badge appears only for
- * artifacts and cursed objects: those are categories that exist nowhere else,
- * while a numeric tier is already in the stat row or in the table heading.
+ * word is the one the "Линия" filter uses. The `tier` badge is the mark of the
+ * artifacts and cursed objects of Vault of Ages: those are sections that exist nowhere
+ * else, while a tier is already in the stat row or in the table heading.
  */
 export function cardBadges(it: Record_, lang: Lang, t: Dict): Badge[] {
   const out: Badge[] = [];
@@ -92,8 +93,8 @@ export function cardBadges(it: Record_, lang: Lang, t: Dict): Badge[] {
     out.push({ cls: badgeKind(it), text: it.kind === 'consumable' ? t.cons : t.item });
   }
 
-  if (it.tier === 'A') out.push({ cls: 'tier', text: t.voaArtifact1 });
-  else if (it.tier === 'C') out.push({ cls: 'tier', text: t.voaCursed1 });
+  const mark = voaMark(it, t);
+  if (mark) out.push({ cls: 'tier', text: mark });
 
   return out;
 }
@@ -255,8 +256,8 @@ export function tableOf(it: Record_): TableId | null {
  * sub-table, and - for the tables sectioned by a value the record itself
  * carries, `other_frames` by `frame`, `community` by `community` and the tables
  * of `SECTION_PROP` (`mwt` by `realm`, `ph` by `vol`, `ff` by `family`) - the
- * record's own section leaf. No other table is sectioned by a record property,
- * so no other table appends one.
+ * record's own section leaf. Vault of Ages names its artifacts and cursed objects
+ * the same way; its other sections are tiers, which the page says itself.
  *
  * The group and sub names are the same ones the table page's own chips read,
  * off `tables.ts`'s `groupOf`/`SUB_LABEL` - not a second copy of the taxonomy.
@@ -281,7 +282,8 @@ export function whereFrom(it: Record_, lang: Lang): string {
   const subKey = SUB_LABEL[table];
   const base = subKey ? `${head} · ${t[subKey]}` : head;
 
-  const leaf = it.frame || it.community ? srcLabel(it, lang) : sectionLeaf(it, lang);
+  const leaf =
+    it.frame || it.community ? srcLabel(it, lang) : voaMark(it, t) || sectionLeaf(it, lang);
   return leaf ? `${base} · ${leaf}` : base;
 }
 
@@ -349,8 +351,7 @@ export function rowLine(it: Record_, lang: Lang, t: Dict): string {
   const stats = eqRowParts(it, lang, {
     tier: t.tier,
     thresholds: t.eqTh,
-    armorScore: t.eqScore,
-    artifact: t.voaArtifact1
+    armorScore: t.eqScore
   }).join(' · ');
   if (stats) return stats;
   const text = markupText(descOf(it, lang) || '');

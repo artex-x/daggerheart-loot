@@ -38,9 +38,9 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     ... StaticText x5 of 9 same-shape siblings elided
     button "Все" [pressed=true]
     button "1" [pressed=false]
-    ... button x3 of 7 same-shape siblings elided
-    button "Артефакты" [pressed=false]
-    button "Проклятые предметы" [pressed=false]
+    button "2" [pressed=false]
+    button "3" [pressed=false]
+    button "4" [pressed=false]
     button "Источник все 17 книг, без сеттингов" [expanded=false]
     switch "Свои предметы (4)" [checked=true]
     heading "Бросок: 1 предмет" [level=2]
@@ -74,7 +74,6 @@ RU
 daggerheart.com
 Аккаунт: gm1@example.test
 Альтернативные таблицы
-Артефакты
 Бросить
 Бросок
 В список: Мантия Презрения
@@ -95,7 +94,6 @@ daggerheart.com
 Перебросить: Мантия Презрения
 По типам
 Поиск
-Проклятые предметы
 Сколько предметов
 Сколько предметов: На единицу больше
 Сколько предметов: На единицу меньше
@@ -140,9 +138,9 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog?a
     ... StaticText x5 of 9 same-shape siblings elided
     button "All" [pressed=true]
     button "1" [pressed=false]
-    ... button x3 of 7 same-shape siblings elided
-    button "Artifacts" [pressed=false]
-    button "Cursed objects" [pressed=false]
+    button "2" [pressed=false]
+    button "3" [pressed=false]
+    button "4" [pressed=false]
     button "Source all 17 books, no frames" [expanded=false]
     switch "Own items (4)" [checked=true]
     heading "Roll: 1 item" [level=2]
@@ -177,9 +175,7 @@ Add to list: Scorn Mantle
 All
 Alternate tables
 Any
-Artifacts
 By type
-Cursed objects
 EN
 Homebrew
 How many items

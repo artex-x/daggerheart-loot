@@ -12,6 +12,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.svelte';
 import '../test/pages.js';
 import RowMain from './RowMain.svelte';
+import TableRows from './TableRows.svelte';
 import SelBar from './SelBar.svelte';
 import TablesPage from './TablesPage.svelte';
 import {
@@ -86,9 +87,9 @@ const LOOT: Loot = {
           dt: 'phy'
         }
       }),
-      /* No roll, no stat block: only a tier of its own, the way a Vault of
-         Ages artifact would carry one on a table this slice does not draw. */
-      row({ id: 'ci5', ru: 'Осколок Легенды', tier: 'A' }),
+      /* No roll, no stat block: only a mark, the way an artifact of Vault of Ages
+         carries one on a table that heads no such section. */
+      row({ id: 'ci5', ru: 'Осколок Легенды', voa_section: 'artifact' }),
       /* Nothing at all to badge a tile with, and no description either. */
       row({ id: 'ci6', kind: 'consumable', ru: 'Пыль', ende: '', rud: '' })
     ],
@@ -99,7 +100,7 @@ const LOOT: Loot = {
     ],
     voa: [
       row({ id: 'v1', src: 'voa', tier: 1, ru: 'Реликвия Первого Ранга' }),
-      row({ id: 'v2', src: 'voa', tier: 'A', ru: 'Артефакт Утра' })
+      row({ id: 'v2', src: 'voa', voa_section: 'artifact', ru: 'Артефакт Утра' })
     ],
     community: [
       row({
@@ -414,11 +415,37 @@ describe('the view switch', () => {
     );
   });
 
-  it("carries a tile's own tier where there is no roll and no stat block", async () => {
-    render(App, { env: at() });
+  it('carries the mark of an artifact on its tile, and not where the heading names its section', async () => {
+    const { container } = render(App, { env: at() });
     await userEvent.click(screen.getByRole('button', { name: 'Сетка' }));
     const tile = screen.getByText('Осколок Легенды').closest('.tilewrap');
-    expect(tile?.querySelector('.tile-n')).toHaveTextContent('A');
+    expect(tile?.querySelector('.tile-n')).toBeNull();
+    /* One kind of table: no kind badge, the mark alone. */
+    expect(
+      [...(tile?.querySelectorAll('.tile-k .badge') ?? [])].map((b) => b.textContent)
+    ).toEqual(['Артефакт']);
+    await expectNoA11yViolations(container);
+    cleanup();
+    render(App, { env: at({ router: memoryRouter('#/tables/voa') }) });
+    await userEvent.click(screen.getByRole('button', { name: 'Сетка' }));
+    const under = screen.getByText('Артефакт Утра').closest('.tilewrap');
+    expect(under?.querySelector('.badge.tier')).toBeNull();
+  });
+
+  it('draws the kind and then the mark on a tile of a page that says neither', () => {
+    const { container } = render(TableRows, {
+      entries: [{ it: row({ id: 'v9', src: 'voa', voa_section: 'cursed' }) }],
+      view: 'grid',
+      lang: 'ru',
+      selected: () => false,
+      artBroken: () => false,
+      ontoggle: () => {},
+      onartfail: () => {},
+      onopen: () => {}
+    });
+    expect([...container.querySelectorAll('.tile-k .badge')].map((b) => b.textContent)).toEqual(
+      ['Предмет', 'Проклятый предмет']
+    );
   });
 
   it("carries equipment's own tier where there is no roll but there is a stat block", async () => {
@@ -1072,24 +1099,28 @@ describe('the equipment tables', () => {
     expect(document.getElementById('sec-t3')).not.toBeNull();
     expect(document.getElementById('sec-t4')).not.toBeNull();
     expect(document.querySelectorAll('.tsec-head .lbl')[0]).toHaveTextContent('Ранг 1');
-    expect(document.getElementById('sec-tA')).toBeNull();
+    expect(document.getElementById('sec-tnone')).toBeNull();
   });
 
-  it('draws an Artifacts section after tier 4 when an artifact weapon exists', async () => {
+  it('draws «Без ранга» after tier 4 for the weapons with no tier, in the order of the data', async () => {
+    const bare = (id: string, ru: string, over: Partial<Record_> = {}): Record_ =>
+      row({
+        id,
+        src: 'voa',
+        kind: 'equip',
+        ru,
+        eq: { t: 'weapon', cls: 'phy', tr: 'strength', rg: 'melee', bu: 2 },
+        ...over
+      });
     const withArtifact: Loot = {
       ...LOOT,
       items: {
         ...LOOT.items,
         voa: [
           ...(LOOT.items['voa'] ?? []),
-          row({
-            id: 'v3',
-            src: 'voa',
-            kind: 'equip',
-            tier: 'A',
-            ru: 'Клятва Равновесия',
-            eq: { t: 'weapon', tier: 'A', cls: 'phy', tr: 'strength', rg: 'melee', bu: 2 }
-          })
+          bare('v3', 'Клятва Равновесия', { voa_section: 'artifact' }),
+          bare('v4', 'Второй клинок'),
+          bare('v5', 'Третий клинок')
         ]
       }
     };
@@ -1099,12 +1130,18 @@ describe('the equipment tables', () => {
     const labels = [...document.querySelectorAll('.tsec-head .lbl')].map(
       (el) => el.textContent
     );
-    expect(labels).toEqual(['Ранг 1', 'Ранг 2', 'Ранг 3', 'Ранг 4', 'Артефакты']);
-    const section = document.getElementById('sec-tA');
-    expect(section).not.toBeNull();
-    expect(
-      within(section?.closest('.tsection') as HTMLElement).getByText('Клятва Равновесия')
-    ).toBeInTheDocument();
+    expect(labels).toEqual(['Ранг 1', 'Ранг 2', 'Ранг 3', 'Ранг 4', 'Без ранга']);
+    const section = document.getElementById('sec-tnone')?.closest('.tsection');
+    const names = [...(section?.querySelectorAll('.rname') ?? [])].map((e) => e.textContent);
+    expect(names).toEqual(['Клятва Равновесия', 'Второй клинок', 'Третий клинок']);
+    const oath = within(section as HTMLElement)
+      .getByText('Клятва Равновесия')
+      .closest('.row');
+    expect(oath?.querySelector('.badge.tier')).toHaveTextContent('Артефакт');
+    expect(oath?.querySelector('.rstats')?.textContent).not.toMatch(/Ранг|Артефакт|undefined/);
+    /* The filter offers the four tiers and no chip for the section. */
+    expect(container.querySelector('[data-fval="tier:4"]')).not.toBeNull();
+    expect(container.querySelector('[data-fval="tier:none"]')).toBeNull();
     await expectNoA11yViolations(container);
   });
 
@@ -1180,10 +1217,10 @@ describe('the equipment tables', () => {
     ]
   };
 
-  it('reads a tier no secondary weapon has as before: no chip, no row, «Сбросить фильтры»', async () => {
+  it('reads a tier the grammar does not hold: no chip, no row, «Сбросить фильтры»', async () => {
     const { container } = render(App, {
       env: fakeEnv({
-        router: memoryRouter('#/tables/eq_secondary/f_tier-A'),
+        router: memoryRouter('#/tables/eq_secondary/f_tier-9'),
         data: fakeData(twoSecondaries)
       })
     });
@@ -1191,6 +1228,17 @@ describe('the equipment tables', () => {
     expect(container.querySelector('[data-row]')).toBeNull();
     expect(screen.getByText('Ничего не найдено', { exact: false })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Сбросить фильтры' })).toBeInTheDocument();
+    await expectNoA11yViolations(container);
+  });
+
+  it('opens an old f_tier-A address whole, with no chip pressed and the address kept', async () => {
+    const router = memoryRouter('#/tables/eq_secondary/f_tier-A');
+    const { container } = render(App, {
+      env: fakeEnv({ router, data: fakeData(twoSecondaries) })
+    });
+    expect(container.querySelector('[data-fval][aria-pressed="true"]')).toBeNull();
+    expect(container.querySelectorAll('[data-row]')).toHaveLength(2);
+    expect(router.hash()).toBe('#/tables/eq_secondary/f_tier-A');
     await expectNoA11yViolations(container);
   });
 

@@ -36,7 +36,7 @@ export interface ApiDamage {
 
 export interface ApiStats {
   type: string;
-  tier: number | string;
+  tier: number | null;
   class: string | null;
   trait: string | null;
   range: string | null;
@@ -79,7 +79,7 @@ export interface ApiRecord {
   path: Pair;
   table: string | null;
   roll: number | null;
-  tier: number | string | null;
+  tier: number | null;
   rarity: string | null;
   price_guess: ApiPriceGuess | null;
   stats: ApiStats | null;
@@ -143,8 +143,7 @@ const labelsOf = (lang: Lang) => {
   return {
     tier: t.tier,
     thresholds: t.eqTh,
-    armorScore: t.eqScore,
-    artifact: t.voaArtifact1
+    armorScore: t.eqScore
   };
 };
 
@@ -164,7 +163,7 @@ function statsOf(it: Record_): ApiStats | null {
   if (!e) return null;
   return {
     type: e.t,
-    tier: e.tier,
+    tier: e.tier ?? null,
     class: e.cls ?? null,
     trait: e.tr ?? null,
     range: e.rg ?? null,
@@ -277,7 +276,7 @@ export function apiRecord(
     path: pair((lang) => whereFrom(it, lang)),
     table: tableOf(it),
     roll: it.roll ?? null,
-    tier: e ? e.tier : (it.tier ?? null),
+    tier: (e ? e.tier : it.tier) ?? null,
     rarity: index.rarityOf(it.id) ?? null,
     price_guess: priceGuessOf(index, it),
     stats: statsOf(it),

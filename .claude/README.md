@@ -3441,6 +3441,22 @@ A CHECK runs on every UPDATE: after the narrowing, such an item refuses
 every save, the delete of its source fails (`on delete set null` updates the
 item), and a backup restore into the narrowed database refuses those rows.
 
+To undo `20261231120000_homebrew_no_letter_tier`, revert the app alone: the
+previous frontend writes the tiers 1-4, which the check takes. It reads an
+own piece with no tier as «Ранг undefined», its editor asks for a tier, and
+its pages drop another account's one; the rows stay. The tiers `A` and `C`
+that the migration cleared do not come back. Restore the old check too only
+as a second push, a new migration whose body is the reversal file, and push it
+only after this read gives 0:
+
+```sql
+select count(*) from public.homebrew_items
+where content ? 'eq' and not (content -> 'eq') ? 'tier';
+```
+
+A backup from before 2026-12-30 may hold rows with the tier `A` or `C`: the
+check refuses them, so clear those keys in the dump before `restore:prod`.
+
 To undo `20261028120000_drop_legacy_move`, the app alone cannot be
 reverted: every frontend before R10 selects `legacy_fingerprint`, so every
 account list read fails. Add a new migration whose body is the reversal

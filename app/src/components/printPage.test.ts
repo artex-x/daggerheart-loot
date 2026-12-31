@@ -17,6 +17,7 @@ import '../test/pages.js';
 import PrintCard from './PrintCard.svelte';
 import type { Loot } from '../lib/data.js';
 import { dict } from '../lib/dict.js';
+import { recordOf } from '../lib/homebrew.js';
 import { ICONS } from '../lib/icons.js';
 import type { PrintSetEntry } from '../lib/printSet.js';
 import type { Record_ } from '../lib/types.js';
@@ -78,24 +79,22 @@ const LOOT: Loot = {
       row({
         id: 'af1',
         src: 'voa',
-        tier: 'A',
+        voa_section: 'artifact',
         en: 'Artifact',
         ru: 'Артефакт',
         rud: '*Стоимость Призыва:* 2\nЭта колода даёт защиту.\n- Первый пункт\n- Второй пункт',
         ende: 'Recall Cost: 2\nThis deck grants protection.\n- First entry\n- Second entry'
       }),
-      /* An artifact that carries a stat block: printed in the book's
-         Artifacts section, so `eq.tier` is 'A', not a rank. */
+      /* An artifact that carries a stat block, which holds no tier. */
       row({
         id: 'af2',
         src: 'voa',
         kind: 'equip',
-        tier: 'A',
+        voa_section: 'artifact',
         en: 'Oath Blade',
         ru: 'Клинок Клятвы',
         eq: {
           t: 'weapon',
-          tier: 'A',
           cls: 'phy',
           tr: 'strength',
           rg: 'melee',
@@ -690,6 +689,57 @@ describe('the artifact weapon', () => {
     expect(card?.textContent).not.toContain('Ранг');
     await expectNoA11yViolations(container);
   });
+});
+
+describe('an own piece with no tier', () => {
+  const own = (kind: 'weapon' | 'armor') =>
+    recordOf(
+      'hb_untieredaaaaaaaa',
+      {
+        kind: 'equip',
+        ru: 'Своя вещь',
+        eq:
+          kind === 'armor'
+            ? { t: 'armor', as: 3, th: [6, 13] }
+            : {
+                t: 'weapon',
+                cls: 'phy',
+                tr: 'agility',
+                rg: 'melee',
+                dmg: 'd8',
+                dt: 'phy',
+                bu: 2
+              }
+      },
+      null
+    );
+
+  it.each([
+    ['weapon', false, 'Основное оружие'],
+    ['weapon', true, 'Основное оружие'],
+    ['armor', false, 'Броня'],
+    ['armor', true, 'Броня']
+  ] as const)(
+    'draws the type tag of a %s and no band (black and white %s)',
+    async (kind, bw, tag) => {
+      const { container } = render(PrintCard, {
+        it: own(kind),
+        lang: 'ru',
+        bw,
+        artBroken: false,
+        onartfail: () => {}
+      });
+      expect(container.querySelector('.pc-tier')).toBeNull();
+      expect(container.querySelector('.pc-tag.on')?.textContent).toBe(tag);
+      const marks = kind === 'armor' ? '.pc-shield' : '.pc-burden';
+      expect(container.querySelector(marks)).toBeInTheDocument();
+      expect(
+        container.querySelector(kind === 'armor' ? '.pc-thstrip' : '.pc-strip')
+      ).toBeInTheDocument();
+      expect(container.textContent).not.toMatch(/Ранг|undefined/);
+      await expectNoA11yViolations(container);
+    }
+  );
 });
 
 describe('the community card', () => {

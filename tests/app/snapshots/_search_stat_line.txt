@@ -352,7 +352,7 @@ daggerheart.com
 № 94Сумеречное КрылоОсновное оружиеУникальноеThe Dragon's VaultР... [namelen=258 namehash=a6f2e8a9]
 № 95Стихийный Длинный ЛукОсновное оружиеУникальноеThe Dragon's V... [namelen=507 namehash=9cfee318]
 № 9Дубина из Зубов ОграОсновное оружиеArazo's ArtifactsРанг 1 · ... [namelen=314 namehash=bc0dd15f]
-№ 9Клятва РавновесияОсновное оружиеУникальноеАртефактVault of Ag... [namelen=905 namehash=ff3fcd97]
+№ 9Клятва РавновесияОсновное оружиеУникальноеАртефактVault of Ag... [namelen=894 namehash=50b5eb85]
 № 9Омерзительная ЛютняОсновное оружиеУникальноеThe Last Round Ta... [namelen=362 namehash=22343bf0]
 
 ## en :: tree

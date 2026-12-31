@@ -10,7 +10,7 @@ import App from '../App.svelte';
 import '../test/pages.js';
 import HomebrewEditor from './HomebrewEditor.svelte';
 import { dict } from '../lib/dict.js';
-import { canonJson, type HomebrewContent } from '../lib/homebrew.js';
+import { canonJson, copyContentOf, type HomebrewContent } from '../lib/homebrew.js';
 import { ICONS } from '../lib/icons.js';
 import { fakeCloud, type FakeCloud } from '../ports/fake-cloud.js';
 import { SEED, uuid } from '../ports/fake-cloud-seed.js';
@@ -25,6 +25,7 @@ import {
 import type { AppState } from '../state/app.svelte.js';
 import { expectNoA11yViolations } from '../test/a11y.js';
 import { emptyRanges } from '../test/layout.js';
+import { readLoot } from '../test/loot.js';
 import {
   ALDER,
   AXE,
@@ -91,18 +92,6 @@ describe('the form', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('draws the six tiers of a stored «Артефакт» item as boxes, not as a track', async () => {
-    const seed = JSON.parse(JSON.stringify(SEED), (_, v: unknown) =>
-      typeof v === 'object' && v !== null && 'key' in v && v.key === RING && 'content' in v
-        ? { ...v, content: { ...(v.content as object), tier: 'A' } }
-        : v
-    ) as typeof SEED;
-    const { container } = await editor(RING, { cloud: fakeCloud(seed, 'gm1') });
-    expect(within(group(t.tier)).getAllByRole('button')).toHaveLength(6);
-    expect(group(t.tier)).toHaveClass('grid');
-    await expectNoA11yViolations(container);
-  });
-
   it('draws the weapon fields, no tier pressed, and the second set folded', async () => {
     const { container } = await editor(null);
     await press(t.hbKind, t.fEquip);
@@ -110,12 +99,8 @@ describe('the form', () => {
       within(group(t.hbType)).getByRole('button', { name: 'Основное оружие' })
     ).toHaveAttribute('aria-pressed', 'true');
     const tiers = within(group(t.tier)).getAllByRole('button');
-    expect(tiers.map((b) => b.getAttribute('aria-pressed'))).toEqual([
-      'false',
-      'false',
-      'false',
-      'false'
-    ]);
+    expect(tiers).toHaveLength(5);
+    expect(tiers.every((b) => b.getAttribute('aria-pressed') === 'false')).toBe(true);
     /* A player knows the tier and the damage line (FEATURES.md, rule 15(c)). */
     expect(screen.queryByRole('button', { name: /^Подсказка: / })).toBeNull();
     for (const name of [t.hbCls, t.hbTrait, t.hbRange, t.hbDt, t.hbBurden]) {
@@ -1213,20 +1198,16 @@ describe('the second set', () => {
   });
 });
 
-/* A fake cloud whose axe holds the Vault of Ages tier 'A', and whose ring holds 'C'. */
-async function heldTiers(): Promise<FakeCloud> {
+/* A fake cloud whose axe holds a copy of Oath of Balance: a weapon with no tier. */
+async function oathCopied(): Promise<FakeCloud> {
   const cloud = fakeCloud(SEED, 'gm1');
   const r = await cloud.homebrew.load();
-  if (!r.ok) throw new Error('The fake refused its own load. Check fake-cloud.ts.');
-  for (const row of r.items) {
-    const c = row.content;
-    let content: HomebrewContent | null = null;
-    if (row.key === AXE && c.eq) content = { ...c, eq: { ...c.eq, tier: 'A' } };
-    if (row.key === RING) content = { ...c, tier: 'C' };
-    if (!content) continue;
-    const w = await cloud.homebrew.updateItem(row.id, { content, book_id: row.book_id }, null);
-    if (!w.ok) throw new Error(`The fake refused ${row.key}: ${w.error}. Fix the test patch.`);
-  }
+  const row = r.ok ? r.items.find((i) => i.key === AXE) : undefined;
+  const oath = readLoot().items['voa']?.find((it) => it.id === 'voa4_a3');
+  if (!row || !oath) throw new Error('The seed has no axe or the data no voa4_a3.');
+  const content = copyContentOf(oath, []);
+  const w = await cloud.homebrew.updateItem(row.id, { content, book_id: row.book_id }, null);
+  if (!w.ok) throw new Error(`The fake refused the copy: ${w.error}.`);
   return cloud;
 }
 
@@ -1236,46 +1217,48 @@ const tierNames = (name = t.tier): (string | null)[] =>
     .map((b) => b.textContent);
 
 describe('the tier', () => {
-  it('offers «Без ранга» and 1-4 for loot and 1-4 for equipment, never a Vault of Ages tier', async () => {
+  it('offers «Без ранга» and 1-4, pressed at «Без ранга» for loot and at nothing for equipment', async () => {
     await editor(null);
     expect(tierNames()).toEqual([t.hbNoTier, '1', '2', '3', '4']);
     await press(t.hbKind, t.cons);
     expect(tierNames()).toEqual([t.hbNoTier, '1', '2', '3', '4']);
     await press(t.hbKind, t.fEquip);
-    expect(tierNames()).toEqual(['1', '2', '3', '4']);
-    expect(screen.queryByRole('button', { name: t.voaArtifact1 })).toBeNull();
-    expect(screen.queryByRole('button', { name: t.voaCursed1 })).toBeNull();
+    expect(tierNames()).toEqual([t.hbNoTier, '1', '2', '3', '4']);
+    expect(within(group(t.tier)).queryByRole('button', { pressed: true })).toBeNull();
   });
 
-  it('shows a stored «Артефакт» pressed after 4 and keeps it on a save with no tier change', async () => {
-    const cloud = await heldTiers();
+  it('refuses a save of equipment with no choice, and takes «Без ранга» as one', async () => {
+    const { container } = await editor(null);
+    await press(t.hbKind, t.fEquip);
+    await press(t.hbType, 'Броня');
+    await userEvent.type(screen.getByLabelText(/Название/), 'Кираса');
+    await userEvent.type(screen.getByLabelText(t.hbAs), '3');
+    await userEvent.type(screen.getByLabelText(t.hbThMajor), '6');
+    await userEvent.type(screen.getByLabelText(t.hbThSevere), '13');
+    await save();
+    expect(screen.getAllByText(t.hbErrTier).length).toBeGreaterThan(0);
+    await press(t.tier, t.hbNoTier);
+    expect(screen.queryByText(t.hbErrTier)).toBeNull();
+    expect(container.querySelector('.statb')).toBeInTheDocument();
+    expect(container.querySelector('.card')?.textContent).not.toMatch(/Ранг|undefined/);
+    await expectNoA11yViolations(container);
+    await save();
+    await toastSays(/«Кираса» создан/);
+  });
+
+  it('opens the copy of an artifact weapon with «Без ранга» pressed, and saves it so', async () => {
+    const cloud = await oathCopied();
     await editor(AXE, { cloud });
-    expect(tierNames()).toEqual(['1', '2', '3', '4', t.voaArtifact1]);
-    expect(within(group(t.tier)).getByRole('button', { name: t.voaArtifact1 })).toHaveAttribute(
+    expect(within(group(t.tier)).getByRole('button', { name: t.hbNoTier })).toHaveAttribute(
       'aria-pressed',
       'true'
     );
-    await press(t.tier, '3');
-    expect(tierNames()).toEqual(['1', '2', '3', '4', t.voaArtifact1]);
-    await press(t.tier, t.voaArtifact1);
-    const name = screen.getByLabelText(/Название/);
-    await userEvent.type(name, '!');
+    await userEvent.type(screen.getByLabelText(/Название/), '!');
     await save();
     await toastSays(/^Сохранено/);
-    expect((await stored(cloud, AXE))?.eq?.tier).toBe('A');
-    expect(tierNames()).toEqual(['1', '2', '3', '4', t.voaArtifact1]);
-  });
-
-  it('drops a stored «Проклятый предмет» after a saved change of the tier', async () => {
-    const cloud = await heldTiers();
-    await editor(RING, { cloud });
-    expect(tierNames()).toEqual([t.hbNoTier, '1', '2', '3', '4', t.voaCursed1]);
-    await press(t.tier, '2');
-    expect(tierNames()).toEqual([t.hbNoTier, '1', '2', '3', '4', t.voaCursed1]);
-    await save();
-    await toastSays(/^Сохранено/);
-    expect((await stored(cloud, RING))?.tier).toBe(2);
-    expect(tierNames()).toEqual([t.hbNoTier, '1', '2', '3', '4']);
+    const eq = (await stored(cloud, AXE))?.eq;
+    expect(eq?.dmg).toBe('d12+12');
+    expect('tier' in (eq ?? {})).toBe(false);
   });
 });
 

@@ -13,6 +13,7 @@
 import { EQ_TABLE } from './filters.js';
 import { isHomebrewRecord } from './homebrew.js';
 import type { Rarity } from './money.js';
+import { voaPartOf } from './sections.js';
 import { CHARACTER_TRAITS } from './types.js';
 import type { EquipKind, Record_, RefCard, SetCard, TableId } from './types.js';
 
@@ -231,7 +232,7 @@ export function equipFacets(it: Record_): Record<string, string | readonly strin
   const e = it.eq;
   if (!e) return {};
   return {
-    tier: String(e.tier),
+    tier: e.tier == null ? '' : String(e.tier),
     src: srcOf(it),
     line: e.line ? 'line' : 'uniq',
     cls: e.cls ?? '',
@@ -252,7 +253,7 @@ export function listFacets(it: Record_): Record<string, string | readonly string
 export function plainFacets(it: Record_): Record<string, string> {
   return {
     kind: kindOf(it),
-    tier: it.tier == null ? '' : String(it.tier),
+    tier: voaPartOf(it),
     frame: it.frame ?? '',
     comm: it.community ?? '',
     realm: it.realm ?? '',
@@ -272,17 +273,11 @@ export function facetsOf(
   return EQ_TABLE[table] ? equipFacets : plainFacets;
 }
 
-/* Tier order; an artifact sorts last. */
-const byTier = (a: Record_, b: Record_): number => {
-  const rank = (x: Record_): number => {
-    const tier = x.eq?.tier ?? 0;
-    return tier === 'A' ? 5 : tier;
-  };
-  return rank(a) - rank(b);
-};
+/* Tier order; a piece with no tier sorts last. */
+const byTier = (a: Record_, b: Record_): number => (a.eq?.tier ?? 5) - (b.eq?.tier ?? 5);
 
 /** Every piece in one upgrade line, in tier order, the record itself included when the
- *  index lacks it (a frozen copy); an artifact sorts last. */
+ *  index lacks it (a frozen copy); a piece with no tier sorts last. */
 export function upgradeLine(index: Index, it: Record_): Record_[] {
   const line = it.eq?.line;
   if (!line) return [];
@@ -290,7 +285,7 @@ export function upgradeLine(index: Index, it: Record_): Record_[] {
   return members.some((r) => r.id === it.id) ? members : [...members, it].sort(byTier);
 }
 
-/** Every piece of the upgrade line `line`, in tier order; an artifact sorts last. */
+/** Every piece of the upgrade line `line`, in tier order; one with no tier sorts last. */
 export function lineMembers(index: Index, line: string): Record_[] {
   return index.allEquip.filter((x) => x.eq?.line === line).sort(byTier);
 }

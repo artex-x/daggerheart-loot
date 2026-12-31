@@ -702,17 +702,43 @@
   },
   {
     "hash": "#/tables/eq_weapon/f_tier-A",
-    "why": "the artifact value on the equipment tier facet",
+    "why": "a retired tier value opens the whole table",
     "resolves": {
       "hash": "#/tables/eq_weapon/f_tier-A",
       "tab": "tables",
       "mode": null,
-      "rows": 1,
+      "rows": 531,
+      "printCards": 0,
+      "picked": [],
+      "count": "531"
+    }
+  },
+  {
+    "hash": "#/tables/vault_of_ages/f_tier-A",
+    "why": "a section of the book, not a tier",
+    "resolves": {
+      "hash": "#/tables/vault_of_ages/f_tier-A",
+      "tab": "tables",
+      "mode": null,
+      "rows": 9,
       "printCards": 0,
       "picked": [
         "tier:A"
       ],
-      "count": "1 из 531"
+      "count": "9 из 144"
+    }
+  },
+  {
+    "hash": "#/tables/eq_weapon/tnone",
+    "why": "the anchor of the section «Без ранга», the pieces with no tier",
+    "resolves": {
+      "hash": "#/tables/eq_weapon/tnone",
+      "tab": "tables",
+      "mode": null,
+      "rows": 531,
+      "printCards": 0,
+      "picked": [],
+      "count": "531"
     }
   },
   {

@@ -27,8 +27,7 @@ const index = buildIndex(LOOT);
 const LABELS = {
   tier: 'Ранг',
   thresholds: 'Пороги',
-  armorScore: 'Броня',
-  artifact: 'Артефакт'
+  armorScore: 'Броня'
 };
 const statLine = (it: Record_): string => eqLine(it, 'ru', LABELS);
 

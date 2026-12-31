@@ -82,56 +82,53 @@ describe('the pools of the shipped catalog', () => {
       t.consumable
     ];
     expect(DRAW_TIERS.map((t) => row(at([t], [])))).toEqual([
-      [74, 22, 12, 391, 243],
-      [148, 39, 35, 458, 271],
-      [144, 33, 30, 420, 256],
-      [115, 27, 29, 358, 222],
-      [1, 0, 0, 7, 1],
-      [0, 0, 0, 5, 0]
+      [75, 22, 12, 403, 244],
+      [149, 39, 35, 470, 272],
+      [145, 33, 30, 432, 257],
+      [116, 27, 29, 370, 223]
     ]);
     expect(DRAW_TIERS.map((t) => row(at([t], [...FRAME_ORDER])))).toEqual([
-      [105, 34, 19, 391, 245],
-      [154, 44, 38, 458, 273],
-      [150, 38, 33, 420, 258],
-      [121, 32, 32, 358, 224],
-      [1, 0, 0, 7, 1],
-      [0, 0, 0, 5, 0]
+      [106, 34, 19, 403, 246],
+      [155, 44, 38, 470, 274],
+      [151, 38, 33, 432, 259],
+      [122, 32, 32, 370, 225]
     ]);
-    expect(at(['1'], []).total).toBe(742);
-    expect(at(['1'], [...FRAME_ORDER]).total).toBe(794);
-    expect(at(['C'], [])).toEqual({
-      weapon: 0,
-      secondary: 0,
-      armor: 0,
-      item: 5,
-      consumable: 0,
-      total: 5
-    });
-    expect(at(['A'], []).total).toBe(9);
+    expect(at(['1'], []).total).toBe(756);
+    expect(at(['1'], [...FRAME_ORDER]).total).toBe(808);
+  });
+
+  it('puts each artifact and cursed object of Vault of Ages in every tier, once in the pool of all', () => {
+    const marked = (base.rows.get('voa') ?? []).filter((it) => it.voa_section);
+    expect(marked).toHaveLength(14);
+    for (const tiers of [['1'], ['2'], ['3'], ['4'], []] as const) {
+      const { byType } = catalogPools(entries, { tiers, books: ['voa'], frames: [] });
+      const ids = Object.values(byType).flatMap((units) => units.flatMap((u) => u.ids));
+      for (const it of marked) expect(ids.filter((id) => id === it.id)).toHaveLength(1);
+    }
   });
 
   it('counts a line once at two tiers', () => {
     expect(sizes(catalogPools(entries, { tiers: ['1', '2'], books: [], frames: [] }))).toEqual({
-      weapon: 158,
+      weapon: 159,
       secondary: 44,
       armor: 37,
-      item: 476,
-      consumable: 279,
-      total: 994
+      item: 488,
+      consumable: 280,
+      total: 1008
     });
   });
 
-  it('puts a record with no tier in each pool of tiers 1-4 and in no pool of A or C', () => {
+  it('puts a record with no tier in the pool of each tier', () => {
     const untiered = entries.find((e) => e.tiers.length === 0);
     expect(untiered).toBeDefined();
     const holds = (tier: (typeof DRAW_TIERS)[number]): boolean =>
       catalogPools(entries, { tiers: [tier], books: [], frames: [] }).byType[
         untiered?.type ?? 'item'
       ].some((u) => u.ids.includes(untiered?.id ?? ''));
-    expect(DRAW_TIERS.map(holds)).toEqual([true, true, true, true, false, false]);
+    expect(DRAW_TIERS.map(holds)).toEqual([true, true, true, true]);
     expect(
       sizes(catalogPools(entries, { tiers: ['1', '2', '3', '4'], books: [], frames: [] })).total
-    ).toBe(1337);
+    ).toBe(1351);
   });
 
   it('fills tier 4 with Formidable Flasks from its loot with no tier', () => {
@@ -166,7 +163,8 @@ describe('the pools of the shipped catalog', () => {
 describe('tierSet', () => {
   it('takes the book tier, else the advice for the rarity, else none', () => {
     expect(tierSet({ eq: { t: 'weapon', tier: 3 } })).toEqual(['3']);
-    expect(tierSet({ tier: 'C' })).toEqual(['C']);
+    expect(tierSet({ tier: 2 })).toEqual(['2']);
+    expect(tierSet({ eq: { t: 'weapon' } })).toEqual([]);
     expect(tierSet({}, 'rare')).toEqual(['2', '3']);
     expect(tierSet({}, 'legendary')).toEqual(['3', '4']);
     expect(tierSet({})).toEqual([]);
@@ -335,14 +333,15 @@ describe('own items', () => {
     expect(line?.ids.length).toBeGreaterThan(1);
   });
 
-  it('puts an own plain item with no tier in a tier-2 pool and keeps it out of cursed', () => {
+  it('puts an own item with no tier, plain or a weapon, in the pool of each tier', () => {
     const plain = ownEntries([
-      ownOf('hb_ownplainaaaaaaaa', { kind: 'item', en: 'Own', ru: 'Своё' })
+      ownOf('hb_ownplainaaaaaaaa', { kind: 'item', en: 'Own', ru: 'Своё' }),
+      ownOf('hb_ownbladeaaaaaaaa', { kind: 'equip', ru: 'Клинок', eq: { t: 'weapon' } })
     ]);
-    const at = (tier: (typeof DRAW_TIERS)[number]) =>
-      catalogPools(plain, { tiers: [tier], books: [], frames: [] }).byType.item.length;
-    expect(at('2')).toBe(1);
-    expect(at('C')).toBe(0);
+    for (const tier of DRAW_TIERS) {
+      const { byType } = catalogPools(plain, { tiers: [tier], books: [], frames: [] });
+      expect([byType.item.length, byType.weapon.length]).toEqual([1, 1]);
+    }
   });
 
   it('counts three hundred own items into the pools and still stops a counter at ten', () => {
@@ -358,7 +357,7 @@ describe('own items', () => {
       books: [],
       frames: []
     });
-    expect(sizes(pools).item).toBe(458 + 300);
+    expect(sizes(pools).item).toBe(470 + 300);
     expect(clampCount(50, pools.byType.item.length)).toBe(10);
   });
 });

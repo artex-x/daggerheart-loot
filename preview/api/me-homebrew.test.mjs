@@ -23,7 +23,7 @@ import {
 } from './me-fake.mjs';
 import { clearCache } from './rest.mjs';
 import { dict } from '../../app/src/lib/dict.ts';
-import { copyContentOf, keyFrom } from '../../app/src/lib/homebrew.ts';
+import { contentProblems, copyContentOf, keyFrom } from '../../app/src/lib/homebrew.ts';
 import { problemText } from '../../app/src/lib/homebrewForm.ts';
 import { parseHomebrew } from '../../app/src/lib/homebrewFile.ts';
 
@@ -1112,6 +1112,24 @@ describe('POST /me/homebrew-items/copies', () => {
     });
     assert.equal(again.status, 200);
     assert.equal(fake.state.db.items.length, 1);
+  });
+
+  it('copies an artifact weapon and a cursed object with no tier and no mark', async () => {
+    for (const [n, from] of [
+      [1, 'voa4_a3'],
+      [2, 'voa2_c1']
+    ]) {
+      const res = await me('/homebrew-items/copies', {
+        method: 'POST',
+        body: { from, id: I(n) }
+      });
+      assert.equal(res.status, 201, from);
+      const { content } = item(I(n));
+      assert.deepEqual(contentProblems(content), [], from);
+      assert.ok(!('tier' in content) && !('voa_section' in content), from);
+      assert.ok(!('tier' in (content.eq ?? {})), from);
+    }
+    assert.equal(item(I(1)).content.eq.dmg, 'd12+12');
   });
 
   it("copies another account's item with its picture and relinks the lists in one call", async () => {

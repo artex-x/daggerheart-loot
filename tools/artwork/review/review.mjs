@@ -158,7 +158,7 @@ function renderCard(record, cardLang) {
   const pairs = i18n.statPairs(record, cardLang, t);
   if (record.eq) {
     const tier = record.eq.tier;
-    pairs.push({ label: t.tier, value: tier === 'A' ? t.voaArtifact1 : String(tier) });
+    if (tier != null) pairs.push({ label: t.tier, value: String(tier) });
     const box = el('dl', { class: 'statb' });
     for (const p of pairs) {
       box.append(

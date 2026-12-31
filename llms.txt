@@ -80,13 +80,15 @@ text, not the rules those items refer to.
   the catalog without its text, for one fetch: the same rows in the same
   order, columns `id, kind, source, name_ru, name_en, tier, rarity, roll,
   class, trait, range, damage, burden, armor_score, thresholds, crafts_into,
-  community, realm, volume, family`.
+  community, realm, volume, family, voa_section`.
 - [catalog.csv](https://daggerheart-loot.pages.dev/catalog.csv) - 1748
   rows, one per record. Columns: `id, kind, source, name_ru, name_en, tier,
   rarity, roll, class, trait, range, damage, burden, armor_score, thresholds,
-  crafts_into, community, url, text_ru, text_en, realm, volume, family`. `realm`
+  crafts_into, community, url, text_ru, text_en, realm, volume, family,
+  voa_section`. `realm`
   names a Many Worlds Tavern record's realm in English, `volume` a Pistolheart
-  record's volume number and `family` a Formidable Flasks record's part in English;
+  record's volume number, `family` a Formidable Flasks record's part in English and
+  `voa_section` the section of a Vault of Ages artifact or cursed object;
   each is empty elsewhere. `roll` is the record's number in its
   own table, and empty on an upgrade line's rungs: a line rolls once, at its
   head. A set member's `text_ru`
@@ -193,9 +195,8 @@ the table.
 
 **`tier` (1-4) belongs to equipment, and to Vault of Ages and Mighty Treasures loot.** Weapons and armor
 are tiered because a tier 3 sword is numerically stronger than a tier 1 one, and
-every piece of equipment here carries one, whichever book it came from. An
-artifact weapon carries `A` instead of a number, and `tier` takes `A` on an
-equipment table that holds one. Wondrous
+every piece of equipment here carries one, whichever book it came from, but for
+one artifact weapon that its book prints with no tier. Wondrous
 Environments is the awkward case: it prints no tier beside the item, but its "Loot items
 by environment" table binds each piece to a location, and the location has a
 tier - so the tier is read off the book rather than guessed from the damage.
@@ -203,13 +204,14 @@ Plain loot from Core, Hope & Fear, Wondrous Environments, Dread GM Toolbox and t
 tier at all - it is not balanced on that axis, and the column is empty there.
 
 The exception is `Vault of Ages`, which sorts its whole catalog by tier
-including its loot, and adds two values beyond the numbers:
+including its loot: `1`-`4` is the tier the entry was written for. Past tier 4 the
+book has two sections with no tier. Their records have an empty `tier` and a mark
+in the column (and the `data.json` field) `voa_section`:
 
-| `tier` | Means |
+| `voa_section` | Means |
 |---|---|
-| `1`-`4` | The tier the entry was written for |
-| `A` | Artifact - above tier 4, campaign-defining, hand out once |
-| `C` | Cursed object - a strong benefit with a permanent cost attached |
+| `artifact` | Artifact - campaign-defining, hand out once |
+| `cursed` | Cursed object - a strong benefit with a permanent cost attached |
 
 The 13 items of `Mighty Treasures` carry the tier their book prints too.
 
@@ -295,10 +297,10 @@ new links as paths.
   its old id
 - `/tables/eq_weapon/f_tier-1-2.cls-phy.src-core` - filters, on every table
   rather than only on equipment. After `f_`, parts are separated by `.` and
-  values inside a part by `-`. Equipment keys: `tier` (`1`-`4`, and `A` where
-  the table holds an artifact), `cls` (`phy`/`mag`),
+  values inside a part by `-`. Equipment keys: `tier` (`1`-`4`), `cls` (`phy`/`mag`),
   `src`, `trait`, `range`, `burden`, `line`. Other tables: `kind`
-  (`item`/`consumable`/`equip`), plus `tier` on `voa` (`1`-`4`, `A`, `C`),
+  (`item`/`consumable`/`equip`), plus `tier` on `voa` (the sections of the book:
+  `1`-`4`, `A` the artifacts, `C` the cursed objects),
   `frame` on `other_frames`, `comm` on `community`, `realm` on `mwt`
   (`sporopolis`, `wagerwood`, `warrens`, `godsvale`, `hornet`, `drome`), `vol` on `ph`
   (`1`, `2`, `3`), `family` on `ff` (`types`, `hearth`, `wild`, `shadow`,
@@ -625,9 +627,15 @@ Schema: https://artex-x.github.io/daggerheart-loot/schema/import-v2.json
   `refs` as in the homebrew file below, `book` (`key`, `en`, `ru` and its
   `section` with `key`, `en`, `ru`) and `cards` (`sets` and `refs`: the own
   set card and rule cards the item names, by key, each with every text
-  field). `tier` is the loot tier, or `A` on equipment only when `eq.tier`
-  is `A`. Its `ende` and `rud` and its cards' `ende` and `rud` are Markdown
+  field). `tier` is the loot tier; equipment holds its tier in `eq` alone.
+  Its `ende` and `rud` and its cards' `ende` and `rud` are Markdown
   subset source ("Data" above).
+
+A file exported before 2026-12-31 may hold a tier `A` or `C`, which no longer
+exist: the import refuses the whole file and names each such field with its
+path. To repair it, delete `tier` from a loot snapshot, `tier` and `eq.tier`
+from an equipment snapshot, or the whole `snapshot` when the account already
+holds the item. In a homebrew file, delete the item's `tier` or `eq.tier`.
 
 A snapshot is optional. Without one, an entry imports only into an account
 that holds its key, or the key the site gave it on the homebrew import (see
@@ -642,8 +650,7 @@ whole. When you write a snapshot yourself, build it from its item:
 2. Add `id` (the item's key) and `src` (`homebrew`).
 3. Write all four of `en`, `ru`, `ende` and `rud`: a missing one takes the
    other language's text, and `""` when neither language has one.
-4. Leave `tier` out on equipment, unless `eq.tier` is `A`: then `tier` is
-   `A` too.
+4. Leave `tier` out on equipment: it stands in `eq`.
 5. Add `book` when the item has a source: the source's `key` and both names
    (filled the same way), and its `section` with `key`, `en` and `ru` when
    the item has one.
@@ -915,14 +922,14 @@ To change a card the GM holds, copy its `items` from their export.
 | item `kind` | yes | `item` (kept), `consumable` (spent) or `equip` (a weapon or armor, with `eq`). |
 | item `en`, `ru` | one of them | The item's names, up to 120 characters each. |
 | item `ende`, `rud` | no | The item's texts, up to 3000 characters each, markup counted; Markdown subset source ("Data" above). |
-| item `tier` | no | Loot only: `1` to `4`, `A` (artifact) or `C` (cursed), from the book. Leave it out for none. |
+| item `tier` | no | Loot only: `1` to `4`, from the book. Leave it out for none. |
 | item `eq` | with `equip` | The stat block below. |
 | item `craft` | no | 1 to 8 ids this item upgrades into. |
 | item `craft_from` | no | 1 to 8 ids this item is made from. |
 | item `set` | no | The key of the set card the item belongs to. |
 | item `refs` | no | 1 to 3 keys of rule cards the item refers to. |
 | `eq.t` | yes | `weapon` (primary), `secondary` or `armor`. |
-| `eq.tier` | yes | `1` to `4`, or `A` for an artifact. |
+| `eq.tier` | no | `1` to `4`. Leave it out only when the source prints no tier; never work it out from the stats. |
 | `eq.cls` | weapon | `phy` (physical) or `mag` (magic). |
 | `eq.tr` | weapon | The trait: `agility`, `strength`, `finesse`, `instinct`, `presence`, `knowledge`, `spellcast` or `any` (the weapon takes any trait). |
 | `eq.rg` | weapon | The range: `melee`, `veryclose`, `close`, `far` or `veryfar`. |
@@ -1094,9 +1101,9 @@ app's choice. For loot it is a guess, not a price list.
 | consumable, very_rare | 70-90 |
 | consumable, legendary | 100-150 |
 
-An artifact weapon (tier A) prices as a legendary item; loot with no rarity
-takes its printed tier (1 common, 2 uncommon, 3 rare, 4 very_rare, A
-legendary, C legendary), else uncommon.
+A Vault of Ages artifact or cursed object prices as a legendary item or
+consumable; loot with no rarity takes its printed tier (1 common, 2 uncommon,
+3 rare, 4 very_rare), else uncommon; equipment with no tier has no guess.
 
 The account tools apply the same guess: `update_list_entries` (`PATCH
 /api/v1/me/lists/{list_id}/entries`) with `price: { guess: true }` prices each
@@ -1118,7 +1125,9 @@ place of the API with an HTML page, also with status 404. Read any answer that i
 JSON with a `format` of this API as unavailable, never as `not_found`, and try again
 after 00:00 UTC; the app keeps working. A client ignores unknown fields, and acts on the HTTP
 status of an error `code` it does not know. The paths and fields of v1 are frozen;
-a break is `/api/v1/` beside a future `/api/v2/`.
+a break is `/api/v1/` beside a future `/api/v2/`. One exception stands: version 1.8.0
+(2026-12-31) removed the tier values `A` and `C`. The 14 artifacts and cursed objects of
+Vault of Ages answer `tier` null and name their section in `path`.
 
 Every text a person reads is a pair `{ "ru": "...", "en": "..." }`; an empty Russian
 side repeats the English one. A record is `daggerheart-loot/record` v1:
@@ -1128,7 +1137,7 @@ side repeats the English one. A record is `daggerheart-loot/record` v1:
 - `name`, `text` (Markdown subset), `plain` (plain text), `path` (where the book
   prints it), `link` (its page on the site, with the `?v` the app's links carry;
   store it as given);
-- `source`, `table`, `roll`, `tier` (1-4, A or C; never guessed), `rarity`;
+- `source`, `table`, `roll`, `tier` (1-4 or `null`; never guessed), `rarity`;
 - `price_guess` (`null` or `gold`, `min`, `max`): the app's price guess in gold, the
   middle of the band in "The app's price guess", the same one the app writes on a list
   entry;
@@ -1174,12 +1183,13 @@ curl https://daggerheart-loot.pages.dev/api/v1/file-formats/lists
   `secondary`, `armor`, `item`, `consumable`), and `tiers`, `books`, `frames` and
   `exclude`. `tiers` applies the app's tier rule (a Core or Hope & Fear record's
   rarity, or the rarity a Many Worlds Tavern or Fitzgibbon's book prints, gives its
-  tiers; a record with neither fits every tier from 1 to 4, never `A` or `C`); the
+  tiers; a record with neither fits every tier from 1 to 4); the
   search's `tier` facet reads the book tier only. To
   reroll, send the records you keep in `exclude`.
 - `GET /api/v1/tables` lists the catalog tables; `GET /api/v1/tables/{table}` reads
   one table's rows. The three equipment tables (`eq_weapon`, `eq_secondary`,
-  `eq_armor`) are read by tier with `part` (`1`, `2`, `3`, `4` or `A`). `filter` takes
+  `eq_armor`) are read by tier with `part` (`1`, `2`, `3`, `4`, or `none` for the
+  equipment with no tier). `filter` takes
   the tables page's filter segment (`f_tier-1.cls-mag`, `docs/specs/ROUTES.md`). A row of
   an equipment table also has `statline`, its record's stat line, so you can compare the
   rows without reading each record.

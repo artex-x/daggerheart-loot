@@ -258,7 +258,50 @@ describe('reads', () => {
       'table-vault_of_ages-A',
       await call('/api/v1/tables/vault_of_ages?part=A')
     );
-    assert.ok(voa.rows.every((r) => r.part === 'A'));
+    assert.ok(voa.rows.length > 1);
+    assert.ok(voa.rows.every((r) => r.part === 'A' && r.tier === null));
+    const none = await fixture(
+      'table-eq_weapon-none',
+      await call('/api/v1/tables/eq_weapon?part=none')
+    );
+    assert.deepEqual(
+      none.rows.map((r) => [r.id, r.tier, r.part]),
+      [['voa4_a3', null, 'none']]
+    );
+    assert.doesNotMatch(none.rows[0].statline.ru, /Ранг|Артефакт|undefined|null/);
+  });
+
+  it('answers 404 for the retired part A of an equipment table, and an empty part none as no rows', async () => {
+    assert.equal((await call('/api/v1/tables/eq_weapon?part=A')).status, 404);
+    const armor = await call('/api/v1/tables/eq_armor?part=none');
+    assert.equal(armor.status, 200);
+    assert.deepEqual((await armor.json()).rows, []);
+  });
+
+  it('reads a retired tier of an equipment filter as no filter, and the section of vault_of_ages as one', async () => {
+    const rows = async (path) => (await (await call('/api/v1/tables/' + path)).json()).rows;
+    assert.deepEqual(
+      await rows('eq_weapon?part=1&filter=f_tier-A'),
+      await rows('eq_weapon?part=1')
+    );
+    assert.deepEqual(await rows('eq_weapon?part=none&filter=f_tier-2'), []);
+    assert.deepEqual(
+      (await rows('vault_of_ages?filter=f_tier-A')).map((r) => r.part),
+      ['A', 'A', 'A', 'A']
+    );
+  });
+
+  it('rolls the artifacts and the cursed objects as parts of vault_of_ages', async () => {
+    for (const [part, ids] of [
+      ['A', ['voa2_a1', 'voa2_a2', 'voa4_a2', 'voa4_a3']],
+      ['C', ['voa2_c1']]
+    ]) {
+      const res = await post('/api/v1/rolls/vault_of_ages', { part, value: 1 });
+      const body = await res.json();
+      assert.equal(res.status, 200, part);
+      assert.equal(body.dice.max, ids.length, part);
+      assert.equal(body.results[0].record.id, ids[0]);
+    }
   });
 
   it('answers 400 with the part list on an equipment table without part', async () => {
@@ -267,7 +310,7 @@ describe('reads', () => {
     const body = await fixture('error-table-part-required', res);
     assert.equal(body.error.code, 'bad_request');
     assert.match(body.error.message, /part/);
-    assert.match(body.error.message, /1, 2, 3, 4, A/);
+    assert.match(body.error.message, /1, 2, 3, 4, none/);
   });
 
   it('answers 404 for an unknown table, part, record and path', async () => {
@@ -306,7 +349,7 @@ describe('reads', () => {
   it('names the API version in the ETag of a projection, so a release revalidates', async () => {
     const res = await call('/api/v1/tables');
     const { data_version: dv } = await res.json();
-    assert.equal(res.headers.get('etag'), `"${dv}-1.7.0"`);
+    assert.equal(res.headers.get('etag'), `"${dv}-1.8.0"`);
     const bare = await call('/api/v1/tables', { headers: { 'If-None-Match': `"${dv}"` } });
     assert.equal(bare.status, 200);
     const held = await call('/api/v1/tables', {
@@ -525,7 +568,7 @@ describe('the whole-catalog draw', () => {
     }
   });
 
-  it('draws a record with no tier at each of tiers 1-4 and never at A or C', async () => {
+  it('draws a record with no tier at each tier, and refuses the retired tiers A and C', async () => {
     const ff = ENTRIES.filter((e) => e.src === 'ff');
     assert.ok(ff.length > 0 && ff.every((e) => e.tiers.length === 0));
     for (const tier of ['1', '2', '3', '4']) {
@@ -537,9 +580,12 @@ describe('the whole-catalog draw', () => {
       assert.ok(body.results.length > 0, tier);
     }
     for (const tier of ['A', 'C']) {
-      const { body } = await draw({ count: 1, tiers: [tier], books: ['ff'] });
-      assert.equal(body.dice.pool.consumable, 0, tier);
-      assert.deepEqual(body.results, [], tier);
+      const { status, body } = await draw({ count: 1, tiers: [tier], books: ['ff'] });
+      assert.deepEqual([status, body.error.code], [400, 'bad_request'], tier);
+      assert.match(body.error.message, /tiers.*: 1, 2, 3, 4\./, tier);
+      const search = await call('/api/v1/records?tier=' + tier);
+      assert.equal(search.status, 400, tier);
+      assert.match((await search.json()).error.message, /tier.*1, 2, 3, 4\b(?!, )/, tier);
     }
   });
 
@@ -564,11 +610,12 @@ describe('the whole-catalog draw', () => {
     for (const r of body.results) assert.ok(['core', 'hnf'].includes(r.record.source.id));
   });
 
-  it('answers the pools of the app for the cursed tier, a book and each frame', async () => {
+  it('answers the pools of the app for a tier, a book and each frame', async () => {
     for (const choice of [
-      { tiers: ['C'] },
-      { tiers: ['A', 'C'] },
+      { tiers: ['1'] },
+      { tiers: ['1', '4'] },
       { books: ['voa'] },
+      { tiers: ['1'], books: ['voa'] },
       ...['beast_feast', 'colossus', 'dark_heart', 'motherboard'].map((f) => ({
         frames: [f]
       }))
@@ -577,10 +624,17 @@ describe('the whole-catalog draw', () => {
       assert.equal(status, 200, JSON.stringify(choice));
       assert.deepEqual(body.dice.pool, poolsOf(choice), JSON.stringify(choice));
     }
-    const cursed = await draw({ count: 5, tiers: ['C'] });
+    /* The cursed object alone: a tier 1 roll of its book, the other records kept out. */
+    const others = ENTRIES.filter((e) => e.src === 'voa' && e.id !== 'voa2_c1');
+    const cursed = await draw({
+      count: 5,
+      tiers: ['1'],
+      books: ['voa'],
+      exclude: others.map((e) => e.id)
+    });
     assert.equal(cursed.body.results.length, 1);
-    assert.equal(cursed.body.dice.count, 1);
-    assert.equal(typeOf(cursed.body.results[0].record.id), 'item');
+    assert.equal(cursed.body.results[0].record.id, 'voa2_c1');
+    assert.equal(cursed.body.results[0].record.tier, null);
     assert.ok(poolsOf({ frames: ['beast_feast'] }).weapon > poolsOf({}).weapon);
   });
 
@@ -609,7 +663,7 @@ describe('the whole-catalog draw', () => {
   });
 
   it('answers 200 with no results when every asked pool is empty', async () => {
-    const { status, body } = await draw({ counts: { weapon: 3 }, tiers: ['C'] });
+    const { status, body } = await draw({ counts: { weapon: 3 }, books: ['ff'] });
     assert.equal(status, 200);
     assert.deepEqual(body.results, []);
     assert.deepEqual(body.dice.counts, {
@@ -1360,7 +1414,7 @@ describe('the catalog search', () => {
   it('narrows a table facet as the table lists its records', async () => {
     const body = await (await get('table=eq_weapon&limit=50')).json();
     const rows = [];
-    for (const part of ['1', '2', '3', '4', 'A']) {
+    for (const part of ['1', '2', '3', '4', 'none']) {
       rows.push(...(await (await call('/api/v1/tables/eq_weapon?part=' + part)).json()).rows);
     }
     assert.equal(body.total, rows.length);

@@ -991,21 +991,12 @@ const STATES = [
   {
     id: '#/roll/catalog ~ empty',
     route: '#/roll/catalog',
-    why: 'nothing to draw: cursed objects from Core only, the plate and a disabled «Бросить»',
+    why: 'nothing to draw: tier 1 from Mighty Treasures only, whose records are of tiers 2-4, the plate and a disabled «Бросить»',
     enter: async (d) => {
-      await d.click('Проклятые предметы');
+      await d.click('1');
       await d.click('Источник');
-      await d.click('Core');
-    }
-  },
-  {
-    id: '#/roll/catalog ~ artifacts',
-    route: '#/roll/catalog',
-    why: 'the artifact tier: three of its nine records, the lit tier word',
-    enter: async (d) => {
-      await d.click('Артефакты');
-      await countTo(d, 3);
-      await d.click('Бросить');
+      await d.click('и ещё 7');
+      await d.click('Mighty Treasures');
     }
   },
   {
@@ -1335,6 +1326,16 @@ const STATES = [
     }
   },
   {
+    id: '#/tables/eq_weapon ~ grid artifact',
+    route: '#/tables/eq_weapon',
+    width: 360,
+    why: 'the tile of an artifact weapon under «Без ранга»: the mark «Артефакт», which no heading says',
+    enter: async (d) => {
+      await d.click('Сетка');
+      await d.type('Найти в таблице', 'Клятва Равновесия');
+    }
+  },
+  {
     id: '#/tables ~ searched',
     route: '#/tables',
     why: 'a query that narrows the table',
@@ -1593,12 +1594,7 @@ const STATES = [
   {
     id: '#/tables/eq_weapon',
     route: '#/tables/eq_weapon',
-    why: 'the biggest table: four tier sections and the artifacts, the column open'
-  },
-  {
-    id: '#/tables/eq_weapon/f_tier-A',
-    route: '#/tables/eq_weapon/f_tier-A',
-    why: 'the artifact chip on the equipment tier row, one row'
+    why: 'the biggest table: four tier sections and «Без ранга», the column open'
   },
   {
     id: '#/tables/eq_secondary',
@@ -1886,7 +1882,7 @@ const STATES = [
   {
     id: '#/i/voa4_a3',
     route: '#/i/voa4_a3',
-    why: "an artifact weapon: the Artifact badge, the stat line's artifact word, the strip, roll 9"
+    why: 'an artifact weapon: the Artifact badge and the path word, no tier in the stats, the strip, roll 9'
   },
   {
     id: '#/i/voa4_t3d',
@@ -4346,6 +4342,20 @@ const STATES = [
     }
   },
   {
+    id: '#/homebrew/new ~ equipment with no tier as gm1',
+    route: '#/homebrew/new',
+    as: 'gm1',
+    why: '«Снаряжение» and «Броня» with «Без ранга» pressed: the preview draws the stat block and no tier',
+    enter: async (d) => {
+      await d.click('Снаряжение');
+      await d.click('Броня');
+      await d.type('Показатель брони', '3');
+      await d.type('Порог Ощутимого урона', '6');
+      await d.type('Порог Тяжелого урона', '13');
+      await d.click('Без ранга');
+    }
+  },
+  {
     id: '#/homebrew/' + HB_AXE + ' ~ bar more as gm1',
     route: '#/homebrew/' + HB_AXE,
     as: 'gm1',
@@ -4685,7 +4695,7 @@ const STATES = [
     id: '#/homebrew/new ~ armour as gm1',
     route: '#/homebrew/new',
     as: 'gm1',
-    why: '«Снаряжение» and «Броня»: «Ранг» * 1-4, «Показатель брони» *, the caption «Пороги урона» * over two labeled boxes «Порог Ощутимого урона» and «Порог Тяжелого урона»',
+    why: '«Снаряжение» and «Броня»: «Ранг» * («Без ранга», 1-4), «Показатель брони» *, the caption «Пороги урона» * over two labeled boxes «Порог Ощутимого урона» and «Порог Тяжелого урона»',
     enter: async (d) => {
       await d.click('Снаряжение');
       await d.click('Броня');

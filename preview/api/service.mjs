@@ -23,7 +23,13 @@ import {
 } from '../../app/src/lib/cloudLists.ts';
 import { buildIndex } from '../../app/src/lib/data.ts';
 import { dict } from '../../app/src/lib/dict.ts';
-import { EQ_TABLE, decodeFilter, groupsFor, passes } from '../../app/src/lib/filters.ts';
+import {
+  EQ_TABLE,
+  decodeFilter,
+  groupsFor,
+  passes,
+  retiredFor
+} from '../../app/src/lib/filters.ts';
 import { SECTION_SLUG, TABLE_SLUG, recordUrl } from '../../app/src/lib/hash.ts';
 import { isHomebrewKey, withRecords } from '../../app/src/lib/homebrew.ts';
 import { parseHomebrew } from '../../app/src/lib/homebrewFile.ts';
@@ -212,7 +218,7 @@ function statlineOfRow(row) {
 /** Returns the facet value of a table row for a filter group, a missing one as ''. An equipment
  *  row's tier facet is its own `tier` (`facetsFor` in tools/api-data.mjs). */
 export function facetOfRow(row, group) {
-  if (group === 'tier' && has(row, 'd')) return String(row.tier);
+  if (group === 'tier' && has(row, 'd')) return row.tier === null ? '' : String(row.tier);
   return row.f?.[group] ?? '';
 }
 
@@ -505,7 +511,7 @@ export function createService({
     /* A group the table does not offer is ignored, as the tables page ignores it. */
     const groups = filter === undefined ? [] : groupsFor(table);
     if (groups.length) {
-      const state = decodeFilter(filter, groups);
+      const state = decodeFilter(filter, groups, retiredFor(table));
       rows = rows.filter((r) => passes(state, groups, (g) => facetOfRow(r, g)));
     }
     /* `f` is the build's facet values for the filter and `d` its stat parts; neither reaches
@@ -816,8 +822,9 @@ export function createService({
 
   /**
    * Returns the catalog by id from the search shards, built once per cached shard set: each
-   * record's `kind`, `tier`, `rarity` and display `name` pair. The account API reads it to
-   * check an entry's record id, to name an entry in a lists file and to guess a price.
+   * record's `kind`, `tier`, `rarity`, display `name` pair and, where it has one,
+   * `voa_section`. The account API reads it to check an entry's record id, to name an entry
+   * in a lists file and to guess a price.
    */
   async function catalogFacts() {
     const [head, ...shards] = await searchData();
@@ -825,6 +832,8 @@ export function createService({
     if (facts === undefined) {
       facts = new Map();
       const { codes } = head;
+      /* An index cached from before the deploy that added the field has none. */
+      const sections = head.voa_sections ?? {};
       for (const shard of shards) {
         for (let li = 0; li < shard.starts.length; li++) {
           const at = shard.starts[li];
@@ -834,7 +843,8 @@ export function createService({
             kind: value('kind', 1),
             tier: value('tier', 3),
             rarity: value('rarity', 4),
-            name: { ru, en }
+            name: { ru, en },
+            ...(has(sections, id) ? { voa_section: sections[id] } : {})
           });
         }
       }

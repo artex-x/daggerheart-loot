@@ -162,6 +162,21 @@ describe('tables', () => {
     expect(r).toEqual({ kind: 'tables', table: 'alt_item', anchor: 'rare', filter: {} });
   });
 
+  it('drops a retired tier value from an old table or share address', () => {
+    expect(parseHash('#/tables/eq_weapon/f_tier-A')).toMatchObject({ filter: {} });
+    expect(parseHash('#/s/' + 'x'.repeat(43) + '/f_tier-A')).toMatchObject({ filter: {} });
+    expect(parseHash('#/tables/vault_of_ages/f_tier-A')).toMatchObject({
+      filter: { tier: ['A'] }
+    });
+  });
+
+  it('opens the table of an address whose group is named like a member of Object.prototype', () => {
+    expect(parseHash('#/tables/eq_weapon/f_constructor-1')).toMatchObject({
+      kind: 'tables',
+      table: 'eq_weapon'
+    });
+  });
+
   it('anchor and filter never appear together', () => {
     const r = parseHash('#/tables/eq_weapon/f_tier-2');
     expect((r as Extract<Route, { kind: 'tables' }>).anchor).toBe('');

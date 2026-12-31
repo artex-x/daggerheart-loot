@@ -43,16 +43,21 @@ const blade = (tier, line) => ({
   line
 });
 
-/* Own items: a cursed item, an own two-tier weapon line headed by item 2, a weapon in a
+/* Own items: a tier 4 item, an own two-tier weapon line headed by item 2, a weapon in a
    catalog line (its own entry) and a consumable with no tier. */
 const LINE = keyOf(2);
 const CONTENTS = [
-  { kind: 'item', en: 'Hollow Crown', ru: 'Полая корона', tier: 'C' },
+  { kind: 'item', en: 'Hollow Crown', ru: 'Полая корона', tier: 4 },
   { kind: 'equip', en: 'Ember Blade', eq: blade(1, LINE) },
   { kind: 'equip', en: 'Ember Blade+', eq: blade(2, LINE) },
   { kind: 'equip', en: 'Borrowed Edge', eq: blade(3, 'q1') },
   { kind: 'consumable', en: 'Bitter Tonic', ru: 'Горькая настойка' }
 ];
+
+/* A tier 4 roll of Vault of Ages with its two artifact items kept out: of the catalog's items
+   the cursed object alone (no tier fits every tier), of the own items the crown. */
+const CROWN = { counts: { item: 5 }, tiers: ['4'], books: ['voa'] };
+const ARTIFACTS = ['voa2_a1', 'voa2_a2'];
 
 let fake;
 const realFetch = globalThis.fetch;
@@ -141,22 +146,27 @@ describe('POST /me/rolls/catalog', () => {
     assert.equal(web[1].line, LINE);
     assert.equal(web[2].line, LINE);
     assert.equal(web[3].line, 0);
-    assert.deepEqual(ownRecordOf({ ...rows[1], eq_tier: 'A' }).tier, 'A');
+    assert.deepEqual(ownRecordOf({ ...rows[1], eq_tier: null }).eq, {
+      t: 'weapon',
+      line: LINE
+    });
   });
 
   it('draws the catalog and the own items in one pool, and answers the linked record', async () => {
     seed();
     random(0.9, 0.5, 0.2);
-    const res = await drawRest({ counts: { item: 5 }, tiers: ['C'] });
+    const res = await drawRest({ ...CROWN, exclude: ARTIFACTS });
     const text = await res.text();
     pinned(join(API_FIXTURES, 'me-roll-catalog.json'), text);
     const body = JSON.parse(text);
     assert.equal(res.status, 200);
     assert.equal(res.headers.get('cache-control'), 'private, no-store');
     assert.equal(body.format, 'daggerheart-loot/api-roll');
-    assert.equal(body.dice.pool.item, 2);
+    /* The pool counts the two records that exclude keeps out. */
+    assert.equal(body.dice.pool.item, 4);
     assert.equal(body.dice.own, 1);
     assert.equal(body.results.length, 2);
+    assert.ok(body.results.some((r) => r.record.id === 'voa2_c1'));
     const own = body.results.find(isOwn);
     assert.equal(own.record.id, uuid(1));
     assert.ok(!text.includes(TOKEN));
@@ -173,11 +183,14 @@ describe('POST /me/rolls/catalog', () => {
 
   it('keeps own items under a books pick, and draws an own line once', async () => {
     seed();
-    const cursed = await draw({ counts: { item: 5 }, tiers: ['C'], books: ['core'] });
+    /* ff holds no item: the pool is the own item alone. */
+    const crown = await draw({ ...CROWN, books: ['ff'] });
     assert.deepEqual(
-      cursed.body.results.map((r) => r.record.id),
+      crown.body.results.map((r) => r.record.id),
       [uuid(1)]
     );
+    const low = await draw({ ...CROWN, books: ['ff'], tiers: ['1'] });
+    assert.deepEqual(low.body.results, []);
     /* ff holds no weapon: the weapons are the own line (one entry) and the own item. */
     for (let k = 0; k < 10; k++) {
       const w = await draw({ counts: { weapon: 5 }, books: ['ff'] });
@@ -188,18 +201,18 @@ describe('POST /me/rolls/catalog', () => {
     }
   });
 
-  it('draws an own item with no tier at tier 2 and never at cursed', async () => {
+  it('draws an own item with no tier at every tier, and refuses the retired tier C', async () => {
     seed();
-    const two = await draw({ counts: { consumable: 5 }, tiers: ['2'], books: ['ff'] });
-    assert.equal(two.status, 200);
-    assert.equal(two.body.dice.own, 1);
-    assert.ok(
-      two.body.results.some((r) => r.record.id === uuid(5)),
-      two.text
-    );
+    for (const tier of ['1', '2', '3', '4']) {
+      const at = await draw({ counts: { consumable: 5 }, tiers: [tier], books: ['ff'] });
+      assert.equal(at.status, 200);
+      assert.ok(
+        at.body.results.some((r) => r.record.id === uuid(5)),
+        at.text
+      );
+    }
     const cursed = await draw({ counts: { consumable: 5 }, tiers: ['C'], books: ['ff'] });
-    assert.equal(cursed.body.dice.own, 0);
-    assert.deepEqual(cursed.body.results, []);
+    assert.deepEqual([cursed.status, cursed.body.error.code], [400, 'bad_request']);
   });
 
   it('answers the catalog draw with dice.own 0 when the reader has no own item', async () => {
@@ -213,17 +226,14 @@ describe('POST /me/rolls/catalog', () => {
 
   it('removes an excluded own uuid, and never sends an id of the body to read 2', async () => {
     seed();
-    seed([{ kind: 'item', en: 'Not mine', tier: 'C' }], OTHER, 40);
-    const out = await draw({
-      counts: { item: 5 },
-      tiers: ['C'],
-      exclude: [uuid(1).toUpperCase(), uuid(40)]
-    });
+    seed([{ kind: 'item', en: 'Not mine', tier: 4 }], OTHER, 40);
+    const out = await draw({ ...CROWN, exclude: [uuid(1).toUpperCase(), uuid(40)] });
     assert.equal(out.status, 200);
+    assert.equal(out.body.results.length, 3);
     assert.ok(!out.body.results.some(isOwn));
     assert.equal(out.body.dice.own, 1);
     assert.deepEqual(read2(), []);
-    const kept = await draw({ counts: { item: 5 }, tiers: ['C'], exclude: [uuid(40)] });
+    const kept = await draw({ ...CROWN, exclude: [uuid(40)] });
     assert.deepEqual(read2(), [[uuid(1)]]);
     assert.equal(kept.body.results.filter(isOwn).length, 1);
   });
@@ -260,7 +270,7 @@ describe('POST /me/rolls/catalog', () => {
     seed();
     fake.state.fail = (name) =>
       name === 'get_homebrew_items' ? new Response('[]', { status: 200 }) : undefined;
-    const { status, body } = await draw({ counts: { item: 5 }, tiers: ['C'] });
+    const { status, body } = await draw({ ...CROWN, exclude: ARTIFACTS });
     assert.equal(status, 200);
     assert.equal(body.results.length, 1);
     assert.ok(!body.results.some(isOwn));
@@ -304,7 +314,10 @@ describe('POST /me/rolls/catalog', () => {
       jsonrpc: '2.0',
       id: 2,
       method: 'tools/call',
-      params: { name: 'roll_with_my_items', arguments: { counts: { item: 5 }, tiers: ['C'] } }
+      params: {
+        name: 'roll_with_my_items',
+        arguments: { ...CROWN, exclude: ARTIFACTS }
+      }
     };
     const res = await mcp(body);
     const parsed = await res.json();

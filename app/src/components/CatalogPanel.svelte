@@ -31,7 +31,6 @@
     drawByType,
     ownEntries,
     rerollOne,
-    type DrawTier,
     type DrawType
   } from '../lib/catalogRoll.js';
   import type { Dict } from '../lib/dict.js';
@@ -223,14 +222,10 @@
 
   /* Each counted row of «Настроить»: one narrowed row shows its value, several their
      number. */
-  const tierWord = (v: DrawTier): string =>
-    v === 'A' ? t.voaArtifact : v === 'C' ? t.voaCursed : v;
   const tierLit = $derived.by(() => {
     if (!c.tiers.length) return '';
-    const only = c.tiers.length === 1 ? c.tiers[0] : undefined;
-    if (only === 'A' || only === 'C') return tierWord(only);
-    const words = DRAW_TIERS.filter((v) => c.tiers.includes(v)).map(tierWord);
-    return (c.tiers.length === 1 ? t.drawTier : t.drawTiers).replace('%s', words.join(', '));
+    const on = DRAW_TIERS.filter((v) => c.tiers.includes(v));
+    return (on.length === 1 ? t.drawTier : t.drawTiers).replace('%s', on.join(', '));
   });
   const bookNames = $derived(
     DRAW_BOOKS.filter((b) => c.books.includes(b)).map((b) => srcName(b, app.lang))
@@ -400,7 +395,7 @@
         />
         {#each DRAW_TIERS as v (v)}
           <Chip
-            label={tierWord(v)}
+            label={v}
             on={c.tiers.includes(v)}
             onclick={() => {
               c.tiers = toggle(c.tiers, v);

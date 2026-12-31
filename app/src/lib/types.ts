@@ -39,9 +39,6 @@ export type Range = 'melee' | 'veryclose' | 'close' | 'far' | 'veryfar';
 /** Equipment tier. Always from a book: never inferred from the stats. */
 export type Tier = 1 | 2 | 3 | 4;
 
-/** Vault of Ages adds artifacts and cursed objects on top of the tiers. */
-export type VoaTier = Tier | 'A' | 'C';
-
 export const TABLE_IDS = [
   'core_item',
   'core_consumable',
@@ -116,10 +113,9 @@ export function isSection(v: string): v is Section {
 /** The stat block. Not only records in `eq` carry one. */
 export interface Equip {
   t: EquipKind;
-  /** `'A'` only for equipment the book prints in Vault of Ages' Artifacts
-   *  section; the record's own `tier` is then `'A'` too. Never inferred from
-   *  the stats. */
-  tier: Tier | 'A';
+  /** Absent where the book prints none (a Vault of Ages artifact) or the author of a
+   *  homebrew item chose none. Never inferred from the stats. */
+  tier?: Tier;
   cls?: EquipClass;
   tr?: Trait;
   rg?: Range;
@@ -180,12 +176,14 @@ export interface Record_ {
   eq?: Equip;
   /** The type of an editor draft that has no tier yet; only `previewOf` sets it. */
   eqType?: EquipKind;
-  /** The tier of Vault of Ages and Mighty Treasures loot (or a Vault of Ages section letter), or `'A'`
-   * beside an artifact's `eq.tier` - not equipment tier, which lives on
-   * `eq.tier` and is required there. The two overlap on 1-4 by coincidence
+  /** The tier of Vault of Ages, Mighty Treasures and homebrew loot - not equipment tier,
+   * which lives on `eq.tier`. The two overlap on 1-4 by coincidence
    * of range, not by meaning: never read this field where `eq.tier` is
    * meant, and never derive either from stats (`CLAUDE.md`). */
-  tier?: VoaTier;
+  tier?: Tier;
+  /** The Vault of Ages section past the four tiers the record is printed in; such a record
+   *  has no tier. */
+  voa_section?: 'artifact' | 'cursed';
   recall?: number;
   frame?: FrameId;
   starting?: boolean;

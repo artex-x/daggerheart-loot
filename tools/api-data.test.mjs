@@ -153,7 +153,7 @@ describe('the projections hold the pools the app draws', () => {
     for (const choice of [
       { tiers: [], books: [], frames: [] },
       { tiers: ['1'], books: [], frames: [] },
-      { tiers: ['A', 'C'], books: [], frames: [] },
+      { tiers: ['1'], books: ['voa'], frames: [] },
       { tiers: ['2'], books: ['core', 'hnf'], frames: [] },
       ...FRAME_ORDER.map((f) => ({ tiers: [], books: [], frames: [f] }))
     ]) {
@@ -459,6 +459,15 @@ describe('the search projection', () => {
       assert.deepEqual(got, [r.source, r.kind, r.table, r.tier, r.rarity], r.id);
     });
     for (const list of Object.values(index.codes)) assert.ok(list.length <= 64);
+  });
+
+  it('names the Vault of Ages section of each record that has one', () => {
+    const marked = LOOT.items.voa.filter((it) => it.voa_section);
+    assert.equal(marked.length, 14);
+    assert.deepEqual(
+      index.voa_sections,
+      Object.fromEntries(marked.map((it) => [it.id, it.voa_section]))
+    );
   });
 
   it('holds no TAB or line break in a name, folded names, and the card version', () => {
@@ -811,7 +820,7 @@ function decodeFacet(table, full, id, group) {
 }
 
 const SCHEMAS = {
-  'daggerheart-loot/api-search-index': ['shards', 'codes'],
+  'daggerheart-loot/api-search-index': ['shards', 'codes', 'voa_sections'],
   'daggerheart-loot/api-file-check-data': ['sets', 'refs', 'lines'],
   'daggerheart-loot/api-file-format': ['kind', 'file', 'rules', 'fields', 'example'],
   'daggerheart-loot/api-rolls': ['sections'],

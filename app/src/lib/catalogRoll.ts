@@ -18,8 +18,8 @@ import type { Record_ } from './types.js';
 export const DRAW_TYPES = ['weapon', 'secondary', 'armor', 'item', 'consumable'] as const;
 export type DrawType = (typeof DRAW_TYPES)[number];
 
-/** The values of the tier row: the four tiers, artifacts and cursed objects. */
-export const DRAW_TIERS = ['1', '2', '3', '4', 'A', 'C'] as const;
+/** The values of the tier row. */
+export const DRAW_TIERS = ['1', '2', '3', '4'] as const;
 export type DrawTier = (typeof DRAW_TIERS)[number];
 
 /** The «Книги» row: the books in book order, then the community items. */
@@ -41,7 +41,7 @@ export interface DrawEntry {
 }
 
 /** What narrows the pools: no tier means every record, no book every book, no frame none.
- *  A record with no tier fits every tier from 1 to 4. */
+ *  A record with no tier fits every tier. */
 export interface DrawChoice {
   tiers: readonly DrawTier[];
   books: readonly string[];
@@ -77,7 +77,7 @@ export function tierSet(
   rarity?: Rarity
 ): DrawTier[] {
   const printed = it.eq ? it.eq.tier : it.tier;
-  if (printed !== undefined) return [String(printed) as DrawTier];
+  if (printed != null) return [String(printed) as DrawTier];
   const r = rarity ?? it.print_rarity;
   return r ? ((RARITY_TIERS[r].match(/\d/g) ?? []) as DrawTier[]) : [];
 }
@@ -124,8 +124,8 @@ export function ownEntries(records: readonly OwnRecord[]): DrawEntry[] {
   });
 }
 
-/* A record with no tier fits every tier from 1 to 4, never artifacts or cursed objects. */
-const ANY_TIER: readonly DrawTier[] = DRAW_TIERS.slice(0, 4);
+/* A record with no tier fits every tier. */
+const ANY_TIER: readonly DrawTier[] = DRAW_TIERS;
 
 function keeps(e: DrawEntry, choice: DrawChoice): boolean {
   const tiers = e.tiers.length ? e.tiers : ANY_TIER;

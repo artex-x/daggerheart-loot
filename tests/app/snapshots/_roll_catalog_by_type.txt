@@ -41,9 +41,9 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     textbox "Расходники" [value=1 multiline=false readonly=false required=false]
     button "Все" [pressed=true]
     button "1" [pressed=false]
-    ... button x3 of 7 same-shape siblings elided
-    button "Артефакты" [pressed=false]
-    button "Проклятые предметы" [pressed=false]
+    button "2" [pressed=false]
+    button "3" [pressed=false]
+    button "4" [pressed=false]
     button "Источник все 17 книг, без сеттингов" [expanded=false]
     heading "Бросок: 5 предметов" [level=2]
     status ""
@@ -85,7 +85,6 @@ EN
 RU
 daggerheart.com
 Альтернативные таблицы
-Артефакты
 Броня
 Броня: На единицу больше
 Броня: На единицу меньше
@@ -138,7 +137,6 @@ daggerheart.com
 Предметы
 Предметы: На единицу больше
 Предметы: На единицу меньше
-Проклятые предметы
 Расходники
 Расходники: На единицу больше
 Расходники: На единицу меньше
@@ -190,9 +188,9 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     textbox "Consumables" [value=1 multiline=false readonly=false required=false]
     button "All" [pressed=true]
     button "1" [pressed=false]
-    ... button x3 of 7 same-shape siblings elided
-    button "Artifacts" [pressed=false]
-    button "Cursed objects" [pressed=false]
+    button "2" [pressed=false]
+    button "3" [pressed=false]
+    button "4" [pressed=false]
     button "Source all 17 books, no frames" [expanded=false]
     heading "Roll: 5 items" [level=2]
     status ""
@@ -243,13 +241,11 @@ Any
 Armor
 Armor: One higher
 Armor: One lower
-Artifacts
 By type
 Consumables
 Consumables: One higher
 Consumables: One lower
 Copy all
-Cursed objects
 EN
 Envoy's Attire
 Faunroot Seed

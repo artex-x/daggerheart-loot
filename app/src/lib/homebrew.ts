@@ -20,6 +20,7 @@ import type {
   Record_,
   RefCard,
   SetCard,
+  Tier,
   Trait
 } from './types.js';
 
@@ -102,7 +103,7 @@ export function counterFrom(max: number): number {
 export const SNAPSHOT_BYTES = 131072;
 
 export type HomebrewKind = 'item' | 'consumable' | 'equip';
-export type HomebrewTier = 1 | 2 | 3 | 4 | 'A' | 'C';
+export type HomebrewTier = Tier;
 
 export interface HomebrewStats {
   tr: Trait;
@@ -111,10 +112,10 @@ export interface HomebrewStats {
   dt: DamageType;
 }
 
-/** The stat block; the tier is typed by the author, never derived. */
+/** The stat block; the tier is typed by the author, never derived, and absent for none. */
 export interface HomebrewEquip {
   t: 'weapon' | 'secondary' | 'armor';
-  tier: 1 | 2 | 3 | 4 | 'A';
+  tier?: HomebrewTier;
   cls?: EquipClass;
   tr?: Trait;
   rg?: Range;
@@ -328,8 +329,7 @@ const EQ_KEYS = ['t', 'tier', 'cls', 'tr', 'rg', 'dmg', 'dt', 'bu', 'as', 'th', 
 const WEAPON_ONLY = ['cls', 'tr', 'rg', 'dmg', 'dt', 'bu', 'alt'];
 const STATS = ['tr', 'rg', 'dmg', 'dt'];
 const KINDS: readonly unknown[] = ['item', 'consumable', 'equip'];
-const TIERS: readonly unknown[] = [1, 2, 3, 4, 'A', 'C'];
-const EQ_TIERS: readonly unknown[] = [1, 2, 3, 4, 'A'];
+const TIERS: readonly unknown[] = [1, 2, 3, 4];
 const EQ_TYPES: readonly unknown[] = ['weapon', 'secondary', 'armor'];
 const CLASSES: readonly unknown[] = ['phy', 'mag'];
 const TRAITS: readonly unknown[] = [
@@ -354,7 +354,7 @@ export const ITEM_ENUMS: Readonly<Record<string, readonly unknown[]>> = {
   kind: KINDS,
   tier: TIERS,
   'eq.t': EQ_TYPES,
-  'eq.tier': EQ_TIERS,
+  'eq.tier': TIERS,
   'eq.cls': CLASSES,
   'eq.tr': TRAITS,
   'eq.rg': RANGES,
@@ -422,7 +422,7 @@ function equipProblems(eq: unknown, out: Problem[]): void {
     return;
   }
   oneOf(eq, 't', EQ_TYPES, 'eq', out);
-  oneOf(eq, 'tier', EQ_TIERS, 'eq', out);
+  if ('tier' in eq) oneOf(eq, 'tier', TIERS, 'eq', out);
   const t = eq['t'];
   if (t === 'weapon' || t === 'secondary') {
     oneOf(eq, 'cls', CLASSES, 'eq', out);
@@ -655,11 +655,6 @@ export function snapshotValid(v: unknown): boolean {
     )
   );
   if ('hid' in v && typeof v['hid'] !== 'string') return false;
-  if (rest['kind'] === 'equip' && 'tier' in rest) {
-    const eq = rest['eq'];
-    if (rest['tier'] !== 'A' || !isObj(eq) || eq['tier'] !== 'A') return false;
-    delete rest['tier'];
-  }
   return !contentProblems(rest).length;
 }
 
@@ -710,11 +705,11 @@ function namedOf(key: string, v: { en?: string; ru?: string }): NamedKey {
 }
 
 /** Returns the record an item draws as: its content without `section`, the key as `id`,
- *  each missing or empty language filled from the other, the record's `tier` `'A'` for an
- *  artifact, and its source with the section the source holds. `book` null is the default
- *  source. Of `cards`, the set card under the item's `set` and the rule cards its `refs`
- *  names are embedded in `cards`, in the catalog's card shape; absent when none is. `hid`,
- *  when given, is the item's row id, and `art` the row's picture, drawn as `img`. */
+ *  each missing or empty language filled from the other, and its source with the section the
+ *  source holds. `book` null is the default source. Of `cards`, the set card under the item's
+ *  `set` and the rule cards its `refs` names are embedded in `cards`, in the catalog's card
+ *  shape; absent when none is. `hid`, when given, is the item's row id, and `art` the row's
+ *  picture, drawn as `img`. */
 export function recordOf(
   key: string,
   c: HomebrewContent,
@@ -735,7 +730,6 @@ export function recordOf(
   };
   if (hid !== undefined) out.hid = hid;
   if (art) out.img = art;
-  if (c.eq?.tier === 'A') out.tier = 'A';
   const sets: Record<string, SetCard> = {};
   const refs: Record<string, RefCard> = {};
   for (const card of cards) {
@@ -759,9 +753,9 @@ export function recordOf(
 }
 
 /** Returns the content a record was made from (`recordOf`'s inverse): its own fields with
- *  no `id`, `src`, `hid`, picture, source or embedded cards, and no record `tier` of an
- *  artifact, which its stat block holds. The item lands in the default source; a picture
- *  travels by the row id, never in content (`homebrew_content_valid` refuses `img`). */
+ *  no `id`, `src`, `hid`, picture, source or embedded cards, and no record `tier` beside a
+ *  stat block. The item lands in the default source; a picture travels by the row id, never
+ *  in content (`homebrew_content_valid` refuses `img`). */
 export function contentOfRecord(r: HomebrewRecord): HomebrewContent {
   const rest: Record<string, unknown> = { ...r };
   for (const k of ['id', 'src', 'hid', 'img', 'book', 'cards']) {
@@ -790,15 +784,16 @@ export function copyName(name: string, taken: ReadonlySet<string>): string {
 
 /** Returns the content of a catalog record's copy: the fields an own item stores, with
  *  `craftFrom` as its `craft_from`; a record with a stat block copies as equipment, and the
- *  table and card-set placement (`roll`, `recall`, `frame`, `realm` and the like) and the
- *  set are left out. */
+ *  table and card-set placement (`roll`, `recall`, `frame`, `realm`, `voa_section` and the
+ *  like) and the set are left out. */
 export function copyContentOf(r: Record_, craftFrom: readonly string[]): HomebrewContent {
   const out: HomebrewContent = { kind: r.eq ? 'equip' : r.kind };
   for (const k of ['en', 'ru', 'ende', 'rud'] as const) if (r[k]) out[k] = r[k];
   if (!r.eq && r.tier !== undefined) out.tier = r.tier;
   const e = r.eq;
   if (e) {
-    const eq: HomebrewEquip = { t: e.t, tier: e.tier };
+    const eq: HomebrewEquip = { t: e.t };
+    if (e.tier != null) eq.tier = e.tier;
     if (e.cls) eq.cls = e.cls;
     if (e.tr) eq.tr = e.tr;
     if (e.rg) eq.rg = e.rg;

@@ -105,15 +105,13 @@ export interface StatLabels {
   tier: string;
   thresholds: string;
   armorScore: string;
-  /** Stands in for `tier N` on equipment the book prints among its artifacts. */
-  artifact: string;
 }
 
 /**
  * A stat block as a list of pieces, in the order the card and the table row
  * both use. Joined with a middle dot wherever one line is enough.
  *
- * The tier is on every piece of equipment, always taken from a book. Wondrous
+ * The tier is taken from a book, and left out where the book prints none. Wondrous
  * does not print one next to the item, but its "Loot items by environment"
  * table binds each piece to a location and the location has a tier. It is never
  * guessed from the stats: damage bands for adjacent tiers overlap, and the
@@ -134,8 +132,8 @@ export function eqParts(
   if (!e) return [];
 
   const out: string[] = opts.noType ? [] : [pick(EQ_TYPE[e.t], lang)];
-  if (!opts.noTier)
-    out.push(e.tier === 'A' ? labels.artifact : `${labels.tier} ${String(e.tier)}`);
+  /* The API's rows hold `null` for no tier. */
+  if (!opts.noTier && e.tier != null) out.push(`${labels.tier} ${String(e.tier)}`);
   out.push(...eqCells(it, lang, labels));
   return out.filter(Boolean);
 }
@@ -158,7 +156,7 @@ export function statPairs(
   lang: Lang,
   t: Pick<Dict, 'pcDmg' | 'eqRange' | 'eqTrait' | 'eqBurden' | 'eqClass' | 'eqTh' | 'eqScore'>
 ): StatPair[] {
-  const cells = eqCells(it, lang, { tier: '', thresholds: '', armorScore: '', artifact: '' });
+  const cells = eqCells(it, lang, { tier: '', thresholds: '', armorScore: '' });
   const order: [string, number][] =
     it.eq?.t === 'armor'
       ? [
@@ -179,7 +177,7 @@ export function statPairs(
   });
 }
 
-/** Returns the chip of a full loot card, its numeric tier. `'A'` and `'C'` are badges. */
+/** Returns the chip of a full loot card, its tier. */
 export function cardStats(it: Record_, labels: Pick<StatLabels, 'tier'>): string[] {
   return typeof it.tier === 'number' ? [`${labels.tier} ${String(it.tier)}`] : [];
 }

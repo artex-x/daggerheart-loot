@@ -6,8 +6,14 @@ describe('the tags a catalog row hides', () => {
     expect(hiddenTags('eq_weapon', {}, false)).toEqual({
       kind: true,
       tier: false,
+      section: false,
       src: false
     });
+  });
+
+  it('hides the mark of an artifact only on the table that heads its section', () => {
+    expect(hiddenTags('voa', {}, true).section).toBe(true);
+    expect(hiddenTags('eq_weapon', {}, true).section).toBe(false);
   });
 
   it('hides the tier under a tier heading or one picked tier, and the source under one picked book', () => {
@@ -21,6 +27,7 @@ describe('the tags a catalog row hides', () => {
     expect(hiddenTags('core_item', {}, false)).toEqual({
       kind: true,
       tier: false,
+      section: false,
       src: true
     });
   });
@@ -41,6 +48,7 @@ describe('the tags a catalog row hides', () => {
     expect(hiddenTags('homebrew', {}, false)).toEqual({
       kind: false,
       tier: false,
+      section: false,
       src: true
     });
   });

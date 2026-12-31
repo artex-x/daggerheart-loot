@@ -114,10 +114,6 @@
   /* The language the name and description boxes show: the item's own on load, then the
      switch's. */
   let editIn = $state<Lang>('ru');
-  /* The tiers the row was loaded with or last saved with: a stored «Артефакт» or
-     «Проклятый предмет» stays a choice until a saved change drops it. */
-  let heldTier = $state<ItemDraft['tier']>('');
-  let heldEqTier = $state<ItemDraft['eqTier']>('');
   let formLoaded = $state(false);
   let missing = $state(false);
   let problems = $state.raw<Problem[]>([]);
@@ -171,8 +167,6 @@
     loadedArt = r?.art ?? null;
     art = { kind: 'keep' };
     draft = draftOf(r);
-    heldTier = draft.tier;
-    heldEqTier = draft.eqTier;
     const c = r?.content;
     relOpen = !!(c && (c.eq?.line || c.craft || c.craft_from || c.set || c.refs));
     loaded = JSON.stringify(draft);
@@ -299,7 +293,7 @@
   });
   const sub = $derived(
     whereFrom(preview, lang) +
-      (draft.kind === 'equip' && draft.eqTier !== '' && draft.eqTier !== 'A'
+      (draft.kind === 'equip' && draft.eqTier !== '' && draft.eqTier !== 'none'
         ? ` · ${t.tier} ${draft.eqTier}`
         : '')
   );
@@ -464,8 +458,6 @@
     revision = rev;
     base = content;
     loaded = sent.draft;
-    heldTier = sentDraft().tier;
-    heldEqTier = sentDraft().eqTier;
     banner = null;
     const { name } = sent;
     app.say((t) => (made ? t.hbCreated : t.hbSaved).replace('%s', name));
@@ -773,29 +765,16 @@
     { value: 'equip' as const, label: t.fEquip }
   ]);
   const TYPES = $derived(pair(EQ_TYPE) as { value: ItemDraft['t']; label: string }[]);
-  /* 'A' and 'C' are Vault of Ages categories: a new item cannot take them, a stored one
-     keeps its own (docs/specs/FEATURES.md, "Homebrew"). */
+  const RANKS = (['1', '2', '3', '4'] as const).map((value) => ({ value, label: value }));
   const TIERS = $derived<{ value: ItemDraft['tier']; label: string }[]>([
     { value: '', label: t.hbNoTier },
-    { value: '1', label: '1' },
-    { value: '2', label: '2' },
-    { value: '3', label: '3' },
-    { value: '4', label: '4' },
-    ...(draft.tier === 'A' || heldTier === 'A'
-      ? [{ value: 'A' as const, label: t.voaArtifact1 }]
-      : []),
-    ...(draft.tier === 'C' || heldTier === 'C'
-      ? [{ value: 'C' as const, label: t.voaCursed1 }]
-      : [])
+    ...RANKS
   ]);
+  /* «Без ранга» is a choice of its own here: a new item's stat block starts with none
+     pressed (docs/specs/FEATURES.md, "Homebrew"). */
   const EQ_TIERS = $derived<{ value: ItemDraft['eqTier']; label: string }[]>([
-    { value: '1', label: '1' },
-    { value: '2', label: '2' },
-    { value: '3', label: '3' },
-    { value: '4', label: '4' },
-    ...(draft.eqTier === 'A' || heldEqTier === 'A'
-      ? [{ value: 'A' as const, label: t.voaArtifact1 }]
-      : [])
+    { value: 'none', label: t.hbNoTier },
+    ...RANKS
   ]);
   const CLASSES = $derived(pair(EQ_CLS) as { value: ItemDraft['cls']; label: string }[]);
   const TRAITS = $derived(pair(EQ_TRAIT) as { value: ItemDraft['tr']; label: string }[]);
@@ -1229,7 +1208,6 @@
                 describedby={errId('hb-tier')}
                 neutral
                 oneLine
-                grid={TIERS.length > 5}
                 onchange={(v: ItemDraft['tier']) => {
                   set('tier', v, 'hb-tier');
                 }}

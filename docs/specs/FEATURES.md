@@ -270,9 +270,13 @@ are `app/src/lib/catalogRoll.ts`).
   (`print_rarity`)
   (`docs/decisions/2026-12-03-the-whole-catalog-tier-is-the-book-tier-else-the-rarity-advice.md`,
   `docs/decisions/2026-12-09-a-cards-printed-rarity-is-a-hidden-field-that-only-the-tier-rule-reads.md`).
-  A record with neither fits every tier: it joins each pick of «1»-«4» and «Все», never
-  «Артефакты» or «Проклятые предметы», and its card shows no tier
+  A record with neither fits every tier: it joins each pick of «1»-«4» and «Все», and its
+  card shows no tier
   (`docs/decisions/2026-12-09-a-whole-catalog-record-with-no-tier-fits-every-tier-from-1-to-4.md`).
+  The artifacts and cursed objects of Vault of Ages are such records, so a tier 1 roll can
+  give one: the GM rerolls it, and no option keeps them out (owner, 2026-12-31). A roll of
+  artifacts alone is the Vault of Ages page with the section «Артефакты»
+  (`docs/decisions/2026-12-31-artifact-and-cursed-are-sections-of-vault-of-ages-not-tiers.md`).
   The tables' «Ранг» filter still reads the book tier only.
   At one picked tier the pool holds the records of that tier; at several tiers or «Все» a
   line is one entry, shown at a random picked tier it has (an exception to the
@@ -296,8 +300,7 @@ are `app/src/lib/catalogRoll.ts`).
     change empties sets its counter to 0. Under «Любые» the caption names the whole pool.
   - «Ранг» / "Tier" and «Книги» / "Books" are filter rows ("Tables and search"): «Все»
     first, the neutral pressed default; a pick is gold; several picks are allowed; «Все»
-    clears them. The tier values: 1-4, «Артефакты», «Проклятые предметы» (the five Vault
-    of Ages cursed objects).
+    clears them. The tier values: 1-4.
   - The fold «Источник» / "Source", closed, whose summary names the choice («все 17 книг,
     без сеттингов» / "all 17 books, no frames", «Core, Hope & Fear» for one book,
     «5 книг» / "5 books" for two or more, «17 книг + Пир зверей» for one frame, «17 книг + 2
@@ -565,13 +568,19 @@ are `app/src/lib/catalogRoll.ts`).
   narrow to Core and Hope & Fear (239 / 73 / 69). Frame, Vault of Ages,
   The Dragon's Vault, Arazo's Artifacts, Many Worlds Tavern, Wondrous
   Environments and Dread GM Toolbox equipment appears there too.
-- An equipment table is sectioned by tier, `Ранг 1` to `Ранг 4`, then
-  `Артефакты` (key `tA`) for equipment the book prints in its Artifacts
-  section (`eq.tier: 'A'`); a section with no rows is not drawn. The stat
-  line, copied text and the stub page read `Артефакт` / `Artifact` where the
-  rank goes; the tier facet offers an `A` chip, `Артефакты` / `Artifacts`
-  (the section's label, as on the `voa` table), only on a table whose kind has
-  such a record; the suggested price is the legendary item band.
+- An equipment table is sectioned by tier, `Ранг 1` to `Ранг 4`, then «Без ранга» /
+  "No tier" (key `tnone`) for the equipment with no tier: Oath of Balance, which Vault of
+  Ages prints among its artifacts, and a reader's own untiered pieces; a section with no rows
+  is not drawn. The stat line and copied text of such a piece hold no rank word. The «Ранг»
+  filter reads the book tier only, so the section stands under «Все» and no chip picks it.
+- **The mark of an artifact or a cursed object** (`voa_section`, on 14 Vault of Ages records
+  that have no tier): the badge «Артефакт» / "Artifact" or «Проклятый предмет» / "Cursed
+  object" on a card, a table row, a search result, an opened list row and, after the kind
+  badge, a tile of the grid view. The `voa` table heads the sections «Артефакты» and
+  «Проклятые предметы», so its rows and tiles draw no mark. That table's filter row is «Раздел
+  книги» / "Section", with the six sections, as the roll page's row names them. The suggested
+  price is the legendary band of an item or a consumable. A copy of such a record in
+  «Хоумбрю» has no tier and no mark: the mark belongs to the book.
 - A signed-in author's own equipment joins the equipment table of its type,
   in its tier section after the books' records. The `src` facet then offers
   `hb` («Без источника» / "No source", own items with no source) and each own source after the
@@ -842,7 +851,9 @@ are `app/src/lib/catalogRoll.ts`).
   item and card limits and `import_homebrew`'s 1000 rows; past either the
   import is refused whole and nothing is written. A homebrew entry is never
   skipped as unknown; its snapshot is optional, and one that is present is
-  checked whole. Its own refusals read «snapshot: не копия предмета - сверьте
+  checked whole. A tier outside 1-4 in a snapshot, and a `tier` beside a stat block, read as
+  field lines with their own paths («tier «A»: допустимые значения - 1, 2, 3, 4»), and the
+  snapshot's line is then left out. Its own refusals read «snapshot: не копия предмета - сверьте
   поля с описанием в llms.txt» and «id «...»: не ключ своего предмета - hb_ и
   16 знаков a-z, 2-7». While the account's own items load, a version 2 or 3
   file with a homebrew entry, with or without a snapshot, draws «Ваши
@@ -2012,7 +2023,8 @@ address kept, and no add-to-list control is drawn.
   sectioned by a value the record itself carries (`other_frames` by `frame`,
   `community` by `community`), the record's own section leaf: a community
   record reads `Предметы сообществ · Великородное` / `Community items · Highborne`, and a
-  Vault of Ages artifact or cursed object carries that word in the same line
+  Vault of Ages artifact or cursed object carries that word in the same line, on the page, in
+  the stub and in the read API's `path`
   (`Vault of Ages · Артефакт` / `Vault of Ages · Artifact`, `· Проклятый
   предмет` / `· Cursed object`). The print card's source line and a generated
   share stub's subtitle are paths too, and are held to the same rule: a Many Worlds Tavern card prints
@@ -2020,7 +2032,7 @@ address kept, and no add-to-list control is drawn.
   equipment record's stub subtitle follows the path with its stat line,
   which drops the equipment type on the `eq_*` tables (the path names it)
   and the tier wherever the path already names it (a record with no roll
-  number, and an artifact). The
+  number). The
   section leaf is not generalised past this set - a table earns one only when
   it is sectioned by a value the record itself carries, or, for Vault of
   Ages, by the book's own tiers; extending the rule to every table was
@@ -2548,7 +2560,8 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   every input; in the print view, a warning after its counter, below; typing it
   rebuilds no relation of the card, which no relation line draws), «Картинка»
   (below), and for loot and consumables «Ранг» («Без ранга», 1-4)); for
-  equipment «Характеристики» / "Stats" («Ранг» (1-4, no default), for weapons
+  equipment «Характеристики» / "Stats" («Ранг» («Без ранга», 1-4, nothing pressed on a new
+  item: a save asks for a choice), for weapons
   «Класс», «Характеристика», «Дистанция», «Урон», «Тип урона» («Физический»,
   «Магический», «Оба» / "Physical", "Magic", "Both"), «Хват» and the disclosure
   «Второй набор характеристик», for armor «Показатель брони» and «Пороги
@@ -2556,16 +2569,16 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   источник...», which makes the source at once and selects it), for a named source «Раздел» (with
   «+ Новый раздел...»; a source change resets it)). From 1000 px the short
   choices of the last two groups pair in two columns; «Хват» keeps a row of its own. «Тип
-  снаряжения», «Характеристика», «Дистанция», «Хват» and a tier with six options are grids of boxes
+  снаряжения», «Характеристика», «Дистанция» and «Хват» are grids of boxes
   where they do not fit one row (DESIGN.md, "Segmented control").
   «Характеристика» and the second set's offer the six traits, «Характеристика
   Заклинателя» and «Любая» / "Any" (`any`, the weapon takes any trait, as the
   catalog's mw47 does; owner, 2026-10-21).
-  «Артефакт» and «Проклятый предмет» are Vault of Ages categories: a new
-  item cannot take them, and an item stored with one shows it after 4,
-  pressed, until a saved change of the tier drops it; the store and the
-  import keep accepting both
-  (`docs/decisions/2026-10-02-the-homebrew-editor-offers-no-tier-and-tiers.md`).
+  A tier is 1-4 or none, for loot and equipment alike, in the editor, the store and the
+  import. Only the editor asks for the choice on equipment: a file or an API call that leaves
+  `eq.tier` out makes an item with no tier. Such a piece stands under «Без ранга» in its
+  table, prints with no tier band and has no suggested price
+  (`docs/decisions/2026-12-31-artifact-and-cursed-are-sections-of-vault-of-ages-not-tiers.md`).
   «Пороги урона» is the caption of two boxes, each with its own label:
   «Порог Ощутимого урона» / "Major threshold" and «Порог Тяжелого урона» /
   "Severe threshold" (the terms of `ru.daggerheart.su/rule/damage-threshold`,
@@ -2582,7 +2595,7 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   set holds a value, empties the set and its lines, keeps the rest of the form
   and focuses the set's
   button. The card follows «Тип» and «Тип снаряжения» at once: the type's badge
-  and glyph draw with no tier. It draws no stat block until a tier is chosen: a
+  and glyph draw with no tier. It draws no stat block until a tier or «Без ранга» is chosen: a
   tier is never shown that the author did not choose. The type and the weapon
   values stay in the form while another kind or type is chosen.
   The foot of the screen card, in the column and in the sheet, holds a link state
@@ -3102,8 +3115,9 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   line wraps, right-aligned, in the whole width; the fit ladder then shrinks
   the text for the taller bottom. The
   editor's print view draws the same card with the same fit ("Homebrew").
-- An artifact weapon (`eq.tier: 'A'`) prints as a loot artifact card does: the
-  tag `Артефакт`, then its class tag, no tier band, and its damage strip.
+- An artifact weapon prints as a loot artifact card does: the tag `Артефакт` (its
+  `voa_section`), then its class tag, no tier band, and its damage strip. Any other
+  equipment with no tier prints its type tag and no tier band.
 - A card printed from a list shows the list's count after its name as ` ×N`
   (a space, U+00D7, the number), only for a count over 1 - the same suffix
   the list's copied text puts after the name (`qtySuffix` in `share.ts`). The

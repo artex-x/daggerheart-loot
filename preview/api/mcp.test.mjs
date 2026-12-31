@@ -893,11 +893,8 @@ const RARITIES = ['common', 'uncommon', 'rare', 'very_rare', 'legendary'];
 const bandText = (b) => `${String(b[0])}-${String(b[1])}`;
 const noRarity = () => undefined;
 const eqBand = (t, tier) => guessBand({ id: 'x', kind: 'equip', eq: { t, tier } }, noRarity);
-const lootBand = (kind, rarity, tier) =>
-  guessBand(
-    { id: 'x', kind, ...(tier === undefined ? {} : { tier }) },
-    () => rarity ?? undefined
-  );
+const lootBand = (kind, rarity, over = {}) =>
+  guessBand({ id: 'x', kind, ...over }, () => rarity ?? undefined);
 /** Returns the rarity whose item band equals `band`. */
 const rarityOfBand = (band) =>
   RARITIES.find((r) => bandText(lootBand('item', r)) === bandText(band)) ?? 'none';
@@ -906,14 +903,26 @@ const rarityOfBand = (band) =>
 function priceSentence() {
   const eq = (t) => [1, 2, 3, 4].map((n) => bandText(eqBand(t, n))).join(', ');
   const loot = (kind) => RARITIES.map((r) => bandText(lootBand(kind, r))).join(', ');
-  const tiers = ['1', '2', '3', '4', 'A', 'C']
-    .map((t) => `${t} ${rarityOfBand(lootBand('item', undefined, t))}`)
+  const tiers = [1, 2, 3, 4]
+    .map((tier) => `${String(tier)} ${rarityOfBand(lootBand('item', undefined, { tier }))}`)
     .join(', ');
+  const marked = { voa_section: 'artifact' };
+  assert.deepEqual(
+    guessBand({ id: 'x', kind: 'equip', eq: { t: 'weapon' }, ...marked }, noRarity),
+    lootBand('item', 'legendary')
+  );
+  assert.deepEqual(
+    lootBand('consumable', undefined, { voa_section: 'cursed' }),
+    lootBand('consumable', 'legendary')
+  );
+  assert.equal(eqBand('armor', undefined), null);
   return (
     `weapon or secondary, tier 1-4: ${eq('weapon')}; armor, tier 1-4: ${eq('armor')}; ` +
     `item, common to legendary: ${loot('item')}; consumable, common to legendary: ${loot('consumable')}. ` +
-    `An artifact weapon (tier A) prices as a ${rarityOfBand(eqBand('weapon', 'A'))} item; ` +
-    `loot with no rarity takes its printed tier (${tiers}), else ${rarityOfBand(lootBand('item'))}.`
+    'A Vault of Ages artifact or cursed object prices as a ' +
+    `${rarityOfBand(lootBand('item', undefined, marked))} item or consumable; ` +
+    `loot with no rarity takes its printed tier (${tiers}), else ${rarityOfBand(lootBand('item'))}; ` +
+    'equipment with no tier has no guess.'
   );
 }
 

@@ -176,7 +176,7 @@ describe('«Настроить»', () => {
       within(tier)
         .getAllByRole('button')
         .map((b) => b.textContent.trim())
-    ).toEqual(['Все', '1', '2', '3', '4', 'Артефакты', 'Проклятые предметы']);
+    ).toEqual(['Все', '1', '2', '3', '4']);
     const fold = within(panel).getByRole('button', { name: /Источник/ });
     expect(fold).toHaveAttribute('aria-expanded', 'false');
     expect(fold.textContent).toContain('все 17 книг, без сеттингов');
@@ -322,7 +322,7 @@ describe('«Настроить»', () => {
     expect(screen.queryByText('При этом ранге и источнике ничего нет.')).toBeNull();
   });
 
-  it('narrows by a tier pick, gold, and «Все» clears it; a cursed pick empties the pools', async () => {
+  it('narrows by a tier pick, gold, and «Все» clears it', async () => {
     render(App, { env: at() });
     await userEvent.click(settings());
     const tier = screen.getByRole('group', { name: 'Ранг' });
@@ -342,7 +342,18 @@ describe('«Настроить»', () => {
     expect(screen.getAllByText('из 1')).toHaveLength(2);
     await userEvent.click(screen.getByRole('button', { name: 'Любые' }));
     await userEvent.click(within(tier).getByRole('button', { name: 'Все' }));
-    await userEvent.click(within(tier).getByRole('button', { name: 'Проклятые предметы' }));
+    expect(screen.getByText('из 4')).toBeInTheDocument();
+  });
+
+  it('empties the pools at a tier no record has, and the plate resets the settings', async () => {
+    const tiered = fakeData({
+      items: { core_item: [rec('i1', 'item', { roll: 1, tier: 2 })] },
+      eq: LOOT.eq ?? []
+    });
+    render(App, { env: at('narrow', { data: tiered }) });
+    await userEvent.click(settings());
+    const tier = screen.getByRole('group', { name: 'Ранг' });
+    await userEvent.click(within(tier).getByRole('button', { name: '4' }));
     expect(heading()).toBe('Бросок: ничего');
     expect(rollButton()).toBeDisabled();
     expect(screen.getByText('Нечего бросать')).toBeInTheDocument();
@@ -506,19 +517,25 @@ describe('own items', () => {
   });
 
   it.each([
-    ['ru', 'Свои предметы', 'Ранг', 'Проклятые предметы', 'Все'],
-    ['en', 'Own items', 'Tier', 'Cursed objects', 'All']
+    ['ru', 'Свои предметы', 'Ранг', 'Все'],
+    ['en', 'Own items', 'Tier', 'All']
   ] as const)(
     'keeps the switch enabled and its choice when no own item fits the tier (%s)',
-    async (lang, label, tierGroup, cursed, all) => {
-      const cloud = fakeCloud(SEED, 'gm1');
+    async (lang, label, tierGroup, all) => {
+      /* An own item with no tier fits every tier, so each of these holds tier 2. */
+      const seed = JSON.parse(JSON.stringify(SEED)) as typeof SEED;
+      for (const { content } of seed.homebrew.gm1.items) {
+        if (content.eq) content.eq.tier = 2;
+        else content.tier = 2;
+      }
+      const cloud = fakeCloud(seed, 'gm1');
       render(App, { env: at('narrow', { cloud }) });
       if (lang === 'en') await userEvent.click(screen.getByRole('button', { name: 'EN' }));
       await userEvent.click(settings());
       const own = await screen.findByRole('switch', { name: `${label} (4)` });
       await userEvent.click(own);
       const tier = screen.getByRole('group', { name: tierGroup });
-      await userEvent.click(within(tier).getByRole('button', { name: cursed }));
+      await userEvent.click(within(tier).getByRole('button', { name: '4' }));
       const none = screen.getByRole('switch', { name: `${label} (0)` });
       expect(none).toBeEnabled();
       expect(none).toBeChecked();

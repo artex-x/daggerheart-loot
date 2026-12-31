@@ -65,11 +65,13 @@ import { rollPool, isRung } from '../app/src/lib/roll.ts';
 import { PICKER_ROLL, ROLL_MODES, ROLL_TABLE, rowsOf } from '../app/src/lib/rollTables.ts';
 import { SECTION_PROP } from '../app/src/lib/sectionProps.ts';
 import {
-  VOA_SECTIONS,
+  EQ_PARTS,
   communityParts,
+  eqPartName,
+  eqPartOf,
   sectionParts,
-  voaParts,
-  voaSectionName
+  voaPartOf,
+  voaParts
 } from '../app/src/lib/sections.ts';
 import { TABLE_GROUPS, pickerLabel, pickerParts } from '../app/src/lib/tables.ts';
 import { SECTIONS } from '../app/src/lib/types.ts';
@@ -126,7 +128,6 @@ function chunkText(lines, dv) {
 
 const ROLL_SECTIONS = SECTIONS.filter((s) => s.startsWith('roll/'));
 const EQ_TABLES = { eq_weapon: 'weapon', eq_secondary: 'secondary', eq_armor: 'armor' };
-const EQ_TIERS = VOA_SECTIONS.filter((k) => k !== 'C').map(String);
 const LEAN_FIELDS = [
   'id',
   'src',
@@ -136,6 +137,7 @@ const LEAN_FIELDS = [
   'ru',
   'eq',
   'tier',
+  'voa_section',
   'community',
   'community_ru',
   'realm',
@@ -196,10 +198,10 @@ const apiKindOf = (it) => (it.eq ? it.eq.t : it.kind === 'consumable' ? 'consuma
 
 /** Returns the part of a table row: the value of the table's section property, else null. */
 function partOf(table, it, rarity) {
-  if (table === 'voa') return String(it.tier);
+  if (table === 'voa') return voaPartOf(it);
   if (table === 'community') return it.community ?? null;
   if (table === 'other_frames') return it.frame ?? null;
-  if (table in EQ_TABLES) return String(it.eq.tier);
+  if (table in EQ_TABLES) return eqPartOf(it);
   if (table === 'alt_item' || table === 'alt_consumable') return rarity ?? null;
   const prop = SECTION_PROP[table];
   return prop ? prop.valueOf(it) || null : null;
@@ -268,7 +270,7 @@ function rowOf(index, table, { it, n, rarity }) {
     n: n ?? it.roll ?? null,
     name: pair((lang) => (lang === 'ru' ? it.ru || it.en : it.en)),
     kind: apiKindOf(it),
-    tier: it.eq ? it.eq.tier : (it.tier ?? null),
+    tier: (it.eq ? it.eq.tier : it.tier) ?? null,
     rarity: index.rarityOf(it.id) ?? null,
     part: partOf(table, it, rarity),
     rung: isRung(it),
@@ -293,10 +295,7 @@ function partsOf(index, table) {
     return FRAME_ORDER.map((id) => ({ id, name: pair((lang) => frameName(id, lang)) }));
   }
   if (table in EQ_TABLES) {
-    return EQ_TIERS.map((id) => ({
-      id,
-      name: pair((lang) => voaSectionName(id === 'A' ? 'A' : Number(id), dict(lang)))
-    }));
+    return EQ_PARTS.map((id) => ({ id, name: pair((lang) => eqPartName(id, dict(lang))) }));
   }
   if (table === 'alt_item' || table === 'alt_consumable') {
     return RARITIES.map((id) => ({ id, name: pair((lang) => dict(lang)[rarityKey(id)]) }));
@@ -413,13 +412,13 @@ function tableFiles(index) {
       const rows = tableEntries(index, table).map((e) => rowOf(index, table, e));
       const id = tableIdOf(table);
       if (table in EQ_TABLES) {
-        for (const tier of EQ_TIERS) {
-          out.set(`apidata/table/${id}/${tier}.json`, {
+        for (const part of EQ_PARTS) {
+          out.set(`apidata/table/${id}/${part}.json`, {
             format: 'daggerheart-loot/api-table',
             version: 1,
             table: id,
-            part: tier,
-            rows: rows.filter((r) => r.part === tier)
+            part,
+            rows: rows.filter((r) => r.part === part)
           });
         }
       } else {
@@ -618,12 +617,13 @@ function summaryFiles(catalog) {
 }
 
 /**
- * Returns the search projection of the catalog: `index` (the code lists) and `shards` (the
- * lines of each file). A line is five code characters (source, kind, table, tier, rarity),
+ * Returns the search projection of the catalog: `index` (the code lists, and the
+ * `voa_section` of each record that has one, by id) and `shards` (the lines of each file).
+ * A line is five code characters (source, kind, table, tier, rarity),
  * then the folded Russian and English names, the id, the card version and the display names,
  * separated by TABs (docs/specs/CONTRACTS.md section 5).
  */
-function searchFiles(catalog) {
+function searchFiles(catalog, index) {
   const fields = ['source', 'kind', 'table', 'tier', 'rarity'];
   const seen = Object.fromEntries(fields.map((f) => [f, new Map()]));
   const codes = Object.fromEntries(fields.map((f) => [f, []]));
@@ -674,7 +674,13 @@ function searchFiles(catalog) {
       version: 1,
       shards: shards.length,
       summaries: summaries.map((list) => list.length),
-      codes
+      codes,
+      voa_sections: Object.fromEntries(
+        catalog.ids.flatMap((id) => {
+          const section = index.byId.get(id).voa_section;
+          return section ? [[id, section]] : [];
+        })
+      )
     },
     shards,
     summaries
@@ -817,7 +823,7 @@ export function renderApiData(loot, audit, versions = {}) {
   for (const [path, v] of rollFiles(loot, index, catalog.chunkOf, catalog.lineOf)) add(path, v);
   for (const [path, v] of drawFiles(index, catalog.chunkOf, catalog.lineOf)) add(path, v);
   for (const [path, v] of tableFiles(index)) add(path, v);
-  const search = searchFiles(catalog);
+  const search = searchFiles(catalog, index);
   add('apidata/search/index.json', search.index);
   search.shards.forEach((lines, n) => add(`apidata/search/${String(n)}.txt`, { lines }));
   search.summaries.forEach((lines, n) => add(`apidata/summary/${String(n)}.txt`, { lines }));

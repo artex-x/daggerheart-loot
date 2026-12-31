@@ -678,8 +678,7 @@ describe('itemOf', () => {
         kind: 'equip',
         en: 'Blade',
         ru: 'Клинок',
-        eq: { t: 'weapon', tier: 2, line: 'q1' },
-        tier: 'A'
+        eq: { t: 'weapon', line: 'q1' }
       }
     ],
     updated_at: '2026-10-07T10:00:00Z',
@@ -712,8 +711,7 @@ describe('itemOf', () => {
         ru: 'Клинок',
         ende: '',
         rud: '',
-        tier: 'A',
-        eq: { t: 'weapon', tier: 2, line: 'q1' }
+        eq: { t: 'weapon', line: 'q1' }
       }
     ]);
   });

@@ -1,0 +1,15 @@
+# 2026-12-31 - Artifact and cursed are sections of Vault of Ages, not tiers
+
+- Task: `vault-only-ranks` (owner, 2026-12-31: "I want NOT TO HAVE Artifact or Cursed tiers at all"; such items become "No tier" and stay marked "in their sections", by a mechanism of the source, as a community is; the defaults below were taken while the owner was away).
+- Decision: the tier values `A` and `C` are gone from the data, the editor, the filters, the files, the database, the API and MCP. The 14 Vault of Ages records have no tier and a field of that source, `voa_section` (`artifact`, `cursed`), which `app/src/lib/sections.ts` alone reads: the mark on the card, the path leaf, the section of the book's table and roll page, the legendary price guess. A «Вся база» roll at any tier can give one (owner: the GM rerolls).
+- The part ids `1`-`4`, `A`, `C` of `voa` stay: they are address words of the book's sections (`tA`, `f_tier-A` on that table, `part=A`). An equipment table heads its untiered pieces «Без ранга» (`tnone`, `part=none`).
+- Defaults the owner can reverse: the «Ранг» filter of a table or a share link reads the book tier only, so Oath of Balance shows under «Все» alone and no chip finds it; homebrew equipment may have no tier (`eq.tier` is optional), because a copy of Oath of Balance has none and a tier is never inferred. Trade-off: a file or an API call that forgets `eq.tier` now passes; only the editor asks.
+- One departure from "no special case in common filters": `RETIRED_RANKS` drops `A` and `C` from an old equipment or share link, which would else open an empty table with no chip that says why.
+- Contracts narrow in place, as recorded exceptions: the four file schemas (no stored item held a letter) and API v1 (1.8.0). A file exported before with a letter is refused and names the field, its path and 1-4 (owner: an error, no conversion). One migration clears a stored letter.
+- Rejected: new part ids (they break links for no gain); a second filter group beside `tier` (tier 2 with artifacts is empty, and `f_tier-1-A` stops working); a homebrew mark (it belongs to the book); a roll option that keeps artifacts out (owner); file and API versions beside the old ones (the letters would stay readable for good); a tolerant release before the narrow check (it protects data that does not exist).
+- Supersedes in part "Artifact equipment: `eq.tier: 'A'`, printed as a loot artifact card" (2026-09-23): the letter, the section and the chip; the print card stays.
+- Supersedes in part "The homebrew editor offers no tier and tiers 1-4; a stored A or C tier stays" (2026-10-02): equipment also offers «Без ранга», and no letter stays.
+- Supersedes in part "The whole-catalog tier is the book tier, else the rarity advice" (2026-12-03): no artifact or cursed tier.
+- Supersedes in part "A whole-catalog record with no tier fits every tier from 1 to 4" (2026-12-09): 1-4 is every tier.
+- Supersedes in part "API v1 is public read, frozen, with a v2 beside it for a break" (2026-11-12): two tier values and one part left v1.
+- Supersedes in part "A value list of a frozen file schema widens in place" (2026-10-21): the letter tiers narrowed it once.

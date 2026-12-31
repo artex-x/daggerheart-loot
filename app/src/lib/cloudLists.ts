@@ -293,15 +293,13 @@ function relatedOf(v: unknown): HomebrewRecord | null {
     rud: ''
   };
   const tier = v['tier'];
-  if (typeof tier === 'number' || typeof tier === 'string') {
-    r.tier = tier as NonNullable<HomebrewRecord['tier']>;
-  }
+  if (typeof tier === 'number') r.tier = tier as NonNullable<HomebrewRecord['tier']>;
   const eq = v['eq'];
   if (isObj(eq)) {
     const out: Partial<HomebrewEquip> = {};
     if (typeof eq['t'] === 'string') out.t = eq['t'] as HomebrewEquip['t'];
-    if (typeof eq['tier'] === 'number' || typeof eq['tier'] === 'string') {
-      out.tier = eq['tier'] as HomebrewEquip['tier'];
+    if (typeof eq['tier'] === 'number') {
+      out.tier = eq['tier'] as NonNullable<HomebrewEquip['tier']>;
     }
     if (typeof eq['line'] === 'string') out.line = eq['line'];
     r.eq = out as NonNullable<HomebrewRecord['eq']>;

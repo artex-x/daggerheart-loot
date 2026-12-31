@@ -248,13 +248,13 @@ describe('the error lines of a refused homebrew file', () => {
     const weapon = { t: 'weapon', tier: 1, cls: 'phy', tr: 'agility', rg: 'melee', dmg: 'd8' };
     const cases: [string, Record<string, unknown>, string][] = [
       ['items[0].kind', item({ kind: 'thing' }), '"item", "consumable", "equip"'],
-      ['items[0].tier', item({ tier: '1' }), '1, 2, 3, 4, "A", "C"'],
+      ['items[0].tier', item({ tier: 'C' }), '1, 2, 3, 4'],
       [
         'items[0].eq.t',
         item({ kind: 'equip', eq: { t: 'axe', tier: 1 } }),
         '"weapon", "secondary", "armor"'
       ],
-      ['items[0].eq.tier', armor({ tier: 5, as: 3, th: [5, 11] }), '1, 2, 3, 4, "A"'],
+      ['items[0].eq.tier', armor({ tier: 'A', as: 3, th: [5, 11] }), '1, 2, 3, 4'],
       [
         'items[0].eq.cls',
         item({ kind: 'equip', eq: { ...weapon, cls: 'physical', dt: 'phy', bu: 1 } }),

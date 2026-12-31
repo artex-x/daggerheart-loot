@@ -2,7 +2,7 @@
  *
  * Vault of Ages has no roll table of its own, so the book's own six divisions
  * are the choice: four tiers, then artifacts and cursed objects, which are
- * categories rather than tiers and exist nowhere else. Community items are
+ * sections rather than tiers and exist nowhere else. Community items are
  * grouped by the community they belong to, and the roll is a d10 inside one.
  * Many Worlds Tavern is one card set per realm, and the roll is inside
  * one realm's deck. Formidable Flasks rolls a d6 inside one family.
@@ -16,7 +16,7 @@
 import type { Index } from './data.js';
 import type { Dict } from './dict.js';
 import { SECTION_PROP } from './sectionProps.js';
-import type { Lang, Record_, TableId, VoaTier } from './types.js';
+import type { Lang, Record_, TableId } from './types.js';
 
 /** One choice of a picker: the id the rows are looked up by, and its chip caption. */
 export interface Part {
@@ -24,8 +24,26 @@ export interface Part {
   label: string;
 }
 
-/** The book's divisions, in its order. Artifacts and cursed objects last. */
-export const VOA_SECTIONS: readonly VoaTier[] = [1, 2, 3, 4, 'A', 'C'];
+/** The parts of Vault of Ages, in its order: the four tiers, artifacts, cursed objects. The
+ *  ids are frozen address words (docs/specs/ROUTES.md, "Filter grammar"), not ranks. */
+export const VOA_PARTS = ['1', '2', '3', '4', 'A', 'C'] as const;
+export type VoaPart = (typeof VOA_PARTS)[number];
+
+/** Returns the part of Vault of Ages a record is printed in, or `''` for none. */
+export function voaPartOf(it: Pick<Record_, 'tier' | 'voa_section'>): VoaPart | '' {
+  if (it.voa_section === 'artifact') return 'A';
+  if (it.voa_section === 'cursed') return 'C';
+  return it.tier == null ? '' : (String(it.tier) as VoaPart);
+}
+
+/** Returns the mark of one artifact or cursed object, or `''` for any other record. */
+export function voaMark(
+  it: Pick<Record_, 'voa_section'>,
+  t: Pick<Dict, 'voaArtifact1' | 'voaCursed1'>
+): string {
+  if (it.voa_section === 'artifact') return t.voaArtifact1;
+  return it.voa_section === 'cursed' ? t.voaCursed1 : '';
+}
 
 /**
  * What a Vault of Ages section is called.
@@ -33,20 +51,34 @@ export const VOA_SECTIONS: readonly VoaTier[] = [1, 2, 3, 4, 'A', 'C'];
  * Plural here, because it names a shelf of the book. The singular forms are a
  * different string - a badge on one card reads "Артефакт", not "Артефакты".
  */
-export function voaSectionName(k: VoaTier, t: Dict): string {
-  if (k === 'A') return t.voaArtifact;
-  if (k === 'C') return t.voaCursed;
-  return `${t.tier} ${String(k)}`;
+export function voaSectionName(part: VoaPart, t: Dict): string {
+  if (part === 'A') return t.voaArtifact;
+  if (part === 'C') return t.voaCursed;
+  return `${t.tier} ${part}`;
 }
 
-/** The six divisions as picker choices, keyed by `String(k)`. */
+/** The six divisions as picker choices. */
 export function voaParts(t: Dict): Part[] {
-  return VOA_SECTIONS.map((k) => ({ id: String(k), label: voaSectionName(k, t) }));
+  return VOA_PARTS.map((id) => ({ id, label: voaSectionName(id, t) }));
 }
 
 /** The records of one section, in the order the book prints them. */
-export function voaGroup(index: Index, k: number | string): readonly Record_[] {
-  return (index.rows.get('voa') ?? []).filter((x) => String(x.tier) === String(k));
+export function voaGroup(index: Index, part: string): readonly Record_[] {
+  return (index.rows.get('voa') ?? []).filter((x) => voaPartOf(x) === part);
+}
+
+/** The sections of an equipment table: the four tiers, then the pieces with no tier. */
+export const EQ_PARTS = ['1', '2', '3', '4', 'none'] as const;
+export type EqPart = (typeof EQ_PARTS)[number];
+
+/** Returns the section of its equipment table a piece stands in. */
+export function eqPartOf(it: Pick<Record_, 'eq'>): EqPart {
+  return it.eq?.tier == null ? 'none' : (String(it.eq.tier) as EqPart);
+}
+
+/** Returns the heading of an equipment table's section. */
+export function eqPartName(part: EqPart, t: Dict): string {
+  return part === 'none' ? t.hbNoTier : `${t.tier} ${part}`;
 }
 
 export interface Community {

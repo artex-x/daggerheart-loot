@@ -14,6 +14,8 @@ import {
   chosenLabels,
   decodeFilter,
   encodeFilter,
+  RETIRED_RANKS,
+  retiredFor,
   EQ_GROUPS,
   groupHits,
   groupIsAny,
@@ -101,6 +103,30 @@ describe('reading the address', () => {
 
   it('drops a repeat: a value is picked or it is not', () => {
     expect(decodeFilter('f_tier-1-1-2', groupsFor('eq_weapon'))).toEqual({ tier: ['1', '2'] });
+  });
+
+  it('drops a retired tier of an equipment table and a share link, and keeps the section of Vault of Ages', () => {
+    const groups = groupsFor('eq_weapon');
+    const retired = retiredFor('eq_weapon');
+    expect(retired).toBe(RETIRED_RANKS);
+    expect(decodeFilter('f_tier-A', groups, retired)).toEqual({});
+    expect(decodeFilter('f_tier-2-A.cls-mag', groups, retired)).toEqual({
+      tier: ['2'],
+      cls: ['mag']
+    });
+    expect(decodeFilter('f_tier-A-C', groupsFor('voa'), retiredFor('voa'))).toEqual({
+      tier: ['A', 'C']
+    });
+  });
+
+  it('does not fail on a group named like a member of Object.prototype', () => {
+    const groups = groupsFor('eq_weapon');
+    for (const retired of [undefined, RETIRED_RANKS]) {
+      expect(decodeFilter('f_constructor-1.cls-mag', groups, retired)).toEqual({
+        constructor: ['1'],
+        cls: ['mag']
+      });
+    }
   });
 
   it('ignores a group with a name and no values', () => {

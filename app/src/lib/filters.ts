@@ -70,6 +70,16 @@ export const LIST_GROUPS: readonly string[] = [
   'line'
 ];
 
+/** The retired values of the `tier` group on a share link and on the equipment tables: an old
+ *  link that holds one opens as if it did not (docs/specs/ROUTES.md, "Filter grammar"). */
+export const RETIRED_RANKS: FilterState = { tier: ['A', 'C'] };
+
+/** Returns the retired values of a table's groups; `voa` has none, its `tier` group names the
+ *  sections of the book. */
+export function retiredFor(table: TableId): FilterState {
+  return EQ_TABLE[table] ? RETIRED_RANKS : {};
+}
+
 /** The groups a table offers, in the order they are written to the address. */
 export function groupsFor(table: TableId): readonly string[] {
   const kind = EQ_TABLE[table];
@@ -90,8 +100,14 @@ export function groupsFor(table: TableId): readonly string[] {
  * reason - it splits into `frame-beast` and `feast-colossus`, and both "look
  * like a group" if all the heuristic checks is the shape; `feast` is nobody's
  * group, so the heuristic must ask `groups` instead.
+ *
+ * A value `retired` names is dropped, and its group when nothing else is left.
  */
-export function decodeFilter(segment: string, groups: readonly string[]): FilterState {
+export function decodeFilter(
+  segment: string,
+  groups: readonly string[],
+  retired: FilterState = {}
+): FilterState {
   const out: FilterState = {};
   if (!segment.startsWith('f_')) return out;
   const body = segment.slice(2);
@@ -106,9 +122,13 @@ export function decodeFilter(segment: string, groups: readonly string[]): Filter
   for (const group of legacy ? body.split('_') : body.split('.')) {
     const parts = group.split('-');
     const name = parts.shift();
-    if (!name || !parts.length) continue;
+    if (!name) continue;
+    /* The name comes from the address: `constructor` must not reach an inherited member */
+    const gone = Object.hasOwn(retired, name) ? retired[name] : undefined;
+    const kept = parts.filter((v) => !gone?.includes(v));
+    if (!kept.length) continue;
     /* A repeat in the link means nothing: a value is either picked or not */
-    out[name] = [...new Set(parts)];
+    out[name] = [...new Set(kept)];
   }
   return out;
 }

@@ -323,6 +323,19 @@ describe('/h/: a found homebrew item', () => {
       'Хоумбрю · Броня · Ранг 2 · Пороги 7/15 · Броня 4'
     );
   });
+
+  it('leaves the tier out of the stat line of a piece with none', async () => {
+    serve({
+      item: json(
+        itemAnswer({ kind: 'equip', eq: { t: 'armor', th: [7, 15], as: 4 }, book: undefined })
+      )
+    });
+    const { body } = await get('/h/' + ID);
+    assert.equal(
+      unesc(/<p class="s">([^<]*)<\/p>/.exec(body)[1]),
+      'Хоумбрю · Броня · Пороги 7/15 · Броня 4'
+    );
+  });
 });
 
 describe('/h/: the picture', () => {

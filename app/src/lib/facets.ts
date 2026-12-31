@@ -37,7 +37,7 @@ import { FRAME_ORDER, frameName } from './frames.js';
 import { SECTION_PROP } from './sectionProps.js';
 import { isHomebrewRecord } from './homebrew.js';
 import { srcName } from './label.js';
-import { communities, communityName, voaSectionName, VOA_SECTIONS } from './sections.js';
+import { communities, communityName, voaSectionName, VOA_PARTS } from './sections.js';
 import { EQ_BURDEN, EQ_CLS, EQ_LINE, EQ_RANGE, EQ_TRAIT, eqWord } from './i18n.js';
 import type { Dict } from './dict.js';
 import type { EquipKind, Kind, Lang, Record_, TableId } from './types.js';
@@ -122,6 +122,8 @@ const LIST_KIND: readonly (readonly [string, keyof Dict])[] = [
 /* Every key of a word map, labeled in `lang`. */
 const words = (map: Record<string, readonly [string, string]>, lang: Lang): FacetValue[] =>
   Object.keys(map).map((k) => ({ value: k, label: eqWord(map, k, lang) }));
+
+const TIER_VALUES: FacetValue[] = ['1', '2', '3', '4'].map((n) => ({ value: n, label: n }));
 
 /* The burden chips: `any` is no chip, it answers both. */
 const burdenValues = (lang: Lang): FacetValue[] =>
@@ -212,13 +214,7 @@ export function eqFacetRows(index: Index, kind: EquipKind, t: Dict, lang: Lang):
     tier: () => ({
       group: 'tier',
       label: t.tier,
-      values: [
-        ...['1', '2', '3', '4'].map((n) => ({ value: n, label: n })),
-        /* Drawn, like a trait chip, only where a record of this kind answers it. */
-        ...(index.allEquip.some((it) => it.eq?.t === kind && it.eq.tier === 'A')
-          ? [{ value: 'A', label: t.voaArtifact }]
-          : [])
-      ]
+      values: TIER_VALUES
     }),
     src: () => ({
       group: 'src',
@@ -290,8 +286,8 @@ export function facetRows(
   if (table === 'voa') {
     rows.push({
       group: 'tier',
-      label: t.tier,
-      values: VOA_SECTIONS.map((k) => ({ value: String(k), label: voaSectionName(k, t) }))
+      label: t.voaSection,
+      values: VOA_PARTS.map((k) => ({ value: k, label: voaSectionName(k, t) }))
     });
   } else if (table === 'other_frames') {
     rows.push({
@@ -339,10 +335,7 @@ function listCandidates(records: readonly Record_[], t: Dict, lang: Lang): Facet
     },
     tier: {
       label: t.tier,
-      values: [
-        ...['1', '2', '3', '4'].map((n) => ({ value: n, label: n })),
-        { value: 'A', label: t.voaArtifact }
-      ]
+      values: TIER_VALUES
     },
     cls: { label: t.eqClass, values: words(EQ_CLS, lang) },
     trait: { label: t.eqTrait, values: words(EQ_TRAIT, lang) },

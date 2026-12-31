@@ -1,5 +1,6 @@
 # 2026-10-02 - The homebrew editor offers no tier and tiers 1-4; a stored A or C tier stays
 
+- Superseded in part by "Artifact and cursed are sections of Vault of Ages, not tiers" (2026-12-31): equipment also offers «Без ранга», and no letter tier stays.
 - Task: `persist-7f-consistency` (owner's editor feedback of 2026-10-02; equipment kept at 1-4, required, while the owner was away).
 - Decision: loot and consumables offer «Без ранга» and 1-4, equipment 1-4
   (required). «Артефакт» ('A') and «Проклятый предмет» ('C') are Vault of

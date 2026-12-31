@@ -47,7 +47,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Все" [pressed=true]
       button "1" [pressed=false]
       button "2" [pressed=false]
-      ... button x28 of 32 same-shape siblings elided
+      ... button x27 of 31 same-shape siblings elided
       StaticText "ИСТОЧНИК"
       button "Все" [pressed=true]
       button "и ещё 7" [expanded=false]
@@ -64,9 +64,9 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     heading "Ранг 2" [level=2]
     heading "Ранг 3" [level=2]
     heading "Ранг 4" [level=2]
-    heading "Артефакты" [level=2]
+    heading "Без ранга" [level=2]
     button "Ссылка на раздел"
-    button "9 Клятва Равновесия Магическое · Инстинкт · Далеко · d12+12 маг ..." [namelen=75 namehash=043d67d9]
+    button "9 АРТЕФАКТ Клятва Равновесия Магическое · Инстинкт · Далеко · d1..." [namelen=84 namehash=14204102]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -114,7 +114,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 89Меч Хрустального ДухаФизическое · Искусность · Вплотную · d10+... [namelen=82 namehash=7043a9ca]
 94Сумеречное КрылоФизическое · Сила · Вплотную · d10+6 физ · Дву... [namelen=70 namehash=e5eb8c1a]
 95Стихийный Длинный ЛукФизическое · Проворность · Очень далеко ·... [namelen=85 namehash=df85b976]
-9Клятва РавновесияМагическое · Инстинкт · Далеко · d12+12 маг · ... [namelen=73 namehash=8fc135fd]
+9АртефактКлятва РавновесияМагическое · Инстинкт · Далеко · d12+1... [namelen=81 namehash=4fed0fa7]
 ?Об этих данных
 API
 Arazo's Artifacts
@@ -131,7 +131,6 @@ Vault of Ages
 Wondrous Environments
 daggerheart.com
 Альт. таблицы
-Артефакты
 Близко
 Броня
 Бросок
@@ -256,7 +255,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
       button "All" [pressed=true]
       button "1" [pressed=false]
       button "2" [pressed=false]
-      ... button x28 of 32 same-shape siblings elided
+      ... button x27 of 31 same-shape siblings elided
       StaticText "SOURCE"
       button "All" [pressed=true]
       button "and 7 more" [expanded=false]
@@ -273,9 +272,9 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     heading "Tier 2" [level=2]
     heading "Tier 3" [level=2]
     heading "Tier 4" [level=2]
-    heading "Artifacts" [level=2]
+    heading "No tier" [level=2]
     button "Link to this section"
-    button "9 Oath of Balance Magic · Instinct · Far · d12+12 mag · Two-Hand..." [namelen=66 namehash=a03c92b4]
+    button "9 ARTIFACT Oath of Balance Magic · Instinct · Far · d12+12 mag ·..." [namelen=75 namehash=bcf3ac7d]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -323,7 +322,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
 89Crystal Spirit SwordPhysical · Finesse · Melee · d10+10 phy · ... [namelen=74 namehash=ae5a6712]
 94Dusk WingPhysical · Strength · Melee · d10+6 phy · Two-Handed
 95Elemental LongbowPhysical · Agility · Very Far · d6+8 phy · Tw... [namelen=72 namehash=bae78698]
-9Oath of BalanceMagic · Instinct · Far · d12+12 mag · Two-Handed
+9ArtifactOath of BalanceMagic · Instinct · Far · d12+12 mag · Tw... [namelen=72 namehash=8f2db431]
 ?About this data
 AI assistants
 API
@@ -339,7 +338,6 @@ All
 Alt. tables
 Arazo's Artifacts
 Armor
-Artifacts
 BraveswordPhysical · Strength · Melee · d12+7 phy · Two-Handed
 BrightswordMagic · Strength · Melee · d10+3 mag · Two-Handed
 Cane SwordPhysical · Finesse · Melee · d8+4 phy · One-Handed

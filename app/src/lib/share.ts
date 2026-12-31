@@ -133,8 +133,7 @@ function statLine(it: Record_, lang: Lang): string {
   return eqLine(it, lang, {
     tier: t.tier,
     thresholds: t.eqTh,
-    armorScore: t.eqScore,
-    artifact: t.voaArtifact1
+    armorScore: t.eqScore
   });
 }
 

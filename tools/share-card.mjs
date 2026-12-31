@@ -32,7 +32,6 @@ export const TEXT = {
     tier: 'Ранг',
     thresholds: 'Пороги',
     armor: 'Броня',
-    artifact: 'Артефакт',
     srcHomebrew: 'Хоумбрю',
     hbTag: '%s (HB)',
     notFound: 'Предмет не найден',
@@ -65,7 +64,6 @@ export const TEXT = {
     tier: 'Tier',
     thresholds: 'Thresholds',
     armor: 'Armor',
-    artifact: 'Artifact',
     srcHomebrew: 'Homebrew',
     hbTag: '%s (HB)',
     notFound: 'Item not found',
@@ -162,8 +160,7 @@ export function eqLine(it, lang, opts = {}) {
   const t = TEXT[lang];
   const e = it.eq,
     out = opts.noType ? [] : [pick(EQ_TYPE[e.t], lang)];
-  if (!opts.noTier)
-    out.push(e.tier === 'A' ? t.artifact : e.tier ? t.tier + ' ' + e.tier : 'Wondrous');
+  if (!opts.noTier && e.tier) out.push(t.tier + ' ' + e.tier);
   if (e.t === 'armor') {
     if (e.th) out.push(t.thresholds + ' ' + e.th[0] + '/' + e.th[1]);
     if (e.as != null) out.push(t.armor + ' ' + e.as);
@@ -348,20 +345,19 @@ export function where(it, lang) {
   else if (it.realm) bits.push(pick(REALM_LABEL[it.realm], lang) || it.realm);
   else if (it.src === 'ph' && it.vol) bits.push(pick(VOLUME_LABEL[it.vol], lang) || it.vol);
   else if (it.family) bits.push(pick(FAMILY_LABEL[it.family], lang) || it.family);
-  if (it.tier === 'A') bits.push(p.artifact);
-  else if (it.tier === 'C') bits.push(p.cursed);
+  if (it.voa_section) bits.push(p[it.voa_section]);
   if (it.roll) bits.push(p.rowNo.replace('%n', String(it.roll)));
-  else if (it.eq && it.eq.tier !== 'A') bits.push(p.tier + ' ' + it.eq.tier);
+  else if (it.eq && it.eq.tier) bits.push(p.tier + ' ' + it.eq.tier);
   return bits.join(' · ');
 }
 
 /* The stat line follows, without the type word when the path is an equipment
    table and without the tier when the path already ends with it: a rolled
-   record's path ends with its roll number, an artifact's carries the word. */
+   record's path ends with its roll number. */
 export function subtitle(it, lang) {
   const path = where(it, lang);
   if (!it.eq) return path;
-  const opts = { noType: tableOf(it).startsWith('eq_'), noTier: !it.roll || it.tier === 'A' };
+  const opts = { noType: tableOf(it).startsWith('eq_'), noTier: !it.roll };
   return path + ' · ' + eqLine(it, lang, opts);
 }
 
@@ -386,7 +382,8 @@ export function plural(n, forms, lang) {
   return String(f[i]).replaceAll('%n', String(n));
 }
 
-/** Parses an `f_` segment: a copy of app/src/lib/filters.ts `decodeFilter`. */
+/** Parses an `f_` segment: a copy of app/src/lib/filters.ts `decodeFilter`, without the
+ *  retired values: a card reads no `tier`. */
 export function decodeFilter(segment, groups) {
   const out = {};
   if (!segment.startsWith('f_')) return out;

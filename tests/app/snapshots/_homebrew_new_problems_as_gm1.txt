@@ -26,7 +26,7 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
       alert "" [focused=true]
         StaticText "Не сохранено: исправьте 8 полей."
         button "Название - введите название."
-        button "Ранг - выберите ранг от 1 до 4."
+        button "Ранг - выберите ранг от 1 до 4 или «Без ранга»."
         ... button x4 of 8 same-shape siblings elided
         button "Тип урона - выберите тип урона."
         button "Хват - выберите хват."
@@ -60,12 +60,13 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
         StaticText "Квадрат 640x640 из файла PNG, JPEG или WebP до 20 МБ. Картинка з..." [namelen=89 namehash=d79a0cd0]
       region "Характеристики"
         heading "Характеристики" [level=2]
-        group "Ранг" [description=Выберите ранг от 1 до 4.]
+        group "Ранг" [description=Выберите ранг от 1 до 4 или «Без ранга».]
+          button "Без ранга" [pressed=false]
           button "1" [pressed=false]
           button "2" [pressed=false]
           button "3" [pressed=false]
           button "4" [pressed=false]
-        StaticText "Выберите ранг от 1 до 4."
+        StaticText "Выберите ранг от 1 до 4 или «Без ранга»."
         group "Класс" [description=Выберите класс: физическое или магическое.]
           button "Физическое" [pressed=false]
           button "Магическое" [pressed=false]
@@ -141,6 +142,7 @@ RU (не заполнен)
 daggerheart.com
 Аккаунт: gm1@example.test
 Без источникаМастерская Ольхи+ Новый источник...
+Без ранга
 Близко
 Броня
 Бросок
@@ -185,7 +187,7 @@ daggerheart.com
 Получается из
 Предмет
 Проворность
-Ранг - выберите ранг от 1 до 4.
+Ранг - выберите ранг от 1 до 4 или «Без ранга».
 Расходник
 Сила
 Снаряжение
@@ -231,7 +233,7 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
       alert "" [focused=true]
         StaticText "Not saved: fix 8 fields."
         button "Name - enter a name."
-        button "Tier - choose a tier from 1 to 4."
+        button "Tier - choose a tier from 1 to 4, or No tier."
         ... button x4 of 8 same-shape siblings elided
         button "Damage type - choose a damage type."
         button "Burden - choose a burden."
@@ -265,12 +267,13 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
         StaticText "A 640x640 square from a PNG, JPEG or WebP file up to 20 MB. The ..." [namelen=94 namehash=d7d2d695]
       region "Stats"
         heading "Stats" [level=2]
-        group "Tier" [description=Choose a tier from 1 to 4.]
+        group "Tier" [description=Choose a tier from 1 to 4, or No tier.]
+          button "No tier" [pressed=false]
           button "1" [pressed=false]
           button "2" [pressed=false]
           button "3" [pressed=false]
           button "4" [pressed=false]
-        StaticText "Choose a tier from 1 to 4."
+        StaticText "Choose a tier from 1 to 4, or No tier."
         group "Class" [description=Choose a class: physical or magic.]
           button "Physical" [pressed=false]
           button "Magic" [pressed=false]
@@ -378,6 +381,7 @@ Name - enter a name.
 New line
 New rule card
 No sourceAlder Workshop+ New source...
+No tier
 NoneBlazing TwinsSaint's EnsembleAlder Set (HB)+ New set...
 Numbered list
 On screen
@@ -402,7 +406,7 @@ Strength
 Table
 Tables
 Terms of use
-Tier - choose a tier from 1 to 4.
+Tier - choose a tier from 1 to 4, or No tier.
 Trait - choose a trait.
 Two-Handed
 Unique

@@ -19,6 +19,7 @@
   import { EQ_CLS, EQ_DT, EQ_RANGE, EQ_TYPE, eqWord, nameOf } from '../lib/i18n.js';
   import { kindGlyph, printSrc } from '../lib/label.js';
   import { afterLead, parseMarkup, type MarkupBlock } from '../lib/markup.js';
+  import { voaMark } from '../lib/sections.js';
   import { qtySuffix } from '../lib/share.js';
   import { cardArt, CARD_DIR, dmgParts, printTrait } from '../lib/print.js';
   import type { Equip, Lang, Record_ } from '../lib/types.js';
@@ -87,28 +88,12 @@
   const eq = $derived(it.eq ?? null);
   const armor = $derived(!!(eq && eq.t === 'armor'));
   const burden = $derived(eq && !armor && eq.bu ? eq.bu : 0);
-  /* An artifact weapon reads as a loot artifact card: the section tag, the
-     class tag, the damage strip, and no tier band (FEATURES.md, print). */
-  const tier = $derived(
-    eq
-      ? eq.tier === 'A'
-        ? ''
-        : String(eq.tier)
-      : typeof it.tier === 'number'
-        ? String(it.tier)
-        : ''
-  );
-  const artifact = $derived(it.tier === 'A' || it.tier === 'C');
+  /* A card with no tier draws no band; an artifact weapon keeps its class tag and damage
+     strip beside the tag of its section (FEATURES.md, print). */
+  const tier = $derived(String((eq ? eq.tier : it.tier) ?? ''));
   const tag1 = $derived(
-    artifact
-      ? it.tier === 'A'
-        ? t.voaArtifact1
-        : t.voaCursed1
-      : eq
-        ? eqWord(EQ_TYPE, eq.t, lang)
-        : it.kind === 'consumable'
-          ? t.cons
-          : t.item
+    voaMark(it, t) ||
+      (eq ? eqWord(EQ_TYPE, eq.t, lang) : it.kind === 'consumable' ? t.cons : t.item)
   );
   /* The ribbon and die follow the weapon's class (a magic weapon needs
      Spellcast), on both strips; the damage box names each strip's own type. */

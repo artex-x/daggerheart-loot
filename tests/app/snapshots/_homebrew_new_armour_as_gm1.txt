@@ -1,6 +1,6 @@
 # #/homebrew/new ~ armour as gm1
 # route: #/homebrew/new
-# why: «Снаряжение» and «Броня»: «Ранг» * 1-4, «Показатель брони» *, the caption «Пороги урона» * over two labeled boxes «Порог Ощутимого урона» and «Порог Тяжелого урона»
+# why: «Снаряжение» and «Броня»: «Ранг» * («Без ранга», 1-4), «Показатель брони» *, the caption «Пороги урона» * over two labeled boxes «Порог Ощутимого урона» and «Порог Тяжелого урона»
 # as: gm1
 
 ## ru :: tree
@@ -53,6 +53,7 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
       region "Характеристики"
         heading "Характеристики" [level=2]
         group "Ранг"
+          button "Без ранга" [pressed=false]
           button "1" [pressed=false]
           button "2" [pressed=false]
           button "3" [pressed=false]
@@ -102,6 +103,7 @@ RU (не заполнен)
 daggerheart.com
 Аккаунт: gm1@example.test
 Без источникаМастерская Ольхи+ Новый источник...
+Без ранга
 Броня
 Бросок
 В линии
@@ -188,6 +190,7 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
       region "Stats"
         heading "Stats" [level=2]
         group "Tier"
+          button "No tier" [pressed=false]
           button "1" [pressed=false]
           button "2" [pressed=false]
           button "3" [pressed=false]
@@ -253,6 +256,7 @@ Made from
 New line
 New rule card
 No sourceAlder Workshop+ New source...
+No tier
 NoneBlazing TwinsSaint's EnsembleAlder Set (HB)+ New set...
 Numbered list
 On screen

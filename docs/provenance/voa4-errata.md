@@ -49,7 +49,7 @@ modifiers.
 | voa4_t4i | rud | `Громоздкое: -1 к Искусности` (draft) | the site's Cumbersome line | T | - |
 | voa4_a2 | ende | `well-being; You gain` | `well-being; you gain` | T | - |
 | voa4_a3 | ende | `has no stress remaining` | `has no Stress remaining` | T | - |
-| voa4_a3 | eq.tier | no tier; printed in the Artifacts section | `'A'` | - | E4 |
+| voa4_a3 | eq.tier | no tier; printed in the Artifacts section | absent; `voa_section` is `'artifact'` | - | E4 |
 
 ## Page over card (the page ships; the card reads otherwise)
 

@@ -45,7 +45,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Предметы" [pressed=false]
       button "Расходники" [pressed=false]
       ... button x5 of 9 same-shape siblings elided
-      StaticText "РАНГ"
+      StaticText "РАЗДЕЛ КНИГИ"
       button "Все" [pressed=true]
       button "Артефакты" [pressed=false]
       button "Проклятые предметы" [pressed=false]
@@ -297,7 +297,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/vault_of_ages/
       button "Items" [pressed=false]
       button "Consumables" [pressed=false]
       ... button x5 of 9 same-shape siblings elided
-      StaticText "TIER"
+      StaticText "SECTION"
       button "All" [pressed=true]
       button "Artifacts" [pressed=false]
       button "Cursed objects" [pressed=false]

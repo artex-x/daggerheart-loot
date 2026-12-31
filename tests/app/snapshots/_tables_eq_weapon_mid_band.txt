@@ -46,9 +46,9 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     heading "Ранг 2" [level=2]
     heading "Ранг 3" [level=2]
     heading "Ранг 4" [level=2]
-    heading "Артефакты" [level=2]
+    heading "Без ранга" [level=2]
     button "Ссылка на раздел"
-    button "9 Клятва Равновесия УНИКАЛЬНОЕ VAULT OF AGES Магическое · Инстин..." [namelen=877 namehash=f1a488cd]
+    button "9 Клятва Равновесия УНИКАЛЬНОЕ АРТЕФАКТ VAULT OF AGES Магическое..." [namelen=886 namehash=ca839a0a]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -220,7 +220,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 98Булава СкверныУникальноеThe Dragon's VaultФизическое · Сила · ... [namelen=384 namehash=5ab535ef]
 9Дубина из Зубов ОграArazo's ArtifactsФизическое · Сила · Близко... [namelen=288 namehash=3105c616]
 9Карманный ПистолетPistolheartФизическое · Влияние · Близко · d4... [namelen=149 namehash=5b252d52]
-9Клятва РавновесияУникальноеVault of AgesМагическое · Инстинкт ·... [namelen=869 namehash=4a5b3846]
+9Клятва РавновесияУникальноеАртефактVault of AgesМагическое · Ин... [namelen=877 namehash=133de381]
 9Омерзительная ЛютняУникальноеThe Last Round TableМагическое · В... [namelen=336 namehash=8ed82a06]
 ?Об этих данных
 API
@@ -671,9 +671,9 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
     heading "Tier 2" [level=2]
     heading "Tier 3" [level=2]
     heading "Tier 4" [level=2]
-    heading "Artifacts" [level=2]
+    heading "No tier" [level=2]
     button "Link to this section"
-    button "9 Oath of Balance UNIQUE VAULT OF AGES Magic · Instinct · Far · ..." [namelen=748 namehash=59386e8b]
+    button "9 Oath of Balance UNIQUE ARTIFACT VAULT OF AGES Magic · Instinct..." [namelen=757 namehash=0308764d]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -844,7 +844,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon]
 96EmberUniqueThe Dragon's VaultMagic · Agility · Melee · d8+5 ma... [namelen=191 namehash=84ff98ca]
 98Filth MaceUniqueThe Dragon's VaultPhysical · Strength · Melee ... [namelen=374 namehash=e5f1ae73]
 9Loathsome LuteUniqueThe Last Round TableMagic · Presence · Far ... [namelen=326 namehash=8233f732]
-9Oath of BalanceUniqueVault of AgesMagic · Instinct · Far · d12+... [namelen=740 namehash=90e58cfe]
+9Oath of BalanceUniqueArtifactVault of AgesMagic · Instinct · Fa... [namelen=748 namehash=020aad27]
 9Ogre-teeth ClubArazo's ArtifactsPhysical · Strength · Very Clos... [namelen=263 namehash=e2be2ed4]
 9Pocket PistolPistolheartPhysical · Presence · Very Close · d4+2... [namelen=162 namehash=90498c51]
 ?About this data

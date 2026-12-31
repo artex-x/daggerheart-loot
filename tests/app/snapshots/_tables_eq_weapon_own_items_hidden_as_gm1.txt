@@ -48,7 +48,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Все" [pressed=true]
       button "1" [pressed=false]
       button "2" [pressed=false]
-      ... button x28 of 32 same-shape siblings elided
+      ... button x27 of 31 same-shape siblings elided
       StaticText "ИСТОЧНИК"
       button "Все" [pressed=true]
       button "и ещё 7" [expanded=false]
@@ -70,10 +70,10 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     heading "Ранг 3" [level=2]
     heading "Ранг 4" [level=2]
     checkbox "Скипетр Древнего Владыки" [checked=false]
-    heading "Артефакты" [level=2]
+    heading "Без ранга" [level=2]
     button "Ссылка на раздел"
     checkbox "Клятва Равновесия" [checked=false]
-    button "9 Клятва Равновесия Магическое · Инстинкт · Далеко · d12+12 маг ..." [namelen=75 namehash=043d67d9]
+    button "9 АРТЕФАКТ Клятва Равновесия Магическое · Инстинкт · Далеко · d1..." [namelen=84 namehash=14204102]
   region "Выбранные записи"
     checkbox "Выбрать все" [focused=true checked=false]
     generic ""
@@ -255,9 +255,9 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 95Стихийный Длинный ЛукФизическое · Проворность · Очень далеко ·... [namelen=85 namehash=df85b976]
 96УголёкМагическое · Проворность · Вплотную · d8+5 маг · Одноруч... [namelen=67 namehash=337f2577]
 98Булава СкверныФизическое · Сила · Вплотную · d8+6 физ · Однору... [namelen=68 namehash=21df6c22]
+9АртефактКлятва РавновесияМагическое · Инстинкт · Далеко · d12+1... [namelen=81 namehash=4fed0fa7]
 9Дубина из Зубов ОграФизическое · Сила · Близко · d12+1 физ · Дв... [namelen=71 namehash=8e283e2f]
 9Карманный ПистолетФизическое · Влияние · Близко · d4+2 физ · Од... [namelen=72 namehash=be908786]
-9Клятва РавновесияМагическое · Инстинкт · Далеко · d12+12 маг · ... [namelen=73 namehash=8fc135fd]
 9Омерзительная ЛютняМагическое · Влияние · Далеко · d8+6 маг · Д... [namelen=72 namehash=3161aa02]
 ?Об этих данных
 API
@@ -287,7 +287,6 @@ daggerheart.com
 Арк-Пистолет
 Аркебуза
 АркебузаФизическое · Знание · Далеко · d8+10 физ · Двуручное
-Артефакты
 Астральная Глефа
 Бабушкина Скалка
 Благословенный Клинок
@@ -1271,7 +1270,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
       button "All" [pressed=true]
       button "1" [pressed=false]
       button "2" [pressed=false]
-      ... button x28 of 32 same-shape siblings elided
+      ... button x27 of 31 same-shape siblings elided
       StaticText "SOURCE"
       button "All" [pressed=true]
       button "and 7 more" [expanded=false]
@@ -1293,10 +1292,10 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
     heading "Tier 3" [level=2]
     heading "Tier 4" [level=2]
     checkbox "Scepter of the Elder Lord" [checked=false]
-    heading "Artifacts" [level=2]
+    heading "No tier" [level=2]
     button "Link to this section"
     checkbox "Oath of Balance" [checked=false]
-    button "9 Oath of Balance Magic · Instinct · Far · d12+12 mag · Two-Hand..." [namelen=66 namehash=a03c92b4]
+    button "9 ARTIFACT Oath of Balance Magic · Instinct · Far · d12+12 mag ·..." [namelen=75 namehash=bcf3ac7d]
   region "Selected records"
     checkbox "Select all" [focused=true checked=false]
     generic ""
@@ -1478,8 +1477,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
 95Elemental LongbowPhysical · Agility · Very Far · d6+8 phy · Tw... [namelen=72 namehash=bae78698]
 96EmberMagic · Agility · Melee · d8+5 mag · One-Handed
 98Filth MacePhysical · Strength · Melee · d8+6 phy · One-Handed
+9ArtifactOath of BalanceMagic · Instinct · Far · d12+12 mag · Tw... [namelen=72 namehash=8f2db431]
 9Loathsome LuteMagic · Presence · Far · d8+6 mag · Two-Handed
-9Oath of BalanceMagic · Instinct · Far · d12+12 mag · Two-Handed
 9Ogre-teeth ClubPhysical · Strength · Very Close · d12+1 phy · T... [namelen=73 namehash=26fdc03b]
 9Pocket PistolPhysical · Presence · Very Close · d4+2 phy · One-... [namelen=70 namehash=ce4e2d51]
 ?About this data
@@ -1650,7 +1649,6 @@ Arcpistol
 Armor
 Arquebus
 ArquebusPhysical · Knowledge · Far · d8+10 phy · Two-Handed
-Artifacts
 Assassin's Grace
 Astral Glaive
 Axe of Fortunis

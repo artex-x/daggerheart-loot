@@ -17,22 +17,13 @@
       }
     },
     {
-      "name": "both languages with tier C",
+      "name": "both languages with no tier",
       "content": {
         "kind": "item",
         "en": "Cursed Coin",
         "ru": "Проклятая монета",
         "ende": "It always comes back.",
-        "rud": "Она всегда возвращается.",
-        "tier": "C"
-      }
-    },
-    {
-      "name": "tier A on loot",
-      "content": {
-        "kind": "item",
-        "ru": "Древний посох",
-        "tier": "A"
+        "rud": "Она всегда возвращается."
       }
     },
     {
@@ -88,13 +79,12 @@
       }
     },
     {
-      "name": "armour of tier A with score 0 and thresholds 1 and 2",
+      "name": "armour with no tier, score 0 and thresholds 1 and 2",
       "content": {
         "kind": "equip",
         "ru": "Плащ Тени",
         "eq": {
           "t": "armor",
-          "tier": "A",
           "as": 0,
           "th": [
             1,
@@ -137,13 +127,12 @@
       }
     },
     {
-      "name": "damage d12+1",
+      "name": "a weapon with no tier and damage d12+1",
       "content": {
         "kind": "equip",
         "en": "Sunblade",
         "eq": {
           "t": "weapon",
-          "tier": "A",
           "cls": "phy",
           "tr": "strength",
           "rg": "melee",
@@ -541,6 +530,34 @@
       ]
     },
     {
+      "name": "the tier A",
+      "content": {
+        "kind": "item",
+        "ru": "Кольцо",
+        "tier": "A"
+      },
+      "problems": [
+        {
+          "path": "tier",
+          "rule": "enum"
+        }
+      ]
+    },
+    {
+      "name": "the tier C",
+      "content": {
+        "kind": "item",
+        "ru": "Кольцо",
+        "tier": "C"
+      },
+      "problems": [
+        {
+          "path": "tier",
+          "rule": "enum"
+        }
+      ]
+    },
+    {
       "name": "equipment without eq",
       "content": {
         "kind": "equip",
@@ -615,12 +632,13 @@
       ]
     },
     {
-      "name": "no equipment tier",
+      "name": "the equipment tier A",
       "content": {
         "kind": "equip",
         "en": "Plate",
         "eq": {
           "t": "armor",
+          "tier": "A",
           "as": 1,
           "th": [
             1,
@@ -631,7 +649,29 @@
       "problems": [
         {
           "path": "eq.tier",
-          "rule": "required"
+          "rule": "enum"
+        }
+      ]
+    },
+    {
+      "name": "the equipment tier null",
+      "content": {
+        "kind": "equip",
+        "en": "Plate",
+        "eq": {
+          "t": "armor",
+          "tier": null,
+          "as": 1,
+          "th": [
+            1,
+            2
+          ]
+        }
+      },
+      "problems": [
+        {
+          "path": "eq.tier",
+          "rule": "enum"
         }
       ]
     },

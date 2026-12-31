@@ -103,7 +103,8 @@ const CSV_HEAD = [
   'text_en',
   'realm',
   'volume',
-  'family'
+  'family',
+  'voa_section'
 ];
 
 /* An item's description with two properties is stored across two lines. In
@@ -125,9 +126,8 @@ function catalogRow(L, rarity, sets, x) {
     source: SRC[x.src] || x.src,
     name_ru: x.ru,
     name_en: x.en,
-    /* Vault of Ages prints a tier on loot too, not only on equipment: the
-       book is laid out by tier, and past the fourth come A (artifact) and
-       C (cursed object). */
+    /* Vault of Ages prints a tier on loot too, not only on equipment. Its artifacts and
+       cursed objects have none, a weapon among them included: `voa_section` names them. */
     tier: x.tier != null ? x.tier : e ? e.tier : '',
     rarity: rarity[x.id] || '',
     roll: x.roll == null ? '' : x.roll,
@@ -145,7 +145,8 @@ function catalogRow(L, rarity, sets, x) {
     text_en: markupText(x.ende || '') + set.en,
     realm: x.realm ? realmName(x.realm, 'en') : '',
     volume: x.vol || '',
-    family: x.family ? familyName(x.family, 'en') : ''
+    family: x.family ? familyName(x.family, 'en') : '',
+    voa_section: x.voa_section || ''
   };
 }
 

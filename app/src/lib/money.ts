@@ -9,7 +9,8 @@
 
 import type { Dict } from './dict.js';
 import { plural } from './plural.js';
-import type { Lang, Record_, VoaTier } from './types.js';
+import { voaPartOf, voaSectionName } from './sections.js';
+import type { Lang, Record_, Tier } from './types.js';
 
 export type MoneyMode = 'bag' | 'coin';
 
@@ -152,13 +153,11 @@ const GUESS_RAR: Record<'item' | 'consumable', Record<Rarity, Band>> = {
 };
 
 /** Vault of Ages and Mighty Treasures loot carry a tier where other sets carry a rarity. */
-const TIER_RAR: Record<string, Rarity> = {
-  '1': 'common',
-  '2': 'uncommon',
-  '3': 'rare',
-  '4': 'very_rare',
-  A: 'legendary',
-  C: 'legendary'
+const TIER_RAR: Record<Tier, Rarity> = {
+  1: 'common',
+  2: 'uncommon',
+  3: 'rare',
+  4: 'very_rare'
 };
 
 /**
@@ -172,15 +171,15 @@ export function guessBand(
   it: Record_,
   rarityOf: (id: string) => Rarity | undefined
 ): Band | null {
-  if (it.eq) {
-    /* An artifact weapon has no equipment band; it prices as the artifact
-       section's loot does. */
-    if (it.eq.tier === 'A') return GUESS_RAR.item.legendary;
-    const byKind = GUESS_EQ[it.eq.t];
-    return byKind?.[it.eq.tier - 1] ?? null;
-  }
   const kind = it.kind === 'consumable' ? 'consumable' : 'item';
-  const r = rarityOf(it.id) ?? (it.tier == null ? undefined : TIER_RAR[String(it.tier)]);
+  /* The artifacts and cursed objects of Vault of Ages have no tier; a weapon among them has
+     no equipment band and prices as the loot does. */
+  if (it.voa_section) return GUESS_RAR[kind].legendary;
+  if (it.eq) {
+    const { t, tier } = it.eq;
+    return tier == null ? null : (GUESS_EQ[t]?.[tier - 1] ?? null);
+  }
+  const r = rarityOf(it.id) ?? (it.tier == null ? undefined : TIER_RAR[it.tier]);
   return r ? GUESS_RAR[kind][r] : GUESS_RAR[kind].uncommon;
 }
 
@@ -210,15 +209,6 @@ const RAR_KEY: Record<Rarity, keyof Dict> = {
   legendary: 'legendary'
 };
 
-/** Tiers 1-4 of Vault of Ages and Mighty Treasures loot read "Tier N"; 'A' and 'C' are the artifact and
- *  cursed-object sections, which are not tiers at all (app.js's `voaTierName`,
- *  920-924). */
-function voaTierName(tier: VoaTier, t: Dict): string {
-  if (tier === 'A') return t.voaArtifact;
-  if (tier === 'C') return t.voaCursed;
-  return `${t.tier} ${String(tier)}`;
-}
-
 /**
  * Returns a band in the list's money mode. In the bag mode the range has one unit,
  * written once: the largest that divides both ends, else the handful with
@@ -236,8 +226,8 @@ function bandText([min, max]: Band, mode: MoneyMode, lang: Lang, t: Dict): strin
 
 /**
  * The band's own label - which fact it was read off: a rank for equipment, a
- * rarity for loot the alternate tables know, a tier of Vault of Ages and Mighty Treasures
- * loot where there is one, or a plain admission that none of those apply. The live
+ * rarity for loot the alternate tables know, a tier or a section of Vault of Ages and Mighty
+ * Treasures loot where there is one, or a plain admission that none of those apply. The live
  * `guessWhy` (`git show 23c00a6^:app.js`).
  */
 export function guessWhy(
@@ -249,13 +239,15 @@ export function guessWhy(
 ): string {
   const band = guessBand(it, rarityOf);
   if (!band) return t.guessNoTier;
-  const rarity = rarityOf(it.id);
-  const src = it.eq
-    ? voaTierName(it.eq.tier, t)
+  const rarity = it.eq ? undefined : rarityOf(it.id);
+  const tier = it.eq ? it.eq.tier : it.tier;
+  const part = it.voa_section ? voaPartOf(it) : '';
+  const src = part
+    ? voaSectionName(part, t)
     : rarity
       ? t[RAR_KEY[rarity]]
-      : it.tier != null
-        ? voaTierName(it.tier, t)
+      : tier != null
+        ? `${t.tier} ${String(tier)}`
         : t.guessNoRarity;
   return `${src} · ${bandText(band, mode, lang, t)}`;
 }

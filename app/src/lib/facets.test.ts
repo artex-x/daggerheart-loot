@@ -19,7 +19,14 @@ import {
   type FacetValue
 } from './facets.js';
 import { FRAME_ORDER } from './frames.js';
-import { decodeFilter, encodeFilter, groupsFor, LIST_GROUPS, passes } from './filters.js';
+import {
+  decodeFilter,
+  encodeFilter,
+  groupsFor,
+  LIST_GROUPS,
+  passes,
+  retiredFor
+} from './filters.js';
 import { browseIndex, recordOf, withRecords, type HomebrewRecord } from './homebrew.js';
 import { ownAtScale } from '../test/facets.js';
 import {
@@ -102,14 +109,14 @@ describe('the tier row', () => {
       items: {
         voa: [
           row({ id: 'v1', tier: 1, kind: 'item' }),
-          row({ id: 'v2', tier: 'A', kind: 'consumable' })
+          row({ id: 'v2', voa_section: 'artifact', kind: 'consumable' })
         ]
       }
     });
     const [, tierRow] = facetRows(index, 'voa', t, 'ru');
     expect(tierRow).toEqual({
       group: 'tier',
-      label: 'Ранг',
+      label: 'Раздел книги',
       values: [
         { value: '1', label: 'Ранг 1' },
         { value: '2', label: 'Ранг 2' },
@@ -202,29 +209,29 @@ describe('the equipment tables', () => {
     });
   });
 
-  it('offers the artifact chip only on the kind an artifact record answers, and narrows to it', () => {
+  it('offers no chip for a piece with no tier, leaves it out under a picked tier, and opens an old f_tier-A whole', () => {
     const artifact = row({
       id: 'voa_a9',
       src: 'voa',
       kind: 'equip',
-      tier: 'A',
-      eq: { t: 'weapon', tier: 'A', cls: 'phy', tr: 'strength', rg: 'melee', bu: 2 }
+      voa_section: 'artifact',
+      eq: { t: 'weapon', cls: 'phy', tr: 'strength', rg: 'melee', bu: 2 }
     });
     const withArtifact = buildIndex({ items: { voa: [artifact] } });
-    const tierValues = (ix: typeof index, table: TableId): FacetValue[] =>
-      facetRows(ix, table, t, 'ru').find((r) => r.group === 'tier')?.values ?? [];
-    expect(tierValues(withArtifact, 'eq_weapon').at(-1)).toEqual({
-      value: 'A',
-      label: 'Артефакты'
-    });
-    expect(tierValues(withArtifact, 'eq_secondary').map((v) => v.value)).not.toContain('A');
-    expect(tierValues(index, 'eq_weapon').map((v) => v.value)).not.toContain('A');
+    const tierValues: FacetValue[] =
+      facetRows(withArtifact, 'eq_weapon', t, 'ru').find((r) => r.group === 'tier')?.values ??
+      [];
+    expect(tierValues.map((v) => v.value)).toEqual(['1', '2', '3', '4']);
 
-    const state = decodeFilter('f_tier-A', groupsFor('eq_weapon'));
-    const picked = equipOfKind(withArtifact, 'weapon').filter((it) =>
-      passes(state, groupsFor('eq_weapon'), (g) => equipFacets(it)[g] ?? '')
-    );
-    expect(picked.map((it) => it.id)).toEqual(['voa_a9']);
+    const rowsOf = (segment: string): string[] => {
+      const groups = groupsFor('eq_weapon');
+      const state = decodeFilter(segment, groups, retiredFor('eq_weapon'));
+      return equipOfKind(withArtifact, 'weapon')
+        .filter((it) => passes(state, groups, (g) => equipFacets(it)[g] ?? ''))
+        .map((it) => it.id);
+    };
+    expect(rowsOf('f_tier-A')).toEqual(['voa_a9']);
+    expect(rowsOf('f_tier-2-A')).toEqual([]);
   });
 
   it('offers only sources with a record of this kind, in book order, naming a frame by frameName', () => {

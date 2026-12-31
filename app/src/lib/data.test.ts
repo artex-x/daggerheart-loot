@@ -24,6 +24,7 @@ import {
 } from './data.js';
 import { recordOf, withRecords, type HomebrewRecord } from './homebrew.js';
 import { rollPool } from './roll.js';
+import { voaPartOf } from './sections.js';
 import { CHARACTER_TRAITS, TABLE_IDS, type Record_ } from './types.js';
 import { readLoot } from '../test/loot.js';
 
@@ -45,8 +46,8 @@ function rollPools(loot: Loot): RollPool[] {
   for (const [name, rows] of Object.entries(loot.items)) {
     if (name === 'frames' || name === 'starting') continue;
     if (name === 'voa') {
-      for (const tier of new Set(rows.map((row) => row.tier)))
-        pools.push(rows.filter((row) => row.tier === tier));
+      for (const part of new Set(rows.map(voaPartOf)))
+        pools.push(rows.filter((row) => voaPartOf(row) === part));
     } else if (name === 'community') {
       for (const community of new Set(rows.map((row) => row.community)))
         pools.push(rows.filter((row) => row.community === community));
@@ -292,8 +293,8 @@ describe('upgrade chains', () => {
     expect(line.map((x) => x.eq?.tier)).toEqual([1, 2, 3, 4]);
   });
 
-  it('sorts an artifact after the numbered tiers of its line', () => {
-    const step = (id: string, tier: 1 | 2 | 'A'): Record_ => ({
+  it('sorts a piece with no tier after the tiers of its line', () => {
+    const step = (id: string, tier?: 1 | 2): Record_ => ({
       id,
       src: 'voa',
       kind: 'equip',
@@ -301,11 +302,11 @@ describe('upgrade chains', () => {
       ende: '',
       ru: id,
       rud: '',
-      eq: { t: 'weapon', tier, line: 'x1' }
+      eq: { t: 'weapon', ...(tier ? { tier } : {}), line: 'x1' }
     });
-    const mixed = { ...index, allEquip: [step('xA', 'A'), step('x2', 2), step('x1', 1)] };
-    expect(upgradeLine(mixed, step('x1', 1)).map((x) => x.id)).toEqual(['x1', 'x2', 'xA']);
-    expect(lineMembers(mixed, 'x1').map((x) => x.id)).toEqual(['x1', 'x2', 'xA']);
+    const mixed = { ...index, allEquip: [step('xn'), step('x2', 2), step('x1', 1)] };
+    expect(upgradeLine(mixed, step('x1', 1)).map((x) => x.id)).toEqual(['x1', 'x2', 'xn']);
+    expect(lineMembers(mixed, 'x1').map((x) => x.id)).toEqual(['x1', 'x2', 'xn']);
     expect(lineMembers(mixed, 'none')).toEqual([]);
   });
 

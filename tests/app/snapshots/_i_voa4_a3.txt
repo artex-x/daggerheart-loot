@@ -1,6 +1,6 @@
 # #/i/voa4_a3
 # route: #/i/voa4_a3
-# why: an artifact weapon: the Artifact badge, the stat line's artifact word, the strip, roll 9
+# why: an artifact weapon: the Artifact badge and the path word, no tier in the stats, the strip, roll 9
 
 ## ru :: tree
 RootWebArea "Клятва Равновесия - Генератор лута Daggerheart" [url=/i/voa4_a3?v=<v>]

@@ -150,14 +150,13 @@
       }
     },
     {
-      "name": "an artifact weapon",
+      "name": "a weapon with no tier",
       "key": "hb_sunbladeaaaaaaaa",
       "content": {
         "kind": "equip",
         "en": "Sunblade",
         "eq": {
           "t": "weapon",
-          "tier": "A",
           "cls": "phy",
           "tr": "strength",
           "rg": "melee",
@@ -172,7 +171,6 @@
         "en": "Sunblade",
         "eq": {
           "t": "weapon",
-          "tier": "A",
           "cls": "phy",
           "tr": "strength",
           "rg": "melee",
@@ -184,8 +182,7 @@
         "src": "homebrew",
         "ru": "Sunblade",
         "ende": "",
-        "rud": "",
-        "tier": "A"
+        "rud": ""
       }
     },
     {
@@ -1043,6 +1040,42 @@
             }
           }
         }
+      }
+    },
+    {
+      "name": "the equipment tier A with the record tier A",
+      "snapshot": {
+        "kind": "equip",
+        "en": "Sunblade",
+        "eq": {
+          "t": "weapon",
+          "cls": "phy",
+          "tr": "strength",
+          "rg": "melee",
+          "dmg": "d12+1",
+          "dt": "phy",
+          "bu": 2,
+          "tier": "A"
+        },
+        "id": "hb_sunbladeaaaaaaaa",
+        "src": "homebrew",
+        "ru": "Sunblade",
+        "ende": "",
+        "rud": "",
+        "tier": "A"
+      }
+    },
+    {
+      "name": "the loot tier C",
+      "snapshot": {
+        "kind": "item",
+        "en": "Cursed Coin",
+        "tier": "C",
+        "id": "hb_cursedcoinaaaaaa",
+        "src": "homebrew",
+        "ru": "Cursed Coin",
+        "ende": "",
+        "rud": ""
       }
     }
   ]

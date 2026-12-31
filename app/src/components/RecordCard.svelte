@@ -150,22 +150,19 @@
           {
             tier: t.tier,
             thresholds: t.eqTh,
-            armorScore: t.eqScore,
-            artifact: t.voaArtifact1
+            armorScore: t.eqScore
           },
           { noType: true }
         )
   );
   /* The equipment's stat block. The tier is in the ladder or in the line under the name; a
-     card with neither says it as one more pair. */
+     card with neither says it as one more pair, a piece with no tier not at all. */
   const pairs = $derived.by(() => {
     if (!whole || !it.eq) return [];
     const { tier } = it.eq;
     return [
       ...statPairs(it, lang, t),
-      ...(sub || ladder.length
-        ? []
-        : [{ label: t.tier, value: tier === 'A' ? t.voaArtifact1 : String(tier) }])
+      ...(sub || ladder.length || tier == null ? [] : [{ label: t.tier, value: String(tier) }])
     ];
   });
   const blocks = $derived(descBlocks(it, lang));
@@ -384,7 +381,7 @@
         {#each ladderFold.shown as rung (rung.id)}
           {#if rung.id === it.id}
             <span class="step on" aria-current="true"
-              >{rung.eq?.tier}{isHomebrewRecord(rung) ? ' ' + t.hbMark : ''}</span
+              >{rung.eq?.tier ?? '-'}{isHomebrewRecord(rung) ? ' ' + t.hbMark : ''}</span
             >
           {:else}
             <!-- Named as well as titled. The live app gives the rung a title
@@ -399,7 +396,7 @@
               title={relName(rung, lang)}
               aria-label={relName(rung, lang)}
               onclick={() => onopen?.(rung)}
-              >{rung.eq?.tier}{isHomebrewRecord(rung) ? ' ' + t.hbMark : ''}</button
+              >{rung.eq?.tier ?? '-'}{isHomebrewRecord(rung) ? ' ' + t.hbMark : ''}</button
             >
           {/if}
         {/each}

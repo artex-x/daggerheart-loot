@@ -43,15 +43,11 @@ export type StatLine = (it: Record_) => string;
  * typing "основное" finds every weapon - dropping the type word here would
  * silently narrow what a query can reach.
  */
-export function statLineFor(
-  lang: Lang,
-  t: Pick<Dict, 'tier' | 'eqTh' | 'eqScore' | 'voaArtifact1'>
-): StatLine {
+export function statLineFor(lang: Lang, t: Pick<Dict, 'tier' | 'eqTh' | 'eqScore'>): StatLine {
   const labels = {
     tier: t.tier,
     thresholds: t.eqTh,
-    armorScore: t.eqScore,
-    artifact: t.voaArtifact1
+    armorScore: t.eqScore
   };
   return (it: Record_): string => eqLine(it, lang, labels);
 }

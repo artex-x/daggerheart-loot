@@ -9,8 +9,10 @@ import type { TableId } from './types.js';
 export interface HiddenTags {
   /** The kind tag: the table holds one kind, or the filter picks one. */
   kind: boolean;
-  /** The tier in the stat line and the tier tag: a tier heading or one tier picked. */
+  /** The tier in the stat line: a tier heading or one tier picked. */
   tier: boolean;
+  /** The mark of an artifact or a cursed object: each row stands under its section. */
+  section: boolean;
   /** Every source tag: the table holds one book, or the filter picks one. */
   src: boolean;
 }
@@ -37,6 +39,7 @@ export function hiddenTags(
   return {
     kind: !groupsFor(table).includes('kind') || (kinds.length === 1 && kinds[0] !== 'equip'),
     tier: underTier || tiers.length === 1,
+    section: table === 'voa',
     src: !MANY_BOOKS.includes(table) || srcs.length === 1
   };
 }

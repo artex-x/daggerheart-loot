@@ -46,6 +46,7 @@ import { NAME_MAX, NOTE_MAX, PRICE_MAX, type CloudList } from './cloudLists.js';
 import { buildIndex } from './data.js';
 import {
   derivedKey,
+  ITEM_ENUMS,
   ownKeyFor,
   recordOf,
   SNAPSHOT_BYTES,
@@ -1077,7 +1078,7 @@ const SNAP: HomebrewRecord = recordOf(
     section: 'hb_sectbladesaaaaaa',
     eq: {
       t: 'weapon',
-      tier: 'A',
+      tier: 2,
       cls: 'mag',
       tr: 'spellcast',
       rg: 'melee',
@@ -1123,7 +1124,8 @@ describe('the import-v2 schema and the validator (the drift guard)', () => {
 
   it("describes the snapshot's tier rule and its byte bound", () => {
     const snapshot = V2.$defs['snapshot'] as ObjectSchema;
-    expect(prop(snapshot, 'tier').description).toContain('eq.tier is A');
+    expect(prop(snapshot, 'tier').enum).toEqual(ITEM_ENUMS['tier']);
+    expect(prop(snapshot, 'tier').description).toContain('Equipment writes its tier in eq');
     expect(prop(entry, 'snapshot').description).toContain(String(SNAPSHOT_BYTES));
   });
 
@@ -1234,6 +1236,50 @@ describe('a lists file of version 2', () => {
     expect(
       errorsOf(parseBundle(v2(entry), knows)).map((e) => [e['field'], e['kind']])
     ).toContainEqual([field, kind]);
+  });
+
+  /* A file exported while the tiers "A" and "C" existed (docs/specs/CONTRACTS.md section 4). */
+  it('names each bad tier of a snapshot at its own path, and imports once they are deleted', () => {
+    const { eq, ...axe } = SNAP;
+    const loot = recordOf(AXE, { kind: 'item', ru: 'Монета' }, null);
+    const file = (coin: object, blade: object): string =>
+      JSON.stringify({
+        format: BUNDLE_FORMAT,
+        version: 2,
+        lists: [
+          {
+            name: 'L',
+            entries: [
+              { id: AXE, source: 'homebrew', snapshot: { ...loot, ...coin } },
+              { id: AXE, source: 'homebrew', snapshot: { ...axe, ...blade } }
+            ]
+          }
+        ]
+      });
+    const old = file({ tier: 'C' }, { tier: 'A', eq: { ...eq, tier: 'A' } });
+    expect(
+      errorsOf(parseBundle(old, knows)).map((e) => [
+        e['path'],
+        e['field'],
+        e['kind'],
+        e['value'],
+        e['limit']
+      ])
+    ).toEqual([
+      ['lists[0].entries[0].snapshot.tier', 'tier', 'enum', 'C', '1, 2, 3, 4'],
+      ['lists[0].entries[1].snapshot.tier', 'tier', 'extra', undefined, undefined],
+      ['lists[0].entries[1].snapshot.eq.tier', 'tier', 'enum', 'A', '1, 2, 3, 4']
+    ]);
+    const bare = Object.fromEntries(Object.entries(eq ?? {}).filter(([k]) => k !== 'tier'));
+    const fixed = parseBundle(file({}, { eq: bare }), knows);
+    expect(fixed.ok).toBe(true);
+    /* The `snapshot` line stands for any other reason, and only when no tier line does. */
+    expect(
+      errorsOf(parseBundle(file({ zzz: 1 }, { eq }), knows)).map((e) => e['kind'])
+    ).toEqual(['snapshot']);
+    expect(
+      errorsOf(parseBundle(file({ tier: 'C', zzz: 1 }, { eq }), knows)).map((e) => e['kind'])
+    ).toEqual(['enum']);
   });
 
   /* The keys schema/import-v2.json requires, which snapshotValid alone does not ask. */

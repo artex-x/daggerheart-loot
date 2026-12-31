@@ -8,11 +8,17 @@ import { describe, expect, it } from 'vitest';
 import { buildIndex } from './data.js';
 import { dict } from './dict.js';
 import {
-  VOA_SECTIONS,
+  EQ_PARTS,
+  VOA_PARTS,
   communities,
   communityGroup,
   communityName,
+  eqPartName,
+  eqPartOf,
   voaGroup,
+  voaMark,
+  voaPartOf,
+  voaParts,
   voaSectionName
 } from './sections.js';
 import type { Loot } from './data.js';
@@ -33,8 +39,8 @@ const LOOT: Loot = {
   items: {
     voa: [
       rec({ id: 'v1', tier: 1, ru: 'Первый' }),
-      rec({ id: 'va', tier: 'A', ru: 'Артефакт' }),
-      rec({ id: 'vc', tier: 'C', ru: 'Проклятый' }),
+      rec({ id: 'va', voa_section: 'artifact', ru: 'Артефакт' }),
+      rec({ id: 'vc', voa_section: 'cursed', ru: 'Проклятый' }),
       rec({ id: 'v1b', tier: 1, ru: 'Второй первого ранга' })
     ],
     community: [
@@ -56,23 +62,51 @@ const index = buildIndex(LOOT);
 const t = dict('ru');
 
 describe('the divisions of Vault of Ages', () => {
-  it('offers four tiers and the two categories, in the book’s order', () => {
-    expect([...VOA_SECTIONS]).toEqual([1, 2, 3, 4, 'A', 'C']);
+  it('offers four tiers and the two sections, in the book’s order, under their frozen ids', () => {
+    expect([...VOA_PARTS]).toEqual(['1', '2', '3', '4', 'A', 'C']);
+    expect(voaParts(t).map((p) => p.id)).toEqual([...VOA_PARTS]);
+  });
+
+  it('reads the part off the section, else the tier, else none', () => {
+    expect(voaPartOf({ voa_section: 'artifact' })).toBe('A');
+    expect(voaPartOf({ voa_section: 'cursed' })).toBe('C');
+    expect(voaPartOf({ tier: 3 })).toBe('3');
+    expect(voaPartOf({})).toBe('');
+  });
+
+  it('marks one artifact and one cursed object, and no other record', () => {
+    expect(voaMark({ voa_section: 'artifact' }, t)).toBe('Артефакт');
+    expect(voaMark({ voa_section: 'cursed' }, dict('en'))).toBe('Cursed object');
+    expect(voaMark({}, t)).toBe('');
   });
 
   it('names a tier with its number and the other two with their own words', () => {
-    expect(voaSectionName(2, t)).toBe('Ранг 2');
+    expect(voaSectionName('2', t)).toBe('Ранг 2');
     expect(voaSectionName('A', t)).toBe('Артефакты');
     expect(voaSectionName('C', t)).toBe('Проклятые предметы');
   });
 
   it('groups by tier, keeping the order the book prints', () => {
-    expect(voaGroup(index, 1).map((x) => x.id)).toEqual(['v1', 'v1b']);
+    expect(voaGroup(index, '1').map((x) => x.id)).toEqual(['v1', 'v1b']);
     expect(voaGroup(index, 'A').map((x) => x.id)).toEqual(['va']);
   });
 
   it('returns nothing for a division with no records rather than throwing', () => {
-    expect(voaGroup(index, 3)).toEqual([]);
+    expect(voaGroup(index, '3')).toEqual([]);
+  });
+});
+
+describe('the sections of an equipment table', () => {
+  it('are the four tiers, then the pieces with no tier', () => {
+    expect(EQ_PARTS.map((p) => eqPartName(p, t))).toEqual([
+      'Ранг 1',
+      'Ранг 2',
+      'Ранг 3',
+      'Ранг 4',
+      'Без ранга'
+    ]);
+    expect(eqPartOf({ eq: { t: 'armor', tier: 2 } })).toBe('2');
+    expect(eqPartOf({ eq: { t: 'armor' } })).toBe('none');
   });
 });
 

@@ -625,10 +625,13 @@ function priceInput(v) {
 
 /** Returns the record `guessPrice` reads of a catalog entry, from the catalog's facts. */
 function catalogRecord(id, fact) {
-  const eq = ['weapon', 'secondary', 'armor'].includes(fact.kind);
-  return eq
-    ? { id, kind: 'item', eq: { t: fact.kind, tier: fact.tier } }
-    : { id, kind: fact.kind, ...(fact.tier === null ? {} : { tier: fact.tier }) };
+  const gear = ['weapon', 'secondary', 'armor'].includes(fact.kind);
+  const tier = fact.tier === null ? {} : { tier: fact.tier };
+  return {
+    id,
+    ...(gear ? { kind: 'item', eq: { t: fact.kind, ...tier } } : { kind: fact.kind, ...tier }),
+    ...(fact.voa_section === undefined ? {} : { voa_section: fact.voa_section })
+  };
 }
 
 async function updateListEntries(ctx, { params, body, ifMatch }) {

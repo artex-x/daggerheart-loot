@@ -14,7 +14,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
     button "Все" [pressed=true]
     button "1" [pressed=false]
     button "2" [pressed=false]
-    ... button x28 of 32 same-shape siblings elided
+    ... button x27 of 31 same-shape siblings elided
     ... StaticText x4 of 8 same-shape siblings elided
     button "Все" [pressed=true]
     button "и ещё 8" [expanded=false]
@@ -193,9 +193,9 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
 95Стихийный Длинный ЛукФизическое · Проворность · Очень далеко ·... [namelen=85 namehash=df85b976]
 96УголёкМагическое · Проворность · Вплотную · d8+5 маг · Одноруч... [namelen=67 namehash=337f2577]
 98Булава СкверныФизическое · Сила · Вплотную · d8+6 физ · Однору... [namelen=68 namehash=21df6c22]
+9АртефактКлятва РавновесияМагическое · Инстинкт · Далеко · d12+1... [namelen=81 namehash=4fed0fa7]
 9Дубина из Зубов ОграФизическое · Сила · Близко · d12+1 физ · Дв... [namelen=71 namehash=8e283e2f]
 9Карманный ПистолетФизическое · Влияние · Близко · d4+2 физ · Од... [namelen=72 namehash=be908786]
-9Клятва РавновесияМагическое · Инстинкт · Далеко · d12+12 маг · ... [namelen=73 namehash=8fc135fd]
 9Омерзительная ЛютняМагическое · Влияние · Далеко · d8+6 маг · Д... [namelen=72 namehash=3161aa02]
 API
 Arazo's Artifacts
@@ -216,7 +216,6 @@ daggerheart.com
 Арбалет ГравитацииМагическое · Знание · Далеко · d8+6 маг · Двур... [namelen=69 namehash=0d86a2e4]
 АрбалетФизическое · Искусность · Далеко · d6+1 физ · Одноручное
 АркебузаФизическое · Знание · Далеко · d8+10 физ · Двуручное
-Артефакты
 Благословенный КлинокМагическое · Инстинкт · Вплотную · d10+6 ма... [namelen=78 namehash=9c345890]
 Благословленный Медный КастетМагическое · Сила · Вплотную · d8+1... [namelen=81 namehash=b71d4138]
 Близко
@@ -637,7 +636,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
     button "All" [pressed=true]
     button "1" [pressed=false]
     button "2" [pressed=false]
-    ... button x28 of 32 same-shape siblings elided
+    ... button x27 of 31 same-shape siblings elided
     ... StaticText x4 of 8 same-shape siblings elided
     button "All" [pressed=true]
     button "and 8 more" [expanded=false]
@@ -816,8 +815,8 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon?as=g
 95Elemental LongbowPhysical · Agility · Very Far · d6+8 phy · Tw... [namelen=72 namehash=bae78698]
 96EmberMagic · Agility · Melee · d8+5 mag · One-Handed
 98Filth MacePhysical · Strength · Melee · d8+6 phy · One-Handed
+9ArtifactOath of BalanceMagic · Instinct · Far · d12+12 mag · Tw... [namelen=72 namehash=8f2db431]
 9Loathsome LuteMagic · Presence · Far · d8+6 mag · Two-Handed
-9Oath of BalanceMagic · Instinct · Far · d12+12 mag · Two-Handed
 9Ogre-teeth ClubPhysical · Strength · Very Close · d12+1 phy · T... [namelen=73 namehash=26fdc03b]
 9Pocket PistolPhysical · Presence · Very Close · d4+2 phy · One-... [namelen=70 namehash=ce4e2d51]
 AI assistants
@@ -902,7 +901,6 @@ Arc WandMagic · Presence · Close · d8+6 mag · One-Handed
 Arcane GauntletsMagic · Strength · Melee · d10+3 mag · Two-Hande... [namelen=65 namehash=1bd4bb31]
 Arcane RifleMagic · Agility · Very Far · d10+3 mag · Two-Handed
 ArquebusPhysical · Knowledge · Far · d8+10 phy · Two-Handed
-Artifacts
 Axe of FortunisMagic · Strength · Melee · d10+8 mag · Two-Handed
 BattleaxePhysical · Strength · Melee · d10+3 phy · Two-Handed
 Bec de CorbinPhysical · Agility · Very Close · d10+9 phy · Two-H... [namelen=69 namehash=aac4598f]

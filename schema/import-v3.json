@@ -174,7 +174,7 @@
     },
     "snapshot": {
       "title": "Snapshot",
-      "description": "A homebrew item as the catalog draws it: the item's fields with its key as id, each name and description filled from the other language when it lacks one, its source with the section, and the set card and rule cards of its author it names. tier is the loot tier, or A on equipment only when eq.tier is A. A snapshot passes only whole: write it from the item, never by hand.",
+      "description": "A homebrew item as the catalog draws it: the item's fields with its key as id, each name and description filled from the other language when it lacks one, its source with the section, and the set card and rule cards of its author it names. tier is the loot tier; equipment holds its tier in eq alone. A snapshot passes only whole: write it from the item, never by hand.",
       "type": "object",
       "required": ["id", "src", "kind", "en", "ru", "ende", "rud"],
       "additionalProperties": false,
@@ -220,8 +220,8 @@
         },
         "tier": {
           "title": "Tier",
-          "description": "A loot item's tier from its source book; on equipment only A, when eq.tier is A.",
-          "enum": [1, 2, 3, 4, "A", "C"]
+          "description": "A loot item's tier from its source book; leave the key out for none. Equipment writes its tier in eq.",
+          "enum": [1, 2, 3, 4]
         },
         "eq": {
           "title": "Stat block",
@@ -348,6 +348,24 @@
             }
           }
         }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "equip"
+          }
+        }
+      },
+      "then": {
+        "required": ["eq"],
+        "not": {
+          "required": ["tier"]
+        }
+      },
+      "else": {
+        "not": {
+          "required": ["eq"]
+        }
       }
     },
     "snapshotSet": {
@@ -451,7 +469,7 @@
       "title": "Stat block",
       "description": "An equipment item's stats. A weapon (t weapon or secondary) holds cls, tr, rg, dmg, dt and bu; armour holds as and th. Write the tier from the source book; never work it out from the stats.",
       "type": "object",
-      "required": ["t", "tier"],
+      "required": ["t"],
       "additionalProperties": false,
       "properties": {
         "t": {
@@ -461,8 +479,8 @@
         },
         "tier": {
           "title": "Tier",
-          "description": "The tier from the source book, or A for an artifact.",
-          "enum": [1, 2, 3, 4, "A"]
+          "description": "The tier from the source book; leave the key out when the book prints none.",
+          "enum": [1, 2, 3, 4]
         },
         "cls": {
           "title": "Class",

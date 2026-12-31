@@ -53,6 +53,7 @@ RootWebArea "Новый предмет - Генератор лута Daggerheart
       region "Характеристики"
         heading "Характеристики" [level=2]
         group "Ранг"
+          button "Без ранга" [pressed=false]
           button "1" [pressed=false]
           button "2" [pressed=false]
           button "3" [pressed=false]
@@ -130,6 +131,7 @@ RU (не заполнен)
 daggerheart.com
 Аккаунт: gm1@example.test
 Без источникаМастерская Ольхи+ Новый источник...
+Без ранга
 Близко
 Броня
 Бросок
@@ -239,6 +241,7 @@ RootWebArea "New item - Daggerheart Loot Generator" [url=/en/homebrew/new?as=gm1
       region "Stats"
         heading "Stats" [level=2]
         group "Tier"
+          button "No tier" [pressed=false]
           button "1" [pressed=false]
           button "2" [pressed=false]
           button "3" [pressed=false]
@@ -343,6 +346,7 @@ Melee
 New line
 New rule card
 No sourceAlder Workshop+ New source...
+No tier
 NoneBlazing TwinsSaint's EnsembleAlder Set (HB)+ New set...
 Numbered list
 On screen

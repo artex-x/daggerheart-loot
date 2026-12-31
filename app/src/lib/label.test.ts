@@ -375,7 +375,9 @@ describe('a tag and a path, pinned apart', () => {
     expect(whereFrom(byId('f95'), 'ru')).toBe('Прочее · Сеттинги · Материнская Плата');
     expect(whereFrom(byId('cm1'), 'ru')).toBe('Предметы сообществ · Великородное');
     expect(whereFrom(byId('cm1'), 'en')).toBe('Community items · Highborne');
-    expect(whereFrom(byId('voa2_a1'), 'en')).toBe('Vault of Ages');
+    expect(whereFrom(byId('voa2_a1'), 'en')).toBe('Vault of Ages · Artifact');
+    expect(whereFrom(byId('voa2_c1'), 'ru')).toBe('Vault of Ages · Проклятый предмет');
+    expect(whereFrom(byId('voa1_t1a'), 'en')).toBe('Vault of Ages');
     /* Many Worlds Tavern: an item, a consumable, a weapon and an armor, each in its realm. */
     expect(whereFrom(byId('mw9'), 'ru')).toBe('Many Worlds Tavern · Спорополис');
     expect(whereFrom(byId('mw36'), 'en')).toBe('Many Worlds Tavern · Wagerwood');

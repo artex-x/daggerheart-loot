@@ -1859,7 +1859,12 @@
                               app.markArtBroken(bad);
                             }}
                             onopen={openRecord}
-                            hide={{ kind: true, tier: false, src: !((m.gold ?? 0) > 0) }}
+                            hide={{
+                              kind: true,
+                              tier: false,
+                              section: false,
+                              src: !((m.gold ?? 0) > 0)
+                            }}
                           />
                         {/if}
                         <div class="cfields">

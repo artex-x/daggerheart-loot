@@ -171,8 +171,8 @@
     }
   }
 
-  /* A form's choice of up to five stays on one row; six or more, a stored «Артефакт» tier
-     among them, wraps (DESIGN.md, "Segmented control"). */
+  /* A form's choice of up to five stays on one row; six or more wraps (DESIGN.md,
+     "Segmented control"). */
   :global(:is(form, .cardform, .narea)) .seg:not(.grid, :has(> button:nth-child(6))) {
     flex-wrap: nowrap;
   }

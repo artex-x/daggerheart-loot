@@ -52,7 +52,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Все" [pressed=true]
       button "1" [pressed=false]
       button "2" [pressed=false]
-      ... button x29 of 33 same-shape siblings elided
+      ... button x28 of 32 same-shape siblings elided
       StaticText "ИСТОЧНИК"
       button "Мастерская Ольхи" [pressed=true]
       button "и ещё 7" [expanded=false]
@@ -99,7 +99,6 @@ Wondrous Environments
 daggerheart.com
 Аккаунт: gm1@example.test
 Альт. таблицы
-Артефакты
 Близко
 Броня
 Бросок
@@ -198,7 +197,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_sr
       button "All" [pressed=true]
       button "1" [pressed=false]
       button "2" [pressed=false]
-      ... button x29 of 33 same-shape siblings elided
+      ... button x28 of 32 same-shape siblings elided
       StaticText "SOURCE"
       button "Alder Workshop" [pressed=true]
       button "and 7 more" [expanded=false]
@@ -238,7 +237,6 @@ All
 Alt. tables
 Arazo's Artifacts
 Armor
-Artifacts
 Close
 Core
 Dread GM Toolbox

@@ -84,12 +84,12 @@
     return one === lang ? null : one;
   });
 
-  /* The tags after the name: the kind tag first, the unique and tier tags, then the
+  /* The tags after the name: the kind tag first, the unique tag and the mark, then the
      source. A tag the page already says is left out (`hide`), and the default book is
      unmarked (docs/specs/FEATURES.md, "Tables and search"). */
   const tags = $derived.by(() => {
     const out = cardBadges(it, lang, t).filter(
-      (b, i) => !(i === 0 && hide?.kind) && !(b.cls === 'tier' && hide?.tier)
+      (b, i) => !(i === 0 && hide?.kind) && !(b.cls === 'tier' && hide?.section)
     );
     if (!hide?.src && !isCoreBook(it)) out.push({ cls: 'src', text: srcLabel(it, lang) });
     return out;
@@ -102,7 +102,7 @@
       ? eqParts(
           it,
           lang,
-          { tier: t.tier, thresholds: t.eqTh, armorScore: t.eqScore, artifact: t.voaArtifact1 },
+          { tier: t.tier, thresholds: t.eqTh, armorScore: t.eqScore },
           { noType: true, noTier: !!hide?.tier }
         ).join('\u00a0· ')
       : ''

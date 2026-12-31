@@ -142,10 +142,13 @@ describe('suggested prices', () => {
     expect(guessPrice(loot('item'), none)).toBe(150);
   });
 
-  it('read Vault of Ages off its tier instead', () => {
-    const voa: Record_ = { ...loot('item', 'voa2_a1'), tier: 'A' };
+  it('read Vault of Ages off its tier or its section instead', () => {
+    expect(guessBand({ ...loot('item', 'voa1_t3a'), tier: 3 }, none)).toEqual([400, 600]);
+    const voa: Record_ = { ...loot('item', 'voa2_a1'), voa_section: 'artifact' };
     expect(guessBand(voa, none)).toEqual([1000, 2000]);
     expect(guessPrice(voa, none)).toBe(1500);
+    const contract: Record_ = { ...loot('consumable', 'voa4_a2'), voa_section: 'artifact' };
+    expect(guessBand(contract, none)).toEqual([100, 150]);
   });
 });
 
@@ -176,11 +179,27 @@ describe('the band label', () => {
       ende: '',
       ru: '',
       rud: '',
-      tier: 'A',
-      eq: { t: 'weapon', tier: 'A' }
+      voa_section: 'artifact',
+      eq: { t: 'weapon' }
     };
     expect(guessBand(weapon, none)).toEqual([1000, 2000]);
     expect(guessWhy(weapon, none, ru, 'coin', 'ru')).toBe('Артефакты · 1000-2000 зол.');
+  });
+
+  it('has no band and no price for an own weapon with no tier', () => {
+    const weapon: Record_ = {
+      id: 'hb_ownbladeaaaaaaaa',
+      src: 'homebrew',
+      kind: 'equip',
+      en: '',
+      ende: '',
+      ru: '',
+      rud: '',
+      eq: { t: 'weapon' }
+    };
+    expect(guessBand(weapon, none)).toBeNull();
+    expect(guessPrice(weapon, none)).toBe(0);
+    expect(guessWhy(weapon, none, ru, 'coin', 'ru')).toBe(ru.guessNoTier);
   });
 
   it('names the rarity, for loot the alternate tables know', () => {
@@ -197,7 +216,7 @@ describe('the band label', () => {
     expect(guessWhy(loot, rare, ru, 'coin', 'ru')).toBe('Редкая · 400-600 зол.');
   });
 
-  it('names the Vault of Ages tier, where there is no rarity to read', () => {
+  it('names the Vault of Ages section, where there is no rarity to read', () => {
     const voa: Record_ = {
       id: 'voa2_a1',
       src: 'voa',
@@ -206,7 +225,7 @@ describe('the band label', () => {
       ende: '',
       ru: '',
       rud: '',
-      tier: 'A'
+      voa_section: 'artifact'
     };
     expect(guessWhy(voa, none, ru, 'coin', 'ru')).toBe('Артефакты · 1000-2000 зол.');
   });
@@ -220,7 +239,7 @@ describe('the band label', () => {
       ende: '',
       ru: '',
       rud: '',
-      tier: 'C'
+      voa_section: 'cursed'
     };
     expect(guessWhy(cursed, none, ru, 'coin', 'ru')).toBe(
       'Проклятые предметы · 1000-2000 зол.'

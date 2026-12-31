@@ -505,7 +505,8 @@ build:test`) - `npm run check` не собирает.
 | `craft` | необязательное: список `id` того, во что предмет улучшается, например `["cc8"]` |
 | `refs` | необязательное: ключи в `window.LOOT.refs` |
 | `set` | необязательное: ключ комплекта, в который входит запись; его общее свойство - `window.LOOT.sets[key]` |
-| `tier` | добыча Vault of Ages и Mighty Treasures: `1`-`4`; у Vault of Ages ещё `A` - артефакты, `C` - проклятые |
+| `tier` | добыча Vault of Ages и Mighty Treasures: `1`-`4` |
+| `voa_section` | только 14 артефактов и проклятых предметов Vault of Ages, у которых нет `tier` (и `eq.tier`): `artifact` или `cursed` |
 | `recall` | только Vault of Ages: Стоимость Призыва |
 | `print_rarity` | только добыча Many Worlds Tavern и Fitzgibbon's: редкость, напечатанная в книге; её читает только правило ранга во «Вся база» |
 | `realm` | только Many Worlds Tavern: мир |

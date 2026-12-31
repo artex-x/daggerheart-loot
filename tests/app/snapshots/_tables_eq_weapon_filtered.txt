@@ -49,7 +49,7 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Все" [pressed=false]
       button "1" [pressed=true]
       button "2" [pressed=false]
-      ... button x28 of 32 same-shape siblings elided
+      ... button x27 of 31 same-shape siblings elided
       StaticText "ИСТОЧНИК"
       button "Все" [pressed=true]
       button "и ещё 7" [expanded=false]
@@ -115,7 +115,6 @@ Wondrous Environments
 daggerheart.com
 АлебардаФизическое · Сила · Близко · d10+2 физ · ДвуручноеГромоз... [namelen=85 namehash=73ac752c]
 Альт. таблицы
-Артефакты
 Близко
 Боевой МолотФизическое · Сила · Вплотную · d12+3 физ · Двуручное... [namelen=87 namehash=daa0197a]
 Боевой ПосохФизическое · Инстинкт · Вплотную · d10+3 физ · Двуру... [namelen=68 namehash=77cd0602]
@@ -247,7 +246,7 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/eq_weapon/f_ti
       button "All" [pressed=false]
       button "1" [pressed=true]
       button "2" [pressed=false]
-      ... button x28 of 32 same-shape siblings elided
+      ... button x27 of 31 same-shape siblings elided
       StaticText "SOURCE"
       button "All" [pressed=true]
       button "and 7 more" [expanded=false]
@@ -306,7 +305,6 @@ Arazo's Artifacts
 Arcane GauntletsMagic · Strength · Melee · d10+3 mag · Two-Hande... [namelen=65 namehash=1bd4bb31]
 Arcane RifleHope & FearMagic · Agility · Very Far · d10+3 mag · ... [namelen=248 namehash=e56f11ba]
 Armor
-Artifacts
 BattleaxePhysical · Strength · Melee · d10+3 phy · Two-Handed
 BrightswordHope & FearMagic · Strength · Melee · d10+3 mag · Two... [namelen=71 namehash=958c1c84]
 Butcher's AxeUniqueBeast FeastPhysical · Strength · Melee · d12+... [namelen=102 namehash=17a16751]

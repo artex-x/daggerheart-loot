@@ -169,17 +169,22 @@ shared list. Never renumber a record that has shipped.
   fetch (`llms.txt`, "Read this first"): the columns of `catalog.csv` without
   `url`, `text_ru` and `text_en`, in the same order, with the same rows, row
   order and quoting, from `tools/derived.js`'s `catalogIndexCsv(L)`. Budget:
-  at most 210000 bytes, which `tests/derived.js` holds; 200078 bytes at 1748
-  records, measured 2026-12-29, about 115 bytes a row, so the budget holds
-  about 1834 records, about 86 more than today. A column may be added at
+  at most 210000 bytes, which `tests/derived.js` holds; 201926 bytes at 1748
+  records, measured 2026-12-31, about 115 bytes a row, so the budget holds
+  about 1818 records, about 70 more than today. A column may be added at
   the end, as `realm` was (2026-10-21, the last column of both files: a Many
   Worlds Tavern record's realm in English, empty elsewhere), then `volume`
   (2026-11-07: a Pistolheart record's volume number, empty elsewhere; a Mighty
   Treasures record's volume number, filled on 2026-12-09, left the column on
   2026-12-10 because Mighty Treasures became one flat list), then
   `family` (2026-12-02: a Formidable Flasks record's part in English, empty
-  elsewhere); any
-  other change is a new file name, with one exception: the `room` column,
+  elsewhere), then `voa_section` (2026-12-31: `artifact` or `cursed` on the 14
+  Vault of Ages records with no tier, empty elsewhere); any
+  other change is a new file name, with two exceptions: the values `A` and `C`
+  left the `tier` column of both files on 2026-12-31, which is empty on those 14
+  rows
+  (`docs/decisions/2026-12-31-artifact-and-cursed-are-sections-of-vault-of-ages-not-tiers.md`);
+  and the `room` column,
   added on 2026-11-07 after `volume`, left both files on the same day with
   no new file name, because Escape the Veiled Halls became one flat list
   (`docs/decisions/2026-11-07-escape-the-veiled-halls-is-one-flat-list-with-no-rooms.md`).
@@ -265,7 +270,8 @@ All of them except the five `schema/` files are generated from `data.js` by
   key. The database stores a link (`list_entries.hb_item`), never a
   snapshot. Frozen: v1's bounds (1000 lists, 5000 entries per list) hold, a
   bound or a value list widens, or a required key becomes optional, in place,
-  and nothing narrows; any other change is `import-v3.json`. Its `eq` and `key`
+  and nothing narrows but for the letter tiers ("The letter tiers" below); any
+  other change is `import-v3.json`. Its `eq` and `key`
   definitions are copies of `homebrew-v1.json`'s, held deep-equal by
   `lib/homebrewFile.test.ts`.
   `llms.txt`, "Version 2: homebrew entries (import-v2)", describes it.
@@ -305,7 +311,9 @@ All of them except the five `schema/` files are generated from `data.js` by
   `llms.txt` and this section carry the rule.
   Frozen: a bound may widen in place and never narrows, and so may a value
   list (the trait `any`, 2026-10-21, in all four homebrew and lists
-  schemas); any other change is `homebrew-v2.json` beside it. Fixtures: `docs/fixtures/homebrew-file/`, the
+  schemas), and a required key becomes optional (`eq.tier`, 2026-12-31, in the
+  same four); the letter tiers are the one exception (below); any other change is
+  `homebrew-v2.json` beside it. Fixtures: `docs/fixtures/homebrew-file/`, the
   hand-test files and
   `from-llms.json` (the blind round), each canonical; `tests/contracts.js`
   checks both schemas, the fixtures and the two `llms.txt` sections, and
@@ -348,7 +356,8 @@ All of them except the five `schema/` files are generated from `data.js` by
   file of every account list (`import-v1`, `import-v2` when it holds a
   homebrew entry, or `import-v3` when it holds a GM-only entry), then
   `homebrew.json`, exactly the account's whole `homebrew-v2` file, when the
-  account holds a source, a card or an item. Frozen: a data zip written today imports for good, and a new kind is
+  account holds a source, a card or an item. Frozen: a data zip written today imports for good
+  ("The letter tiers" below names the one exception), and a new kind is
   a new root file. A data zip holds its files at its root and no folders;
   every entry is stored (method 0) with a UTF-8 name (flag bit 11), no
   zip64, no encryption, one disk, at most 1000 entries. The import reads a
@@ -362,6 +371,18 @@ All of them except the five `schema/` files are generated from `data.js` by
   (an account with no own item), and `docs/fixtures/import/data-homebrew.zip`,
   the zip of `export-v2.json` (gm1's lists, the axe as a homebrew entry) and
   `docs/fixtures/homebrew-file/export.json`, each byte for byte.
+
+### The letter tiers
+
+One recorded exception to the rules above: on 2026-12-31 the values `"A"` and `"C"` left
+`tier` and `eq.tier` of `homebrew-v1`, `homebrew-v2`, `import-v2` and `import-v3` in place,
+and a snapshot of equipment holds no `tier` beside `eq`. No stored item held one (69 items,
+read 2026-12-30), and a new version would keep the old values readable for good. The loss: a
+homebrew file, a lists file or a data zip exported before that date that holds one is refused
+whole, with each such field, its path and the values `1, 2, 3, 4` named; its author deletes
+the key (`llms.txt`, "Version 2: homebrew entries (import-v2)", says which). There is no
+conversion (owner;
+`docs/decisions/2026-12-31-artifact-and-cursed-are-sections-of-vault-of-ages-not-tiers.md`).
 
 ### Formatted text
 
@@ -609,7 +630,13 @@ good. Every answer names its `format` and `version`. The version (`info.version`
 patch number, in the same commit. One exception, for security: since 1.6.0 the id of a
 **new** homebrew item must be a version 4 uuid, because it is the item's public address
 (decision "A new item's id is random and an import id belongs to one file"); held rows keep
-their ids, and a create that names a held row answers as before.
+their ids, and a create that names a held row answers as before. A second exception, by the
+owner: 1.8.0 (2026-12-31) removed the values `A` and `C` from `tier` and `tiers`, which named
+two sections of Vault of Ages. Its 14 artifacts and cursed objects answer `tier` `null`, so
+`stats.tier` may be `null` too, and name their section in `path`; a request with either value
+is 400. The part `A` of an equipment table left, and `none` (the equipment with no tier) came;
+the parts `A` and `C` of `vault_of_ages` stay, because they name sections
+(decision "Artifact and cursed are sections of Vault of Ages, not tiers").
 
 **Links.** A record's `link` is what the app's `linkToRecord` hands out (section 5, "The
 record link"): `<site>i/<id>?v=<v>` and `<site>i/en/<id>?v=<v>` for a catalog record, with
@@ -669,7 +696,7 @@ names only: a word that only a description or a stat line holds finds nothing, a
 items and homebrew are not searched. The parameters are `q` (at most 200 characters and
 8 terms), `kind` (`item`, `consumable`, `weapon`, `secondary`, `armor`), `source` (a
 source id), `table` (the records of that table, as `GET /api/v1/tables/{table}` lists
-them), `tier` (`1`, `2`, `3`, `4`, `A`, `C`), `rarity`, `limit` (an integer from 1 to
+them), `tier` (`1`, `2`, `3`, `4`), `rarity`, `limit` (an integer from 1 to
 50, default 20) and `fields` (only `summary`, which adds each row's summary; any other
 value is a 400 that names `fields`; MCP `search_catalog` takes the same string) and `match`
 (only `word`, validated as `fields`: a word of `q` then matches whole words only, the word
@@ -709,7 +736,9 @@ gives no band; a catalog record's is built at build time. An equipment band of t
 is the SRD 2.0's Average Costs range of the tier (p. 91), one for weapons, secondaries and armor. A
 loot band is a guess from community spreadsheets, by rarity (decision "The price guess
 follows the SRD for equipment and community sheets for loot"). Loot with no rarity takes the
-band of its printed tier (Vault of Ages, Mighty Treasures). The values are data: they
+band of its printed tier (Vault of Ages, Mighty Treasures). An artifact or a cursed object of
+Vault of Ages takes the legendary band of an item or a consumable, a weapon among them that of
+an item; any other equipment with no tier has no guess. The values are data: they
 can change with a patch number. A row of an equipment table
 (`eq_weapon`, `eq_secondary`, `eq_armor`) carries `statline` after `rung`, equal to its
 record's `stats.statline`. The worker writes it from the row's kind, tier and facets and
@@ -742,7 +771,7 @@ draw through an account tool"). The body holds exactly one of `count` (1 to
 `limits.draw_records`, from every type at once) and `counts` (an object of the closed keys
 `weapon`, `secondary`, `armor`, `item`, `consumable`, each 0-10, a missing key 0, the total
 1 to `limits.draw_records`; another key is 400, while an unknown body field is ignored), and
-`tiers` (a non-empty list of `1`-`4`, `A`, `C`; left out, every record, the untiered ones
+`tiers` (a non-empty list of `1`-`4`; left out, every record, the untiered ones
 included), `books` (a non-empty list of the 16 loot source ids, `community` included; left
 out, every book), `frames` (0-4 frame ids; left out or empty, none) and `exclude` (0-50
 record ids; left out or empty, none). An empty `tiers` or `books` is 400. `tiers` applies
@@ -750,7 +779,7 @@ the app's tier rule: the book tier where printed, else a rarity gives its tiers 
 alternate tables' advice (a Core or Hope & Fear record's alternate-table rarity, or the
 rarity a Many Worlds Tavern or Fitzgibbon's book prints, the `data.json` field
 `print_rarity`; the record's `rarity` stays the alternate tables' only); a record with
-neither fits every tier from 1 to 4, never `A` or `C`. `search_catalog`'s `tier` facet reads
+neither fits every tier from 1 to 4. `search_catalog`'s `tier` facet reads
 the book tier only. `books` stands beside `std`'s `sources` for the same concept because the
 draw keeps the campaign frames apart in `frames`. An upgrade line is one entry, drawn at a
 random picked tier; no record and no line comes twice; an `exclude` id removes its whole
@@ -770,7 +799,7 @@ is random per request and stores nothing; to reroll, a client sends the records 
 **Filter.** `filter` on `GET /api/v1/tables/{table}` is the tables page's `f_` segment
 (`docs/specs/ROUTES.md`, "Filter grammar"; at most 512 characters, starting with `f_`,
 otherwise 400) and keeps the rows the page keeps for it, on the table and part asked; a
-group the table does not offer is ignored, as the page ignores it.
+group the table does not offer and a retired value are ignored, as the page ignores them.
 
 **File checks.** `POST /api/v1/file-checks` checks the text of a lists file (`import-v1`,
 `import-v2`, `import-v3`) or a homebrew file (`homebrew-v1`, `homebrew-v2`) with the

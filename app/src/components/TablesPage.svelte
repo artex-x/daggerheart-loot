@@ -81,7 +81,16 @@
   import { kindGlyph } from '../lib/label.js';
   import { hiddenTags } from '../lib/rowTags.js';
   import { hayFor, matches, parseQuery, statLineFor } from '../lib/search.js';
-  import { communities, communityName, voaSectionName, VOA_SECTIONS } from '../lib/sections.js';
+  import {
+    communities,
+    communityName,
+    EQ_PARTS,
+    eqPartName,
+    eqPartOf,
+    VOA_PARTS,
+    voaPartOf,
+    voaSectionName
+  } from '../lib/sections.js';
   import type { Band } from '../ports/index.js';
   import type { AppState } from '../state/app.svelte.js';
   import { BARE_TABLE, type Record_, type TableId } from '../lib/types.js';
@@ -448,10 +457,10 @@
   const tierSections = $derived.by<Section[]>(() =>
     bodyKind !== 'tier'
       ? []
-      : VOA_SECTIONS.map((k) => ({
-          key: `t${String(k)}`,
+      : VOA_PARTS.map((k) => ({
+          key: `t${k}`,
           label: voaSectionName(k, t),
-          entries: filtered.filter((it) => String(it.tier) === String(k)).map((it) => ({ it }))
+          entries: filtered.filter((it) => voaPartOf(it) === k).map((it) => ({ it }))
         })).filter((s) => s.entries.length > 0)
   );
 
@@ -489,17 +498,14 @@
   });
 
   /* The equipment tables' own tier sections, off `renderEquipTable`
-     (`git show 23c00a6^:app.js`): `voa`'s tier body without cursed objects (`t1`-`t4`,
-     then `tA` for artifact equipment) and a different source field
-     (`it.eq.tier`, not `it.tier`). */
-  const EQ_SECTIONS = [1, 2, 3, 4, 'A'] as const;
+     (`git show 23c00a6^:app.js`): `t1`-`t4`, then `tnone` for the pieces with no tier. */
   const eqSections = $derived.by<Section[]>(() =>
     bodyKind !== 'eq'
       ? []
-      : EQ_SECTIONS.map((n) => ({
-          key: `t${String(n)}`,
-          label: voaSectionName(n, t),
-          entries: filtered.filter((it) => it.eq?.tier === n).map((it) => ({ it }))
+      : EQ_PARTS.map((k) => ({
+          key: `t${k}`,
+          label: eqPartName(k, t),
+          entries: filtered.filter((it) => eqPartOf(it) === k).map((it) => ({ it }))
         })).filter((s) => s.entries.length > 0)
   );
 

@@ -63,8 +63,9 @@ export interface ItemDraft {
   rud: string;
   ende: string;
   /** Loot only. */
-  tier: '' | '1' | '2' | '3' | '4' | 'A' | 'C';
-  eqTier: '' | '1' | '2' | '3' | '4' | 'A';
+  tier: '' | '1' | '2' | '3' | '4';
+  /** `''` until chosen, `'none'` for the choice «Без ранга». */
+  eqTier: '' | 'none' | '1' | '2' | '3' | '4';
   cls: '' | EquipClass;
   tr: '' | Trait;
   rg: '' | Range;
@@ -255,7 +256,7 @@ export function draftOf(row: ItemRow | null): ItemDraft {
     rud: c.rud ?? '',
     ende: c.ende ?? '',
     tier: c.tier === undefined ? '' : (String(c.tier) as ItemDraft['tier']),
-    eqTier: eq ? (String(eq.tier) as ItemDraft['eqTier']) : '',
+    eqTier: eq ? ((eq.tier == null ? 'none' : String(eq.tier)) as ItemDraft['eqTier']) : '',
     cls: eq?.cls ?? '',
     tr: eq?.tr ?? '',
     rg: eq?.rg ?? '',
@@ -287,8 +288,8 @@ const CHOICES: Partial<Record<keyof ItemDraft, readonly string[]>> = {
   kind: ['item', 'consumable', 'equip'],
   t: Object.keys(EQ_TYPE),
   lineMode: ['unique', 'in', 'new'],
-  tier: ['', '1', '2', '3', '4', 'A', 'C'],
-  eqTier: ['', '1', '2', '3', '4', 'A'],
+  tier: ['', '1', '2', '3', '4'],
+  eqTier: ['', 'none', '1', '2', '3', '4'],
   cls: none(Object.keys(EQ_CLS)),
   tr: none(Object.keys(EQ_TRAIT)),
   altTr: none(Object.keys(EQ_TRAIT)),
@@ -329,7 +330,6 @@ export function readDraft(v: unknown): ItemDraft | null {
 const WHOLE = /^\d+$/;
 /* A number the field reads as one; else the typed text, which the validator refuses. */
 const numberOr = (s: string): number | string => (WHOLE.test(s.trim()) ? Number(s) : s);
-const tierOf = (s: string): number | string => (/^[1-4]$/.test(s) ? Number(s) : s);
 
 /** Returns the stored damage of a die and a bonus field, '' for neither. A bonus with no
  *  die, or of 0, writes a value `contentProblems` refuses, so the form names «Урон». */
@@ -352,7 +352,7 @@ export function contentOf(
 ): unknown {
   const out: Record<string, unknown> = { kind: draft.kind };
   writeLangs(out, 'item', draft, origin);
-  if (draft.kind !== 'equip' && draft.tier !== '') out['tier'] = tierOf(draft.tier);
+  if (draft.kind !== 'equip' && draft.tier !== '') out['tier'] = Number(draft.tier);
   if (draft.section !== null && draft.bookId !== null) out['section'] = draft.section;
   if (draft.craft.length) out['craft'] = [...draft.craft];
   if (draft.craftFrom.length) out['craft_from'] = [...draft.craftFrom];
@@ -360,7 +360,7 @@ export function contentOf(
   if (draft.refs.length) out['refs'] = [...draft.refs];
   if (draft.kind !== 'equip') return out;
   const eq: Record<string, unknown> = { t: draft.t };
-  if (draft.eqTier !== '') eq['tier'] = tierOf(draft.eqTier);
+  if (draft.eqTier !== '' && draft.eqTier !== 'none') eq['tier'] = Number(draft.eqTier);
   if (draft.t === 'armor') {
     if (draft.as.trim()) eq['as'] = numberOr(draft.as);
     if (draft.th0.trim() || draft.th1.trim()) {
@@ -398,9 +398,10 @@ export interface FormContext {
   open?: CardKind | null;
 }
 
-/** Returns every problem a save refuses: the database's rules over `contentOf`, then a
- *  line chosen as «В линии» that is missing or holds another equipment type, a source that
- *  `books` no longer holds (another tab deleted it), and an open card form. */
+/** Returns every problem a save refuses: the database's rules over `contentOf`, with an
+ *  equipment tier not chosen yet first among the stat block's, then a line chosen as «В линии»
+ *  that is missing or holds another equipment type, a source that `books` no longer holds
+ *  (another tab deleted it), and an open card form. */
 export function formProblems(
   draft: ItemDraft,
   origin: Origin<HomebrewContent, ItemDraft> | null,
@@ -408,6 +409,10 @@ export function formProblems(
   ctx: FormContext = {}
 ): Problem[] {
   const out = contentProblems(contentOf(draft, origin, ctx.key), ctx.key);
+  if (draft.kind === 'equip' && draft.eqTier === '') {
+    const at = out.findIndex((p) => p.path.startsWith('eq.'));
+    out.splice(at < 0 ? out.length : at, 0, { path: 'eq.tier', rule: 'required' });
+  }
   if (draft.kind === 'equip' && draft.lineMode === 'in') {
     if (!draft.line) out.push({ path: 'eq.line', rule: 'required' });
     else if ((ctx.rungs ?? []).some((r) => r.eq && r.eq.t !== draft.t)) {
@@ -524,7 +529,7 @@ const metaOf = (parts: readonly (string | null | undefined)[]): string =>
 export function recordOption(it: Record_, lang: Lang, t: Dict): PickOption {
   const eq = it.eq;
   const kind = eq ? eqWord(EQ_TYPE, eq.t, lang) : badgeKind(it) === 'cons' ? t.cons : t.item;
-  const tier = eq ? (eq.tier === 'A' ? t.voaArtifact1 : `${t.tier} ${String(eq.tier)}`) : null;
+  const tier = eq?.tier == null ? null : `${t.tier} ${String(eq.tier)}`;
   return { id: it.id, name: nameOf(it, lang), meta: metaOf([kind, srcLabel(it, lang), tier]) };
 }
 

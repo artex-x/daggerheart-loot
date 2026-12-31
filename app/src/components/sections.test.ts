@@ -42,8 +42,8 @@ const LOOT: Loot = {
     voa: [
       rec({ id: 'v1', tier: 1, ru: 'Камень первого ранга', rud: 'Тихий.' }),
       rec({ id: 'v1b', tier: 1, ru: 'Второй первого ранга', rud: 'Тоже тихий.' }),
-      rec({ id: 'va', tier: 'A', ru: 'Узы Души', rud: 'Легендарная вещь.' }),
-      rec({ id: 'vc', tier: 'C', ru: 'Проклятый венец', rud: 'Дорого стоит.' })
+      rec({ id: 'va', voa_section: 'artifact', ru: 'Узы Души', rud: 'Легендарная вещь.' }),
+      rec({ id: 'vc', voa_section: 'cursed', ru: 'Проклятый венец', rud: 'Дорого стоит.' })
     ],
     community: [
       rec({

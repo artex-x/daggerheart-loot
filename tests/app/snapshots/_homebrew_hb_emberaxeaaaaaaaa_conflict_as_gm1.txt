@@ -58,6 +58,7 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
       region "Характеристики"
         heading "Характеристики" [level=2]
         group "Ранг"
+          button "Без ранга" [pressed=false]
           button "1" [pressed=false]
           button "2" [pressed=true]
           button "3" [pressed=false]
@@ -149,6 +150,7 @@ daggerheart.com
 Аккаунт: gm1@example.test
 Без источникаМастерская Ольхи+ Новый источник...
 Без разделаПистолиХолодное оружие+ Новый раздел...
+Без ранга
 Близко
 Броня
 Бросок
@@ -269,6 +271,7 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
       region "Stats"
         heading "Stats" [level=2]
         group "Tier"
+          button "No tier" [pressed=false]
           button "1" [pressed=false]
           button "2" [pressed=true]
           button "3" [pressed=false]
@@ -389,6 +392,7 @@ New line
 New rule card
 No sectionPistolsBlades+ New section...
 No sourceAlder Workshop+ New source...
+No tier
 NoneBlazing TwinsSaint's EnsembleAlder Set (HB)+ New set...
 Numbered list
 On screen

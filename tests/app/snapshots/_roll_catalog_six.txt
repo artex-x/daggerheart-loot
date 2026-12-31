@@ -37,9 +37,9 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     ... StaticText x31 of 35 same-shape siblings elided
     button "Все" [pressed=true]
     button "1" [pressed=false]
-    ... button x3 of 7 same-shape siblings elided
-    button "Артефакты" [pressed=false]
-    button "Проклятые предметы" [pressed=false]
+    button "2" [pressed=false]
+    button "3" [pressed=false]
+    button "4" [pressed=false]
     button "Источник все 17 книг, без сеттингов" [expanded=false]
     heading "Бросок: 6 предметов" [level=2]
     status ""
@@ -84,7 +84,6 @@ EN
 RU
 daggerheart.com
 Альтернативные таблицы
-Артефакты
 Банка Статики
 Бросить
 Бросок
@@ -128,7 +127,6 @@ daggerheart.com
 Перебросить: Фроствирд (Пробуждённый)
 По типам
 Поиск
-Проклятые предметы
 Рог Благородства
 Рог Звериных Криков
 Седло Благословения Ветра
@@ -178,9 +176,9 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     ... StaticText x31 of 35 same-shape siblings elided
     button "All" [pressed=true]
     button "1" [pressed=false]
-    ... button x3 of 7 same-shape siblings elided
-    button "Artifacts" [pressed=false]
-    button "Cursed objects" [pressed=false]
+    button "2" [pressed=false]
+    button "3" [pressed=false]
+    button "4" [pressed=false]
     button "Source all 17 books, no frames" [expanded=false]
     heading "Roll: 6 items" [level=2]
     status ""
@@ -232,10 +230,8 @@ All
 All to a list
 Alternate tables
 Any
-Artifacts
 By type
 Copy all
-Cursed objects
 EN
 Frostwyrd (Awakened)
 Homebrew

@@ -174,23 +174,20 @@ const LOOT: Loot = {
         }
       }
     ],
-    /* Vault of Ages carries the tier word the live print card (`git show 23c00a6^:app.js`) prints but the
-       Svelte rewrite dropped - an artifact and a cursed object, the two
-       shapes the word takes. */
+    /* The marks of Vault of Ages: an artifact and a cursed object. */
     voa: [
-      /* An artifact with a stat block: `eq.tier` is the book's section, 'A'. */
+      /* An artifact with a stat block, which holds no tier. */
       {
         id: 'voa_a3',
         src: 'voa',
         kind: 'equip',
-        tier: 'A',
+        voa_section: 'artifact',
         en: 'Oath Blade',
         ende: 'Keeps its word.',
         ru: 'Клинок Клятвы',
         rud: 'Держит слово.',
         eq: {
           t: 'weapon',
-          tier: 'A',
           cls: 'phy',
           tr: 'strength',
           rg: 'melee',
@@ -202,7 +199,7 @@ const LOOT: Loot = {
         id: 'voa_a1',
         src: 'voa',
         kind: 'item',
-        tier: 'A',
+        voa_section: 'artifact',
         en: 'Sunstone',
         ende: 'Warm to the touch.',
         ru: 'Солнечный камень',
@@ -212,7 +209,7 @@ const LOOT: Loot = {
         id: 'voa_c1',
         src: 'voa',
         kind: 'item',
-        tier: 'C',
+        voa_section: 'cursed',
         en: 'Blighted Coin',
         ende: 'Whispers at night.',
         ru: 'Проклятая монета',
@@ -1915,6 +1912,31 @@ describe("the author's own relations on a catalog card", () => {
     await expectNoA11yViolations(own);
   });
 
+  it('draws an own rung with no tier last, as «-», reached by its name', async () => {
+    const line = 'hb_ownlineaaaaaaaaa';
+    const rung = (key: string, ru: string, tier?: 2) =>
+      recordOf(
+        key,
+        {
+          kind: 'equip',
+          ru,
+          eq: { t: 'armor', ...(tier ? { tier } : {}), as: 1, th: [1, 2], line }
+        },
+        null
+      );
+    const ix = withRecords(
+      catalog,
+      [rung('hb_ownnotieraaaaaaa', 'Кираса без ранга'), rung(line, 'Кираса', 2)],
+      []
+    );
+    const { container } = card(line, ix);
+    expect(rungs(container)).toEqual(['2 HB', '- HB']);
+    expect(screen.getByRole('button', { name: 'Кираса без ранга (HB)' })).toBeInTheDocument();
+    await expectNoA11yViolations(container);
+    cleanup();
+    expect(rungs(card('hb_ownnotieraaaaaaa', ix).container)).toEqual(['2 HB', '- HB']);
+  });
+
   it('folds the set line after three homebrew members and keeps the bonus', async () => {
     const { container } = card('voa4_t3d');
     const set = lineOf(container, 'Комплект');
@@ -2329,7 +2351,7 @@ describe('the relation lines and the Core tag by card variant', () => {
     cleanup();
     expect(statsOf(card('f1', 'full', true)).at(-1)).toEqual(['Ранг', '1']);
     cleanup();
-    expect(statsOf(card('voa4_a3', 'full', true)).at(-1)).toEqual(['Ранг', 'Артефакт']);
+    expect(statsOf(card('voa4_a3', 'full', true)).map((p) => p[0])).not.toContain('Ранг');
   });
 
   it('draws the chip after the path line on the record page', async () => {

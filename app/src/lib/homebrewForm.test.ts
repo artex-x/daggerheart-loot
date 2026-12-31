@@ -74,7 +74,7 @@ const CAP = row({ kind: 'item', en: 'Whispering Cap', ende: 'Hear.', tier: 2 });
 const COAT = row({
   kind: 'equip',
   ru: 'Кожаный колет',
-  eq: { t: 'armor', tier: 'A', as: 3, th: [6, 13] }
+  eq: { t: 'armor', as: 3, th: [6, 13] }
 });
 const BOOK: BookRow = {
   id: 'b1',
@@ -101,7 +101,7 @@ describe('draftOf and contentOf', () => {
   it.each([
     ['a weapon with a second set', AXE],
     ['an English-only loot item', CAP],
-    ['an armor artifact', COAT]
+    ['an armor with no tier', COAT]
   ] as const)('writes back %s unchanged', (_name, r) => {
     expect(canonJson(contentOf(draftOf(r), opened(r)))).toBe(canonJson(r.content));
     expect(canonJson(contentOf(draftOf(r), null))).toBe(canonJson(r.content));
@@ -161,19 +161,33 @@ describe('draftOf and contentOf', () => {
     expect(c.eq['bu']).toBe('any');
     expect(c.eq['alt']).toEqual({ dmg: 'd6' });
     const a = contentOf(
-      draft({ kind: 'equip', t: 'armor', eqTier: 'A', as: '4', th0: '5', th1: 'x' }),
+      draft({ kind: 'equip', t: 'armor', eqTier: 'none', as: '4', th0: '5', th1: 'x' }),
       null
     ) as { eq: Record<string, unknown> };
-    expect(a.eq).toEqual({ t: 'armor', tier: 'A', as: 4, th: [5, 'x'] });
+    expect(a.eq).toEqual({ t: 'armor', as: 4, th: [5, 'x'] });
+  });
+
+  it('keeps «Без ранга» apart from a tier not chosen: only the second refuses a save', () => {
+    expect(draftOf(COAT).eqTier).toBe('none');
+    expect(formProblems(draftOf(COAT), opened(COAT), [BOOK])).toEqual([]);
+    expect(
+      formProblems({ ...draftOf(COAT), eqTier: '', as: '' }, opened(COAT), [BOOK])
+    ).toEqual([
+      { path: 'eq.tier', rule: 'required' },
+      { path: 'eq.as', rule: 'required' }
+    ]);
+    expect(formProblems({ ...draftOf(COAT), eqTier: '' }, opened(COAT), [BOOK])).toEqual([
+      { path: 'eq.tier', rule: 'required' }
+    ]);
   });
 
   it('writes the section only with a named source, and a loot tier only when chosen', () => {
     const c = contentOf(
-      draft({ ru: 'А', section: 'hb_sectbladesaaaaaa', tier: 'C' }),
+      draft({ ru: 'А', section: 'hb_sectbladesaaaaaa', tier: '3' }),
       null
     ) as Record<string, unknown>;
     expect(c['section']).toBeUndefined();
-    expect(c['tier']).toBe('C');
+    expect(c['tier']).toBe(3);
     const named = contentOf(
       draft({ ru: 'А', bookId: 'b1', section: 'hb_sectbladesaaaaaa' }),
       null
@@ -280,9 +294,10 @@ describe('previewOf', () => {
     expect(previewOf(AXE.key, d, null).eq).toBeUndefined();
   });
 
-  it('draws the source and section, and an artifact as the record tier', () => {
+  it('draws the source and section, and the stat block of an armor with no tier', () => {
     const r = previewOf(COAT.key, draftOf(COAT), null);
-    expect(r.tier).toBe('A');
+    expect(r.eq).toEqual({ t: 'armor', as: 3, th: [6, 13] });
+    expect('tier' in r).toBe(false);
     const axe = previewOf(AXE.key, draftOf(AXE), {
       ...BOOK.content,
       key: BOOK.key
@@ -382,7 +397,7 @@ describe('the relations of the draft', () => {
   });
 });
 
-const weapon = (id: string, tier: 1 | 2 | 'A', src = 'core'): Record_ =>
+const weapon = (id: string, tier?: 1 | 2, src = 'core'): Record_ =>
   ({
     id,
     src,
@@ -401,9 +416,7 @@ describe('the picker options', () => {
       name: 'Палаш q1',
       meta: 'Основное оружие · Core · Ранг 1'
     });
-    expect(recordOption(weapon('q9', 'A'), 'en', dict('en')).meta).toBe(
-      'Primary weapon · Core · Artifact'
-    );
+    expect(recordOption(weapon('q9'), 'en', dict('en')).meta).toBe('Primary weapon · Core');
     const potion = { id: 'p', src: 'core', kind: 'consumable', en: 'P', ru: 'Зелье' };
     expect(recordOption(potion as unknown as Record_, 'ru', t).meta).toBe('Расходник · Core');
   });
@@ -675,8 +688,8 @@ describe('readDraft', () => {
     bookId: '00000000-0000-4000-8000-000000000301',
     section: 'Глава',
     ru: 'Щит',
-    tier: 'A',
-    eqTier: '2',
+    tier: '4',
+    eqTier: 'none',
     cls: 'mag',
     tr: 'spellcast',
     rg: 'veryfar',
@@ -719,7 +732,8 @@ describe('readDraft', () => {
       { ...full, t: 'shield' },
       { ...full, lineMode: 'old' },
       { ...full, tier: '5' },
-      { ...full, eqTier: 'C' },
+      { ...full, tier: 'A' },
+      { ...full, eqTier: 'A' },
       { ...full, cls: 'x' },
       { ...full, tr: 'luck' },
       { ...full, altTr: 'luck' },

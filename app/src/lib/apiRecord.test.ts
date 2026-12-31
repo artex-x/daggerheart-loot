@@ -153,13 +153,19 @@ describe('apiRecord of a catalog record', () => {
     expect(apiRecord(index, odd, SITE, 'owner').price_guess).toBeNull();
   });
 
-  it('takes the tier of a Vault of Ages artifact', () => {
-    expect(rec('voa2_a1').tier).toBe('A');
+  it('gives an artifact no tier, its section in the path, and a price as legendary loot', () => {
+    expect(rec('voa2_a1').tier).toBeNull();
+    expect(rec('voa2_a1').path.en).toBe('Vault of Ages · Artifact');
+    const oath = rec('voa4_a3');
+    expect([oath.tier, oath.stats?.tier]).toEqual([null, null]);
+    expect(oath.stats?.statline.ru).toMatch(/^Основное оружие · Магическое · /);
+    expect(oath.price_guess).toEqual({ gold: 1500, min: 1000, max: 2000 });
+    expect(rec('voa4_a2').price_guess).toEqual({ gold: 125, min: 100, max: 150 });
   });
 
   it('gives a record with both tiers the equipment tier, equal to the section tier', () => {
     const both = all.filter((it) => it.eq && it.tier != null);
-    expect(both).toHaveLength(45);
+    expect(both).toHaveLength(44);
     for (const it of both) {
       expect(String(it.tier)).toBe(String(it.eq?.tier));
       expect(rec(it.id).tier).toBe(it.eq?.tier);

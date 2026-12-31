@@ -98,7 +98,7 @@ function limitOf(array: FileArray, field: string): number | undefined {
   }
 }
 
-/* The values an `enum` line names, as JSON so a number and a string read apart (1, "A"). */
+/* The values an `enum` line names, as JSON so a number and a string read apart (1, "1"). */
 function allowedOf(array: FileArray, f: string): string {
   const values = array === 'items' ? ITEM_ENUMS[f] : f === 'kind' ? CARD_KINDS : undefined;
   return (values ?? []).map((v) => JSON.stringify(v)).join(', ');

@@ -150,7 +150,9 @@ A tail that does not start with `f_` is an anchor - a block to scroll to, such
 as `rare` on `alt_item`, `Seaborne` on `community`, `warrens` on `mwt` or `2` on `ph`.
 The old room anchors of `vh` (`basement`, `dressing`, `laboratory`, `library`) scroll to
 nothing since 2026-11-07; the table opens whole. The old volume anchors of `mt` (`1`, `2`)
-scroll to nothing since 2026-12-10; the table opens whole.
+scroll to nothing since 2026-12-10; the table opens whole. An equipment table's anchors are
+`t1`-`t4` and `tnone`, the section «Без ранга» (2026-12-31); its old anchor `tA` scrolls to
+nothing. The anchors of `voa` are `t1`-`t4`, `tA` (artifacts) and `tC` (cursed objects).
 
 ### Filter grammar
 
@@ -169,7 +171,11 @@ groups narrow as usual: unknown groups fail open, never empty. `room` on `vh` is
 retired group (2026-11-07): `f_room-laboratory` opens the whole table, with no
 redirect (`docs/fixtures/urls/routes.json`). `vol` on `mt` is a retired group
 (2026-12-10): `f_vol-2` opens the whole table, and `f_vol-2.kind-item` narrows by
-`kind` only.
+`kind` only. `A` and `C` are retired values of `tier` on the three equipment tables and on
+`#/s/<token>` (2026-12-31; `RETIRED_RANKS` in `lib/filters.ts`): each is dropped, so
+`/tables/eq_weapon/f_tier-A` opens the whole table and `f_tier-2-A` narrows by `2`, and the
+address is kept
+(`docs/decisions/2026-12-31-artifact-and-cursed-are-sections-of-vault-of-ages-not-tiers.md`).
 
 The read API's `filter` parameter on `GET /api/v1/tables/{table}` takes this segment and
 keeps the rows the table page keeps for it (`docs/specs/CONTRACTS.md` section 6, "Filter").
@@ -200,8 +206,8 @@ Group keys, by table:
 | `core_item` and the other loot tables | `kind` where the table holds more than one kind |
 | `#/s/<token>` | `kind`, `src`, `tier`, `cls`, `trait`, `range`, `burden`, `line` |
 
-Values: `tier` `1`-`4` (and `A`, `C` on `voa`; `A` on an equipment table
-whose kind has an artifact record); `cls` `phy`/`mag`; `trait`
+Values: `tier` `1`-`4`, and on `voa` the section of the book: `1`-`4`, `A` (artifacts) and
+`C` (cursed objects); `cls` `phy`/`mag`; `trait`
 `agility`, `strength`, `finesse`, `instinct`, `presence`, `knowledge`; `range`
 `melee`, `veryclose`, `close`, `far`, `veryfar`; `burden` `1`/`2`; `line`
 `line`/`uniq`; `kind` `item`/`consumable`/`equip`; `src` one of the source keys;
@@ -222,7 +228,7 @@ share link and the Items tab).
 On a share link (`#/s/<token>`, below) `kind` takes `item`, `consumable`,
 `weapon`, `secondary` and `armor` where a table takes `equip`: a list mixes the
 gear the equipment tables split. `src` also takes `community`, `hb` and an own
-or linked source's key; `tier` is the equipment tier (`1`-`4`, `A`), never a
+or linked source's key; `tier` is the equipment tier (`1`-`4`), never a
 Vault of Ages section. A share link offers only the values the entries it draws
 answer. One departure from a table: a value no drawn entry answers draws no pill
 and narrows nothing, where a table empties. The address keeps such a value until

@@ -349,7 +349,7 @@ const { ok } = rep;
     }
     for (const id of ids) {
       const { line, heading } = drawn[id];
-      /* A section names its tier, «Артефакты» in the plural. */
+      /* A section names its tier, where the line leaves it out. */
       const [tier] = lines[id][lang];
       const parts = line[0] === tier || !heading.startsWith(tier) ? line : [tier, ...line];
       ok(
@@ -416,7 +416,6 @@ const { ok } = rep;
   console.log('filter group names select something, on the tables and on a share link');
   const PROBE = [
     ['eq_weapon', 'tier-2'],
-    ['eq_weapon', 'tier-A'],
     ['eq_weapon', 'src-core'],
     ['eq_weapon', 'cls-mag'],
     ['eq_weapon', 'trait-strength'],

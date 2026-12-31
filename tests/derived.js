@@ -223,20 +223,19 @@ ok(
   );
 });
 
-/* An artifact weapon's stub names its section where a rank would go. The
+/* An artifact weapon's stub names its section in the path and no rank. The
    fixture keeps the line pinned if Oath of Balance (voa4_a3) ever moves. */
 const ARTIFACT_STUB = page({
   id: 'voa_a0',
   src: 'voa',
   kind: 'equip',
-  tier: 'A',
+  voa_section: 'artifact',
   en: 'Oath Blade',
   ende: '',
   ru: 'Клинок Клятвы',
   rud: '',
   eq: {
     t: 'weapon',
-    tier: 'A',
     cls: 'phy',
     tr: 'strength',
     rg: 'melee',
@@ -246,9 +245,9 @@ const ARTIFACT_STUB = page({
   }
 });
 ok(
-  ARTIFACT_STUB.indexOf('Основное оружие · Артефакт · Физическое') >= 0 &&
-    ARTIFACT_STUB.indexOf('Ранг A') < 0,
-  'the stub of an artifact weapon does not read Артефакт in place of the rank'
+  ARTIFACT_STUB.indexOf('Vault of Ages · Артефакт · Основное оружие · Физическое') >= 0 &&
+    !/Ранг|undefined/.test(ARTIFACT_STUB),
+  'the stub of an artifact weapon does not read Артефакт in its path, or names a rank'
 );
 
 console.log('not indexed');
@@ -1072,19 +1071,15 @@ ok(
   EVERY_EQ.length === L.eq.length + 420,
   'equipment outside the two base books is not 420, but ' + (EVERY_EQ.length - L.eq.length)
 );
-/* Every piece of equipment must carry a tier. Wondrous's is derived from the
-   book: the "Loot items by environment" table ties an item to a location,
-   and the location carries a printed tier. As long as this rule holds, the
-   equipment table sorts into four tiers and the artifacts with nothing left
-   over, so there is no need to bring back a "no tier" section. `A` is the
-   book's Artifacts section, so only an artifact record may carry it. */
-const noTierEq = EVERY_EQ.filter((x) => !x.eq.tier);
-ok(noTierEq.length === 0, 'equipment with no tier: ' + noTierEq.map((x) => x.id).join());
+/* Every piece of equipment carries a tier but the one weapon the book prints among its
+   artifacts, which stands alone in the section «Без ранга» of its table. Wondrous's tier is
+   derived from the book: the "Loot items by environment" table ties an item to a location,
+   and the location carries a printed tier. */
+const noTierEq = EVERY_EQ.filter((x) => !x.eq.tier).map((x) => x.id);
+ok(noTierEq.join() === 'voa4_a3', 'equipment with no tier: ' + noTierEq.join());
 ok(
-  EVERY_EQ.every(
-    (x) => [1, 2, 3, 4].indexOf(x.eq.tier) >= 0 || (x.eq.tier === 'A' && x.tier === 'A')
-  ),
-  'an equipment tier is outside one to four, or A on a record outside the Artifacts section'
+  EVERY_EQ.every((x) => !x.eq.tier || [1, 2, 3, 4].indexOf(x.eq.tier) >= 0),
+  'an equipment tier is outside one to four'
 );
 /* Wondrous tiers are derived by hand from the location table - if an entry
    moves, its tier silently drifts too, so they are pinned here by name. */
@@ -1128,9 +1123,10 @@ ok(
   VOA.every((x) => x.src === 'voa' && x.img),
   'Vault of Ages is missing a source or a picture'
 );
-const VOA_SIZE = { 1: 30, 2: 33, 3: 33, 4: 34, A: 9, C: 5 };
+const VOA_SIZE = { 1: 30, 2: 33, 3: 33, 4: 34, artifact: 9, cursed: 5 };
+const voaPart = (x) => String(x.voa_section || x.tier);
 Object.keys(VOA_SIZE).forEach(function (k) {
-  const g = VOA.filter((x) => String(x.tier) === k);
+  const g = VOA.filter((x) => voaPart(x) === k);
   ok(
     g.length === VOA_SIZE[k],
     'section ' + k + ' does not have ' + VOA_SIZE[k] + ' entries, but ' + g.length
@@ -1145,10 +1141,10 @@ Object.keys(VOA_SIZE).forEach(function (k) {
 ok(
   VOA.every(function (x) {
     const mid = x.id.split('_')[1];
-    const want = mid[0] === 'a' ? 'A' : mid[0] === 'c' ? 'C' : +mid[1];
-    return String(x.tier) === String(want);
+    const want = mid[0] === 'a' ? 'artifact' : mid[0] === 'c' ? 'cursed' : mid[1];
+    return voaPart(x) === want;
   }),
-  'Vault of Ages tier diverges from what is encoded in the id'
+  'a Vault of Ages tier or section diverges from what is encoded in the id'
 );
 /* The book labels equipment itself, and secondary weapons are a distinct
    kind - not a primary one with a tag */
@@ -2932,8 +2928,8 @@ ok(
 /* Every piece is a four-tier line since the rebalance:
    docs/decisions/2026-10-08-arazos-artifacts-rebalanced-to-core-bands.md */
 ok(
-  aaEq.every((x) => x.eq.line && x.eq.tier !== 'A' && x.tier === undefined),
-  'an arazo piece is unlined, at tier A, or carries a record tier'
+  aaEq.every((x) => x.eq.line && x.tier === undefined),
+  'an arazo piece is unlined or carries a record tier'
 );
 const aaLines = {};
 aaEq.forEach((x) => (aaLines[x.eq.line] = aaLines[x.eq.line] || []).push(x));
@@ -3049,10 +3045,15 @@ ok(
 const mw47 = parsed.find((r) => r[idx.id] === 'mw47');
 ok(!!mw47 && mw47[idx.trait] === 'Any', 'catalog.csv mw47 trait is not Any');
 ok(
-  head.slice(-3).join() === 'realm,volume,family' &&
+  head.slice(-4).join() === 'realm,volume,family,voa_section' &&
     !!mw47 &&
     mw47[idx.realm] === "Warrin' Warrens",
-  "catalog.csv: realm, volume and family are not the last columns, or mw47 is not in Warrin' Warrens"
+  "catalog.csv: realm, volume, family and voa_section are not the last columns, or mw47 is not in Warrin' Warrens"
+);
+const oath = parsed.find((r) => r[idx.id] === 'voa4_a3');
+ok(
+  !!oath && oath[idx.tier] === '' && oath[idx.voa_section] === 'artifact',
+  'catalog.csv: voa4_a3 holds a tier, or its voa_section is not artifact'
 );
 
 console.log('Pistolheart, The Last Round Table and Escape the Veiled Halls');
@@ -3466,10 +3467,10 @@ ok(Object.keys(voa4ById).length === 36, 'Volume 4 does not have 36 records');
 Object.values(voa4ById).forEach((x) =>
   ok(x.img === x.id + '.webp', x.id + ': expected img === ' + x.id + '.webp, got ' + x.img)
 );
-const artifactEq = EVERY_EQ.filter((x) => x.eq.tier === 'A').map((x) => x.id);
+const artifactEq = EVERY_EQ.filter((x) => x.voa_section).map((x) => x.id);
 ok(
   artifactEq.join() === 'voa4_a3',
-  'expected voa4_a3 alone to carry eq.tier A, got ' + artifactEq.join()
+  'expected voa4_a3 alone of the equipment to carry voa_section, got ' + artifactEq.join()
 );
 const VOA4_REFS = { 'rotted-zombie': 'voa4_t1b' };
 Object.entries(VOA4_REFS).forEach(([key, id]) => {

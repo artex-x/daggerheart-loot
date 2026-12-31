@@ -98,6 +98,20 @@ describe('the item page', () => {
     ).toBeInTheDocument();
   });
 
+  it('names no tier of a weapon that has none, in the path or in the stats', async () => {
+    const seed = JSON.parse(JSON.stringify(SEED)) as typeof SEED;
+    const held = seed.homebrew.gm3.items.find((i) => i.id === SWORD_1);
+    if (!held?.content.eq) throw new Error('The seed has no practice sword.');
+    delete held.content.eq.tier;
+    delete held.content.eq.line;
+    const { container } = page('#/h/' + SWORD_1, null, fakeCloud(seed));
+    await screen.findByRole('heading', { level: 1, name: 'Учебный палаш 1' });
+    expect(sub()).toContain(t.srcHomebrew);
+    expect(container.querySelector('.statb')).toBeInTheDocument();
+    expect(container.querySelector('main')?.textContent).not.toMatch(/Ранг|undefined/);
+    await expectNoA11yViolations(container);
+  });
+
   it('sends the focus to the main region when «Повторить» leaves the page', async () => {
     const cloud = fakeCloud(SEED, undefined, { offline: true });
     page('#/h/' + ROLL_B, null, cloud);

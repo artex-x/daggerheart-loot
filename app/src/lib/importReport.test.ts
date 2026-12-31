@@ -26,6 +26,18 @@ const named =
   };
 const none = (): undefined => undefined;
 
+const AXE = 'hb_aaaaaaaaaaaaaaaa';
+const OLD = {
+  id: AXE,
+  src: 'homebrew',
+  kind: 'item',
+  en: 'Coin',
+  ru: 'Монета',
+  ende: '',
+  rud: '',
+  tier: 'C'
+};
+
 const file = (lists: unknown, version: unknown = 1): string =>
   JSON.stringify({ format: 'daggerheart-loot/lists', version, lists });
 
@@ -120,6 +132,12 @@ describe('the error report of a lists file', () => {
       /money_mode/
     ],
     ['extra', file([{ name: 'A', entries: [{ id: 'ci1', zzz: 1 }] }]), /zzz/, /zzz/],
+    [
+      'a retired tier of a snapshot',
+      file([{ name: 'A', entries: [{ id: AXE, source: 'homebrew', snapshot: OLD }] }], 2),
+      /^Позиция 1, hb_a{16}: tier «C»: допустимые значения - 1, 2, 3, 4 lists\[0\]\.entries\[0\]\.snapshot\.tier$/,
+      /^Item 1, hb_a{16}: tier "C": allowed values - 1, 2, 3, 4 lists\[0\]\.entries\[0\]\.snapshot\.tier$/
+    ],
     [
       'many entries',
       file([{ name: 'A', entries: Array.from({ length: 5001 }, () => ({ id: 'ci1' })) }]),

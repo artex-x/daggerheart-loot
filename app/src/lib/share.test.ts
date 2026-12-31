@@ -123,7 +123,7 @@ describe('the name outside the app', () => {
 
   it('spells out a consumable artifact too, not only a ranked consumable', () => {
     const narvik = rec('voa4_a2');
-    expect(narvik.tier).toBe('A');
+    expect(narvik.voa_section).toBe('artifact');
     expect(shareName(narvik, 'ru')).toBe('Контракт Нарвиков (расходник)');
     expect(shareName(narvik, 'en')).toBe('Narvik Contract (consumable)');
   });
@@ -254,19 +254,18 @@ describe('what travels with a record', () => {
     expect(text.split('Пылающие близнецы:')).toHaveLength(3);
   });
 
-  it('copies an artifact weapon with the artifact word where the tier goes', () => {
+  it('copies an artifact weapon with no tier in its stat line', () => {
     const blade: Record_ = {
       id: 'voa_a9',
       src: 'voa',
       kind: 'equip',
-      tier: 'A',
+      voa_section: 'artifact',
       en: 'Oath Blade',
       ende: 'Keeps its word.',
       ru: 'Клинок Клятвы',
       rud: 'Держит слово.',
       eq: {
         t: 'weapon',
-        tier: 'A',
         cls: 'phy',
         tr: 'strength',
         rg: 'melee',
@@ -276,10 +275,10 @@ describe('what travels with a record', () => {
       }
     };
     expect(share(blade, index, 'ru').text.split('\n')[1]).toBe(
-      'Основное оружие · Артефакт · Физическое · Сила · Вплотную · d10+6 физ · Двуручное'
+      'Основное оружие · Физическое · Сила · Вплотную · d10+6 физ · Двуручное'
     );
     expect(share(blade, index, 'en').text.split('\n')[1]).toBe(
-      'Primary weapon · Artifact · Physical · Strength · Melee · d10+6 phy · Two-Handed'
+      'Primary weapon · Physical · Strength · Melee · d10+6 phy · Two-Handed'
     );
   });
 

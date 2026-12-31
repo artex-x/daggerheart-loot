@@ -1781,6 +1781,18 @@ describe('homebrew entries on a share link', () => {
     await expectNoA11yViolations(container);
   });
 
+  it("draws an owner's weapon with no tier with no tier word", async () => {
+    const seed = JSON.parse(JSON.stringify(SEED)) as typeof SEED;
+    const held = seed.homebrew.gm1.items.find((i) => i.key === AXE);
+    if (!held?.content.eq) throw new Error('The seed has no axe.');
+    delete held.content.eq.tier;
+    const { container } = open('#/s/player-token-1', fakeCloud(seed));
+    const row = await screen.findByRole('button', { name: /^\d*\s*Топор Тлеющих Углей/ });
+    expect(row.querySelector('.rstats, .rline')?.textContent ?? '').not.toBe('');
+    expect(row.textContent).not.toMatch(/Ранг|undefined/);
+    await expectNoA11yViolations(container);
+  });
+
   it("links the owner's item for another reader who saves the list", async () => {
     const cloud = fakeCloud(SEED, 'gm2');
     const { router, page } = open('#/s/player-token-1', cloud);

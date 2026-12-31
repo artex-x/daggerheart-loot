@@ -1,6 +1,6 @@
 # #/roll/catalog ~ empty
 # route: #/roll/catalog
-# why: nothing to draw: cursed objects from Core only, the plate and a disabled «Бросить»
+# why: nothing to draw: tier 1 from Mighty Treasures only, whose records are of tiers 2-4, the plate and a disabled «Бросить»
 
 ## ru :: tree
 RootWebArea "Вся база - Генератор лута Daggerheart" [url=/roll/catalog]
@@ -36,11 +36,11 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
     StaticText "нет при этом выборе"
     ... StaticText x3 of 7 same-shape siblings elided
     button "Все" [pressed=false]
-    ... button x17 of 21 same-shape siblings elided
-    button "Проклятые предметы" [pressed=true]
-    button "Источник Core" [expanded=true]
-    button "Core" [pressed=true]
-    button "и ещё 7" [expanded=false]
+    button "1" [pressed=true]
+    ... button x22 of 26 same-shape siblings elided
+    button "Источник Mighty Treasures" [expanded=true]
+    button "Mighty Treasures" [pressed=true]
+    button "свернуть" [expanded=true]
     button "Тёмное сердце Андалурии" [pressed=false]
     button "Материнская Плата" [pressed=false]
     heading "Бросок: ничего" [level=2]
@@ -66,11 +66,17 @@ RootWebArea "Вся база - Генератор лута Daggerheart" [url=/ro
 4
 API
 Arazo's Artifacts
+Bog Witch
 Core
 Dread GM Toolbox
 EN
+Escape the Veiled Halls
+Fitzgibbon's Antiques & Oddities
+Formidable Flasks
+Grandam's Bags
 Hope & Fear
 Many Worlds Tavern
+Mighty Treasures
 Pistolheart
 RU
 The Dragon's Vault
@@ -79,7 +85,6 @@ Vault of Ages
 Wondrous Environments
 daggerheart.com
 Альтернативные таблицы
-Артефакты
 Бросить
 Бросок
 Войти
@@ -88,7 +93,7 @@ daggerheart.com
 Дополнения
 Ещё
 ИИ-ассистенты
-ИсточникCore
+ИсточникMighty Treasures
 К содержимому
 Колоссы Сухоземья
 Конфиденциальность
@@ -99,7 +104,7 @@ daggerheart.com
 Пир зверей
 По типам
 Поиск
-Проклятые предметы
+Предметы сообществ
 Сбросить настройки
 Сколько предметов
 Сколько предметов: На единицу больше
@@ -110,7 +115,7 @@ daggerheart.com
 Условия использования
 Установить как приложение
 Хоумбрю
-и ещё 7
+свернуть
 
 ## en :: tree
 RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
@@ -146,11 +151,11 @@ RootWebArea "Whole catalog - Daggerheart Loot Generator" [url=/en/roll/catalog]
     StaticText "none for this choice"
     ... StaticText x3 of 7 same-shape siblings elided
     button "All" [pressed=false]
-    ... button x17 of 21 same-shape siblings elided
-    button "Cursed objects" [pressed=true]
-    button "Source Core" [expanded=true]
-    button "Core" [pressed=true]
-    button "and 7 more" [expanded=false]
+    button "1" [pressed=true]
+    ... button x22 of 26 same-shape siblings elided
+    button "Source Mighty Treasures" [expanded=true]
+    button "Mighty Treasures" [pressed=true]
+    button "show less" [expanded=true]
     button "Dark Heart of Andaluria" [pressed=false]
     button "Motherboard" [pressed=false]
     heading "Roll: nothing" [level=2]
@@ -180,15 +185,19 @@ All
 Alternate tables
 Any
 Arazo's Artifacts
-Artifacts
 Beast Feast
+Bog Witch
 By type
 Colossus of the Drylands
+Community items
 Core
-Cursed objects
 Dark Heart of Andaluria
 Dread GM Toolbox
 EN
+Escape the Veiled Halls
+Fitzgibbon's Antiques & Oddities
+Formidable Flasks
+Grandam's Bags
 Homebrew
 Hope & Fear
 How many items
@@ -198,6 +207,7 @@ Install as an app
 Lists
 LootDaggerheart
 Many Worlds Tavern
+Mighty Treasures
 More
 Motherboard
 Pistolheart
@@ -208,7 +218,7 @@ Roll
 Search
 Sign in
 Skip to content
-SourceCore
+SourceMighty Treasures
 Standard rules
 Supplements
 Tables
@@ -218,5 +228,5 @@ The Last Round Table
 Vault of Ages
 Whole catalog
 Wondrous Environments
-and 7 more
 daggerheart.com
+show less

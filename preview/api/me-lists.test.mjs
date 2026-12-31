@@ -527,6 +527,23 @@ describe('PATCH /me/lists/{id}/entries: prices', () => {
     );
   });
 
+  it('guess prices the artifacts and cursed objects of Vault of Ages as the app does', async () => {
+    const keys = ['voa2_a1', 'voa2_c1', 'voa4_a2', 'voa4_a3'];
+    fake.seedList(
+      { id: L(2), name: 'Vault' },
+      keys.map((item_key, i) => ({ id: E(11 + i), item_key }))
+    );
+    await me(`/lists/${L(2)}/entries`, {
+      method: 'PATCH',
+      body: { ids: keys.map((_, i) => E(11 + i)), price: { guess: true } }
+    });
+    assert.deepEqual(
+      entriesOf(L(2)).map((e) => e.price_coins),
+      keys.map(app)
+    );
+    assert.deepEqual(keys.map(app), [1500, 1500, 125, 1500]);
+  });
+
   it('set gives every entry the price', async () => {
     await bulk({ ids: IDS, price: { set: 77 } });
     assert.deepEqual(prices(), [77, 77, 77, 77, 77]);

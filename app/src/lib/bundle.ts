@@ -23,6 +23,7 @@ import {
   canonJson,
   contentOfRecord,
   isHomebrewKey,
+  ITEM_ENUMS,
   snapshotValid,
   type CardContent,
   type CardKind,
@@ -453,6 +454,25 @@ function snapshotComplete(snap: Obj): boolean {
   );
 }
 
+/* Records each bad tier of a snapshot at the field's own path and returns whether it did: the
+   one `snapshot` line names no field, and an old file can hold a tier that is gone. */
+function snapshotTiers(r: Report, at: At, snap: unknown): boolean {
+  if (!isObj(snap)) return false;
+  const before = r.errors.length + r.more;
+  const where: At = { ...at, path: at.path + '.snapshot' };
+  const oneOf = (w: At, o: Obj, field: 'tier' | 'eq.tier'): void => {
+    const values = ITEM_ENUMS[field] ?? [];
+    if ('tier' in o && !values.includes(o['tier'])) {
+      fieldError(r, w, 'tier', 'enum', { value: shown(o['tier']), limit: values.join(', ') });
+    }
+  };
+  const eq = snap['eq'];
+  if (!('eq' in snap)) oneOf(where, snap, 'tier');
+  else if ('tier' in snap) fieldError(r, where, 'tier', 'extra');
+  if (isObj(eq)) oneOf({ ...where, path: where.path + '.eq' }, eq, 'eq.tier');
+  return r.errors.length + r.more > before;
+}
+
 /* One entry; null when it has an error. Its id is read first, so an error on a key before
    `id` names the record too. From version 2 a homebrew entry's id is a key, and a snapshot
    it holds is a valid copy of it, checked after its own keys. */
@@ -532,6 +552,7 @@ function walkEntry(r: Report, where: At, v: unknown, version: number): ImportEnt
     e.source = 'homebrew';
     if ('snapshot' in v) {
       const snap = v['snapshot'];
+      if (snapshotTiers(r, at, snap)) return null;
       if (
         !snapshotValid(snap) ||
         !isObj(snap) ||

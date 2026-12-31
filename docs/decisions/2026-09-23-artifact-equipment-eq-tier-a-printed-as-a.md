@@ -1,5 +1,6 @@
 # 2026-09-23 - Artifact equipment: `eq.tier: 'A'`, printed as a loot artifact card
 
+- Superseded in part by "Artifact and cursed are sections of Vault of Ages, not tiers" (2026-12-31): the record has no tier; the print card stays.
 - Task: `voa4` (print card: human decision, Q3 option 2).
 - Decision: Oath of Balance (`voa4_a3`) is printed in the book's Artifacts
   section, so `Equip.tier` is `Tier | 'A'`: the stat line reads `Артефакт`

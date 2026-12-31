@@ -263,7 +263,7 @@
       "title": "Stat block",
       "description": "An equipment item's stats. A weapon (t weapon or secondary) holds cls, tr, rg, dmg, dt and bu; armour holds as and th. Write the tier from the source book; never work it out from the stats.",
       "type": "object",
-      "required": ["t", "tier"],
+      "required": ["t"],
       "additionalProperties": false,
       "properties": {
         "t": {
@@ -273,8 +273,8 @@
         },
         "tier": {
           "title": "Tier",
-          "description": "The tier from the source book, or A for an artifact.",
-          "enum": [1, 2, 3, 4, "A"]
+          "description": "The tier from the source book; leave the key out when the book prints none.",
+          "enum": [1, 2, 3, 4]
         },
         "cls": {
           "title": "Class",
@@ -390,8 +390,8 @@
         },
         "tier": {
           "title": "Tier",
-          "description": "A loot item's tier from its source book: 1-4, A artifact or C cursed; leave the key out for none. Equipment writes its tier in eq.",
-          "enum": [1, 2, 3, 4, "A", "C"]
+          "description": "A loot item's tier from its source book: 1-4; leave the key out for none. Equipment writes its tier in eq.",
+          "enum": [1, 2, 3, 4]
         },
         "eq": {
           "title": "Stat block",

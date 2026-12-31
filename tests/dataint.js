@@ -313,7 +313,8 @@ Object.keys(DATA).forEach((table) => {
        pool rather than a position in the whole book. */
     const byT = {};
     DATA[table].forEach((x) => {
-      (byT[x.tier] = byT[x.tier] || []).push(x);
+      const part = x.voa_section || x.tier;
+      (byT[part] = byT[part] || []).push(x);
     });
     ok(
       Object.keys(byT).length === 6,
@@ -441,6 +442,17 @@ Object.keys(REFS).forEach((k) => {
   );
 });
 
+console.log('tiers and the Vault of Ages sections');
+ALL.forEach((x) => {
+  if ('tier' in x) ok([1, 2, 3, 4].includes(x.tier), x.id + ': tier outside 1-4');
+  if (!('voa_section' in x)) return;
+  ok(
+    x.src === 'voa' && ['artifact', 'cursed'].includes(x.voa_section),
+    x.id + ': voa_section off Vault of Ages or of an unknown value ' + x.voa_section
+  );
+  ok(!('tier' in x) && !(x.eq && 'tier' in x.eq), x.id + ': voa_section stands beside a tier');
+});
+
 console.log('equipment');
 const TRAITS = [
   'agility',
@@ -463,10 +475,12 @@ const EQUIP = ALL.filter((x) => x.eq);
 EQUIP.forEach((x) => {
   const e = x.eq;
   ok(['weapon', 'secondary', 'armor'].indexOf(e.t) >= 0, x.id + ': unknown type ' + e.t);
-  /* `A` is set from the source, never inferred: the book's Artifacts section. */
-  if (e.tier === 'A')
-    ok(x.tier === 'A', x.id + ': equipment tier A, but the record tier is not A');
-  else ok(e.tier >= 1 && e.tier <= 4, x.id + ': tier outside 1-4');
+  /* The key is absent, never null, where the book prints no tier: only on its artifacts and
+     cursed objects. */
+  ok(
+    [1, 2, 3, 4].includes(e.tier) || (x.voa_section && !('tier' in e)),
+    x.id + ': tier outside 1-4'
+  );
   if (e.t === 'armor') {
     ok(
       e.as > 0 && Array.isArray(e.th) && e.th.length === 2,
@@ -583,7 +597,7 @@ const ERRATA = [
   ['voa3_t3d', 'eq.rg', 'is', 'veryclose'],
   ['voa4_t3f', 'recall', 'is', 2],
   ['voa4_t4g', 'eq.tr', 'is', 'finesse'],
-  ['voa4_a3', 'eq.tier', 'is', 'A']
+  ['voa4_a3', 'voa_section', 'is', 'artifact']
 ];
 ERRATA.forEach(([id, path, check, value]) => {
   const got = path.split('.').reduce((o, k) => (o ? o[k] : undefined), byId[id]);
