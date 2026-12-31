@@ -89,6 +89,7 @@ Reports: `reviews/<batch>.md`.
 | T3-5..T3-9 of `reviews/third-states.md` | nit | local | fixed B6 |
 | C5-D open list row in two equal columns | risk | local | fixed B6 (O23) |
 | Owner: «Нечего бросать» with every count at 0 blames the tier and source | nit | local | fixed B6 (`catalogPanel.test.ts`) |
+| O28 «Бросок по списку» wastes space; O29 rule blocks wider than the text | risk | local | fixed B6, second commit (case 160) |
 | O31 «Изменить, что бросить» does nothing visible on a desktop: now «Сбросить настройки» | nit | local | fixed B6 (`catalogPanel.test.ts`) |
 | O32 one width rule for every segmented control; replaces the equal thirds of P9g and from 800 to 860 px, so T1-3 closes from 601 px (2 px a side stay at 320 px) | risk | local | fixed B6 (case 160) |
 

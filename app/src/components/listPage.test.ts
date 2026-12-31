@@ -493,7 +493,7 @@ describe('the roll panel', () => {
 
     /* "Зелье" names both the row and the roll result's own card. */
     expect(screen.getAllByText('Зелье').length).toBeGreaterThanOrEqual(2);
-    const hit = container.querySelector('.lroll-res') as HTMLElement;
+    const hit = container.querySelector('.lroll-wrap') as HTMLElement;
     expect(within(hit).getByText('Светится в темноте')).toBeInTheDocument();
     expect(within(hit).getByText('Проклят').closest('.hitnote')).toHaveClass('gm');
     expect(hit.querySelector('.lroll-line')).toHaveTextContent(

@@ -6,8 +6,8 @@
 - Last agent: implementer (B6, 2026-12-31)
 - NEEDS_HUMAN_CONFIRMATION: no
 - Branch: `claude/ux-review`, with `origin/main` 4a3dd86d merged in
-- Previous sha (before the B6 commit): 4f42d47b, plus the merge of 4a3dd86d
-- Pushed: yes, with B6
+- Previous sha (before the O28 commit): 8a84d679 (B6)
+- Pushed: yes, with O28
 - Released: B1 (main 11a8264e), B2 (16739b8c, gap fix f08153a4), B3 (277ab9f9), B4 and B5 (4a3dd86d).
   B6 is not released.
 
@@ -22,8 +22,11 @@
   placeholders at 320 px; T1-15 «Просмотр» alone and the two-line supplement tag; the grid section
   name of the homebrew table (8 px by the styles, not measured).
 - Departures: `hbFindCard` is shorter in EN too.
-- Budget (gzip kB, limit in brackets): unconfigured first load 209.9 (210), total 314.2 (315, raised from
-  314); configured with placeholder values 213.8 (214), 374.1 (375, raised from 374, ceiling 390).
+- O28, O29 (a second commit): «Бросок по списку» draws the lone result; its facts are a `facts` slot of
+  `RecordCard`, its button an `extra` slot of `RollResult`. Case 160 covers 360 and 1180 px.
+- Budget after it (gzip kB, limit in brackets): unconfigured first load 210.1 (211, raised from 210),
+  total 314.3 (315); configured with placeholder values 213.9 (215, raised from 214), 374.2 (375, ceiling
+  390).
 - Checks: `format:check`, `lint`, `typecheck` clean; vitest of `app/src/components` (15 old expectations
   updated, then green per file); `app/states` 83, 126, 160 each alone (83: first roll result at 311 px,
   limit 312). At 4f42d47b with the new tests (a temporary worktree): 160 fails 42 checks, 126 fails one.
@@ -106,8 +109,7 @@
   page is for (`FEATURES.md`, "Homebrew"). Fixed in the case.
 
 ## Next batch
-- O28 with O29 (`context.md`), a second commit on this branch. Then the review of B6, a green CI run,
-  the release squash, the O20 report, closeout.
+- The review of B6 (both commits), a green CI run, the release squash, the O20 report, closeout.
 
 ## Blockers
 - None.

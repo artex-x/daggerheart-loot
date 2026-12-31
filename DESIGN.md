@@ -547,8 +547,10 @@ and the rarity: 3 + 2 up to 760px, one row of five to 999px, two columns of 64px
 The roller has one gold primary at most, and a die draws a gold border and no fill (The Seal
 Rule). A roll of two is two tall faces in a results column of at least 641px, each in the
 middle of its half; a lone result there fills the column as the row face with a 300px picture,
-a text of at most 70 characters and «В список» at its own width; otherwise the row face, so a
-four-result roll shows every name in the first screen at 1180x720.
+one text column of at most 70 characters (the description, the stats, the rule blocks and a
+list's facts) and «В список» at its own width; otherwise the row face, so a
+four-result roll shows every name in the first screen at 1180x720. «Бросок по списку» on a
+list draws this lone form.
 
 **The Search Head Rule.** `/search` takes the list head of the catalog with one
 difference: up to 760px no picker fills the head row, so the `h1` «Поиск» stays

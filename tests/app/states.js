@@ -15652,6 +15652,62 @@ async function narrowControls() {
       await ctx.close();
     }
   }
+  /* «Бросок по списку» draws the lone result: the entry's facts in the card's text column. */
+  for (const width of [360, 1180]) {
+    const where = at + 'the list roll ' + width + ': ';
+    const { ctx, page, d } = await fresh({ width, height: 900 });
+    try {
+      await d.open('#/lists/00000000-0000-4000-8000-000000000101', { as: 'gm1' });
+      await d.settled(where);
+      if (width < 1000) {
+        await page.evaluate(() =>
+          [...document.querySelectorAll('.morewrap > button')]
+            .find((b) => !b.closest('[data-entry]'))
+            .click()
+        );
+        await d.settle();
+      }
+      await d.click('Бросить по списку');
+      await waitIn(page, () => !!document.querySelector('.lroll-h'));
+      await page.evaluate(() => {
+        const box = document.querySelector('.lroll-h').parentElement.querySelector('input');
+        box.value = '2';
+        box.dispatchEvent(new Event('input', { bubbles: true }));
+        box.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      await waitIn(page, () => !!document.querySelector('.lroll-wrap .facts'));
+      await d.settle();
+      const m = await page.evaluate(() => {
+        const box = (s) => document.querySelector('.lroll-wrap ' + s).getBoundingClientRect();
+        const media = box('.card-media');
+        const facts = box('.facts');
+        const note = box('.facts .hitnote');
+        const body = box('.card-body');
+        const show = box('.extra button');
+        const plate = box('.dealt');
+        return {
+          media: media.width,
+          beside: facts.left >= media.right - 1,
+          under: facts.top >= Math.max(media.bottom, body.bottom) - 1,
+          text: body.width,
+          facts: facts.width,
+          inside: note.right <= facts.right + 1,
+          show: show.width / plate.width,
+          out: document.documentElement.scrollWidth - innerWidth
+        };
+      });
+      ok(
+        m.inside &&
+          m.out <= 0 &&
+          (width > 640
+            ? Math.abs(m.media - 300) <= 1 && m.beside && Math.abs(m.text - m.facts) <= 1
+            : m.under && m.show > 0.85),
+        where + JSON.stringify(m)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
   for (const route of ['#/roll/std', '#/roll/catalog']) {
     const where = at + 'the result feet 1024 with touch, ' + route + ': ';
     const { ctx, page, d } = await fresh({ width: 1024, height: 768 });

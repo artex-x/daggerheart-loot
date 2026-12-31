@@ -97,6 +97,8 @@
     onopen?: ((r: Record_) => void) | undefined;
     /** The record dialog: the picture links to the record's page. */
     pageLink?: boolean;
+    /** What the list's roll knows of the entry, under the text of a lone face. */
+    facts?: Snippet | undefined;
     /** The labeled row under the description: send, picture, text. */
     actions?: Snippet;
     /** The action row, or the add-to-list control in the editor's preview - only the full
@@ -126,6 +128,7 @@
     onartfail,
     onopen,
     pageLink = false,
+    facts,
     actions,
     pick,
     dock,
@@ -531,6 +534,7 @@
 
     {#if !dossier}{@render foot()}{/if}
   </div>
+  {#if facts}<div class="facts">{@render facts()}</div>{/if}
   {#if dossier}{@render foot()}{/if}
 </article>
 
@@ -1152,9 +1156,38 @@
       font-size: var(--t-section);
     }
 
-    .card.face .card-desc {
-      max-width: var(--measure-text);
+    /* One width for the text column: the description, the stats, the rule blocks and the
+       list's facts (DESIGN.md, "The Roll Page Rule"). */
+    .card.face .card-body,
+    .card.face .facts {
+      max-width: calc(var(--measure-text) + 24px);
+      font-size: var(--t-small);
     }
+
+    .card.face .card-media {
+      grid-row: 1 / span 2;
+    }
+
+    .card.face .facts {
+      grid-column: 2;
+      padding-inline: 12px;
+    }
+  }
+
+  /* With the list's facts the row face is a grid: under the text in the wide form, over the
+     card's width in the narrow one. */
+  .card.face:has(> .facts) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    grid-column: 1 / -1;
+    padding: 0 10px 10px;
   }
 
   /* The tall face: the body is not positioned, so the number badge anchors to the card. The

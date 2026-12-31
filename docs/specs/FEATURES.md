@@ -67,7 +67,8 @@ starts with one random record, and a return shows the same draw and choices.
   two results side by side in a results column of at least 641 px. Otherwise each result is
   the row face: the picture 96 px beside the text, no number (the results line names the
   roll). A lone result in a column of at least 641 px fills the column as the row face with a
-  300 px picture, its text at most 70 characters wide and «В список» at its own width. Two
+  300 px picture, its whole text column (description, stats, rule blocks and a list's facts)
+  at most 70 characters wide and «В список» at its own width. Two
   tall faces each stand in the middle of their half. «ИЛИ» / "OR" stands between two results as a plain word. A result draws no
   relation line, no set line and no tier ladder, and no «Core» badge; another book
   keeps its badge. A rolled line head is no exception: its other tiers open from
@@ -987,10 +988,12 @@ are `app/src/lib/catalogRoll.ts`).
 - A list of two or more entries has «Бросить по списку» / "Roll on this list", a button
   with `aria-expanded` in the action row (in the list «Ещё» up to 999 px), which opens the
   panel «Бросок по списку» at the top of the rows column: «Результат броска (1-N)», the
-  stepper and «Бросить dN» on one row, no hint under them, then the result as the card face
-  beside its notes from a 641 px panel (the row face over them in a narrower one), the entry's count and price in the page's mode, both notes (the GM
-  note in its GM box) and «Показать в списке», which scrolls to the row, lights it for
-  1.5 s and focuses its body. The row numbers match it. An empty roll field means no roll
+  stepper and «Бросить dN» on one row, no hint under them, then the result as the roll page's
+  lone result ("Rolling"): from a 641 px panel the large picture beside the text, else the row
+  face. The card's text column also holds the entry's count and price in the page's mode and
+  both notes (the GM note in its GM box); in the narrow form they stand under the face, over
+  the card's width. «Показать в списке» ends the card's action row (its own line in the narrow
+  form); it scrolls to the row, lights it for 1.5 s and focuses its body. The row numbers match it. An empty roll field means no roll
   has been made yet, not zero. The panel and the open note areas are page memory and keep
   their state across a language switch and a money switch.
 - Two notes per list and per entry: «Для игроков» goes into the copied text
