@@ -1758,8 +1758,8 @@ touches the named file to fold in:
   advisory until 2026-12-17"). The artwork and preview steps stay plain
   `npm audit`. The preview step reported `ws` GHSA-37g9-w4hg-h9qr on 2026-12-02:
   `miniflare` inside `wrangler` pins `ws` exactly, so `npm update` cannot
-  reach it, and `preview/package.json` carries `"overrides": {"ws": "8.23.1"}`.
-  Drop the override when a `wrangler` release brings a fixed `miniflare`.
+  reach it, and `preview/package.json` carries `"overrides": {"ws": "8.23.4"}`
+  (8.23.1 drew two further advisories on 2026-12-31). Drop the override when a `wrangler` release brings a fixed `miniflare`.
 
 Facts settled during measurement (issue 68, 2026-09-23), the Browser pane:
 

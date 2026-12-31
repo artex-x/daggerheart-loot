@@ -33,6 +33,7 @@
 - Not checked: real phones, iOS Safari, screen readers, `focusVisible: false` in WebKit and Firefox,
   T1-14 with a real request at 320 px, the import's «Пропустить / Обновить» on a phone. T2-2, T2-3 and
   most nits have no test.
+- CI fix for 43760b0a (run 52882558718): preview `ws` override 8.23.1 to 8.23.4; case 86 failed each time, not a flake (B6's section-head `min-height` changed the anchoring shift of print emulation from 9 to 25 px up), so its print check turns scroll anchoring off.
 
 ## Completed
 - B1 and B2 are on `main`. Reviews: `reviews/B1.md`, `reviews/plan-B2.md`, `reviews/B2.md`; register

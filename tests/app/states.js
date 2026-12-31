@@ -6528,6 +6528,13 @@ async function headerHidesAndReturns() {
   await d.scrollPage(800);
   await by(100);
   await hiddenNow('before the print');
+  /* The print layout is shorter, and scroll anchoring moves the offset there and back,
+     which the header answers as a scroll up. A real print leaves the screen's offset. */
+  const anchoring = (value) =>
+    page.evaluate((v) => {
+      document.documentElement.style.overflowAnchor = v;
+    }, value);
+  await anchoring('none');
   const before = await headerEdges(page);
   await d.media('print');
   const shown = await d.computed('.topbar', ['display']);
@@ -6539,6 +6546,7 @@ async function headerHidesAndReturns() {
     after.top === before.top && after.bottom === before.bottom,
     at + 'the header moved across a print: ' + JSON.stringify({ before, after })
   );
+  await anchoring('');
 
   await home();
   /* A loaded runner can draw the scroll to 0 after `settle()`. Motion that comes on before
