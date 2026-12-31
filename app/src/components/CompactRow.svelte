@@ -249,6 +249,8 @@
     .cmeta :global(.badge) {
       flex: 0 1 auto;
       min-width: 0;
+      padding: 0 3px;
+      letter-spacing: 0;
       white-space: normal;
     }
   }

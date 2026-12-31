@@ -34,7 +34,6 @@ RootWebArea "Скатка следопыта - Генератор лута Dagge
     StaticText " Два предмета комплекта: вы просыпаетесь отдохнувшим даже на гол..." [namelen=73 namehash=d14a4e49]
     button "В список" [expanded=false]
     button "Поделиться"
-    button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     link "Изменить" [url=/homebrew/hb_rangerrollaaaaaa]
     button "Ещё" [expanded=false haspopup=menu]
     status ""
@@ -62,7 +61,6 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Печать
 Поделиться
 Подушка из мха
 Поиск
@@ -108,7 +106,6 @@ RootWebArea "Ranger's Roll - Daggerheart Loot Generator" [url=/en/h/00000000-000
     StaticText " Two pieces of the set: you wake rested even on bare ground."
     button "Add to list" [expanded=false]
     button "Share"
-    button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     link "Edit" [url=/en/homebrew/hb_rangerrollaaaaaa]
     button "More" [expanded=false haspopup=menu]
     status ""
@@ -136,7 +133,6 @@ Lists
 LootDaggerheart
 More
 Moss Pillow
-Print
 Privacy
 RU
 Roll

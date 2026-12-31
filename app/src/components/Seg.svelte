@@ -176,7 +176,7 @@
   /* Up to 600px a field's track fills the field in equal parts, a long word widening its
      own part; from 601px it ends after its last option. */
   @media (max-width: 600px) {
-    :global(:is(form, .cardform, .narea, .held, .set, .rp-set))
+    :global(:is(form, .cardform, .narea, .held, .set, .rp-open))
       .seg:not(.grid, :has(> button:nth-child(6))) {
       display: grid;
       grid-auto-flow: column;
@@ -184,7 +184,7 @@
       width: 100%;
     }
 
-    :global(:is(form, .cardform, .narea, .held, .set, .rp-set)) .seg:not(.grid) button {
+    :global(:is(form, .cardform, .narea, .held, .set, .rp-open)) .seg:not(.grid) button {
       padding-inline: 6px;
       gap: 3px;
       letter-spacing: 0;
@@ -192,7 +192,7 @@
     }
 
     /* The note switch of a list row keeps each label on one line. */
-    :global(.narea) .seg:not(.grid) {
+    :global(.narea) .seg:not(.grid, :has(> button:nth-child(6))) {
       grid-auto-columns: minmax(max-content, 1fr);
     }
   }
@@ -201,8 +201,11 @@
     :global(form) .seg:has(> button:nth-child(3):last-child) button {
       padding-inline: 2px;
     }
+  }
 
-    :global(.narea) .seg:not(.grid) {
+  /* Under 360px the note switch's labels do not fit one line each. */
+  @media (max-width: 359px) {
+    :global(.narea) .seg:not(.grid, :has(> button:nth-child(6))) {
       grid-auto-columns: minmax(min-content, 1fr);
     }
   }

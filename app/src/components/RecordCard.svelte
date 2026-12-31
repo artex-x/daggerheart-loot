@@ -748,7 +748,8 @@
     border: 1px solid var(--line2);
     border-radius: 6px;
     padding: 4px 7px;
-    white-space: nowrap;
+    line-height: 1.2;
+    white-space: normal;
   }
 
   .card-desc {
@@ -800,6 +801,11 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 16px;
+    }
+
+    /* Of five values the damage takes a row, so no value stands alone. */
+    .statb:has(> :nth-child(5):last-child) > .main {
+      grid-column: 1 / -1;
     }
   }
 
@@ -1264,7 +1270,7 @@
     max-height: 200px;
   }
 
-  /* Four controls on one line of the 386 px pane; the author's fifth wraps. */
+  /* The 386 px pane holds the controls on one line, the author's fifth included. */
   .card.dossier.slim .cardpick > :global(:is(.btn, .seldrop, .morewrap)) {
     flex: 1 1 auto;
   }
@@ -1272,7 +1278,7 @@
   .card.dossier.slim .cardpick :global(:is(.btn, .seldrop > .btn, .morewrap > .btn)) {
     justify-content: center;
     height: max(40px, var(--thumb));
-    padding: 0 8px;
+    padding: 0 6px;
     gap: 6px;
     font-size: var(--t-data);
   }

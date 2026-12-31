@@ -3,11 +3,11 @@
 
 ## Status
 - Task status: in_progress
-- Last agent: implementer (B6, 2026-12-31)
+- Last agent: implementer (B6 remediation, 2026-12-31)
 - NEEDS_HUMAN_CONFIRMATION: no
 - Branch: `claude/ux-review`, with `origin/main` 4a3dd86d merged in
-- Previous sha (before the O28 commit): 8a84d679 (B6)
-- Pushed: yes, with O28
+- Previous sha (before the remediation commit): 9f4fb726
+- Pushed: yes
 - Released: B1 (main 11a8264e), B2 (16739b8c, gap fix f08153a4), B3 (277ab9f9), B4 and B5 (4a3dd86d).
   B6 is not released.
 
@@ -18,20 +18,21 @@
 ## B6 (the third review and the owner's choices C1-C6)
 - Scope and outcome per finding: `reviews.md`. O25 dropped all work that serves only «Артефакт».
 - O31, O32 and the zero-count line are in. O32 replaces the equal thirds of P9g.
-- Left: T1-12 (the «One focus ring» check of `tests/derived.js` rejects the fix); T1-8 the table and list search
-  placeholders at 320 px; T1-15 «Просмотр» alone and the two-line supplement tag; the grid section
-  name of the homebrew table (8 px by the styles, not measured).
+- Left: T1-8 the table and list search placeholders at 320 px; T1-15 «Просмотр» alone and the two-line
+  supplement tag.
 - Departures: `hbFindCard` is shorter in EN too.
 - O28, O29 (a second commit): «Бросок по списку» draws the lone result; its facts are a `facts` slot of
   `RecordCard`, its button an `extra` slot of `RollResult`. Case 160 covers 360 and 1180 px.
-- Budget after it (gzip kB, limit in brackets): unconfigured first load 210.1 (211, raised from 210),
-  total 314.3 (315); configured with placeholder values 213.9 (215, raised from 214), 374.2 (375, ceiling
-  390).
-- Checks: `format:check`, `lint`, `typecheck` clean; vitest of `app/src/components` (15 old expectations
-  updated, then green per file); `app/states` 83, 126, 160 each alone (83: first roll result at 311 px,
-  limit 312). At 4f42d47b with the new tests (a temporary worktree): 160 fails 42 checks, 126 fails one.
-- Goldens come from CI: sources «Ещё: <name>», own item's row, list row «Позиция», «Готово», notes.
-- Not checked: real phones, iOS Safari, screen readers. T2-2, T2-3 and most nits have no test.
+- Remediation of `reviews/B6.md` (one pass, no second look): blockers 1-4, risks 2-4, the local nits,
+  T1-12 included. «Хват» takes a full row. Case 160 has the new checks. Lockfile: `ws` 8.23.1 to 8.23.4,
+  `minimatch` 11.0.13 to 11.0.31. Goldens: the 16 texts of CI run 52872614022.
+- Checks (2026-12-31): `format`, `lint`; `vitest` on the touched components 922 of 922; `build:test`;
+  `app/states` 98, 126 and 160 each alone; case 160 fails 7 checks at 9f4fb726 (a temporary worktree);
+  `node tools/audit-gate.mjs` clean; `screens` changed no picture; `check:fast` passed (first load
+  210.2 of 211 kB, total 314.4 of 315 kB, vitest 1961 of 1961). The configured budget is CI's `e2e`.
+- Not checked: real phones, iOS Safari, screen readers, `focusVisible: false` in WebKit and Firefox,
+  T1-14 with a real request at 320 px, the import's «Пропустить / Обновить» on a phone. T2-2, T2-3 and
+  most nits have no test.
 
 ## Completed
 - B1 and B2 are on `main`. Reviews: `reviews/B1.md`, `reviews/plan-B2.md`, `reviews/B2.md`; register
@@ -109,7 +110,7 @@
   page is for (`FEATURES.md`, "Homebrew"). Fixed in the case.
 
 ## Next batch
-- The review of B6 (both commits), a green CI run, the release squash, the O20 report, closeout.
+- A green CI run of the remediation, the release squash, the O20 report, closeout.
 
 ## Blockers
 - None.

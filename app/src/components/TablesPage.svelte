@@ -1182,6 +1182,8 @@
       position: sticky;
       top: calc(var(--sticky-h) + var(--find-h, 0px));
       z-index: 29;
+      /* A head with no link button keeps the grid's 8px under it. */
+      min-height: var(--thumb);
       margin: 0 -16px;
       padding: 0 16px;
       background: var(--sticky-bg);

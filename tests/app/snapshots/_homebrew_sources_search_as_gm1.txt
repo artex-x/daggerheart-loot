@@ -45,7 +45,7 @@ RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/hom
     link "Источник 07" [url=/tables/homebrew/f_src-hb_srcsaaaaaaaaaaag]
     StaticText "1 предмет"
     button "Разделы" [expanded=false]
-    button "Ещё" [expanded=false haspopup=menu]
+    button "Ещё: Источник 07" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -64,6 +64,7 @@ daggerheart.com
 Аккаунт: gm1@example.test
 Бросок
 Ещё
+Ещё: Источник 07
 ИИ-ассистенты
 Импорт из файла
 Источник 07
@@ -126,7 +127,7 @@ RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew/sources?as
     link "Source 07" [url=/en/tables/homebrew/f_src-hb_srcsaaaaaaaaaaag]
     StaticText "1 item"
     button "Sections" [expanded=false]
-    button "More" [expanded=false haspopup=menu]
+    button "More: Source 07" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -149,6 +150,7 @@ Items 66
 Lists
 LootDaggerheart
 More
+More: Source 07
 New item
 New source
 Privacy

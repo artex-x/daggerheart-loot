@@ -857,6 +857,7 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   its track from 601px except from 800 to 999px.
 - **In a form up to 600px** two, four and five options hold one row; six or more wrap. A list
   row's note switch keeps the same compact insets.
+
 ### Cards
 
 - **Corner:** 14px, with `overflow: clip` so a programmatic scroll cannot move

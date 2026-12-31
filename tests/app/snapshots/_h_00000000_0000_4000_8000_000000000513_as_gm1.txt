@@ -29,7 +29,6 @@ RootWebArea "Whispering Cap - Генератор лута Daggerheart" [url=/h/0
     StaticText "Once per rest, hear one sentence spoken within Far range."
     button "В список" [expanded=false]
     button "Поделиться"
-    button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     link "Изменить" [url=/homebrew/hb_whispercapaaaaaa]
     button "Ещё" [expanded=false haspopup=menu]
     status ""
@@ -57,7 +56,6 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Печать
 Поделиться
 Поиск
 Списки
@@ -93,7 +91,6 @@ RootWebArea "Whispering Cap - Daggerheart Loot Generator" [url=/en/h/00000000-00
     StaticText "Once per rest, hear one sentence spoken within Far range."
     button "Add to list" [expanded=false]
     button "Share"
-    button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     link "Edit" [url=/en/homebrew/hb_whispercapaaaaaa]
     button "More" [expanded=false haspopup=menu]
     status ""
@@ -119,7 +116,6 @@ Install as an app
 Lists
 LootDaggerheart
 More
-Print
 Privacy
 RU
 Roll

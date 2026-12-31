@@ -44,7 +44,7 @@ RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/hom
     link "Мастерская Ольхи" [url=/tables/homebrew/f_src-hb_alderworkshopaaa]
     ... StaticText x7 of 11 same-shape siblings elided
     button "Разделы" [expanded=true]
-    button "Ещё" [expanded=false haspopup=menu]
+    button "Ещё: Мастерская Ольхи" [expanded=false haspopup=menu]
     button "Переименовать"
     ... button x3 of 7 same-shape siblings elided
     StaticText "0 предметов"
@@ -71,6 +71,7 @@ daggerheart.com
 Без источника
 Бросок
 Ещё
+Ещё: Мастерская Ольхи
 ИИ-ассистенты
 Импорт из файла
 Источники 1
@@ -136,7 +137,7 @@ RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew/sources?as
     link "Alder Workshop" [url=/en/tables/homebrew/f_src-hb_alderworkshopaaa]
     ... StaticText x7 of 11 same-shape siblings elided
     button "Sections" [expanded=true]
-    button "More" [expanded=false haspopup=menu]
+    button "More: Alder Workshop" [expanded=false haspopup=menu]
     button "Rename"
     ... button x3 of 7 same-shape siblings elided
     StaticText "0 items"
@@ -169,6 +170,7 @@ Items 4
 Lists
 LootDaggerheart
 More
+More: Alder Workshop
 New item
 New section
 New source

@@ -29,7 +29,6 @@ RootWebArea "Свиток Узоролиста - Генератор лута Dag
     StaticText "Да"
     button "В список" [expanded=false]
     button "Поделиться"
-    button "Печать" [description=Собрать карточки для печати: девять на лист A4]
     link "Изменить" [url=/homebrew/hb_markupscrollaaaa]
     button "Ещё" [expanded=false haspopup=menu]
     status ""
@@ -57,7 +56,6 @@ daggerheart.com
 К содержимому
 Конфиденциальность
 ЛутDaggerheart
-Печать
 Поделиться
 Поиск
 Списки
@@ -93,7 +91,6 @@ RootWebArea "Patternleaf Scroll - Daggerheart Loot Generator" [url=/en/h/0000000
     StaticText "Yes"
     button "Add to list" [expanded=false]
     button "Share"
-    button "Print" [description=Lay these out for printing: nine to an A4 sheet]
     link "Edit" [url=/en/homebrew/hb_markupscrollaaaa]
     button "More" [expanded=false haspopup=menu]
     status ""
@@ -119,7 +116,6 @@ Install as an app
 Lists
 LootDaggerheart
 More
-Print
 Privacy
 RU
 Roll

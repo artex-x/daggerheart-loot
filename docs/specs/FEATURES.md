@@ -2555,7 +2555,7 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   урона»); «Где лежит» / "Where it goes" («Источник» («Без источника» first, and «+ Новый
   источник...», which makes the source at once and selects it), for a named source «Раздел» (with
   «+ Новый раздел...»; a source change resets it)). From 1000 px the short
-  choices of the last two groups pair in two columns. «Характеристика» and «Дистанция» are grids of boxes
+  choices of the last two groups pair in two columns; «Хват» keeps a row of its own. «Характеристика» and «Дистанция» are grids of boxes
   where they do not fit one row (DESIGN.md, "Segmented control").
   «Характеристика» and the second set's offer the six traits, «Характеристика
   Заклинателя» and «Любая» / "Any" (`any`, the weapon takes any trait, as the

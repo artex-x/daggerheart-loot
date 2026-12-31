@@ -15536,6 +15536,7 @@ async function narrowControls() {
     [360, true],
     [601, false],
     [820, false],
+    [1000, false],
     [1180, false]
   ]) {
     const where = at + 'the tracks ' + width + ': ';
@@ -15549,8 +15550,8 @@ async function narrowControls() {
       ok(all.length > 2, where + 'no track - ' + JSON.stringify(all));
       for (const g of all) {
         ok(
-          g.tail <= 8 && g.over <= 1,
-          where + 'the track has an empty end - ' + JSON.stringify(g)
+          g.tail >= -1 && g.tail <= 8 && g.over <= 1,
+          where + 'the track does not end at its last option - ' + JSON.stringify(g)
         );
         ok(g.round >= 100, where + 'the track is not a pill - ' + JSON.stringify(g));
         /* Up to 600 px a track fills its field. */
@@ -15648,6 +15649,160 @@ async function narrowControls() {
         badges.length >= 3 && badges.every((o) => o <= 0.5),
         where + 'a word leaves its badge - ' + JSON.stringify(badges)
       );
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
+    const where = at + 'the roll settings 360: ';
+    const { ctx, page, d } = await fresh({ width: 360, height: 900 });
+    try {
+      await page.setViewport({ width: 360, height: 900, isMobile: true, hasTouch: true });
+      await d.open('#/roll/catalog');
+      await d.settled(where);
+      await d.press('Настроить');
+      await d.settle();
+      const free = await page.evaluate(() =>
+        [...document.querySelectorAll('#rp-set .seg:not(.grid)')]
+          .filter((g) => g.clientWidth > 0 && g.children.length < 6)
+          .map((g) => {
+            const s = getComputedStyle(g.parentElement);
+            const room =
+              g.parentElement.clientWidth -
+              parseFloat(s.paddingLeft) -
+              parseFloat(s.paddingRight);
+            return room - g.offsetWidth;
+          })
+      );
+      ok(
+        free.length > 0 && free.every((f) => Math.abs(f) <= 2),
+        where + 'a track is short - ' + JSON.stringify(free)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
+    const where = at + 'five values 360: ';
+    const { ctx, page, d } = await fresh({ width: 360, height: 900 });
+    try {
+      await d.open('#/i/q1');
+      await d.settled(where);
+      const tops = await page.evaluate(() =>
+        [...document.querySelectorAll('.statb > div')].map((v) => [
+          v.classList.contains('main'),
+          Math.round(v.getBoundingClientRect().top)
+        ])
+      );
+      const rows = {};
+      for (const [main, top] of tops) (rows[top] ??= []).push(main);
+      ok(
+        tops.length === 5 &&
+          Object.values(rows)
+            .map((r) => (r[0] && r.length === 1 ? 'damage' : r.length))
+            .join() === 'damage,2,2',
+        where + 'the damage has no row of its own - ' + JSON.stringify(tops)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  for (const width of [360, 390]) {
+    const where = at + 'the note switch ' + width + ': ';
+    const { ctx, page, d } = await fresh({ width, height: 900 });
+    try {
+      await page.setViewport({ width, height: 900, isMobile: true, hasTouch: true });
+      const meta = { ci2: { note: 'Светится в темноте', hnote: 'Проклят' } };
+      await openAccountList(d, { n: 1, name: 'Лавка', ids: ['ci2'], meta }, where);
+      await waitIn(page, () => !!document.querySelector('[data-entry] .cbody'));
+      await page.click('[data-entry] .cbody');
+      await d.settle();
+      await page.evaluate(() => {
+        const seen = (e) => e.getClientRects().length > 0;
+        if (![...document.querySelectorAll('.narea .seg button')].some(seen))
+          [...document.querySelectorAll('[data-entry] [data-note-open]')].find(seen)?.click();
+      });
+      await waitIn(page, () => !!document.querySelector('.narea .seg button'));
+      await d.settle();
+      const options = await page.evaluate(() =>
+        [...document.querySelectorAll('.narea .seg button')]
+          .filter((b) => b.clientWidth > 0)
+          .map((b) => [
+            Math.round(b.getBoundingClientRect().height),
+            b.scrollWidth - b.clientWidth
+          ])
+      );
+      ok(
+        options.length >= 2 && options.every(([h, over]) => h <= 46 && over <= 1),
+        where + 'an option takes two lines - ' + JSON.stringify(options)
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
+    /* The author's pane adds «Изменить»; the Russian words are the longer ones. */
+    const where = at + 'an own item in the pane 1440: ';
+    const { ctx, page, d } = await fresh({ width: 1440, height: 900 });
+    try {
+      await d.open('#/tables/homebrew/f_src-hb', { as: 'gm1' });
+      await d.settled(where);
+      await d.press('Список');
+      await d.settle();
+      await page.click('[data-row^="hb_"] .row-main');
+      await waitIn(page, () => !!document.querySelector('.rpane .cardpick'));
+      await d.settle();
+      const tops = await page.evaluate(() =>
+        [
+          ...document.querySelectorAll(
+            '.rpane .cardpick > .btn, .rpane .cardpick .seldrop > .btn, ' +
+              '.rpane .cardpick .morewrap > .btn'
+          )
+        ].map((b) => Math.round(b.getBoundingClientRect().top))
+      );
+      ok(tops.length === 4 && new Set(tops).size === 1, where + 'the row wraps - ' + tops);
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
+    /* A head with no link button still stands 8 px off its grid. */
+    const where = at + 'a section head of the grid 360: ';
+    const { ctx, page, d } = await fresh({ width: 360, height: 900 });
+    try {
+      await page.setViewport({ width: 360, height: 900, isMobile: true, hasTouch: true });
+      await d.open('#/tables/homebrew/f_src-hb', { as: 'gm1' });
+      await d.settled(where);
+      await d.press('Сетка');
+      await d.settle();
+      const gap = await page.evaluate(() => {
+        const section = document.querySelector('.tsection');
+        const head = section.querySelector('.tsec-head h2').getBoundingClientRect();
+        const next = section.querySelector('.tsec-head').nextElementSibling;
+        return next.getBoundingClientRect().top - head.bottom;
+      });
+      ok(gap >= 8, where + 'the name touches the tile - ' + gap);
+    } finally {
+      await ctx.close();
+    }
+  }
+  {
+    /* A list made with Enter takes the focus to the page, with no ring around it. */
+    const where = at + 'a new list by Enter: ';
+    const { ctx, page, d } = await fresh({ width: 1180, height: 900 });
+    try {
+      await d.open('#/lists', { as: 'gm1' });
+      await d.settled(where);
+      await d.press('Новый список');
+      await d.settle();
+      await page.keyboard.type('Добыча');
+      await page.keyboard.press('Enter');
+      await waitIn(page, () => document.activeElement?.id === 'main');
+      const m = await page.evaluate(() => [
+        document.activeElement?.id,
+        document.getElementById('main').matches(':focus-visible')
+      ]);
+      ok(m[0] === 'main' && !m[1], where + 'the page has a frame - ' + JSON.stringify(m));
     } finally {
       await ctx.close();
     }

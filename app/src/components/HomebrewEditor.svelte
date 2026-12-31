@@ -1299,16 +1299,18 @@
                 },
                 undefined
               )}
-              {@render choice(
-                'hb-bu',
-                t.hbBurden,
-                BURDEN,
-                draft.bu,
-                (v) => {
-                  set('bu', v, 'hb-bu');
-                },
-                undefined
-              )}
+              <div class="full">
+                {@render choice(
+                  'hb-bu',
+                  t.hbBurden,
+                  BURDEN,
+                  draft.bu,
+                  (v) => {
+                    set('bu', v, 'hb-bu');
+                  },
+                  undefined
+                )}
+              </div>
               <div class="alt full">
                 <div class="althead">
                   <Button

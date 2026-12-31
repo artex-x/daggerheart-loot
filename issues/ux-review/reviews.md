@@ -81,16 +81,21 @@ Reports: `reviews/<batch>.md`.
 | T3-1..T3-4 labels, track ends, lone «Ещё», steppers | risk | local | fixed B6 (case 160) |
 | T1-5 and B5R-r5 «Ещё» alone on the author's item | nit | local | fixed B6 (O22, C2) |
 | T1-6, T1-7, T1-9..T1-11, T1-13, T1-14 of `reviews/third-sizes.md` | nit | local | fixed B6; T1-10 by the T3-2 fix |
-| T1-12 gold frame around the page after Enter in a name field | nit | local | open: removing the ring of `#main` fails the «One focus ring» check of `tests/derived.js`; needs a choice |
+| T1-12 gold frame around the page after Enter in a name field | nit | local | fixed B6 remediation: the two script moves to `#main` pass `focusVisible: false` (case 160); not tried in WebKit or Firefox |
 | T1-8 cut placeholders at 320 px | nit | local | card picker fixed; table and list search accepted (the report's choice) |
-| T1-15 small ones | nit | local | fixed B6 but «Просмотр» alone and the two-line supplement tag (no fix named) |
-| T1-16, T1-17, T1-18, T3-10, T3-11 owner choices C1, C5, C3, C6, C4 | nit | local | fixed B6 (O22, O23, O25) |
+| T1-15 small ones | nit | local | fixed B6, the grid section head in the remediation (case 160); «Просмотр» alone and the two-line supplement tag stay (no fix named) |
+| T1-16, T1-17, T1-18, T3-10, T3-11 owner choices C1, C5, C3, C6, C4 | nit | local | fixed B6 (O22, O23, O25); C3 (T1-18) was recorded as done and built only in the remediation (case 160) |
 | T1-19, T3-12 (C7, C8) | nit | local | kept by the owner (O22) |
-| T3-5..T3-9 of `reviews/third-states.md` | nit | local | fixed B6 |
+| T3-5..T3-9 of `reviews/third-states.md` | nit | local | fixed B6; T3-5 only in the remediation (case 160) |
 | C5-D open list row in two equal columns | risk | local | fixed B6 (O23) |
 | Owner: «Нечего бросать» with every count at 0 blames the tier and source | nit | local | fixed B6 (`catalogPanel.test.ts`) |
 | O28 «Бросок по списку» wastes space; O29 rule blocks wider than the text | risk | local | fixed B6, second commit (case 160) |
 | O31 «Изменить, что бросить» does nothing visible on a desktop: now «Сбросить настройки» | nit | local | fixed B6 (`catalogPanel.test.ts`) |
-| O32 one width rule for every segmented control; replaces the equal thirds of P9g and from 800 to 860 px, so T1-3 closes from 601 px (2 px a side stay at 320 px) | risk | local | fixed B6 (case 160) |
+| O32 one width rule for every segmented control; replaces the equal thirds of P9g and from 800 to 860 px, so T1-3 closes from 601 px (2 px a side stay at 320 px) | risk | local | fixed B6; the roll settings under 1000 px and «Хват» from 1000 px only in the remediation (case 160) |
+| B6R-1..B6R-4 blockers of `reviews/B6.md`: «Сколько» short on a phone, «Хват» out of its track, C3 not built, case 98 | blocker | local | fixed remediation (cases 98 and 160) |
+| B6R-r2, B6R-r3, B6R-r4 note switch height, «Ещё» of the RU pane, missing checks | risk | local | fixed remediation (case 160) |
+| B6R-r1 the `audit` job: two high `ws` advisories; `minimatch` | risk | deferred-scope | fixed remediation: lockfile only, `ws` 8.23.4, `minimatch` 11.0.31 |
+| B6R nits: stat pill cut on a phone row face, grid section head, budget numbers, COVERAGE, DESIGN blank line | nit | local | fixed remediation (no test for the stat pill) |
+| B6R nit: a lone wide result loses its icons from 601 to 760 and from 1000 to 1120 px | nit | deferred-scope | left: `DESIGN.md` states the rule by the window |
 
 B1: no second review look (one remediation cycle, orchestrator's default).

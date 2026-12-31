@@ -298,7 +298,7 @@
           return;
         }
         if (lastFocus && !lastFocus.isConnected) {
-          document.getElementById('main')?.focus({ preventScroll: true });
+          document.getElementById('main')?.focus({ preventScroll: true, focusVisible: false });
         }
         if (back && tries > 0) {
           setTimeout(() => {

@@ -46,9 +46,9 @@ RootWebArea "Таблицы - Генератор лута Daggerheart" [url=/tab
       button "Предметы" [pressed=false]
       button "Расходники" [pressed=false]
     heading "Без источника" [level=2]
-    button "ПРЕДМЕТ Кольцо с гравировкой Кольцо с гравировкой"
-    button "РАСХОДНИК Настой кузнеца Настой кузнеца"
-    button "ПРЕДМЕТ Whispering Cap Whispering Cap"
+    button "ПРЕДМЕТ Кольцо с гравировкой"
+    button "РАСХОДНИК Настой кузнеца"
+    button "ПРЕДМЕТ Whispering Cap"
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -83,11 +83,11 @@ daggerheart.com
 Мастерская Ольхи
 Поиск
 Поиск по названию или описанию...
-ПредметWhispering CapWhispering Cap
-ПредметКольцо с гравировкойКольцо с гравировкой
+ПредметWhispering Cap
+ПредметКольцо с гравировкой
 Предметы
 Прочее
-РасходникНастой кузнецаНастой кузнеца
+РасходникНастой кузнеца
 Расходники
 Сетка
 Снаряжение
@@ -141,9 +141,9 @@ RootWebArea "Tables - Daggerheart Loot Generator" [url=/en/tables/homebrew/f_src
       button "Items" [pressed=false]
       button "Consumables" [pressed=false]
     heading "No source" [level=2]
-    button "ITEM Whispering Cap Whispering Cap"
-    button "ITEM Кольцо с гравировкой Кольцо с гравировкой"
-    button "CONSUMABLE Настой кузнеца Настой кузнеца"
+    button "ITEM Whispering Cap"
+    button "ITEM Кольцо с гравировкой"
+    button "CONSUMABLE Настой кузнеца"
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]
@@ -163,7 +163,7 @@ Alder Workshop
 All
 Alt. tables
 Consumables
-ConsumableНастой кузнецаНастой кузнеца
+ConsumableНастой кузнеца
 Core
 EN
 Equipment
@@ -171,9 +171,9 @@ Grid
 Homebrew
 Hope & Fear
 Install as an app
-ItemWhispering CapWhispering Cap
+ItemWhispering Cap
 Items
-ItemКольцо с гравировкойКольцо с гравировкой
+ItemКольцо с гравировкой
 List
 Lists
 LootDaggerheart
