@@ -35,6 +35,8 @@
     none?: T | undefined;
     /** Many options: below some widths a grid of bordered boxes replaces the track. */
     grid?: boolean;
+    /** A field's track whose long label takes its own width up to 600px and never wraps. */
+    oneLine?: boolean;
     onchange: (value: T) => void;
   }
 
@@ -48,6 +50,7 @@
     describedby,
     none,
     grid = false,
+    oneLine = false,
     onchange
   }: Props<T> = $props();
 </script>
@@ -60,6 +63,7 @@
   class:small
   class:neutral
   class:grid
+  class:oneline={oneLine}
   role="group"
   aria-label={label}
   {id}
@@ -191,8 +195,9 @@
       line-height: 1.2;
     }
 
-    /* The note switch of a list row keeps each label on one line. */
-    :global(.narea) .seg:not(.grid, :has(> button:nth-child(6))) {
+    /* The note switch of a list row, and a `oneLine` track, keep each label on one line. */
+    :global(.narea) .seg:not(.grid, :has(> button:nth-child(6))),
+    :global(form) .seg.oneline:not(.grid, :has(> button:nth-child(6))) {
       grid-auto-columns: minmax(max-content, 1fr);
     }
   }
@@ -236,6 +241,13 @@
 
     .seg.grid button:last-child:nth-child(odd) {
       grid-column: 1 / -1;
+    }
+  }
+
+  /* «Основное оружие» with its check does not fit half a 320px form. */
+  @media (max-width: 340px) {
+    .seg.grid:has(> button:nth-child(3):last-child) {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

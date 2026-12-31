@@ -111,7 +111,9 @@
   page is for (`FEATURES.md`, "Homebrew"). Fixed in the case.
 
 ## Next batch
-- A green CI run of the remediation, the release squash, the O20 report, closeout.
+- Released as main 2be2e48; report sent. Next: the steps of "HANDOFF STATE, 2026-12-31" in `context.md`
+  (the rank-wrap fix, closeout, the O27 queue). Branch HEAD 025abcd9; `context.md` and this file hold
+  uncommitted notes.
 
 ## Blockers
 - None.

@@ -889,7 +889,7 @@
       {none}
       {onchange}
       neutral
-      grid={options.length > 4}
+      grid={options.length > 4 || field === 'hb-type' || field === 'hb-bu'}
     />
   </FormField>
 {/snippet}
@@ -1152,6 +1152,7 @@
                 editIn = v;
               }}
               neutral
+              oneLine
             />
           </FormField>
           <FormField
@@ -1227,6 +1228,8 @@
                 value={draft.tier}
                 describedby={errId('hb-tier')}
                 neutral
+                oneLine
+                grid={TIERS.length > 5}
                 onchange={(v: ItemDraft['tier']) => {
                   set('tier', v, 'hb-tier');
                 }}
@@ -1246,6 +1249,7 @@
                 value={draft.eqTier}
                 describedby={errId('hb-eqtier')}
                 neutral
+                oneLine
                 onchange={(v: ItemDraft['eqTier']) => {
                   set('eqTier', v, 'hb-eqtier');
                 }}
@@ -1683,10 +1687,10 @@
     gap: 16px;
   }
 
-  /* The five and six option rows keep one line at 320 px. */
+  /* «Без ранга» and four digits of 44px keep one line at 320px. */
   @media (max-width: 340px) {
     .hbform {
-      margin-inline: -2px;
+      margin-inline: -10px;
     }
   }
 

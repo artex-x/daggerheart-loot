@@ -262,6 +262,14 @@ State whether the project's usability standards must be raised.
   state in `DESIGN.md`: from 601 px the track ends at its last option; up to 600 px it fills the field
   in equal parts. A grid Seg (too many options for one row) is the only other form. Check each Seg on
   each page. In B6 (T3-2).
+- HANDOFF STATE, 2026-12-31 about 03:20 UTC: B6 is squashed to `main` as 2be2e48; its deploy run is
+  52889510606 (check that it ends green). The O20 report is sent (`mocks/third-report.html`). Next steps,
+  in order: (1) a small fix, no review (`/small-fix` class): on `/homebrew/new`, «Без ранга» wraps to two
+  lines at 360-480 px RU («No tier» at 360-412 EN) since O32's equal parts; keep it on one line, and
+  release it; (2) close ux-review per `/handoff`: first copy the HTML pages of `issues/ux-review/mocks/`
+  to `C:\Users\Ignat\.dhloot\notes\`, then restore the laptop power settings (above), delete the task
+  branch after the landing; (3) the queue of O27 (`issues/vault-only-ranks/`, `issues/pick-controls/`,
+  then the `minimatch` alert if Dependabot still shows it). The phone is done and unplugged.
 - Owner, 2026-12-30 (O13): phone check over adb approved, in the final review round. The owner connects
   the phone (USB debugging, Brave open) then: tell them when the round starts and wait for them, but do
   not block the other reviews. Download Google's Android platform-tools at that time (approved), outside
