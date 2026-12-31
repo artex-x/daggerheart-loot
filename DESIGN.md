@@ -840,6 +840,11 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   note switch) fills the field in equal parts, a long word widening its own part. A grid of
   boxes is the only other form. A toggle of the header or of a toolbar hugs its options at
   every width.
+- **One line per part:** where equal parts break a label (the editor's «Без ранга», the text
+  language, «Линия улучшений»), up to 600px the long part takes its label's width and the others
+  share the rest. Where no track fits (the editor's equipment type and «Хват», a tier with six
+  options), the field takes the grid of boxes, and up to 340px three boxes stack in one column.
+  Up to 340px the editor's form is 10px wider a side.
 - **Chosen:** Seal Gold fill, Ink on Gold label, for a choice that narrows the
   view, with the `check` icon before the label (The Check Rule).
 - **Neutral pressed:** a mode toggle (the language switch, the tables list or
@@ -851,11 +856,11 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   view.
 - Every button carries `aria-pressed`, including the ones whose original did
   not.
-- **A long choice:** five options or more in the editor draw, where they do not fit one row, as
+- **A long choice:** five options or more in the editor, and its equipment type and «Хват», draw, where no row fits them, as
   a grid of bordered boxes with 8px gaps, not a track: two columns up to 600px and from 800 to
   999px (an odd last box spans both), and for the trait four columns elsewhere. The range keeps
   its track from 601px except from 800 to 999px.
-- **In a form up to 600px** two, four and five options hold one row; six or more wrap. A list
+- **In a form up to 600px** two, four and five options of a track hold one row. A list
   row's note switch keeps the same compact insets.
 
 ### Cards

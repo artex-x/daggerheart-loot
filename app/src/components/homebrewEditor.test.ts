@@ -91,6 +91,18 @@ describe('the form', () => {
     await expectNoA11yViolations(container);
   });
 
+  it('draws the six tiers of a stored «Артефакт» item as boxes, not as a track', async () => {
+    const seed = JSON.parse(JSON.stringify(SEED), (_, v: unknown) =>
+      typeof v === 'object' && v !== null && 'key' in v && v.key === RING && 'content' in v
+        ? { ...v, content: { ...(v.content as object), tier: 'A' } }
+        : v
+    ) as typeof SEED;
+    const { container } = await editor(RING, { cloud: fakeCloud(seed, 'gm1') });
+    expect(within(group(t.tier)).getAllByRole('button')).toHaveLength(6);
+    expect(group(t.tier)).toHaveClass('grid');
+    await expectNoA11yViolations(container);
+  });
+
   it('draws the weapon fields, no tier pressed, and the second set folded', async () => {
     const { container } = await editor(null);
     await press(t.hbKind, t.fEquip);
@@ -1312,11 +1324,12 @@ describe('the groups and the marks', () => {
     expect(on.closest('.seg')).toHaveClass('neutral');
   });
 
-  it('draws the trait and the range, and no shorter choice, as grids', async () => {
+  it('draws the choices that no track fits, and no other, as grids', async () => {
     const { container } = await editor(null);
     await press(t.hbKind, t.fEquip);
-    for (const name of [t.hbTrait, t.hbRange]) expect(group(name)).toHaveClass('grid');
-    for (const name of [t.hbCls, t.hbDt, t.hbBurden, t.tier]) {
+    for (const name of [t.hbType, t.hbTrait, t.hbRange, t.hbBurden])
+      expect(group(name)).toHaveClass('grid');
+    for (const name of [t.hbCls, t.hbDt, t.tier]) {
       expect(group(name)).not.toHaveClass('grid');
     }
     await expectNoA11yViolations(container);

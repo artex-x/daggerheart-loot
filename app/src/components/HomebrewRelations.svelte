@@ -204,6 +204,7 @@
           set('lineMode', v, 'hb-line');
         }}
         neutral
+        oneLine
       />
       <p class="hint">{t.hbLineCap}</p>
       {#if draft.lineMode === 'in'}

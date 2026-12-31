@@ -15332,30 +15332,46 @@ async function narrowWraps() {
   const at = '160 (the narrow wraps): ';
   const groups = (page) =>
     page.evaluate(() =>
-      [...document.querySelectorAll('.hbform .seg')].map((g) => {
-        const boxes = [...g.querySelectorAll('button')].map((b) => {
-          const r = b.getBoundingClientRect();
+      /* The folded second set draws no box to measure. */
+      [...document.querySelectorAll('.hbform .seg')]
+        .filter((g) => g.clientWidth > 0)
+        .map((g) => {
+          const boxes = [...g.querySelectorAll('button')].map((b) => {
+            const r = b.getBoundingClientRect();
+            return {
+              top: Math.round(r.top),
+              left: Math.round(r.left),
+              w: r.width,
+              h: r.height,
+              cut: b.scrollWidth > b.clientWidth + 1,
+              /* The tops of the label's line boxes; a label on two lines has two. */
+              lines: new Set(
+                [...b.childNodes]
+                  .filter((n) => n.nodeType === 3 && n.textContent.trim())
+                  .flatMap((n) => {
+                    const range = document.createRange();
+                    range.selectNodeContents(n);
+                    return [...range.getClientRects()].map((r) => Math.round(r.top));
+                  })
+              ).size
+            };
+          });
           return {
-            top: Math.round(r.top),
-            left: Math.round(r.left),
-            w: r.width,
-            h: r.height,
-            cut: b.scrollWidth > b.clientWidth + 1
+            id: g.id || g.getAttribute('aria-label'),
+            grid: g.classList.contains('grid'),
+            over: g.scrollWidth - g.clientWidth,
+            lines: Math.max(...boxes.map((b) => b.lines)),
+            n: boxes.length,
+            rows: new Set(boxes.map((b) => b.top)).size,
+            cols: new Set(boxes.map((b) => b.left)).size,
+            low: Math.min(...boxes.map((b) => b.h)),
+            wide: Math.max(...boxes.map((b) => b.w)) - Math.min(...boxes.map((b) => b.w)),
+            cut: boxes.some((b) => b.cut)
           };
-        });
-        return {
-          id: g.id,
-          n: boxes.length,
-          rows: new Set(boxes.map((b) => b.top)).size,
-          cols: new Set(boxes.map((b) => b.left)).size,
-          low: Math.min(...boxes.map((b) => b.h)),
-          wide: Math.max(...boxes.map((b) => b.w)) - Math.min(...boxes.map((b) => b.w)),
-          cut: boxes.some((b) => b.cut)
-        };
-      })
+        })
     );
   for (const lang of ['ru', 'en']) {
-    for (const width of [320, 360, 390, 412, 820, 900, 1180]) {
+    for (const width of [320, 360, 390, 412, 480, 600, 820, 900, 1180]) {
       const where = at + 'the editor ' + width + ' ' + lang + ': ';
       const { ctx, page, d } = await fresh({ width, height: 900, lang });
       try {
@@ -15370,12 +15386,12 @@ async function narrowWraps() {
           !!trait && !!range && !trait.cut && !range.cut,
           where + 'a grid label is cut - ' + JSON.stringify([trait, range])
         );
-        if (width <= 412 || width === 820 || width === 900) {
+        if (width <= 600 || width === 820 || width === 900) {
           ok(
             trait?.cols === 2 && range?.cols === 2,
             where + 'the grids have not two columns - ' + JSON.stringify([trait, range])
           );
-          if (width <= 412)
+          if (width <= 600)
             ok(
               trait.low >= 44 && range.low >= 44,
               where + 'a box is under 44 px - ' + JSON.stringify([trait, range])
@@ -15385,9 +15401,15 @@ async function narrowWraps() {
           for (const id of ['hb-bu', 'hb-dt'])
             ok(by(id)?.rows === 1, where + id + ' wraps - ' + JSON.stringify(by(id)));
         }
-        if (width <= 412 || width === 820)
-          for (const g of all.filter((g) => g.n <= 5 && !['hb-tr', 'hb-rg'].includes(g.id)))
-            ok(g.rows === 1 && !g.cut, where + 'a choice wraps - ' + JSON.stringify(g));
+        /* Every part but the trait's keeps one line, and a track keeps one row. */
+        if (width <= 600 || width === 820)
+          for (const g of all.filter((g) => g.id !== 'hb-tr')) {
+            ok(
+              g.lines === 1 && g.over <= 1 && !g.cut && (width > 600 || g.low >= 44),
+              where + 'a label takes two lines or a part is low - ' + JSON.stringify(g)
+            );
+            if (!g.grid) ok(g.rows === 1, where + 'a choice wraps - ' + JSON.stringify(g));
+          }
       } finally {
         await ctx.close();
       }

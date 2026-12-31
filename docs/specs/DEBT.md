@@ -249,14 +249,6 @@ the task that owes them".
 - **Why deferred**: fixture text; a change moves goldens and the README screens.
 - **How to verify the fix**: the seed holds no «раз за ... отдых».
 
-### D166 - a supplement table passes the First-Screen Rule by 1 px at 1000x720 in Russian
-
-- **Where**: the head of each supplement table (`#/t/<table>`), 1000x720, RU.
-- **What**: the first table control is at 289 px; the rule allows 288 px (measured 2026-12-29 on
-  Bog Witch, Grandam's Bags and Mighty Treasures).
-- **Why deferred**: the head is shared by all supplement tables; `ux-review` B3 redraws it.
-- **How to verify the fix**: the first control of a supplement table is at 288 px or less.
-
 ### D167 - a Back with no left row can land short on a long table
 
 - **Where**: `DrawShare` (long tables, lists and homebrew pages); `place()` in `Shell.svelte`.
@@ -274,3 +266,13 @@ the task that owes them".
 - **What**: the switch takes 0.8-1.3 s at 4x CPU against the 500 ms of `PRODUCT.md`.
 - **Why deferred**: a first share of 24 rows is the untried fix; it was not asked for.
 - **How to verify the fix**: case 158 of `tests/app/states.js` logs a view switch under 500 ms.
+
+### D169 - three small wraps and cuts on a phone
+
+- **Where**: the search placeholders of a table («Найти в таблице» beside «Фильтры · N») and of a
+  list («Найти в списке» beside «Выбрать»); the card picker's placeholder in the item editor;
+  «Просмотр» in its row; the two-line supplement tag.
+- **What**: at 320 px the two placeholders lose their last letters, and «Просмотр» and the tag take a
+  line of their own (measured 2026-12-30).
+- **Why deferred**: a nit; the short placeholder «Найти» says less, and the wraps have no named fix.
+- **How to verify the fix**: at 320x640 in Russian each placeholder fits its field.
