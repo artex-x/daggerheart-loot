@@ -15558,6 +15558,83 @@ async function narrowWraps() {
   await narrowControls();
 }
 
+/** Presses each option of each matching track by moving the class and the check in the DOM, so
+ *  the form does not change; answers the least side room of a pressed label and the largest
+ *  width change of an option. */
+const pressEach = (sel) => {
+  const icon = document.querySelector('.seg button.on svg');
+  return [...document.querySelectorAll(sel)]
+    .filter((g) => g.clientWidth > 0)
+    .map((g) => {
+      const buttons = [...g.querySelectorAll('button')];
+      const was = buttons.findIndex((b) => b.classList.contains('on'));
+      const check = was < 0 ? icon.cloneNode(true) : buttons[was].querySelector('svg');
+      const press = (i) => {
+        buttons.forEach((b, j) => b.classList.toggle('on', i === j));
+        if (i < 0) check.remove();
+        else buttons[i].prepend(check);
+      };
+      const widths = () => buttons.map((b) => b.getBoundingClientRect().width);
+      press(-1);
+      const base = widths();
+      let room = Infinity;
+      let shift = 0;
+      buttons.forEach((b, i) => {
+        press(i);
+        const range = document.createRange();
+        range.selectNodeContents(b);
+        const text = range.getBoundingClientRect();
+        const r = b.getBoundingClientRect();
+        room = Math.min(room, text.left - r.left, r.right - text.right);
+        shift = Math.max(shift, ...widths().map((w, j) => Math.abs(w - base[j])));
+      });
+      press(was);
+      return {
+        id: g.id || g.getAttribute('aria-label'),
+        n: buttons.length,
+        room: Math.round(room * 10) / 10,
+        shift: Math.round(shift * 10) / 10,
+        over: g.scrollWidth - g.clientWidth
+      };
+    });
+};
+
+/** Every pressed label of a form's track and of the tables view switch keeps 5 px a side, 3.5 px
+ *  at 320 px, and a press changes no width. */
+async function pressedRoom() {
+  const at = '160 (the narrow wraps): ';
+  for (const lang of ['ru', 'en']) {
+    for (const width of [320, 360, 390, 1280]) {
+      const where = at + 'a pressed label ' + width + ' ' + lang + ': ';
+      const { ctx, page, d } = await fresh({ width, height: 900, lang });
+      try {
+        if (width < 600)
+          await page.setViewport({ width, height: 900, isMobile: true, hasTouch: true });
+        const check = async (sel) => {
+          const all = await page.evaluate(pressEach, sel);
+          ok(all.length > 0, where + 'no track ' + sel);
+          for (const g of all)
+            ok(
+              g.room >= (width <= 340 ? 3 : 4.5) && g.shift <= 1 && g.over <= 1,
+              where + 'a pressed label touches its pill or moves it - ' + JSON.stringify(g)
+            );
+        };
+        await d.open('#/homebrew/new', { as: 'gm1', lang });
+        await d.settle();
+        await check('.hbform .seg:not(.grid)');
+        await d.press(lang === 'ru' ? 'Снаряжение' : 'Equipment');
+        await d.settle();
+        await check('.hbform .seg:not(.grid)');
+        await d.open('#/tables/core_item', { lang });
+        await d.settled(where);
+        await check(':is(.pickrow, .searchrow) .seg');
+      } finally {
+        await ctx.close();
+      }
+    }
+  }
+}
+
 /** The controls of case 160 that hold their room: a track ends after its last option with each
  *  label in the middle of its part, and no words of a sheet head, a die, a row badge, a result's
  *  foot or a stepper leave their room. */
@@ -15623,7 +15700,7 @@ async function narrowControls() {
           g.sides.every(([l, r]) => Math.abs(l - r) <= 2),
           where + 'a label is off the middle - ' + JSON.stringify(g)
         );
-        /* At 320 px the three words leave 2 px a side. */
+        /* At 320 px the three words leave less, 3.5 px (the pressed-room check below). */
         if (g.n === 3 && width > 340)
           ok(
             g.sides.every(([l, r]) => Math.min(l, r) >= 5),
@@ -15634,6 +15711,7 @@ async function narrowControls() {
       await ctx.close();
     }
   }
+  await pressedRoom();
   for (const width of [320, 360]) {
     const where = at + 'the filter sheet and the dice ' + width + ': ';
     const { ctx, page, d } = await fresh({ width, height: 640 });

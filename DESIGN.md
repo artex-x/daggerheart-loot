@@ -842,6 +842,9 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   note switch) fills the field in equal parts, a long word widening its own part. A grid of
   boxes is the only other form. A toggle of the header or of a toolbar hugs its options at
   every width.
+- **Room beside a pressed label:** 5px a side in a field's track and in the tables view switch,
+  and a press changes no width: the unpressed option pays for the check in padding. Up to 340px a
+  field's track takes a 10px check and 3.5px a side.
 - **One line per part:** where equal parts break a label (the editor's «Без ранга», the text
   language, «Линия улучшений»), up to 600px the long part takes its label's width and the others
   share the rest. Where no track fits (the editor's equipment type and «Хват», a tier with six

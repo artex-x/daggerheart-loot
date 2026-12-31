@@ -207,10 +207,17 @@
     }
 
     :global(:is(form, .cardform, .narea, .held, .set, .rp-open)) .seg:not(.grid) button {
-      --seg-p: 8px;
+      --seg-p: 12.5px;
 
+      gap: 2px;
       letter-spacing: 0;
       line-height: 1.2;
+    }
+
+    /* 5px beside a pressed label: 12.5 is that plus half of the check and its gap, so a
+       press still moves no neighbor. */
+    :global(:is(form, .cardform, .narea, .held, .set, .rp-open)) .seg:not(.grid) button.on {
+      padding-inline: 5px;
     }
 
     /* The note switch of a list row, and a `oneLine` track, keep each label on one line. */
@@ -220,9 +227,25 @@
     }
   }
 
+  /* A 320px field, less a scrollbar, has no room for 5px a side: a smaller check, and 3.5px
+     that the unpressed option still pays for. */
   @media (max-width: 340px) {
-    :global(form) .seg:has(> button:nth-child(3):last-child) button {
-      --seg-p: 4px;
+    :global(:is(form, .cardform, .narea, .held, .set, .rp-open)) .seg:not(.grid) button {
+      --seg-p: 9px;
+
+      gap: 1px;
+    }
+
+    :global(:is(form, .cardform, .narea, .held, .set, .rp-open))
+      .seg:not(.grid)
+      button
+      :global(svg) {
+      width: 10px;
+      height: 10px;
+    }
+
+    :global(:is(form, .cardform, .narea, .held, .set, .rp-open)) .seg:not(.grid) button.on {
+      padding-inline: 3.5px;
     }
   }
 
