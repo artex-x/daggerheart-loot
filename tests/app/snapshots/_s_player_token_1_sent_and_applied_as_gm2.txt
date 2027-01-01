@@ -36,14 +36,14 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     checkbox "Стеганый Доспех" [checked=false]
     button "2 Стеганый Доспех" [description=БРОНЯ Ранг 1 · Пороги 5/11 · Броня 3 pressed=false]
     ... checkbox x4 of 8 same-shape siblings elided
-    button "3 Зелье Быстрого Шага ×5 · 20 зол." [description=РАСХОДНИК pressed=false]
+    button "3 Зелье Быстрого Шага ×5 · 20 мон." [description=РАСХОДНИК pressed=false]
     button "4 Колода Сумерек" [description=ПРЕДМЕТ АРТЕФАКТ VAULT OF AGES pressed=false]
-    button "5 Гарпун Левиафана 99999 зол." [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ WONDROUS ENVIRONMENTS Ранг 2 · Физическое · Искусность · Далеко · d8+3 физ · Двуручное pressed=false]
+    button "5 Гарпун Левиафана 99999 мон." [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ WONDROUS ENVIRONMENTS Ранг 2 · Физическое · Искусность · Далеко · d8+3 физ · Двуручное pressed=false]
     button "6 Колдующий Кинжал" [description=ОСНОВНОЕ ОРУЖИЕ HOPE & FEAR Ранг 1 · Магическое · Инстинкт · Средне · d6 маг · Одноручное pressed=false]
     checkbox "Брошюра по Истории Искусства" [checked=false]
     button "7 Брошюра по Истории Искусства" [description=ПРЕДМЕТ DREAD GM TOOLBOX pressed=false]
     checkbox "Топор Тлеющих Углей" [checked=false]
-    button "8 Топор Тлеющих Углей 800 зол." [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ МАСТЕРСКАЯ ОЛЬХИ (HB) Ранг 2 · Магическое · Характеристика Заклинателя · Вплотную · d10+2 маг · Двуручное pressed=false]
+    button "8 Топор Тлеющих Углей 800 мон." [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ МАСТЕРСКАЯ ОЛЬХИ (HB) Ранг 2 · Магическое · Характеристика Заклинателя · Вплотную · d10+2 маг · Двуручное pressed=false]
     status ""
       StaticText "Список обновлён"
   region "Выбранные записи"
@@ -70,12 +70,12 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
 ## ru :: controls
 1Палаш
 2Стеганый Доспех
-3Зелье Быстрого Шага×5 · 20 зол.
+3Зелье Быстрого Шага×5 · 20 мон.
 4Колода Сумерек
-5Гарпун Левиафана99999 зол.
+5Гарпун Левиафана99999 мон.
 6Колдующий Кинжал
 7Брошюра по Истории Искусства
-8Топор Тлеющих Углей800 зол.
+8Топор Тлеющих Углей800 мон.
 API
 EN
 RU
@@ -144,14 +144,14 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     checkbox "Gambeson Armor" [checked=false]
     button "2 Gambeson Armor" [description=ARMOR Tier 1 · Thresholds 5/11 · Armor 3 pressed=false]
     ... checkbox x4 of 8 same-shape siblings elided
-    button "3 Stride Potion ×5 · 20 gp" [description=CONSUMABLE pressed=false]
+    button "3 Stride Potion ×5 · 20 coins" [description=CONSUMABLE pressed=false]
     button "4 Twilight Deck" [description=ITEM ARTIFACT VAULT OF AGES pressed=false]
-    button "5 Leviathan Harpoon 99999 gp" [description=PRIMARY WEAPON UNIQUE WONDROUS ENVIRONMENTS Tier 2 · Physical · Finesse · Far · d8+3 phy · Two-Handed pressed=false]
+    button "5 Leviathan Harpoon 99999 coins" [description=PRIMARY WEAPON UNIQUE WONDROUS ENVIRONMENTS Tier 2 · Physical · Finesse · Far · d8+3 phy · Two-Handed pressed=false]
     button "6 Casting Dagger" [description=PRIMARY WEAPON HOPE & FEAR Tier 1 · Magic · Instinct · Close · d6 mag · One-Handed pressed=false]
     checkbox "Art History Booklet" [checked=false]
     button "7 Art History Booklet" [description=ITEM DREAD GM TOOLBOX pressed=false]
     checkbox "Ember Axe" [checked=false]
-    button "8 Ember Axe 800 gp" [description=PRIMARY WEAPON UNIQUE ALDER WORKSHOP (HB) Tier 2 · Magic · Spellcast · Melee · d10+2 mag · Two-Handed pressed=false]
+    button "8 Ember Axe 800 coins" [description=PRIMARY WEAPON UNIQUE ALDER WORKSHOP (HB) Tier 2 · Magic · Spellcast · Melee · d10+2 mag · Two-Handed pressed=false]
     status ""
       StaticText "The list was updated"
   region "Selected records"
@@ -178,12 +178,12 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
 ## en :: controls
 1Broadsword
 2Gambeson Armor
-3Stride Potion×5 · 20 gp
+3Stride Potion×5 · 20 coins
 4Twilight Deck
-5Leviathan Harpoon99999 gp
+5Leviathan Harpoon99999 coins
 6Casting Dagger
 7Art History Booklet
-8Ember Axe800 gp
+8Ember Axe800 coins
 AI assistants
 API
 Account: gm2@example.test

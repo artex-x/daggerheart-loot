@@ -30,7 +30,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     searchbox "Поиск по названию или описанию..."
     button "Фильтры" [expanded=false]
     checkbox "Первоклассный Спальный Мешок" [checked=true]
-    button "1 Первоклассный Спальный Мешок ×2 · 150 зол." [description=ПРЕДМЕТ pressed=true]
+    button "1 Первоклассный Спальный Мешок ×2 · 150 мон." [description=ПРЕДМЕТ pressed=true]
     button "Мин, взять 1: Первоклассный Спальный Мешок"
     button "На единицу меньше: Первоклассный Спальный Мешок"
     spinbutton "Взять: Первоклассный Спальный Мешок" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
@@ -41,30 +41,30 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     checkbox "Стеганый Доспех" [checked=false]
     button "3 Стеганый Доспех" [description=БРОНЯ Ранг 1 · Пороги 5/11 · Броня 3 pressed=false]
     checkbox "Зелье Быстрого Шага" [checked=true]
-    button "4 Зелье Быстрого Шага ×5 · 20 зол." [description=РАСХОДНИК pressed=true]
+    button "4 Зелье Быстрого Шага ×5 · 20 мон." [description=РАСХОДНИК pressed=true]
     button "Мин, взять 1: Зелье Быстрого Шага"
     button "На единицу меньше: Зелье Быстрого Шага"
     spinbutton "Взять: Зелье Быстрого Шага" [value=5 valuetext=5 required=false valuemin=1 valuemax=5]
     button "На единицу больше: Зелье Быстрого Шага" [disabled=true]
     button "Макс, взять все: Зелье Быстрого Шага" [disabled=true]
     StaticText "из 5"
-    StaticText "= 100 зол."
+    StaticText "= 100 мон."
     ... checkbox x4 of 8 same-shape siblings elided
     button "5 Колода Сумерек" [description=ПРЕДМЕТ АРТЕФАКТ VAULT OF AGES pressed=false]
     button "6 Скипетр" [description=ОСНОВНОЕ ОРУЖИЕ Ранг 1 · Магическое · Влияние · Далеко · d6 маг · Двуручное pressed=false]
-    button "7 Гарпун Левиафана 99999 зол." [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ WONDROUS ENVIRONMENTS Ранг 2 · Физическое · Искусность · Далеко · d8+3 физ · Двуручное pressed=false]
+    button "7 Гарпун Левиафана 99999 мон." [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ WONDROUS ENVIRONMENTS Ранг 2 · Физическое · Искусность · Далеко · d8+3 физ · Двуручное pressed=false]
     button "8 Колдующий Кинжал" [description=ОСНОВНОЕ ОРУЖИЕ HOPE & FEAR Ранг 1 · Магическое · Инстинкт · Средне · d6 маг · Одноручное pressed=false]
     checkbox "Брошюра по Истории Искусства" [checked=false]
     button "9 Брошюра по Истории Искусства" [description=ПРЕДМЕТ DREAD GM TOOLBOX pressed=false]
     checkbox "Топор Тлеющих Углей" [checked=false]
-    button "10 Топор Тлеющих Углей 800 зол." [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ МАСТЕРСКАЯ ОЛЬХИ (HB) Ранг 2 · Магическое · Характеристика Заклинателя · Вплотную · d10+2 маг · Двуручное pressed=false]
+    button "10 Топор Тлеющих Углей 800 мон." [description=ОСНОВНОЕ ОРУЖИЕ УНИКАЛЬНОЕ МАСТЕРСКАЯ ОЛЬХИ (HB) Ранг 2 · Магическое · Характеристика Заклинателя · Вплотную · d10+2 маг · Двуручное pressed=false]
     status ""
   region "Выбранные записи"
     checkbox "Выбрать все" [checked=mixed]
     generic ""
       StaticText "Выбрано 2 позиции · 7 шт."
       StaticText "Итого: "
-      StaticText "400 зол."
+      StaticText "400 мон."
     paragraph "Сообщить владельцу списка, что вы взяли эти предметы?" [focused=true]
     button "Сообщить"
     button "Не сообщать"
@@ -82,14 +82,14 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     StaticText "Добавлено в «Список второго ГМа»: 2"
 
 ## ru :: controls
-10Топор Тлеющих Углей800 зол.
-1Первоклассный Спальный Мешок×2 · 150 зол.
+10Топор Тлеющих Углей800 мон.
+1Первоклассный Спальный Мешок×2 · 150 мон.
 2Палаш
 3Стеганый Доспех
-4Зелье Быстрого Шага×5 · 20 зол.
+4Зелье Быстрого Шага×5 · 20 мон.
 5Колода Сумерек
 6Скипетр
-7Гарпун Левиафана99999 зол.
+7Гарпун Левиафана99999 мон.
 8Колдующий Кинжал
 9Брошюра по Истории Искусства
 API
@@ -164,7 +164,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     searchbox "Search by name or description..."
     button "Filters" [expanded=false]
     checkbox "Premium Bedroll" [checked=true]
-    button "1 Premium Bedroll ×2 · 150 gp" [description=ITEM pressed=true]
+    button "1 Premium Bedroll ×2 · 150 coins" [description=ITEM pressed=true]
     button "Min, take 1: Premium Bedroll"
     button "One lower: Premium Bedroll"
     spinbutton "Take: Premium Bedroll" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
@@ -175,30 +175,30 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     checkbox "Gambeson Armor" [checked=false]
     button "3 Gambeson Armor" [description=ARMOR Tier 1 · Thresholds 5/11 · Armor 3 pressed=false]
     checkbox "Stride Potion" [checked=true]
-    button "4 Stride Potion ×5 · 20 gp" [description=CONSUMABLE pressed=true]
+    button "4 Stride Potion ×5 · 20 coins" [description=CONSUMABLE pressed=true]
     button "Min, take 1: Stride Potion"
     button "One lower: Stride Potion"
     spinbutton "Take: Stride Potion" [value=5 valuetext=5 required=false valuemin=1 valuemax=5]
     button "One higher: Stride Potion" [disabled=true]
     button "Max, take all: Stride Potion" [disabled=true]
     StaticText "of 5"
-    StaticText "= 100 gp"
+    StaticText "= 100 coins"
     ... checkbox x4 of 8 same-shape siblings elided
     button "5 Twilight Deck" [description=ITEM ARTIFACT VAULT OF AGES pressed=false]
     button "6 Scepter" [description=PRIMARY WEAPON Tier 1 · Magic · Presence · Far · d6 mag · Two-Handed pressed=false]
-    button "7 Leviathan Harpoon 99999 gp" [description=PRIMARY WEAPON UNIQUE WONDROUS ENVIRONMENTS Tier 2 · Physical · Finesse · Far · d8+3 phy · Two-Handed pressed=false]
+    button "7 Leviathan Harpoon 99999 coins" [description=PRIMARY WEAPON UNIQUE WONDROUS ENVIRONMENTS Tier 2 · Physical · Finesse · Far · d8+3 phy · Two-Handed pressed=false]
     button "8 Casting Dagger" [description=PRIMARY WEAPON HOPE & FEAR Tier 1 · Magic · Instinct · Close · d6 mag · One-Handed pressed=false]
     checkbox "Art History Booklet" [checked=false]
     button "9 Art History Booklet" [description=ITEM DREAD GM TOOLBOX pressed=false]
     checkbox "Ember Axe" [checked=false]
-    button "10 Ember Axe 800 gp" [description=PRIMARY WEAPON UNIQUE ALDER WORKSHOP (HB) Tier 2 · Magic · Spellcast · Melee · d10+2 mag · Two-Handed pressed=false]
+    button "10 Ember Axe 800 coins" [description=PRIMARY WEAPON UNIQUE ALDER WORKSHOP (HB) Tier 2 · Magic · Spellcast · Melee · d10+2 mag · Two-Handed pressed=false]
     status ""
   region "Selected records"
     checkbox "Select all" [checked=mixed]
     generic ""
       StaticText "Selected 2 items · 7 pcs"
       StaticText "Total: "
-      StaticText "400 gp"
+      StaticText "400 coins"
     paragraph "Tell the list's owner that you took these items?" [focused=true]
     button "Notify"
     button "Don't notify"
@@ -216,14 +216,14 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     StaticText "Added to "Список второго ГМа": 2"
 
 ## en :: controls
-10Ember Axe800 gp
-1Premium Bedroll×2 · 150 gp
+10Ember Axe800 coins
+1Premium Bedroll×2 · 150 coins
 2Broadsword
 3Gambeson Armor
-4Stride Potion×5 · 20 gp
+4Stride Potion×5 · 20 coins
 5Twilight Deck
 6Scepter
-7Leviathan Harpoon99999 gp
+7Leviathan Harpoon99999 coins
 8Casting Dagger
 9Art History Booklet
 AI assistants

@@ -321,7 +321,7 @@ describe('a dropped entry (P9)', () => {
       fakeCloud(oneShared(listOf(904, 'X', [{ key: 'ci1' }, { key: 'nope999' }])))
     );
     expect(
-      screen.getByText('Пропущено позиций, которых больше нет в данных: 1')
+      screen.getByText('Успех со Страхом: пропущено позиций, которых больше нет в данных: 1')
     ).toBeInTheDocument();
     expect(screen.getByText('Спальный мешок')).toBeInTheDocument();
   });
@@ -1169,7 +1169,7 @@ describe('a share link', () => {
       expect(
         await screen.findByRole('heading', { level: 1, name: ru.shareGone })
       ).toBeInTheDocument();
-      expect(region()).toHaveTextContent(ru.shareGone);
+      expect(region()).toHaveTextContent(`${ru.shareGone}. ${ru.shareGoneSub}`);
       expect(region()?.querySelectorAll('span')).toHaveLength(1);
       await expectNoA11yViolations(container);
     });
@@ -1607,7 +1607,7 @@ describe('a purchase request', () => {
     ],
     [
       { ok: false, error: 'network' },
-      'Не получилось отправить. Проверьте соединение и попробуйте ещё раз.'
+      'Провал с Надеждой: не отправлено. Проверьте соединение и попробуйте ещё раз.'
     ]
   ] as const)('keeps the selection and says %j', async (answer, text) => {
     const { cloud, container } = open('#/s/player-token-1');

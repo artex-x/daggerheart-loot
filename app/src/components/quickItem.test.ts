@@ -253,7 +253,7 @@ describe('the own-item panel', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Добавить в список' }));
     expect(
       await screen.findByText(
-        'Не получилось создать предмет. Проверьте соединение - текст остался в форме.'
+        'Провал с Надеждой: предмет не создан. Проверьте соединение - текст остался в форме.'
       )
     ).toBeInTheDocument();
     expect(name).toHaveValue('Потерянный ответ');

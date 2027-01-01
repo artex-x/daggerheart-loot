@@ -43,7 +43,7 @@ RootWebArea "(4) Лавка кузнеца - Генератор лута Daggerh
       button "Принять"
       button "Отклонить"
       ... button x2 of 6 same-shape siblings elided
-      StaticText "100 зол."
+      StaticText "100 мон."
       StaticText " · 1 позиция без цены"
       button "Принять доступное"
       button "Отклонить"
@@ -242,7 +242,7 @@ RootWebArea "(4) Лавка кузнеца - Daggerheart Loot Generator" [url=/e
       button "Accept"
       button "Decline"
       ... button x2 of 6 same-shape siblings elided
-      StaticText "100 gp"
+      StaticText "100 coins"
       StaticText " · 1 item without a price"
       button "Accept what is there"
       button "Decline"

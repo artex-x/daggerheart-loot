@@ -15,7 +15,7 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
     link "Войти" [url=/account]
   main ""
     heading "Списки" [level=1]
-    StaticText "Сессия закончилась - войдите, чтобы сохранить изменения."
+    StaticText "Вы вышли из аккаунта - войдите, чтобы сохранить изменения."
     button "Войти"
   navigation "Разделы"
     link "Бросок" [url=/roll/std]
@@ -32,7 +32,7 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
   alert ""
-    StaticText "Сессия закончилась - войдите, чтобы сохранить изменения."
+    StaticText "Вы вышли из аккаунта - войдите, чтобы сохранить изменения."
 
 ## ru :: controls
 API
@@ -64,7 +64,7 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-40
     link "Sign in" [url=/en/account]
   main ""
     heading "Lists" [level=1]
-    StaticText "Your session ended - sign in to save your changes."
+    StaticText "You were signed out - sign in to save your changes."
     button "Sign in"
   navigation "Sections"
     link "Roll" [url=/en/roll/std]
@@ -81,7 +81,7 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-40
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
   alert ""
-    StaticText "Your session ended - sign in to save your changes."
+    StaticText "You were signed out - sign in to save your changes."
 
 ## en :: controls
 AI assistants

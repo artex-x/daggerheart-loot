@@ -1,6 +1,6 @@
 # #/lists ~ created as gm2
 # route: #/lists
-# why: «Создать» on the index opens the new list: «0 позиций из 100», the plate «Список пуст» and the toast
+# why: «Создать» on the index opens the new list: «0 позиций из 100», the plate «В списке пока нет добычи» and the toast
 # as: gm2
 
 ## ru :: tree
@@ -28,7 +28,7 @@ RootWebArea "Тайник - Генератор лута Daggerheart" [url=/lists
     button "Ещё" [expanded=false haspopup=menu]
     button "Заметки" [expanded=false]
     status ""
-    StaticText "Список пуст"
+    StaticText "В списке пока нет добычи"
     link "Открыть таблицы" [url=/tables]
     link "Поиск" [url=/search]
     link "Бросок" [url=/roll/std]
@@ -95,7 +95,7 @@ RootWebArea "Тайник - Daggerheart Loot Generator" [url=/en/lists/00000000-
     button "More" [expanded=false haspopup=menu]
     button "Notes" [expanded=false]
     status ""
-    StaticText "The list is empty"
+    StaticText "No loot in this list yet"
     link "Open the tables" [url=/en/tables]
     link "Search" [url=/en/search]
     link "Roll" [url=/en/roll/std]

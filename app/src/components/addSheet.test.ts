@@ -323,7 +323,7 @@ describe('a held key', () => {
     ).toBeInTheDocument();
     await userEvent.click(within(dialog).getByRole('button', { name: 'Что изменится' }));
     expect(
-      within(dialog).getByText('Уже в списке: 2 шт. по 30 зол., ваша заметка останется')
+      within(dialog).getByText('Уже в списке: 2 шт. по 30 мон., ваша заметка останется')
     ).toBeInTheDocument();
     await userEvent.click(within(dialog).getByRole('button', { name: 'Что копировать' }));
     await expectNoA11yViolations(container);

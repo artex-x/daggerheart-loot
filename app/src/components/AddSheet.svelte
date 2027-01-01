@@ -132,7 +132,7 @@
     return it ? nameOf(it, app.lang) : id;
   };
 
-  /* «2 шт. по 30 зол., ваша заметка останется»: what a held entry keeps. */
+  /* «2 шт. по 30 мон., ваша заметка останется»: what a held entry keeps. */
   function heldText(r: TakenRow): string {
     const h = r.held;
     if (!h) return '';

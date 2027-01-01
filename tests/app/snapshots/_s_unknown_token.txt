@@ -1,6 +1,6 @@
 # #/s/unknown-token
 # route: #/s/unknown-token
-# why: a link that opens nothing: «Список больше не доступен», «Владелец удалил эту ссылку или список.», «На главную»; the address kept
+# why: a link that opens nothing: «Плут унёс этот список», «Владелец удалил эту ссылку или список.», «На главную»; the address kept
 
 ## ru :: tree
 RootWebArea "Генератор лута Daggerheart" [url=/s/unknown-token]
@@ -19,7 +19,7 @@ RootWebArea "Генератор лута Daggerheart" [url=/s/unknown-token]
       link "Списки" [url=/lists]
       link "Хоумбрю" [url=/homebrew]
   main ""
-    heading "Список больше не доступен" [level=1]
+    heading "Плут унёс этот список" [level=1]
     StaticText "Владелец удалил эту ссылку или список."
     link "На главную" [url=/roll/std]
     status ""
@@ -69,7 +69,7 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/s/unknown-token]
       link "Lists" [url=/en/lists]
       link "Homebrew" [url=/en/homebrew]
   main ""
-    heading "This list is no longer available" [level=1]
+    heading "A Rogue took this list" [level=1]
     StaticText "The owner deleted this link or the list."
     link "Home" [url=/en/roll/std]
     status ""

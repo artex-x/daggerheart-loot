@@ -154,7 +154,7 @@ describe('the address', () => {
         env: at(hash, { router, cloud: fakeCloud(SEED) })
       });
       expect(
-        screen.getByRole('heading', { level: 1, name: 'Страницы по этому адресу нет' })
+        screen.getByRole('heading', { level: 1, name: 'Следопыт потерял след' })
       ).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'На главную' })).toHaveAttribute(
         'href',
@@ -694,7 +694,7 @@ describe('the actions under a ticked selection', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Монетами' }));
     await tickRow(0); // ci1, the uncommon band
     await userEvent.click(screen.getByRole('button', { name: 'Цены' }));
-    expect(container.querySelector('.guess-band')).toHaveTextContent('100-200 зол.');
+    expect(container.querySelector('.guess-band')).toHaveTextContent('100-200 мон.');
   });
 
   it('reprices a ticked, priced row at -20% and undoes it', async () => {
@@ -2277,7 +2277,7 @@ describe('homebrew entries', () => {
     const row = await screen.findByRole('button', { name: 'Добавить свой предмет' });
     expect(row).toHaveAttribute('aria-expanded', 'false');
     const plate = container.querySelector('.empty') as HTMLElement;
-    expect(plate).toHaveTextContent('Список пуст');
+    expect(plate).toHaveTextContent('В списке пока нет добычи');
     expect(within(plate).getByRole('link', { name: 'Открыть таблицы' })).toHaveAttribute(
       'href',
       '/tables'

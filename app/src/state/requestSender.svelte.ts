@@ -183,7 +183,7 @@ export class RequestSender {
         this.#hooks.reread();
         return;
       case 'gone':
-        /* The page itself turns into «Список больше не доступен». */
+        /* The page itself turns into «Плут унёс этот список». */
         this.#hooks.reread();
         return;
       case 'refused':

@@ -1426,7 +1426,7 @@ describe('/s/: a shared list', () => {
     serve({ list: json(null) });
     const gone = await get('/s/' + TOKEN);
     assert.equal(gone.res.status, 404);
-    assert.equal(meta(gone.body, 'og:title'), 'Список больше не доступен');
+    assert.equal(meta(gone.body, 'og:title'), 'Плут унёс этот список');
     assert.equal(meta(gone.body, 'og:description'), 'Владелец удалил эту ссылку или список.');
     assertRedirect(gone.body, SITE + '#/s/' + TOKEN);
     calls = [];
@@ -1435,7 +1435,7 @@ describe('/s/: a shared list', () => {
     assert.equal(otherCalls().length, 0);
     assertRedirect(short.body, SITE + '#/s/abc');
     const empty = await get('/en/s/');
-    assert.equal(meta(empty.body, 'og:title'), 'This list is no longer available');
+    assert.equal(meta(empty.body, 'og:title'), 'A Rogue took this list');
     assertRedirect(empty.body, SITE + 'en/');
   });
 

@@ -110,7 +110,7 @@ describe('RequestSender.send', () => {
     ],
     [
       { ok: false, error: 'network' },
-      'Не получилось отправить. Проверьте соединение и попробуйте ещё раз.'
+      'Провал с Надеждой: не отправлено. Проверьте соединение и попробуйте ещё раз.'
     ],
     [{ ok: false, error: 'refused' }, 'Сервер не принял запрос.']
   ] as [RequestSent, string][])(
@@ -365,7 +365,7 @@ describe('the sent line and the decision', () => {
     s.decided({ id: 'id-1', status: 'applied', partial: true });
     s.decided({ id: 'id-2', status: 'applied', partial: false });
     expect(said.map((x) => x[0])).toEqual([
-      'Владелец принял ваш запрос частично: взял не всё.',
+      'Успех со Страхом: владелец принял запрос лишь частично.',
       'Владелец принял ваш запрос.'
     ]);
     expect(lineOf(s, ONE)).toBe('Владелец принял запрос.');
@@ -376,7 +376,7 @@ describe('the sent line and the decision', () => {
     const { s } = sender();
     await s.send('tok', TWO);
     s.decided({ id: 'id-1', status: 'applied', partial: true });
-    expect(lineOf(s)).toBe('Владелец принял запрос частично.');
+    expect(lineOf(s)).toBe('Успех со Страхом: владелец принял запрос лишь частично.');
   });
 
   it('toasts a decision after the ticks changed, and draws no line', async () => {
@@ -459,7 +459,7 @@ describe('the add offer of an accepted request', () => {
       0
     ]);
     expect(await plain({ id: 'id-1', status: 'applied', partial: true }, true)).toEqual([
-      ['Владелец принял ваш запрос частично: взял не всё.'],
+      ['Успех со Страхом: владелец принял запрос лишь частично.'],
       0
     ]);
     expect(await plain(FULL, false)).toEqual([['Владелец принял ваш запрос.'], 0]);

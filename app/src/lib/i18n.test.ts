@@ -649,7 +649,6 @@ describe('the preview card quotes the app', () => {
   const WORDS = [
     'srcHomebrew',
     'hbTag',
-    'notFound',
     'notFoundSub',
     'andMore',
     'itemsN',

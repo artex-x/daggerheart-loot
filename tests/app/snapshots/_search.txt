@@ -1,6 +1,6 @@
 # #/search
 # route: #/search
-# why: the page as opened: the head with the lead and «Ещё», the box focused, «Все» pressed and three kinds unpressed, the start plate «Что ищем?» with three examples
+# why: the page as opened: the head with the lead and «Ещё», the box focused, «Все» pressed and three kinds unpressed, the start plate «Какую добычу ищете?» with three examples
 
 ## ru :: tree
 RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
@@ -30,7 +30,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
     button "Предметы" [pressed=false]
     button "Расходники" [pressed=false]
     ... button x2 of 6 same-shape siblings elided
-    StaticText "Что ищем?"
+    StaticText "Какую добычу ищете?"
     StaticText "Ищет по названиям и описаниям, по-русски и по-английски сразу."
     button "меч" [pressed=false]
     button "зелье лечения" [pressed=false]
@@ -101,7 +101,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
     button "Items" [pressed=false]
     button "Consumables" [pressed=false]
     ... button x2 of 6 same-shape siblings elided
-    StaticText "What are you looking for?"
+    StaticText "What loot are you after?"
     StaticText "Searches names and text in Russian and English at once."
     button "sword" [pressed=false]
     button "healing potion" [pressed=false]

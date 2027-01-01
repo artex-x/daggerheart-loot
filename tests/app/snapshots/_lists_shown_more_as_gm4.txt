@@ -32,119 +32,119 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
     link "Сессия 22, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008030]
       StaticText "Сессия 22"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     button "Ещё: Сессия 22" [expanded=false haspopup=menu]
     link "Сессия 21, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008029]
       StaticText "Сессия 21"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     ... button x27 of 31 same-shape siblings elided
     link "Сессия 20, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008028]
       StaticText "Сессия 20"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 19, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008027]
       StaticText "Сессия 19"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 18, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008026]
       StaticText "Сессия 18"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 17, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008025]
       StaticText "Сессия 17"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 16, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008024]
       StaticText "Сессия 16"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 15, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008023]
       StaticText "Сессия 15"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 14, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008022]
       StaticText "Сессия 14"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 13, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008021]
       StaticText "Сессия 13"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 12, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008020]
       StaticText "Сессия 12"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 11, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008019]
       StaticText "Сессия 11"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 10, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008018]
       StaticText "Сессия 10"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 9, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008017]
       StaticText "Сессия 9"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 8, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008016]
       StaticText "Сессия 8"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 7, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008015]
       StaticText "Сессия 7"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 6, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008014]
       StaticText "Сессия 6"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 5, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008013]
       StaticText "Сессия 5"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Ёлочная ярмарка, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008012]
       StaticText "Ёлочная ярмарка"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сундук мага, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008011]
       StaticText "Сундук мага"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 4, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008010]
       StaticText "Сессия 4"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Сессия 3, 1 позиция, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008009]
       StaticText "Сессия 3"
       StaticText "1 позиция · изменён только что"
     link "Кузнец, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008008]
       StaticText "Кузнец"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Трофеи, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008007]
       StaticText "Трофеи"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Логово, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008006 focused=true]
       StaticText "Логово"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Порт Ветров, 1 позиция, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008005]
       StaticText "Порт Ветров"
       StaticText "1 позиция · изменён только что"
     link "Рынок, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008004]
       StaticText "Рынок"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Храм Солнца, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008003]
       StaticText "Храм Солнца"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Лавка в порту, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008002]
       StaticText "Лавка в порту"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     button "Ещё: Лавка в порту" [expanded=false haspopup=menu]
     link "Клад дракона, 1 позиция, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008001]
       StaticText "Клад дракона"
@@ -272,119 +272,119 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm4]
     link "Сессия 22, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008030]
       StaticText "Сессия 22"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     button "More: Сессия 22" [expanded=false haspopup=menu]
     link "Сессия 21, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008029]
       StaticText "Сессия 21"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     ... button x27 of 31 same-shape siblings elided
     link "Сессия 20, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008028]
       StaticText "Сессия 20"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 19, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008027]
       StaticText "Сессия 19"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 18, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008026]
       StaticText "Сессия 18"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 17, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008025]
       StaticText "Сессия 17"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 16, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008024]
       StaticText "Сессия 16"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 15, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008023]
       StaticText "Сессия 15"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 14, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008022]
       StaticText "Сессия 14"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 13, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008021]
       StaticText "Сессия 13"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 12, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008020]
       StaticText "Сессия 12"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 11, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008019]
       StaticText "Сессия 11"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 10, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008018]
       StaticText "Сессия 10"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 9, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008017]
       StaticText "Сессия 9"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 8, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008016]
       StaticText "Сессия 8"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 7, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008015]
       StaticText "Сессия 7"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 6, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008014]
       StaticText "Сессия 6"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 5, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008013]
       StaticText "Сессия 5"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Ёлочная ярмарка, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008012]
       StaticText "Ёлочная ярмарка"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сундук мага, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008011]
       StaticText "Сундук мага"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 4, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008010]
       StaticText "Сессия 4"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Сессия 3, 1 item, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008009]
       StaticText "Сессия 3"
       StaticText "1 item · edited just now"
     link "Кузнец, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008008]
       StaticText "Кузнец"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Трофеи, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008007]
       StaticText "Трофеи"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Логово, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008006 focused=true]
       StaticText "Логово"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Порт Ветров, 1 item, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008005]
       StaticText "Порт Ветров"
       StaticText "1 item · edited just now"
     link "Рынок, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008004]
       StaticText "Рынок"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Храм Солнца, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008003]
       StaticText "Храм Солнца"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Лавка в порту, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008002]
       StaticText "Лавка в порту"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     button "More: Лавка в порту" [expanded=false haspopup=menu]
     link "Клад дракона, 1 item, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008001]
       StaticText "Клад дракона"

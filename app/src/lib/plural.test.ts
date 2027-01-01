@@ -68,14 +68,14 @@ describe('plural', () => {
     const ru = dict('ru').droppedItems;
     const en = dict('en').droppedItems;
     expect([1, 2, 5, 21].map((n) => plural(n, ru, 'ru'))).toEqual([
-      'Пропущено позиций, которых больше нет в данных: 1',
-      'Пропущено позиций, которых больше нет в данных: 2',
-      'Пропущено позиций, которых больше нет в данных: 5',
-      'Пропущено позиций, которых больше нет в данных: 21'
+      'Успех со Страхом: пропущено позиций, которых больше нет в данных: 1',
+      'Успех со Страхом: пропущено позиций, которых больше нет в данных: 2',
+      'Успех со Страхом: пропущено позиций, которых больше нет в данных: 5',
+      'Успех со Страхом: пропущено позиций, которых больше нет в данных: 21'
     ]);
     expect([1, 2].map((n) => plural(n, en, 'en'))).toEqual([
-      'Skipped, no longer in the data: 1',
-      'Skipped, no longer in the data: 2'
+      'Success with Fear: skipped, no longer in the data: 1',
+      'Success with Fear: skipped, no longer in the data: 2'
     ]);
   });
 

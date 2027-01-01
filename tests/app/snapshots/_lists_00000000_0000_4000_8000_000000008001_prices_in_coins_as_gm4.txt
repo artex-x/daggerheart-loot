@@ -1,6 +1,6 @@
 # #/lists/00000000-0000-4000-8000-000000008001 ~ prices in coins as gm4
 # route: #/lists
-# why: «Монетами» pressed with its check: «Например: 750 зол.», the bar's and the roll's prices in coins
+# why: «Монетами» pressed with its check: «Например: 750 мон.», the bar's and the roll's prices in coins
 # as: gm4
 
 ## ru :: tree

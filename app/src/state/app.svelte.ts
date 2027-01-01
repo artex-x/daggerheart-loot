@@ -1560,9 +1560,12 @@ export class AppState {
           ? nameOf(drawn, lang)
           : ((lang === 'ru' ? sent?.ru || sent?.en : sent?.en || sent?.ru) ?? '');
       this.say(
-        (t, lang) =>
-          (relinked ? t.saveItemRelinked : t.saveItemSaved).replace('%s', nameIn(lang)) +
-          (artFailed ? ' ' + t.copyArtFailed : ''),
+        (t, lang) => {
+          const saved = (relinked ? t.saveItemRelinked : t.saveItemSaved).replace('%s', () =>
+            nameIn(lang)
+          );
+          return artFailed ? t.copyArtFailed.replace('%s', () => saved) : saved;
+        },
         { action: { label: (t) => t.edit, href: homebrewItemHash(key) } }
       );
     } finally {

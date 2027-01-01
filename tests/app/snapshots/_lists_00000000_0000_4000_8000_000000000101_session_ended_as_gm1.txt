@@ -1,6 +1,6 @@
 # #/lists/00000000-0000-4000-8000-000000000101 ~ session ended as gm1
 # route: #/lists/00000000-0000-4000-8000-000000000101
-# why: a rename with no network, then a sign-out in another tab: the address kept, «Списки» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same
+# why: a rename with no network, then a sign-out in another tab: the address kept, «Списки» and the sign-in plate led by «Вы вышли из аккаунта - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same
 # as: gm1
 
 ## ru :: tree
@@ -21,7 +21,7 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
       link "Хоумбрю" [url=/homebrew]
   main ""
     heading "Списки" [level=1]
-    StaticText "Сессия закончилась - войдите, чтобы сохранить изменения."
+    StaticText "Вы вышли из аккаунта - войдите, чтобы сохранить изменения."
     button "Войти"
   contentinfo ""
     navigation "Страницы сайта"
@@ -32,7 +32,7 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
   alert ""
-    StaticText "Сессия закончилась - войдите, чтобы сохранить изменения."
+    StaticText "Вы вышли из аккаунта - войдите, чтобы сохранить изменения."
 
 ## ru :: controls
 API
@@ -70,7 +70,7 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-40
       link "Homebrew" [url=/en/homebrew]
   main ""
     heading "Lists" [level=1]
-    StaticText "Your session ended - sign in to save your changes."
+    StaticText "You were signed out - sign in to save your changes."
     button "Sign in"
   contentinfo ""
     navigation "Site pages"
@@ -81,7 +81,7 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists/00000000-0000-40
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
   alert ""
-    StaticText "Your session ended - sign in to save your changes."
+    StaticText "You were signed out - sign in to save your changes."
 
 ## en :: controls
 AI assistants

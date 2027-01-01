@@ -162,7 +162,7 @@
           setDice(rollDuality(app.env.random));
         }}
       >
-        <Die faces={12} />{t.rollDuality}
+        <Die faces={12} />{app.band === 'narrow' ? t.rollDualityShort : t.rollDuality}
       </Button>
     </div>
   {/snippet}

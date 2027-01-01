@@ -919,7 +919,7 @@ describe('taking a record somewhere else', () => {
     expect(clip.last.image).toBeUndefined();
     expect(clip.last.rich?.plain).toContain('Спальный мешок');
     expect(
-      screen.getByText('Не получилось скопировать картинку - скопирован текст')
+      screen.getByText('Успех со Страхом: картинка не прочиталась, скопирован текст')
     ).toBeInTheDocument();
   });
 
@@ -930,7 +930,11 @@ describe('taking a record somewhere else', () => {
     await pressMore('Скопировать изображение');
     expect(image.downloaded).toHaveLength(1);
     expect(image.downloaded[0]?.filename).toBe('Спальный мешок.png');
-    expect(screen.getByText('Картинка сохранена')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Успех со Страхом: браузер не дал скопировать картинку, она сохранена файлом'
+      )
+    ).toBeInTheDocument();
   });
 
   it('says the picture could not be saved either, distinct from the generic failure', async () => {

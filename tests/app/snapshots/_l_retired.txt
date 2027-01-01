@@ -1,6 +1,6 @@
 # #/l/ ~ retired
 # route: #/l/0JvQsNCy0LrQsAozLnZvY3h-Y2kxKjIsY2MyMSo1KjUwLHEzMzcqMSoxMg
-# why: an old list link draws the page of an address with no page: «Страницы по этому адресу нет», the address in code, «На главную» and «Открыть таблицы»; the address kept, nothing decoded
+# why: an old list link draws the page of an address with no page: «Следопыт потерял след», the address in code, «На главную» and «Открыть таблицы»; the address kept, nothing decoded
 
 ## ru :: tree
 RootWebArea "Генератор лута Daggerheart" [url=/l/0JvQsNCy0LrQsAozLnZvY3h-Y2kxKjIsY2MyMSo1KjUwLHEzMzcqMSoxMg]
@@ -19,14 +19,14 @@ RootWebArea "Генератор лута Daggerheart" [url=/l/0JvQsNCy0LrQsAozLn
       link "Списки" [url=/lists]
       link "Хоумбрю" [url=/homebrew]
   main ""
-    heading "Страницы по этому адресу нет" [level=1]
+    heading "Следопыт потерял след" [level=1]
     StaticText "Адрес "
     StaticText "/l/0JvQsNCy0LrQsAozLnZvY3h-Y2kxKjIsY2MyMSo1KjUwLHEzMzcqMSoxMg"
     StaticText " не открывается. Ссылка могла устареть или быть набрана с ошибко..." [namelen=66 namehash=51d45602]
     link "На главную" [url=/roll/std]
     link "Открыть таблицы" [url=/tables]
     status ""
-      StaticText "Страницы по этому адресу нет"
+      StaticText "Следопыт потерял след. Адрес /l/0JvQsNCy0LrQsAozLnZvY3h-Y2kxKjIs..." [namelen=156 namehash=1bea4ae5]
   contentinfo ""
     navigation "Страницы сайта"
       link "Установить как приложение" [url=/pages/install.html]
@@ -74,14 +74,14 @@ RootWebArea "Daggerheart Loot Generator" [url=/en/l/0JvQsNCy0LrQsAozLnZvY3h-Y2kx
       link "Lists" [url=/en/lists]
       link "Homebrew" [url=/en/homebrew]
   main ""
-    heading "No page at this address" [level=1]
+    heading "The Ranger lost the trail" [level=1]
     StaticText "The address "
     StaticText "/en/l/0JvQsNCy0LrQsAozLnZvY3h-Y2kxKjIsY2MyMSo1KjUwLHEzMzcqMSoxMg"
     StaticText " does not open. The link may be old or mistyped."
     link "Home" [url=/en/roll/std]
     link "Open the tables" [url=/en/tables]
     status ""
-      StaticText "No page at this address"
+      StaticText "The Ranger lost the trail. The address /en/l/0JvQsNCy0LrQsAozLnZ..." [namelen=151 namehash=47954f7e]
   contentinfo ""
     navigation "Site pages"
       link "Install as an app" [url=/pages/en/install.html]

@@ -11,9 +11,11 @@
     /** Says the title once through a status region after the page arrives; for a page
      *  with no region of its own (docs/specs/FEATURES.md, rule 19). */
     said?: boolean | undefined;
+    /** What the status region says, for a title that names no cause. */
+    heard?: string | undefined;
   }
 
-  const { title, children, actions, said = false }: Props = $props();
+  const { title, children, actions, said = false, heard }: Props = $props();
 
   /* A region inserted with its text is not announced, so the text follows the mount. */
   let arrived = $state(false);
@@ -34,7 +36,7 @@
   <p class="errtext">{@render children()}</p>
   <div class="erracts">{@render actions()}</div>
 </div>
-{#if said}<StatusRegion text={arrived ? title : ''} />{/if}
+{#if said}<StatusRegion text={arrived ? (heard ?? title) : ''} />{/if}
 
 <style>
   .errtitle {

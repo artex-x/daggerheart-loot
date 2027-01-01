@@ -31,10 +31,14 @@ describe('a page that throws mid-render', () => {
     });
 
     render(App, { env: fakeEnv({ router: memoryRouter('#/tables/eq_weapon') }) });
-    expect(screen.getByText('Что-то пошло не так на этой странице.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Провал со Страхом: на этой странице что-то пошло не так.')
+    ).toBeInTheDocument();
     expect(screen.getByText('boom')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Обновить страницу' }));
-    expect(screen.queryByText('Что-то пошло не так на этой странице.')).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('Провал со Страхом: на этой странице что-то пошло не так.')
+    ).not.toBeInTheDocument();
   });
 });

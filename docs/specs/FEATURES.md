@@ -87,6 +87,9 @@ starts with one random record, and a return shows the same draw and choices.
   die is an action, not a choice. Each draws the count and the rarities it covers: three over
   two up to 760 px, five in one row from 761 to 999 px, two columns in the pane from 1000 px.
   The other modes have one gold roll button.
+  On the alternate tables it reads «Бросить Кости Дуальности» / "Roll the Duality Dice"
+  from 761 px, and «Бросить кости» / "Roll the dice" up to 760 px, where it shares one row
+  with the rarity picker.
 - A choice among parts is a native select with the name over the value: Vault of
   Ages, Community items, Many Worlds Tavern and Formidable Flasks at every width, the rarity on the
   alternate tables up to 999 px. From 1000 px the rarity is a row of neutral chips
@@ -504,7 +507,7 @@ are `app/src/lib/catalogRoll.ts`).
   page's meta line and the share card's subtitle write «№ 1» / "No. 1", one term for the
   number on every page.
 - **The start state** of `#/search` (no query): the plate with the item glyph,
-  «Что ищем?» / "What are you looking for?", one sentence (search reads names
+  «Какую добычу ищете?» / "What loot are you after?", one sentence (search reads names
   and descriptions in both languages at once) and three example queries as
   chips («зелье», «меч», «зелье лечения»; "potion", "sword", "healing
   potion"), each of which finds a record; the plate is at most as wide as the box. A press fills the box and the box
@@ -800,7 +803,7 @@ are `app/src/lib/catalogRoll.ts`).
 - A card names its list (a name of 120 characters wraps inside the card) and,
   under the name, a meta line: the count of the entries the data still knows in
   words and the edit time, «9 позиций · изменён 3 дня назад», then up to six
-  thumbs or «Список пуст». No gold badge: that look is a roll number's. Pending
+  thumbs or «В списке пока нет добычи». No gold badge: that look is a roll number's. Pending
   purchase requests and unread notices draw the neutral chip «Новое в списке (N)»
   / "New in this list (N)" inside the link (no gold: DESIGN.md, "The Seal Rule").
   The link's name is the name, the count, the edit time and the chip. The card's
@@ -901,7 +904,8 @@ are `app/src/lib/catalogRoll.ts`).
   files are named under the preview (the first five, then «и ещё N»), and its
   lists import. «Импортировать (N)» and «Отмена» are disabled while the import
   runs; success folds the field, draws the new lists first and toasts
-  «Импортировано списков: N»; a limit toasts the limit text, a statement timeout
+  «Импортировано списков: N», opened by «Критический успех!» when the preview skipped no
+  entry; a limit toasts the limit text, a statement timeout
   «Файл слишком большой для одного импорта: разделите его на несколько.», a
   refusal by the server «Сервер не принял файл: данные в аккаунте изменились.
   Нажмите «Импортировать» ещё раз.» (an own item a link names was deleted
@@ -918,7 +922,7 @@ are `app/src/lib/catalogRoll.ts`).
   price is the price of one unit: after a count over 1 the copied line reads
   "×2 - 7 мешков 5 горстей за штуку" / "×2 - 7 bags 5 handfuls each", in the
   selection copy and in "Скопировать текст" alike.
-- Prices display as book units (default) or coins; the mode is per list and
+- Prices display as book units (default) or coins («750 мон.»; "1 coin", "2 coins"); the mode is per list and
   rides in the link.
 - An entry's price field is named «Цена: <name>» / "Price: <name>" and has no «?»: up to
   999 px the word stands over the field, from 1000 px over its column. From 1000 px, while a
@@ -946,7 +950,7 @@ are `app/src/lib/catalogRoll.ts`).
   tick. The suggested price is the middle of a band: the SRD 2.0's Average Costs
   range of the tier (p. 91) for equipment of tier 1-4, a guess from community sheets by rarity for
   loot, and the sheet's note says so. A guess row shows the name, the band and the price,
-  and the band follows the list's money mode: "100-200 зол." / "100-200 gp" in coins,
+  and the band follows the list's money mode: "100-200 мон." / "100-200 coins" in coins,
   "1-2 мешка" / "1-2 bags" as book units. A book-unit range has one unit, written once:
   the largest that divides both ends, or the handful with both ends rounded when none
   does (15-25 reads "2-3 handfuls"). The price keeps its own reading, so the two can
@@ -1162,7 +1166,7 @@ address kept, and no add-to-list control is drawn.
   start (a sign-out in another tab, a lapsed session) holds this tab's
   unsent edits for the same user
   (`docs/decisions/2026-12-16-a-session-end-holds-the-unsent-edits-for-the-same-user.md`):
-  one error toast «Сессия закончилась - войдите, чтобы сохранить
+  one error toast «Вы вышли из аккаунта - войдите, чтобы сохранить
   изменения.», the account list page stays with the sign-in plate and
   that line as its lead, and a close asks first while writes are held. The
   same user's sign-in sends them after the account's first read: in
@@ -1246,7 +1250,7 @@ address kept, and no add-to-list control is drawn.
   list would refuse; with no limit known the press writes as before. A press
   sent again after a lost answer makes no second item. Escape and «Отмена»
   close the panel, drop the typed text and focus the row. An empty account list draws, under its
-  sub («0 позиций из 100»), the plate «Список пуст» with the gold «Открыть таблицы», «Поиск» and
+  sub («0 позиций из 100»), the plate «В списке пока нет добычи» with the gold «Открыть таблицы», «Поиск» and
   «Бросок», then the row; no instruction sentence (DESIGN.md, "The Clarity Rule").
 - **Share links**: «Поделиться» reads pressed and expanded and opens a panel
   under the actions with two rows, «Ссылка для игроков» and «Ссылка для
@@ -1337,7 +1341,7 @@ address kept, and no add-to-list control is drawn.
   the total, its «Скопировать текст» carries each taken count and unit price and
   ends with the total line, and its «Печать» stores each taken count. An
   entry the data no longer knows is dropped and counted in one toast
-  («Пропущено позиций, которых больше нет в данных: 2»); a list whose every
+  («Успех со Страхом: пропущено позиций, которых больше нет в данных: 2»); a list whose every
   entry has left the data opens with no rows and the same toast. A ticked entry the list no longer holds
   leaves the selection when the page draws the list again. While the share's Realtime topic is
   joined it draws an owner's edit within about a second; it also reads the
@@ -1361,13 +1365,14 @@ address kept, and no add-to-list control is drawn.
   under it, and after the sign-in the copy is made by itself; a refusal
   toasts the limit text or «Не получилось сохранить список себе. Проверьте
   соединение и попробуйте ещё раз.». A stopped, deleted, unknown or empty token, and every token in a
-  build with no sign-in, draws «Список больше не доступен» / «Владелец удалил
+  build with no sign-in, draws «Плут унёс этот список» / «Владелец удалил
   эту ссылку или список.» and «На главную», the address kept, never the home
   page; a read that failed draws «Список не загрузился» / «Проверьте
   соединение и нажмите «Повторить».» and «Повторить». While the first read
   runs the page draws «Загружаем...» with no heading (the heading is the
   list's name). When a drawn link stops (a revoke, a deleted list), the page
-  draws the gone page and the status says «Список больше не доступен» once; a
+  draws the gone page and the status says «Плут унёс этот список. Владелец удалил эту
+  ссылку или список.» once; a
   first read that finds nothing, also right after another token, says
   nothing. A re-read names the revision the page shows, and a list still at
   that revision answers with nothing to download or draw. A re-read also
@@ -1567,7 +1572,7 @@ address kept, and no add-to-list control is drawn.
   запросов без ответа. Попробуйте позже.» (the pending cap, with its number),
   «Список изменился. Проверьте выбор и отправьте снова.» (an entry the list no
   longer holds, or, through a players' link, one marked «Только для мастера»;
-  the page reads the list again), «Не получилось отправить.
+  the page reads the list again), «Провал с Надеждой: не отправлено.
   Проверьте соединение и попробуйте ещё раз.» (no answer in 20 s; a second press sends the same
   request again, which the server stores once), the line limit as «В
   запросе может быть не больше 100 позиций, а отмечено 101. Снимите лишние
@@ -1575,7 +1580,7 @@ address kept, and no add-to-list control is drawn.
   sent; the reader cannot read the owner's limit, so no line warns before
   the send, and no text asks the reader to write to the address), and
   «Сервер не принял запрос.»; a stopped or deleted link draws
-  «Список больше не доступен». While «Запрос отправлен» holds, a plain muted
+  «Плут унёс этот список». While «Запрос отправлен» holds, a plain muted
   line under the actions says what was sent and what comes next: «Отправлено:
   2 позиции · 7 шт. Владелец подтвердит, и предметы уйдут из списка.» /
   "Sent: 2 items · 7 pcs. The owner confirms, then the items leave the
@@ -1583,16 +1588,16 @@ address kept, and no add-to-list control is drawn.
   region, not a warning; not while flow b's question or the print prompt
   holds the row). When the owner accepts or declines a request this page
   load sent, while the page stays open, a plain toast says it: «Владелец
-  принял ваш запрос.», «Владелец принял ваш запрос частично: взял не всё.»
+  принял ваш запрос.», «Успех со Страхом: владелец принял запрос лишь частично.»
   or «Владелец отклонил ваш запрос.» / "The owner accepted your request.",
-  "The owner accepted part of your request.", "The owner declined your
+  "Success with Fear: the owner accepted only part of your request.", "The owner declined your
   request.". A full accept of a request sent by hand (not one flow b sent, and not
   one whose exact lines the reader added to a list on this page load) signed in, with
   the account's lists read and no add sheet open, instead toasts «Владелец принял ваш
   запрос.» with «В список» / "Add to list" (7000 ms, held as any toast); a partial
   accept, a decline and every other case keep the plain toast (see "Purchase requests:
   the add sheet"). If that request is the one «Запрос отправлен» holds, the
-  line becomes «Владелец принял запрос.», «Владелец принял запрос частично.»
+  line becomes «Владелец принял запрос.», «Успех со Страхом: владелец принял запрос лишь частично.»
   or «Владелец отклонил запрос.», and the button stays disabled until the
   ticks or counts change. The words are the owner's own: «принять» /
   «отклонить», "accept" / "decline", with «Владелец» / "The owner" as the
@@ -1629,7 +1634,7 @@ address kept, and no add-to-list control is drawn.
   The rows box scrolls inside `min(30dvh, 340px)` and the body scrolls the summary
   into view after a choice, so the summary and its warning stay above the foot.
   A key the list already holds keeps its entry as it is (its count, price and
-  notes): the table row says «Уже в списке: 2 шт. по 30 зол., ваша заметка
+  notes): the table row says «Уже в списке: 2 шт. по 30 мон., ваша заметка
   останется» (the price in the money mode of the chosen list) and «Добавить» adds the
   rest; when every line is held the summary reads «Все позиции уже есть в «%s»:
   выберите другой список.» and «Добавить» is off. A second accepted request for the same items finds every line
@@ -1685,7 +1690,7 @@ address kept, and no add-to-list control is drawn.
   «Станет», «Цена» (the stock now, the count taken, the stock after, the sum of the count
   taken at the price when it was sent, «без цены», or «-» when nothing is taken; a short line adds «Просили 9, в списке 5: возьмут
   5» under the name in the danger color; «нет в списке» for an item the list no longer
-  holds) and the total of what is taken, «Итого: 180 зол. · 1 позиция без цены». Up to 600 px each line is
+  holds) and the total of what is taken, «Итого: 180 мон. · 1 позиция без цены». Up to 600 px each line is
   its own block: the name, then the four values, each under its own caption, a price
   whole. The panel is a plain plate with no gold; only the first request's «Принять» (or
   «Принять доступное») is the primary, the later ones plain (DESIGN.md, "The Seal Rule").
@@ -1709,8 +1714,8 @@ address kept, and no add-to-list control is drawn.
   takes the counts in one transaction, deletes an entry taken to zero, reads
   the lists again (once the write buffer drains, when an edit waits) and
   toasts «Запрос принят». A request above the stock
-  changes nothing and draws «Не хватает: ... - просят 9, есть 5. Ничего не
-  списано.» with «Принять доступное», which takes what is there («Запрос
+  changes nothing and draws «Провал с Надеждой: не хватает: ... - просят 9, есть 5.
+  Ничего не списано.» with «Принять доступное», which takes what is there («Запрос
   принят: списано N шт.»), or only «Отклонить» when nothing is there.
   «Отклонить» changes no entry («Запрос отклонён»). A folded «Решённые в этот
   раз (N)» lists this page load's decisions, each with the items it asked
@@ -2024,8 +2029,8 @@ address kept, and no add-to-list control is drawn.
   removes it. The picture is written before the rows are relinked, so a tab
   closed in the middle leaves the rows on the author's item, and the next
   press makes another copy and relinks them to it. A failed picture write
-  appends «Картинку скопировать не получилось - копия сохранена без неё.» to
-  the toast, and the copy and the relink still land.
+  opens the toast with «Успех со Страхом: картинка не скопировалась.», the saved
+  sentence after it, and the copy and the relink still land.
 - A tag and a table path are two different things, and a record draws each in
   its own place. The line under a record page's heading is the record's
   complete table path - the group, its sub-table, and, for the two tables
@@ -2751,7 +2756,7 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   removal as edits. The save uploads the 640 px file, then the 160 px file
   («Загружаем картинку...» in the bar, over the buttons), then writes the row; a
   text-only edit sends no picture, so a picture another tab set stays. A
-  lost upload says «Не получилось загрузить картинку. Проверьте соединение и
+  lost upload says «Провал с Надеждой: картинка не загрузилась. Проверьте соединение и
   попробуйте ещё раз. Правки остались в форме.» and
   keeps the form, and the next press sends the same names; the picture
   limit, the item limit plus 5 (105 at the defaults), says «Не сохранено.
@@ -2780,9 +2785,9 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   a picture chosen then stays unsaved, and the form stays dirty. A create toasts «Предмет «%s» создан», an
   edit «Сохранено: «%s»». The limit
   draws «Не сохранено. Достигнут предел своих предметов: N. ...» in that
-  line, a lost network «Не получилось сохранить. Проверьте соединение и
+  line, a lost network «Провал с Надеждой: не сохранено. Проверьте соединение и
   попробуйте ещё раз. Правки остались в форме.» (rule 2); both keep the form. An
-  item changed on another device draws «Этот предмет изменили на другом
+  item changed on another device draws «Провал со Страхом: этот предмет изменили на другом
   устройстве, пока форма была открыта. Ваши правки не сохранены.» with
   «Сохранить мою версию» (danger; reads the account again, then writes over it;
   a language the author did not change keeps the other device's write) and the
@@ -2817,7 +2822,7 @@ A signed-in GM makes items that are not in the books, on the page «Хоумбр
   gets the browser's own prompt. After a save or a delete nothing asks.
   While a delete reads the lists again, the form stays as it was. A session
   end that this tab did not start keeps the draft: signed out, the page
-  draws the sign-in plate with «Сессия закончилась - войдите, чтобы
+  draws the sign-in plate with «Вы вышли из аккаунта - войдите, чтобы
   сохранить изменения.» as its lead. A sign-in of the same user in another
   tab shows the form again with the draft; the plate's «Войти» opens the
   account page with no guard question and carries the draft, which comes
@@ -3646,14 +3651,16 @@ allow or refuse its access to the account.
 - **The error page** (`ErrorPage`, DESIGN.md "Error page"): every page-level
   failure draws its cause as the `h1`, one sentence and its actions with the
   primary first, no icon and no plate; a status region says the title once
-  after the page arrives. The pages: the not-found page of an address this
+  after the page arrives. Three titles are jokes (`nowhereTitle`, `notFound`,
+  `shareGone`): the sentence under them holds the cause, and the status region says
+  both. The pages: the not-found page of an address this
   build reads but draws nothing for (an old list link, `#/account`, `#/lists`,
   `#/lists/<id>`, `#/p/<id>`, `#/homebrew` and `#/tables/homebrew` with no sign-in;
-  «Страницы по этому адресу нет» / "No page at this address", the address in
+  «Следопыт потерял след» / "The Ranger lost the trail", the address in
   code cut at 80 characters, «На главную» and «Открыть таблицы»); the retired
-  print link; a failed `#/p/` read; the editor's missing item («Предмет не
-  найден», «К моим предметам»); a page that threw («Что-то пошло не так на этой
-  странице.», the message, «Обновить страницу»); and the record pages of
+  print link; a failed `#/p/` read; the editor's missing item («Плут успел
+  раньше», «К моим предметам»); a page that threw («Провал со Страхом: на этой
+  странице что-то пошло не так.», the message, «Обновить страницу»); and the record pages of
   "Records": the not-found page and a failed read (an item lost while its
   page is open is said once, by that page's own region).
 - A removal the app can write back (an entry, its notes, a reprice) toasts with
@@ -3891,14 +3898,17 @@ Each rule keeps its number: a review cites it by number.
   page's «Не получилось. Проверьте соединение и попробуйте ещё раз.» / "That
   did not work. ..." (`accountFailed`) has no verb: one line serves the
   sign-out, the disconnect, the deletion and the file downloads ("Account"). Departure: the
-  session-end line «Сессия закончилась - войдите, чтобы сохранить
-  изменения.» / "Your session ended - sign in to save your changes."
+  session-end line «Вы вышли из аккаунта - войдите, чтобы сохранить
+  изменения.» / "You were signed out - sign in to save your changes."
   (`sessionEnded`) names the cause and the sign-in, not the connection: a
   new connection does not save the held edits ("Account and browser
   lists"). Departure: the stale line «Вышла новая версия - обновите
   страницу.» / "A new version is out - reload the page." (`newVersion`) with
   «Обновить страницу» names the cause and the reload, not the connection: a
-  second chunk failure while online is most likely a deploy ("Chrome").
+  second chunk failure while online is most likely a deploy ("Chrome"). Departure: the lines of a failed save, create, send or
+  picture upload open with «Провал с Надеждой» / "Failure with Hope" and say what was not
+  done (`hbSaveNetwork`, `quickFailed`, `requestNetwork`, `hbArtUploadFailed`;
+  `docs/specs/I18N.md`, "Daggerheart voice").
 - **3. Delete confirms**: a delete that cannot be undone ends its confirm
   with «Отменить удаление нельзя.» / "This cannot be undone.", after its
   consequence sentence («Его 3 предмета останутся без источника.»). Departure:
@@ -3931,7 +3941,9 @@ Each rule keeps its number: a review cites it by number.
   reader pressed. Departures for «Только для мастера» entries (owner,
   2026-10-06): the row's eye has no toast, as an entry field (the note
   button, the quantity); the bar's bulk toasts say «Скрыто от игроков: N» /
-  «Показано игрокам: N», the bar's verbs, not «<Причастие> предметов: N».
+  «Показано игрокам: N», the bar's verbs, not «<Причастие> предметов: N». Departure: a
+  lists import that skipped nothing opens its toast with «Критический успех!» /
+  "Critical success!" (`docs/specs/I18N.md`, "Daggerheart voice").
 - **6. Load states**: one `LoadState`: «Загружаем...» / "Loading..."
   (`role="status"`); a failure line (`role="alert"`) with «Повторить» /
   "Retry": primary where the failure replaces the page and its title says so
@@ -3944,8 +3956,9 @@ Each rule keeps its number: a review cites it by number.
   "A tab older than the deploy"): small under a fixed heading, primary at a list's address.
 - **7. Headings**: a page with a fixed heading draws it in every state,
   loading and failed included. Departure: an error page (`ErrorPage`, "Chrome")
-  draws its cause as the `h1` («Страницы по этому адресу нет», «Набор не
-  загрузился», «Что-то пошло не так на этой странице.»), and the page's name
+  draws its cause as the `h1` («Набор не загрузился», «Провал со Страхом: на этой
+  странице что-то пошло не так.»; `nowhereTitle`, `notFound` and `shareGone` are jokes, the
+  sentence under them holds the cause and the status region says both), and the page's name
   stays in the tab title; a page draws exactly one `h1`.
 - **8. Create**: a button that opens a create form reads «Новый <noun>» /
   "New <noun>" with the plus icon («Новый предмет», «Новый источник»,

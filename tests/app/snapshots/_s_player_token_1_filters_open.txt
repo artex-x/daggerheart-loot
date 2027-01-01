@@ -29,15 +29,15 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
 
 ## ru :: controls
 1
-10Топор Тлеющих Углей800 зол.
-1Первоклассный Спальный Мешок×2 · 150 зол.
+10Топор Тлеющих Углей800 мон.
+1Первоклассный Спальный Мешок×2 · 150 мон.
 2
 2Палаш
 3Стеганый Доспех
-4Зелье Быстрого Шага×5 · 20 зол.
+4Зелье Быстрого Шага×5 · 20 мон.
 5Колода Сумерек
 6Скипетр
-7Гарпун Левиафана99999 зол.
+7Гарпун Левиафана99999 мон.
 8Колдующий Кинжал
 9Брошюра по Истории Искусства
 API
@@ -118,15 +118,15 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
 
 ## en :: controls
 1
-10Ember Axe800 gp
-1Premium Bedroll×2 · 150 gp
+10Ember Axe800 coins
+1Premium Bedroll×2 · 150 coins
 2
 2Broadsword
 3Gambeson Armor
-4Stride Potion×5 · 20 gp
+4Stride Potion×5 · 20 coins
 5Twilight Deck
 6Scepter
-7Leviathan Harpoon99999 gp
+7Leviathan Harpoon99999 coins
 8Casting Dagger
 9Art History Booklet
 AI assistants

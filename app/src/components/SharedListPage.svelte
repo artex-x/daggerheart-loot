@@ -645,7 +645,7 @@
          again. `data-live` marks a joined topic for the hosted E2E and draws
          nothing. -->
     <StatusRegion
-      text={revoked ? t.shareGone : view?.changes ? t.listUpdated : ''}
+      text={revoked ? `${t.shareGone}. ${t.shareGoneSub}` : view?.changes ? t.listUpdated : ''}
       key={revoked ? -1 : view?.changes}
       live={view?.live}
     />

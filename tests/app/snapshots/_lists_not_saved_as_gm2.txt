@@ -34,7 +34,7 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
     link "Тайник, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000005000]
       StaticText "Тайник"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     button "Ещё: Тайник" [expanded=false haspopup=menu]
     link "Список второго ГМа, 2 позиции, изменён позавчера, Новое в списке..." [url=/lists/00000000-0000-4000-8000-000000000201 namelen=68 namehash=8240dd25]
       StaticText "Список второго ГМа"
@@ -110,7 +110,7 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm2]
     link "Тайник, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000005000]
       StaticText "Тайник"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     button "More: Тайник" [expanded=false haspopup=menu]
     link "Список второго ГМа, 2 items, edited 2 days ago, New in this list..." [url=/en/lists/00000000-0000-4000-8000-000000000201 namelen=68 namehash=84b70fc4]
       StaticText "Список второго ГМа"

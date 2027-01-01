@@ -348,7 +348,7 @@ const STATES: {
     route: '#/s/unknown',
     cloud: () => fakeCloud(SEED),
     enter: async () => {
-      await screen.findByRole('heading', { level: 1, name: 'Список больше не доступен' });
+      await screen.findByRole('heading', { level: 1, name: 'Плут унёс этот список' });
     }
   },
   {

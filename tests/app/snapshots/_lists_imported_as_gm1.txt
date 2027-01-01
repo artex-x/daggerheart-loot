@@ -1,6 +1,6 @@
 # #/lists ~ imported as gm1
 # route: #/lists
-# why: example.json imported: the panel closed and its toggle focused, the new «Лавка кузнеца» first with «3 позиции · изменён только что», the toast «Импортировано списков: 1»
+# why: example.json imported: the panel closed and its toggle focused, the new «Лавка кузнеца» first with «3 позиции · изменён только что», the toast «Критический успех! Импортировано списков: 1»
 # as: gm1
 
 ## ru :: tree
@@ -34,7 +34,7 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
     link "Пустой список, 0 позиций, изменён 1 час назад" [url=/lists/00000000-0000-4000-8000-000000000102]
       StaticText "Пустой список"
       StaticText "0 позиций · изменён 1 час назад"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     button "Ещё: Пустой список" [expanded=false haspopup=menu]
     link "Лавка кузнеца, 10 позиций, изменён 3 дня назад" [url=/lists/00000000-0000-4000-8000-000000000101]
       StaticText "Лавка кузнеца"
@@ -53,7 +53,7 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
   status ""
-    StaticText "Импортировано списков: 1"
+    StaticText "Критический успех! Импортировано списков: 1"
 
 ## ru :: controls
 API
@@ -115,7 +115,7 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
     link "Пустой список, 0 items, edited 1 hour ago" [url=/en/lists/00000000-0000-4000-8000-000000000102]
       StaticText "Пустой список"
       StaticText "0 items · edited 1 hour ago"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     button "More: Пустой список" [expanded=false haspopup=menu]
     link "Лавка кузнеца, 10 items, edited 3 days ago" [url=/en/lists/00000000-0000-4000-8000-000000000101]
       StaticText "Лавка кузнеца"
@@ -134,7 +134,7 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
   status ""
-    StaticText "Lists imported: 1"
+    StaticText "Critical success! Lists imported: 1"
 
 ## en :: controls
 AI assistants

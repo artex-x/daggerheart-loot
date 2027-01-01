@@ -34,7 +34,7 @@ RootWebArea "Альтернативные таблицы - Генератор л
       option "Редкая" [selected=false]
       option "Очень редкая" [selected=false]
       option "Легендарная" [selected=false]
-    button "Бросить кости"
+    button "Бросить Кости Дуальности"
     heading "Строки 1 и 2" [level=2]
     button "Скопировать все варианты"
     button "Настроить" [expanded=false]
@@ -75,7 +75,7 @@ EN
 RU
 daggerheart.com
 Альтернативные таблицы
-Бросить кости
+Бросить Кости Дуальности
 Бросок
 В список: Зелье Быстрого Шага
 В список: Крюк-Кошка
@@ -148,7 +148,7 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
       option "Rare" [selected=false]
       option "Very rare" [selected=false]
       option "Legendary" [selected=false]
-    button "Roll the dice"
+    button "Roll the Duality Dice"
     heading "Rows 1 and 2" [level=2]
     button "Copy every option"
     button "Set up" [expanded=false]
@@ -212,7 +212,7 @@ Privacy
 RU
 Rarity
 Roll
-Roll the dice
+Roll the Duality Dice
 Search
 Set up
 Share: Ball Bearings

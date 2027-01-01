@@ -247,7 +247,7 @@ describe('the other states', () => {
 
   it('draws the not-found page in a build with no sign-in', async () => {
     open(null, CLAUDE);
-    expect((await heading()).textContent).toBe('Страницы по этому адресу нет');
+    expect((await heading()).textContent).toBe('Следопыт потерял след');
   });
 });
 

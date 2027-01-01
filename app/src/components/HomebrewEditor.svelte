@@ -1043,7 +1043,7 @@
   <PageTitle title={t.srcHomebrew} sub={headSub} />
   <LoadState {t} failed={false} text={t.hbLoadFailed} onretry={() => void store.load()} />
 {:else if missing}
-  <ErrorPage title={t.notFound} said>
+  <ErrorPage title={t.notFound} said heard={`${t.notFound}. ${t.notFoundSub}`}>
     {t.notFoundSub}
     {#snippet actions()}
       <Button variant="primary" href={app.href(HOMEBREW_HASH)} sameTab>{t.srcHomebrew}</Button>

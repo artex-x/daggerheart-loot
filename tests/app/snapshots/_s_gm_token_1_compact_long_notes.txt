@@ -29,7 +29,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     StaticText "×2"
     StaticText "×5"
     button "9 Брошюра по Истории Искусства ПРЕДМЕТ Dread GM Toolbox Это прек..." [expanded=false namelen=626 namehash=d3117f88]
-    button "10 Топор Тлеющих Углей ОСНОВНОЕ ОРУЖИЕ 800 зол. d10+2 маг · Впло..." [expanded=false namelen=109 namehash=08cc2c3b]
+    button "10 Топор Тлеющих Углей ОСНОВНОЕ ОРУЖИЕ 800 мон. d10+2 маг · Впло..." [expanded=false namelen=109 namehash=519f16ba]
     status ""
       StaticText "Список обновлён"
   region "Выбранные записи"
@@ -51,14 +51,14 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
   status ""
 
 ## ru :: controls
-1 Первоклассный Спальный МешокПредмет150 зол. Во время отдыха вы... [namelen=95 namehash=1797b39c]
-10 Топор Тлеющих УглейОсновное оружие800 зол. d10+2 маг · Вплотн... [namelen=107 namehash=b34edfe2]
+1 Первоклассный Спальный МешокПредмет150 мон. Во время отдыха вы... [namelen=95 namehash=3e6422b4]
+10 Топор Тлеющих УглейОсновное оружие800 мон. d10+2 маг · Вплотн... [namelen=107 namehash=4a1d66f6]
 2 ПалашОсновное оружие, Заметка d8 физ · Вплотную · Одноручное ·... [namelen=110 namehash=2d53734c]
 3 Стеганый ДоспехБроня Пороги 5/11 · Броня 3
-4 Зелье Быстрого ШагаРасходник20 зол. Вы получаете бонус +1 к сл... [namelen=92 namehash=f4caab53]
+4 Зелье Быстрого ШагаРасходник20 мон. Вы получаете бонус +1 к сл... [namelen=92 namehash=812dc07f]
 5 Колода СумерекПредметVault of Ages, Заметка Стоимость Призыва:... [namelen=66 namehash=551a81b3]
 6 СкипетрОсновное оружие d6 маг · Далеко · Двуручное · Влияние
-7 Гарпун ЛевиафанаОсновное оружие99999 зол. d8+3 физ · Далеко · ... [namelen=86 namehash=f41bcbe4]
+7 Гарпун ЛевиафанаОсновное оружие99999 мон. d8+3 физ · Далеко · ... [namelen=86 namehash=139a0287]
 8 Колдующий КинжалОсновное оружиеHope & Fear d6 маг · Средне · О... [namelen=84 namehash=067834bf]
 9 Брошюра по Истории ИскусстваПредметDread GM Toolbox Это прекра... [namelen=624 namehash=37953bde]
 API
@@ -112,7 +112,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     StaticText "×2"
     StaticText "×5"
     button "9 Art History Booklet ITEM Dread GM Toolbox This is a finely ill..." [expanded=false namelen=548 namehash=ca59896b]
-    button "10 Ember Axe PRIMARY WEAPON 800 gp d10+2 mag · Melee · Two-Hande..." [expanded=false namelen=77 namehash=4cdd0941]
+    button "10 Ember Axe PRIMARY WEAPON 800 coins d10+2 mag · Melee · Two-Ha..." [expanded=false namelen=80 namehash=f1d0dac3]
     status ""
       StaticText "The list was updated"
   region "Selected records"
@@ -134,14 +134,14 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
   status ""
 
 ## en :: controls
-1 Premium BedrollItem150 gp During downtime, you automatically c... [namelen=78 namehash=832b1966]
-10 Ember AxePrimary weapon800 gp d10+2 mag · Melee · Two-Handed ... [namelen=75 namehash=ae3fe1a6]
+1 Premium BedrollItem150 coins During downtime, you automaticall... [namelen=81 namehash=f06deae2]
+10 Ember AxePrimary weapon800 coins d10+2 mag · Melee · Two-Hand... [namelen=78 namehash=d45039b6]
 2 BroadswordPrimary weapon, Note d8 phy · Melee · One-Handed · A... [namelen=104 namehash=547fca29]
 3 Gambeson ArmorArmor Thresholds 5/11 · Armor 3
-4 Stride PotionConsumable20 gp You gain a +1 bonus to your next ... [namelen=77 namehash=f6bdd8c9]
+4 Stride PotionConsumable20 coins You gain a +1 bonus to your ne... [namelen=80 namehash=ccb9d79c]
 5 Twilight DeckItemVault of Ages, Note Recall Cost: 2
 6 ScepterPrimary weapon d6 mag · Far · Two-Handed · Presence
-7 Leviathan HarpoonPrimary weapon99999 gp d8+3 phy · Far · Two-H... [namelen=79 namehash=34e62b83]
+7 Leviathan HarpoonPrimary weapon99999 coins d8+3 phy · Far · Tw... [namelen=82 namehash=6dbe35c2]
 8 Casting DaggerPrimary weaponHope & Fear d6 mag · Close · One-H... [namelen=80 namehash=354feb70]
 9 Art History BookletItemDread GM Toolbox This is a finely illus... [namelen=546 namehash=e313a64c]
 AI assistants

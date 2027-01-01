@@ -611,7 +611,7 @@ describe('shareList, off listAsText/listAsHtml of the live app', () => {
     const t = dict('ru');
     const l: ListShape = { ...list(), money: 'coin' };
     const { text } = shareList(l, index, 'ru', t);
-    expect(text).toContain('750 зол.');
+    expect(text).toContain('750 мон.');
   });
 
   it('writes the English unit price with "each" after a count over 1', () => {

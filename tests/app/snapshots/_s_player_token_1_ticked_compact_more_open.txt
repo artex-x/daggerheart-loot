@@ -24,7 +24,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     button "Фильтры" [expanded=false]
     checkbox "Выбрать все" [checked=mixed]
     checkbox "Первоклассный Спальный Мешок" [checked=true]
-    button "1 Первоклассный Спальный Мешок ПРЕДМЕТ 150 зол. Во время отдыха ..." [pressed=true namelen=97 namehash=4a7407cc]
+    button "1 Первоклассный Спальный Мешок ПРЕДМЕТ 150 мон. Во время отдыха ..." [pressed=true namelen=97 namehash=56316b26]
     button "Мин, взять 1: Первоклассный Спальный Мешок"
     button "На единицу меньше: Первоклассный Спальный Мешок"
     spinbutton "Взять: Первоклассный Спальный Мешок" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
@@ -35,26 +35,26 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     checkbox "Стеганый Доспех" [checked=false]
     button "3 Стеганый Доспех БРОНЯ Пороги 5/11 · Броня 3" [pressed=false]
     checkbox "Зелье Быстрого Шага" [checked=true]
-    button "4 Зелье Быстрого Шага РАСХОДНИК 20 зол. Вы получаете бонус +1 к ..." [pressed=true namelen=94 namehash=831eb57d]
+    button "4 Зелье Быстрого Шага РАСХОДНИК 20 мон. Вы получаете бонус +1 к ..." [pressed=true namelen=94 namehash=b18d5918]
     button "Мин, взять 1: Зелье Быстрого Шага"
     button "На единицу меньше: Зелье Быстрого Шага"
     spinbutton "Взять: Зелье Быстрого Шага" [value=5 valuetext=5 required=false valuemin=1 valuemax=5]
     button "На единицу больше: Зелье Быстрого Шага" [disabled=true]
     button "Макс, взять все: Зелье Быстрого Шага" [disabled=true]
     StaticText "из 5"
-    StaticText "= 100 зол."
+    StaticText "= 100 мон."
     ... checkbox x4 of 8 same-shape siblings elided
     ... button x4 of 8 same-shape siblings elided
     checkbox "Брошюра по Истории Искусства" [checked=false]
     button "9 Брошюра по Истории Искусства ПРЕДМЕТ Dread GM Toolbox Это прек..." [pressed=false namelen=626 namehash=d3117f88]
     checkbox "Топор Тлеющих Углей" [checked=false]
-    button "10 Топор Тлеющих Углей ОСНОВНОЕ ОРУЖИЕ 800 зол. d10+2 маг · Впло..." [pressed=false namelen=109 namehash=08cc2c3b]
+    button "10 Топор Тлеющих Углей ОСНОВНОЕ ОРУЖИЕ 800 мон. d10+2 маг · Впло..." [pressed=false namelen=109 namehash=519f16ba]
     status ""
   region "Выбранные записи"
     generic ""
       StaticText "Выбрано 2 позиции · 7 шт."
       StaticText "Итого: "
-      StaticText "400 зол."
+      StaticText "400 мон."
     button "Сообщить, что беру"
     button "Ещё" [expanded=true haspopup=menu]
     menu "Ещё" [orientation=vertical]
@@ -73,14 +73,14 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
   status ""
 
 ## ru :: controls
-1 Первоклассный Спальный МешокПредмет150 зол. Во время отдыха вы... [namelen=95 namehash=1797b39c]
-10 Топор Тлеющих УглейОсновное оружие800 зол. d10+2 маг · Вплотн... [namelen=107 namehash=b34edfe2]
+1 Первоклассный Спальный МешокПредмет150 мон. Во время отдыха вы... [namelen=95 namehash=3e6422b4]
+10 Топор Тлеющих УглейОсновное оружие800 мон. d10+2 маг · Вплотн... [namelen=107 namehash=4a1d66f6]
 2 ПалашОсновное оружие, Заметка d8 физ · Вплотную · Одноручное ·... [namelen=110 namehash=2d53734c]
 3 Стеганый ДоспехБроня Пороги 5/11 · Броня 3
-4 Зелье Быстрого ШагаРасходник20 зол. Вы получаете бонус +1 к сл... [namelen=92 namehash=f4caab53]
+4 Зелье Быстрого ШагаРасходник20 мон. Вы получаете бонус +1 к сл... [namelen=92 namehash=812dc07f]
 5 Колода СумерекПредметVault of Ages Стоимость Призыва: 2
 6 СкипетрОсновное оружие d6 маг · Далеко · Двуручное · Влияние
-7 Гарпун ЛевиафанаОсновное оружие99999 зол. d8+3 физ · Далеко · ... [namelen=86 namehash=f41bcbe4]
+7 Гарпун ЛевиафанаОсновное оружие99999 мон. d8+3 физ · Далеко · ... [namelen=86 namehash=139a0287]
 8 Колдующий КинжалОсновное оружиеHope & Fear d6 маг · Средне · О... [namelen=84 namehash=067834bf]
 9 Брошюра по Истории ИскусстваПредметDread GM Toolbox Это прекра... [namelen=624 namehash=37953bde]
 API
@@ -148,7 +148,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     button "Filters" [expanded=false]
     checkbox "Select all" [checked=mixed]
     checkbox "Premium Bedroll" [checked=true]
-    button "1 Premium Bedroll ITEM 150 gp During downtime, you automatically..." [pressed=true namelen=80 namehash=45623550]
+    button "1 Premium Bedroll ITEM 150 coins During downtime, you automatica..." [pressed=true namelen=83 namehash=11954e8f]
     button "Min, take 1: Premium Bedroll"
     button "One lower: Premium Bedroll"
     spinbutton "Take: Premium Bedroll" [value=2 valuetext=2 required=false valuemin=1 valuemax=2]
@@ -159,26 +159,26 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     checkbox "Gambeson Armor" [checked=false]
     button "3 Gambeson Armor ARMOR Thresholds 5/11 · Armor 3" [pressed=false]
     checkbox "Stride Potion" [checked=true]
-    button "4 Stride Potion CONSUMABLE 20 gp You gain a +1 bonus to your nex..." [pressed=true namelen=79 namehash=cbaff93e]
+    button "4 Stride Potion CONSUMABLE 20 coins You gain a +1 bonus to your ..." [pressed=true namelen=82 namehash=94a760c7]
     button "Min, take 1: Stride Potion"
     button "One lower: Stride Potion"
     spinbutton "Take: Stride Potion" [value=5 valuetext=5 required=false valuemin=1 valuemax=5]
     button "One higher: Stride Potion" [disabled=true]
     button "Max, take all: Stride Potion" [disabled=true]
     StaticText "of 5"
-    StaticText "= 100 gp"
+    StaticText "= 100 coins"
     ... checkbox x4 of 8 same-shape siblings elided
     ... button x4 of 8 same-shape siblings elided
     checkbox "Art History Booklet" [checked=false]
     button "9 Art History Booklet ITEM Dread GM Toolbox This is a finely ill..." [pressed=false namelen=548 namehash=ca59896b]
     checkbox "Ember Axe" [checked=false]
-    button "10 Ember Axe PRIMARY WEAPON 800 gp d10+2 mag · Melee · Two-Hande..." [pressed=false namelen=77 namehash=4cdd0941]
+    button "10 Ember Axe PRIMARY WEAPON 800 coins d10+2 mag · Melee · Two-Ha..." [pressed=false namelen=80 namehash=f1d0dac3]
     status ""
   region "Selected records"
     generic ""
       StaticText "Selected 2 items · 7 pcs"
       StaticText "Total: "
-      StaticText "400 gp"
+      StaticText "400 coins"
     button "Tell the owner"
     button "More" [expanded=false haspopup=menu]
   contentinfo ""
@@ -192,14 +192,14 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
   status ""
 
 ## en :: controls
-1 Premium BedrollItem150 gp During downtime, you automatically c... [namelen=78 namehash=832b1966]
-10 Ember AxePrimary weapon800 gp d10+2 mag · Melee · Two-Handed ... [namelen=75 namehash=ae3fe1a6]
+1 Premium BedrollItem150 coins During downtime, you automaticall... [namelen=81 namehash=f06deae2]
+10 Ember AxePrimary weapon800 coins d10+2 mag · Melee · Two-Hand... [namelen=78 namehash=d45039b6]
 2 BroadswordPrimary weapon, Note d8 phy · Melee · One-Handed · A... [namelen=104 namehash=547fca29]
 3 Gambeson ArmorArmor Thresholds 5/11 · Armor 3
-4 Stride PotionConsumable20 gp You gain a +1 bonus to your next ... [namelen=77 namehash=f6bdd8c9]
+4 Stride PotionConsumable20 coins You gain a +1 bonus to your ne... [namelen=80 namehash=ccb9d79c]
 5 Twilight DeckItemVault of Ages Recall Cost: 2
 6 ScepterPrimary weapon d6 mag · Far · Two-Handed · Presence
-7 Leviathan HarpoonPrimary weapon99999 gp d8+3 phy · Far · Two-H... [namelen=79 namehash=34e62b83]
+7 Leviathan HarpoonPrimary weapon99999 coins d8+3 phy · Far · Tw... [namelen=82 namehash=6dbe35c2]
 8 Casting DaggerPrimary weaponHope & Fear d6 mag · Close · One-H... [namelen=80 namehash=354feb70]
 9 Art History BookletItemDread GM Toolbox This is a finely illus... [namelen=546 namehash=e313a64c]
 AI assistants

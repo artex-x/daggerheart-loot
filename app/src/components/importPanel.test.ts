@@ -575,7 +575,9 @@ describe('own items in a lists file', () => {
       ).toBeInTheDocument();
     });
     await userEvent.click(await importButton(1));
-    expect(await screen.findByText('Импортировано списков: 1')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Критический успех! Импортировано списков: 1')
+    ).toBeInTheDocument();
     const sent = imp.mock.calls[1]?.[0];
     expect(sent?.[0]?.entries[0]).toMatchObject({
       item_key: gm1Key('hb_emberaxeaaaaaaaa'),
@@ -634,7 +636,9 @@ describe('own items in a lists file', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Импорт из файла' }));
     choose(view.container, fixture('bedroll-shop.json'));
     await userEvent.click(await importButton(1));
-    expect(await screen.findByText('Импортировано списков: 1')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Критический успех! Импортировано списков: 1')
+    ).toBeInTheDocument();
     const lists = await cloud.lists.list();
     const shop = lists.ok ? lists.lists.find((l) => l.name === 'Лавка спальников') : undefined;
     expect(shop?.list_entries.map((e) => [e.source, e.hb_item === null])).toEqual([
@@ -842,7 +846,9 @@ describe('own items without a snapshot in a lists file', () => {
     const imp = vi.spyOn(cloud.lists, 'import');
     choose(container, oneList([{ id: 'ci1' }, { id: LAMP, source: 'homebrew' }]));
     await userEvent.click(await importButton(1));
-    expect(await screen.findByText('Импортировано списков: 1')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Критический успех! Импортировано списков: 1')
+    ).toBeInTheDocument();
     expect(imp.mock.calls[0]?.[0][0]?.entries.map((e) => e.item_key)).toEqual([
       'ci1',
       gm1Key(LAMP)
@@ -901,7 +907,9 @@ describe('the press', () => {
     const imp = vi.spyOn(cloud.lists, 'import');
     choose(container, fixture('example.json'));
     await userEvent.click(await importButton(1));
-    expect(await screen.findByText('Импортировано списков: 1')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Критический успех! Импортировано списков: 1')
+    ).toBeInTheDocument();
     expect(imp).toHaveBeenCalledOnce();
     expect(imp.mock.calls[0]?.[0]).toHaveLength(1);
     expect(screen.queryByText('Импорт из файла JSON')).toBeNull();
@@ -929,7 +937,9 @@ describe('the press', () => {
     expect(await importButton(1)).toBeEnabled();
     cloud.setOffline(false);
     await userEvent.click(await importButton(1));
-    expect(await screen.findByText('Импортировано списков: 1')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Критический успех! Импортировано списков: 1')
+    ).toBeInTheDocument();
     expect(imp).toHaveBeenCalledTimes(2);
     expect(imp.mock.calls[1]?.[0]).toEqual(imp.mock.calls[0]?.[0]);
   });
@@ -952,7 +962,9 @@ describe('the press', () => {
     expect(screen.getByRole('button', { name: 'Импорт из файла' })).toBeDisabled();
     await expectNoA11yViolations(container);
     open();
-    expect(await screen.findByText('Импортировано списков: 1')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Критический успех! Импортировано списков: 1')
+    ).toBeInTheDocument();
   });
 
   it('says the list limit and keeps the preview, the account unchanged', async () => {
@@ -984,7 +996,9 @@ describe('the press', () => {
     const { container, cloud } = await opened({ limits: { entries: 200 } });
     choose(container, longList());
     await userEvent.click(await importButton(1));
-    expect(await screen.findByText('Импортировано списков: 1')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Критический успех! Импортировано списков: 1')
+    ).toBeInTheDocument();
     const read = await cloud.lists.list();
     const made = read.ok ? read.lists.find((l) => l.name === 'Склад') : undefined;
     expect(made?.list_entries).toHaveLength(150);

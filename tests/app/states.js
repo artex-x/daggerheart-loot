@@ -2480,7 +2480,7 @@ async function shareLinksOfAnAccountList() {
   );
   await d.go('#/s/share-token-1');
   ok(
-    await waitIn(page, bodyHas, 'Список больше не доступен'),
+    await waitIn(page, bodyHas, 'Плут унёс этот список'),
     at + 'the deleted link still opens something'
   );
   ok((await d.hash()) === '#/s/share-token-1', at + 'the address moved - ' + (await d.hash()));
@@ -2634,7 +2634,7 @@ async function sharedPageGoneWhenShownAgain() {
   await d.fake('shares.revoke', '00000000-0000-4000-8000-000000000113');
   await d.shownAgain();
   ok(
-    await waitIn(page, bodyHas, 'Список больше не доступен'),
+    await waitIn(page, bodyHas, 'Плут унёс этот список'),
     at + 'the deleted link still draws the list'
   );
   ok((await d.hash()) === '#/s/gm-token-1', at + 'the address moved - ' + (await d.hash()));
@@ -2681,7 +2681,7 @@ async function liveSharePage() {
   ok(await waitIn(page, liveShare), at + 'the GM link did not join its topic');
   await d.fake('shares.revoke', '00000000-0000-4000-8000-000000000113');
   ok(
-    await waitWithin(page, 1000, bodyHas, 'Список больше не доступен'),
+    await waitWithin(page, 1000, bodyHas, 'Плут унёс этот список'),
     at + 'the deleted link still draws the list after 1 s'
   );
   ok((await d.hash()) === '#/s/gm-token-1', at + 'the address moved - ' + (await d.hash()));
@@ -13137,11 +13137,11 @@ async function notFoundPage() {
       }));
       ok(m.marker, where + 'no #app-404');
       ok(
-        m.h1.length === 1 && m.h1[0] === 'Страницы по этому адресу нет',
+        m.h1.length === 1 && m.h1[0] === 'Следопыт потерял след',
         where + 'the h1 is ' + JSON.stringify(m.h1)
       );
       ok(
-        m.h2.length === 1 && m.h2[0] === 'No page at this address',
+        m.h2.length === 1 && m.h2[0] === 'The Ranger lost the trail',
         where + 'the h2 is ' + JSON.stringify(m.h2)
       );
       for (const line of [

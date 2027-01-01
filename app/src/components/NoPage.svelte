@@ -16,10 +16,12 @@
 
   const t = $derived(app.t);
   const parts = $derived(t.nowhereSub.split('%s'));
+  const address = $derived(shortPath(app.hash, app.lang));
+  const heard = $derived(`${t.nowhereTitle}. ${t.nowhereSub.replace('%s', () => address)}`);
 </script>
 
-<ErrorPage title={t.nowhereTitle} said>
-  {parts[0]}<code>{shortPath(app.hash, app.lang)}</code>{parts[1]}
+<ErrorPage title={t.nowhereTitle} said {heard}>
+  {parts[0]}<code>{address}</code>{parts[1]}
   {#snippet actions()}
     <Button variant="primary" href={app.href(sectionHash('roll/std'))} sameTab
       >{t.toStart}</Button

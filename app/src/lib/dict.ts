@@ -123,8 +123,8 @@ const ru = {
    *  from a clipboard that simply refuses the picture, which offers a
    *  download instead (`imgSaved`/`imgFailed`), and from `copyFailed`, the
    *  generic every-other-copy-button wording. */
-  imgTainted: 'Не получилось скопировать картинку - скопирован текст',
-  imgSaved: 'Картинка сохранена',
+  imgTainted: 'Успех со Страхом: картинка не прочиталась, скопирован текст',
+  imgSaved: 'Успех со Страхом: браузер не дал скопировать картинку, она сохранена файлом',
   imgFailed: 'Не получилось сохранить картинку',
 
   /* Rolling */
@@ -186,7 +186,8 @@ const ru = {
   rarity: 'Редкость',
   hopeDie: 'Кость Надежды',
   fearDie: 'Кость Страха',
-  rollDuality: 'Бросить кости',
+  rollDuality: 'Бросить Кости Дуальности',
+  rollDualityShort: 'Бросить кости',
   hope: 'Надежда',
   fear: 'Страх',
   crit: 'Критический успех!',
@@ -255,15 +256,15 @@ const ru = {
   realmLabel: 'Мир',
   familyLabel: 'Семейство',
 
-  notFound: 'Предмет не найден',
+  notFound: 'Плут успел раньше',
   notFoundSub: 'Возможно, ссылка устарела или данные были изменены.',
   /* The page of an address no route draws; %s is the address. */
-  nowhereTitle: 'Страницы по этому адресу нет',
+  nowhereTitle: 'Следопыт потерял след',
   nowhereSub: 'Адрес %s не открывается. Ссылка могла устареть или быть набрана с ошибкой.',
   noData: 'Данные не загрузились. Обновите страницу.',
   /* The smallest error boundary: a page that throws mid-render draws
      this instead of leaving a blank middle under a working tab bar. */
-  pageError: 'Что-то пошло не так на этой странице.',
+  pageError: 'Провал со Страхом: на этой странице что-то пошло не так.',
   reloadPage: 'Обновить страницу',
   /* A second chunk that failed to load while online: most likely a deploy
      removed it (docs/specs/FEATURES.md, "Chrome"). */
@@ -332,7 +333,7 @@ const ru = {
   viewGrid: 'Сетка',
   nothing: 'Ничего не найдено',
   /* The search page's start state: three queries that each find a record. */
-  searchWhat: 'Что ищем?',
+  searchWhat: 'Какую добычу ищете?',
   searchStartSub: 'Ищет по названиям и описаниям, по-русски и по-английски сразу.',
   searchEx1: 'зелье',
   searchEx2: 'меч',
@@ -447,14 +448,14 @@ const ru = {
   copySaved: 'Копия списка «%s» сохранена в «Списки»',
   share: 'Поделиться',
   del: 'Удалить',
-  listEmpty: 'Список пуст',
+  listEmpty: 'В списке пока нет добычи',
   /* Delete gets an undo, like every other destructive action. */
   listDeleted: 'Список «%s» удалён',
   /* An old link naming a renumbered or deleted record would otherwise lose
      those entries with no sign anything was missing - toasted once, on the
      shared page and after restoring a copy. One colon form: a pronoun after
      "Пропущена 21 позиция" would refer to 21 records as to one. */
-  droppedItems: 'Пропущено позиций, которых больше нет в данных: %n',
+  droppedItems: 'Успех со Страхом: пропущено позиций, которых больше нет в данных: %n',
 
   /* The list page - `git show 23c00a6^:app.js`, the address, the actions, the notes,
      the roll panel and a row's own controls. */
@@ -463,7 +464,7 @@ const ru = {
   itemNotLoaded: 'Предмет не загружен',
   listSignInLead:
     'Войдите, чтобы открыть список: он открывается только в аккаунте, где его создали.',
-  sessionEnded: 'Сессия закончилась - войдите, чтобы сохранить изменения.',
+  sessionEnded: 'Вы вышли из аккаунта - войдите, чтобы сохранить изменения.',
   listGoneAccount: 'Этого списка нет в вашем аккаунте',
   listGoneAccountSub: 'Его удалили, или он сохранён в другом аккаунте.',
   listGoneAs: 'Вы вошли как %s.',
@@ -524,7 +525,7 @@ const ru = {
   eachPrice: '%s за штуку',
   money_bag: 'Горстями и мешками',
   money_coin: 'Монетами',
-  goldUnit: 'зол.',
+  goldUnit: 'мон.',
   batchMoney: 'Цены',
   /* The list page up to 760 px (docs/specs/FEATURES.md, "Lists"). */
   qtyOf: 'Кол-во: %s',
@@ -711,7 +712,8 @@ const ru = {
   quickNote:
     'Предмет сохранится на странице «Хоумбрю» без источника. Тип, источник и остальное можно задать потом в редакторе.',
   quickAdded: 'Предмет «%s» создан и добавлен в список',
-  quickFailed: 'Не получилось создать предмет. Проверьте соединение - текст остался в форме.',
+  quickFailed:
+    'Провал с Надеждой: предмет не создан. Проверьте соединение - текст остался в форме.',
   hbErrBookGone: 'Этот источник удалили - выберите другой.',
   hbOptional: 'необязательно',
   hbGroupItem: 'Предмет',
@@ -790,9 +792,9 @@ const ru = {
   hbErrAlt: 'Заполните все четыре поля второго набора или нажмите «Очистить второй набор».',
   hbNotSaved: 'Не сохранено.',
   hbSaveNetwork:
-    'Не получилось сохранить. Проверьте соединение и попробуйте ещё раз. Правки остались в форме.',
+    'Провал с Надеждой: не сохранено. Проверьте соединение и попробуйте ещё раз. Правки остались в форме.',
   hbConflict:
-    'Этот предмет изменили на другом устройстве, пока форма была открыта. Ваши правки не сохранены.',
+    'Провал со Страхом: этот предмет изменили на другом устройстве, пока форма была открыта. Ваши правки не сохранены.',
   hbSaveMine: 'Сохранить мою версию',
   hbShowNew: 'Показать новую версию',
   hbGone: 'Этот предмет удалили на другом устройстве.',
@@ -866,7 +868,7 @@ const ru = {
   hbArtSqueeze: 'Не получилось сжать картинку до 200 КБ - выберите другую.',
   hbArtUploading: 'Загружаем картинку...',
   hbArtUploadFailed:
-    'Не получилось загрузить картинку. Проверьте соединение и попробуйте ещё раз. Правки остались в форме.',
+    'Провал с Надеждой: картинка не загрузилась. Проверьте соединение и попробуйте ещё раз. Правки остались в форме.',
   hbArtGone: 'Картинка не сохранилась: файла уже нет. Выберите картинку заново.',
   limitHbArt:
     'Достигнут предел картинок: %n. Нужно больше - напишите на daggerheart.loot@gmail.com.',
@@ -1159,7 +1161,7 @@ const ru = {
   ownList: 'Это ваш список.',
   ownGmOnly: 'Только для мастера: %n - по этой ссылке их не видно.',
   ownListEdit: 'Открыть для правки',
-  shareGone: 'Список больше не доступен',
+  shareGone: 'Плут унёс этот список',
   shareGoneSub: 'Владелец удалил эту ссылку или список.',
   sharedFailed: 'Список не загрузился',
   sharedFailedSub: 'Проверьте соединение и нажмите «Повторить».',
@@ -1178,17 +1180,18 @@ const ru = {
   requestSentLine: 'Отправлено: %s. Владелец подтвердит, и предметы уйдут из списка.',
   requestExpiryNote: 'Когда запрос истечёт, он пропадёт, а список не изменится.',
   requestAppliedToast: 'Владелец принял ваш запрос.',
-  requestPartialToast: 'Владелец принял ваш запрос частично: взял не всё.',
+  requestPartialToast: 'Успех со Страхом: владелец принял запрос лишь частично.',
   requestDeclinedToast: 'Владелец отклонил ваш запрос.',
   requestAppliedSentLine: 'Владелец принял запрос.',
-  requestPartialSentLine: 'Владелец принял запрос частично.',
+  requestPartialSentLine: 'Успех со Страхом: владелец принял запрос лишь частично.',
   requestDeclinedSentLine: 'Владелец отклонил запрос.',
   requestSentOwner: 'Владелец получил запрос.',
   requestRate: 'Слишком много запросов по этой ссылке: подождите минуту.',
   requestPending: 'У владельца уже %s без ответа. Попробуйте позже.',
   requestsN: '%n запрос|%n запроса|%n запросов',
   requestStale: 'Список изменился. Проверьте выбор и отправьте снова.',
-  requestNetwork: 'Не получилось отправить. Проверьте соединение и попробуйте ещё раз.',
+  requestNetwork:
+    'Провал с Надеждой: не отправлено. Проверьте соединение и попробуйте ещё раз.',
   requestRefused: 'Сервер не принял запрос.',
   notifyQuestion: 'Сообщить владельцу списка, что вы взяли эти предметы?',
   notifyYes: 'Сообщить',
@@ -1237,7 +1240,7 @@ const ru = {
   requestApply: 'Принять',
   requestApplyAvailable: 'Принять доступное',
   requestDecline: 'Отклонить',
-  requestShort: 'Не хватает: %s. Ничего не списано.',
+  requestShort: 'Провал с Надеждой: не хватает: %s. Ничего не списано.',
   requestShortLine: '%s - просят %w, есть %h',
   requestsDecided: 'Решённые в этот раз (%n)',
   requestsHide: 'Скрыть',
@@ -1285,7 +1288,7 @@ const ru = {
     'Не получилось сохранить предмет себе. Проверьте соединение и попробуйте ещё раз.',
   saveItemRefused:
     'Сервер не принял копию: данные в аккаунте изменились. Нажмите «Сохранить себе» ещё раз.',
-  copyArtFailed: 'Картинку скопировать не получилось - копия сохранена без неё.',
+  copyArtFailed: 'Успех со Страхом: картинка не скопировалась. %s',
 
   /* A name in quotation marks, for a toast that names lists. */
   quoted: '«%s»',
@@ -1384,8 +1387,9 @@ const en: Dict = {
   linkCopied: 'Link copied',
   copyFailed: 'Could not copy',
   rollCopied: 'Options copied',
-  imgTainted: 'Could not copy the image - copied the text instead',
-  imgSaved: 'Image saved',
+  imgTainted: 'Success with Fear: the picture could not be read, so the text was copied',
+  imgSaved:
+    'Success with Fear: the browser would not copy the picture, so it was saved as a file',
   imgFailed: 'Could not save the image',
 
   roll: 'Roll',
@@ -1435,7 +1439,8 @@ const en: Dict = {
   rarity: 'Rarity',
   hopeDie: 'Hope Die',
   fearDie: 'Fear Die',
-  rollDuality: 'Roll the dice',
+  rollDuality: 'Roll the Duality Dice',
+  rollDualityShort: 'Roll the dice',
   hope: 'Hope',
   fear: 'Fear',
   crit: 'Critical success!',
@@ -1491,12 +1496,12 @@ const en: Dict = {
   realmLabel: 'Realm',
   familyLabel: 'Family',
 
-  notFound: 'Item not found',
+  notFound: 'A Rogue got here first',
   notFoundSub: 'The link may be out of date, or the data has changed.',
-  nowhereTitle: 'No page at this address',
+  nowhereTitle: 'The Ranger lost the trail',
   nowhereSub: 'The address %s does not open. The link may be old or mistyped.',
   noData: 'The data did not load. Reload the page.',
-  pageError: 'Something went wrong on this page.',
+  pageError: 'Failure with Fear: something went wrong on this page.',
   reloadPage: 'Reload the page',
   newVersion: 'A new version is out - reload the page.',
   pageChunkFailed: 'Could not load the page.',
@@ -1546,7 +1551,7 @@ const en: Dict = {
   viewList: 'List',
   viewGrid: 'Grid',
   nothing: 'Nothing found',
-  searchWhat: 'What are you looking for?',
+  searchWhat: 'What loot are you after?',
   searchStartSub: 'Searches names and text in Russian and English at once.',
   searchEx1: 'potion',
   searchEx2: 'sword',
@@ -1643,15 +1648,15 @@ const en: Dict = {
   copySaved: 'A copy of "%s" is saved in Lists',
   share: 'Share',
   del: 'Delete',
-  listEmpty: 'The list is empty',
+  listEmpty: 'No loot in this list yet',
   listDeleted: 'List "%s" deleted',
-  droppedItems: 'Skipped, no longer in the data: %n',
+  droppedItems: 'Success with Fear: skipped, no longer in the data: %n',
 
   rename: 'List name',
   listCopied: 'List copied',
   itemNotLoaded: 'Item not loaded',
   listSignInLead: 'Sign in to open this list: it opens only in the account where it was made.',
-  sessionEnded: 'Your session ended - sign in to save your changes.',
+  sessionEnded: 'You were signed out - sign in to save your changes.',
   listGoneAccount: 'This list is not in your account',
   listGoneAccountSub: 'It was deleted, or it is in another account.',
   listGoneAs: 'You are signed in as %s.',
@@ -1706,7 +1711,7 @@ const en: Dict = {
   eachPrice: '%s each',
   money_bag: 'Handfuls and bags',
   money_coin: 'In coins',
-  goldUnit: 'gp',
+  goldUnit: 'coins',
   batchMoney: 'Prices',
   qtyOf: 'Qty: %s',
   moreOf: 'More: %s',
@@ -1882,7 +1887,8 @@ const en: Dict = {
   quickNote:
     'The item is saved on the Homebrew page with no source. Its type, source and the rest can be set later in the editor.',
   quickAdded: 'Item "%s" created and added to the list',
-  quickFailed: 'Could not create the item. Check the connection - the text stays in the form.',
+  quickFailed:
+    'Failure with Hope: the item was not created. Check the connection - the text stays in the form.',
   hbErrBookGone: 'This source was deleted - choose another one.',
   hbOptional: 'optional',
   hbGroupItem: 'Item',
@@ -1960,9 +1966,9 @@ const en: Dict = {
   hbErrAlt: 'Fill in all four fields of the second set, or press "Clear the second set".',
   hbNotSaved: 'Not saved.',
   hbSaveNetwork:
-    'Could not save. Check the connection and try again. Your edits are still in the form.',
+    'Failure with Hope: not saved. Check the connection and try again. Your edits are still in the form.',
   hbConflict:
-    'This item was changed on another device while the form was open. Your edits are not saved.',
+    'Failure with Fear: this item was changed on another device while the form was open. Your edits are not saved.',
   hbSaveMine: 'Save my version',
   hbShowNew: 'Show the new version',
   hbGone: 'This item was deleted on another device.',
@@ -2033,7 +2039,7 @@ const en: Dict = {
   hbArtSqueeze: 'Could not make the picture 200 KB or smaller - choose another one.',
   hbArtUploading: 'Uploading the picture...',
   hbArtUploadFailed:
-    'Could not upload the picture. Check the connection and try again. Your edits are still in the form.',
+    'Failure with Hope: the picture did not upload. Check the connection and try again. Your edits are still in the form.',
   hbArtGone: 'The picture was not saved: its file is gone. Choose the picture again.',
   limitHbArt:
     'You have reached the limit of %n pictures. Need more? Write to daggerheart.loot@gmail.com.',
@@ -2319,7 +2325,7 @@ const en: Dict = {
   ownList: 'This is your list.',
   ownGmOnly: 'GM only: %n - this link does not show them.',
   ownListEdit: 'Open to edit',
-  shareGone: 'This list is no longer available',
+  shareGone: 'A Rogue took this list',
   shareGoneSub: 'The owner deleted this link or the list.',
   sharedFailed: 'The list did not load',
   sharedFailedSub: 'Check the connection and press "Retry".',
@@ -2334,17 +2340,17 @@ const en: Dict = {
   requestSentLine: 'Sent: %s. The owner confirms, then the items leave the list.',
   requestExpiryNote: 'When a request expires, it goes away and the list stays as it is.',
   requestAppliedToast: 'The owner accepted your request.',
-  requestPartialToast: 'The owner accepted part of your request.',
+  requestPartialToast: 'Success with Fear: the owner accepted only part of your request.',
   requestDeclinedToast: 'The owner declined your request.',
   requestAppliedSentLine: 'The owner accepted the request.',
-  requestPartialSentLine: 'The owner accepted part of the request.',
+  requestPartialSentLine: 'Success with Fear: the owner accepted only part of your request.',
   requestDeclinedSentLine: 'The owner declined the request.',
   requestSentOwner: 'The owner got the request.',
   requestRate: 'Too many requests through this link: wait a minute.',
   requestPending: 'The owner already has %s with no answer. Try again later.',
   requestsN: '%n request|%n requests',
   requestStale: 'The list has changed. Check your choice and send again.',
-  requestNetwork: 'Could not send. Check the connection and try again.',
+  requestNetwork: 'Failure with Hope: not sent. Check the connection and try again.',
   requestRefused: 'The server did not accept the request.',
   notifyQuestion: "Tell the list's owner that you took these items?",
   notifyYes: 'Notify',
@@ -2390,7 +2396,7 @@ const en: Dict = {
   requestApply: 'Accept',
   requestApplyAvailable: 'Accept what is there',
   requestDecline: 'Decline',
-  requestShort: 'Not enough: %s. Nothing was taken.',
+  requestShort: 'Failure with Hope: not enough: %s. Nothing was taken.',
   requestShortLine: '%s - asked %w, have %h',
   requestsDecided: 'Decided this time (%n)',
   requestsHide: 'Hide',
@@ -2434,7 +2440,7 @@ const en: Dict = {
   saveItemFailed: 'Could not save the item to Homebrew. Check the connection and try again.',
   saveItemRefused:
     'The server did not accept the copy: the data in your account changed. Press "Save to Homebrew" again.',
-  copyArtFailed: 'Could not copy the picture - the copy was saved without it.',
+  copyArtFailed: 'Success with Fear: the picture was not copied. %s',
 
   quoted: '"%s"',
   printLinkRetired: 'Print links of this kind no longer open.',

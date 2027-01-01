@@ -5132,7 +5132,7 @@ describe('the item page and «Сохранить себе»', () => {
     await app.saveItem(app.recordFor('ci2')!);
     expect(await ownKeys(cloud)).toHaveLength(1);
     expect(app.toast?.msg).toBe(
-      ru.saveItemSaved.replace('%s', 'Уголёк') + ' ' + ru.copyArtFailed
+      ru.copyArtFailed.replace('%s', ru.saveItemSaved.replace('%s', 'Уголёк'))
     );
     app.stop();
   });
@@ -5223,7 +5223,7 @@ describe('the item page and «Сохранить себе»', () => {
     const [COPY] = await ownKeys(cloud);
     expect((await artOf(cloud, COPY!)) ?? null).toBeNull();
     expect(app.toast?.msg).toBe(
-      ru.saveItemRelinked.replace('%s', 'Топор Тлеющих Углей') + ' ' + ru.copyArtFailed
+      ru.copyArtFailed.replace('%s', ru.saveItemRelinked.replace('%s', 'Топор Тлеющих Углей'))
     );
     expect((await rows(cloud, GM2_LIST))?.map((e) => e.item_key)).toContain(COPY);
     app.stop();

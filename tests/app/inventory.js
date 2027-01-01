@@ -2024,7 +2024,7 @@ const STATES = [
     id: '#/lists ~ created as gm2',
     route: '#/lists',
     as: 'gm2',
-    why: '«Создать» on the index opens the new list: «0 позиций из 100», the plate «Список пуст» and the toast',
+    why: '«Создать» on the index opens the new list: «0 позиций из 100», the plate «В списке пока нет добычи» and the toast',
     enter: async (d) => {
       await waitCards(d);
       await createList(d, 'Тайник');
@@ -2217,7 +2217,7 @@ const STATES = [
     id: '#/lists ~ imported as gm1',
     route: '#/lists',
     as: 'gm1',
-    why: 'example.json imported: the panel closed and its toggle focused, the new «Лавка кузнеца» first with «3 позиции · изменён только что», the toast «Импортировано списков: 1»',
+    why: 'example.json imported: the panel closed and its toggle focused, the new «Лавка кузнеца» first with «3 позиции · изменён только что», the toast «Критический успех! Импортировано списков: 1»',
     enter: async (d) => {
       await importOpen(d);
       await d.upload(IMPORT('example.json'));
@@ -2286,12 +2286,16 @@ const STATES = [
     id: SHOP + ' ~ session ended as gm1',
     route: SHOP,
     as: 'gm1',
-    why: 'a rename with no network, then a sign-out in another tab: the address kept, «Списки» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same',
+    why: 'a rename with no network, then a sign-out in another tab: the address kept, «Списки» and the sign-in plate led by «Вы вышли из аккаунта - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same',
     enter: async (d) => {
       await d.fake('setOffline', true);
       await d.type(NAME.ru.rename, ' у моста');
       await d.fake('auth.signOut');
-      for (let i = 0; i < 40 && !(await d.text()).includes('Сессия закончилась'); i++)
+      for (
+        let i = 0;
+        i < 40 && !(await d.text()).includes('Вы вышли из аккаунта - войдите');
+        i++
+      )
         await d.settle();
     },
     /* a 7000ms error toast; arrived at afresh per language - see this file's header */
@@ -2307,7 +2311,11 @@ const STATES = [
       await d.fake('setOffline', true);
       await d.type(NAME.ru.rename, ' у моста');
       await d.fake('auth.signOut');
-      for (let i = 0; i < 40 && !(await d.text()).includes('Сессия закончилась'); i++)
+      for (
+        let i = 0;
+        i < 40 && !(await d.text()).includes('Вы вышли из аккаунта - войдите');
+        i++
+      )
         await d.settle();
     },
     /* a 7000ms error toast; arrived at afresh per language - see this file's header */
@@ -2317,7 +2325,7 @@ const STATES = [
     id: EMPTY_LIST + ' as gm1',
     route: EMPTY_LIST,
     as: 'gm1',
-    why: '«Пустой список»: «0 позиций из 100 · Сохранено» the plate «Список пуст» with «Открыть таблицы», «Поиск» and «Бросок», then the row «Добавить свой предмет» folded'
+    why: '«Пустой список»: «0 позиций из 100 · Сохранено» the plate «В списке пока нет добычи» with «Открыть таблицы», «Поиск» and «Бросок», then the row «Добавить свой предмет» folded'
   },
   {
     id: GM2_LIST + ' as gm2',
@@ -2484,7 +2492,7 @@ const STATES = [
     id: SHOP + ' ~ requests open as gm1',
     route: SHOP,
     as: 'gm1',
-    why: "the requests panel opened: the GM link's request first, its columns «Было», «Возьмут», «Станет», «Цена» (cc1 5, 5, 0, 180 зол. with «Просили 9, в списке 5: возьмут 5» in the danger color; q1 1, 1, 0, «без цены»; «Итого: 180 зол. · 1 позиция без цены»), then the players' (ci1 2, 1, 1, 150 зол.; cc1 5, 3, 2, 60 зол.; «Итого: 210 зол.»), «Принять» and «Отклонить» under each; «Свернуть» on the head",
+    why: "the requests panel opened: the GM link's request first, its columns «Было», «Возьмут», «Станет», «Цена» (cc1 5, 5, 0, 180 мон. with «Просили 9, в списке 5: возьмут 5» in the danger color; q1 1, 1, 0, «без цены»; «Итого: 180 мон. · 1 позиция без цены»), then the players' (ci1 2, 1, 1, 150 мон.; cc1 5, 3, 2, 60 мон.; «Итого: 210 мон.»), «Принять» and «Отклонить» under each; «Свернуть» on the head",
     enter: async (d) => {
       await twoRequests(d);
       await openRequests(d);
@@ -2823,7 +2831,7 @@ const STATES = [
     id: LIST_A + ' ~ prices in coins as gm4',
     route: '#/lists',
     as: 'gm4',
-    why: "«Монетами» pressed with its check: «Например: 750 зол.», the bar's and the roll's prices in coins",
+    why: "«Монетами» pressed with its check: «Например: 750 мон.», the bar's and the roll's prices in coins",
     enter: async (d) => {
       await onAccount(d, NOTED_SPECS);
       await d.click(NAME.ru.moneyCoin);
@@ -3201,7 +3209,7 @@ const STATES = [
        2026-10-26 carries it (`git show 0b73fd5c:docs/fixtures/lists/qty-and-price.json`). */
     id: '#/l/ ~ retired',
     route: '#/l/0JvQsNCy0LrQsAozLnZvY3h-Y2kxKjIsY2MyMSo1KjUwLHEzMzcqMSoxMg',
-    why: 'an old list link draws the page of an address with no page: «Страницы по этому адресу нет», the address in code, «На главную» and «Открыть таблицы»; the address kept, nothing decoded'
+    why: 'an old list link draws the page of an address with no page: «Следопыт потерял след», the address in code, «На главную» and «Открыть таблицы»; the address kept, nothing decoded'
   },
   {
     id: '#/l/~AAAA',
@@ -3507,13 +3515,13 @@ const STATES = [
   {
     id: '#/s/unknown-token',
     route: '#/s/unknown-token',
-    why: 'a link that opens nothing: «Список больше не доступен», «Владелец удалил эту ссылку или список.», «На главную»; the address kept'
+    why: 'a link that opens nothing: «Плут унёс этот список», «Владелец удалил эту ссылку или список.», «На главную»; the address kept'
   },
 
   {
     id: '#/search',
     route: '#/search',
-    why: 'the page as opened: the head with the lead and «Ещё», the box focused, «Все» pressed and three kinds unpressed, the start plate «Что ищем?» with three examples'
+    why: 'the page as opened: the head with the lead and «Ещё», the box focused, «Все» pressed and three kinds unpressed, the start plate «Какую добычу ищете?» with three examples'
   },
   {
     id: '#/search ~ narrow',
@@ -4780,7 +4788,7 @@ const STATES = [
     id: '#/homebrew/' + HB_AXE + ' ~ conflict as gm1',
     route: '#/homebrew/' + HB_AXE,
     as: 'gm1',
-    why: 'the axe renamed on another device, then «Сохранить»: the banner «Этот предмет изменили на другом устройстве...» with «Сохранить мою версию» and «Показать новую версию», the form as it was',
+    why: 'the axe renamed on another device, then «Сохранить»: the banner «Провал со Страхом: этот предмет изменили на другом устройстве...» with «Сохранить мою версию» and «Показать новую версию», the form as it was',
     enter: async (d) => {
       await d.fake('homebrew.updateItem', HB_AXE_ID, HB_AXE_RENAMED, null);
       await d.press('Сохранить');
@@ -4790,7 +4798,7 @@ const STATES = [
     id: '#/homebrew/' + HB_AXE + ' ~ not saved as gm1',
     route: '#/homebrew/' + HB_AXE,
     as: 'gm1',
-    why: 'the network lost, then «Сохранить»: «Не получилось сохранить. Проверьте соединение...» under the buttons, the form kept',
+    why: 'the network lost, then «Сохранить»: «Провал с Надеждой: не сохранено. Проверьте соединение...» under the buttons, the form kept',
     enter: async (d) => {
       await d.fake('setOffline', true);
       await d.press('Сохранить');
@@ -4800,11 +4808,15 @@ const STATES = [
     id: '#/homebrew/' + HB_AXE + ' ~ session ended as gm1',
     route: '#/homebrew/' + HB_AXE,
     as: 'gm1',
-    why: 'a typed name, then a sign-out in another tab: «Хоумбрю» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same',
+    why: 'a typed name, then a sign-out in another tab: «Хоумбрю» and the sign-in plate led by «Вы вышли из аккаунта - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same',
     enter: async (d) => {
       await d.type('Название', ' у моста');
       await d.fake('auth.signOut');
-      for (let i = 0; i < 40 && !(await d.text()).includes('Сессия закончилась'); i++)
+      for (
+        let i = 0;
+        i < 40 && !(await d.text()).includes('Вы вышли из аккаунта - войдите');
+        i++
+      )
         await d.settle();
     },
     /* a 7000ms error toast; arrived at afresh per language - see this file's header */

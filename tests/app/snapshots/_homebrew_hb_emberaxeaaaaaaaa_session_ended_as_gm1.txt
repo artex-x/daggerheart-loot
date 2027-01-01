@@ -1,6 +1,6 @@
 # #/homebrew/hb_emberaxeaaaaaaaa ~ session ended as gm1
 # route: #/homebrew/hb_emberaxeaaaaaaaa
-# why: a typed name, then a sign-out in another tab: «Хоумбрю» and the sign-in plate led by «Сессия закончилась - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same
+# why: a typed name, then a sign-out in another tab: «Хоумбрю» and the sign-in plate led by «Вы вышли из аккаунта - войдите, чтобы сохранить изменения.» with «Войти»; the error toast says the same
 # as: gm1
 
 ## ru :: tree
@@ -22,7 +22,7 @@ RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/hom
   main ""
     heading "Хоумбрю" [level=1]
     StaticText "Предметы, которых нет в книгах: они ищутся вместе с каталогом, п..." [namelen=105 namehash=051956f3]
-    StaticText "Сессия закончилась - войдите, чтобы сохранить изменения."
+    StaticText "Вы вышли из аккаунта - войдите, чтобы сохранить изменения."
     button "Войти"
   contentinfo ""
     navigation "Страницы сайта"
@@ -33,7 +33,7 @@ RootWebArea "Хоумбрю - Генератор лута Daggerheart" [url=/hom
       link "API" [url=/pages/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Источники и лицензия" [expanded=false]
   alert ""
-    StaticText "Сессия закончилась - войдите, чтобы сохранить изменения."
+    StaticText "Вы вышли из аккаунта - войдите, чтобы сохранить изменения."
 
 ## ru :: controls
 API
@@ -72,7 +72,7 @@ RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew/hb_emberax
   main ""
     heading "Homebrew" [level=1]
     StaticText "Items that are not in the books: search finds them with the cata..." [namelen=113 namehash=f0ed3dba]
-    StaticText "Your session ended - sign in to save your changes."
+    StaticText "You were signed out - sign in to save your changes."
     button "Sign in"
   contentinfo ""
     navigation "Site pages"
@@ -83,7 +83,7 @@ RootWebArea "Homebrew - Daggerheart Loot Generator" [url=/en/homebrew/hb_emberax
       link "API" [url=/pages/en/developers.html]
     DisclosureTriangle "Daggerheart © Darrington Press - DPCGL - Sources and license" [expanded=false]
   alert ""
-    StaticText "Your session ended - sign in to save your changes."
+    StaticText "You were signed out - sign in to save your changes."
 
 ## en :: controls
 AI assistants

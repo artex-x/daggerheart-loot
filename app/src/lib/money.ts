@@ -39,6 +39,8 @@ const MONEY_STEP: readonly Step[] = [
   { n: 1, ru: '%n монета|%n монеты|%n монет', en: '%n coin|%n coins' }
 ];
 
+const IN_COINS: Record<Lang, string> = { ru: '%n мон.', en: '%n coin|%n coins' };
+
 /**
  * How a price reads: at most two units, rounded to the nearest, the way money
  * is spoken of at the table. 750 is 7 bags 5 handfuls; 899 is already 9 bags;
@@ -49,15 +51,10 @@ const MONEY_STEP: readonly Step[] = [
  * up, so a carry ("10 handfuls" becoming a bag) falls out on its own instead of
  * having to be caught afterwards.
  */
-export function priceText(
-  coins: number,
-  mode: MoneyMode,
-  lang: Lang,
-  coinWord = lang === 'ru' ? 'зол.' : 'gp'
-): string {
+export function priceText(coins: number, mode: MoneyMode, lang: Lang): string {
   const n = Math.max(0, Math.round(coins) || 0);
   if (!n) return '';
-  if (mode !== 'bag') return `${String(n)} ${coinWord}`;
+  if (mode !== 'bag') return plural(n, IN_COINS[lang], lang);
 
   /* Coins do not appear in this reading at all, so the smallest unit is a
      handful, and anything under one rounds up to it rather than reading empty. */

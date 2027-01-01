@@ -1121,7 +1121,7 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
   alone. In a
   window of 480px of height or less the glyph goes and the plate is tighter, so its button is
   in the first screen.
-- A search's start state: the glyph, a title («Что ищем?»), one sentence and example
+- A search's start state: the glyph, a title («Какую добычу ищете?»), one sentence and example
   queries as chips; the syntax lives in the examples, not in an instruction.
 - A search's nothing-found state: the cause (the query, the picked kinds or both) and
   one reset («Сбросить фильтры» or «Очистить поиск»). A plate holds one primary at most.
@@ -1132,7 +1132,8 @@ uploader (https://v10.carbondesignsystem.com/components/file-uploader/usage/).
 
 - `ErrorPage`: the cause as the page's `h1`, one sentence that names the address or
   the way out, the actions with the primary first. No icon and no plate: the heading
-  already says what happened.
+  already says what happened. Exception: a joke heading (the Ranger, the Rogue) names no
+  cause; the sentence under it holds the cause, and the status region says both.
 - It covers every page-level failure: an unknown address of this build
   (`NoPage`), a missing record (`NoItem`), a retired print link, a failed print set
   read (primary «Повторить»), the editor's missing item and a page that threw. The

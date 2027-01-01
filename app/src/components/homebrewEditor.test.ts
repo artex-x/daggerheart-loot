@@ -870,6 +870,11 @@ describe('the states around the form', () => {
   it('draws not found for a key the store does not hold', async () => {
     const { container } = await editor('hb_nosuchitemaaaaa');
     expect(screen.getByRole('heading', { name: t.notFound })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(document.querySelector('.said[role="status"]')).toHaveTextContent(
+        `${t.notFound}. ${t.notFoundSub}`
+      );
+    });
     expect(screen.getByRole('link', { name: t.srcHomebrew })).toHaveAttribute(
       'href',
       '/homebrew'
@@ -890,7 +895,7 @@ describe('the states around the form', () => {
     expect(screen.queryByText(t.subHomebrew)).toBeNull();
   });
 
-  it('draws a failed load with «Повторить», not «Предмет не найден»', async () => {
+  it('draws a failed load with «Повторить», not «Плут успел раньше»', async () => {
     const cloud = fakeCloud(SEED, 'gm1', { offline: true });
     await editor(AXE, { cloud });
     expect(screen.getByText(t.hbLoadFailed)).toBeInTheDocument();
@@ -1063,7 +1068,7 @@ describe('a retry, a delete in flight, Enter and the preview', () => {
     expect(page.unloadAsks()).toBe(false);
   });
 
-  it('draws neither the gone banner nor «Предмет не найден» while a delete reads the lists', async () => {
+  it('draws neither the gone banner nor «Плут успел раньше» while a delete reads the lists', async () => {
     const { cloud, app } = await editor(RING);
     let answer: (() => void) | null = null;
     const list = cloud.lists.list.bind(cloud.lists);

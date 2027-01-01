@@ -1,6 +1,6 @@
 # #/lists/00000000-0000-4000-8000-000000000101 ~ requests open as gm1
 # route: #/lists/00000000-0000-4000-8000-000000000101
-# why: the requests panel opened: the GM link's request first, its columns «Было», «Возьмут», «Станет», «Цена» (cc1 5, 5, 0, 180 зол. with «Просили 9, в списке 5: возьмут 5» in the danger color; q1 1, 1, 0, «без цены»; «Итого: 180 зол. · 1 позиция без цены»), then the players' (ci1 2, 1, 1, 150 зол.; cc1 5, 3, 2, 60 зол.; «Итого: 210 зол.»), «Принять» and «Отклонить» under each; «Свернуть» on the head
+# why: the requests panel opened: the GM link's request first, its columns «Было», «Возьмут», «Станет», «Цена» (cc1 5, 5, 0, 180 мон. with «Просили 9, в списке 5: возьмут 5» in the danger color; q1 1, 1, 0, «без цены»; «Итого: 180 мон. · 1 позиция без цены»), then the players' (ci1 2, 1, 1, 150 мон.; cc1 5, 3, 2, 60 мон.; «Итого: 210 мон.»), «Принять» and «Отклонить» under each; «Свернуть» on the head
 # as: gm1
 
 ## ru :: tree
@@ -40,7 +40,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
       button "Принять доступное"
       button "Отклонить"
       StaticText "Итого: "
-      StaticText "210 зол."
+      StaticText "210 мон."
       button "Принять"
       button "Отклонить"
     status ""
@@ -232,7 +232,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/li
       button "Accept what is there"
       button "Decline"
       StaticText "Total: "
-      StaticText "210 gp"
+      StaticText "210 coins"
       button "Accept"
       button "Decline"
     status ""

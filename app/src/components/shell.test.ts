@@ -1343,14 +1343,20 @@ describe('the account control', () => {
     expect(document.querySelector('a[href="/account"]')).toBeNull();
   });
 
-  it('draws the not-found page on #/account there, and keeps the address', () => {
+  it('draws the not-found page on #/account there, and keeps the address', async () => {
     const env = at('#/account');
     render(App, { env });
     expect(
-      screen.getByRole('heading', { name: 'Страницы по этому адресу нет', level: 1 })
+      screen.getByRole('heading', { name: 'Следопыт потерял след', level: 1 })
     ).toBeVisible();
     expect(env.router.hash()).toBe('#/account');
     expect(document.title).toBe('Генератор лута Daggerheart');
+    /* The joke heading names no cause, so the status region says it. */
+    await waitFor(() => {
+      expect(document.querySelector('.said[role="status"]')).toHaveTextContent(
+        'Следопыт потерял след. Адрес /account не открывается.'
+      );
+    });
   });
 
   it('says «Войти» signed out and leads to #/account', async () => {
@@ -1573,7 +1579,7 @@ describe('the jobs and the lists in every build', () => {
       const env = at(hash, { data: fakeData(LOOT) });
       render(App, { env });
       expect(
-        screen.getByRole('heading', { name: 'Страницы по этому адресу нет', level: 1 })
+        screen.getByRole('heading', { name: 'Следопыт потерял след', level: 1 })
       ).toBeVisible();
       expect(screen.getByRole('link', { name: 'На главную' })).toHaveClass('primary');
       expect(env.router.hash()).toBe(hash);
@@ -1600,7 +1606,7 @@ describe('the page of an address with no page', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     await waitFor(() => {
       expect(container.querySelector('[role="status"].said')).toHaveTextContent(
-        'Страницы по этому адресу нет'
+        'Следопыт потерял след'
       );
     });
     await expectNoA11yViolations(container);
@@ -1614,7 +1620,7 @@ describe('the page of an address with no page', () => {
     );
     await userEvent.click(screen.getByRole('button', { name: 'EN' }));
     expect(
-      screen.getByRole('heading', { name: 'No page at this address', level: 1 })
+      screen.getByRole('heading', { name: 'The Ranger lost the trail', level: 1 })
     ).toBeVisible();
     expect(container.querySelector('.errtext code')?.textContent).toBe(
       '/en/l/' + 'x'.repeat(74) + '...'
@@ -1734,7 +1740,7 @@ describe('a page that throws', () => {
       });
       expect(
         await screen.findByRole('heading', {
-          name: 'Что-то пошло не так на этой странице.',
+          name: 'Провал со Страхом: на этой странице что-то пошло не так.',
           level: 1
         })
       ).toBeVisible();

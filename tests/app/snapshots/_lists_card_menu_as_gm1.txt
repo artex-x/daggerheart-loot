@@ -30,7 +30,7 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
     link "Пустой список, 0 позиций, изменён 1 час назад" [url=/lists/00000000-0000-4000-8000-000000000102]
       StaticText "Пустой список"
       StaticText "0 позиций · изменён 1 час назад"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     button "Ещё: Пустой список" [expanded=true haspopup=menu]
     menu "Ещё" [orientation=vertical]
       menuitem "Открыть" [focused=true]
@@ -112,7 +112,7 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm1]
     link "Пустой список, 0 items, edited 1 hour ago" [url=/en/lists/00000000-0000-4000-8000-000000000102]
       StaticText "Пустой список"
       StaticText "0 items · edited 1 hour ago"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     button "More: Пустой список" [expanded=true haspopup=menu]
     menu "More" [orientation=vertical]
       menuitem "Open" [focused=true]

@@ -34,7 +34,7 @@ RootWebArea "Альтернативные таблицы - Генератор л
     button "Редкая" [pressed=false]
     button "Очень редкая" [pressed=false]
     button "Легендарная" [pressed=true]
-    button "Бросить кости"
+    button "Бросить Кости Дуальности"
     ... StaticText x20 of 24 same-shape siblings elided
     button "Кость Надежды: На единицу меньше"
     textbox "Кость Надежды: Результат броска" [value=2 multiline=false readonly=false required=false]
@@ -80,7 +80,7 @@ EN
 RU
 daggerheart.com
 Альтернативные таблицы
-Бросить кости
+Бросить Кости Дуальности
 Бросок
 В список: Глиняный Спутник
 В список: Квинтэссенциальный Разделитель
@@ -166,7 +166,7 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
     button "Rare" [pressed=false]
     button "Very rare" [pressed=false]
     button "Legendary" [pressed=true]
-    button "Roll the dice"
+    button "Roll the Duality Dice"
     ... StaticText x20 of 24 same-shape siblings elided
     button "Hope Die: One lower"
     textbox "Hope Die: Roll result" [value=2 multiline=false readonly=false required=false]
@@ -248,7 +248,7 @@ Quintessential Severant
 RU
 Rare
 Roll
-Roll the dice
+Roll the Duality Dice
 Search
 Share: Clay Companion
 Share: Gem of Alacrity

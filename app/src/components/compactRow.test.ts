@@ -83,8 +83,8 @@ describe('the compact row', () => {
   });
 
   it('draws the price in place of the source, and no line for a record with no text', () => {
-    row({ it: rec({ src: 'hnf', ende: '', rud: '' }), price: '99999 зол.' });
-    expect(document.querySelector('.cpr')).toHaveTextContent('99999 зол.');
+    row({ it: rec({ src: 'hnf', ende: '', rud: '' }), price: '99999 мон.' });
+    expect(document.querySelector('.cpr')).toHaveTextContent('99999 мон.');
     expect(document.querySelector('.csrc')).toBeNull();
     expect(document.querySelector('.cfx')).toBeNull();
   });
@@ -115,10 +115,10 @@ describe('the compact row', () => {
   });
 
   it('draws its one line only while folded, with the kind and price kept', async () => {
-    const { container, rerender } = row({ open: true, price: '5 зол.', children: unfolded });
+    const { container, rerender } = row({ open: true, price: '5 мон.', children: unfolded });
     expect(document.querySelector('.cfx')).toBeNull();
     expect(document.querySelector('.cmeta .badge')).toHaveTextContent('Предмет');
-    expect(document.querySelector('.cpr')).toHaveTextContent('5 зол.');
+    expect(document.querySelector('.cpr')).toHaveTextContent('5 мон.');
     await rerender({ open: false });
     expect(document.querySelector('.cfx')).toHaveTextContent(/^Очистите Стресс\.$/);
     await expectNoA11yViolations(container);

@@ -21,7 +21,7 @@ RootWebArea "Поиск - Генератор лута Daggerheart" [url=/search]
     searchbox "Поиск по названию или описанию..." [focused=true]
     button "Фильтры" [expanded=false]
     button "Выбрать" [disabled=true]
-    StaticText "Что ищем?"
+    StaticText "Какую добычу ищете?"
     StaticText "Ищет по названиям и описаниям, по-русски и по-английски сразу."
     button "зелье" [pressed=false]
     button "меч" [pressed=false]
@@ -87,7 +87,7 @@ RootWebArea "Search - Daggerheart Loot Generator" [url=/en/search]
     searchbox "Search by name or description..." [focused=true]
     button "Filters" [expanded=false]
     button "Select" [disabled=true]
-    StaticText "What are you looking for?"
+    StaticText "What loot are you after?"
     StaticText "Searches names and text in Russian and English at once."
     button "potion" [pressed=false]
     button "sword" [pressed=false]

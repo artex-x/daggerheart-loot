@@ -105,7 +105,7 @@ describe('a roll of two dice', () => {
        the pair on the same number - which is a crit, and is the only way to
        reach that box without typing. */
     render(App, { env: at({ random: () => 5 / 12 }) });
-    await press('Бросить кости');
+    await press('Бросить Кости Дуальности');
     expect(options()).toEqual(['предмет 6', 'предмет 18', 'расходник 6', 'расходник 18']);
   });
 
@@ -159,6 +159,8 @@ describe('the rarity and the two dice', () => {
 
   it('draws the rarity as a select beside the roll button up to 760 px', async () => {
     render(App, { env: at({ viewport: fakeViewport('narrow') }) });
+    /* The short label leaves the picker its room on a phone. */
+    expect(screen.getByRole('button', { name: 'Бросить кости' })).toBeInTheDocument();
     const select = screen.getByRole('combobox', { name: 'Редкость' });
     await userEvent.selectOptions(select, 'uncommon');
     expect(options()).toEqual(['предмет 13', 'предмет 2', 'расходник 13', 'расходник 2']);

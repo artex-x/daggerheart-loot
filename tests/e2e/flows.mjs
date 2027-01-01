@@ -496,9 +496,9 @@ export async function runFlows({ env, admin, member, browser, base }) {
 
     await withPage(ctx, null, async (page, d) => {
       await d.open('#/s/' + tokens.player);
-      await waitText(page, 'F8', 'Список больше не доступен');
+      await waitText(page, 'F8', 'Плут унёс этот список');
       await d.open('#/s/' + tokens.gm);
-      await waitText(page, 'F8', 'Список больше не доступен');
+      await waitText(page, 'F8', 'Плут унёс этот список');
       await d.open('#/s/' + tokens.newPlayer);
       await waitText(page, 'F8', 'E2E ссылки');
     });
@@ -634,7 +634,7 @@ export async function runFlows({ env, admin, member, browser, base }) {
       );
       if (!(await port.shares.revoke(share.id)).ok) throw new Error('e2e F11: no delete');
       await within10(page, 'F11: the share page did not draw the delete in 10 s', () =>
-        document.body.textContent.includes('Список больше не доступен')
+        document.body.textContent.includes('Плут унёс этот список')
       );
     });
 

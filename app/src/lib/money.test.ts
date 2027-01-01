@@ -65,13 +65,19 @@ describe('prices as the book counts them', () => {
 
 describe('prices in coins', () => {
   it('are the number and the unit, unchanged', () => {
-    expect(priceText(750, 'coin', 'ru')).toBe('750 зол.');
-    expect(priceText(750, 'coin', 'en')).toBe('750 gp');
+    expect(priceText(750, 'coin', 'ru')).toBe('750 мон.');
+    expect(priceText(750, 'coin', 'en')).toBe('750 coins');
+  });
+
+  it('agree with the number in English and stay abbreviated in Russian', () => {
+    expect(priceText(1, 'coin', 'en')).toBe('1 coin');
+    expect(priceText(2, 'coin', 'en')).toBe('2 coins');
+    expect(priceText(1, 'coin', 'ru')).toBe('1 мон.');
   });
 
   it('the mode changes the reading, never the stored number', () => {
     /* Both readings come from the same integer: 804 coins is 8 bags */
-    expect(priceText(804, 'coin', 'ru')).toBe('804 зол.');
+    expect(priceText(804, 'coin', 'ru')).toBe('804 мон.');
     expect(priceText(804, 'bag', 'ru')).toBe('8 мешков');
   });
 });
@@ -167,7 +173,7 @@ describe('the band label', () => {
       rud: '',
       eq: { t: 'weapon', tier: 2 }
     };
-    expect(guessWhy(weapon, none, ru, 'coin', 'ru')).toBe('Ранг 2 · 100-200 зол.');
+    expect(guessWhy(weapon, none, ru, 'coin', 'ru')).toBe('Ранг 2 · 100-200 мон.');
   });
 
   it('prices an artifact weapon as the artifact section, not as a rank', () => {
@@ -183,7 +189,7 @@ describe('the band label', () => {
       eq: { t: 'weapon' }
     };
     expect(guessBand(weapon, none)).toEqual([1000, 2000]);
-    expect(guessWhy(weapon, none, ru, 'coin', 'ru')).toBe('Артефакты · 1000-2000 зол.');
+    expect(guessWhy(weapon, none, ru, 'coin', 'ru')).toBe('Артефакты · 1000-2000 мон.');
   });
 
   it('has no band and no price for an own weapon with no tier', () => {
@@ -213,7 +219,7 @@ describe('the band label', () => {
       rud: ''
     };
     const rare = (): Rarity => 'rare';
-    expect(guessWhy(loot, rare, ru, 'coin', 'ru')).toBe('Редкая · 400-600 зол.');
+    expect(guessWhy(loot, rare, ru, 'coin', 'ru')).toBe('Редкая · 400-600 мон.');
   });
 
   it('names the Vault of Ages section, where there is no rarity to read', () => {
@@ -227,7 +233,7 @@ describe('the band label', () => {
       rud: '',
       voa_section: 'artifact'
     };
-    expect(guessWhy(voa, none, ru, 'coin', 'ru')).toBe('Артефакты · 1000-2000 зол.');
+    expect(guessWhy(voa, none, ru, 'coin', 'ru')).toBe('Артефакты · 1000-2000 мон.');
   });
 
   it('names the other Vault of Ages sections and its numbered tiers', () => {
@@ -242,7 +248,7 @@ describe('the band label', () => {
       voa_section: 'cursed'
     };
     expect(guessWhy(cursed, none, ru, 'coin', 'ru')).toBe(
-      'Проклятые предметы · 1000-2000 зол.'
+      'Проклятые предметы · 1000-2000 мон.'
     );
 
     const tier2: Record_ = {
@@ -255,7 +261,7 @@ describe('the band label', () => {
       rud: '',
       tier: 2
     };
-    expect(guessWhy(tier2, none, ru, 'coin', 'ru')).toBe('Ранг 2 · 100-200 зол.');
+    expect(guessWhy(tier2, none, ru, 'coin', 'ru')).toBe('Ранг 2 · 100-200 мон.');
   });
 
   it('admits there is nothing to go on, for equipment outside every band', () => {
@@ -285,7 +291,7 @@ describe('the band label', () => {
       ru: '',
       rud: ''
     };
-    expect(guessWhy(loot, () => 'rare', en, 'coin', 'en')).toBe('Rare · 400-600 gp');
+    expect(guessWhy(loot, () => 'rare', en, 'coin', 'en')).toBe('Rare · 400-600 coins');
   });
 
   const eq = (tier: 1 | 2 | 3 | 4): [Record_, Rarity?] => [
@@ -354,7 +360,7 @@ describe('the selection total', () => {
       'Итого: 1 мешок 1 горсть'
     );
     expect(totalText({ coins: 112, unpriced: 0 }, 'coin', 'en', dict('en'))).toBe(
-      'Total: 112 gp'
+      'Total: 112 coins'
     );
   });
 

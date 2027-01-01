@@ -174,20 +174,20 @@ describe('the requests panel', () => {
       '2',
       '1',
       '1',
-      '150 зол.',
+      '150 мон.',
       'Зелье',
       '5',
       '3',
       '2',
-      '60 зол.'
+      '60 мон.'
     ]);
-    expect(player?.querySelector('.total')).toHaveTextContent('Итого: 210 зол.');
+    expect(player?.querySelector('.total')).toHaveTextContent('Итого: 210 мон.');
     expect(cells(gm as HTMLElement)).toEqual([
       'ЗельеПросили 9, в списке 5: возьмут 5',
       '5',
       '5',
       '0',
-      '100 зол.',
+      '100 мон.',
       'Меч',
       '1',
       '1',
@@ -198,7 +198,7 @@ describe('the requests panel', () => {
       'Просили 9, в списке 5: возьмут 5'
     );
     expect(gm?.querySelector('.total')).toHaveTextContent(
-      'Итого: 100 зол. · 1 позиция без цены'
+      'Итого: 100 мон. · 1 позиция без цены'
     );
     expect(
       within(gm as HTMLElement)
@@ -264,7 +264,7 @@ describe('the requests panel', () => {
     const req = (await requestsDrawn(p))[0] as HTMLElement;
     await userEvent.click(within(req).getByRole('button', { name: 'Принять' }));
     expect(await within(req).findByRole('alert')).toHaveTextContent(
-      'Не хватает: Зелье - просят 3, есть 1. Ничего не списано.'
+      'Провал с Надеждой: не хватает: Зелье - просят 3, есть 1. Ничего не списано.'
     );
     expect(within(req).queryByRole('button', { name: 'Принять' })).toBeNull();
     expect(within(req).getByRole('button', { name: 'Принять доступное' })).toBeInTheDocument();
@@ -481,7 +481,7 @@ describe('the requests panel', () => {
         "Through the players' link · just now · expires in 60 minutes"
       );
     });
-    expect(cells(p.querySelector('.req')!)).toEqual(['Bedroll', '2', '1', '1', '150 gp']);
+    expect(cells(p.querySelector('.req')!)).toEqual(['Bedroll', '2', '1', '1', '150 coins']);
     expect(within(p).getByRole('button', { name: 'Accept' })).toBeInTheDocument();
     expect(within(p).getByRole('button', { name: 'Decline' })).toBeInTheDocument();
     await expectNoA11yViolations(container);

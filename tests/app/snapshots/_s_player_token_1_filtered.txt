@@ -42,7 +42,7 @@ RootWebArea "Лавка кузнеца - Генератор лута Daggerheart
     generic ""
       StaticText "Выбрана 1 позиция · 2 шт."
       StaticText "Итого: "
-      StaticText "300 зол."
+      StaticText "300 мон."
     button "Сообщить, что беру"
     button "В список" [expanded=false]
     button "Печать" [description=Собрать карточки для печати: девять на лист A4]
@@ -132,7 +132,7 @@ RootWebArea "Лавка кузнеца - Daggerheart Loot Generator" [url=/en/s/
     generic ""
       StaticText "Selected 1 item · 2 pcs"
       StaticText "Total: "
-      StaticText "300 gp"
+      StaticText "300 coins"
     button "Tell the owner"
     button "Add to list" [expanded=false]
     button "Print" [description=Lay these out for printing: nine to an A4 sheet]

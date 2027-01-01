@@ -36,7 +36,7 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
     link "Лавка в порту, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008002]
       StaticText "Лавка в порту"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     button "Ещё: Лавка в порту" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Страницы сайта"
@@ -108,7 +108,7 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm4]
     link "Лавка в порту, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008002]
       StaticText "Лавка в порту"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     button "More: Лавка в порту" [expanded=false haspopup=menu]
   contentinfo ""
     navigation "Site pages"

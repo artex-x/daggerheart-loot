@@ -34,7 +34,7 @@ RootWebArea "Альтернативные таблицы - Генератор л
     button "Редкая" [pressed=false]
     button "Очень редкая" [pressed=false]
     button "Легендарная" [pressed=false]
-    button "Бросить кости"
+    button "Бросить Кости Дуальности"
     ... StaticText x21 of 25 same-shape siblings elided
     button "Кость Надежды: На единицу меньше"
     textbox "Кость Надежды: Результат броска" [value=2 multiline=false readonly=false required=false]
@@ -80,7 +80,7 @@ EN
 RU
 daggerheart.com
 Альтернативные таблицы
-Бросить кости
+Бросить Кости Дуальности
 Бросок
 В список: Зелье Усиления
 В список: Металлические Шарики
@@ -167,7 +167,7 @@ RootWebArea "Alternate tables - Daggerheart Loot Generator" [url=/en/roll/alt]
     button "Rare" [pressed=false]
     button "Very rare" [pressed=false]
     button "Legendary" [pressed=false]
-    button "Roll the dice"
+    button "Roll the Duality Dice"
     ... StaticText x21 of 25 same-shape siblings elided
     button "Hope Die: One lower"
     textbox "Hope Die: Roll result" [value=2 multiline=false readonly=false required=false]
@@ -250,7 +250,7 @@ Privacy
 RU
 Rare
 Roll
-Roll the dice
+Roll the Duality Dice
 Search
 Share: Ball Bearings
 Share: Bolster Potion

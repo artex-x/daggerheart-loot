@@ -32,102 +32,102 @@ RootWebArea "Списки - Генератор лута Daggerheart" [url=/lists
     link "Список 50, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008148]
       StaticText "Список 50"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     button "Ещё: Список 50" [expanded=false haspopup=menu]
     link "Список 49, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008147]
       StaticText "Список 49"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     ... button x21 of 25 same-shape siblings elided
     link "Список 48, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008146]
       StaticText "Список 48"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 47, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008145]
       StaticText "Список 47"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 46, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008144]
       StaticText "Список 46"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 45, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008143]
       StaticText "Список 45"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 44, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008142]
       StaticText "Список 44"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 43, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008141]
       StaticText "Список 43"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 42, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008140]
       StaticText "Список 42"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 41, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008139]
       StaticText "Список 41"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 40, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008138]
       StaticText "Список 40"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 39, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008137]
       StaticText "Список 39"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 38, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008136]
       StaticText "Список 38"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 37, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008135]
       StaticText "Список 37"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 36, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008134]
       StaticText "Список 36"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 35, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008133]
       StaticText "Список 35"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 34, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008132]
       StaticText "Список 34"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 33, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008131]
       StaticText "Список 33"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 32, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008130]
       StaticText "Список 32"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 31, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008129]
       StaticText "Список 31"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 30, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008128]
       StaticText "Список 30"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 29, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008127]
       StaticText "Список 29"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     link "Список 28, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008126]
       StaticText "Список 28"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     button "Ещё: Список 28" [expanded=false haspopup=menu]
     link "Список 27, 0 позиций, изменён только что" [url=/lists/00000000-0000-4000-8000-000000008125]
       StaticText "Список 27"
       StaticText "0 позиций · изменён только что"
-      StaticText "Список пуст"
+      StaticText "В списке пока нет добычи"
     button "Ещё: Список 27" [expanded=false haspopup=menu]
     button "Показать ещё (26)"
   contentinfo ""
@@ -242,102 +242,102 @@ RootWebArea "Lists - Daggerheart Loot Generator" [url=/en/lists?as=gm2]
     link "Список 50, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008148]
       StaticText "Список 50"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     button "More: Список 50" [expanded=false haspopup=menu]
     link "Список 49, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008147]
       StaticText "Список 49"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     ... button x21 of 25 same-shape siblings elided
     link "Список 48, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008146]
       StaticText "Список 48"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 47, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008145]
       StaticText "Список 47"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 46, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008144]
       StaticText "Список 46"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 45, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008143]
       StaticText "Список 45"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 44, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008142]
       StaticText "Список 44"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 43, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008141]
       StaticText "Список 43"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 42, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008140]
       StaticText "Список 42"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 41, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008139]
       StaticText "Список 41"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 40, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008138]
       StaticText "Список 40"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 39, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008137]
       StaticText "Список 39"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 38, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008136]
       StaticText "Список 38"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 37, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008135]
       StaticText "Список 37"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 36, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008134]
       StaticText "Список 36"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 35, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008133]
       StaticText "Список 35"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 34, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008132]
       StaticText "Список 34"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 33, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008131]
       StaticText "Список 33"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 32, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008130]
       StaticText "Список 32"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 31, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008129]
       StaticText "Список 31"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 30, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008128]
       StaticText "Список 30"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 29, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008127]
       StaticText "Список 29"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     link "Список 28, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008126]
       StaticText "Список 28"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     button "More: Список 28" [expanded=false haspopup=menu]
     link "Список 27, 0 items, edited just now" [url=/en/lists/00000000-0000-4000-8000-000000008125]
       StaticText "Список 27"
       StaticText "0 items · edited just now"
-      StaticText "The list is empty"
+      StaticText "No loot in this list yet"
     button "More: Список 27" [expanded=false haspopup=menu]
     button "Show more (26)"
   contentinfo ""

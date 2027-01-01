@@ -1,6 +1,6 @@
 # #/homebrew/hb_emberaxeaaaaaaaa ~ not saved as gm1
 # route: #/homebrew/hb_emberaxeaaaaaaaa
-# why: the network lost, then «Сохранить»: «Не получилось сохранить. Проверьте соединение...» under the buttons, the form kept
+# why: the network lost, then «Сохранить»: «Провал с Надеждой: не сохранено. Проверьте соединение...» under the buttons, the form kept
 # as: gm1
 
 ## ru :: tree
@@ -111,7 +111,7 @@ RootWebArea "Топор Тлеющих Углей - Генератор лута 
       DisclosureTriangle "Связи" [expanded=false]
       StaticText "Предмет есть в 1 списке: изменения появятся в нём сразу, в том ч..." [namelen=89 namehash=99b77b9e]
       alert ""
-        StaticText "Не получилось сохранить. Проверьте соединение и попробуйте ещё р..." [namelen=92 namehash=269103e4]
+        StaticText "Провал с Надеждой: не сохранено. Проверьте соединение и попробуй..." [namelen=100 namehash=8df8fb7a]
       button "Сохранить" [focused=true]
       button "Удалить"
     generic ""
@@ -320,7 +320,7 @@ RootWebArea "Ember Axe - Daggerheart Loot Generator" [url=/en/homebrew/hb_embera
       DisclosureTriangle "Relations" [expanded=false]
       StaticText "The item is in 1 list: changes appear there at once, for players..." [namelen=81 namehash=cd6f853a]
       alert ""
-        StaticText "Could not save. Check the connection and try again. Your edits a..." [namelen=85 namehash=93e4d027]
+        StaticText "Failure with Hope: not saved. Check the connection and try again..." [namelen=99 namehash=08085ffa]
       button "Save" [focused=true]
       button "Delete"
     generic ""

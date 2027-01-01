@@ -119,13 +119,13 @@ describe('a card per list', () => {
     const cardB = screen.getByRole('link', { name: /^Лавка в порту, 0 позиций, изменён / });
     expect(cardB).toHaveAttribute('href', '/lists/' + uuid(832));
     expect(cardB.querySelectorAll('img')).toHaveLength(0);
-    expect(cardB).toHaveTextContent('Список пуст');
+    expect(cardB).toHaveTextContent('В списке пока нет добычи');
 
     // newest edit first, not alphabetical
     expect(cardNames(container)).toEqual(['Клад дракона', 'Лавка в порту']);
     expect([cardA, cardB].map((c) => c.textContent)).toEqual([
       'Клад дракона1 позиция · изменён вчера',
-      'Лавка в порту0 позиций · изменён позавчераСписок пуст'
+      'Лавка в порту0 позиций · изменён позавчераВ списке пока нет добычи'
     ]);
     expect(container.querySelector('.listcard .badge')).toBeNull();
     /* No tick and no red «Удалить» outside the selection mode (A16): a labeled «Ещё». */

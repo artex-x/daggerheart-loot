@@ -31,7 +31,7 @@ const { ok } = rep;
         bar: location.pathname + location.hash
       }));
       ok(
-        seen.h1 === 'Страницы по этому адресу нет',
+        seen.h1 === 'Следопыт потерял след',
         hash + ': the heading is ' + JSON.stringify(seen.h1)
       );
       ok(seen.bar === pathOf(hash, 'ru'), hash + ': the address became ' + seen.bar);

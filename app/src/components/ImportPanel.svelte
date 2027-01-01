@@ -263,11 +263,13 @@
     if (fresh !== plan && view.kind === 'preview') view = { ...view, plan: fresh };
     app.closeErrorToast();
     sending = true;
+    /* Read before the await: the preview can change under the send. */
+    const clean = view.kind === 'preview' && view.skipped.length === 0;
     const answer = await app.importLists(fresh);
     sending = false;
     if (answer.ok) {
       const n = fresh.rows.length;
-      app.say((t) => t.importDone.replace('%n', String(n)));
+      app.say((t) => (clean ? t.crit + ' ' : '') + t.importDone.replace('%n', String(n)));
       onclose();
     } else if (answer.error === 'limit') {
       const { key, value } = answer;
